@@ -32,7 +32,7 @@ public class yw3 extends EditTextBoldCursor implements iq4 {
     public static final int[] e2 = {1, 2, 4, 8, 16, 256, 16384, 32768};
     public String N1;
     public StaticLayout O1;
-    public vub P1;
+    public xub P1;
     public int Q1;
     public int R1;
     public int S1;
@@ -43,24 +43,24 @@ public class yw3 extends EditTextBoldCursor implements iq4 {
     public boolean X1;
     public int Y1;
     public boolean Z1;
-    public final ayb a2;
+    public final cyb a2;
     public int b2;
     public de c2;
     public boolean d2;
 
-    public yw3(Context context, ayb aybVar) {
+    public yw3(Context context, cyb cybVar) {
         super(context);
         this.V1 = -1;
         this.W1 = -1;
-        this.a2 = aybVar;
-        int u0 = eyb.u0(eyb.Dd, aybVar);
+        this.a2 = cybVar;
+        int u0 = gyb.u0(gyb.Dd, cybVar);
         this.b2 = u0;
         this.E = u0;
         addTextChangedListener(new d7(this, (byte) 17));
         setClipToPadding(true);
     }
 
-    public final void B(ywb ywbVar) {
+    public final void B(axb axbVar) {
         int selectionEnd;
         int i = this.V1;
         if (i >= 0 && (selectionEnd = this.W1) >= 0) {
@@ -70,22 +70,22 @@ public class yw3 extends EditTextBoldCursor implements iq4 {
             i = getSelectionStart();
             selectionEnd = getSelectionEnd();
         }
-        qy6.f(ywbVar, i, selectionEnd, getText(), this.X1);
-        if (ywbVar == null) {
+        sy6.f(axbVar, i, selectionEnd, getText(), this.X1);
+        if (axbVar == null) {
             Editable text = getText();
             for (um2 um2Var : (um2[]) text.getSpans(i, selectionEnd, um2.class)) {
                 text.removeSpan(um2Var);
             }
-            ua9[] ua9VarArr = (ua9[]) text.getSpans(i, selectionEnd, ua9.class);
-            for (int i2 = 0; i2 < ua9VarArr.length; i2++) {
-                text.removeSpan(ua9VarArr[i2]);
-                text.removeSpan(ua9VarArr[i2].s);
-                tl tlVar = ua9VarArr[i2].w;
+            wa9[] wa9VarArr = (wa9[]) text.getSpans(i, selectionEnd, wa9.class);
+            for (int i2 = 0; i2 < wa9VarArr.length; i2++) {
+                text.removeSpan(wa9VarArr[i2]);
+                text.removeSpan(wa9VarArr[i2].s);
+                tl tlVar = wa9VarArr[i2].w;
                 if (tlVar != null) {
                     text.removeSpan(tlVar);
                 }
             }
-            if (ua9VarArr.length > 0) {
+            if (wa9VarArr.length > 0) {
                 g(true);
             }
         }
@@ -95,8 +95,8 @@ public class yw3 extends EditTextBoldCursor implements iq4 {
         }
     }
 
-    public oic C(String str) {
-        return new oic(str, null);
+    public qic C(String str) {
+        return new qic(str, null);
     }
 
     public final void D() {
@@ -118,132 +118,132 @@ public class yw3 extends EditTextBoldCursor implements iq4 {
         if (context == null) {
             return;
         }
-        ayb aybVar = this.a2;
-        int i2 = eyb.d5;
-        if (aybVar != null) {
-            v0 = aybVar.f(i2);
-            v02 = aybVar.f(eyb.b5);
-            aybVar.f(eyb.sj);
-            aybVar.f(eyb.wj);
-            aybVar.f(eyb.y8);
-            aybVar.f(eyb.A8);
-            aybVar.f(eyb.c6);
-            aybVar.f(eyb.Bi);
-            aybVar.f(eyb.xi);
-            aybVar.f(eyb.zi);
+        cyb cybVar = this.a2;
+        int i2 = gyb.d5;
+        if (cybVar != null) {
+            v0 = cybVar.f(i2);
+            v02 = cybVar.f(gyb.b5);
+            cybVar.f(gyb.sj);
+            cybVar.f(gyb.wj);
+            cybVar.f(gyb.y8);
+            cybVar.f(gyb.A8);
+            cybVar.f(gyb.c6);
+            cybVar.f(gyb.Bi);
+            cybVar.f(gyb.xi);
+            cybVar.f(gyb.zi);
         } else {
-            v0 = eyb.v0(null, i2, false);
-            v02 = eyb.v0(null, eyb.b5, false);
-            eyb.v0(null, eyb.sj, false);
-            eyb.v0(null, eyb.wj, false);
-            eyb.v0(null, eyb.y8, false);
-            eyb.v0(null, eyb.A8, false);
-            eyb.v0(null, eyb.c6, false);
-            eyb.v0(null, eyb.Bi, false);
-            eyb.v0(null, eyb.xi, false);
-            eyb.v0(null, eyb.zi, false);
+            v0 = gyb.v0(null, i2, false);
+            v02 = gyb.v0(null, gyb.b5, false);
+            gyb.v0(null, gyb.sj, false);
+            gyb.v0(null, gyb.wj, false);
+            gyb.v0(null, gyb.y8, false);
+            gyb.v0(null, gyb.A8, false);
+            gyb.v0(null, gyb.c6, false);
+            gyb.v0(null, gyb.Bi, false);
+            gyb.v0(null, gyb.xi, false);
+            gyb.v0(null, gyb.zi, false);
         }
         int i3 = v0;
         int i4 = v02;
-        ckd ckdVar = new ckd(context, aybVar);
-        Object obj = ckdVar.a;
+        ekd ekdVar = new ekd(context, cybVar);
+        Object obj = ekdVar.a;
         ((vy0) obj).u0 = false;
         long currentTimeMillis = System.currentTimeMillis();
         Calendar calendar = Calendar.getInstance();
         calendar.setTimeInMillis(currentTimeMillis);
         int i5 = calendar.get(1);
-        py7 py7Var = new py7(context, aybVar);
-        py7Var.setTextColor(i3);
-        py7Var.setTextOffset(bm.M(10.0f));
-        py7Var.setItemCount(5);
-        py7Var.setMinValue(1);
-        py7Var.setMaxValue(31);
-        py7Var.setWrapSelectorWheel(false);
-        py7Var.setFormatter(new vg((byte) 14));
-        py7 py7Var2 = new py7(context, aybVar);
-        py7Var2.setTextColor(i3);
-        py7Var2.setTextOffset(-bm.M(10.0f));
-        py7Var2.setItemCount(5);
-        py7Var2.setMinValue(0);
-        py7Var2.setMaxValue(239);
-        py7Var2.setValue(120);
-        py7Var2.setWrapSelectorWheel(false);
-        py7Var2.setFormatter(new qh(calendar, i5, (byte) 0));
-        py7 py7Var3 = new py7(context, aybVar);
-        py7Var3.setContentDescriptionCallback(new vb((byte) 1));
-        py7Var3.setWrapSelectorWheel(true);
-        py7Var3.setAllItemsCount(24);
-        py7Var3.setItemCount(5);
-        py7Var3.setTextColor(i3);
-        py7Var3.setTextOffset(bm.M(10.0f));
-        py7Var3.setMinValue(0);
-        py7Var3.setMaxValue(23);
-        py7Var3.setFormatter(new vg((byte) 15));
-        py7 py7Var4 = new py7(context, aybVar);
-        py7Var4.setContentDescriptionCallback(new vb((byte) 2));
-        py7Var4.setWrapSelectorWheel(true);
-        py7Var4.setAllItemsCount(60);
-        py7Var4.setItemCount(5);
-        py7Var4.setTextColor(i3);
-        py7Var4.setTextOffset(-bm.M(10.0f));
-        py7Var4.setMinValue(0);
-        py7Var4.setMaxValue(59);
-        py7Var4.setValue(0);
-        py7Var4.setFormatter(new vg((byte) 16));
+        ry7 ry7Var = new ry7(context, cybVar);
+        ry7Var.setTextColor(i3);
+        ry7Var.setTextOffset(bm.M(10.0f));
+        ry7Var.setItemCount(5);
+        ry7Var.setMinValue(1);
+        ry7Var.setMaxValue(31);
+        ry7Var.setWrapSelectorWheel(false);
+        ry7Var.setFormatter(new vg((byte) 14));
+        ry7 ry7Var2 = new ry7(context, cybVar);
+        ry7Var2.setTextColor(i3);
+        ry7Var2.setTextOffset(-bm.M(10.0f));
+        ry7Var2.setItemCount(5);
+        ry7Var2.setMinValue(0);
+        ry7Var2.setMaxValue(239);
+        ry7Var2.setValue(120);
+        ry7Var2.setWrapSelectorWheel(false);
+        ry7Var2.setFormatter(new qh(calendar, i5, (byte) 0));
+        ry7 ry7Var3 = new ry7(context, cybVar);
+        ry7Var3.setContentDescriptionCallback(new vb((byte) 1));
+        ry7Var3.setWrapSelectorWheel(true);
+        ry7Var3.setAllItemsCount(24);
+        ry7Var3.setItemCount(5);
+        ry7Var3.setTextColor(i3);
+        ry7Var3.setTextOffset(bm.M(10.0f));
+        ry7Var3.setMinValue(0);
+        ry7Var3.setMaxValue(23);
+        ry7Var3.setFormatter(new vg((byte) 15));
+        ry7 ry7Var4 = new ry7(context, cybVar);
+        ry7Var4.setContentDescriptionCallback(new vb((byte) 2));
+        ry7Var4.setWrapSelectorWheel(true);
+        ry7Var4.setAllItemsCount(60);
+        ry7Var4.setItemCount(5);
+        ry7Var4.setTextColor(i3);
+        ry7Var4.setTextOffset(-bm.M(10.0f));
+        ry7Var4.setMinValue(0);
+        ry7Var4.setMaxValue(59);
+        ry7Var4.setValue(0);
+        ry7Var4.setFormatter(new vg((byte) 16));
         calendar.setTimeInMillis(currentTimeMillis);
-        py7Var4.setValue(calendar.get(12));
-        py7Var3.setValue(calendar.get(11));
-        py7Var.setValue(calendar.get(5));
-        py7Var2.setValue(calendar.get(2) + 120);
-        vub vubVar = new vub(ii6.a0(null, null, 2131742240, "", "").trim(), 16.0f, null);
-        vubVar.o(bm.M(100.0f));
+        ry7Var4.setValue(calendar.get(12));
+        ry7Var3.setValue(calendar.get(11));
+        ry7Var.setValue(calendar.get(5));
+        ry7Var2.setValue(calendar.get(2) + 120);
+        xub xubVar = new xub(ki6.a0(null, null, 2131742240, "", "").trim(), 16.0f, null);
+        xubVar.o(bm.M(100.0f));
         Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        vubVar.a();
-        vubVar.l(1);
-        vubVar.m(i3);
-        vub vubVar2 = new vub(":", 18.0f, null);
-        vubVar2.o(bm.M(100.0f));
-        vubVar2.a();
-        vubVar2.l(1);
-        vubVar2.a.setColor(i3);
+        xubVar.a();
+        xubVar.l(1);
+        xubVar.m(i3);
+        xub xubVar2 = new xub(":", 18.0f, null);
+        xubVar2.o(bm.M(100.0f));
+        xubVar2.a();
+        xubVar2.l(1);
+        xubVar2.a.setColor(i3);
         FrameLayout frameLayout = new FrameLayout(context);
-        ej ejVar = new ej(context, py7Var2, py7Var, py7Var3, py7Var4);
+        ej ejVar = new ej(context, ry7Var2, ry7Var, ry7Var3, ry7Var4);
         ejVar.setOrientation(1);
-        frameLayout.addView(ejVar, j3f.c(-1.0f, -1));
+        frameLayout.addView(ejVar, l3f.c(-1.0f, -1));
         FrameLayout frameLayout2 = new FrameLayout(context);
-        ejVar.addView(frameLayout2, j3f.t(-1, -2, 51, 22, 0, 0, 4));
+        ejVar.addView(frameLayout2, l3f.t(-1, -2, 51, 22, 0, 0, 4));
         TextView textView = new TextView(context);
-        textView.setText(ii6.M0(2131745978, null));
+        textView.setText(ki6.M0(2131745978, null));
         textView.setTextColor(i3);
         zu2.r(textView, 1, 20.0f);
-        frameLayout2.addView(textView, j3f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
+        frameLayout2.addView(textView, l3f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
         textView.setOnTouchListener(new s8((byte) 11));
-        h7 h7Var = new h7(context, vubVar2, py7Var4);
+        h7 h7Var = new h7(context, xubVar2, ry7Var4);
         h7Var.setOrientation(0);
         h7Var.setWeightSum(1.0f);
-        ejVar.addView(h7Var, j3f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
-        o61 o61Var = new o61(aybVar, context, true);
-        rh rhVar = new rh(o61Var, py7Var, py7Var2, py7Var3, py7Var4);
-        h7Var.addView(py7Var, j3f.l(0.2f, 0, 270));
-        h7Var.addView(py7Var2, j3f.l(0.4f, 0, 270));
-        h7Var.addView(py7Var3, j3f.l(0.2f, 0, 270));
-        h7Var.addView(py7Var4, j3f.l(0.2f, 0, 270));
-        py7Var.setOnValueChangedListener(rhVar);
-        py7Var2.setOnValueChangedListener(rhVar);
-        py7Var3.setOnValueChangedListener(rhVar);
-        py7Var4.setOnValueChangedListener(rhVar);
+        ejVar.addView(h7Var, l3f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
+        o61 o61Var = new o61(cybVar, context, true);
+        rh rhVar = new rh(o61Var, ry7Var, ry7Var2, ry7Var3, ry7Var4);
+        h7Var.addView(ry7Var, l3f.l(0.2f, 0, 270));
+        h7Var.addView(ry7Var2, l3f.l(0.4f, 0, 270));
+        h7Var.addView(ry7Var3, l3f.l(0.2f, 0, 270));
+        h7Var.addView(ry7Var4, l3f.l(0.2f, 0, 270));
+        ry7Var.setOnValueChangedListener(rhVar);
+        ry7Var2.setOnValueChangedListener(rhVar);
+        ry7Var3.setOnValueChangedListener(rhVar);
+        ry7Var4.setOnValueChangedListener(rhVar);
         boolean[] zArr = {true};
         o61Var.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
         o61Var.f();
-        ejVar.addView(o61Var, j3f.t(-1, 48, 83, 16, 15, 16, 16));
-        o61Var.setOnClickListener(new sh(zArr, py7Var, py7Var2, py7Var3, py7Var4, xu3Var, new int[1], ckdVar));
+        ejVar.addView(o61Var, l3f.t(-1, 48, 83, 16, 15, 16, 16));
+        o61Var.setOnClickListener(new sh(zArr, ry7Var, ry7Var2, ry7Var3, ry7Var4, xu3Var, new int[1], ekdVar));
         vy0 vy0Var = (vy0) obj;
         vy0Var.N = frameLayout;
         vy0Var.show();
         vy0Var.setOnDismissListener(new h5(vcVar, zArr, (byte) 4));
         vy0Var.o0(i4);
         vy0Var.H(i4);
-        dk.c(o61Var, py7Var, py7Var2, py7Var3, py7Var4);
+        dk.c(o61Var, ry7Var, ry7Var2, ry7Var3, ry7Var4);
     }
 
     public final void E(i92 i92Var) {
@@ -256,12 +256,12 @@ public class yw3 extends EditTextBoldCursor implements iq4 {
             i = getSelectionStart();
             selectionEnd = getSelectionEnd();
         }
-        J(ii6.M0(2131751703, null), ii6.M0(2131743475, null), "http://", true, this.d2, new n01(this, i, selectionEnd, i92Var));
+        J(ki6.M0(2131751703, null), ki6.M0(2131743475, null), "http://", true, this.d2, new n01(this, i, selectionEnd, i92Var));
     }
 
     public final boolean I(int i) {
         int selectionEnd;
-        ayb aybVar;
+        cyb cybVar;
         int selectionEnd2;
         if (i == 2131296505) {
             B(null);
@@ -269,17 +269,17 @@ public class yw3 extends EditTextBoldCursor implements iq4 {
         } else if (i == 2131296493) {
             ?? obj = new Object();
             obj.a |= 1;
-            B(new ywb(obj, 0));
+            B(new axb(obj, 0));
             return true;
         } else if (i == 2131296499) {
             ?? obj2 = new Object();
             obj2.a |= 2;
-            B(new ywb(obj2, 0));
+            B(new axb(obj2, 0));
             return true;
         } else if (i == 2131296501) {
             ?? obj3 = new Object();
             obj3.a |= 4;
-            B(new ywb(obj3, 0));
+            B(new axb(obj3, 0));
             return true;
         } else if (i == 2131296500) {
             E(null);
@@ -287,17 +287,17 @@ public class yw3 extends EditTextBoldCursor implements iq4 {
         } else if (i == 2131296511) {
             ?? obj4 = new Object();
             obj4.a |= 8;
-            B(new ywb(obj4, 0));
+            B(new axb(obj4, 0));
             return true;
         } else if (i == 2131296514) {
             ?? obj5 = new Object();
             obj5.a |= 16;
-            B(new ywb(obj5, 0));
+            B(new axb(obj5, 0));
             return true;
         } else if (i == 2131296510) {
             ?? obj6 = new Object();
             obj6.a |= 256;
-            B(new ywb(obj6, 0));
+            B(new axb(obj6, 0));
             h();
             return true;
         } else if (i == 2131296504) {
@@ -309,7 +309,7 @@ public class yw3 extends EditTextBoldCursor implements iq4 {
                 i2 = getSelectionStart();
                 selectionEnd2 = getSelectionEnd();
             }
-            int e = ua9.e(getText(), i2, selectionEnd2, false);
+            int e = wa9.e(getText(), i2, selectionEnd2, false);
             if (e >= 0) {
                 setSelection(e);
                 float textSize = getTextSize();
@@ -337,12 +337,12 @@ public class yw3 extends EditTextBoldCursor implements iq4 {
             e S = LaunchActivity.S();
             Context context = getContext();
             if (S != null) {
-                aybVar = S.getResourceProvider();
+                cybVar = S.getResourceProvider();
             } else {
-                aybVar = null;
+                cybVar = null;
             }
-            ?? wz0Var = new wz0(context, null, false, false, 2, aybVar);
-            ayb aybVar2 = aybVar;
+            ?? wz0Var = new wz0(context, null, false, false, 2, cybVar);
+            cyb cybVar2 = cybVar;
             wz0Var.X1 = 1;
             wz0Var.Y1 = new String[]{"formal", "neutral", "casual"};
             wz0Var.Z1 = new String[]{"Formal", "Neutral", "Casual"};
@@ -352,54 +352,54 @@ public class yw3 extends EditTextBoldCursor implements iq4 {
             wz0Var.O1 = imageView;
             imageView.setScaleType(ImageView.ScaleType.CENTER);
             imageView.setImageResource(2131231275);
-            int i4 = eyb.A6;
-            gzb.s(imageView, i4, aybVar2, PorterDuff.Mode.SRC_ATOP);
-            xv9 c0 = eyb.c0(eyb.p1(0.1f, eyb.u0(i4, wz0Var.H0)), 1, -1);
-            czb K = gzb.K(0.1f, i4);
+            int i4 = gyb.A6;
+            izb.s(imageView, i4, cybVar2, PorterDuff.Mode.SRC_ATOP);
+            zv9 c0 = gyb.c0(gyb.p1(0.1f, gyb.u0(i4, wz0Var.H0)), 1, -1);
+            ezb K = izb.K(0.1f, i4);
             imageView.setBackground(c0);
-            gzb.j(imageView, c0, null, K, aybVar2);
-            wz0Var.k1.addView(imageView, j3f.d(54, 54.0f, 85, 0.0f, 0.0f, 8.0f, 0.0f));
-            t9f.b(imageView, 0.1f, 1.5f);
-            imageView.setOnClickListener(new bec(wz0Var, (byte) 2));
-            String C0 = zdc.C0();
+            izb.j(imageView, c0, null, K, cybVar2);
+            wz0Var.k1.addView(imageView, l3f.d(54, 54.0f, 85, 0.0f, 0.0f, 8.0f, 0.0f));
+            v9f.b(imageView, 0.1f, 1.5f);
+            imageView.setOnClickListener(new dec(wz0Var, (byte) 2));
+            String C0 = bec.C0();
             wz0Var.W1 = C0;
             if (C0 == null) {
-                wz0Var.W1 = jfc.j();
+                wz0Var.W1 = lfc.j();
             }
             wz0Var.B1 = false;
             wz0Var.A1 = bm.M(12.0f);
-            int i5 = eyb.U6;
-            wz0Var.o0(eyb.u0(i5, wz0Var.H0));
+            int i5 = gyb.U6;
+            wz0Var.o0(gyb.u0(i5, wz0Var.H0));
             FrameLayout frameLayout = new FrameLayout(context);
             wz0Var.P1 = frameLayout;
-            frameLayout.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{eyb.p1(0.0f, eyb.u0(i5, wz0Var.H0)), eyb.u0(i5, wz0Var.H0), eyb.u0(i5, wz0Var.H0)}));
-            o61 o61Var = new o61(aybVar2, context, true);
+            frameLayout.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{gyb.p1(0.0f, gyb.u0(i5, wz0Var.H0)), gyb.u0(i5, wz0Var.H0), gyb.u0(i5, wz0Var.H0)}));
+            o61 o61Var = new o61(cybVar2, context, true);
             o61Var.setRoundRadius(24);
             wz0Var.Q1 = o61Var;
-            o61Var.setText(ii6.M0(2131747473, null));
-            FrameLayout.LayoutParams d = j3f.d(-1, 48.0f, 119, 12.0f, 6.0f, 12.0f, 12.0f);
+            o61Var.setText(ki6.M0(2131747473, null));
+            FrameLayout.LayoutParams d = l3f.d(-1, 48.0f, 119, 12.0f, 6.0f, 12.0f, 12.0f);
             int i6 = d.leftMargin;
             int i7 = wz0Var.s0;
             d.leftMargin = i6 + i7;
             d.rightMargin += i7;
             frameLayout.addView(o61Var, d);
-            wz0Var.b.addView(frameLayout, j3f.e(-1, -2, 80));
+            wz0Var.b.addView(frameLayout, l3f.e(-1, -2, 80));
             int i8 = wz0Var.s0;
             int M = bm.M(66.0f);
-            eg9 eg9Var = wz0Var.j1;
-            eg9Var.setPadding(i8, 0, i8, M);
-            eg9Var.setClipToPadding(false);
-            eg9Var.y1();
-            eg9Var.setOnItemClickListener(new l0(wz0Var, aybVar2, (byte) 23));
+            gg9 gg9Var = wz0Var.j1;
+            gg9Var.setPadding(i8, 0, i8, M);
+            gg9Var.setClipToPadding(false);
+            gg9Var.y1();
+            gg9Var.setOnItemClickListener(new l0(wz0Var, cybVar2, (byte) 23));
             ve3 ve3Var = new ve3();
             ve3Var.m = false;
             ve3Var.C = false;
             ve3Var.o(f73.h);
             ve3Var.n(350L);
-            eg9Var.setItemAnimator(ve3Var);
+            gg9Var.setItemAnimator(ve3Var);
             wz0Var.a2.O(false);
             wz0Var.R1 = subSequence;
-            c3f.b(subSequence.toString(), new f3c(wz0Var, (byte) 3), new trb((byte) 28), false);
+            e3f.b(subSequence.toString(), new h3c(wz0Var, (byte) 3), new vrb((byte) 28), false);
             wz0Var.U1 = new tw3(this, i3, selectionEnd);
             wz0Var.show();
             setSelection(i3, selectionEnd);
@@ -412,11 +412,11 @@ public class yw3 extends EditTextBoldCursor implements iq4 {
         String str4;
         int i;
         CharSequence charSequence;
-        ayb aybVar = this.a2;
+        cyb cybVar = this.a2;
         if (z2) {
-            alertDialog$Builder = new AlertDialog$Builder(0, aybVar, getContext());
+            alertDialog$Builder = new AlertDialog$Builder(0, cybVar, getContext());
         } else {
-            alertDialog$Builder = new AlertDialog$Builder(0, aybVar, getContext());
+            alertDialog$Builder = new AlertDialog$Builder(0, cybVar, getContext());
         }
         AlertDialog$Builder alertDialog$Builder2 = alertDialog$Builder;
         de deVar = alertDialog$Builder2.a;
@@ -430,48 +430,48 @@ public class yw3 extends EditTextBoldCursor implements iq4 {
         }
         gu0Var.setTextSize(1, 18.0f);
         gu0Var.setText(str4);
-        gzb.X(gu0Var, eyb.d5, aybVar);
+        izb.X(gu0Var, gyb.d5, cybVar);
         gu0Var.setHintText(str2);
-        gzb.l(gu0Var, 35, eyb.F6, aybVar);
+        izb.l(gu0Var, 35, gyb.F6, cybVar);
         gu0Var.setSingleLine(true);
         gu0Var.setFocusable(true);
         gu0Var.setTransformHintToHeader(true);
-        gzb.F(gu0Var, eyb.e6, eyb.f6, eyb.j7, aybVar);
+        izb.F(gu0Var, gyb.e6, gyb.f6, gyb.j7, cybVar);
         gu0Var.setImeOptions(6);
         gu0Var.setBackgroundDrawable(null);
         gu0Var.requestFocus();
         gu0Var.setPadding(0, 0, 0, 0);
-        gzb.C(gu0Var, eyb.fg, aybVar);
-        gzb.l(gu0Var, 36, eyb.gg, aybVar);
-        frameLayout.addView(gu0Var, j3f.e(-1, -1, 119));
+        izb.C(gu0Var, gyb.fg, cybVar);
+        izb.l(gu0Var, 36, gyb.gg, cybVar);
+        frameLayout.addView(gu0Var, l3f.e(-1, -1, 119));
         TextView textView = new TextView(getContext());
         textView.setTextSize(1, 12.0f);
         textView.setTypeface(bm.o());
-        textView.setText(ii6.M0(2131747077, null));
+        textView.setText(ki6.M0(2131747077, null));
         textView.setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
         textView.setGravity(17);
-        int i2 = eyb.i6;
-        int u0 = eyb.u0(i2, aybVar);
-        gzb.X(textView, i2, aybVar);
+        int i2 = gyb.i6;
+        int u0 = gyb.u0(i2, cybVar);
+        izb.X(textView, i2, cybVar);
         int M = bm.M(6.0f);
-        int p1 = eyb.p1(0.12f, u0);
-        int p12 = eyb.p1(0.15f, u0);
-        xv9 g0 = eyb.g0(M, M, M, M, p1, p12, p12);
-        czb K = gzb.K(0.12f, i2);
-        czb K2 = gzb.K(0.15f, i2);
+        int p1 = gyb.p1(0.12f, u0);
+        int p12 = gyb.p1(0.15f, u0);
+        zv9 g0 = gyb.g0(M, M, M, M, p1, p12, p12);
+        ezb K = izb.K(0.12f, i2);
+        ezb K2 = izb.K(0.15f, i2);
         textView.setBackground(g0);
-        gzb.j(textView, g0, K, K2, aybVar);
-        t9f.b(textView, 0.1f, 1.5f);
-        frameLayout.addView(textView, j3f.d(-2, 26.0f, 21, 0.0f, 0.0f, 24.0f, 3.0f));
+        izb.j(textView, g0, K, K2, cybVar);
+        v9f.b(textView, 0.1f, 1.5f);
+        frameLayout.addView(textView, l3f.d(-2, 26.0f, 21, 0.0f, 0.0f, 24.0f, 3.0f));
         if (z) {
             i = 0;
         } else {
             i = 8;
         }
         textView.setVisibility(i);
-        jh7 jh7Var = new jh7(this, z, gu0Var, str4, textView, (byte) 10);
-        textView.setOnClickListener(new c0(this, gu0Var, jh7Var, (byte) 27));
-        gu0Var.addTextChangedListener(new d7(jh7Var, (byte) 18));
+        lh7 lh7Var = new lh7(this, z, gu0Var, str4, textView, (byte) 10);
+        textView.setOnClickListener(new c0(this, gu0Var, lh7Var, (byte) 27));
+        gu0Var.addTextChangedListener(new d7(lh7Var, (byte) 18));
         ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService("clipboard");
         if (z && TextUtils.equals(str4, "http://") && clipboardManager != null && clipboardManager.hasPrimaryClip()) {
             try {
@@ -485,10 +485,10 @@ public class yw3 extends EditTextBoldCursor implements iq4 {
                 gu0Var.setSelection(0, gu0Var.getText().length());
             }
         }
-        jh7Var.run();
+        lh7Var.run();
         alertDialog$Builder2.n(frameLayout);
-        alertDialog$Builder2.j(ii6.M0(2131747473, null), new l92(xw3Var, gu0Var, (byte) 28));
-        alertDialog$Builder2.g(ii6.M0(2131752564, null), null);
+        alertDialog$Builder2.j(ki6.M0(2131747473, null), new l92(xw3Var, gu0Var, (byte) 28));
+        alertDialog$Builder2.g(ki6.M0(2131752564, null), null);
         if (z2) {
             this.c2 = deVar;
             deVar.setOnDismissListener(new o1(this, (byte) 19));
@@ -543,14 +543,13 @@ public class yw3 extends EditTextBoldCursor implements iq4 {
         gu0Var.setSelection(0, gu0Var.getText().length());
     }
 
-    @Override
     public void a(int i, int i2, int i3) {
         int min;
         Editable text = getText();
         if (text != null && i2 >= 0 && i3 >= 0 && i2 < i3 && i2 < (min = Math.min(i3, text.length()))) {
             ?? obj = new Object();
             obj.a = i;
-            qy6.f(new ywb(obj, 0), i2, min, text, true);
+            sy6.f(new axb(obj, 0), i2, min, text, true);
             if ((i & 256) != 0) {
                 h();
             }
@@ -561,9 +560,8 @@ public class yw3 extends EditTextBoldCursor implements iq4 {
         }
     }
 
-    @Override
     public void b(int i, int i2, int i3) {
-        ywb[] ywbVarArr;
+        axb[] axbVarArr;
         Editable text = getText();
         if (text != null && i2 >= 0 && i3 >= 0 && i2 < i3) {
             int min = Math.min(i3, text.length());
@@ -571,26 +569,26 @@ public class yw3 extends EditTextBoldCursor implements iq4 {
             if (i4 != 0) {
                 i |= 512;
             }
-            for (ywb ywbVar : (ywb[]) text.getSpans(i2, min, ywb.class)) {
-                xwb xwbVar = ywbVar.b;
-                int i5 = xwbVar.a;
+            for (axb axbVar : (axb[]) text.getSpans(i2, min, axb.class)) {
+                zwb zwbVar = axbVar.b;
+                int i5 = zwbVar.a;
                 if ((i5 & i) != 0) {
-                    int spanStart = text.getSpanStart(ywbVar);
-                    int spanEnd = text.getSpanEnd(ywbVar);
-                    text.removeSpan(ywbVar);
+                    int spanStart = text.getSpanStart(axbVar);
+                    int spanEnd = text.getSpanEnd(axbVar);
+                    text.removeSpan(axbVar);
                     if (spanStart < i2) {
-                        text.setSpan(new ywb(new xwb(xwbVar), 0), spanStart, i2, 33);
+                        text.setSpan(new axb(new zwb(zwbVar), 0), spanStart, i2, 33);
                     }
                     if (spanEnd > min) {
-                        text.setSpan(new ywb(new xwb(xwbVar), 0), min, spanEnd, 33);
+                        text.setSpan(new axb(new zwb(zwbVar), 0), min, spanEnd, 33);
                     }
                     int max = Math.max(spanStart, i2);
                     int min2 = Math.min(spanEnd, min);
                     int i6 = i5 & (~i);
                     if (i6 != 0 && max < min2) {
-                        xwb xwbVar2 = new xwb(xwbVar);
-                        xwbVar2.a = i6;
-                        text.setSpan(new ywb(xwbVar2, 0), max, min2, 33);
+                        zwb zwbVar2 = new zwb(zwbVar);
+                        zwbVar2.a = i6;
+                        text.setSpan(new axb(zwbVar2, 0), max, min2, 33);
                     }
                 }
             }
@@ -604,14 +602,13 @@ public class yw3 extends EditTextBoldCursor implements iq4 {
         }
     }
 
-    @Override
     public int c(int i, int i2) {
         Editable text = getText();
         if (text != null) {
             int max = Math.max(0, i);
             int min = Math.min(i2, text.length());
             if (max >= 0 && min >= 0 && max < min) {
-                ywb[] ywbVarArr = (ywb[]) text.getSpans(max, min, ywb.class);
+                axb[] axbVarArr = (axb[]) text.getSpans(max, min, axb.class);
                 int i3 = 0;
                 for (int i4 = 0; i4 < 8; i4++) {
                     int i5 = e2[i4];
@@ -619,15 +616,15 @@ public class yw3 extends EditTextBoldCursor implements iq4 {
                     boolean z = true;
                     while (z && i6 < min) {
                         z = false;
-                        for (int i7 = 0; i7 < ywbVarArr.length; i7++) {
-                            ywb ywbVar = ywbVarArr[i7];
-                            int i8 = ywbVar.b.a;
+                        for (int i7 = 0; i7 < axbVarArr.length; i7++) {
+                            axb axbVar = axbVarArr[i7];
+                            int i8 = axbVar.b.a;
                             if ((i8 & 512) != 0) {
                                 i8 |= 256;
                             }
                             if ((i8 & i5) != 0) {
-                                int spanStart = text.getSpanStart(ywbVar);
-                                int spanEnd = text.getSpanEnd(ywbVarArr[i7]);
+                                int spanStart = text.getSpanStart(axbVar);
+                                int spanEnd = text.getSpanEnd(axbVarArr[i7]);
                                 if (spanStart <= i6 && spanEnd > i6) {
                                     z = true;
                                     i6 = spanEnd;
@@ -658,7 +655,7 @@ public class yw3 extends EditTextBoldCursor implements iq4 {
         Canvas canvas2;
         Layout layout;
         if (this.E == this.b2) {
-            int u0 = eyb.u0(eyb.Dd, this.a2);
+            int u0 = gyb.u0(gyb.Dd, this.a2);
             this.b2 = u0;
             this.E = u0;
         }
@@ -710,15 +707,15 @@ public class yw3 extends EditTextBoldCursor implements iq4 {
             i++;
         }
         if (hasSelection()) {
-            v4Var.b(new s4(2131296510, ii6.M0(2131744822, null)));
-            v4Var.b(new s4(2131296493, ii6.M0(2131753658, null)));
-            v4Var.b(new s4(2131296499, ii6.M0(2131748808, null)));
-            v4Var.b(new s4(2131296501, ii6.M0(2131748061, null)));
-            v4Var.b(new s4(2131296511, ii6.M0(2131743993, null)));
-            v4Var.b(new s4(2131296514, ii6.M0(2131743447, null)));
-            v4Var.b(new s4(2131296500, ii6.M0(2131751703, null)));
-            v4Var.b(new s4(2131296505, ii6.M0(2131745979, null)));
-            v4Var.b(new s4(2131296495, ii6.M0(2131750544, null)));
+            v4Var.b(new s4(2131296510, ki6.M0(2131744822, null)));
+            v4Var.b(new s4(2131296493, ki6.M0(2131753658, null)));
+            v4Var.b(new s4(2131296499, ki6.M0(2131748808, null)));
+            v4Var.b(new s4(2131296501, ki6.M0(2131748061, null)));
+            v4Var.b(new s4(2131296511, ki6.M0(2131743993, null)));
+            v4Var.b(new s4(2131296514, ki6.M0(2131743447, null)));
+            v4Var.b(new s4(2131296500, ki6.M0(2131751703, null)));
+            v4Var.b(new s4(2131296505, ki6.M0(2131745979, null)));
+            v4Var.b(new s4(2131296495, ki6.M0(2131750544, null)));
         }
     }
 
@@ -785,15 +782,15 @@ public class yw3 extends EditTextBoldCursor implements iq4 {
                     }
                     int max = Math.max(0, getSelectionStart());
                     int min = Math.min(getText().length(), getSelectionEnd());
-                    ta9[] ta9VarArr = (ta9[]) getText().getSpans(max, min, ta9.class);
-                    if (ta9VarArr != null && ta9VarArr.length > 0) {
-                        ta9[] ta9VarArr2 = (ta9[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), ta9.class);
-                        for (int i2 = 0; i2 < ta9VarArr2.length; i2++) {
-                            spannableStringBuilder.removeSpan(ta9VarArr2[i2]);
-                            spannableStringBuilder.removeSpan(ta9VarArr2[i2].a);
+                    va9[] va9VarArr = (va9[]) getText().getSpans(max, min, va9.class);
+                    if (va9VarArr != null && va9VarArr.length > 0) {
+                        va9[] va9VarArr2 = (va9[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), va9.class);
+                        for (int i2 = 0; i2 < va9VarArr2.length; i2++) {
+                            spannableStringBuilder.removeSpan(va9VarArr2[i2]);
+                            spannableStringBuilder.removeSpan(va9VarArr2[i2].a);
                         }
                     } else {
-                        ua9.c(spannableStringBuilder);
+                        wa9.c(spannableStringBuilder);
                     }
                     setText(getText().replace(max, min, spannableStringBuilder));
                     setSelection(spannableStringBuilder.length() + max, max + spannableStringBuilder.length());
@@ -883,7 +880,7 @@ public class yw3 extends EditTextBoldCursor implements iq4 {
     }
 
     public void setRightText(CharSequence charSequence) {
-        this.P1 = new vub(charSequence, 16.0f, getTypeface());
+        this.P1 = new xub(charSequence, 16.0f, getTypeface());
     }
 
     @Override

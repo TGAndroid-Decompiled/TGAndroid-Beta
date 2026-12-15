@@ -1,27 +1,33 @@
 package defpackage;
-public final class eja {
-    public static final double f = Math.random();
-    public static final int g = 0;
-    public final jm4 a;
-    public final sm4 b;
-    public final ika c;
-    public final x74 d;
-    public final d03 e;
+public final class eja extends fqb implements jw4 {
+    public zw5 a;
+    public gja b;
+    public dja c;
+    public jm4 d;
+    public aja e;
+    public kka f;
+    public byte h;
+    public final gja n;
+    public final aja r;
 
-    public eja(jm4 jm4Var, sm4 sm4Var, ika ikaVar, x74 x74Var, d03 d03Var) {
-        jm4Var.getClass();
-        sm4Var.getClass();
-        ikaVar.getClass();
-        x74Var.getClass();
-        d03Var.getClass();
-        this.a = jm4Var;
-        this.b = sm4Var;
-        this.c = ikaVar;
-        this.d = x74Var;
-        this.e = d03Var;
+    public eja(gja gjaVar, aja ajaVar, qz2 qz2Var) {
+        super(2, qz2Var);
+        this.n = gjaVar;
+        this.r = ajaVar;
     }
 
-    public final java.lang.Object a(defpackage.rz2 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eja.a(rz2):java.lang.Object");
+    @Override
+    public final qz2 create(Object obj, qz2 qz2Var) {
+        return new eja(this.n, this.r, qz2Var);
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        return ((eja) create((l03) obj, (qz2) obj2)).invokeSuspend(qjc.a);
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.eja.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

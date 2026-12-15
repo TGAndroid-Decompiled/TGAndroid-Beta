@@ -3,25 +3,25 @@ package defpackage;
 import j$.util.Objects;
 public final class ok {
     public final long a;
-    public final j2c b;
+    public final l2c b;
     public final int c;
-    public final a67 d;
+    public final c67 d;
     public final long e;
-    public final j2c f;
+    public final l2c f;
     public final int g;
-    public final a67 h;
+    public final c67 h;
     public final long i;
     public final long j;
 
-    public ok(long j, j2c j2cVar, int i, a67 a67Var, long j2, j2c j2cVar2, int i2, a67 a67Var2, long j3, long j4) {
+    public ok(long j, l2c l2cVar, int i, c67 c67Var, long j2, l2c l2cVar2, int i2, c67 c67Var2, long j3, long j4) {
         this.a = j;
-        this.b = j2cVar;
+        this.b = l2cVar;
         this.c = i;
-        this.d = a67Var;
+        this.d = c67Var;
         this.e = j2;
-        this.f = j2cVar2;
+        this.f = l2cVar2;
         this.g = i2;
-        this.h = a67Var2;
+        this.h = c67Var2;
         this.i = j3;
         this.j = j4;
     }

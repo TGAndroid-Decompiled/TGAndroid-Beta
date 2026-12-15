@@ -1,27 +1,50 @@
 package defpackage;
+public final class sjb extends ve3 {
+    public final xjb F;
 
-import android.animation.ValueAnimator;
-public final class sjb implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final tjb b;
-
-    public sjb(tjb tjbVar, byte b) {
-        this.a = b;
-        this.b = tjbVar;
+    public sjb(xjb xjbVar) {
+        this.F = xjbVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        tjb tjbVar = this.b;
-        switch (b) {
-            case 0:
-                tjbVar.b(valueAnimator);
-                return;
-            default:
-                tjbVar.getClass();
-                tjbVar.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-        }
+    public final void M() {
+        xjb xjbVar = this.F;
+        dkb dkbVar = xjbVar.a0;
+        int i = dkb.T1;
+        dkbVar.b.invalidate();
+        xjbVar.e.invalidate();
+    }
+
+    @Override
+    public final void O() {
+        xjb xjbVar = this.F;
+        dkb dkbVar = xjbVar.a0;
+        int i = dkb.T1;
+        dkbVar.b.invalidate();
+        xjbVar.e.invalidate();
+    }
+
+    @Override
+    public final void P(hh9 hh9Var) {
+        xjb xjbVar = this.F;
+        dkb dkbVar = xjbVar.a0;
+        int i = dkb.T1;
+        dkbVar.b.invalidate();
+        xjbVar.e.invalidate();
+        xjbVar.f.invalidate();
+    }
+
+    @Override
+    public final void Q() {
+        xjb xjbVar = this.F;
+        dkb dkbVar = xjbVar.a0;
+        int i = dkb.T1;
+        dkbVar.b.invalidate();
+        xjbVar.e.invalidate();
+    }
+
+    @Override
+    public final boolean t(hh9 hh9Var) {
+        return true;
     }
 }

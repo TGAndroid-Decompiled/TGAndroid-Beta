@@ -1,12 +1,16 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_account;
-public final class uua {
-    public final long a;
-    public final TL_account.inputSimBindDiagnosticEvent b;
+import android.telephony.SubscriptionManager;
+import org.telegram.messenger.Utilities;
+public final class uua extends SubscriptionManager.OnSubscriptionsChangedListener {
+    public boolean a;
 
-    public uua(long j, TL_account.inputSimBindDiagnosticEvent inputsimbinddiagnosticevent) {
-        this.a = j;
-        this.b = inputsimbinddiagnosticevent;
+    @Override
+    public final void onSubscriptionsChanged() {
+        if (this.a) {
+            this.a = false;
+        } else {
+            Utilities.d.b(new nn6((byte) 29));
+        }
     }
 }

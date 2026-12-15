@@ -1,29 +1,41 @@
 package defpackage;
-public final class vob {
-    public static final vob c = new vob(-9223372036854775807L, false);
-    public long a;
-    public boolean b;
 
-    public vob(long j, boolean z) {
-        this.a = j;
-        this.b = z;
+import java.util.List;
+public abstract class vob extends pc3 implements oob {
+    public oob a;
+    public long b;
+
+    @Override
+    public final int b(long j) {
+        oob oobVar = this.a;
+        oobVar.getClass();
+        return oobVar.b(j - this.b);
     }
 
-    public final void a(long j) {
-        this.a = qy6.r(this.a, j);
+    @Override
+    public final void clear() {
+        super.clear();
+        this.a = null;
     }
 
-    public final void b(boolean z) {
-        long j;
-        if (z) {
-            j = 1;
-        } else {
-            j = 0;
-        }
-        a(j);
+    @Override
+    public final long d(int i) {
+        oob oobVar = this.a;
+        oobVar.getClass();
+        return oobVar.d(i) + this.b;
     }
 
-    public final void c(float f) {
-        a(Float.floatToIntBits(f));
+    @Override
+    public final List g(long j) {
+        oob oobVar = this.a;
+        oobVar.getClass();
+        return oobVar.g(j - this.b);
+    }
+
+    @Override
+    public final int h() {
+        oob oobVar = this.a;
+        oobVar.getClass();
+        return oobVar.h();
     }
 }

@@ -1,9 +1,17 @@
 package defpackage;
+public final class ate implements iz7 {
+    public static final ate a = new Object();
 
-import android.content.Context;
-import java.io.File;
-public abstract class ate {
-    public static final File a(Context context, String str) {
-        return new File(context.getApplicationContext().getFilesDir(), "datastore/".concat(str));
+    static {
+        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

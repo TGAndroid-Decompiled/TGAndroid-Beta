@@ -1,169 +1,53 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Wallet.c;
-public final class nl9 extends FrameLayout implements ov7, zua {
-    public final int a;
-    public final LinearLayout b;
-    public final jo c;
-    public final jo d;
-    public final ip2[] e;
-    public final ip2[] f;
-    public SpannableString h;
-    public long n;
-    public long r;
-    public long s;
-    public boolean w;
+import org.telegram.tgnet.tl.TL_stars;
+public final class nl9 extends jic {
+    public static final int b = 0;
 
-    public nl9(int i, ayb aybVar, Context context) {
-        super(context);
-        this.e = new ip2[1];
-        this.f = new ip2[1];
-        this.n = -1L;
-        this.a = i;
-        int M = bm.M(6.0f);
-        setPadding(M, M, M, M);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.b = linearLayout;
-        linearLayout.setOrientation(1);
-        linearLayout.setGravity(21);
-        linearLayout.setPadding(bm.M(13.0f), 0, bm.M(14.0f), 0);
-        addView(linearLayout, j3f.c(-1.0f, -2));
-        jo a = a(context, aybVar);
-        this.c = a;
-        linearLayout.addView(a, j3f.r(-2, 18, 5));
-        jo a2 = a(context, aybVar);
-        this.d = a2;
-        linearLayout.addView(a2, j3f.r(-2, 18, 5));
-        b(false);
-    }
-
-    public static jo a(Context context, ayb aybVar) {
-        jo joVar = new jo(context, false, true, false);
-        joVar.n = true;
-        joVar.setOnWidthUpdatedListener(new zn(joVar, (byte) 1));
-        joVar.setTypeface(bm.o());
-        joVar.setTextSize(bm.M(14.0f));
-        joVar.setGravity(5);
-        gzb.U(joVar, eyb.A6, aybVar);
-        return joVar;
-    }
-
-    public final void b(boolean z) {
-        e7b e7bVar;
-        ik ikVar;
-        boolean z2;
-        boolean z3;
-        int i = this.a;
-        e7b v = e7b.v(i, false);
-        e7b v2 = e7b.v(i, true);
-        long j = v.m().amount;
-        ik p = v2.p();
-        long j2 = 0;
-        if (v75.c(i)) {
-            e7bVar = v2;
-            ikVar = ik.j(Math.max(0L, c.D(i).A()) + p.b, jk.b);
-        } else {
-            e7bVar = v2;
-            ikVar = p;
-        }
-        boolean z4 = v.e;
-        jo joVar = this.d;
-        jo joVar2 = this.c;
-        if (z4 && e7bVar.e) {
-            this.r = Math.max(0L, p.b);
-            if (v75.c(i)) {
-                j2 = Math.max(0L, c.D(i).A());
-            }
-            this.s = j2;
-            joVar2.c(k9b.c1(false, "⭐️".concat(ii6.E(j, ' ')), 0.7f, this.e), z, true);
-            if (ikVar.l()) {
-                joVar.setVisibility(8);
-            } else {
-                joVar.setVisibility(0);
-                String concat = "⭐️".concat(ikVar.o(2).d());
-                ip2[] ip2VarArr = this.f;
-                joVar.c(k9b.c1(true, concat, 0.7f, ip2VarArr), z, true);
-                ip2 ip2Var = ip2VarArr[0];
-                if (ip2Var != null) {
-                    ip2Var.a(eyb.Rl);
-                }
-            }
-            this.n = j;
-            return;
-        }
-        if (this.h == null) {
-            SpannableString spannableString = new SpannableString("x");
-            this.h = spannableString;
-            z2 = false;
-            z3 = true;
-            spannableString.setSpan(new rh6(bm.M(48.0f), joVar2), 0, 1, 33);
-        } else {
-            z2 = false;
-            z3 = true;
-        }
-        joVar2.c(this.h, z2, z3);
-        joVar.setVisibility(8);
-        this.n = -1L;
-        this.s = 0L;
-        this.r = 0L;
+    static {
+        jic.h(new jic());
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != sv7.B3 && i != sv7.e4) {
-            return;
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
+        ol9 ol9Var = (ol9) view;
+        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) kicVar.H;
+        int i = kicVar.A;
+        String str = (String) kicVar.m;
+        boolean z2 = kicVar.e;
+        ol9Var.getClass();
+        ShapeDrawable H = gyb.H(bm.M(20.0f), stargiftattributebackdrop.center_color | (-16777216));
+        SpannableStringBuilder spannableStringBuilder = stargiftattributebackdrop.name;
+        if (!TextUtils.isEmpty(str)) {
+            spannableStringBuilder = bm.x1(spannableStringBuilder, str, ol9Var.P);
         }
-        b(true);
-    }
-
-    public View getContent() {
-        return this.b;
+        if (i > 0) {
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
+            spannableStringBuilder2.append((CharSequence) "  ");
+            int length = spannableStringBuilder2.length();
+            spannableStringBuilder2.append((CharSequence) Integer.toString(i));
+            spannableStringBuilder2.setSpan(new hic(bm.o()), length, spannableStringBuilder2.length(), 33);
+            spannableStringBuilder = spannableStringBuilder2;
+        }
+        ol9Var.k(spannableStringBuilder, 0, H);
+        ol9Var.setChecked(z2);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        b(false);
-        int i = this.a;
-        sv7.f(i).a(this, sv7.B3);
-        sv7.f(i).a(this, sv7.e4);
-        if (v75.c(i) && c.D(i).y() == null) {
-            c.D(i).M();
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = this.a;
-        sv7.f(i).n(this, sv7.B3);
-        sv7.f(i).n(this, sv7.e4);
-    }
-
-    public void setSearchCloseMorph(float f) {
-        boolean z;
-        this.b.setAlpha(1.0f - Utilities.l(2.0f * f));
-        int i = 0;
-        if (f > 0.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (this.w != z && getBackground() != null) {
-            this.w = z;
-            Drawable background = getBackground();
-            if (!z) {
-                i = 255;
-            }
-            background.setAlpha(i);
-            invalidate();
-        }
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        c8 c8Var = new c8(0, cybVar, context, false, false);
+        c8Var.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
+        c8Var.c(gyb.y8, gyb.z8);
+        c8Var.h(-1, PorterDuff.Mode.MULTIPLY);
+        c8Var.c.setTranslationX(bm.M(2.0f));
+        c8Var.a(2);
+        c8Var.setBackground(null);
+        return c8Var;
     }
 }

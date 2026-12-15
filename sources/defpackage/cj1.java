@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class cj1 implements zmc {
+public final class cj1 implements cnc {
     public final byte a;
     public final gj1 b;
 
@@ -19,20 +19,20 @@ public final class cj1 implements zmc {
         View view = (View) obj;
         switch (b) {
             case 0:
-                if (view instanceof j1c) {
-                    view.setBackgroundColor(eyb.u0(eyb.c5, gj1Var.b));
+                if (view instanceof l1c) {
+                    view.setBackgroundColor(gyb.u0(gyb.c5, gj1Var.b));
                     return;
                 }
                 return;
             default:
-                if (view instanceof j1c) {
-                    j1c j1cVar = (j1c) view;
-                    if (j1cVar.H.a.b) {
+                if (view instanceof l1c) {
+                    l1c l1cVar = (l1c) view;
+                    if (l1cVar.H.a.b) {
                         wallPaper = null;
                     } else {
                         wallPaper = gj1Var.w;
                     }
-                    j1cVar.setFallbackWallpaper(wallPaper);
+                    l1cVar.setFallbackWallpaper(wallPaper);
                     return;
                 }
                 return;

@@ -1,34 +1,8 @@
 package defpackage;
+public final class ir9 implements bs9 {
+    public final mr9 a;
 
-import android.view.View;
-public interface ir9 {
-    void E(jr9 jr9Var, View view);
-
-    void F();
-
-    t06 G(View view);
-
-    void H();
-
-    void K(hr9 hr9Var, View view);
-
-    boolean a(float f);
-
-    void b(gv9 gv9Var, String str);
-
-    void i(int i);
-
-    void n();
-
-    void o();
-
-    void onContentChanged();
-
-    void r(zo9 zo9Var, boolean z);
-
-    void u();
-
-    void x(wl0 wl0Var);
-
-    void y(int i);
+    public ir9(mr9 mr9Var) {
+        this.a = mr9Var;
+    }
 }

@@ -2,5 +2,5 @@ package defpackage;
 
 import java.util.concurrent.ScheduledFuture;
 public interface xg3 {
-    ScheduledFuture a(yi9 yi9Var);
+    ScheduledFuture a(aj9 aj9Var);
 }

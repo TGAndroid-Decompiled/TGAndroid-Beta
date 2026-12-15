@@ -1,38 +1,17 @@
 package defpackage;
+public final class s9f implements iz7 {
+    public static final s9f a = new Object();
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-public abstract class s9f {
-    public static m2a a(Bundle bundle, Bundle bundle2) {
-        if (bundle == null) {
-            if (bundle2 == null) {
-                return new m2a();
-            }
-            HashMap hashMap = new HashMap();
-            for (String str : bundle2.keySet()) {
-                str.getClass();
-                hashMap.put(str, bundle2.get(str));
-            }
-            return new m2a(hashMap);
+    static {
+        n4c.y(n4c.p(byd.class, new wvd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        ClassLoader classLoader = m2a.class.getClassLoader();
-        classLoader.getClass();
-        bundle.setClassLoader(classLoader);
-        ArrayList parcelableArrayList = bundle.getParcelableArrayList("keys");
-        ArrayList parcelableArrayList2 = bundle.getParcelableArrayList("values");
-        if (parcelableArrayList != null && parcelableArrayList2 != null && parcelableArrayList.size() == parcelableArrayList2.size()) {
-            LinkedHashMap linkedHashMap = new LinkedHashMap();
-            int size = parcelableArrayList.size();
-            for (int i = 0; i < size; i++) {
-                Object obj = parcelableArrayList.get(i);
-                obj.getClass();
-                linkedHashMap.put((String) obj, parcelableArrayList2.get(i));
-            }
-            return new m2a(linkedHashMap);
-        }
-        trb.b("Invalid bundle passed as restored state");
-        return null;
+        throw new ClassCastException();
     }
 }

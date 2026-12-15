@@ -1,5 +1,5 @@
 package defpackage;
-public final class ij2 extends w16 implements hj2 {
+public final class ij2 extends y16 implements hj2 {
     public final kj2 e;
 
     public ij2(kj2 kj2Var) {
@@ -12,7 +12,7 @@ public final class ij2 extends w16 implements hj2 {
     }
 
     @Override
-    public final s16 getParent() {
+    public final u16 getParent() {
         return j();
     }
 
@@ -23,6 +23,6 @@ public final class ij2 extends w16 implements hj2 {
 
     @Override
     public final void l(Throwable th) {
-        ((g26) this.e).i(j());
+        ((i26) this.e).i(j());
     }
 }

@@ -1,27 +1,22 @@
 package defpackage;
-public final class tw9 implements Runnable {
-    public final byte a;
-    public final ww9 b;
 
-    public tw9(ww9 ww9Var, byte b) {
-        this.a = b;
-        this.b = ww9Var;
+import android.os.SystemClock;
+import java.util.concurrent.atomic.AtomicLong;
+public final class tw9 {
+    public static final AtomicLong c = new AtomicLong(1);
+    public final long a = c.getAndIncrement();
+    public final long b = SystemClock.elapsedRealtime();
+
+    public final void a(String str, Throwable th) {
+        cg4.d(c() + str + ": " + th);
+        cg4.g(th, true);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ww9 ww9Var = this.b;
-        switch (b) {
-            case 0:
-                if (ww9Var.W != 0) {
-                    ww9Var.V = true;
-                    return;
-                }
-                return;
-            default:
-                ww9Var.c();
-                return;
-        }
+    public final void b(String str) {
+        cg4.b(c().concat(str));
+    }
+
+    public final String c() {
+        return "RoundVideo[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] ";
     }
 }

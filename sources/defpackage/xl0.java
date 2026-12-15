@@ -8,8 +8,8 @@ public final class xl0 {
     public int c;
     public final Object d;
 
-    public xl0(View view, ArrayList arrayList, iza izaVar) {
-        this.d = new xl4(view.getContext(), new hza(this, view, arrayList, izaVar));
+    public xl0(View view, ArrayList arrayList, kza kzaVar) {
+        this.d = new xl4(view.getContext(), new jza(this, view, arrayList, kzaVar));
     }
 
     public xl0(y1... y1VarArr) {

@@ -31,17 +31,17 @@ public final class qt4 extends j30 {
                 textView.setEllipsize(TextUtils.TruncateAt.END);
                 textView.setTextSize(1, 15.0f);
                 textView.setGravity(19);
-                ayb aybVar = fragmentContextView.q0;
+                cyb cybVar = fragmentContextView.q0;
                 int i = fragmentContextView.U;
                 if (i != 0 && i != 2) {
                     if (i == 4) {
                         textView.setGravity(51);
-                        gzb.X(textView, eyb.n7, aybVar);
+                        izb.X(textView, gyb.n7, cybVar);
                         textView.setTypeface(bm.o());
                         textView.setTextSize(1, 15.0f);
                     } else if (i == 1 || i == 3) {
                         textView.setGravity(19);
-                        gzb.X(textView, eyb.u7, aybVar);
+                        izb.X(textView, gyb.u7, cybVar);
                         textView.setTypeface(bm.o());
                         textView.setTextSize(1, 14.0f);
                     }
@@ -59,7 +59,7 @@ public final class qt4 extends j30 {
                 textView2.setEllipsize(TextUtils.TruncateAt.END);
                 textView2.setGravity(3);
                 textView2.setTextSize(1, 13.0f);
-                gzb.X(textView2, eyb.r7, fragmentContextView.q0);
+                izb.X(textView2, gyb.r7, fragmentContextView.q0);
                 return textView2;
         }
     }

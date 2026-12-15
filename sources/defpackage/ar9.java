@@ -1,81 +1,101 @@
 package defpackage;
 
-import android.view.View;
-public final class ar9 extends nbf {
-    public final ir9 a;
-    public final kr9 b;
+import java.util.ArrayList;
+public final class ar9 extends jwb {
+    public final kr9 F0;
+    public final mr9 G0;
 
-    public ar9(kr9 kr9Var, ir9 ir9Var) {
-        this.b = kr9Var;
-        this.a = ir9Var;
+    public ar9(mr9 mr9Var, kr9 kr9Var) {
+        this.G0 = mr9Var;
+        this.F0 = kr9Var;
     }
 
     @Override
-    public final void a(boolean z) {
-        this.a.n();
-        kr9 kr9Var = this.b;
-        if (z) {
-            yq9 yq9Var = kr9Var.w3;
-            kr9Var.y3 = yq9Var.B0;
-            kr9Var.z3 = yq9Var.C0;
-            kr9Var.A3 = yq9Var.D0;
-            kr9Var.setEditTextsLocked(true);
-            kr9Var.q3();
-            kr9Var.Y2();
-            return;
+    public final boolean B() {
+        mr9 mr9Var = this.G0;
+        CharSequence q = mr9Var.w3.q();
+        if (q != null && q.length() != 0) {
+            mr9Var.m5(q);
+            return true;
         }
-        final int i = kr9Var.y3;
-        final int i2 = kr9Var.z3;
-        final int i3 = kr9Var.A3;
-        kr9Var.y3 = -1;
-        kr9Var.z3 = -1;
-        kr9Var.A3 = 0;
-        boolean z2 = kr9Var.B3;
-        final float f = kr9Var.C3;
-        final float f2 = kr9Var.D3;
-        kr9Var.B3 = false;
-        kr9Var.setEditTextsLocked(false);
-        kr9Var.Y2();
-        if (z2) {
-            kr9Var.post(new Runnable() {
-                @Override
-                public final void run() {
-                    kr9 kr9Var2 = ar9.this.b;
-                    for (int i4 = 0; i4 < kr9Var2.getChildCount(); i4++) {
-                        View childAt = kr9Var2.getChildAt(i4);
-                        boolean z3 = childAt instanceof gv9;
-                        float f3 = f;
-                        float f4 = f2;
-                        if (z3) {
-                            gv9 gv9Var = (gv9) childAt;
-                            if (!kr9.o4(gv9Var.getEditText(), f3, f4)) {
-                                if (gv9Var.l() && kr9.o4(gv9Var.getAuthorEditText(), f3, f4)) {
-                                    return;
-                                }
-                            } else {
-                                return;
-                            }
-                        } else if (childAt instanceof fo9) {
-                            if (kr9.o4(((fo9) childAt).getCaptionEditText(), f3, f4)) {
-                                return;
-                            }
-                        } else if ((childAt instanceof mo9) && kr9.o4(((mo9) childAt).getEditText(), f3, f4)) {
-                            return;
-                        }
-                    }
-                    int i5 = i;
-                    if (i5 >= 0) {
-                        kr9Var2.F4(i5, i3, i2);
-                    }
+        return true;
+    }
+
+    @Override
+    public final void C() {
+        mr9 mr9Var = this.G0;
+        CharSequence q = mr9Var.w3.q();
+        if (q != null && q.length() > 0) {
+            mr9Var.m5(q);
+        }
+        mr9Var.H2();
+    }
+
+    @Override
+    public final void E() {
+        super.E();
+        this.F0.n();
+    }
+
+    @Override
+    public final void G() {
+        this.G0.j4();
+    }
+
+    @Override
+    public final boolean I() {
+        if (Z()) {
+            return true;
+        }
+        return this.G0.c5();
+    }
+
+    @Override
+    public final void J(float f, float f2) {
+        mr9 mr9Var = this.G0;
+        mr9Var.B3 = true;
+        mr9Var.C3 = f;
+        mr9Var.D3 = f2;
+    }
+
+    @Override
+    public final boolean i() {
+        int size;
+        String str;
+        int length;
+        mr9 mr9Var = this.G0;
+        ar9 ar9Var = mr9Var.w3;
+        ArrayList arrayList = mr9Var.u3;
+        boolean z = false;
+        if (!arrayList.isEmpty() && ar9Var.w() && ar9Var.p0 == 0 && ar9Var.q0 == 0 && ar9Var.r0 <= 0 && ar9Var.s0 == (size = arrayList.size() - 1)) {
+            wl0 wl0Var = (wl0) arrayList.get(size);
+            if (jv9.n(wl0Var.b)) {
+                str = lv9.l(jv9.h(wl0Var.b));
+            } else {
+                str = "";
+            }
+            int i = !str.isEmpty();
+            if (ar9Var.t0 == i) {
+                if (i == 1) {
+                    length = str.length();
+                } else {
+                    length = jv9.y(wl0Var.b).length();
                 }
-            });
-        } else if (i >= 0) {
-            kr9Var.post(new tn2(this, i, i3, i2, (byte) 3));
-        } else {
-            View findFocus = kr9Var.findFocus();
-            if (findFocus instanceof zo9) {
-                kr9Var.post(new to9((zo9) findFocus, (byte) 2));
+                if (ar9Var.u0 >= length) {
+                    z = true;
+                }
             }
         }
+        return !z;
+    }
+
+    @Override
+    public final int n() {
+        return this.G0.getPaddingBottom();
+    }
+
+    @Override
+    public final int o() {
+        return this.G0.getPaddingTop();
     }
 }

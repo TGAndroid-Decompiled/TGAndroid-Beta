@@ -2,7 +2,7 @@ package defpackage;
 
 import java.lang.reflect.InvocationTargetException;
 public final class cu4 {
-    public static final mva b = new mva(0);
+    public static final ova b = new ova(0);
     public final iu4 a;
 
     public cu4(iu4 iu4Var) {
@@ -10,16 +10,16 @@ public final class cu4 {
     }
 
     public static Class b(ClassLoader classLoader, String str) {
-        mva mvaVar = b;
-        mva mvaVar2 = (mva) mvaVar.get(classLoader);
-        if (mvaVar2 == null) {
-            mvaVar2 = new mva(0);
-            mvaVar.put(classLoader, mvaVar2);
+        ova ovaVar = b;
+        ova ovaVar2 = (ova) ovaVar.get(classLoader);
+        if (ovaVar2 == null) {
+            ovaVar2 = new ova(0);
+            ovaVar.put(classLoader, ovaVar2);
         }
-        Class cls = (Class) mvaVar2.get(str);
+        Class cls = (Class) ovaVar2.get(str);
         if (cls == null) {
             Class<?> cls2 = Class.forName(str, false, classLoader);
-            mvaVar2.put(str, cls2);
+            ovaVar2.put(str, cls2);
             return cls2;
         }
         return cls;

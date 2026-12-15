@@ -18,16 +18,16 @@ public final class r5 implements ValueAnimator.AnimatorUpdateListener {
         a aVar = this.b;
         switch (b) {
             case 0:
-                jv9 jv9Var = aVar.f1;
-                if (jv9Var != null) {
-                    jv9Var.run();
+                du9 du9Var = aVar.f1;
+                if (du9Var != null) {
+                    du9Var.run();
                     return;
                 }
                 return;
             case 1:
-                jv9 jv9Var2 = aVar.f1;
-                if (jv9Var2 != null) {
-                    jv9Var2.run();
+                du9 du9Var2 = aVar.f1;
+                if (du9Var2 != null) {
+                    du9Var2.run();
                     return;
                 }
                 return;
@@ -42,9 +42,9 @@ public final class r5 implements ValueAnimator.AnimatorUpdateListener {
                 if (aVar.Q0 && (s6Var = aVar.F) != null) {
                     s6Var.setTranslationX(-bm.U1(bm.M(10.0f), bm.M(5.0f), aVar.p0));
                 }
-                jv9 jv9Var3 = aVar.f1;
-                if (jv9Var3 != null) {
-                    jv9Var3.run();
+                du9 du9Var3 = aVar.f1;
+                if (du9Var3 != null) {
+                    du9Var3.run();
                     return;
                 }
                 return;

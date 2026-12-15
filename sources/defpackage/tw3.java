@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.text.Editable;
-public final class tw3 implements zmc {
+public final class tw3 implements cnc {
     public final yw3 a;
     public final int b;
     public final int c;

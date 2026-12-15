@@ -14,7 +14,7 @@ import org.webrtc.DtmfSender;
 import org.webrtc.EglThread;
 import org.webrtc.JniCommon;
 import org.webrtc.NativeLifecycleLock;
-public final class wu3 implements NativeLifecycleLock.NativeDisposer, NativeLifecycleLock.NativePointerCallable, EglThread.ReleaseMonitor, qw4, ez4, Vector.TLDeserializer, gdc, et2, se6, te6, vd, Continuation {
+public final class wu3 implements NativeLifecycleLock.NativeDisposer, NativeLifecycleLock.NativePointerCallable, EglThread.ReleaseMonitor, sw4, gz4, Vector.TLDeserializer, idc, et2, ue6, ve6, vd, Continuation {
     public final byte a;
 
     public wu3(byte b) {
@@ -47,8 +47,8 @@ public final class wu3 implements NativeLifecycleLock.NativeDisposer, NativeLife
             case 14:
                 return (ScheduledExecutorService) ExecutorsRegistrar.b.get();
             default:
-                y86 y86Var = ExecutorsRegistrar.a;
-                return sic.a;
+                a96 a96Var = ExecutorsRegistrar.a;
+                return uic.a;
         }
     }
 
@@ -59,10 +59,10 @@ public final class wu3 implements NativeLifecycleLock.NativeDisposer, NativeLife
 
     @Override
     public final Object apply(Object obj) {
-        aja ajaVar = (aja) obj;
-        String u = bja.b.u(ajaVar);
+        cja cjaVar = (cja) obj;
+        String u = dja.b.u(cjaVar);
         u.getClass();
-        ajaVar.getClass();
+        cjaVar.getClass();
         Log.d("FirebaseSessions", "Session Event Type: SESSION_START");
         byte[] bytes = u.getBytes(wl1.a);
         bytes.getClass();
@@ -88,18 +88,18 @@ public final class wu3 implements NativeLifecycleLock.NativeDisposer, NativeLife
 
     @Override
     public final void e(Object obj, io4 io4Var) {
-        ((wo8) obj).d(new vo8(io4Var));
+        ((yo8) obj).d(new xo8(io4Var));
     }
 
     @Override
     public final void invoke(Object obj) {
-        wo8 wo8Var = (wo8) obj;
+        yo8 yo8Var = (yo8) obj;
         switch (this.a) {
             case 17:
-                wo8Var.F(new d94(2, new RuntimeException("Player release timed out."), 1003));
+                yo8Var.F(new d94(2, new RuntimeException("Player release timed out."), 1003));
                 return;
             default:
-                wo8Var.onRenderedFirstFrame();
+                yo8Var.onRenderedFirstFrame();
                 return;
         }
     }

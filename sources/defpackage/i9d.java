@@ -1,323 +1,291 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.util.Property;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-public final class i9d extends FrameLayout {
-    public static final int J = 0;
-    public AnimatorSet E;
-    public int F;
-    public int G;
-    public final b3d H;
-    public final m9d I;
-    public final ImageReceiver a;
-    public boolean b;
-    public final TextPaint c;
-    public StaticLayout d;
-    public StaticLayout e;
-    public final Paint f;
-    public final Paint h;
-    public final Paint n;
-    public int r;
-    public int s;
-    public int w;
-    public int x;
-    public boolean y;
+import android.os.AsyncTask;
+import java.net.URLEncoder;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import org.json.JSONArray;
+import org.json.JSONObject;
+public final class i9d extends AsyncTask {
+    public final byte a;
+    public String b;
+    public final String[] c;
+    public final o9d d;
 
-    public i9d(m9d m9dVar, Activity activity) {
-        super(activity);
-        this.I = m9dVar;
-        this.y = true;
-        this.H = new b3d(this, (byte) 10);
-        setWillNotDraw(false);
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        textPaint.setColor(-1);
-        textPaint.setTextSize(bm.M(12.0f));
-        Paint paint = new Paint(1);
-        this.f = paint;
-        paint.setColor(-15095832);
-        Paint paint2 = new Paint();
-        this.h = paint2;
-        paint2.setColor(-6975081);
-        Paint paint3 = new Paint(1);
-        this.n = paint3;
-        paint3.setColor(-1);
-        this.a = new ImageReceiver(this);
-    }
-
-    public final void a() {
-        b3d b3dVar = this.H;
-        bm.r(b3dVar);
-        if (this.y && this.I.a.c0()) {
-            bm.g3(b3dVar, 3000L);
+    public i9d(o9d o9dVar, String str, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.d = o9dVar;
+                this.c = new String[4];
+                this.b = str;
+                return;
+            case 2:
+                this.d = o9dVar;
+                this.c = new String[2];
+                this.b = str;
+                return;
+            case 3:
+                this.d = o9dVar;
+                this.c = new String[2];
+                this.b = str;
+                return;
+            case 4:
+                this.d = o9dVar;
+                this.c = new String[2];
+                this.b = str;
+                return;
+            default:
+                this.d = o9dVar;
+                this.c = new String[2];
+                this.b = str;
+                return;
         }
-    }
-
-    public final void b(int i) {
-        if (this.s != i && i >= 0 && !this.I.I) {
-            this.s = i;
-            StaticLayout staticLayout = new StaticLayout(bm.h0(this.s, false, false), this.c, bm.M(1000.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.d = staticLayout;
-            if (staticLayout.getLineCount() > 0) {
-                this.r = (int) Math.ceil(this.d.getLineWidth(0));
-            }
-            invalidate();
-        }
-    }
-
-    public final void c(int i) {
-        if (!this.b && i >= 0 && !this.I.I) {
-            this.w = i;
-            this.e = new StaticLayout(bm.h0(this.w, false, false), this.c, bm.M(1000.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            invalidate();
-        }
-    }
-
-    public final void d(boolean z, boolean z2) {
-        if (this.y == z) {
-            return;
-        }
-        this.y = z;
-        AnimatorSet animatorSet = this.E;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        boolean z3 = this.y;
-        Property property = View.ALPHA;
-        if (z3) {
-            if (z2) {
-                AnimatorSet animatorSet2 = new AnimatorSet();
-                this.E = animatorSet2;
-                animatorSet2.playTogether(ObjectAnimator.ofFloat(this, property, 1.0f));
-                this.E.setDuration(150L);
-                this.E.addListener(new h9d(this, (byte) 0));
-                this.E.start();
-            } else {
-                setAlpha(1.0f);
-            }
-        } else if (z2) {
-            AnimatorSet animatorSet3 = new AnimatorSet();
-            this.E = animatorSet3;
-            animatorSet3.playTogether(ObjectAnimator.ofFloat(this, property, 0.0f));
-            this.E.setDuration(150L);
-            this.E.addListener(new h9d(this, (byte) 1));
-            this.E.start();
-        } else {
-            setAlpha(0.0f);
-        }
-        a();
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int M;
-        int M2;
-        Canvas canvas2;
-        int i;
-        int i2;
-        int i3;
-        m9d m9dVar = this.I;
-        if (m9dVar.Q) {
-            if (m9dVar.N && m9dVar.O != 0.0f) {
-                long currentTimeMillis = System.currentTimeMillis();
-                m9dVar.M = currentTimeMillis;
-                float f = m9dVar.O - (((float) (currentTimeMillis - m9dVar.M)) / 150.0f);
-                m9dVar.O = f;
-                if (f < 0.0f) {
-                    m9dVar.O = 0.0f;
+    public final Object doInBackground(Object[] objArr) {
+        byte b = this.a;
+        o9d o9dVar = this.d;
+        String[] strArr = this.c;
+        switch (b) {
+            case 0:
+                Void[] voidArr = (Void[]) objArr;
+                Locale locale = Locale.US;
+                o9dVar.getClass();
+                String c = o9d.c(this, "http://www.aparat.com/video/video/embed/vt/frame/showvideo/yes/videohash/" + this.b, null, true);
+                if (isCancelled()) {
+                    return null;
                 }
-                invalidate();
-            }
-            float f2 = m9dVar.O;
-            ImageReceiver imageReceiver = this.a;
-            imageReceiver.setAlpha(f2);
-            imageReceiver.h(canvas, null);
+                try {
+                    Matcher matcher = o9d.s0.matcher(c);
+                    if (matcher.find()) {
+                        JSONArray jSONArray = new JSONArray(matcher.group(1));
+                        for (int i = 0; i < jSONArray.length(); i++) {
+                            JSONArray jSONArray2 = jSONArray.getJSONArray(i);
+                            if (jSONArray2.length() != 0) {
+                                JSONObject jSONObject = jSONArray2.getJSONObject(0);
+                                if (jSONObject.has("file")) {
+                                    strArr[0] = jSONObject.getString("file");
+                                    strArr[1] = "other";
+                                }
+                            }
+                        }
+                    }
+                } catch (Exception e) {
+                    cg4.g(e, true);
+                }
+                if (isCancelled()) {
+                    return null;
+                }
+                return strArr[0];
+            case 1:
+                Void[] voidArr2 = (Void[]) objArr;
+                Locale locale2 = Locale.US;
+                o9dVar.getClass();
+                String c2 = o9d.c(this, "https://coub.com/api/v2/coubs/" + this.b + ".json", null, true);
+                if (isCancelled()) {
+                    return null;
+                }
+                try {
+                    JSONObject jSONObject2 = new JSONObject(c2).getJSONObject("file_versions").getJSONObject("mobile");
+                    String string = jSONObject2.getString("video");
+                    String string2 = jSONObject2.getJSONArray("audio").getString(0);
+                    if (string != null && string2 != null) {
+                        strArr[0] = string;
+                        strArr[1] = "other";
+                        strArr[2] = string2;
+                        strArr[3] = "other";
+                    }
+                } catch (Exception e2) {
+                    cg4.g(e2, true);
+                }
+                if (isCancelled()) {
+                    return null;
+                }
+                return strArr[0];
+            case 2:
+                Void[] voidArr3 = (Void[]) objArr;
+                String str = this.b;
+                o9dVar.getClass();
+                String c3 = o9d.c(this, str, null, false);
+                if (isCancelled()) {
+                    return null;
+                }
+                try {
+                    Matcher matcher2 = o9d.t0.matcher(c3);
+                    if (matcher2.find()) {
+                        strArr[0] = new JSONObject(matcher2.group(1)).getJSONArray("quality_options").getJSONObject(0).getString("source");
+                        strArr[1] = "other";
+                    }
+                } catch (Exception e3) {
+                    cg4.g(e3, true);
+                }
+                if (isCancelled()) {
+                    return null;
+                }
+                return strArr[0];
+            case 3:
+                Void[] voidArr4 = (Void[]) objArr;
+                HashMap hashMap = new HashMap();
+                hashMap.put("Client-ID", "jzkbprff40iqj646a697cyrvl0zt2m6");
+                int indexOf = this.b.indexOf(38);
+                if (indexOf > 0) {
+                    this.b = this.b.substring(0, indexOf);
+                }
+                Locale locale3 = Locale.US;
+                o9dVar.getClass();
+                String c4 = o9d.c(this, "https://api.twitch.tv/kraken/streams/" + this.b + "?stream_type=all", hashMap, false);
+                if (isCancelled()) {
+                    return null;
+                }
+                try {
+                    new JSONObject(c4).getJSONObject("stream");
+                    JSONObject jSONObject3 = new JSONObject(o9d.c(this, "https://api.twitch.tv/api/channels/" + this.b + "/access_token", hashMap, false));
+                    String encode = URLEncoder.encode(jSONObject3.getString("sig"), "UTF-8");
+                    String encode2 = URLEncoder.encode(jSONObject3.getString("token"), "UTF-8");
+                    URLEncoder.encode("https://youtube.googleapis.com/v/" + this.b, "UTF-8");
+                    String str2 = this.b;
+                    strArr[0] = "https://usher.ttvnw.net/api/channel/hls/" + str2 + ".m3u8?" + ("allow_source=true&allow_audio_only=true&allow_spectre=true&player=twitchweb&segment_preference=4&p=" + ((int) (Math.random() * 1.0E7d)) + "&sig=" + encode + "&token=" + encode2);
+                    strArr[1] = "hls";
+                } catch (Exception e4) {
+                    cg4.g(e4, true);
+                }
+                if (isCancelled()) {
+                    return null;
+                }
+                return strArr[0];
+            default:
+                Void[] voidArr5 = (Void[]) objArr;
+                Locale locale4 = Locale.US;
+                o9dVar.getClass();
+                String c5 = o9d.c(this, "https://player.vimeo.com/video/" + this.b + "/config", null, true);
+                if (isCancelled()) {
+                    return null;
+                }
+                try {
+                    JSONObject jSONObject4 = new JSONObject(c5).getJSONObject("request").getJSONObject("files");
+                    if (jSONObject4.has("hls")) {
+                        JSONObject jSONObject5 = jSONObject4.getJSONObject("hls");
+                        try {
+                            strArr[0] = jSONObject5.getString("url");
+                        } catch (Exception unused) {
+                            strArr[0] = jSONObject5.getJSONObject("cdns").getJSONObject(jSONObject5.getString("default_cdn")).getString("url");
+                        }
+                        strArr[1] = "hls";
+                    } else if (jSONObject4.has("progressive")) {
+                        strArr[1] = "other";
+                        strArr[0] = jSONObject4.getJSONArray("progressive").getJSONObject(0).getString("url");
+                    }
+                } catch (Exception e5) {
+                    cg4.g(e5, true);
+                }
+                if (isCancelled()) {
+                    return null;
+                }
+                return strArr[0];
         }
-        if (m9dVar.a.d != null && !m9dVar.I) {
-            int measuredWidth = getMeasuredWidth();
-            int measuredHeight = getMeasuredHeight();
-            if (!m9dVar.V) {
-                int i4 = 10;
-                if (this.d != null) {
-                    canvas.save();
-                    float M3 = (measuredWidth - bm.M(58.0f)) - this.r;
-                    if (m9dVar.U) {
-                        i3 = 6;
-                    } else {
-                        i3 = 10;
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        byte b = this.a;
+        String[] strArr = this.c;
+        o9d o9dVar = this.d;
+        switch (b) {
+            case 0:
+                String str = (String) obj;
+                if (str != null) {
+                    o9dVar.x = true;
+                    o9dVar.y = str;
+                    o9dVar.E = strArr[1];
+                    if (o9dVar.s) {
+                        o9dVar.i();
                     }
-                    canvas.translate(M3, measuredHeight - bm.M(i3 + 29));
-                    this.d.draw(canvas);
-                    canvas.restore();
-                }
-                if (this.e != null) {
-                    canvas.save();
-                    float M4 = bm.M(18.0f);
-                    if (m9dVar.U) {
-                        i4 = 6;
-                    }
-                    canvas.translate(M4, measuredHeight - bm.M(i4 + 29));
-                    this.e.draw(canvas);
-                    canvas.restore();
-                }
-            }
-            if (this.s != 0) {
-                float f3 = 7.0f;
-                int i5 = 0;
-                if (m9dVar.V) {
-                    M = measuredHeight - bm.M(3.0f);
-                    M2 = bm.M(7.0f);
-                } else if (m9dVar.U) {
-                    M = measuredHeight - bm.M(29.0f);
-                    i5 = bm.M(36.0f) + this.r;
-                    measuredWidth = (measuredWidth - bm.M(76.0f)) - this.r;
-                    M2 = bm.M(28.0f);
+                    o9dVar.j(false, true);
+                    o9dVar.g0.d(true, true);
+                    return;
+                } else if (!isCancelled()) {
+                    o9dVar.h();
+                    return;
                 } else {
-                    M = measuredHeight - bm.M(13.0f);
-                    M2 = bm.M(12.0f);
+                    return;
                 }
-                int i6 = measuredHeight - M2;
-                boolean z = m9dVar.U;
-                Paint paint = this.h;
-                if (z) {
-                    canvas.drawRect(i5, M, measuredWidth, bm.M(3.0f) + M, paint);
-                    canvas2 = canvas;
+            case 1:
+                String str2 = (String) obj;
+                if (str2 != null) {
+                    o9dVar.x = true;
+                    o9dVar.y = str2;
+                    o9dVar.E = strArr[1];
+                    o9dVar.F = strArr[2];
+                    o9dVar.G = strArr[3];
+                    if (o9dVar.s) {
+                        o9dVar.i();
+                    }
+                    o9dVar.j(false, true);
+                    o9dVar.g0.d(true, true);
+                    return;
+                } else if (!isCancelled()) {
+                    o9dVar.h();
+                    return;
                 } else {
-                    canvas2 = canvas;
+                    return;
                 }
-                if (this.b) {
-                    i = this.G;
+            case 2:
+                String str3 = (String) obj;
+                if (str3 != null) {
+                    o9dVar.x = true;
+                    o9dVar.y = str3;
+                    o9dVar.E = strArr[1];
+                    if (o9dVar.s) {
+                        o9dVar.i();
+                    }
+                    o9dVar.j(false, true);
+                    o9dVar.g0.d(true, true);
+                    return;
+                } else if (!isCancelled()) {
+                    o9dVar.h();
+                    return;
                 } else {
-                    i = ((int) ((this.w / this.s) * (measuredWidth - i5))) + i5;
+                    return;
                 }
-                int i7 = this.x;
-                if (i7 != 0 && (i2 = this.s) != 0) {
-                    float f4 = i5;
-                    float f5 = M;
-                    float B = o40.B(i7, i2, measuredWidth - i5, f4);
-                    float M5 = bm.M(3.0f) + M;
-                    if (m9dVar.U) {
-                        paint = this.n;
+            case 3:
+                String str4 = (String) obj;
+                if (str4 != null) {
+                    o9dVar.x = true;
+                    o9dVar.y = str4;
+                    o9dVar.E = strArr[1];
+                    if (o9dVar.s) {
+                        o9dVar.i();
                     }
-                    canvas2.drawRect(f4, f5, B, M5, paint);
+                    o9dVar.j(false, true);
+                    o9dVar.g0.d(true, true);
+                    return;
+                } else if (!isCancelled()) {
+                    o9dVar.h();
+                    return;
+                } else {
+                    return;
                 }
-                float f6 = i;
-                Paint paint2 = this.f;
-                canvas2.drawRect(i5, M, f6, bm.M(3.0f) + M, paint2);
-                if (!m9dVar.V) {
-                    float f7 = i6;
-                    if (!this.b) {
-                        f3 = 5.0f;
+            default:
+                String str5 = (String) obj;
+                if (str5 != null) {
+                    o9dVar.x = true;
+                    o9dVar.y = str5;
+                    o9dVar.E = strArr[1];
+                    if (o9dVar.s) {
+                        o9dVar.i();
                     }
-                    canvas2.drawCircle(f6, f7, bm.M(f3), paint2);
+                    o9dVar.j(false, true);
+                    o9dVar.g0.d(true, true);
+                    return;
+                } else if (!isCancelled()) {
+                    o9dVar.h();
+                    return;
+                } else {
+                    return;
                 }
-            }
         }
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            if (!this.y) {
-                d(true, true);
-                return true;
-            }
-            onTouchEvent(motionEvent);
-            return this.b;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int measuredWidth;
-        int measuredHeight;
-        int i;
-        int i2;
-        m9d m9dVar = this.I;
-        vpc vpcVar = m9dVar.a;
-        if (m9dVar.U) {
-            i = bm.M(36.0f) + this.r;
-            measuredWidth = (getMeasuredWidth() - bm.M(76.0f)) - this.r;
-            measuredHeight = getMeasuredHeight() - bm.M(28.0f);
-        } else {
-            measuredWidth = getMeasuredWidth();
-            measuredHeight = getMeasuredHeight() - bm.M(12.0f);
-            i = 0;
-        }
-        int i3 = this.s;
-        if (i3 != 0) {
-            i2 = (int) ((this.w / i3) * (measuredWidth - i));
-        } else {
-            i2 = 0;
-        }
-        int i4 = i2 + i;
-        int action = motionEvent.getAction();
-        b3d b3dVar = this.H;
-        if (action == 0) {
-            if (this.y && !m9dVar.V && !m9dVar.I) {
-                if (this.s != 0) {
-                    int x = (int) motionEvent.getX();
-                    int y = (int) motionEvent.getY();
-                    if (x >= i4 - bm.M(10.0f) && x <= bm.M(10.0f) + i4 && y >= measuredHeight - bm.M(10.0f) && y <= bm.M(10.0f) + measuredHeight) {
-                        this.b = true;
-                        this.F = x;
-                        this.G = i4;
-                        getParent().requestDisallowInterceptTouchEvent(true);
-                        invalidate();
-                    }
-                }
-            } else {
-                d(true, true);
-            }
-            bm.r(b3dVar);
-        } else if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
-            if (motionEvent.getAction() == 2 && this.b) {
-                int x2 = (int) motionEvent.getX();
-                int i5 = this.G - (this.F - x2);
-                this.G = i5;
-                this.F = x2;
-                if (i5 < i) {
-                    this.G = i;
-                    i5 = i;
-                } else if (i5 > measuredWidth) {
-                    this.G = measuredWidth;
-                    i5 = measuredWidth;
-                }
-                c((int) (((i5 - i) / (measuredWidth - i)) * this.s * 1000));
-                invalidate();
-            }
-        } else {
-            if (m9dVar.x && vpcVar.c0()) {
-                bm.g3(b3dVar, 3000L);
-            }
-            if (this.b) {
-                this.b = false;
-                if (m9dVar.x) {
-                    int i6 = (int) (((this.G - i) / (measuredWidth - i)) * this.s);
-                    this.w = i6;
-                    vpcVar.p0(i6 * 1000, false);
-                }
-            }
-        }
-        super.onTouchEvent(motionEvent);
-        return true;
-    }
-
-    @Override
-    public final void requestDisallowInterceptTouchEvent(boolean z) {
-        super.requestDisallowInterceptTouchEvent(z);
-        a();
     }
 }

@@ -1,11 +1,18 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class fqa extends ViewOutlineProvider {
+import android.content.Context;
+import org.telegram.ui.Components.ClippingImageView;
+public final class fqa extends ClippingImageView {
+    public final wpa S;
+
+    public fqa(Context context, wpa wpaVar) {
+        super(context);
+        this.S = wpaVar;
+    }
+
     @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), bm.M(16.0f));
+    public final void invalidate() {
+        super.invalidate();
+        this.S.invalidate();
     }
 }

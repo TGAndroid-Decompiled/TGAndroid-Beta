@@ -4,8 +4,8 @@ import android.content.Context;
 public final class d22 extends i02 {
     public final b32 z0;
 
-    public d22(b32 b32Var, ayb aybVar, Context context) {
-        super(2131232720, aybVar, context, false);
+    public d22(b32 b32Var, cyb cybVar, Context context) {
+        super(2131232720, cybVar, context, false);
         this.z0 = b32Var;
     }
 
@@ -21,6 +21,6 @@ public final class d22 extends i02 {
 
     @Override
     public final int getFillColor() {
-        return eyb.u0(eyb.M5, this.z0.a);
+        return gyb.u0(gyb.M5, this.z0.a);
     }
 }

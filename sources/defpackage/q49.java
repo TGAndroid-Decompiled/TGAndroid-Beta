@@ -1,73 +1,72 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
+import android.graphics.RectF;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.Stories.ProfileStoriesView;
 public final class q49 {
     public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
+    public final ImageReceiver b;
+    public int c;
+    public boolean d;
+    public float e;
+    public final gn f;
+    public final gn g;
+    public final gn h;
+    public float i;
+    public float j;
+    public float k;
+    public final boolean l;
+    public final RectF m;
+    public final RectF n;
 
-    public q49(int i, int i2, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
-    }
-
-    public static q49 a(File file) {
-        DataInputStream dataInputStream = new DataInputStream(new FileInputStream(file));
-        try {
-            q49 q49Var = new q49(dataInputStream.readInt(), dataInputStream.readInt(), dataInputStream.readLong(), dataInputStream.readLong());
-            dataInputStream.close();
-            return q49Var;
-        } catch (Throwable th) {
-            try {
-                dataInputStream.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
+    public q49(ProfileStoriesView profileStoriesView, TL_stories.StoryItem storyItem) {
+        TLRPC.Photo photo;
+        ArrayList<TLRPC.PhotoSize> arrayList;
+        ad0 ad0Var = new ad0((cyb) null);
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.b = imageReceiver;
+        this.c = 0;
+        this.d = false;
+        this.e = 1.0f;
+        f73 f73Var = f73.h;
+        this.f = new gn(420L, profileStoriesView, f73Var);
+        this.g = new gn(420L, profileStoriesView, f73Var);
+        this.h = new gn(420L, profileStoriesView, f73Var);
+        this.m = new RectF();
+        this.n = new RectF();
+        this.a = storyItem.id;
+        imageReceiver.q0(bm.M(200.0f));
+        imageReceiver.p0(profileStoriesView);
+        this.l = storyItem.media instanceof TLRPC.TL_messageMediaVideoStream;
+        if (profileStoriesView.y) {
+            imageReceiver.I();
+        }
+        m75[] m75VarArr = ugb.a;
+        TLRPC.MessageMedia messageMedia = storyItem.media;
+        if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
+            TLObject b2 = oj7.s1(imageReceiver.d).b2(storyItem.dialogId);
+            ad0Var.k(b2);
+            imageReceiver.U(b2, ad0Var, null);
+            return;
+        }
+        if (messageMedia != null) {
+            TLRPC.Document document = messageMedia.document;
+            if (document != null) {
+                imageReceiver.Z(vt5.c(xf4.x(document.thumbs, bm.M(25.0f), false, null, true), storyItem.media.document), "25_25", null, null, ut5.i(storyItem.media.document.thumbs), 0L, null, storyItem, 0);
+                return;
             }
-            throw th;
+            photo = messageMedia.photo;
+        } else {
+            photo = null;
         }
-    }
-
-    public final void b(File file) {
-        file.delete();
-        DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(file));
-        try {
-            dataOutputStream.writeInt(this.a);
-            dataOutputStream.writeInt(this.b);
-            dataOutputStream.writeLong(this.c);
-            dataOutputStream.writeLong(this.d);
-            dataOutputStream.close();
-        } catch (Throwable th) {
-            try {
-                dataOutputStream.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-            }
-            throw th;
+        if (photo != null && (arrayList = photo.sizes) != null) {
+            imageReceiver.Y(null, null, vt5.i(xf4.x(arrayList, bm.M(25.0f), false, null, true), photo), "25_25", null, null, ut5.i(photo.sizes), 0L, null, storyItem, 0);
+        } else {
+            imageReceiver.f();
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && (obj instanceof q49)) {
-            q49 q49Var = (q49) obj;
-            if (this.b == q49Var.b && this.c == q49Var.c && this.a == q49Var.a && this.d == q49Var.d) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.b), Long.valueOf(this.c), Integer.valueOf(this.a), Long.valueOf(this.d));
     }
 }

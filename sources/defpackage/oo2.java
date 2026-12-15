@@ -112,7 +112,7 @@ public abstract class oo2 {
     public static int a(String str, boolean z) {
         Pattern pattern;
         int parseInt;
-        m7f.f(!TextUtils.isEmpty(str));
+        o7f.f(!TextUtils.isEmpty(str));
         String replace = str.replace(" ", "");
         if (replace.charAt(0) == '#') {
             int parseLong = (int) Long.parseLong(replace.substring(1), 16);
@@ -122,7 +122,7 @@ public abstract class oo2 {
             if (replace.length() == 9) {
                 return ((parseLong & 255) << 24) | (parseLong >>> 8);
             }
-            jd8.h();
+            ld8.h();
             return 0;
         }
         if (replace.startsWith("rgba")) {
@@ -166,12 +166,12 @@ public abstract class oo2 {
                 return Color.rgb(parseInt4, parseInt5, Integer.parseInt(group8, 10));
             }
         } else {
-            Integer num = (Integer) d.get(r2e.c(replace));
+            Integer num = (Integer) d.get(t2e.c(replace));
             if (num != null) {
                 return num.intValue();
             }
         }
-        jd8.h();
+        ld8.h();
         return 0;
     }
 }

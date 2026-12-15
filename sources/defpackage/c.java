@@ -12,7 +12,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class c implements smc {
+public final class c implements vmc {
     public final byte a;
     public final Object b;
 
@@ -22,7 +22,7 @@ public final class c implements smc {
     }
 
     private final void b(Object obj, Object obj2) {
-        tjc tjcVar;
+        vjc vjcVar;
         p51 p51Var = (p51) this.b;
         p51Var.M.dismiss();
         p51Var.E = (String) obj;
@@ -32,8 +32,8 @@ public final class c implements smc {
         p51Var.n.setSticker(p51Var.E);
         p51Var.h0(true);
         za zaVar = p51Var.a;
-        if (zaVar != null && (tjcVar = zaVar.h3) != null) {
-            tjcVar.O(true);
+        if (zaVar != null && (vjcVar = zaVar.h3) != null) {
+            vjcVar.O(true);
         }
     }
 
@@ -41,20 +41,20 @@ public final class c implements smc {
         TLRPC.Chat M0;
         wa1 wa1Var = (wa1) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        tjc tjcVar = (tjc) obj2;
+        vjc vjcVar = (vjc) obj2;
         boolean isEmpty = wa1Var.G.isEmpty();
         ArrayList arrayList2 = wa1Var.x;
         boolean isEmpty2 = arrayList2.isEmpty();
         if (!isEmpty || !isEmpty2) {
-            iic c = iic.c(1, 2131231778, ii6.M0(2131749211, null));
+            kic c = kic.c(1, 2131231778, ki6.M0(2131749211, null));
             c.r = true;
             arrayList.add(c);
             if (!wa1Var.getUserConfig().X && !wa1Var.getMessagesController().F3()) {
-                iic c2 = iic.c(2, 2131231772, ii6.M0(2131749182, null));
+                kic c2 = kic.c(2, 2131231772, ki6.M0(2131749182, null));
                 c2.r = true;
                 arrayList.add(c2);
             }
-            arrayList.add(iic.E(null));
+            arrayList.add(kic.E(null));
         }
         int i = 0;
         if (!isEmpty) {
@@ -68,13 +68,13 @@ public final class c implements smc {
                 if (l != null && (M0 = wa1Var.getMessagesController().M0(l)) != null) {
                     z91 z91Var = new z91(wa1Var, (byte) 0);
                     int i3 = ua1.b;
-                    iic M = iic.M(ua1.class);
+                    kic M = kic.M(ua1.class);
                     M.H = M0;
                     M.E = z91Var;
                     arrayList.add(M);
                 }
             }
-            arrayList.add(iic.E(null));
+            arrayList.add(kic.E(null));
         }
         if (!isEmpty2) {
             int size2 = arrayList2.size();
@@ -84,16 +84,16 @@ public final class c implements smc {
                 ta1 ta1Var = (ta1) obj4;
                 t tVar = new t(wa1Var, ta1Var, (byte) 29);
                 int i4 = ra1.b;
-                iic M2 = iic.M(ra1.class);
+                kic M2 = kic.M(ra1.class);
                 M2.H = ta1Var;
                 M2.E = tVar;
                 M2.N(wa1Var.g0(ta1Var.c));
                 arrayList.add(M2);
             }
             if (!wa1Var.F) {
-                arrayList.add(iic.q(-1, 8));
-                arrayList.add(iic.q(-2, 8));
-                arrayList.add(iic.q(-3, 8));
+                arrayList.add(kic.q(-1, 8));
+                arrayList.add(kic.q(-2, 8));
+                arrayList.add(kic.q(-3, 8));
             }
         }
     }
@@ -143,55 +143,55 @@ public final class c implements smc {
     }
 
     private final void e(Object obj, Object obj2) {
-        ((zh1) this.b).E0((ArrayList) obj, (tjc) obj2);
+        ((zh1) this.b).E0((ArrayList) obj, (vjc) obj2);
     }
 
     private final void f(Object obj, Object obj2) {
         int i;
         int i2;
-        fbb fbbVar;
+        hbb hbbVar;
         vk1 vk1Var = (vk1) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        tjc tjcVar = (tjc) obj2;
+        vjc vjcVar = (vjc) obj2;
         vk1Var.R0 = -1;
-        TLRPC.Chat M0 = mj7.s1(vk1Var.o0).M0(Long.valueOf(-vk1Var.p0));
-        TLRPC.ChatFull N0 = mj7.s1(vk1Var.o0).N0(-vk1Var.p0);
+        TLRPC.Chat M0 = oj7.s1(vk1Var.o0).M0(Long.valueOf(-vk1Var.p0));
+        TLRPC.ChatFull N0 = oj7.s1(vk1Var.o0).N0(-vk1Var.p0);
         if (N0 != null) {
             i = N0.stats_dc;
         } else {
             i = -1;
         }
         if (vk1Var.b1) {
-            arrayList.add(iic.g(vk1Var.s0));
-            fbb fbbVar2 = vk1Var.l1;
-            if (fbbVar2 != null && !fbbVar2.l) {
-                arrayList.add(iic.h(5, i, fbbVar2));
-                arrayList.add(iic.D(-1, null));
+            arrayList.add(kic.g(vk1Var.s0));
+            hbb hbbVar2 = vk1Var.l1;
+            if (hbbVar2 != null && !hbbVar2.l) {
+                arrayList.add(kic.h(5, i, hbbVar2));
+                arrayList.add(kic.D(-1, null));
             }
-            fbb fbbVar3 = vk1Var.m1;
-            if (fbbVar3 != null && !fbbVar3.l) {
-                arrayList.add(iic.h(2, i, fbbVar3));
-                arrayList.add(iic.D(-2, null));
+            hbb hbbVar3 = vk1Var.m1;
+            if (hbbVar3 != null && !hbbVar3.l) {
+                arrayList.add(kic.h(2, i, hbbVar3));
+                arrayList.add(kic.D(-2, null));
             }
         }
-        if (vk1Var.c1 && (fbbVar = vk1Var.n1) != null && !fbbVar.l) {
-            arrayList.add(iic.h(2, i, fbbVar));
-            arrayList.add(iic.D(-3, null));
+        if (vk1Var.c1 && (hbbVar = vk1Var.n1) != null && !hbbVar.l) {
+            arrayList.add(kic.h(2, i, hbbVar));
+            arrayList.add(kic.D(-3, null));
         }
         if (vk1Var.o1) {
-            arrayList.add(iic.b(ii6.M0(2131748096, null)));
-            arrayList.add(iic.w(vk1Var.p1));
-            arrayList.add(iic.w(vk1Var.q1));
-            arrayList.add(iic.w(vk1Var.r1));
-            arrayList.add(iic.D(-4, vk1Var.u0));
+            arrayList.add(kic.b(ki6.M0(2131748096, null)));
+            arrayList.add(kic.w(vk1Var.p1));
+            arrayList.add(kic.w(vk1Var.q1));
+            arrayList.add(kic.w(vk1Var.r1));
+            arrayList.add(kic.D(-4, vk1Var.u0));
         }
         if (M0 != null && M0.creator) {
             if (vk1Var.b1) {
-                arrayList.add(iic.b(ii6.M0(2131748117, null)));
-                arrayList.add(iic.k(vk1Var.w0));
-                arrayList.add(iic.D(-5, vk1Var.t0));
-                int f = mj7.s1(vk1Var.o0).n4.c2.f();
-                String M02 = ii6.M0(2131748076, null);
+                arrayList.add(kic.b(ki6.M0(2131748117, null)));
+                arrayList.add(kic.k(vk1Var.w0));
+                arrayList.add(kic.D(-5, vk1Var.t0));
+                int f = oj7.s1(vk1Var.o0).n4.c2.f();
+                String M02 = ki6.M0(2131748076, null);
                 boolean z = false;
                 if (vk1Var.r0 < f) {
                     i2 = f;
@@ -207,30 +207,30 @@ public final class c implements smc {
                     spannableStringBuilder.setSpan(ip2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
                     M02 = spannableStringBuilder;
                 }
-                iic i3 = iic.i(1, M02);
+                kic i3 = kic.i(1, M02);
                 if (vk1Var.r0 >= f && vk1Var.j1) {
                     z = true;
                 }
                 i3.N(z);
                 arrayList.add(i3);
-                arrayList.add(iic.D(-8, ii6.M0(2131748075, null)));
+                arrayList.add(kic.D(-8, ki6.M0(2131748075, null)));
             }
             if (vk1Var.c1) {
-                arrayList.add(iic.b(ii6.M0(2131748084, null)));
-                arrayList.add(iic.j(3, vk1Var.C0));
-                arrayList.add(iic.D(-6, vk1Var.v0));
+                arrayList.add(kic.b(ki6.M0(2131748084, null)));
+                arrayList.add(kic.j(3, vk1Var.C0));
+                arrayList.add(kic.D(-6, vk1Var.v0));
             }
         }
-        if (bf2.V(mj7.s1(vk1Var.o0).M0(Long.valueOf(-vk1Var.p0))) && mj7.s1(vk1Var.o0).n4.L2.f) {
-            arrayList.add(bc.i(4, eyb.u0(eyb.dk, vk1Var.n0), fb2.c0(ii6.M0(2131752443, null)), ii6.M0(2131752444, null)));
-            arrayList.add(iic.D(-7, null));
+        if (bf2.V(oj7.s1(vk1Var.o0).M0(Long.valueOf(-vk1Var.p0))) && oj7.s1(vk1Var.o0).n4.L2.f) {
+            arrayList.add(bc.i(4, gyb.u0(gyb.dk, vk1Var.n0), fb2.c0(ki6.M0(2131752443, null)), ki6.M0(2131752444, null)));
+            arrayList.add(kic.D(-7, null));
         }
         if (vk1Var.a1.a()) {
             vk1Var.R0 = arrayList.size();
-            arrayList.add(iic.n(vk1Var.T0, -2));
+            arrayList.add(kic.n(vk1Var.T0, -2));
             return;
         }
-        arrayList.add(iic.D(-10, null));
+        arrayList.add(kic.D(-10, null));
     }
 
     private final void g(Object obj, Object obj2) {
@@ -238,7 +238,7 @@ public final class c implements smc {
         String str;
         pk1 pk1Var = (pk1) this.b;
         ArrayList arrayList2 = (ArrayList) obj;
-        tjc tjcVar = (tjc) obj2;
+        vjc vjcVar = (vjc) obj2;
         rk1 rk1Var = pk1Var.f;
         int i = pk1Var.d;
         int i2 = rk1.E;
@@ -252,8 +252,8 @@ public final class c implements smc {
         while (i3 < size) {
             Object obj3 = arrayList.get(i3);
             i3++;
-            int i4 = d9b.b;
-            iic M = iic.M(d9b.class);
+            int i4 = f9b.b;
+            kic M = kic.M(f9b.class);
             M.H = (TL_stars.StarsTransaction) obj3;
             M.r = true;
             arrayList2.add(M);
@@ -264,14 +264,14 @@ public final class c implements smc {
             str = rk1Var.n;
         }
         if (!TextUtils.isEmpty(str)) {
-            arrayList2.add(iic.q(arrayList2.size(), 7));
-            arrayList2.add(iic.q(arrayList2.size(), 7));
-            arrayList2.add(iic.q(arrayList2.size(), 7));
+            arrayList2.add(kic.q(arrayList2.size(), 7));
+            arrayList2.add(kic.q(arrayList2.size(), 7));
+            arrayList2.add(kic.q(arrayList2.size(), 7));
         }
     }
 
     private final void h(Object obj, Object obj2) {
-        ((ChatActivityEnterView) this.b).x0((Canvas) obj, (rmc) obj2);
+        ((ChatActivityEnterView) this.b).x0((Canvas) obj, (umc) obj2);
     }
 
     private final void i(java.lang.Object r21, java.lang.Object r22) {

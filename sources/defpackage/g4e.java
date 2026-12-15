@@ -1,11 +1,17 @@
 package defpackage;
-public abstract class g4e {
-    public void b() {
+public final class g4e implements iz7 {
+    public static final g4e a = new Object();
+
+    static {
+        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)));
     }
 
-    public void c(qk0 qk0Var) {
-    }
-
-    public void a(int i, CharSequence charSequence) {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

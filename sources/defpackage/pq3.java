@@ -28,7 +28,7 @@ public final class pq3 extends FrameLayout {
     public final Paint G;
     public final gn G0;
     private final Path H;
-    public p15 H0;
+    public r15 H0;
     public rm0 I;
     public final gn I0;
     public rm0 J;
@@ -47,7 +47,7 @@ public final class pq3 extends FrameLayout {
     public final gn W;
     public final zp3 a;
     public final gn a0;
-    public final ayb b;
+    public final cyb b;
     public final gn b0;
     public final View c;
     public final gn c0;
@@ -89,7 +89,7 @@ public final class pq3 extends FrameLayout {
     public static final float N0 = bm.M(36.0f);
     public static final float O0 = bm.M(8.0f);
 
-    public pq3(Context context, ayb aybVar, zp3 zp3Var) {
+    public pq3(Context context, cyb cybVar, zp3 zp3Var) {
         super(context);
         this.w = new Paint(1);
         Paint paint = new Paint(1);
@@ -126,7 +126,7 @@ public final class pq3 extends FrameLayout {
         this.s0 = new gn(this, 0L, 300L, f73Var);
         this.t0 = new Paint(1);
         this.v0 = new gn(this, 0L, 260L, f73Var3);
-        String M02 = ii6.M0(2131744892, null);
+        String M02 = ki6.M0(2131744892, null);
         this.w0 = M02;
         this.z0 = true;
         this.C0 = new gn(this, 0L, 380L, f73Var2);
@@ -135,7 +135,7 @@ public final class pq3 extends FrameLayout {
         this.G0 = new gn(this, 0L, 160L, f73Var);
         this.I0 = new gn(this, 0L, 300L, f73Var);
         this.a = zp3Var;
-        this.b = aybVar;
+        this.b = cybVar;
         setWillNotDraw(false);
         setClipChildren(false);
         View view = new View(context);
@@ -158,7 +158,7 @@ public final class pq3 extends FrameLayout {
         ioVar.w(bm.M(15.0f));
         ioVar.x(bm.o());
         ioVar.setCallback(this);
-        ioVar.t(ii6.M0(2131744885, null), false, true);
+        ioVar.t(ki6.M0(2131744885, null), false, true);
         io ioVar2 = new io(false, false, false);
         this.x0 = ioVar2;
         ioVar2.n(0.33f, 260L, f73Var3);
@@ -235,9 +235,9 @@ public final class pq3 extends FrameLayout {
     }
 
     public final void a() {
-        p15 p15Var = this.H0;
-        if (p15Var != null && !p15Var.O) {
-            p15Var.c(null);
+        r15 r15Var = this.H0;
+        if (r15Var != null && !r15Var.O) {
+            r15Var.c(null);
             invalidate();
         }
     }
@@ -444,8 +444,8 @@ public final class pq3 extends FrameLayout {
                 f8 = M4;
                 view.layout((int) rectF6.left, (int) rectF6.top, (int) rectF6.right, (int) rectF6.bottom);
             }
-            p15 p15Var = this.H0;
-            if (p15Var != null && !p15Var.O) {
+            r15 r15Var = this.H0;
+            if (r15Var != null && !r15Var.O) {
                 z6 = true;
             } else {
                 z6 = false;
@@ -504,7 +504,7 @@ public final class pq3 extends FrameLayout {
                 paint = paint2;
                 f13 = f;
                 rectF4 = rectF7;
-                u45.a(canvas, rectF2.left, rectF2.top, rectF2.right, rectF2.bottom, rectF2.height() / 2.0f, this.i0, min * this.m0, this.l0);
+                w45.a(canvas, rectF2.left, rectF2.top, rectF2.right, rectF2.bottom, rectF2.height() / 2.0f, this.i0, min * this.m0, this.l0);
                 this.q0.rewind();
                 this.q0.addRoundRect(rectF9, rectF9.height() / 2.0f, rectF9.height() / 2.0f, Path.Direction.CW);
                 canvas.clipPath(this.q0);
@@ -523,7 +523,7 @@ public final class pq3 extends FrameLayout {
                 paint = paint2;
                 c(canvas2, this.I, rectF3, f28);
                 canvas2 = canvas;
-                u45.a(canvas2, rectF3.left, rectF3.top, rectF3.right, rectF3.bottom, rectF3.height() / 2.0f, this.i0, this.m0 * f28, this.l0);
+                w45.a(canvas2, rectF3.left, rectF3.top, rectF3.right, rectF3.bottom, rectF3.height() / 2.0f, this.i0, this.m0 * f28, this.l0);
             }
             if (f11 > 0.0f) {
                 float M12 = rectF3.left + bm.M(12.0f);
@@ -594,7 +594,7 @@ public final class pq3 extends FrameLayout {
                 canvas2.restore();
                 float M15 = (((rectF3.right - bm.M(10.0f)) - bm.M(14.0f)) - bm.M(8.0f)) - bm.M(1.0f);
                 Paint paint5 = this.E;
-                paint5.setAlpha((eyb.p1(0.14f, this.j0) >>> 24) & 255);
+                paint5.setAlpha((gyb.p1(0.14f, this.j0) >>> 24) & 255);
                 int alpha = paint5.getAlpha();
                 float f32 = 1.0f - d5;
                 paint5.setAlpha((int) (alpha * f11 * f32));
@@ -632,7 +632,7 @@ public final class pq3 extends FrameLayout {
                 canvas2.scale(U14, U14, rectF4.centerX(), rectF4.centerY());
                 float min3 = Math.min(1.0f, d8 * 1.5f) * 1.0f;
                 c(canvas2, this.J, rectF4, min3);
-                u45.a(canvas2, rectF4.left, rectF4.top, rectF4.right, rectF4.bottom, rectF4.height() / 2.0f, this.i0, this.m0 * min3, this.l0);
+                w45.a(canvas2, rectF4.left, rectF4.top, rectF4.right, rectF4.bottom, rectF4.height() / 2.0f, this.i0, this.m0 * min3, this.l0);
                 int centerX = (int) rectF4.centerX();
                 int centerY2 = (int) rectF4.centerY();
                 int M17 = centerX - bm.M(12.0f);
@@ -675,7 +675,7 @@ public final class pq3 extends FrameLayout {
             }
             float f35 = f2;
             float max3 = Math.max(0.0f, Math.min(1.0f, f35));
-            float z15 = l4c.z(max3, f3, 3.0f, max3 * max3);
+            float z15 = n4c.z(max3, f3, 3.0f, max3 * max3);
             float f36 = f35 * 1.5f;
             float max4 = Math.max(0.0f, Math.min(1.0f, f36));
             if (this.g0 == 3) {
@@ -688,11 +688,11 @@ public final class pq3 extends FrameLayout {
             float f37 = 1.0f - z15;
             canvas2.translate(0.0f, bm.M(6.0f) * f37);
             float f38 = (z15 * 0.1f) + 0.9f;
-            float z16 = l4c.z(d10, 0.06f, 1.0f, f38);
+            float z16 = n4c.z(d10, 0.06f, 1.0f, f38);
             canvas2.scale(z16, z16, rectF14.centerX(), rectF14.centerY());
             c(canvas2, this.L, rectF14, max4);
             float f39 = M21 / 2.0f;
-            u45.a(canvas2, rectF14.left, rectF14.top, rectF14.right, rectF14.bottom, f39, this.i0, this.m0 * max4, this.l0);
+            w45.a(canvas2, rectF14.left, rectF14.top, rectF14.right, rectF14.bottom, f39, this.i0, this.m0 * max4, this.l0);
             int M23 = bm.M(18.5f);
             float f40 = M23 / 2.0f;
             float centerX2 = ((int) rectF14.centerX()) - f40;
@@ -719,7 +719,7 @@ public final class pq3 extends FrameLayout {
             float f42 = (1.0f - (d11 * 0.04f)) * f38;
             canvas2.scale(f42, f42, rectF12.left + bm.M(18.0f), rectF12.bottom);
             c(canvas2, this.K, rectF12, max4);
-            u45.a(canvas2, rectF12.left, rectF12.top, rectF12.right, rectF12.bottom, f39, this.i0, this.m0 * max4, this.l0);
+            w45.a(canvas2, rectF12.left, rectF12.top, rectF12.right, rectF12.bottom, f39, this.i0, this.m0 * max4, this.l0);
             float centerY4 = rectF12.centerY();
             int M24 = (int) (rectF12.left + bm.M(12.0f));
             int M25 = (int) (centerY4 - bm.M(9.0f));
@@ -782,15 +782,15 @@ public final class pq3 extends FrameLayout {
         int i;
         int i2;
         int i3;
-        int i4 = eyb.X5;
-        ayb aybVar = this.b;
-        if (bm.B(eyb.u0(i4, aybVar)) < 0.5f) {
+        int i4 = gyb.X5;
+        cyb cybVar = this.b;
+        if (bm.B(gyb.u0(i4, cybVar)) < 0.5f) {
             z = true;
         } else {
             z = false;
         }
         this.i0 = z;
-        int u0 = eyb.u0(eyb.A6, aybVar);
+        int u0 = gyb.u0(gyb.A6, cybVar);
         this.j0 = u0;
         this.k0 = u0;
         this.s.u(u0);
@@ -815,7 +815,7 @@ public final class pq3 extends FrameLayout {
             i2 = 335544320;
         }
         this.x.setColor(i2);
-        this.E.setColor(eyb.p1(0.14f, this.j0));
+        this.E.setColor(gyb.p1(0.14f, this.j0));
         Paint paint = this.y;
         paint.setColor(16777216);
         float M = bm.M(8.0f);

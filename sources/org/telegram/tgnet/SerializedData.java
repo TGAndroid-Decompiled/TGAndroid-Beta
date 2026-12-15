@@ -147,7 +147,7 @@ public class SerializedData extends AbstractSerializedData {
                 }
                 return (byte) 0;
             }
-            pfc.h("read byte error", e);
+            rfc.h("read byte error", e);
             return (byte) 0;
         }
     }
@@ -186,7 +186,7 @@ public class SerializedData extends AbstractSerializedData {
                 }
                 return null;
             }
-            pfc.h("read byte array error", e);
+            rfc.h("read byte array error", e);
             return null;
         }
     }
@@ -210,7 +210,7 @@ public class SerializedData extends AbstractSerializedData {
                 }
                 return;
             }
-            pfc.h("read bytes error", e);
+            rfc.h("read bytes error", e);
         }
     }
 
@@ -234,7 +234,7 @@ public class SerializedData extends AbstractSerializedData {
                 }
                 return 0.0d;
             }
-            pfc.h("read double error", e);
+            rfc.h("read double error", e);
             return 0.0d;
         }
     }
@@ -252,7 +252,7 @@ public class SerializedData extends AbstractSerializedData {
                 }
                 return 0.0f;
             }
-            pfc.h("read float error", e);
+            rfc.h("read float error", e);
             return 0.0f;
         }
     }
@@ -272,7 +272,7 @@ public class SerializedData extends AbstractSerializedData {
                     }
                     return 0;
                 }
-                pfc.h("read int32 error", e);
+                rfc.h("read int32 error", e);
                 return 0;
             }
         }
@@ -294,7 +294,7 @@ public class SerializedData extends AbstractSerializedData {
                     }
                     return 0L;
                 }
-                pfc.h("read int64 error", e);
+                rfc.h("read int64 error", e);
                 return 0L;
             }
         }
@@ -335,7 +335,7 @@ public class SerializedData extends AbstractSerializedData {
                 }
                 return null;
             }
-            pfc.h("read string error", e);
+            rfc.h("read string error", e);
             return null;
         }
     }

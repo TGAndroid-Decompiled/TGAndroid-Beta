@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class gu1 extends sl8 {
+public final class gu1 extends ul8 {
     public final gw1 a;
 
     public gu1(gw1 gw1Var) {
@@ -9,7 +9,7 @@ public final class gu1 extends sl8 {
     }
 
     @Override
-    public final zl8 M(bb7 bb7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return this.a.b7(bb7Var, fileLocation, i, z, false);
+    public final bm8 M(db7 db7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.a.b7(db7Var, fileLocation, i, z, false);
     }
 }

@@ -2,18 +2,41 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class re9 extends hic {
+import org.telegram.tgnet.TLObject;
+public final class re9 extends jic {
     public static final int b = 0;
 
     static {
-        hic.h(new hic());
+        jic.h(new jic());
     }
 
     @Override
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        ro4 ro4Var = new ro4(context, null);
-        ro4Var.setViewType(16);
-        ro4Var.setMinimumHeight(bm.M(48.0f));
-        return ro4Var;
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
+        nc7 nc7Var = (nc7) view;
+        nc7Var.a((TLObject) kicVar.H, kicVar.A, true);
+        nc7Var.setOnClickListener(kicVar.E);
+    }
+
+    @Override
+    public final boolean c(kic kicVar, kic kicVar2) {
+        if (kicVar.C == kicVar2.C) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        nc7 nc7Var = new nc7(context);
+        nc7Var.setBackground(gyb.K0(false));
+        return nc7Var;
+    }
+
+    @Override
+    public final boolean e(kic kicVar, kic kicVar2) {
+        if (kicVar.C == kicVar2.C) {
+            return true;
+        }
+        return false;
     }
 }

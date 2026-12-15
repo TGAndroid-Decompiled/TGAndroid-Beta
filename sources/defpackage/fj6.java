@@ -1,40 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class fj6 extends View {
-    public final Drawable a;
-    public final ImageReceiver b;
-
-    public fj6(nj6 nj6Var, Context context) {
-        super(context);
-        this.a = getContext().getResources().getDrawable(2131231658).mutate();
-        ad0 ad0Var = new ad0((ayb) null);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.b = imageReceiver;
-        ad0Var.q(nj6Var.getUserConfig().f());
-        imageReceiver.U(nj6Var.getUserConfig().f(), ad0Var, null);
-    }
+import android.text.InputFilter;
+import android.text.Spanned;
+public final class fj6 implements InputFilter {
+    public final byte a;
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int M = bm.M(62.0f);
-        int M2 = bm.M(85.0f);
-        Drawable drawable = this.a;
-        drawable.setBounds(0, 0, M, M2);
-        drawable.draw(canvas);
-        int M3 = bm.M(62.0f);
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.q0(M3);
-        imageReceiver.i0(bm.M(6.0f), bm.M(6.0f), bm.M(50.0f), bm.M(50.0f));
-        imageReceiver.h(canvas, null);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(62.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(85.0f), 1073741824));
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                if (charSequence != null) {
+                    String charSequence2 = charSequence.toString();
+                    if (charSequence2.contains("\n")) {
+                        return charSequence2.replaceAll("\n", "");
+                    }
+                }
+                return null;
+            default:
+                return String.valueOf(charSequence).replaceAll("[^\\d_\\p{L}\\x{200c}\\x{00b7}\\x{0d80}-\\x{0dff}]", "");
+        }
     }
 }

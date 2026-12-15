@@ -1,89 +1,50 @@
 package defpackage;
 
-import android.view.View;
-import android.view.Window;
-public class qdd extends qef {
-    public final Window a;
-    public final lx8 b;
-
-    public qdd(Window window, lx8 lx8Var) {
-        this.a = window;
-        this.b = lx8Var;
-    }
-
-    @Override
-    public final void a() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i == 8) {
-                            ((jv8) this.b.b).v2();
+import android.view.WindowInsets;
+public abstract class qdd {
+    public static int a(int i) {
+        int statusBars;
+        int i2 = 0;
+        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
+            if ((i & i3) != 0) {
+                if (i3 != 1) {
+                    if (i3 != 2) {
+                        if (i3 != 4) {
+                            if (i3 != 8) {
+                                if (i3 != 16) {
+                                    if (i3 != 32) {
+                                        if (i3 != 64) {
+                                            if (i3 != 128) {
+                                                if (i3 == 512) {
+                                                    statusBars = WindowInsets.Type.systemOverlays();
+                                                }
+                                            } else {
+                                                statusBars = WindowInsets.Type.displayCutout();
+                                            }
+                                        } else {
+                                            statusBars = WindowInsets.Type.tappableElement();
+                                        }
+                                    } else {
+                                        statusBars = WindowInsets.Type.mandatorySystemGestures();
+                                    }
+                                } else {
+                                    statusBars = WindowInsets.Type.systemGestures();
+                                }
+                            } else {
+                                statusBars = WindowInsets.Type.ime();
+                            }
+                        } else {
+                            statusBars = WindowInsets.Type.captionBar();
                         }
                     } else {
-                        h(2);
+                        statusBars = WindowInsets.Type.navigationBars();
                     }
                 } else {
-                    h(4);
+                    statusBars = WindowInsets.Type.statusBars();
                 }
+                i2 |= statusBars;
             }
         }
-    }
-
-    @Override
-    public final boolean c() {
-        if ((this.a.getDecorView().getSystemUiVisibility() & 8192) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void e(boolean z) {
-        if (z) {
-            Window window = this.a;
-            window.clearFlags(67108864);
-            window.addFlags(Integer.MIN_VALUE);
-            h(8192);
-            return;
-        }
-        i(8192);
-    }
-
-    @Override
-    public final void f() {
-        this.a.getDecorView().setTag(356039078, 2);
-        i(2048);
-        h(4096);
-    }
-
-    @Override
-    public final void g() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i == 8) {
-                            ((jv8) this.b.b).P2();
-                        }
-                    } else {
-                        i(2);
-                    }
-                } else {
-                    i(4);
-                    this.a.clearFlags(1024);
-                }
-            }
-        }
-    }
-
-    public final void h(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void i(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
+        return i2;
     }
 }

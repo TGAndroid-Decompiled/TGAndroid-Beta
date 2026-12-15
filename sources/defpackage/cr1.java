@@ -5,8 +5,8 @@ import org.telegram.tgnet.TLRPC;
 public final class cr1 extends zb2 {
     public final gw1 O;
 
-    public cr1(gw1 gw1Var, Activity activity, int i, TLRPC.Document document, ayb aybVar) {
-        super(activity, i, document, aybVar);
+    public cr1(gw1 gw1Var, Activity activity, int i, TLRPC.Document document, cyb cybVar) {
+        super(activity, i, document, cybVar);
         this.O = gw1Var;
     }
 

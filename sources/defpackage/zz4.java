@@ -1,96 +1,110 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.tgnet.tl.TL_stars;
-public final class zz4 implements smc {
-    public final byte a;
-    public final long b;
-    public final Object c;
-    public final Object d;
+import android.accounts.Account;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.RemoteException;
+import android.util.Log;
+import com.google.android.gms.common.api.Scope;
+public final class zz4 extends c4 {
+    public static final Parcelable.Creator<zz4> CREATOR = new wff((byte) 1);
+    public static final Scope[] F = new Scope[0];
+    public static final yb4[] G = new yb4[0];
+    public final String E;
+    public final int a;
+    public final int b;
+    public final int c;
+    public String d;
+    public IBinder e;
+    public Scope[] f;
+    public Bundle h;
+    public Account n;
+    public yb4[] r;
+    public yb4[] s;
+    public final boolean w;
+    public final int x;
+    public boolean y;
 
-    public zz4(Object obj, long j, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
-        this.d = obj2;
+    public zz4(int i, int i2, int i3, String str, IBinder iBinder, Scope[] scopeArr, Bundle bundle, Account account, yb4[] yb4VarArr, yb4[] yb4VarArr2, boolean z, int i4, boolean z2, String str2) {
+        Scope[] scopeArr2;
+        Bundle bundle2;
+        yb4[] yb4VarArr3;
+        Account account2;
+        IInterface yedVar;
+        if (scopeArr == null) {
+            scopeArr2 = F;
+        } else {
+            scopeArr2 = scopeArr;
+        }
+        if (bundle == null) {
+            bundle2 = new Bundle();
+        } else {
+            bundle2 = bundle;
+        }
+        yb4[] yb4VarArr4 = G;
+        if (yb4VarArr == null) {
+            yb4VarArr3 = yb4VarArr4;
+        } else {
+            yb4VarArr3 = yb4VarArr;
+        }
+        yb4VarArr4 = yb4VarArr2 != null ? yb4VarArr2 : yb4VarArr4;
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        if ("com.google.android.gms".equals(str)) {
+            this.d = "com.google.android.gms";
+        } else {
+            this.d = str;
+        }
+        if (i < 2) {
+            account2 = null;
+            if (iBinder != null) {
+                int i5 = f5.b;
+                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
+                if (queryLocalInterface instanceof ip5) {
+                    yedVar = (ip5) queryLocalInterface;
+                } else {
+                    yedVar = new yed(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
+                }
+                long clearCallingIdentity = Binder.clearCallingIdentity();
+                try {
+                    try {
+                        euf eufVar = (euf) yedVar;
+                        Parcel P = eufVar.P(eufVar.R(), 2);
+                        Account account3 = (Account) hwd.a(P, Account.CREATOR);
+                        P.recycle();
+                        Binder.restoreCallingIdentity(clearCallingIdentity);
+                        account2 = account3;
+                    } catch (RemoteException unused) {
+                        Log.w("AccountAccessor", "Remote account accessor probably died");
+                        Binder.restoreCallingIdentity(clearCallingIdentity);
+                    }
+                } catch (Throwable th) {
+                    Binder.restoreCallingIdentity(clearCallingIdentity);
+                    throw th;
+                }
+            }
+        } else {
+            this.e = iBinder;
+            account2 = account;
+        }
+        this.n = account2;
+        this.f = scopeArr2;
+        this.h = bundle2;
+        this.r = yb4VarArr3;
+        this.s = yb4VarArr4;
+        this.w = z;
+        this.x = i4;
+        this.y = z2;
+        this.E = str2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        TLRPC.Updates updates = null;
-        long j = this.b;
-        Object obj3 = this.d;
-        Object obj4 = this.c;
-        switch (b) {
-            case 0:
-                TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState = (TL_payments.TL_StarGiftAuctionState) obj;
-                ((hh) obj3).a(((f05) obj4).b(j), (TLRPC.TL_error) obj2);
-                return;
-            case 1:
-                w26 w26Var = (w26) obj4;
-                TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite = (TLRPC.TL_messages_importChatInvite) obj3;
-                TLRPC.ChatInviteJoinResult chatInviteJoinResult = (TLRPC.ChatInviteJoinResult) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultOk) {
-                    updates = ((TLRPC.TL_chatInviteJoinResultOk) chatInviteJoinResult).updates;
-                    mj7.s1(w26Var.a).Z3(updates, false);
-                } else if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultWebView) {
-                    bm.f3(new r26(w26Var, (TLRPC.TL_chatInviteJoinResultWebView) chatInviteJoinResult, this.b, (byte) 1));
-                }
-                bm.f3(new hb5(w26Var, tL_error, updates, tL_messages_importChatInvite, (byte) 9));
-                return;
-            case 2:
-                mj7 mj7Var = (mj7) obj4;
-                nr2 nr2Var = (nr2) obj3;
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (bool != null) {
-                    mj7Var.e3(0, j, true);
-                }
-                nr2Var.a(bool, tL_error2);
-                return;
-            case 3:
-                mj7 mj7Var2 = (mj7) obj4;
-                nr2 nr2Var2 = (nr2) obj3;
-                TLRPC.Bool bool2 = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                if (bool2 != null) {
-                    mj7Var2.e3(0, j, true);
-                }
-                nr2Var2.a(bool2, tL_error3);
-                return;
-            case 4:
-                eo6 eo6Var = (eo6) obj3;
-                TLRPC.auth_Authorization auth_authorization = (TLRPC.auth_Authorization) obj;
-                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
-                ((de) obj4).dismiss();
-                if (tL_error4 != null) {
-                    eo6Var.a(Long.valueOf(j), null, tL_error4.text);
-                    return;
-                } else {
-                    eo6Var.a(Long.valueOf(j), auth_authorization, null);
-                    return;
-                }
-            case 5:
-                hm9 hm9Var = (hm9) obj4;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
-                v3b v3bVar = (v3b) obj;
-                u11 u11Var = (u11) obj2;
-                u11Var.d();
-                e7b.u(hm9Var.a, v3bVar.a).f(v3bVar.b, tL_starGiftUnique, this.b, null, true, new p(hm9Var, u11Var, tL_starGiftUnique, (byte) 26));
-                return;
-            default:
-                ((u8b) obj4).T0((iic) obj3, this.b, (Boolean) obj, (String) obj2);
-                return;
-        }
-    }
-
-    public zz4(Object obj, Object obj2, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = j;
+    public final void writeToParcel(Parcel parcel, int i) {
+        wff.a(this, parcel, i);
     }
 }

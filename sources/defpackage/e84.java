@@ -2,7 +2,7 @@ package defpackage;
 
 import j$.util.Objects;
 import java.util.Arrays;
-public final class e84 implements jm7 {
+public final class e84 implements lm7 {
     public static final is4 g;
     public static final is4 h;
     public final String a;
@@ -14,10 +14,10 @@ public final class e84 implements jm7 {
 
     static {
         hs4 hs4Var = new hs4();
-        hs4Var.s = um7.n("application/id3");
+        hs4Var.s = wm7.n("application/id3");
         g = new is4(hs4Var);
         hs4 hs4Var2 = new hs4();
-        hs4Var2.s = um7.n("application/x-scte35");
+        hs4Var2.s = wm7.n("application/x-scte35");
         h = new is4(hs4Var2);
     }
 
@@ -112,6 +112,6 @@ public final class e84 implements jm7 {
     }
 
     @Override
-    public final void b(rz6 rz6Var) {
+    public final void b(tz6 tz6Var) {
     }
 }

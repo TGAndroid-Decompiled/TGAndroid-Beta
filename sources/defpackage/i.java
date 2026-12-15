@@ -16,7 +16,7 @@ public final class i implements Runnable {
         m41 m41Var = this.b;
         switch (b) {
             case 0:
-                new st8(42, m41Var.c, m41Var.X()).show();
+                new ut8(42, m41Var.c, m41Var.X()).show();
                 return;
             default:
                 if (LaunchActivity.S() != null) {
@@ -24,7 +24,7 @@ public final class i implements Runnable {
                         m41Var = m41.b0(LaunchActivity.S());
                     }
                     if (m41Var != null) {
-                        e41 I = m41Var.I(2131624093, ii6.M0(2131745862, null), ii6.M0(2131745825, null));
+                        e41 I = m41Var.I(2131624093, ki6.M0(2131745862, null), ki6.M0(2131745825, null));
                         I.j = 5000;
                         I.j();
                         return;

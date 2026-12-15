@@ -48,16 +48,16 @@ public final class k63 extends View {
         float U1;
         float U12;
         boolean z;
-        lu6 lu6Var;
+        nu6 nu6Var;
         float f;
         float f2;
-        mi8 mi8Var;
+        oi8 oi8Var;
         float f3;
         float f4;
         l63 l63Var = this.d;
         d63 d63Var = l63Var.h;
         int[] iArr = l63Var.y;
-        mlb mlbVar = l63Var.a;
+        olb olbVar = l63Var.a;
         if (l63Var.b == null) {
             return;
         }
@@ -69,7 +69,7 @@ public final class k63 extends View {
         if (l63Var.s < 1.0f) {
             this.b.rewind();
             RectF rectF = this.c;
-            rectF.set(0.0f, 0.0f, mlbVar.getWidth(), mlbVar.getHeight());
+            rectF.set(0.0f, 0.0f, olbVar.getWidth(), olbVar.getHeight());
             int[] iArr2 = l63Var.x;
             rectF.offset(iArr2[0], iArr2[1]);
             RectF rectF2 = bm.P;
@@ -89,15 +89,15 @@ public final class k63 extends View {
                 l63Var.b.getLocationOnScreen(iArr);
             }
             canvas.translate(iArr[0] * f6, iArr[1] * f6);
-            lu6 lu6Var2 = l63Var.b.J0;
-            if (lu6Var2 != null) {
-                f4 = lu6Var2.e;
-                f3 = lu6Var2.f;
+            nu6 nu6Var2 = l63Var.b.J0;
+            if (nu6Var2 != null) {
+                f4 = nu6Var2.e;
+                f3 = nu6Var2.f;
             } else {
                 f3 = 1.0f;
                 f4 = 1.0f;
             }
-            float U13 = bm.U1(1.0f, (l63Var.b.getScaleX() * (mi8Var.getWidth() / f4)) / mlbVar.getWidth(), f6);
+            float U13 = bm.U1(1.0f, (l63Var.b.getScaleX() * (oi8Var.getWidth() / f4)) / olbVar.getWidth(), f6);
             canvas.scale(U13, U13);
             canvas.rotate(l63Var.b.getRotation() * f6);
             canvas.translate(((l63Var.b.getContentWidth() * f4) / 2.0f) * f6, ((l63Var.b.getContentHeight() * f3) / 2.0f) * f6);
@@ -113,10 +113,10 @@ public final class k63 extends View {
         if (i2 > 0) {
             float contentWidth = l63Var.b.getContentWidth();
             float contentHeight = l63Var.b.getContentHeight();
-            lu6 lu6Var3 = l63Var.b.J0;
-            if (lu6Var3 != null) {
-                f2 = lu6Var3.e;
-                f = lu6Var3.f;
+            nu6 nu6Var3 = l63Var.b.J0;
+            if (nu6Var3 != null) {
+                f2 = nu6Var3.e;
+                f = nu6Var3.f;
             } else {
                 f = 1.0f;
                 f2 = 1.0f;
@@ -143,27 +143,27 @@ public final class k63 extends View {
         }
         canvas.translate(p63Var.d * 1.0f, p63Var.e * 1.0f);
         float f10 = (p63Var.f / z3) * containerWidth;
-        mi8 mi8Var2 = l63Var.b;
-        if (mi8Var2 != null && (lu6Var = mi8Var2.J0) != null) {
-            U1 = bm.U1(lu6Var.c, f10, f5);
+        oi8 oi8Var2 = l63Var.b;
+        if (oi8Var2 != null && (nu6Var = oi8Var2.J0) != null) {
+            U1 = bm.U1(nu6Var.c, f10, f5);
         } else {
             U1 = bm.U1(1.0f, f10, f5);
         }
         canvas.scale(U1, U1);
         canvas.translate(p63Var.b * f8 * 1.0f, p63Var.c * f9 * 1.0f);
         float e = l63Var.d.e(false, i3) + l63Var.b.getOrientation() + p63Var.g;
-        lu6 lu6Var4 = l63Var.b.J0;
-        if (lu6Var4 == null) {
+        nu6 nu6Var4 = l63Var.b.J0;
+        if (nu6Var4 == null) {
             U12 = bm.U1(0.0f, e, l63Var.s);
         } else {
-            U12 = bm.U1(lu6Var4.d + lu6Var4.k, e, l63Var.s);
+            U12 = bm.U1(nu6Var4.d + nu6Var4.k, e, l63Var.s);
         }
         canvas.rotate(U12);
         canvas.rotate(l63Var.b.getOrientation());
         gn gnVar = l63Var.c;
         if (l63Var.F) {
-            lu6 lu6Var5 = l63Var.b.J0;
-            if (lu6Var5 != null && lu6Var5.l) {
+            nu6 nu6Var5 = l63Var.b.J0;
+            if (nu6Var5 != null && nu6Var5.l) {
                 z = true;
             }
             z = false;
@@ -176,9 +176,9 @@ public final class k63 extends View {
         }
         canvas.scale(bm.U1(1.0f, -1.0f, gnVar.d(z)), 1.0f);
         canvas.translate((-l63Var.b.getContentWidth()) / 2.0f, (-l63Var.b.getContentHeight()) / 2.0f);
-        mi8 mi8Var3 = l63Var.b;
-        Paint paint2 = mi8Var3.H0;
-        Bitmap bitmap = mi8Var3.C0;
+        oi8 oi8Var3 = l63Var.b;
+        Paint paint2 = oi8Var3.H0;
+        Bitmap bitmap = oi8Var3.C0;
         if (bitmap != null) {
             paint2.setAlpha(255);
             canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);

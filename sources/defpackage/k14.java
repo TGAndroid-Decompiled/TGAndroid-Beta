@@ -4,7 +4,7 @@ import android.content.Context;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public abstract class k14 implements ov7 {
+public abstract class k14 implements qv7 {
     public final ArrayList a;
     public ArrayList b;
     public ArrayList[] c;
@@ -67,10 +67,10 @@ public abstract class k14 implements ov7 {
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         TLRPC.StickerSet stickerSet;
         ws1 ws1Var;
-        if (i == sv7.D0) {
+        if (i == uv7.D0) {
             for (int i3 = 0; i3 < this.b.size(); i3++) {
                 if (this.b.get(i3) == null) {
-                    qy6 d0 = qy6.d0(this.d);
+                    sy6 d0 = sy6.d0(this.d);
                     ArrayList arrayList = this.a;
                     TLRPC.TL_messages_stickerSet n0 = d0.n0((TLRPC.InputStickerSet) arrayList.get(i3), true);
                     if (this.b.size() == 1 && n0 != null && (stickerSet = n0.set) != null && !stickerSet.emojis) {
@@ -85,7 +85,7 @@ public abstract class k14 implements ov7 {
                         } else {
                             ws1Var = null;
                         }
-                        new qeb(context, eVar, inputStickerSet, null, ws1Var, m14Var.H0).show();
+                        new seb(context, eVar, inputStickerSet, null, ws1Var, m14Var.H0).show();
                         return;
                     }
                     this.b.set(i3, n0);

@@ -23,7 +23,7 @@ public final class c22 implements TextWatcher {
         int i;
         boolean z3;
         b32 b32Var = this.d;
-        ayb aybVar = b32Var.a;
+        cyb cybVar = b32Var.a;
         jo joVar = b32Var.A0;
         b22 b22Var = b32Var.Y1;
         int i2 = b32Var.N2;
@@ -58,7 +58,7 @@ public final class c22 implements TextWatcher {
                 i = -9999;
             }
             long j = i;
-            String E = ii6.E(j, ',');
+            String E = ki6.E(j, ',');
             if (joVar2.getVisibility() == 0) {
                 z3 = true;
             } else {
@@ -74,13 +74,13 @@ public final class c22 implements TextWatcher {
             joVar2.animate().setListener(null).cancel();
             joVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
             if (i < 0) {
-                gzb.U(joVar2, eyb.j7, aybVar);
+                izb.U(joVar2, gyb.j7, cybVar);
                 z2 = false;
             } else {
-                gzb.U(joVar2, eyb.s6, aybVar);
+                izb.U(joVar2, gyb.s6, cybVar);
                 z2 = true;
             }
-            joVar.c(ii6.E(j, ','), false, true);
+            joVar.c(ki6.E(j, ','), false, true);
             joVar.setAlpha(1.0f);
         } else {
             joVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new o91(this, (byte) 14));
@@ -91,7 +91,7 @@ public final class c22 implements TextWatcher {
             b32Var.d2 = z2;
             b32Var.R1.invalidate();
         }
-        if (!b32Var.i3 && !mj7.s1(i2).N3() && !glc.h(i2).p() && b32Var.M0 > mj7.s1(i2).n4.p1.f() && b32Var.M0 < mj7.s1(i2).n4.q1.f()) {
+        if (!b32Var.i3 && !oj7.s1(i2).N3() && !ilc.h(i2).p() && b32Var.M0 > oj7.s1(i2).n4.p1.f() && b32Var.M0 < oj7.s1(i2).n4.q1.f()) {
             b32Var.i3 = true;
             b32Var.b1(this.c);
         }

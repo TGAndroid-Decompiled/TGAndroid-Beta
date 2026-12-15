@@ -1,10 +1,10 @@
 package defpackage;
 public interface wob {
-    mob j(int i, int i2, byte[] bArr);
+    public static final wuf B = new wuf((byte) 26);
 
-    void m(byte[] bArr, int i, int i2, vob vobVar, ew2 ew2Var);
+    boolean g(is4 is4Var);
 
-    int p();
+    yob p(is4 is4Var);
 
-    void reset();
+    int y(is4 is4Var);
 }

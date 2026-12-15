@@ -1,31 +1,37 @@
 package defpackage;
-public final class p96 {
-    public static final p96 a;
-    public static final p96 b;
-    public static final p96 c;
-    public static final p96 d;
-    public static final p96 e;
-    public static final p96[] f;
+public abstract class p96 {
+    public static final int[] a;
 
     static {
-        ?? r0 = new Enum("DESTROYED", 0);
-        a = r0;
-        ?? r1 = new Enum("INITIALIZED", 1);
-        b = r1;
-        ?? r3 = new Enum("CREATED", 2);
-        c = r3;
-        ?? r5 = new Enum("STARTED", 3);
-        d = r5;
-        ?? r7 = new Enum("RESUMED", 4);
-        e = r7;
-        f = new p96[]{r0, r1, r3, r5, r7};
-    }
-
-    public static p96 valueOf(String str) {
-        return (p96) Enum.valueOf(p96.class, str);
-    }
-
-    public static p96[] values() {
-        return (p96[]) f.clone();
+        int[] iArr = new int[q96.values().length];
+        try {
+            iArr[q96.ON_CREATE.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[q96.ON_STOP.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[q96.ON_START.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[q96.ON_PAUSE.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[q96.ON_RESUME.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[q96.ON_DESTROY.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[q96.ON_ANY.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        a = iArr;
     }
 }

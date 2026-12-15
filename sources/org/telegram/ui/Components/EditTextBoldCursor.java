@@ -79,7 +79,7 @@ public class EditTextBoldCursor extends cx3 {
     public View b1;
     public final GradientDrawable c0;
     public View c1;
-    public lob d0;
+    public nob d0;
     public int d1;
     public float e0;
     public boolean e1;
@@ -330,7 +330,7 @@ public class EditTextBoldCursor extends cx3 {
         return this.z1;
     }
 
-    public ayb getResourcesProvider() {
+    public cyb getResourcesProvider() {
         return null;
     }
 
@@ -552,12 +552,12 @@ public class EditTextBoldCursor extends cx3 {
             tj2.c();
             d.h(runnable);
             sj2 e = d.e(2);
-            rh9 rh9Var = e.d;
-            if (rh9Var == null) {
-                rh9Var = new rh9(0, false);
-                e.d = rh9Var;
+            th9 th9Var = e.d;
+            if (th9Var == null) {
+                th9Var = new th9(0, false);
+                e.d = th9Var;
             }
-            rh9Var.add(runnable);
+            th9Var.add(runnable);
             return true;
         }
         return super.postDelayed(runnable, j);
@@ -683,7 +683,7 @@ public class EditTextBoldCursor extends cx3 {
     }
 
     public void setHandlesColor(int i) {
-        if (Build.VERSION.SDK_INT >= 29 && !tef.b() && this.y1 != i) {
+        if (Build.VERSION.SDK_INT >= 29 && !vef.b() && this.y1 != i) {
             this.y1 = i;
             this.x1 = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
             A(this.u1, false);
@@ -865,7 +865,7 @@ public class EditTextBoldCursor extends cx3 {
         CharSequence charSequence4 = charSequence;
         qw3 qw3Var = this.u0;
         if (qw3Var != null) {
-            qw3Var.t(charSequence4, !ii6.a0, true);
+            qw3Var.t(charSequence4, !ki6.a0, true);
             return;
         }
         if (charSequence4 == null) {
@@ -877,17 +877,17 @@ public class EditTextBoldCursor extends cx3 {
         } else {
             z2 = z;
         }
-        lob lobVar = this.d0;
+        nob nobVar = this.d0;
         if (z2) {
-            if (lobVar == null) {
-                lobVar = new lob(this);
-                this.d0 = lobVar;
+            if (nobVar == null) {
+                nobVar = new nob(this);
+                this.d0 = nobVar;
             }
-            lob lobVar2 = lobVar;
+            nob nobVar2 = nobVar;
             StaticLayout staticLayout = this.p0;
             CharSequence charSequence6 = this.w0;
             if (staticLayout != null && !charSequence6.equals(charSequence5)) {
-                ValueAnimator valueAnimator = lobVar2.j;
+                ValueAnimator valueAnimator = nobVar2.j;
                 if (valueAnimator != null) {
                     valueAnimator.cancel();
                 }
@@ -913,44 +913,44 @@ public class EditTextBoldCursor extends cx3 {
                     spannableStringBuilder.setSpan(new w03((byte) 1), indexOf, charSequence3.length() + indexOf, 0);
                     int M = bm.M(400.0f);
                     Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-                    lobVar2.b = new StaticLayout(spannableStringBuilder, textPaint, M, alignment, 1.0f, 0.0f, false);
+                    nobVar2.b = new StaticLayout(spannableStringBuilder, textPaint, M, alignment, 1.0f, 0.0f, false);
                     StaticLayout staticLayout2 = new StaticLayout(spannableStringBuilder2, textPaint, bm.M(400.0f), alignment, 1.0f, 0.0f, false);
-                    lobVar2.d = staticLayout2;
-                    lobVar2.e = true;
-                    lobVar2.f = z3;
+                    nobVar2.d = staticLayout2;
+                    nobVar2.e = true;
+                    nobVar2.f = z3;
                     if (indexOf == 0) {
                         f = 0.0f;
                     } else {
                         f = -staticLayout2.getPrimaryHorizontal(indexOf);
                     }
-                    lobVar2.h = f;
-                    lobVar2.c = null;
-                    lobVar2.g = false;
+                    nobVar2.h = f;
+                    nobVar2.c = null;
+                    nobVar2.g = false;
                 } else {
                     int M2 = bm.M(400.0f);
                     Layout.Alignment alignment2 = Layout.Alignment.ALIGN_NORMAL;
-                    lobVar2.b = new StaticLayout(charSequence5, textPaint, M2, alignment2, 1.0f, 0.0f, false);
-                    lobVar2.c = new StaticLayout(charSequence6, textPaint, bm.M(400.0f), alignment2, 1.0f, 0.0f, false);
-                    lobVar2.d = null;
-                    lobVar2.e = true;
-                    lobVar2.g = true;
-                    lobVar2.h = 0.0f;
+                    nobVar2.b = new StaticLayout(charSequence5, textPaint, M2, alignment2, 1.0f, 0.0f, false);
+                    nobVar2.c = new StaticLayout(charSequence6, textPaint, bm.M(400.0f), alignment2, 1.0f, 0.0f, false);
+                    nobVar2.d = null;
+                    nobVar2.e = true;
+                    nobVar2.g = true;
+                    nobVar2.h = 0.0f;
                 }
-                lobVar2.i = 0.0f;
+                nobVar2.i = 0.0f;
                 ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                lobVar2.j = ofFloat;
-                ofFloat.addUpdateListener(new wjb(lobVar2, (byte) 1));
-                lobVar2.j.addListener(new icb(lobVar2, (byte) 8));
-                lobVar2.j.setDuration(150L);
-                lobVar2.j.setInterpolator(f73.f);
-                lobVar2.j.start();
+                nobVar2.j = ofFloat;
+                ofFloat.addUpdateListener(new yjb(nobVar2, (byte) 1));
+                nobVar2.j.addListener(new kcb(nobVar2, (byte) 8));
+                nobVar2.j.setDuration(150L);
+                nobVar2.j.setInterpolator(f73.f);
+                nobVar2.j.start();
             }
-        } else if (lobVar != null) {
-            ValueAnimator valueAnimator2 = lobVar.j;
+        } else if (nobVar != null) {
+            ValueAnimator valueAnimator2 = nobVar.j;
             if (valueAnimator2 != null) {
                 valueAnimator2.cancel();
             }
-            lobVar.e = false;
+            nobVar.e = false;
         }
         this.w0 = charSequence5;
         if (getMeasuredWidth() != 0) {
@@ -1034,8 +1034,8 @@ public class EditTextBoldCursor extends cx3 {
         if (!hasSelection() || getSelectionStart() < 0 || getSelectionEnd() < 0 || getSelectionStart() == getSelectionEnd() || (text = getText()) == null) {
             return false;
         }
-        ta9[] ta9VarArr = (ta9[]) text.getSpans(getSelectionStart(), getSelectionEnd(), ta9.class);
-        if (ta9VarArr != null && ta9VarArr.length != 0) {
+        va9[] va9VarArr = (va9[]) text.getSpans(getSelectionStart(), getSelectionEnd(), va9.class);
+        if (va9VarArr != null && va9VarArr.length != 0) {
             return false;
         }
         return true;

@@ -1,26 +1,29 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class pwc extends AnimatorListenerAdapter {
+import android.media.AudioManager;
+import org.telegram.messenger.voip.VoIPService;
+public final class pwc implements Runnable {
     public final byte a;
-    public final qwc b;
+    public final VoIPService b;
+    public final AudioManager c;
 
-    public pwc(qwc qwcVar, byte b) {
+    public pwc(VoIPService voIPService, AudioManager audioManager, byte b) {
         this.a = b;
-        this.b = qwcVar;
+        this.b = voIPService;
+        this.c = audioManager;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        qwc qwcVar = this.b;
+        AudioManager audioManager = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                qwcVar.b.setVisibility(8);
+                voIPService.lambda$configureDeviceForCall$108(audioManager);
                 return;
             default:
-                qwcVar.c.setVisibility(8);
+                voIPService.lambda$configureDeviceForCall$109(audioManager);
                 return;
         }
     }

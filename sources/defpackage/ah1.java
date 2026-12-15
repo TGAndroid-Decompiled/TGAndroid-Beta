@@ -4,8 +4,8 @@ public final class ah1 extends cd2 {
     public ct0 X;
     public final ih1 Y;
 
-    public ah1(ih1 ih1Var, eg9 eg9Var, ayb aybVar) {
-        super(null, eg9Var, aybVar);
+    public ah1(ih1 ih1Var, gg9 gg9Var, cyb cybVar) {
+        super(null, gg9Var, cybVar);
         this.Y = ih1Var;
         this.W = -1;
     }

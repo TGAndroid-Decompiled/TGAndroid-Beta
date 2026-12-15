@@ -1,14 +1,19 @@
 package defpackage;
-public final class maf implements gz7 {
-    public static final maf a = new Object();
-    public static final se4 b = new se4("errorCode", o40.o(l4c.p(zxd.class, new uvd(1))));
-    public static final se4 c = new se4("subjectSegmenterOptions", o40.o(l4c.p(zxd.class, new uvd(2))));
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        pqf pqfVar = (pqf) obj;
-        hz7 hz7Var = (hz7) obj2;
-        hz7Var.a(b, pqfVar.a);
-        hz7Var.a(c, pqfVar.b);
+import java.nio.ByteBuffer;
+public abstract class maf {
+    public final nm7 a(pm7 pm7Var) {
+        boolean z;
+        ByteBuffer byteBuffer = pm7Var.c;
+        byteBuffer.getClass();
+        if (byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        o7f.f(z);
+        return b(pm7Var, byteBuffer);
     }
+
+    public abstract nm7 b(pm7 pm7Var, ByteBuffer byteBuffer);
 }

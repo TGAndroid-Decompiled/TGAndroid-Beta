@@ -38,14 +38,14 @@ import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.WeakHashMap;
-public final class bq extends pp implements j87, LayoutInflater.Factory2 {
-    public static final mva r0 = new mva(0);
+public final class bq extends pp implements l87, LayoutInflater.Factory2 {
+    public static final ova r0 = new ova(0);
     public static final int[] s0 = {16842836};
     public static final boolean t0 = !"robolectric".equals(Build.FINGERPRINT);
     public ActionBarContextView E;
     public PopupWindow F;
     public qp G;
-    public jtc H;
+    public ltc H;
     public final boolean I;
     public boolean J;
     public ViewGroup K;
@@ -81,14 +81,14 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
     public final qp k0;
     public boolean l0;
     public Rect m0;
-    public tcd n;
+    public vcd n;
     public Rect n0;
     public cs o0;
     public OnBackInvokedDispatcher p0;
     public OnBackInvokedCallback q0;
     public CharSequence r;
     public ActionBarOverlayLayout s;
-    public zv9 w;
+    public bw9 w;
     public pv2 x;
     public i9 y;
 
@@ -106,11 +106,11 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
         }
         if (this.c0 == -100) {
             String name = this.d.getClass().getName();
-            mva mvaVar = r0;
-            Integer num = (Integer) mvaVar.get(name);
+            ova ovaVar = r0;
+            Integer num = (Integer) ovaVar.get(name);
             if (num != null) {
                 this.c0 = num.intValue();
-                mvaVar.remove(this.d.getClass().getName());
+                ovaVar.remove(this.d.getClass().getName());
             }
         }
         if (window != null) {
@@ -120,12 +120,12 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
     }
 
     @Override
-    public final boolean C(l87 l87Var, MenuItem menuItem) {
+    public final boolean C(n87 n87Var, MenuItem menuItem) {
         int i;
         aq aqVar;
         Window.Callback callback = this.f.getCallback();
         if (callback != null && !this.a0) {
-            l87 k = l87Var.k();
+            n87 k = n87Var.k();
             aq[] aqVarArr = this.V;
             if (aqVarArr != null) {
                 i = aqVarArr.length;
@@ -153,8 +153,8 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
     }
 
     @Override
-    public final void R1(defpackage.l87 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bq.R1(l87):void");
+    public final void R1(defpackage.n87 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bq.R1(n87):void");
     }
 
     @Override
@@ -240,7 +240,7 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
                             }
                             i3 = xpVar.e();
                         } else {
-                            trb.b("Unknown value set for night mode. Please use one of the MODE_NIGHT values from AppCompatDelegate.");
+                            vrb.b("Unknown value set for night mode. Please use one of the MODE_NIGHT values from AppCompatDelegate.");
                             return false;
                         }
                     }
@@ -273,7 +273,7 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
         if (i6 >= 24) {
             tp.b(configuration2);
         } else {
-            ki6.b(sp.a(configuration2.locale));
+            mi6.b(sp.a(configuration2.locale));
         }
         if (i4 != i5) {
             c = 512;
@@ -288,17 +288,17 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
             resources.updateConfiguration(configuration3, null);
             if (i6 < 26 && i6 < 28) {
                 if (i6 >= 24) {
-                    if (!y8f.h) {
+                    if (!a9f.h) {
                         try {
                             Field declaredField = Resources.class.getDeclaredField("mResourcesImpl");
-                            y8f.g = declaredField;
+                            a9f.g = declaredField;
                             declaredField.setAccessible(true);
                         } catch (NoSuchFieldException e) {
                             Log.e("ResourcesFlusher", "Could not retrieve Resources#mResourcesImpl field", e);
                         }
-                        y8f.h = true;
+                        a9f.h = true;
                     }
-                    Field field = y8f.g;
+                    Field field = a9f.g;
                     if (field != null) {
                         try {
                             obj = field.get(resources);
@@ -307,17 +307,17 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
                             obj = null;
                         }
                         if (obj != null) {
-                            if (!y8f.b) {
+                            if (!a9f.b) {
                                 try {
                                     Field declaredField2 = obj.getClass().getDeclaredField("mDrawableCache");
-                                    y8f.a = declaredField2;
+                                    a9f.a = declaredField2;
                                     declaredField2.setAccessible(true);
                                 } catch (NoSuchFieldException e3) {
                                     Log.e("ResourcesFlusher", "Could not retrieve ResourcesImpl#mDrawableCache field", e3);
                                 }
-                                y8f.b = true;
+                                a9f.b = true;
                             }
-                            Field field2 = y8f.a;
+                            Field field2 = a9f.a;
                             if (field2 != null) {
                                 try {
                                     obj2 = field2.get(obj);
@@ -326,22 +326,22 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
                                 }
                             }
                             if (obj2 != null) {
-                                y8f.a(obj2);
+                                a9f.a(obj2);
                             }
                         }
                     }
                 } else {
-                    if (!y8f.b) {
+                    if (!a9f.b) {
                         try {
                             Field declaredField3 = Resources.class.getDeclaredField("mDrawableCache");
-                            y8f.a = declaredField3;
+                            a9f.a = declaredField3;
                             declaredField3.setAccessible(true);
                         } catch (NoSuchFieldException e5) {
                             Log.e("ResourcesFlusher", "Could not retrieve Resources#mDrawableCache field", e5);
                         }
-                        y8f.b = true;
+                        a9f.b = true;
                     }
-                    Field field3 = y8f.a;
+                    Field field3 = a9f.a;
                     if (field3 != null) {
                         try {
                             obj2 = field3.get(resources);
@@ -350,7 +350,7 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
                         }
                     }
                     if (obj2 != null) {
-                        y8f.a(obj2);
+                        a9f.a(obj2);
                     }
                 }
             }
@@ -419,14 +419,14 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
                 }
                 return;
             }
-            trb.b("AppCompat has already installed itself into the Window");
+            vrb.b("AppCompat has already installed itself into the Window");
             return;
         }
-        trb.b("AppCompat has already installed itself into the Window");
+        vrb.b("AppCompat has already installed itself into the Window");
     }
 
-    public final void f(int i, aq aqVar, l87 l87Var) {
-        if (l87Var == null) {
+    public final void f(int i, aq aqVar, n87 n87Var) {
+        if (n87Var == null) {
             if (aqVar == null && i >= 0) {
                 aq[] aqVarArr = this.V;
                 if (i < aqVarArr.length) {
@@ -434,7 +434,7 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
                 }
             }
             if (aqVar != null) {
-                l87Var = aqVar.h;
+                n87Var = aqVar.h;
             }
         }
         if ((aqVar == null || aqVar.m) && !this.a0) {
@@ -443,14 +443,14 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
             wpVar.getClass();
             try {
                 wpVar.d = true;
-                callback.onPanelClosed(i, l87Var);
+                callback.onPanelClosed(i, n87Var);
             } finally {
                 wpVar.d = false;
             }
         }
     }
 
-    public final void g(l87 l87Var) {
+    public final void g(n87 n87Var) {
         e9 e9Var;
         if (this.U) {
             return;
@@ -458,7 +458,7 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
         this.U = true;
         ActionBarOverlayLayout actionBarOverlayLayout = this.s;
         actionBarOverlayLayout.e();
-        ActionMenuView actionMenuView = ((u7c) actionBarOverlayLayout.e).a.a;
+        ActionMenuView actionMenuView = ((w7c) actionBarOverlayLayout.e).a.a;
         if (actionMenuView != null && (e9Var = actionMenuView.K) != null) {
             e9Var.d();
             b9 b9Var = e9Var.K;
@@ -468,7 +468,7 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
         }
         Window.Callback callback = this.f.getCallback();
         if (callback != null && !this.a0) {
-            callback.onPanelClosed(108, l87Var);
+            callback.onPanelClosed(108, n87Var);
         }
         this.U = false;
     }
@@ -479,7 +479,7 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
         e9 e9Var;
         if (z && aqVar.a == 0 && (actionBarOverlayLayout = this.s) != null) {
             actionBarOverlayLayout.e();
-            ActionMenuView actionMenuView = ((u7c) actionBarOverlayLayout.e).a.a;
+            ActionMenuView actionMenuView = ((w7c) actionBarOverlayLayout.e).a.a;
             if (actionMenuView != null && (e9Var = actionMenuView.K) != null && e9Var.f()) {
                 g(aqVar.h);
                 return;
@@ -534,7 +534,7 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
         Context context;
         if (!this.J) {
             Context context2 = this.e;
-            int[] iArr = za9.j;
+            int[] iArr = bb9.j;
             TypedArray obtainStyledAttributes = context2.obtainStyledAttributes(iArr);
             if (obtainStyledAttributes.hasValue(117)) {
                 if (obtainStyledAttributes.getBoolean(126, false)) {
@@ -586,13 +586,13 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
                     viewGroup = this.R ? (ViewGroup) from.inflate(2131492886, (ViewGroup) null) : (ViewGroup) from.inflate(2131492885, (ViewGroup) null);
                 }
                 if (viewGroup != null) {
-                    yi9 yi9Var = new yi9(this);
-                    WeakHashMap weakHashMap = trc.a;
-                    lrc.i(viewGroup, yi9Var);
+                    aj9 aj9Var = new aj9(this);
+                    WeakHashMap weakHashMap = vrc.a;
+                    nrc.i(viewGroup, aj9Var);
                     if (this.s == null) {
                         this.L = (TextView) viewGroup.findViewById(2131296716);
                     }
-                    Method method = ptc.a;
+                    Method method = rtc.a;
                     try {
                         Method method2 = viewGroup.getClass().getMethod("makeOptionalFitsSystemWindows", null);
                         if (!method2.isAccessible()) {
@@ -621,7 +621,7 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
                         }
                     }
                     this.f.setContentView(viewGroup);
-                    contentFrameLayout.setAttachListener(new ckd(this));
+                    contentFrameLayout.setAttachListener(new ekd(this));
                     this.K = viewGroup;
                     CharSequence charSequence = this.r;
                     if (!TextUtils.isEmpty(charSequence)) {
@@ -629,16 +629,16 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
                         if (actionBarOverlayLayout2 != null) {
                             actionBarOverlayLayout2.setWindowTitle(charSequence);
                         } else {
-                            tcd tcdVar = this.n;
-                            if (tcdVar != null) {
-                                u7c u7cVar = (u7c) tcdVar.e;
-                                if (!u7cVar.g) {
-                                    Toolbar toolbar = u7cVar.a;
-                                    u7cVar.h = charSequence;
-                                    if ((u7cVar.b & 8) != 0) {
+                            vcd vcdVar = this.n;
+                            if (vcdVar != null) {
+                                w7c w7cVar = (w7c) vcdVar.e;
+                                if (!w7cVar.g) {
+                                    Toolbar toolbar = w7cVar.a;
+                                    w7cVar.h = charSequence;
+                                    if ((w7cVar.b & 8) != 0) {
                                         toolbar.setTitle(charSequence);
-                                        if (u7cVar.g) {
-                                            trc.m(toolbar.getRootView(), charSequence);
+                                        if (w7cVar.g) {
+                                            vrc.m(toolbar.getRootView(), charSequence);
                                         }
                                     }
                                 }
@@ -653,7 +653,7 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
                     ContentFrameLayout contentFrameLayout2 = (ContentFrameLayout) this.K.findViewById(16908290);
                     View decorView = this.f.getDecorView();
                     contentFrameLayout2.h.set(decorView.getPaddingLeft(), decorView.getPaddingTop(), decorView.getPaddingRight(), decorView.getPaddingBottom());
-                    WeakHashMap weakHashMap2 = trc.a;
+                    WeakHashMap weakHashMap2 = vrc.a;
                     if (contentFrameLayout2.isLaidOut()) {
                         contentFrameLayout2.requestLayout();
                     }
@@ -685,7 +685,7 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
                 throw new IllegalArgumentException("AppCompat does not support the current theme features: { windowActionBar: " + this.P + ", windowActionBarOverlay: " + this.Q + ", android:windowIsFloating: " + this.S + ", windowActionModeOverlay: " + this.R + ", windowNoTitle: " + this.T + " }");
             }
             obtainStyledAttributes.recycle();
-            trb.b("You need to use a Theme.AppCompat theme (or descendant) with this activity.");
+            vrb.b("You need to use a Theme.AppCompat theme (or descendant) with this activity.");
         }
     }
 
@@ -693,12 +693,12 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
         if (this.f != null) {
             return;
         }
-        trb.b("We have not been given a Window");
+        vrb.b("We have not been given a Window");
     }
 
     public final Context m() {
         Context context;
-        tcd p = p();
+        vcd p = p();
         if (p != null) {
             if (p.b == null) {
                 TypedValue typedValue = new TypedValue();
@@ -723,13 +723,13 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
     public final yp n(Context context) {
         xp xpVar = this.g0;
         if (xpVar == null) {
-            cn9 cn9Var = cn9.e;
-            if (cn9Var == null) {
+            en9 en9Var = en9.e;
+            if (en9Var == null) {
                 Context applicationContext = context.getApplicationContext();
-                cn9Var = new cn9(applicationContext, (LocationManager) applicationContext.getSystemService("location"));
-                cn9.e = cn9Var;
+                en9Var = new en9(applicationContext, (LocationManager) applicationContext.getSystemService("location"));
+                en9.e = en9Var;
             }
-            xpVar = new xp(this, cn9Var);
+            xpVar = new xp(this, en9Var);
             this.g0 = xpVar;
         }
         return xpVar;
@@ -761,17 +761,17 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.bq.onCreateView(android.view.View, java.lang.String, android.content.Context, android.util.AttributeSet):android.view.View");
     }
 
-    public final tcd p() {
-        tcd tcdVar;
+    public final vcd p() {
+        vcd vcdVar;
         k();
-        if (this.P && (tcdVar = this.n) == null) {
+        if (this.P && (vcdVar = this.n) == null) {
             dq dqVar = this.d;
-            if (dt8.B(dqVar)) {
-                tcdVar = new tcd(dqVar);
-                this.n = tcdVar;
+            if (ft8.B(dqVar)) {
+                vcdVar = new vcd(dqVar);
+                this.n = vcdVar;
             }
-            if (tcdVar != null) {
-                tcdVar.c(this.l0);
+            if (vcdVar != null) {
+                vcdVar.c(this.l0);
             }
         }
         return this.n;
@@ -781,7 +781,7 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
         this.j0 |= 1 << i;
         if (!this.i0) {
             View decorView = this.f.getDecorView();
-            WeakHashMap weakHashMap = trc.a;
+            WeakHashMap weakHashMap = vrc.a;
             decorView.postOnAnimation(this.k0);
             this.i0 = true;
         }
@@ -789,8 +789,8 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
 
     public final boolean r() {
         uc3 uc3Var;
-        p7c p7cVar;
-        p87 p87Var;
+        r7c r7cVar;
+        r87 r87Var;
         boolean z = this.X;
         this.X = false;
         aq o = o(0);
@@ -805,18 +805,18 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
                 i9Var.b();
                 return true;
             }
-            tcd p = p();
-            if (p == null || (uc3Var = p.e) == null || (p7cVar = ((u7c) uc3Var).a.f0) == null || p7cVar.b == null) {
+            vcd p = p();
+            if (p == null || (uc3Var = p.e) == null || (r7cVar = ((w7c) uc3Var).a.f0) == null || r7cVar.b == null) {
                 return false;
             }
-            p7c p7cVar2 = ((u7c) uc3Var).a.f0;
-            if (p7cVar2 == null) {
-                p87Var = null;
+            r7c r7cVar2 = ((w7c) uc3Var).a.f0;
+            if (r7cVar2 == null) {
+                r87Var = null;
             } else {
-                p87Var = p7cVar2.b;
+                r87Var = r7cVar2.b;
             }
-            if (p87Var != null) {
-                p87Var.collapseActionView();
+            if (r87Var != null) {
+                r87Var.collapseActionView();
             }
         }
         return true;
@@ -827,14 +827,14 @@ public final class bq extends pp implements j87, LayoutInflater.Factory2 {
     }
 
     public final boolean t(aq aqVar, int i, KeyEvent keyEvent) {
-        l87 l87Var;
+        n87 n87Var;
         if (keyEvent.isSystem()) {
             return false;
         }
-        if ((!aqVar.k && !u(aqVar, keyEvent)) || (l87Var = aqVar.h) == null) {
+        if ((!aqVar.k && !u(aqVar, keyEvent)) || (n87Var = aqVar.h) == null) {
             return false;
         }
-        return l87Var.performShortcut(i, keyEvent, 1);
+        return n87Var.performShortcut(i, keyEvent, 1);
     }
 
     public final boolean u(defpackage.aq r13, android.view.KeyEvent r14) {

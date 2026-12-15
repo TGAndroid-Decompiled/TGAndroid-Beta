@@ -5,18 +5,18 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_feed;
-public final class qc4 extends hic {
+public final class qc4 extends jic {
     public static final int b = 0;
 
     static {
-        hic.h(new hic());
+        jic.h(new jic());
     }
 
     @Override
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
         Drawable drawable;
         sc4 sc4Var = (sc4) view;
-        rc4 rc4Var = (rc4) iicVar.H;
+        rc4 rc4Var = (rc4) kicVar.H;
         int i = sc4.S;
         ArrayList arrayList = sc4Var.d;
         ArrayList arrayList2 = sc4Var.R;
@@ -74,7 +74,7 @@ public final class qc4 extends hic {
                 qd4Var2.setCompoundDrawablePadding(bm.M(5.0f));
             }
             qd4Var2.a(rc4Var.b.contains(Integer.valueOf(interestCategory.id)), false);
-            t9f.a(qd4Var2);
+            v9f.a(qd4Var2);
             qd4Var2.setContentDescription(interestCategory.title);
             qd4Var2.setOnClickListener(new eh3(rc4Var, interestCategory, (byte) 11));
             arrayList.add(qd4Var2);
@@ -83,9 +83,9 @@ public final class qc4 extends hic {
     }
 
     @Override
-    public final boolean c(iic iicVar, iic iicVar2) {
-        rc4 rc4Var = (rc4) iicVar.H;
-        rc4 rc4Var2 = (rc4) iicVar2.H;
+    public final boolean c(kic kicVar, kic kicVar2) {
+        rc4 rc4Var = (rc4) kicVar.H;
+        rc4 rc4Var2 = (rc4) kicVar2.H;
         if (rc4Var.a.equals(rc4Var2.a) && rc4Var.b.equals(rc4Var2.b)) {
             return true;
         }
@@ -93,14 +93,14 @@ public final class qc4 extends hic {
     }
 
     @Override
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        vd4 vd4Var = new vd4(i, aybVar, context);
-        vd4Var.c.setText(ii6.M0(2131747945, null));
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        vd4 vd4Var = new vd4(i, cybVar, context);
+        vd4Var.c.setText(ki6.M0(2131747945, null));
         return vd4Var;
     }
 
     @Override
-    public final boolean e(iic iicVar, iic iicVar2) {
+    public final boolean e(kic kicVar, kic kicVar2) {
         return true;
     }
 

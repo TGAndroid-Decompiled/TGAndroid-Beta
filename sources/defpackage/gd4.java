@@ -15,7 +15,7 @@ public final class gd4 extends View {
     public boolean b;
     public long c;
     public long d;
-    public final ayb e;
+    public final cyb e;
     public final Paint f;
     public final Paint h;
     public final RectF n;
@@ -26,7 +26,7 @@ public final class gd4 extends View {
     public static final float[] y = {69.1f, 53.9f, 89.5f, 41.6f};
     public static final float[] E = {35.0f, 74.4f, 123.7f, 21.1f};
 
-    public gd4(ayb aybVar, Context context, boolean z) {
+    public gd4(cyb cybVar, Context context, boolean z) {
         super(context);
         this.d = -1L;
         this.f = new Paint(1);
@@ -36,7 +36,7 @@ public final class gd4 extends View {
         this.s = SystemClock.uptimeMillis();
         this.w = 1.0f;
         this.a = z;
-        this.e = aybVar;
+        this.e = cybVar;
         setLayoutParams(new ViewGroup.LayoutParams(bm.M(143.0f), bm.M(86.0f)));
         setImportantForAccessibility(2);
     }
@@ -55,7 +55,7 @@ public final class gd4 extends View {
 
     public final void a(Canvas canvas, int i, float f, float f2, float f3, float f4, float f5, float f6) {
         if (f > 0.0f && f4 > 0.0f && f5 > 0.0f) {
-            int p1 = eyb.p1(f, i);
+            int p1 = gyb.p1(f, i);
             Paint paint = this.f;
             paint.setColor(p1);
             float d = d(f2);
@@ -105,7 +105,7 @@ public final class gd4 extends View {
         }
         float f11 = f + 567.0f;
         float f12 = f10 - 1500.0f;
-        int u0 = eyb.u0(eyb.xi, gd4Var.e);
+        int u0 = gyb.u0(gyb.xi, gd4Var.e);
         RectF rectF = gd4Var.n;
         rectF.set(0.0f, 0.0f, gd4Var.getWidth(), gd4Var.getHeight());
         float f13 = gd4Var.w;
@@ -191,11 +191,11 @@ public final class gd4 extends View {
                 float f25 = e4;
                 float[] fArr4 = fArr2;
                 float f26 = interpolation2;
-                float f27 = l4c.f(e3, 0.15f, f3, c(6.7f, 9.6f, interpolation2));
+                float f27 = n4c.f(e3, 0.15f, f3, c(6.7f, 9.6f, interpolation2));
                 int i6 = (e2 > f4 ? 1 : (e2 == f4 ? 0 : -1));
                 Paint paint = gd4Var.f;
                 if (i6 > 0 && e2 < f3) {
-                    paint.setColor(eyb.p1(gd4Var.w * (f3 - e2) * 0.22f, i));
+                    paint.setColor(gyb.p1(gd4Var.w * (f3 - e2) * 0.22f, i));
                     f6 = e3;
                     f7 = f27;
                     fArr = fArr3;
@@ -222,7 +222,7 @@ public final class gd4 extends View {
                         float f31 = f29 / hypot;
                         float f32 = f30 / hypot;
                         float f33 = hypot + f23;
-                        LinearGradient linearGradient = new LinearGradient(d(f23), d(f24), d(f33), d(f24), eyb.p1(f4, i), eyb.p1(f25 * 0.45f, i), Shader.TileMode.CLAMP);
+                        LinearGradient linearGradient = new LinearGradient(d(f23), d(f24), d(f33), d(f24), gyb.p1(f4, i), gyb.p1(f25 * 0.45f, i), Shader.TileMode.CLAMP);
                         Paint paint2 = gd4Var.h;
                         paint2.setShader(linearGradient);
                         canvas2.save();
@@ -267,10 +267,10 @@ public final class gd4 extends View {
         if (min >= 1.0f) {
             this.d = -1L;
         }
-        int u0 = eyb.u0(eyb.xi, this.e);
+        int u0 = gyb.u0(gyb.xi, this.e);
         RectF rectF = this.n;
         rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        int p1 = eyb.p1(0.106f, u0);
+        int p1 = gyb.p1(0.106f, u0);
         Paint paint = this.f;
         paint.setColor(p1);
         canvas.drawRoundRect(rectF, d(18.0f), d(18.0f), paint);

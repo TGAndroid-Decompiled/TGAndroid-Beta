@@ -1,37 +1,43 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_account;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.TLRPC;
 public final class li7 extends n81 {
-    public final mj7 e;
+    public final oj7 e;
 
-    public li7(mj7 mj7Var) {
-        super(3600000);
-        this.e = mj7Var;
+    public li7(oj7 oj7Var) {
+        this.e = oj7Var;
     }
 
     @Override
-    public final void e(int i, Object obj, smc smcVar) {
-        Void r3 = (Void) obj;
-        am7.a0(i).a.b(new f33(i, smcVar, (byte) 29));
+    public final boolean b(Object obj) {
+        Integer num = (Integer) obj;
+        return true;
+    }
+
+    @Override
+    public final void e(int i, Object obj, vmc vmcVar) {
+        Integer num = (Integer) obj;
+        this.e.getMessagesStorage().a.b(new hi7(i, (f) vmcVar, (byte) 1));
     }
 
     @Override
     public final void f(int i, Object obj, long j, m81 m81Var) {
-        Void r2 = (Void) obj;
-        TL_account.getWebBrowserSettings getwebbrowsersettings = new TL_account.getWebBrowserSettings();
-        getwebbrowsersettings.hash = j;
-        this.e.getConnectionsManager().sendRequestTyped(getwebbrowsersettings, new tc((byte) 0), new hy4(m81Var, (byte) 21));
+        Integer num = (Integer) obj;
+        TLRPC.TL_messages_getAvailableEffects tL_messages_getAvailableEffects = new TLRPC.TL_messages_getAvailableEffects();
+        tL_messages_getAvailableEffects.hash = (int) j;
+        this.e.getConnectionsManager().sendRequest(tL_messages_getAvailableEffects, new ii7(m81Var, (byte) 1));
     }
 
     @Override
     public final void g(int i, Object obj, Object obj2) {
-        Void r3 = (Void) obj;
-        am7.a0(i).a.b(new ki7(i, (TL_account.TL_webBrowserSettings) obj2, (byte) 0));
+        Integer num = (Integer) obj;
+        cm7.a0(i).a.b(new f33(i, (TLRPC.messages_AvailableEffects) obj2, (byte) 28));
     }
 
     @Override
-    public final boolean j(Object obj) {
-        Void r1 = (Void) obj;
-        return false;
+    public final void h(int i, long j) {
+        SharedPreferences.Editor edit = this.e.a4.edit();
+        edit.putLong("effects_last_" + i, j).apply();
     }
 }

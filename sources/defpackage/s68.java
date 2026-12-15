@@ -1,17 +1,43 @@
 package defpackage;
+public final class s68 extends y1 {
+    public final r68 a = new up6();
+    public final cd6 b = new cd6();
 
-import android.app.ActivityManager;
-import android.os.Build;
-public abstract class s68 {
-    public static final boolean a;
+    @Override
+    public final void a(java.lang.CharSequence r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s68.a(java.lang.CharSequence):void");
+    }
 
-    static {
-        ClassLoader classLoader;
-        char[] cArr = t68.d;
-        boolean z = true;
-        if (!r2e.a("robolectric", Build.FINGERPRINT) && (((classLoader = t68.class.getClassLoader()) == null || (classLoader.getResource("androidx/test/espresso/Espresso.class") == null && classLoader.getResource("org/junit/runner/Runner.class") == null && classLoader.getResource("androidx/test/platform/app/InstrumentationRegistry.class") == null)) && !ActivityManager.isRunningInTestHarness())) {
-            z = false;
+    @Override
+    public final boolean c() {
+        return true;
+    }
+
+    @Override
+    public final void d() {
+        if (this.b.b.length() == 0) {
+            this.a.g();
         }
-        a = z;
+    }
+
+    @Override
+    public final rl0 e() {
+        return this.a;
+    }
+
+    @Override
+    public final void g(fw5 fw5Var) {
+        StringBuilder sb = this.b.b;
+        if (sb.length() > 0) {
+            fw5Var.a(sb.toString(), this.a);
+        }
+    }
+
+    @Override
+    public final cn2 h(ms3 ms3Var) {
+        if (!ms3Var.h) {
+            return cn2.a(ms3Var.b);
+        }
+        return null;
     }
 }

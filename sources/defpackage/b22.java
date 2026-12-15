@@ -9,8 +9,8 @@ import org.telegram.ui.ActionBar.e;
 public final class b22 extends mx3 {
     public final b32 d0;
 
-    public b22(b32 b32Var, Context context, k22 k22Var, ayb aybVar) {
-        super(context, k22Var, null, 1, true, aybVar);
+    public b22(b32 b32Var, Context context, k22 k22Var, cyb cybVar) {
+        super(context, k22Var, null, 1, true, cybVar);
         this.d0 = b32Var;
     }
 

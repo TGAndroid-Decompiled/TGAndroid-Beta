@@ -1,126 +1,140 @@
 package defpackage;
 
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-public class vt8 {
-    public final ayb a;
-    public LinearGradient d;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final int j;
-    public boolean m;
-    public boolean n;
-    public float b = 0.5f;
-    public float c = 0.5f;
-    public final Matrix e = new Matrix();
-    public final Paint f = new Paint(1);
-    public final int[] l = new int[5];
-    public float o = 1.0f;
-    public float p = 1.5f;
-    public float q = 0.0f;
-    public final int k = -1;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public class vt8 extends FrameLayout {
+    public final yva a;
+    public final TextView b;
+    public final ImageView c;
+    public final ImageView d;
+    public boolean e;
+    public qu8 f;
+    public om h;
+    public Drawable n;
 
-    public vt8(int i, int i2, int i3, int i4, ayb aybVar) {
-        this.a = aybVar;
-        this.g = i;
-        this.h = i2;
-        this.i = i3;
-        this.j = i4;
+    public vt8(Context context, cyb cybVar) {
+        super(context);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        setClipChildren(false);
+        linearLayout.setClipChildren(false);
+        yva yvaVar = new yva(context);
+        this.a = yvaVar;
+        yvaVar.setTypeface(bm.o());
+        yvaVar.setTextSize(15);
+        izb.W(yvaVar, gyb.A6, cybVar);
+        linearLayout.addView(yvaVar, l3f.o(-1, -2));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 14.0f);
+        izb.X(textView, gyb.s6, cybVar);
+        textView.setLineSpacing(bm.M(2.0f), 1.0f);
+        linearLayout.addView(textView, l3f.q(-1, -2, 0.0f, 0, 0, 1, 0, 0));
+        addView(linearLayout, l3f.d(-1, -2.0f, 0, 62.0f, 8.0f, 48.0f, 9.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER_INSIDE;
+        imageView.setScaleType(scaleType);
+        addView(imageView, l3f.d(28, 28.0f, 0, 18.0f, 12.0f, 0.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.d = imageView2;
+        imageView2.setScaleType(scaleType);
+        imageView2.setImageResource(2131232069);
+        izb.s(imageView2, gyb.G6, cybVar, PorterDuff.Mode.SRC_ATOP);
+        addView(imageView2, l3f.d(24, 24.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
     }
 
-    public final void a() {
-        int b;
-        int b2;
-        int b3;
-        LinearGradient linearGradient;
-        int b4 = b(this.g);
-        int b5 = b(this.h);
-        int i = this.i;
-        if (i < 0) {
-            b = 0;
+    public final void a(qu8 qu8Var, boolean z) {
+        long longValue;
+        boolean p = ilc.h(ilc.t0).p();
+        ImageView imageView = this.d;
+        if (p && qu8Var.a == 12 && qu8Var.b == 2131231155) {
+            imageView.setVisibility(8);
+            if (this.h == null) {
+                this.h = new om(bm.M(24.0f), 13, this, false);
+                if (isAttachedToWindow()) {
+                    this.h.a();
+                }
+            }
+            Long i = wlc.i(ilc.h(ilc.t0).f());
+            if (i == null) {
+                longValue = 0;
+            } else {
+                longValue = i.longValue();
+            }
+            b(longValue, false);
         } else {
-            b = b(i);
+            imageView.setVisibility(0);
+            om omVar = this.h;
+            if (omVar != null) {
+                omVar.b();
+                this.h = null;
+            }
         }
-        int i2 = this.j;
-        if (i2 < 0) {
-            b2 = 0;
-        } else {
-            b2 = b(i2);
+        this.f = qu8Var;
+        this.a.l(qu8Var.c, false);
+        this.b.setText(qu8Var.d);
+        this.c.setImageResource(qu8Var.b);
+        this.e = z;
+    }
+
+    public final void b(long j, boolean z) {
+        if (this.h == null) {
+            this.h = new om(bm.M(24.0f), 13, this, false);
+            if (isAttachedToWindow()) {
+                this.h.a();
+            }
         }
-        int i3 = this.k;
-        if (i3 < 0) {
-            b3 = 0;
-        } else {
-            b3 = b(i3);
-        }
-        LinearGradient linearGradient2 = this.d;
-        int[] iArr = this.l;
-        if (linearGradient2 != null && iArr[0] == b4 && iArr[1] == b5 && iArr[2] == b && iArr[3] == b2 && iArr[4] == b3) {
+        if (j == 0) {
+            if (this.n == null) {
+                Drawable mutate = getContext().getResources().getDrawable(2131232320).mutate();
+                this.n = mutate;
+                izb.x(this, mutate, gyb.p6, null, PorterDuff.Mode.SRC_IN);
+            }
+            this.h.g(this.n, z);
             return;
         }
-        iArr[0] = b4;
-        iArr[1] = b5;
-        iArr[2] = b;
-        iArr[3] = b2;
-        iArr[4] = b3;
-        if (b == 0) {
-            linearGradient = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1]}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-            this.d = linearGradient;
-        } else if (b2 == 0) {
-            LinearGradient linearGradient3 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2]}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.CLAMP);
-            this.d = linearGradient3;
-            linearGradient = linearGradient3;
-        } else if (b3 == 0) {
-            LinearGradient linearGradient4 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2], iArr[3]}, new float[]{0.0f, 0.5f, 0.78f, 1.0f}, Shader.TileMode.CLAMP);
-            this.d = linearGradient4;
-            linearGradient = linearGradient4;
-        } else {
-            LinearGradient linearGradient5 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2], iArr[3], iArr[4]}, new float[]{0.0f, 0.425f, 0.655f, 0.78f, 1.0f}, Shader.TileMode.CLAMP);
-            this.d = linearGradient5;
-            linearGradient = linearGradient5;
+        this.h.j(j, z);
+    }
+
+    public final void c() {
+        this.h.setBounds((getWidth() - this.h.s) - bm.M(21.0f), (getHeight() - this.h.s) / 2, getWidth() - bm.M(21.0f), (getHeight() + this.h.s) / 2);
+    }
+
+    @Override
+    public void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.h != null) {
+            c();
+            this.h.k(Integer.valueOf(gyb.v0(null, gyb.p6, false)));
+            this.h.draw(canvas);
         }
-        linearGradient.setLocalMatrix(this.e);
-        this.f.setShader(this.d);
-    }
-
-    public final int b(int i) {
-        int c = c(i);
-        if (this.n) {
-            return Color.argb(Color.alpha(c), Color.red(c) - 15, Color.green(c) - 15, Color.blue(c) - 15);
+        if (this.e) {
+            canvas.drawRect(bm.M(62.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), gyb.h0);
         }
-        return c;
     }
 
-    public int c(int i) {
-        return eyb.u0(i, this.a);
-    }
-
-    public final void d(int i, float f, int i2, int i3, float f2, int i4) {
-        a();
-        boolean z = this.m;
-        Matrix matrix = this.e;
-        int i5 = i4 - i2;
-        if (z) {
-            matrix.reset();
-            matrix.postScale((i3 - i) / 100.0f, i5 / 100.0f, this.b * 100.0f, this.c * 100.0f);
-            matrix.postTranslate(f, f2);
-            this.d.setLocalMatrix(matrix);
-            return;
+    @Override
+    public final void onAttachedToWindow() {
+        om omVar = this.h;
+        if (omVar != null) {
+            omVar.a();
         }
-        int i6 = i5 << 1;
-        a();
-        matrix.reset();
-        matrix.postScale((i3 - i) / 100.0f, i6 / 100.0f, 75.0f, 50.0f);
-        matrix.postTranslate(f, (-i6) + f2);
-        this.d.setLocalMatrix(matrix);
+        super.onAttachedToWindow();
     }
 
-    public final void e(RectF rectF) {
-        d((int) rectF.left, 0.0f, (int) rectF.top, (int) rectF.right, 0.0f, (int) rectF.bottom);
+    @Override
+    public final void onDetachedFromWindow() {
+        om omVar = this.h;
+        if (omVar != null) {
+            omVar.b();
+        }
+        super.onDetachedFromWindow();
     }
 }

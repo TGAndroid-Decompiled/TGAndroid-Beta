@@ -47,7 +47,7 @@ public final class kp2 implements d03, Serializable {
                 if (i2 == i) {
                     while (true) {
                         b03 b03Var = this.b;
-                        if (!ey5.a(kp2Var.get(b03Var.getKey()), b03Var)) {
+                        if (!gy5.a(kp2Var.get(b03Var.getKey()), b03Var)) {
                             z = false;
                             break;
                         }
@@ -57,7 +57,7 @@ public final class kp2 implements d03, Serializable {
                         } else {
                             d03Var3.getClass();
                             b03 b03Var2 = (b03) d03Var3;
-                            z = ey5.a(kp2Var.get(b03Var2.getKey()), b03Var2);
+                            z = gy5.a(kp2Var.get(b03Var2.getKey()), b03Var2);
                             break;
                         }
                     }
@@ -72,8 +72,8 @@ public final class kp2 implements d03, Serializable {
     }
 
     @Override
-    public final Object fold(Object obj, hw4 hw4Var) {
-        return hw4Var.invoke(this.a.fold(obj, hw4Var), this.b);
+    public final Object fold(Object obj, jw4 jw4Var) {
+        return jw4Var.invoke(this.a.fold(obj, jw4Var), this.b);
     }
 
     @Override

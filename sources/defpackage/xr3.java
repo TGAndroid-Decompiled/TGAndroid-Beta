@@ -1,11 +1,11 @@
 package defpackage;
 public final class xr3 implements Runnable {
     public final boolean a;
-    public final ht5 b;
+    public final jt5 b;
 
-    public xr3(int i, ht5 ht5Var) {
+    public xr3(int i, jt5 jt5Var) {
         this.a = i;
-        this.b = ht5Var;
+        this.b = jt5Var;
     }
 
     @Override

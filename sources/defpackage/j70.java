@@ -1,5 +1,5 @@
 package defpackage;
-public final class j70 implements gz7 {
+public final class j70 implements iz7 {
     public static final j70 a = new Object();
     public static final se4 b = se4.c("arch");
     public static final se4 c = se4.c("model");
@@ -14,16 +14,16 @@ public final class j70 implements gz7 {
     @Override
     public final void a(Object obj, Object obj2) {
         a23 a23Var = (a23) obj;
-        hz7 hz7Var = (hz7) obj2;
-        hz7Var.e(b, ((aa0) a23Var).a);
+        jz7 jz7Var = (jz7) obj2;
+        jz7Var.e(b, ((aa0) a23Var).a);
         aa0 aa0Var = (aa0) a23Var;
-        hz7Var.a(c, aa0Var.b);
-        hz7Var.e(d, aa0Var.c);
-        hz7Var.g(e, aa0Var.d);
-        hz7Var.g(f, aa0Var.e);
-        hz7Var.d(g, aa0Var.f);
-        hz7Var.e(h, aa0Var.g);
-        hz7Var.a(i, aa0Var.h);
-        hz7Var.a(j, aa0Var.i);
+        jz7Var.a(c, aa0Var.b);
+        jz7Var.e(d, aa0Var.c);
+        jz7Var.g(e, aa0Var.d);
+        jz7Var.g(f, aa0Var.e);
+        jz7Var.d(g, aa0Var.f);
+        jz7Var.e(h, aa0Var.g);
+        jz7Var.a(i, aa0Var.h);
+        jz7Var.a(j, aa0Var.i);
     }
 }

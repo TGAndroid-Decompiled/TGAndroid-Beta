@@ -1,52 +1,95 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 public final class nea implements Runnable {
-    public final TL_stories.StoryItem E;
-    public final bea F;
-    public final long G;
-    public final boolean H;
-    public final long I;
-    public final qea J;
-    public final fr8 a;
-    public final ArrayList b;
-    public final long c;
-    public final k5 d;
-    public final CharSequence e;
+    public final byte a;
+    public final CharSequence b;
+    public final k5 c;
+    public final long d;
+    public final long e;
     public final boolean f;
-    public final ArrayList h;
-    public final bb7 n;
-    public final bb7 r;
-    public final bb7 s;
-    public final boolean w;
-    public final int x;
-    public final int y;
+    public final int h;
+    public final int n;
 
-    public nea(fr8 fr8Var, ArrayList arrayList, long j, k5 k5Var, CharSequence charSequence, boolean z, ArrayList arrayList2, bb7 bb7Var, bb7 bb7Var2, bb7 bb7Var3, boolean z2, int i, int i2, TL_stories.StoryItem storyItem, bea beaVar, long j2, boolean z3, long j3, qea qeaVar) {
-        this.a = fr8Var;
-        this.b = arrayList;
-        this.c = j;
-        this.d = k5Var;
-        this.e = charSequence;
+    public nea(CharSequence charSequence, k5 k5Var, long j, long j2, boolean z, int i, int i2, byte b) {
+        this.a = b;
+        this.b = charSequence;
+        this.c = k5Var;
+        this.d = j;
+        this.e = j2;
         this.f = z;
-        this.h = arrayList2;
-        this.n = bb7Var;
-        this.r = bb7Var2;
-        this.s = bb7Var3;
-        this.w = z2;
-        this.x = i;
-        this.y = i2;
-        this.E = storyItem;
-        this.F = beaVar;
-        this.G = j2;
-        this.H = z3;
-        this.I = j3;
-        this.J = qeaVar;
+        this.h = i;
+        this.n = i2;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nea.run():void");
+        db7 db7Var;
+        TLRPC.TL_forumTopic f;
+        TLRPC.Message message;
+        switch (this.a) {
+            case 0:
+                CharSequence charSequence = this.b;
+                k5 k5Var = this.c;
+                long j = this.d;
+                long j2 = this.e;
+                boolean z = this.f;
+                int i = this.h;
+                int i2 = this.n;
+                CharSequence G = tga.G(charSequence);
+                int i3 = k5Var.a;
+                int t1 = oj7.s1(i3).t1();
+                if (G != null && G.length() != 0) {
+                    int ceil = (int) Math.ceil(G.length() / t1);
+                    char c = 0;
+                    int i4 = 1;
+                    if (j != 0 && (f = oj7.s1(i3).j4.f(-j2, j)) != null && (message = f.topicStartMessage) != null) {
+                        db7Var = new db7(i3, message, false, false);
+                        db7Var.p = true;
+                    } else {
+                        db7Var = null;
+                    }
+                    int i5 = 0;
+                    while (i5 < ceil) {
+                        int i6 = i5 + 1;
+                        CharSequence[] charSequenceArr = new CharSequence[i4];
+                        charSequenceArr[c] = G.subSequence(i5 * t1, Math.min(i6 * t1, G.length()));
+                        ArrayList Y = sy6.d0(i3).Y(charSequenceArr, i4, i4);
+                        int i7 = i;
+                        char c2 = c;
+                        boolean z2 = i4;
+                        int i8 = ceil;
+                        CharSequence charSequence2 = G;
+                        int i9 = i2;
+                        int i10 = t1;
+                        db7 db7Var2 = db7Var;
+                        rga b = rga.b(charSequenceArr[c].toString(), j2, db7Var2, db7Var, null, true, null, null, null, z, i7, i9, null, false);
+                        b.w = Y;
+                        if (i5 == 0) {
+                            b.Q = 0L;
+                        }
+                        tga.B(i3).q0(b);
+                        G = charSequence2;
+                        db7Var = db7Var2;
+                        i = i7;
+                        i2 = i9;
+                        i5 = i6;
+                        t1 = i10;
+                        c = c2;
+                        i4 = z2;
+                        ceil = i8;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                Utilities.d.b(new nea(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 2));
+                return;
+            default:
+                bm.f3(new nea(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
+                return;
+        }
     }
 }

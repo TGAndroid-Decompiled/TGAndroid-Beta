@@ -1,32 +1,18 @@
 package defpackage;
-public final class n8f implements w9f {
-    public w9f[] a;
+public enum n8f implements uzd {
+    TYPE_UNKNOWN(0),
+    TYPE_THIN(1),
+    TYPE_THICK(2),
+    TYPE_GMV(3);
+    
+    public final byte a;
 
-    @Override
-    public final boolean zza(Class cls) {
-        for (w9f w9fVar : this.a) {
-            if (w9fVar.zza(cls)) {
-                return true;
-            }
-        }
-        return false;
+    n8f(int i) {
+        this.a = i;
     }
 
     @Override
-    public final kcf zzb(Class cls) {
-        w9f[] w9fVarArr;
-        String str;
-        for (w9f w9fVar : this.a) {
-            if (w9fVar.zza(cls)) {
-                return w9fVar.zzb(cls);
-            }
-        }
-        String name = cls.getName();
-        if (name.length() != 0) {
-            str = "No factory is available for message type: ".concat(name);
-        } else {
-            str = new String("No factory is available for message type: ");
-        }
-        throw new UnsupportedOperationException(str);
+    public final int zza() {
+        return this.a;
     }
 }

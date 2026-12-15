@@ -62,25 +62,25 @@ public final class hd2 {
         if (yd2Var.M4 == null) {
             gd2 gd2Var = new gd2(this, yd2Var, yd2Var.H4);
             yd2Var.M4 = gd2Var;
-            bb7 bb7Var = yd2Var.T5;
-            TLRPC.Message message = bb7Var.k;
-            if (message != null && message.voiceTranscriptionOpen && message.voiceTranscriptionFinal && cdc.p(bb7Var)) {
+            db7 db7Var = yd2Var.T5;
+            TLRPC.Message message = db7Var.k;
+            if (message != null && message.voiceTranscriptionOpen && message.voiceTranscriptionFinal && edc.p(db7Var)) {
                 z2 = true;
             } else {
                 z2 = false;
             }
             gd2Var.y(z2, false);
-            yd2Var.M4.w(cdc.o(yd2Var.T5), false);
-            yd2Var.M4.x(cdc.A(yd2Var.T5), false);
+            yd2Var.M4.w(edc.o(yd2Var.T5), false);
+            yd2Var.M4.x(edc.A(yd2Var.T5), false);
         }
         if (yd2Var.W8 != 0) {
-            this.b = bm.U1(qs9.v(21.0f, i, M3), yd2Var.i9, 1.0f - yd2Var.getVideoTranscriptionProgress());
+            this.b = bm.U1(ss9.v(21.0f, i, M3), yd2Var.i9, 1.0f - yd2Var.getVideoTranscriptionProgress());
             U1 = bm.U1(bm.M(3.0f) + yd2Var.K4, yd2Var.j9 - bm.M(40.0f), 1.0f - yd2Var.getVideoTranscriptionProgress());
             this.c = U1;
         } else {
-            float v = qs9.v(21.0f, i, M3);
-            bb7 bb7Var2 = yd2Var.T5;
-            if (bb7Var2 != null && bb7Var2.Q3()) {
+            float v = ss9.v(21.0f, i, M3);
+            db7 db7Var2 = yd2Var.T5;
+            if (db7Var2 != null && db7Var2.Q3()) {
                 M = (bm.M(28.0f) * f2) + (yd2Var.getCurrentBackgroundLeft() - bm.M(40.0f));
             } else if (yd2Var.v2()) {
                 M = Math.min(yd2Var.getPhotoImage().w() + bm.M(8.0f), yd2Var.getCompactRight() - bm.M(32.0f));
@@ -95,9 +95,9 @@ public final class hd2 {
                 i3 = 0;
             }
             float M4 = f7 - bm.M(28 - i3);
-            zd9 zd9Var = yd2Var.O;
-            if (!zd9Var.p) {
-                M4 -= zd9Var.i(fe2Var.L1);
+            be9 be9Var = yd2Var.O;
+            if (!be9Var.p) {
+                M4 -= be9Var.i(fe2Var.L1);
             }
             float U12 = bm.U1(M4, (yd2Var.getMediaOffsetY() + (bm.M(44.0f) + yd2Var.mb)) - bm.M(1.7f), yd2Var.getVideoTranscriptionProgress()) + bm.M(1.7f);
             float M5 = bm.M(3.0f) + yd2Var.K4;
@@ -135,32 +135,32 @@ public final class hd2 {
         gd2Var2.F = min2 << 1;
         gd2 gd2Var3 = yd2Var.M4;
         if (yd2Var.v2()) {
-            i4 = eyb.Na;
+            i4 = gyb.Na;
         } else {
-            i4 = eyb.Tc;
+            i4 = gyb.Tc;
         }
-        int u0 = eyb.u0(i4, yd2Var.ic);
+        int u0 = gyb.u0(i4, yd2Var.ic);
         if (yd2Var.T5.Q3()) {
-            i5 = eyb.Dc;
+            i5 = gyb.Dc;
         } else {
-            i5 = eyb.lk;
+            i5 = gyb.lk;
         }
-        int u02 = eyb.u0(i5, yd2Var.ic);
+        int u02 = gyb.u0(i5, yd2Var.ic);
         if (yd2Var.M1 == 3) {
             videoTranscriptionProgress = f5;
         } else {
             videoTranscriptionProgress = yd2Var.getVideoTranscriptionProgress();
         }
         int f11 = hp2.f(videoTranscriptionProgress, u0, u02);
-        eyb.u0(eyb.s6, yd2Var.ic);
+        gyb.u0(gyb.s6, yd2Var.ic);
         yd2Var.T5.P3();
         if (yd2Var.M1 == 3) {
             videoTranscriptionProgress2 = 0.0f;
         } else {
             videoTranscriptionProgress2 = f5 - yd2Var.getVideoTranscriptionProgress();
         }
-        eb9 eb9Var = gd2Var3.p;
-        eb9 eb9Var2 = gd2Var3.n;
+        gb9 gb9Var = gd2Var3.p;
+        gb9 gb9Var2 = gd2Var3.n;
         if (gd2Var3.b != f11) {
             z = true;
         } else {
@@ -172,12 +172,12 @@ public final class hd2 {
         gd2Var3.a = o;
         gd2Var3.e = videoTranscriptionProgress2;
         float alpha = Color.alpha(f11);
-        if (eyb.I.o()) {
+        if (gyb.I.o()) {
             f6 = 0.3f;
         } else {
             f6 = 0.2f;
         }
-        gd2Var3.d = eyb.s(o, hp2.o(f11, (int) (alpha * f6)));
+        gd2Var3.d = gyb.s(o, hp2.o(f11, (int) (alpha * f6)));
         Paint paint2 = gd2Var3.f;
         if (paint2 == null) {
             paint2 = new Paint();
@@ -188,27 +188,27 @@ public final class hd2 {
         if (z || gd2Var3.q == null) {
             int M7 = bm.M(f4);
             int i8 = gd2Var3.d;
-            xv9 g0 = eyb.g0(M7, M7, M7, M7, 0, i8, i8);
+            zv9 g0 = gyb.g0(M7, M7, M7, M7, 0, i8, i8);
             gd2Var3.q = g0;
             g0.setCallback(gd2Var3.r);
         }
         if (z) {
-            eb9Var2.a0 = true;
-            eb9Var2.M(gd2Var3.c, "Artboard Outlines");
-            eb9Var2.j();
-            eb9Var2.F(true);
-            eb9Var2.R(0L);
+            gb9Var2.a0 = true;
+            gb9Var2.M(gd2Var3.c, "Artboard Outlines");
+            gb9Var2.j();
+            gb9Var2.F(true);
+            gb9Var2.R(0L);
             int alpha2 = Color.alpha(f11);
             gd2Var3.m = alpha2;
-            eb9Var2.setAlpha(alpha2);
-            eb9Var.a0 = true;
-            eb9Var.M(gd2Var3.c, "Artboard Outlines");
-            eb9Var.j();
-            eb9Var.F(true);
-            eb9Var.R(0L);
+            gb9Var2.setAlpha(alpha2);
+            gb9Var.a0 = true;
+            gb9Var.M(gd2Var3.c, "Artboard Outlines");
+            gb9Var.j();
+            gb9Var.F(true);
+            gb9Var.R(0L);
             int alpha3 = Color.alpha(f11);
             gd2Var3.o = alpha3;
-            eb9Var.setAlpha(alpha3);
+            gb9Var.setAlpha(alpha3);
         }
         if (gd2Var3.g == null) {
             Paint paint3 = new Paint(1);
@@ -229,35 +229,35 @@ public final class hd2 {
         canvas.translate(i, yd2Var.getMediaOffsetY() + M + yd2Var.mb + f);
         yd2Var.O4.draw(canvas);
         canvas.restore();
-        bb7 bb7Var = yd2Var.T5;
-        if (bb7Var.D != 0 && bb7Var.k.media_unread) {
-            Paint paint = eyb.Q1;
-            if (bb7Var.Q3()) {
-                i2 = eyb.nc;
+        db7 db7Var = yd2Var.T5;
+        if (db7Var.D != 0 && db7Var.k.media_unread) {
+            Paint paint = gyb.Q1;
+            if (db7Var.Q3()) {
+                i2 = gyb.nc;
             } else {
-                i2 = eyb.le;
+                i2 = gyb.le;
             }
-            paint.setColor(eyb.u0(i2, yd2Var.ic));
-            canvas.drawCircle(bm.M(6.0f) + i + yd2Var.Q4, yd2Var.getMediaOffsetY() + bm.M(51.0f) + yd2Var.mb, bm.M(3.0f), eyb.Q1);
+            paint.setColor(gyb.u0(i2, yd2Var.ic));
+            canvas.drawCircle(bm.M(6.0f) + i + yd2Var.Q4, yd2Var.getMediaOffsetY() + bm.M(51.0f) + yd2Var.mb, bm.M(3.0f), gyb.Q1);
         }
     }
 
-    public final void d(bb7 bb7Var, boolean z) {
+    public final void d(db7 db7Var, boolean z) {
         boolean z2;
         boolean z3;
-        ta7 ta7Var;
+        va7 va7Var;
         int M;
-        wa7 wa7Var;
+        ya7 ya7Var;
         yd2 yd2Var = this.a;
-        zd9 zd9Var = yd2Var.O;
+        be9 be9Var = yd2Var.O;
         int i = 0;
-        if (!yd2Var.x6 && bb7Var.k.fwd_from != null) {
+        if (!yd2Var.x6 && db7Var.k.fwd_from != null) {
             z2 = true;
         } else {
             z2 = false;
         }
         yd2Var.K9 = z2;
-        if ((yd2Var.k6 && !bb7Var.Q3() && (bb7Var.Q1() < 0 || bb7Var.Q1() == 2666000)) || (((bb7Var.q3() && bb7Var.B4()) || (bb7Var.A3() && bb7Var.k.fwd_from.from_id == null)) && ((ta7Var = yd2Var.L) == null || (ta7Var.l & 4) != 0))) {
+        if ((yd2Var.k6 && !db7Var.Q3() && (db7Var.Q1() < 0 || db7Var.Q1() == 2666000)) || (((db7Var.q3() && db7Var.B4()) || (db7Var.A3() && db7Var.k.fwd_from.from_id == null)) && ((va7Var = yd2Var.L) == null || (va7Var.l & 4) != 0))) {
             z3 = true;
         } else {
             z3 = false;
@@ -285,13 +285,13 @@ public final class hd2 {
         if (yd2Var.L != null) {
             yd2Var.g7 = M;
         }
-        int v0 = yd2Var.v0(M, bb7Var);
-        yd2Var.setMessageObjectInternal(bb7Var);
+        int v0 = yd2Var.v0(M, db7Var);
+        yd2Var.setMessageObjectInternal(db7Var);
         yd2Var.v0 = bm.M(82.0f) + yd2Var.mb;
         if (bm.M(76.0f) + v0 >= (yd2Var.g7 - yd2Var.S9) - bm.M(12.0f)) {
             yd2Var.v0 = bm.M(14.0f) + yd2Var.v0;
         }
-        if (yd2Var.L != null && (wa7Var = yd2Var.K) != null && wa7Var.d.size() > 1) {
+        if (yd2Var.L != null && (ya7Var = yd2Var.K) != null && ya7Var.d.size() > 1) {
             if ((yd2Var.L.l & 4) == 0) {
                 yd2Var.v0 -= bm.M(6.0f);
                 yd2Var.X1 -= bm.M(6.0f);
@@ -303,35 +303,35 @@ public final class hd2 {
         if (yd2Var.I) {
             yd2Var.mb -= bm.M(1.0f);
         }
-        zd9Var.getClass();
-        zd9Var.o(M - bm.M(24.0f), 3);
-        if (!zd9Var.p) {
-            zd9Var.n = bm.M(12.0f) + zd9Var.m;
-            yd2Var.a3(bb7Var);
-            int i2 = zd9Var.o;
+        be9Var.getClass();
+        be9Var.o(M - bm.M(24.0f), 3);
+        if (!be9Var.p) {
+            be9Var.n = bm.M(12.0f) + be9Var.m;
+            yd2Var.a3(db7Var);
+            int i2 = be9Var.o;
             if (i2 > yd2Var.g7) {
                 yd2Var.g7 = i2;
             }
-            if (bm.M(24.0f) + zd9Var.r + yd2Var.S9 > yd2Var.g7) {
-                zd9Var.n = bm.M(12.0f) + zd9Var.n;
-                zd9Var.k -= bm.M(12.0f);
+            if (bm.M(24.0f) + be9Var.r + yd2Var.S9 > yd2Var.g7) {
+                be9Var.n = bm.M(12.0f) + be9Var.n;
+                be9Var.k -= bm.M(12.0f);
             }
-            if (!bb7Var.G0 && bb7Var.z != null) {
-                zd9Var.k = bm.M(14.0f) + zd9Var.k;
+            if (!db7Var.G0 && db7Var.z != null) {
+                be9Var.k = bm.M(14.0f) + be9Var.k;
             }
-            yd2Var.v0 += zd9Var.n;
+            yd2Var.v0 += be9Var.n;
         }
     }
 
-    public final void e(bb7 bb7Var, boolean z) {
+    public final void e(db7 db7Var, boolean z) {
         int min;
         float f;
         yd2 yd2Var = this.a;
-        zd9 zd9Var = yd2Var.O;
+        be9 be9Var = yd2Var.O;
         boolean z2 = true;
         yd2Var.K9 = !yd2Var.x6;
         int i = 0;
-        if ((!yd2Var.k6 || bb7Var.Q3() || (bb7Var.Q1() >= 0 && bb7Var.Q1() != 2666000)) && ((!bb7Var.q3() || !bb7Var.B4()) && ((!bb7Var.A3() || bb7Var.k.fwd_from.from_id != null) && (!yd2Var.d7 || bb7Var.Q3() || (!yd2Var.o6 && (!yd2Var.p6 || !yd2Var.b7)))))) {
+        if ((!yd2Var.k6 || db7Var.Q3() || (db7Var.Q1() >= 0 && db7Var.Q1() != 2666000)) && ((!db7Var.q3() || !db7Var.B4()) && ((!db7Var.A3() || db7Var.k.fwd_from.from_id != null) && (!yd2Var.d7 || db7Var.Q3() || (!yd2Var.o6 && (!yd2Var.p6 || !yd2Var.b7)))))) {
             z2 = false;
         }
         yd2Var.A9 = z2;
@@ -354,44 +354,44 @@ public final class hd2 {
             min = Math.min(parentWidth - bm.M(i + 50), bm.M(270.0f));
             yd2Var.g7 = min;
         }
-        yd2Var.v0(min, bb7Var);
-        yd2Var.setMessageObjectInternal(bb7Var);
+        yd2Var.v0(min, db7Var);
+        yd2Var.setMessageObjectInternal(db7Var);
         int M = bm.M(70.0f);
         int i2 = yd2Var.mb;
         yd2Var.v0 = M + i2;
         if (yd2Var.I) {
             yd2Var.mb = i2 - bm.M(1.0f);
         }
-        zd9Var.getClass();
-        if (bb7Var.Q3()) {
+        be9Var.getClass();
+        if (db7Var.Q3()) {
             f = 32.0f;
         } else {
             f = 24.0f;
         }
-        zd9Var.o(min - bm.M(f), 3);
-        if (!zd9Var.p) {
-            zd9Var.n = zd9Var.m;
-            if (TextUtils.isEmpty(bb7Var.z)) {
-                zd9Var.n = bm.M(12.0f) + zd9Var.n;
+        be9Var.o(min - bm.M(f), 3);
+        if (!be9Var.p) {
+            be9Var.n = be9Var.m;
+            if (TextUtils.isEmpty(db7Var.z)) {
+                be9Var.n = bm.M(12.0f) + be9Var.n;
             } else {
-                zd9Var.n = bm.M(8.0f) + zd9Var.n;
+                be9Var.n = bm.M(8.0f) + be9Var.n;
             }
-            int i3 = zd9Var.o;
+            int i3 = be9Var.o;
             if (i3 > yd2Var.g7) {
                 yd2Var.g7 = i3;
             }
             int M2 = bm.M(6.0f) + yd2Var.S9;
-            if (bb7.c4(bb7Var.k) && !bb7Var.o4()) {
+            if (db7.c4(db7Var.k) && !db7Var.o4()) {
                 M2 -= bm.M(3.0f);
-            } else if (bb7Var.Q3()) {
+            } else if (db7Var.Q3()) {
                 M2 += bm.M(20.5f);
             }
             int extraTimeX = yd2Var.getExtraTimeX() + M2;
-            if (!yd2Var.y2() && zd9Var.r + extraTimeX >= yd2Var.g7) {
-                zd9Var.n = bm.M(12.0f) + zd9Var.n;
-                zd9Var.k -= bm.M(12.0f);
+            if (!yd2Var.y2() && be9Var.r + extraTimeX >= yd2Var.g7) {
+                be9Var.n = bm.M(12.0f) + be9Var.n;
+                be9Var.k -= bm.M(12.0f);
             }
-            yd2Var.v0 += zd9Var.n;
+            yd2Var.v0 += be9Var.n;
         }
     }
 }

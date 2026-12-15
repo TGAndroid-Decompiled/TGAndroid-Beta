@@ -1,57 +1,44 @@
 package defpackage;
-public abstract class bmf {
-    public static String a(ptf ptfVar) {
-        StringBuilder sb = new StringBuilder(ptfVar.j());
-        for (int i = 0; i < ptfVar.j(); i++) {
-            byte h = ptfVar.h(i);
-            if (h != 34) {
-                if (h != 39) {
-                    if (h != 92) {
-                        switch (h) {
-                            case 7:
-                                sb.append("\\a");
-                                continue;
-                            case 8:
-                                sb.append("\\b");
-                                continue;
-                            case 9:
-                                sb.append("\\t");
-                                continue;
-                            case 10:
-                                sb.append("\\n");
-                                continue;
-                            case 11:
-                                sb.append("\\v");
-                                continue;
-                            case 12:
-                                sb.append("\\f");
-                                continue;
-                            case 13:
-                                sb.append("\\r");
-                                continue;
-                            default:
-                                if (h >= 32 && h <= 126) {
-                                    sb.append((char) h);
-                                    continue;
-                                } else {
-                                    sb.append('\\');
-                                    sb.append((char) (((h >>> 6) & 3) + 48));
-                                    sb.append((char) (((h >>> 3) & 7) + 48));
-                                    sb.append((char) ((h & 7) + 48));
-                                    break;
-                                }
-                                break;
+public final class bmf extends puf {
+    private static final bmf zzb;
+    private int zzd;
+    private String zze = "";
+    private String zzf = "";
+
+    static {
+        bmf bmfVar = new bmf();
+        zzb = bmfVar;
+        puf.e(bmf.class, bmfVar);
+    }
+
+    public static zlf l() {
+        return (zlf) zzb.j();
+    }
+
+    public static void m(bmf bmfVar, String str) {
+        str.getClass();
+        bmfVar.zzd |= 1;
+        bmfVar.zze = str;
+    }
+
+    @Override
+    public final Object h(int i, puf pufVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
                         }
-                    } else {
-                        sb.append("\\\\");
+                        return zzb;
                     }
-                } else {
-                    sb.append("\\'");
+                    return new ouf(zzb);
                 }
-            } else {
-                sb.append("\\\"");
+                return new bmf();
             }
+            return new mwf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        return sb.toString();
+        return (byte) 1;
     }
 }

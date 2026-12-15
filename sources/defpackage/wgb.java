@@ -1,269 +1,122 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Build;
-import android.view.MotionEvent;
+import android.view.View;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
-public abstract class wgb extends psc {
-    public final ugb A0;
-    public ArrayList B0;
-    public bf8 C0;
-    public boolean D0;
-    public boolean E0;
-    public int F0;
-    public int G0;
-    public Runnable H0;
-    public final df8 I0;
-    public int J0;
-    public int K0;
-    public float L0;
-    public boolean M0;
-    public final bua N0;
-    public final qmb O0;
-    public int P0;
-    public final ArrayList Q0;
-    public float R0;
-    public long x0;
-    public ArrayList y0;
-    public int z0;
+import org.telegram.ui.Components.r;
+public final class wgb extends k38 {
+    public final Context c;
+    public final smb d;
+    public final s83 e;
+    public final imb f;
 
-    public wgb(int i, Context context, qmb qmbVar, s83 s83Var) {
-        super(context);
-        boolean z;
-        this.B0 = new ArrayList();
-        this.E0 = true;
-        gmb gmbVar = (gmb) this;
-        this.N0 = new bua(gmbVar, (byte) 5);
-        this.P0 = -1;
-        this.Q0 = new ArrayList();
-        this.z0 = i;
-        this.I0 = new df8(context);
-        this.O0 = qmbVar;
-        ugb ugbVar = new ugb(gmbVar, context, qmbVar, s83Var);
-        this.A0 = ugbVar;
-        setAdapter(ugbVar);
-        npa npaVar = new npa(gmbVar, (byte) 19);
-        if (this.n0 != null) {
-            z = false;
-        } else {
-            z = true;
-        }
-        this.n0 = npaVar;
-        setChildrenDrawingOrderEnabled(true);
-        this.p0 = (byte) 1;
-        this.o0 = (byte) 2;
-        if (z) {
-            s();
-        }
-        setOffscreenPageLimit(0);
-        b(new pt8(gmbVar, qmbVar, (byte) 1));
-        setOverScrollMode(2);
+    public wgb(imb imbVar, Context context, smb smbVar, s83 s83Var) {
+        this.f = imbVar;
+        this.c = context;
+        this.d = smbVar;
+        this.e = s83Var;
     }
 
-    public static boolean C(ArrayList arrayList, ArrayList arrayList2) {
-        if (arrayList == null) {
-            if (arrayList2 == null) {
-                return true;
+    @Override
+    public final void a(rsc rscVar, Object obj) {
+        FrameLayout frameLayout = (FrameLayout) obj;
+        rscVar.removeView(frameLayout);
+        hf8 hf8Var = (hf8) frameLayout.getChildAt(0);
+        bm.E2(hf8Var);
+        this.f.Q0.add(hf8Var);
+    }
+
+    @Override
+    public final int b() {
+        imb imbVar = this.f;
+        ArrayList arrayList = imbVar.y0;
+        if (arrayList != null) {
+            return arrayList.size();
+        }
+        return imbVar.B0.size();
+    }
+
+    @Override
+    public final Object e(rsc rscVar, int i) {
+        hf8 vgbVar;
+        long B0;
+        Context context = this.c;
+        imb imbVar = this.f;
+        xgb xgbVar = new xgb(imbVar, context);
+        ArrayList arrayList = imbVar.Q0;
+        boolean isEmpty = arrayList.isEmpty();
+        smb smbVar = this.d;
+        if (!isEmpty) {
+            vgbVar = (hf8) arrayList.remove(0);
+            vgbVar.P0.a.getImageReceiver().v0(true, true);
+            if (vgbVar.F1 != null) {
+                vgbVar.C1.y1();
+                vgbVar.C1.setAlpha(1.0f - vgbVar.E3);
             }
-        } else if (arrayList2 == null || arrayList.size() != arrayList2.size()) {
-            return false;
+            md9 md9Var = vgbVar.G1;
+            if (md9Var != null) {
+                md9Var.k();
+            }
+            md9 md9Var2 = vgbVar.S2;
+            if (md9Var2 != null) {
+                md9Var2.k();
+            }
+            r rVar = vgbVar.k2;
+            if (rVar != null) {
+                bm.E2(rVar);
+                vgbVar.k2.m();
+                vgbVar.k2 = null;
+            }
+            vgbVar.setActive(false);
+            vgbVar.setIsVisible(false);
+            vgbVar.m2 = false;
+            vgbVar.p2.e(false, 0.0f);
+            vgbVar.M0 = null;
+            vgbVar.J2 = false;
+            vgbVar.Z();
         } else {
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (arrayList.get(i) != arrayList2.get(i)) {
-                    return false;
-                }
+            vgbVar = new vgb(this, this.c, smbVar, imbVar.I0, this.e);
+        }
+        xgbVar.a = vgbVar;
+        vgbVar.setAccount(imbVar.z0);
+        vgbVar.setDelegate(imbVar.C0);
+        vgbVar.setLongpressed(smbVar.a1);
+        xgbVar.setTag(Integer.valueOf(i));
+        ArrayList arrayList2 = imbVar.y0;
+        if (arrayList2 != null) {
+            if (smbVar.R0) {
+                i = (arrayList2.size() - 1) - i;
             }
+            ArrayList arrayList3 = (ArrayList) arrayList2.get(i);
+            xgbVar.c = arrayList3;
+            xfb xfbVar = smbVar.O0;
+            if (!(xfbVar instanceof sfb) && !(xfbVar instanceof zfb)) {
+                xgbVar.b = imbVar.x0;
+            } else {
+                db7 f = xfbVar.f(((Integer) arrayList3.get(0)).intValue());
+                if (f == null) {
+                    B0 = imbVar.x0;
+                } else {
+                    B0 = db7.B0(f.k);
+                }
+                xgbVar.b = B0;
+            }
+        } else {
+            xgbVar.c = null;
+            xgbVar.b = ((Long) imbVar.B0.get(i)).longValue();
+        }
+        xgbVar.addView(vgbVar);
+        vgbVar.requestLayout();
+        rscVar.addView(xgbVar);
+        return xgbVar;
+    }
+
+    @Override
+    public final boolean f(View view, Object obj) {
+        if (view == obj) {
             return true;
         }
         return false;
-    }
-
-    public final void A() {
-        boolean z = false;
-        int i = 0;
-        while (true) {
-            if (i < getChildCount()) {
-                vgb vgbVar = (vgb) getChildAt(i);
-                if (vgbVar.d && !vgbVar.a.p1.a()) {
-                    break;
-                }
-                i++;
-            } else {
-                z = true;
-                break;
-            }
-        }
-        this.O0.c(z);
-    }
-
-    public final void B() {
-        if (this.P0 >= 0) {
-            for (int i = 0; i < getChildCount(); i++) {
-                if (((Integer) getChildAt(i).getTag()).intValue() == getCurrentItem() && getCurrentItem() == this.P0) {
-                    vgb vgbVar = (vgb) getChildAt(i);
-                    if (!vgbVar.d) {
-                        this.P0 = -1;
-                        vgbVar.a(true);
-                        ArrayList arrayList = this.y0;
-                        ff8 ff8Var = vgbVar.a;
-                        long j = vgbVar.b;
-                        if (arrayList != null) {
-                            ArrayList arrayList2 = vgbVar.c;
-                            ff8Var.c1 = j;
-                            ff8Var.a1 = arrayList2;
-                            ff8Var.Y(0);
-                        } else {
-                            ff8Var.J0(0, j);
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    public final void D(int r7, long r8, java.util.ArrayList r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wgb.D(int, long, java.util.ArrayList):void");
-    }
-
-    public final boolean E(boolean z) {
-        qmb qmbVar = this.O0;
-        boolean z2 = false;
-        if (z) {
-            int currentItem = getCurrentItem();
-            ArrayList arrayList = this.y0;
-            if (arrayList == null) {
-                arrayList = this.B0;
-            }
-            if (currentItem < arrayList.size() - 1) {
-                int currentItem2 = getCurrentItem() + 1;
-                if (qmbVar.a && Build.VERSION.SDK_INT < 33) {
-                    z2 = true;
-                }
-                x(currentItem2, !z2);
-                return true;
-            }
-        }
-        if (z || getCurrentItem() <= 0) {
-            return false;
-        }
-        int currentItem3 = getCurrentItem() - 1;
-        if (qmbVar.a && Build.VERSION.SDK_INT < 33) {
-            z2 = true;
-        }
-        x(currentItem3, !z2);
-        return true;
-    }
-
-    public final void F() {
-        boolean z;
-        for (int i = 0; i < getChildCount(); i++) {
-            ff8 ff8Var = (ff8) ((FrameLayout) getChildAt(i)).getChildAt(0);
-            if (((Integer) getChildAt(i).getTag()).intValue() == getCurrentItem() && !ff8Var.u3) {
-                z = true;
-            } else {
-                z = false;
-            }
-            ff8Var.setActive(z);
-        }
-    }
-
-    public long getCurrentDialogId() {
-        if (this.y0 != null) {
-            return this.x0;
-        }
-        if (getCurrentItem() < this.B0.size()) {
-            return ((Long) this.B0.get(getCurrentItem())).longValue();
-        }
-        return 0L;
-    }
-
-    public ff8 getCurrentPeerView() {
-        for (int i = 0; i < getChildCount(); i++) {
-            if (((Integer) getChildAt(i).getTag()).intValue() == getCurrentItem()) {
-                return (ff8) ((FrameLayout) getChildAt(i)).getChildAt(0);
-            }
-        }
-        return null;
-    }
-
-    public ArrayList<Long> getDialogIds() {
-        return this.B0;
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.E0 && !this.M0) {
-            try {
-                return super.onInterceptTouchEvent(motionEvent);
-            } catch (Exception e) {
-                cg4.g(e, true);
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.D0) {
-            this.D0 = false;
-            ff8 currentPeerView = getCurrentPeerView();
-            if (currentPeerView != null) {
-                bf8 bf8Var = this.C0;
-                hmb hmbVar = (hmb) bf8Var;
-                hmbVar.a(currentPeerView.getSelectedPosition(), currentPeerView.getCurrentPeer());
-            }
-        }
-        B();
-        F();
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.E0 && !this.M0) {
-            return super.onTouchEvent(motionEvent);
-        }
-        if (this.M0) {
-            if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public void setDelegate(bf8 bf8Var) {
-        this.C0 = bf8Var;
-    }
-
-    public void setHorizontalProgressToDismiss(float f) {
-        if (Math.abs(f) <= 1.0f && this.R0 != f) {
-            this.R0 = f;
-            setCameraDistance(getWidth() * 15);
-            float f2 = 0.0f;
-            if (f < 0.0f) {
-                f2 = getWidth();
-            }
-            setPivotX(f2);
-            setPivotY(getHeight() * 0.5f);
-            setRotationY(f * 90.0f);
-        }
-    }
-
-    public void setKeyboardHeight(int i) {
-        if (this.F0 != i) {
-            this.F0 = i;
-            ff8 currentPeerView = getCurrentPeerView();
-            if (currentPeerView != null) {
-                currentPeerView.requestLayout();
-            }
-        }
-    }
-
-    public void setPaused(boolean z) {
-        for (int i = 0; i < getChildCount(); i++) {
-            ((ff8) ((FrameLayout) getChildAt(i)).getChildAt(0)).setPaused(z);
-        }
     }
 }

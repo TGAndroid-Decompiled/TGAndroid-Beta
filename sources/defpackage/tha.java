@@ -1,10 +1,5 @@
 package defpackage;
-
-import java.io.FileInputStream;
-public interface tha {
-    Object d();
-
-    void h(Object obj, vic vicVar);
-
-    Object l(FileInputStream fileInputStream);
+public final class tha extends baf {
+    public static final tha b = new baf();
+    public static final tha c = new baf();
 }

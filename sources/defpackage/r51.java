@@ -28,14 +28,14 @@ public final class r51 implements DialogInterface.OnDismissListener {
                 view.requestFocus();
                 return;
             case 2:
-                aa9.f = null;
+                ca9.f = null;
                 if (view != null) {
                     view.requestFocus();
                     return;
                 }
                 return;
             default:
-                m5a.I = null;
+                o5a.I = null;
                 view.requestFocus();
                 return;
         }

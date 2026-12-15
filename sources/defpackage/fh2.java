@@ -5,11 +5,11 @@ import java.util.List;
 import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
 public final class fh2 implements ResultCallback {
-    public final lzb a;
+    public final nzb a;
     public final om1 b;
 
-    public fh2(lzb lzbVar, om1 om1Var) {
-        this.a = lzbVar;
+    public fh2(nzb nzbVar, om1 om1Var) {
+        this.a = nzbVar;
         this.b = om1Var;
     }
 

@@ -32,10 +32,10 @@ public class VideoFramesRewinder {
     private AtomicBoolean stop = new AtomicBoolean(false);
     private AtomicLong until = new AtomicLong(0);
     private float lastSpeed = 1.0f;
-    private Runnable prepareRunnable = new toc(this, (byte) 3);
+    private Runnable prepareRunnable = new tlc(this, (byte) 4);
 
     public VideoFramesRewinder() {
-        int o = hoa.o();
+        int o = joa.o();
         if (o != 1) {
             if (o != 2) {
                 this.maxFramesCount = 100;
@@ -171,7 +171,7 @@ public class VideoFramesRewinder {
             c3 = c;
             i4 = 0;
         }
-        bm.f3(new jfb(this, arrayList, currentTimeMillis, (byte) 13));
+        bm.f3(new lfb(this, arrayList, currentTimeMillis, (byte) 13));
     }
 
     private void prepare(long j) {
@@ -294,7 +294,7 @@ public class VideoFramesRewinder {
             return;
         }
         this.stop.set(false);
-        this.mDecoder = AnimatedFileNative.a(file.getAbsolutePath(), this.meta, glc.t0, 0L, null, true);
+        this.mDecoder = AnimatedFileNative.a(file.getAbsolutePath(), this.meta, ilc.t0, 0L, null, true);
     }
 
     public class Frame {

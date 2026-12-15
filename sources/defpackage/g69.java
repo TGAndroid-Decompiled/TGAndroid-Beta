@@ -1,73 +1,50 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-public final class g69 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final h69 b;
+import android.app.Activity;
+import android.graphics.Point;
+import android.view.View;
+import android.widget.LinearLayout;
+public final class g69 extends LinearLayout {
+    public boolean a;
+    public final j69 b;
 
-    public g69(h69 h69Var, byte b) {
-        this.a = b;
-        this.b = h69Var;
+    public g69(j69 j69Var, Activity activity) {
+        super(activity);
+        this.b = j69Var;
+        this.a = false;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        h69 h69Var = this.b;
-        switch (b) {
-            case 1:
-                AnimatorSet animatorSet = h69Var.s;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    h69Var.s = null;
-                    h69Var.getClass();
-                    return;
-                }
-                return;
-            case 2:
-                AnimatorSet animatorSet2 = h69Var.s;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    h69Var.s = null;
-                    return;
-                }
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        j69 j69Var = this.b;
+        ry7 ry7Var = j69Var.I;
+        ry7 ry7Var2 = j69Var.H;
+        this.a = true;
+        Point point = bm.q;
+        if (point.x > point.y) {
+            i3 = 3;
+        } else {
+            i3 = 5;
         }
+        ry7Var2.setItemCount(i3);
+        ry7Var.setItemCount(i3);
+        ry7Var2.getLayoutParams().height = bm.M(54.0f) * i3;
+        ry7Var.getLayoutParams().height = bm.M(54.0f) * i3;
+        this.a = false;
+        int size = View.MeasureSpec.getSize(i);
+        j69Var.O = size;
+        if (size != 0) {
+            j69Var.c(false);
+        }
+        super.onMeasure(i, i2);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        h69 h69Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = h69Var.h;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    h69Var.h = null;
-                }
-                sv7.e().k(102, 512);
-                return;
-            case 1:
-                AnimatorSet animatorSet2 = h69Var.s;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    h69Var.s = null;
-                    if (h69Var.x) {
-                        h69Var.setLayerType(0, null);
-                    }
-                }
-                sv7.e().k(102, 512);
-                return;
-            default:
-                AnimatorSet animatorSet3 = h69Var.s;
-                if (animatorSet3 != null && animatorSet3.equals(animator)) {
-                    h69Var.s = null;
-                    bm.f3(new j49(this, (byte) 2));
-                }
-                sv7.e().k(102, 512);
-                return;
+    public final void requestLayout() {
+        if (this.a) {
+            return;
         }
+        super.requestLayout();
     }
 }

@@ -1,39 +1,71 @@
 package defpackage;
-public final class d5b {
-    public bj7 a;
-    public ayb b;
-    public int c;
-    public int d;
-    public float e;
 
-    public final void a(bj7 bj7Var) {
-        int a;
-        int i;
-        this.a = bj7Var;
-        if (bj7Var == null) {
-            this.c = eyb.u0(eyb.u8, this.b);
-            this.d = eyb.u0(eyb.m8, this.b);
-            this.c = hp2.f(this.e, this.c, 603979776);
-            this.d = hp2.f(this.e, this.d, -1);
-            return;
-        }
-        int c = bj7Var.c(eyb.I.o());
-        int d = bj7Var.d(eyb.I.o());
-        ayb aybVar = this.b;
-        int f = hp2.f(0.75f, d, c);
-        if (bm.B(f) > 0.721f) {
-            a = eyb.u0(eyb.p6, aybVar);
+import android.os.Bundle;
+import j$.util.Objects;
+public final class d5b extends xb9 {
+    public static final String d;
+    public static final String e;
+    public final int b;
+    public final float c;
+
+    static {
+        String str = smc.a;
+        d = "1";
+        e = "2";
+    }
+
+    public d5b(int i, float f) {
+        boolean z;
+        boolean z2 = false;
+        if (i > 0) {
+            z = true;
         } else {
-            a = eyb.a(0.08f, -0.08f, f);
+            z = false;
         }
-        this.c = a;
-        if (bm.B(a) > 0.721f) {
-            i = -16777216;
-        } else {
-            i = -1;
+        o7f.e("maxStars must be a positive integer", z);
+        if (f >= 0.0f && f <= i) {
+            z2 = true;
         }
-        this.d = i;
-        this.c = hp2.f(this.e, this.c, 603979776);
-        this.d = hp2.f(this.e, this.d, -1);
+        o7f.e("starRating is out of range [0, maxStars]", z2);
+        this.b = i;
+        this.c = f;
+    }
+
+    @Override
+    public final boolean b() {
+        if (this.c != -1.0f) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(xb9.a, 2);
+        bundle.putInt(d, this.b);
+        bundle.putFloat(e, this.c);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof d5b)) {
+            return false;
+        }
+        d5b d5bVar = (d5b) obj;
+        if (this.b != d5bVar.b || this.c != d5bVar.c) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.b), Float.valueOf(this.c));
+    }
+
+    public d5b(int i) {
+        o7f.e("maxStars must be a positive integer", i > 0);
+        this.b = i;
+        this.c = -1.0f;
     }
 }

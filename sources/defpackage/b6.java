@@ -12,32 +12,32 @@ import android.widget.TextView;
 public final class b6 extends FrameLayout {
     public final byte a;
 
-    public b6(Context context, int i, String str, CharSequence charSequence, ayb aybVar) {
+    public b6(Context context, int i, String str, CharSequence charSequence, cyb cybVar) {
         super(context);
         this.a = (byte) 4;
         ImageView imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int i2 = eyb.A6;
-        gzb.s(imageView, i2, aybVar, PorterDuff.Mode.SRC_IN);
+        int i2 = gyb.A6;
+        izb.s(imageView, i2, cybVar, PorterDuff.Mode.SRC_IN);
         imageView.setImageResource(i);
-        addView(imageView, j3f.d(24, 24.0f, 51, 0.0f, 5.0f, 18.0f, 0.0f));
+        addView(imageView, l3f.d(24, 24.0f, 51, 0.0f, 5.0f, 18.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, j3f.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
-        gd6 gd6Var = new gd6(context, null);
-        gd6Var.setTypeface(bm.o());
-        gd6Var.setTextSize(1, 14.0f);
-        gzb.X(gd6Var, i2, aybVar);
-        int i3 = eyb.Rc;
-        gzb.G(gd6Var, i3, aybVar);
-        gd6Var.setText(str);
-        linearLayout.addView(gd6Var, j3f.t(-1, -2, 55, 0, 0, 0, 2));
-        gd6 gd6Var2 = new gd6(context, null);
-        gd6Var2.setTextSize(1, 14.0f);
-        gzb.X(gd6Var2, eyb.s6, aybVar);
-        gzb.G(gd6Var2, i3, aybVar);
-        gd6Var2.setText(charSequence);
-        linearLayout.addView(gd6Var2, j3f.t(-1, -2, 55, 0, 0, 0, 0));
+        addView(linearLayout, l3f.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
+        id6 id6Var = new id6(context, null);
+        id6Var.setTypeface(bm.o());
+        id6Var.setTextSize(1, 14.0f);
+        izb.X(id6Var, i2, cybVar);
+        int i3 = gyb.Rc;
+        izb.G(id6Var, i3, cybVar);
+        id6Var.setText(str);
+        linearLayout.addView(id6Var, l3f.t(-1, -2, 55, 0, 0, 0, 2));
+        id6 id6Var2 = new id6(context, null);
+        id6Var2.setTextSize(1, 14.0f);
+        izb.X(id6Var2, gyb.s6, cybVar);
+        izb.G(id6Var2, i3, cybVar);
+        id6Var2.setText(charSequence);
+        linearLayout.addView(id6Var2, l3f.t(-1, -2, 55, 0, 0, 0, 0));
     }
 
     @Override
@@ -86,16 +86,16 @@ public final class b6 extends FrameLayout {
     public final void onDraw(Canvas canvas) {
         switch (this.a) {
             case 1:
-                int intrinsicHeight = eyb.c3.getIntrinsicHeight();
-                eyb.c3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight);
-                eyb.c3.draw(canvas);
-                canvas.drawRect(0.0f, intrinsicHeight, getMeasuredWidth(), getMeasuredHeight(), eyb.d2);
+                int intrinsicHeight = gyb.c3.getIntrinsicHeight();
+                gyb.c3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight);
+                gyb.c3.draw(canvas);
+                canvas.drawRect(0.0f, intrinsicHeight, getMeasuredWidth(), getMeasuredHeight(), gyb.d2);
                 return;
             case 29:
-                int intrinsicHeight2 = eyb.c3.getIntrinsicHeight();
-                eyb.c3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight2);
-                eyb.c3.draw(canvas);
-                canvas.drawRect(0.0f, intrinsicHeight2, getMeasuredWidth(), getMeasuredHeight(), eyb.d2);
+                int intrinsicHeight2 = gyb.c3.getIntrinsicHeight();
+                gyb.c3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight2);
+                gyb.c3.draw(canvas);
+                canvas.drawRect(0.0f, intrinsicHeight2, getMeasuredWidth(), getMeasuredHeight(), gyb.d2);
                 return;
             default:
                 super.onDraw(canvas);
@@ -227,17 +227,17 @@ public final class b6 extends FrameLayout {
         setPadding(0, bm.M(7.0f), 0, bm.M(7.0f));
         ImageView k = jo4.k(context, i);
         k.setScaleType(ImageView.ScaleType.CENTER);
-        int i2 = eyb.d5;
-        gzb.s(k, i2, null, PorterDuff.Mode.MULTIPLY);
-        boolean z = ii6.a0;
-        addView(k, j3f.d(24, 24.0f, (z ? 5 : 3) | 16, z ? 0.0f : 22.0f, 0.0f, z ? 22.0f : 0.0f, 0.0f));
+        int i2 = gyb.d5;
+        izb.s(k, i2, null, PorterDuff.Mode.MULTIPLY);
+        boolean z = ki6.a0;
+        addView(k, l3f.d(24, 24.0f, (z ? 5 : 3) | 16, z ? 0.0f : 22.0f, 0.0f, z ? 22.0f : 0.0f, 0.0f));
         TextView textView = new TextView(context);
-        gzb.X(textView, i2, null);
+        izb.X(textView, i2, null);
         textView.setTextSize(1, 14.0f);
-        textView.setGravity(ii6.a0 ? 5 : 3);
+        textView.setGravity(ki6.a0 ? 5 : 3);
         textView.setText(str);
-        boolean z2 = ii6.a0;
-        addView(textView, j3f.d(-1, -2.0f, 23, z2 ? 0.0f : 61.0f, 0.0f, z2 ? 61.0f : 0.0f, 0.0f));
+        boolean z2 = ki6.a0;
+        addView(textView, l3f.d(-1, -2.0f, 23, z2 ? 0.0f : 61.0f, 0.0f, z2 ? 61.0f : 0.0f, 0.0f));
     }
 
     public b6(Context context, byte b) {

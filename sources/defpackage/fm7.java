@@ -1,8 +1,18 @@
 package defpackage;
-public final class fm7 {
-    public final em7 a;
+public enum fm7 implements t59 {
+    UNKNOWN_OS(0),
+    ANDROID(1),
+    IOS(2),
+    WEB(3);
+    
+    public final byte a;
 
-    public fm7(em7 em7Var) {
-        this.a = em7Var;
+    fm7(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final int a() {
+        return this.a;
     }
 }

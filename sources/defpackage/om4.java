@@ -16,7 +16,7 @@ public final class om4 {
             return false;
         }
         om4 om4Var = (om4) obj;
-        if (ey5.a(this.a, om4Var.a) && ey5.a(this.b, om4Var.b)) {
+        if (gy5.a(this.a, om4Var.a) && gy5.a(this.b, om4Var.b)) {
             return true;
         }
         return false;

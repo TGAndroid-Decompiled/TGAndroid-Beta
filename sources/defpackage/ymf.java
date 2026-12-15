@@ -1,45 +1,35 @@
 package defpackage;
+public final class ymf extends puf {
+    private static final ymf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Map;
-public final class ymf implements Iterator {
-    public Map.Entry a;
-    public final Iterator b;
-
-    public ymf(pff pffVar, Iterator it) {
-        this.b = it;
+    static {
+        ?? pufVar = new puf();
+        zzb = pufVar;
+        puf.e(ymf.class, pufVar);
     }
 
     @Override
-    public final boolean hasNext() {
-        return this.b.hasNext();
-    }
-
-    @Override
-    public final Object next() {
-        Map.Entry entry = (Map.Entry) this.b.next();
-        this.a = entry;
-        return entry.getKey();
-    }
-
-    @Override
-    public final void remove() {
-        boolean z;
-        Map.Entry entry = this.a;
-        if (entry != null) {
-            z = true;
-        } else {
-            z = false;
+    public final Object h(int i, puf pufVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new ouf(zzb);
+                }
+                return new puf();
+            }
+            return new mwf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", cif.s, "zzf", "zzg"});
         }
-        if (z) {
-            Collection collection = (Collection) entry.getValue();
-            this.b.remove();
-            collection.size();
-            collection.clear();
-            this.a = null;
-            return;
-        }
-        trb.b("no calls to next() since the last call to remove()");
+        return (byte) 1;
     }
 }

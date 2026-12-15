@@ -32,13 +32,13 @@ public class rn4 extends View {
     static {
         byte b;
         byte b2;
-        if (hoa.o() == 0) {
+        if (joa.o() == 0) {
             b = 50;
         } else {
             b = 60;
         }
         y = b;
-        if (hoa.o() == 0) {
+        if (joa.o() == 0) {
             b2 = 20;
         } else {
             b2 = 30;
@@ -282,7 +282,7 @@ public class rn4 extends View {
                     arrayList.add(a(true));
                 }
             }
-            float w2 = qs9.w(i, 16.0f, 0.15f, this.e);
+            float w2 = ss9.w(i, 16.0f, 0.15f, this.e);
             this.e = w2;
             if (w2 < 0.2f) {
                 this.e = 0.2f;

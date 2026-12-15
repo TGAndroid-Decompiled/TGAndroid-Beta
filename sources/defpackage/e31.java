@@ -4,13 +4,13 @@ import android.animation.ObjectAnimator;
 public final class e31 implements h31 {
     public long a;
 
-    public e31(bb7 bb7Var) {
-        this.a = bb7.B0(bb7Var.k);
-        bb7Var.f1();
+    public e31(db7 db7Var) {
+        this.a = db7.B0(db7Var.k);
+        db7Var.f1();
     }
 
-    public final boolean a(qp6 qp6Var) {
-        if (qp6Var.b == this.a && mp5.c(qp6Var)) {
+    public final boolean a(sp6 sp6Var) {
+        if (sp6Var.b == this.a && op5.c(sp6Var)) {
             return true;
         }
         return false;

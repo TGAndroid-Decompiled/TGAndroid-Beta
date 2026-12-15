@@ -1,53 +1,62 @@
 package defpackage;
 
-import android.content.Context;
 import java.nio.ByteBuffer;
-public final class qpc extends kf3 {
-    public final vpc d;
+public final class qpc extends o3 {
+    public static final yl4 h;
+    public static final yl4 n;
+    public static final yl4 r;
+    public int e;
+    public int[] f;
 
-    public qpc(vpc vpcVar, Context context) {
-        super(context);
-        this.d = vpcVar;
+    static {
+        sb4 sb4Var = new sb4(qpc.class, "VideoMediaHeaderBox.java");
+        h = sb4Var.e(sb4Var.d("getGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "int"));
+        n = sb4Var.e(sb4Var.d("getOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "[I"));
+        r = sb4Var.e(sb4Var.d("toString", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "java.lang.String"));
+        sb4Var.e(sb4Var.d("setOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "[I", "opcolor", "void"));
+        sb4Var.e(sb4Var.d("setGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "int", "graphicsmode", "void"));
     }
 
     @Override
-    public final ed3 b(Context context) {
-        k40 k40Var = new k40(context, (byte) 2);
-        ?? obj = new Object();
-        obj.f = this.d;
-        ?? obj2 = new Object();
-        obj2.d = new float[0];
-        obj2.e = (byte) 3;
-        obj2.c = new float[513];
-        obj2.a = new float[1024];
-        obj2.b = new float[1024];
-        int[] iArr = new int[1024];
-        obj2.f = iArr;
-        iArr[0] = 0;
-        int i = 512;
-        int i2 = 1;
-        while (i2 < 1024) {
-            for (int i3 = 0; i3 < i2; i3++) {
-                int[] iArr2 = obj2.f;
-                iArr2[i3 + i2] = iArr2[i3] + i;
-            }
-            i2 <<= 1;
-            i >>= 1;
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.e = k1f.f(byteBuffer);
+        this.f = new int[3];
+        for (int i = 0; i < 3; i++) {
+            this.f[i] = k1f.f(byteBuffer);
         }
-        obj2.g = new float[1024];
-        obj2.h = new float[1024];
-        for (int i4 = 0; i4 < 1024; i4++) {
-            double d = (-3.1415927f) / i4;
-            obj2.g[i4] = (float) Math.sin(d);
-            obj2.h[i4] = (float) Math.cos(d);
+    }
+
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        l1f.d(this.e, byteBuffer);
+        for (int i : this.f) {
+            l1f.d(i, byteBuffer);
         }
-        obj.c = obj2;
-        obj.d = new float[1024];
-        obj.a = 0;
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(8192);
-        obj.e = allocateDirect;
-        allocateDirect.position(0);
-        k40Var.d = new w37(new w30[]{new eub(obj)});
-        return k40Var.b();
+    }
+
+    @Override
+    public final long getContentSize() {
+        return 12L;
+    }
+
+    public final String toString() {
+        cia b = sb4.b(r, this, this);
+        el9.a().getClass();
+        el9.b(b);
+        StringBuilder sb = new StringBuilder("VideoMediaHeaderBox[graphicsmode=");
+        ds1.s(sb4.b(h, this, this));
+        sb.append(this.e);
+        sb.append(";opcolor0=");
+        yl4 yl4Var = n;
+        ds1.s(sb4.b(yl4Var, this, this));
+        sb.append(this.f[0]);
+        sb.append(";opcolor1=");
+        ds1.s(sb4.b(yl4Var, this, this));
+        sb.append(this.f[1]);
+        sb.append(";opcolor2=");
+        ds1.s(sb4.b(yl4Var, this, this));
+        return ss9.k(sb, this.f[2], "]");
     }
 }

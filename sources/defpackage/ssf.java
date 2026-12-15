@@ -1,44 +1,39 @@
 package defpackage;
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class ssf extends fsf implements ScheduledExecutorService {
-    public final ScheduledExecutorService b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+public final class ssf extends c4 {
+    public static final Parcelable.Creator<ssf> CREATOR = new wff((byte) 25);
+    public final ArrayList a;
 
-    public ssf(ScheduledExecutorService scheduledExecutorService) {
-        super(scheduledExecutorService);
-        this.b = scheduledExecutorService;
+    public ssf(ArrayList arrayList) {
+        n7f.h(arrayList);
+        this.a = arrayList;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof ssf) {
+            ArrayList arrayList = ((ssf) obj).a;
+            ArrayList arrayList2 = this.a;
+            if (arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{new HashSet(this.a)});
     }
 
     @Override
-    public final void close() {
-        a3.j(this);
-    }
-
-    @Override
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        wsf wsfVar = new wsf(Executors.callable(runnable, null));
-        return new hsf(wsfVar, this.b.schedule(wsfVar, j, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        rsf rsfVar = new rsf(runnable);
-        return new hsf(rsfVar, this.b.scheduleAtFixedRate(rsfVar, j, j2, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        rsf rsfVar = new rsf(runnable);
-        return new hsf(rsfVar, this.b.scheduleWithFixedDelay(rsfVar, j, j2, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        wsf wsfVar = new wsf(callable);
-        return new hsf(wsfVar, this.b.schedule(wsfVar, j, timeUnit));
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.p(parcel, 1, this.a);
+        q9f.s(parcel, r);
     }
 }

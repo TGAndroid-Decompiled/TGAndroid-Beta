@@ -1,28 +1,44 @@
 package defpackage;
 
-import java.util.concurrent.Callable;
-public final class adf implements Callable {
-    public final byte a;
-    public final wsa b;
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+public abstract class adf {
+    public static long a;
+    public static Method b;
 
-    public adf(wsa wsaVar, byte b) {
-        this.a = b;
-        this.b = wsaVar;
+    public static void a(String str) {
+        if (str.length() > 127) {
+            str = str.substring(0, 127);
+        }
+        Trace.beginSection(str);
     }
 
-    @Override
-    public final Object call() {
-        switch (this.a) {
-            case 0:
-                return this.b.a();
-            case 1:
-                return this.b.a();
-            case 2:
-                return this.b.a();
-            case 3:
-                return this.b.a();
-            default:
-                return this.b.a();
+    public static boolean b() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            return wbc.a();
+        }
+        try {
+            Method method = b;
+            if (method == null) {
+                a = Trace.class.getField("TRACE_TAG_APP").getLong(null);
+                method = Trace.class.getMethod("isTagEnabled", Long.TYPE);
+                b = method;
+            }
+            return ((Boolean) method.invoke(null, Long.valueOf(a))).booleanValue();
+        } catch (Exception e) {
+            if (e instanceof InvocationTargetException) {
+                Throwable cause = e.getCause();
+                if (!(cause instanceof RuntimeException)) {
+                    vrb.c(cause);
+                    return false;
+                }
+                throw ((RuntimeException) cause);
+            }
+            Log.v("Trace", "Unable to call isTagEnabled via reflection", e);
+            return false;
         }
     }
 }

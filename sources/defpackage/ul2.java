@@ -1,13 +1,13 @@
 package defpackage;
-public final class ul2 implements y1a {
-    public final y1a a;
+public final class ul2 implements a2a {
+    public final a2a a;
     public final boolean b;
     public boolean c;
     public final vl2 d;
 
-    public ul2(vl2 vl2Var, y1a y1aVar, boolean z) {
+    public ul2(vl2 vl2Var, a2a a2aVar, boolean z) {
         this.d = vl2Var;
-        this.a = y1aVar;
+        this.a = a2aVar;
         this.b = z;
     }
 

@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class ufc {
+public interface ufc {
+    void d(Exception exc);
 }

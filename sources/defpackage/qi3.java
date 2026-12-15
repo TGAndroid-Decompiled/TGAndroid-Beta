@@ -37,7 +37,7 @@ public final class qi3 extends rg0 {
         Canvas canvas2;
         if (this.G) {
             canvas2 = canvas;
-            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), eyb.r0);
+            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), gyb.r0);
         } else {
             canvas2 = canvas;
         }
@@ -58,10 +58,10 @@ public final class qi3 extends rg0 {
             canvas2.restore();
         }
         if (this.E) {
-            rg0.r(this.s, bm.M(16.5f), eyb.c1);
-            rg0.r(this.s, bm.M(16.5f), eyb.g1);
-            eyb.c1.draw(canvas2);
-            eyb.g1.draw(canvas2);
+            rg0.r(this.s, bm.M(16.5f), gyb.c1);
+            rg0.r(this.s, bm.M(16.5f), gyb.g1);
+            gyb.c1.draw(canvas2);
+            gyb.g1.draw(canvas2);
         }
         this.f.h(canvas2, null);
     }

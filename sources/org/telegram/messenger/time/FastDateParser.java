@@ -188,7 +188,7 @@ public class FastDateParser implements DateParser, Serializable {
                 } else {
                     timeZone = this.tzNames.get(str);
                     if (timeZone == null) {
-                        hi6.j(str.concat(" is not a supported timezone name"));
+                        ji6.j(str.concat(" is not a supported timezone name"));
                         return;
                     }
                 }
@@ -503,7 +503,7 @@ public class FastDateParser implements DateParser, Serializable {
                 sb.append(pattern);
                 throw new ParseException(sb.toString(), 0);
             }
-            StringBuilder p = dt8.p("Unparseable date: \"", str, "\" does not match ");
+            StringBuilder p = ft8.p("Unparseable date: \"", str, "\" does not match ");
             p.append(this.parsePattern.pattern());
             throw new ParseException(p.toString(), 0);
         }

@@ -1,16 +1,17 @@
 package defpackage;
-public final class sie implements gz7 {
+public final class sie implements iz7 {
     public static final sie a = new Object();
-    public static final se4 b = new se4("logEventKey", o40.o(l4c.p(zxd.class, new uvd(1))));
-    public static final se4 c = new se4("eventCount", o40.o(l4c.p(zxd.class, new uvd(2))));
-    public static final se4 d = new se4("inferenceDurationStats", o40.o(l4c.p(zxd.class, new uvd(3))));
+
+    static {
+        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)), 4)), 5)));
+    }
 
     @Override
     public final void a(Object obj, Object obj2) {
-        l8e l8eVar = (l8e) obj;
-        hz7 hz7Var = (hz7) obj2;
-        hz7Var.a(b, l8eVar.a);
-        hz7Var.a(c, l8eVar.b);
-        hz7Var.a(d, l8eVar.c);
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

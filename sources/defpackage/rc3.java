@@ -15,8 +15,8 @@ public final class rc3 {
         } else {
             z = true;
         }
-        m7f.f(z);
-        m7f.f(!TextUtils.isEmpty(str));
+        o7f.f(z);
+        o7f.f(!TextUtils.isEmpty(str));
         this.a = str;
         is4Var.getClass();
         this.b = is4Var;

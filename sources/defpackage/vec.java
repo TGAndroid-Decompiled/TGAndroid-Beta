@@ -1,68 +1,24 @@
 package defpackage;
+public final class vec implements u56, t56 {
+    public final lfc a;
+    public final db7 b;
+    public final long c;
+    public final int d;
 
-import org.telegram.tgnet.TLRPC;
-public final class vec implements smc {
-    public final byte a;
-    public final jfc b;
-    public final wmc c;
-    public final boolean d;
-    public final int e;
-    public final String f;
-    public final long g;
-
-    public vec(jfc jfcVar, wmc wmcVar, boolean z, int i, String str, long j, byte b) {
-        this.a = b;
-        this.b = jfcVar;
-        this.c = wmcVar;
-        this.d = z;
-        this.e = i;
-        this.f = str;
-        this.g = j;
+    public vec(lfc lfcVar, db7 db7Var, long j, int i) {
+        this.a = lfcVar;
+        this.b = db7Var;
+        this.c = j;
+        this.d = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        int i = 2131743504;
-        long j = this.g;
-        String str = this.f;
-        int i2 = this.e;
-        boolean z = this.d;
-        wmc wmcVar = this.c;
-        jfc jfcVar = this.b;
-        switch (b) {
-            case 0:
-                String str2 = (String) obj;
-                Boolean bool = (Boolean) obj2;
-                if (str2 != null) {
-                    TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-                    tL_textWithEntities.text = str2;
-                    wmcVar.a(Boolean.valueOf(z), Integer.valueOf(i2), tL_textWithEntities, str);
-                    return;
-                }
-                jfcVar.L(j, false);
-                sv7 e = sv7.e();
-                if (bool.booleanValue()) {
-                    i = 2131743505;
-                }
-                e.k(298, 1, ii6.M0(i, null));
-                return;
-            default:
-                String str3 = (String) obj;
-                Boolean bool2 = (Boolean) obj2;
-                if (str3 != null) {
-                    TLRPC.TL_textWithEntities tL_textWithEntities2 = new TLRPC.TL_textWithEntities();
-                    tL_textWithEntities2.text = str3;
-                    wmcVar.a(Boolean.valueOf(z), Integer.valueOf(i2), tL_textWithEntities2, str);
-                    return;
-                }
-                jfcVar.L(j, false);
-                sv7 e2 = sv7.e();
-                if (bool2.booleanValue()) {
-                    i = 2131743505;
-                }
-                e2.k(298, 1, ii6.M0(i, null));
-                return;
-        }
+    public final void a(String str) {
+        bm.f3(new rec(this.a, str, this.b, this.c, this.d, (byte) 1));
+    }
+
+    @Override
+    public final void k(Exception exc) {
+        bm.f3(new je7(this.a, this.b, this.c, this.d, (byte) 20));
     }
 }

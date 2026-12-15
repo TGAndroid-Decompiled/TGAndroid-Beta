@@ -6,9 +6,9 @@ public interface yk4 {
 
     void h();
 
-    void i(bb7 bb7Var, View view, int i);
+    void i(db7 db7Var, View view, int i);
 
-    void p(bb7 bb7Var);
+    void p(db7 db7Var);
 
     boolean u();
 }

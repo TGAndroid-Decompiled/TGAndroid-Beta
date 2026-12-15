@@ -6,10 +6,10 @@ import java.security.Signature;
 import javax.crypto.Cipher;
 import javax.crypto.Mac;
 public final class cm4 extends FingerprintManager.AuthenticationCallback {
-    public final ckd a;
+    public final ekd a;
 
-    public cm4(ckd ckdVar) {
-        this.a = ckdVar;
+    public cm4(ekd ekdVar) {
+        this.a = ekdVar;
     }
 
     @Override
@@ -22,12 +22,12 @@ public final class cm4 extends FingerprintManager.AuthenticationCallback {
         WeakReference weakReference = ((e60) this.a.a).c.a;
         if (weakReference.get() != null && ((wk0) weakReference.get()).l) {
             wk0 wk0Var = (wk0) weakReference.get();
-            dq7 dq7Var = wk0Var.s;
-            if (dq7Var == null) {
-                dq7Var = new dq7();
-                wk0Var.s = dq7Var;
+            fq7 fq7Var = wk0Var.s;
+            if (fq7Var == null) {
+                fq7Var = new fq7();
+                wk0Var.s = fq7Var;
             }
-            wk0.f(dq7Var, Boolean.TRUE);
+            wk0.f(fq7Var, Boolean.TRUE);
         }
     }
 
@@ -36,20 +36,20 @@ public final class cm4 extends FingerprintManager.AuthenticationCallback {
         WeakReference weakReference = ((e60) this.a.a).c.a;
         if (weakReference.get() != null) {
             wk0 wk0Var = (wk0) weakReference.get();
-            dq7 dq7Var = wk0Var.r;
-            if (dq7Var == null) {
-                dq7Var = new dq7();
-                wk0Var.r = dq7Var;
+            fq7 fq7Var = wk0Var.r;
+            if (fq7Var == null) {
+                fq7Var = new fq7();
+                wk0Var.r = fq7Var;
             }
-            wk0.f(dq7Var, charSequence);
+            wk0.f(fq7Var, charSequence);
         }
     }
 
     @Override
     public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
-        ckd ckdVar = this.a;
+        ekd ekdVar = this.a;
         lp3 f = dm4.f(dm4.b(authenticationResult));
-        ckdVar.getClass();
+        ekdVar.getClass();
         rk0 rk0Var = null;
         if (f != null) {
             Cipher cipher = (Cipher) f.c;
@@ -67,6 +67,6 @@ public final class cm4 extends FingerprintManager.AuthenticationCallback {
                 }
             }
         }
-        ((e60) ckdVar.a).c.b(new qk0(rk0Var, 2));
+        ((e60) ekdVar.a).c.b(new qk0(rk0Var, 2));
     }
 }

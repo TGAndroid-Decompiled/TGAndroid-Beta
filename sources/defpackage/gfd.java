@@ -1,36 +1,46 @@
 package defpackage;
+public final class gfd extends hfd {
+    public final transient int r;
+    public final transient int s;
+    public final hfd w;
 
-import j$.util.Objects;
-public final class gfd extends ffd {
-    public static final gfd s = new gfd(new Object[0]);
-    public final transient Object[] r;
-
-    public gfd(Object[] objArr) {
+    public gfd(hfd hfdVar, int i, int i2) {
         super((byte) 0);
-        this.r = objArr;
+        this.w = hfdVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
     public final Object get(int i) {
-        wef.a(i, 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+        yef.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
     @Override
-    public final int h(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
+    public final int i() {
+        return this.w.j() + this.r + this.s;
+    }
+
+    @Override
+    public final int j() {
+        return this.w.j() + this.r;
     }
 
     @Override
     public final Object[] k() {
-        return this.r;
+        return this.w.k();
     }
 
     @Override
     public final int size() {
-        return 0;
+        return this.s;
+    }
+
+    @Override
+    public final hfd subList(int i, int i2) {
+        yef.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

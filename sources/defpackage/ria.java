@@ -1,89 +1,93 @@
 package defpackage;
-public final class ria {
-    public static final qia Companion = new Object();
-    public final Boolean a;
-    public final Double b;
-    public final Integer c;
-    public final Integer d;
-    public final Long e;
+public final class ria implements dz4 {
+    public static final ria a;
+    private static final rha descriptor;
 
-    public ria(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
-        if (31 == (i & 31)) {
-            this.a = bool;
-            this.b = d;
-            this.c = num;
-            this.d = num2;
-            this.e = l;
-            return;
-        }
-        h7f.a(i, 31, pia.a.d());
-        throw null;
+    static {
+        ?? obj = new Object();
+        a = obj;
+        rp8 rp8Var = new rp8("com.google.firebase.sessions.settings.SessionConfigs", obj, 5);
+        rp8Var.j("sessionsEnabled", false);
+        rp8Var.j("sessionSamplingRate", false);
+        rp8Var.j("sessionTimeoutSeconds", false);
+        rp8Var.j("cacheDurationSeconds", false);
+        rp8Var.j("cacheUpdatedTimeSeconds", false);
+        descriptor = rp8Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ria)) {
-            return false;
-        }
-        ria riaVar = (ria) obj;
-        if (ey5.a(this.a, riaVar.a) && ey5.a(this.b, riaVar.b) && ey5.a(this.c, riaVar.c) && ey5.a(this.d, riaVar.d) && ey5.a(this.e, riaVar.e)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final w36[] a() {
+        w36 a2 = x5e.a(qn0.a);
+        w36 a3 = x5e.a(vs3.a);
+        vx5 vx5Var = vx5.a;
+        return new w36[]{a2, a3, x5e.a(vx5Var), x5e.a(vx5Var), x5e.a(vo6.a)};
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int hashCode4;
+    @Override
+    public final void b(k40 k40Var, Object obj) {
+        tia tiaVar = (tia) obj;
+        tiaVar.getClass();
+        rha rhaVar = descriptor;
+        k40 a2 = k40Var.a(rhaVar);
+        a2.h(rhaVar, 0, qn0.a, tiaVar.a);
+        a2.h(rhaVar, 1, vs3.a, tiaVar.b);
+        vx5 vx5Var = vx5.a;
+        a2.h(rhaVar, 2, vx5Var, tiaVar.c);
+        a2.h(rhaVar, 3, vx5Var, tiaVar.d);
+        a2.h(rhaVar, 4, vo6.a, tiaVar.e);
+        a2.l(rhaVar);
+    }
+
+    @Override
+    public final Object c(cwf cwfVar) {
+        rha rhaVar = descriptor;
+        cwf a2 = cwfVar.a(rhaVar);
         int i = 0;
-        Boolean bool = this.a;
-        if (bool == null) {
-            hashCode = 0;
-        } else {
-            hashCode = bool.hashCode();
+        Boolean bool = null;
+        Double d = null;
+        Integer num = null;
+        Integer num2 = null;
+        Long l = null;
+        boolean z = true;
+        while (z) {
+            int b = a2.b(rhaVar);
+            if (b != -1) {
+                if (b != 0) {
+                    if (b != 1) {
+                        if (b != 2) {
+                            if (b != 3) {
+                                if (b == 4) {
+                                    l = (Long) a2.j(rhaVar, 4, vo6.a, l);
+                                    i |= 16;
+                                } else {
+                                    throw new n36(b);
+                                }
+                            } else {
+                                num2 = (Integer) a2.j(rhaVar, 3, vx5.a, num2);
+                                i |= 8;
+                            }
+                        } else {
+                            num = (Integer) a2.j(rhaVar, 2, vx5.a, num);
+                            i |= 4;
+                        }
+                    } else {
+                        d = (Double) a2.j(rhaVar, 1, vs3.a, d);
+                        i |= 2;
+                    }
+                } else {
+                    bool = (Boolean) a2.j(rhaVar, 0, qn0.a, bool);
+                    i |= 1;
+                }
+            } else {
+                z = false;
+            }
         }
-        int i2 = hashCode * 31;
-        Double d = this.b;
-        if (d == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = d.hashCode();
-        }
-        int i3 = (i2 + hashCode2) * 31;
-        Integer num = this.c;
-        if (num == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = num.hashCode();
-        }
-        int i4 = (i3 + hashCode3) * 31;
-        Integer num2 = this.d;
-        if (num2 == null) {
-            hashCode4 = 0;
-        } else {
-            hashCode4 = num2.hashCode();
-        }
-        int i5 = (i4 + hashCode4) * 31;
-        Long l = this.e;
-        if (l != null) {
-            i = l.hashCode();
-        }
-        return i5 + i;
+        a2.o(rhaVar);
+        return new tia(i, bool, d, num, num2, l);
     }
 
-    public final String toString() {
-        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
-    }
-
-    public ria(Boolean bool, Double d, Integer num, Integer num2, Long l) {
-        this.a = bool;
-        this.b = d;
-        this.c = num;
-        this.d = num2;
-        this.e = l;
+    @Override
+    public final rha d() {
+        return descriptor;
     }
 }

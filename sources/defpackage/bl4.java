@@ -12,7 +12,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class bl4 extends vy0 implements ov7 {
+public final class bl4 extends vy0 implements qv7 {
     public static final int s1 = 0;
     public int h1;
     public final cv i1;
@@ -33,7 +33,7 @@ public final class bl4 extends vy0 implements ov7 {
         this.q1 = new ArrayList(om3Var.getMessagesController().I0);
         int i = 0;
         while (i < this.q1.size()) {
-            if (((ri7) this.q1.get(i)).d()) {
+            if (((ti7) this.q1.get(i)).d()) {
                 this.q1.remove(i);
                 i--;
             }
@@ -50,7 +50,7 @@ public final class bl4 extends vy0 implements ov7 {
         layoutParams.topMargin = bm.M(48.0f);
         View view = new View(parentActivity);
         this.m1 = view;
-        gzb.h(eyb.P5, null, view);
+        izb.h(gyb.P5, null, view);
         view.setAlpha(0.0f);
         view.setVisibility(4);
         view.setTag(1);
@@ -59,35 +59,35 @@ public final class bl4 extends vy0 implements ov7 {
         this.i1 = cvVar;
         cvVar.setTag(14);
         getContext();
-        cvVar.setLayoutManager(new ob6(1, false));
+        cvVar.setLayoutManager(new qb6(1, false));
         t82 t82Var = new t82(this, parentActivity, (byte) 4);
         this.j1 = t82Var;
         cvVar.setAdapter(t82Var);
         cvVar.setVerticalScrollBarEnabled(false);
         cvVar.setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
         cvVar.setClipToPadding(false);
-        gzb.l(cvVar, 21, eyb.u5, null);
+        izb.l(cvVar, 21, gyb.u5, null);
         cvVar.setOnScrollListener(new br2(this, (byte) 13));
         cvVar.setOnItemClickListener(new al4(this, (byte) 0));
-        this.b.addView(cvVar, j3f.d(-1, -1.0f, 51, 0.0f, 48.0f, 0.0f, 0.0f));
+        this.b.addView(cvVar, l3f.d(-1, -1.0f, 51, 0.0f, 48.0f, 0.0f, 0.0f));
         TextView textView = new TextView(parentActivity);
         this.k1 = textView;
         textView.setLines(1);
         textView.setSingleLine(true);
-        gzb.X(textView, eyb.d5, null);
+        izb.X(textView, gyb.d5, null);
         textView.setTextSize(1, 20.0f);
-        gzb.G(textView, eyb.e5, null);
-        gzb.C(textView, eyb.f5, null);
+        izb.G(textView, gyb.e5, null);
+        izb.C(textView, gyb.f5, null);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setPadding(bm.M(24.0f), 0, bm.M(24.0f), 0);
         textView.setGravity(16);
-        textView.setText(ii6.M0(2131750752, null));
+        textView.setText(ki6.M0(2131750752, null));
         textView.setTypeface(bm.o());
-        this.b.addView(textView, j3f.d(-1, 50.0f, 51, 0.0f, 0.0f, 40.0f, 0.0f));
-        sv7.e().b(this, sv7.n4);
+        this.b.addView(textView, l3f.d(-1, 50.0f, 51, 0.0f, 0.0f, 40.0f, 0.0f));
+        uv7.e().b(this, uv7.n4);
     }
 
-    public static ArrayList y0(e eVar, ri7 ri7Var, ArrayList arrayList, boolean z, boolean z2) {
+    public static ArrayList y0(e eVar, ti7 ti7Var, ArrayList arrayList, boolean z, boolean z2) {
         ArrayList arrayList2 = new ArrayList();
         int size = arrayList.size();
         for (int i = 0; i < size; i++) {
@@ -103,12 +103,12 @@ public final class bl4 extends vy0 implements ov7 {
                     continue;
                 }
             }
-            if (ri7Var != null) {
+            if (ti7Var != null) {
                 if (z) {
-                    if (ri7Var.h.contains(Long.valueOf(longValue))) {
+                    if (ti7Var.h.contains(Long.valueOf(longValue))) {
                         continue;
                     }
-                } else if (ri7Var.i.contains(Long.valueOf(longValue))) {
+                } else if (ti7Var.i.contains(Long.valueOf(longValue))) {
                     continue;
                 }
             }
@@ -141,9 +141,9 @@ public final class bl4 extends vy0 implements ov7 {
         }
         int i = 0;
         View childAt = cvVar.getChildAt(0);
-        of9 of9Var = (of9) cvVar.I(childAt);
+        qf9 qf9Var = (qf9) cvVar.I(childAt);
         int top = childAt.getTop();
-        if (top >= 0 && of9Var != null && of9Var.b() == 0) {
+        if (top >= 0 && qf9Var != null && qf9Var.b() == 0) {
             z0(false);
             i = top;
         } else {
@@ -160,7 +160,7 @@ public final class bl4 extends vy0 implements ov7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == sv7.n4) {
+        if (i == uv7.n4) {
             bm.e0(this.i1, new jn0((byte) 11));
         }
     }
@@ -168,7 +168,7 @@ public final class bl4 extends vy0 implements ov7 {
     @Override
     public final void dismiss() {
         super.dismiss();
-        sv7.e().n(this, sv7.n4);
+        uv7.e().n(this, uv7.n4);
     }
 
     @Override
@@ -177,7 +177,7 @@ public final class bl4 extends vy0 implements ov7 {
         cv cvVar = this.i1;
         if (cvVar != null) {
             try {
-                int u0 = eyb.u0(eyb.xi, this.H0);
+                int u0 = gyb.u0(gyb.xi, this.H0);
                 if (u0 != this.h1) {
                     this.h1 = u0;
                     for (int i = 0; i < cvVar.getChildCount(); i++) {

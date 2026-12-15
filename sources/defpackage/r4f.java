@@ -1,3 +1,4 @@
 package defpackage;
-public interface r4f extends c5f {
+public abstract class r4f {
+    public static Boolean a;
 }

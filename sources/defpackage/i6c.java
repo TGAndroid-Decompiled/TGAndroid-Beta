@@ -1,42 +1,28 @@
 package defpackage;
-public enum i6c extends c7c {
+public enum i6c extends e7c {
     public i6c() {
-        super("DoctypeName", 52);
+        super("Doctype", 50);
     }
 
     @Override
-    public final void c(m4c m4cVar, ul1 ul1Var) {
-        c4c c4cVar = m4cVar.m;
-        if (ul1Var.o()) {
-            c4cVar.e.append(ul1Var.e());
-            return;
-        }
+    public final void c(o4c o4cVar, ul1 ul1Var) {
         char d = ul1Var.d();
-        if (d != 0) {
-            if (d != ' ') {
-                x4c x4cVar = c7c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                            c4cVar.e.append(d);
-                            return;
-                        }
-                    } else {
-                        m4cVar.l(this);
-                        m4cVar.j();
-                        m4cVar.c = x4cVar;
-                        return;
-                    }
-                } else {
-                    m4cVar.j();
-                    m4cVar.c = x4cVar;
+        j6c j6cVar = e7c.p0;
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '>') {
+                if (d != 65535) {
+                    o4cVar.m(this);
+                    o4cVar.c = j6cVar;
                     return;
                 }
+                o4cVar.l(this);
             }
-            m4cVar.c = c7c.r0;
+            o4cVar.m(this);
+            o4cVar.m.s();
+            o4cVar.j();
+            o4cVar.c = e7c.a;
             return;
         }
-        m4cVar.m(this);
-        c4cVar.e.append((char) 65533);
+        o4cVar.c = j6cVar;
     }
 }

@@ -19,8 +19,8 @@ public final class v23 implements Comparator {
         long j;
         long j2;
         long j3;
-        s28 s28Var;
-        s28 a;
+        v28 v28Var;
+        v28 a;
         int i;
         int i2;
         int i3;
@@ -144,16 +144,16 @@ public final class v23 implements Comparator {
                 int i10 = gg3Var.s;
                 if (z5 && gg3Var.n) {
                     a = hg3.l;
-                    s28Var = a;
+                    v28Var = a;
                 } else {
-                    s28 s28Var2 = hg3.l;
-                    s28Var = s28Var2;
-                    a = s28Var2.a();
+                    v28 v28Var2 = hg3.l;
+                    v28Var = v28Var2;
+                    a = v28Var2.a();
                 }
                 boolean z6 = gg3Var.f.F;
                 as2 as2Var = as2.a;
                 if (z6) {
-                    as2Var = as2Var.b(Integer.valueOf(i10), Integer.valueOf(gg3Var2.s), s28Var.a());
+                    as2Var = as2Var.b(Integer.valueOf(i10), Integer.valueOf(gg3Var2.s), v28Var.a());
                 }
                 as2 b2 = as2Var.c(gg3Var.P, gg3Var2.P).b(Integer.valueOf(gg3Var.w), Integer.valueOf(gg3Var2.w), a);
                 if (gg3Var.L && gg3Var.N) {
@@ -165,7 +165,7 @@ public final class v23 implements Comparator {
                 i2 = ((kj3) obj).b;
                 break;
             case 12:
-                int i11 = (glc.h(((Integer) obj).intValue()).Z > glc.h(((Integer) obj2).intValue()).Z ? 1 : (glc.h(((Integer) obj).intValue()).Z == glc.h(((Integer) obj2).intValue()).Z ? 0 : -1));
+                int i11 = (ilc.h(((Integer) obj).intValue()).Z > ilc.h(((Integer) obj2).intValue()).Z ? 1 : (ilc.h(((Integer) obj).intValue()).Z == ilc.h(((Integer) obj2).intValue()).Z ? 0 : -1));
                 if (i11 > 0) {
                     return 1;
                 }
@@ -202,14 +202,14 @@ public final class v23 implements Comparator {
                 }
                 return 0;
             case 15:
-                yd9 yd9Var = (yd9) obj2;
-                String str = ((yd9) obj).f;
+                ae9 ae9Var = (ae9) obj2;
+                String str = ((ae9) obj).f;
                 if (str != null && str.equals("❤")) {
                     i3 = -1;
                 } else {
                     i3 = 0;
                 }
-                String str2 = yd9Var.f;
+                String str2 = ae9Var.f;
                 return i3 - ((str2 == null || !str2.equals("❤")) ? 0 : 0);
             case 16:
                 return Float.compare(((float[]) obj)[0], ((float[]) obj2)[0]);
@@ -242,9 +242,9 @@ public final class v23 implements Comparator {
                 }
                 return 0;
             case 21:
-                return lx4.a((lx4) obj, (lx4) obj2);
+                return nx4.a((nx4) obj, (nx4) obj2);
             case 22:
-                return Long.compare(((lx4) obj).b(), ((lx4) obj2).b());
+                return Long.compare(((nx4) obj).b(), ((nx4) obj2).b());
             case 23:
                 Map.Entry entry = (Map.Entry) obj;
                 Map.Entry entry2 = (Map.Entry) obj2;
@@ -254,11 +254,11 @@ public final class v23 implements Comparator {
                 }
                 return compare;
             case 24:
-                return Integer.compare(((y85) obj2).b, ((y85) obj).b);
+                return Integer.compare(((a95) obj2).b, ((a95) obj).b);
             case 25:
                 return Integer.compare(((TL_wallet.walletTransaction) obj2).date, ((TL_wallet.walletTransaction) obj).date);
             case 26:
-                return ((hn5) obj).a.compareTo(((hn5) obj2).a);
+                return ((jn5) obj).a.compareTo(((jn5) obj2).a);
             case 27:
                 int i16 = ((yx2) obj).l;
                 int i17 = ((yx2) obj2).l;
@@ -270,8 +270,8 @@ public final class v23 implements Comparator {
                 }
                 return 0;
             case 28:
-                i = ((hg6) obj2).c;
-                i2 = ((hg6) obj).c;
+                i = ((jg6) obj2).c;
+                i2 = ((jg6) obj).c;
                 break;
             default:
                 return (int) (((TL_phone.groupCallDonor) obj2).stars - ((TL_phone.groupCallDonor) obj).stars);

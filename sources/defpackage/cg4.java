@@ -98,7 +98,7 @@ public final class cg4 {
                 j = true;
                 File file = new File(a.h(), "malformed_database/");
                 file.mkdirs();
-                am7 a0 = am7.a0(glc.t0);
+                cm7 a0 = cm7.a0(ilc.t0);
                 ArrayList arrayList = new ArrayList();
                 arrayList.add(a0.c);
                 arrayList.add(a0.d);

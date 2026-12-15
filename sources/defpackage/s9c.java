@@ -1,85 +1,64 @@
 package defpackage;
+public final class s9c extends ve3 {
+    public Runnable F;
+    public int G;
+    public final dac H;
 
-import android.app.Activity;
-import android.view.View;
-import java.util.HashMap;
-public final class s9c extends View {
-    public final HashMap a;
-    public final t9c b;
-
-    public s9c(t9c t9cVar, Activity activity) {
-        super(activity);
-        this.b = t9cVar;
-        this.a = new HashMap();
+    public s9c(dac dacVar) {
+        this.H = dacVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int i4;
-        float f;
-        int M;
-        boolean z;
-        int i5;
-        bac bacVar = this.b.d;
-        int size = View.MeasureSpec.getSize(i);
-        int M2 = bm.M(64.0f);
-        int i6 = 0;
-        int i7 = 0;
-        for (int i8 = 0; i8 < bacVar.b.size(); i8++) {
-            if (bacVar.b.get(i8) != null && ((u9c) bacVar.b.get(i8)).c != null) {
-                String str = ((u9c) bacVar.b.get(i8)).c.title;
-                HashMap hashMap = this.a;
-                Boolean bool = (Boolean) hashMap.get(str);
-                if (bool == null) {
-                    int i9 = 50;
-                    if (!ii6.a0) {
-                        if (bacVar.isInPreviewMode()) {
-                            i5 = 11;
-                        } else {
-                            i5 = 50;
-                        }
-                        f = i5 + 4;
-                    } else {
-                        f = 18.0f;
-                    }
-                    int M3 = size - bm.M(f);
-                    if (!ii6.a0) {
-                        M = bm.M(22.0f);
-                    } else {
-                        if (bacVar.isInPreviewMode()) {
-                            i9 = 11;
-                        }
-                        M = bm.M(i9 + 13);
-                    }
-                    if (eyb.y0[0].measureText(str) <= (M3 - M) - ((int) Math.ceil(eyb.F0.measureText("00:00")))) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    bool = Boolean.valueOf(z);
-                    hashMap.put(str, bool);
-                }
-                if (!bool.booleanValue()) {
-                    i4 = 20;
-                } else {
-                    i4 = 0;
-                }
-                int M4 = bm.M(i4 + 64);
-                if (((u9c) bacVar.b.get(i8)).c.id == 1) {
-                    M2 = M4;
-                }
-                if (((u9c) bacVar.b.get(i8)).c.hidden) {
-                    i6++;
-                }
-                i7 += M4;
+    public final void F() {
+        if (this.G == -1) {
+            this.G = this.H.getNotificationCenter().p(null, this.G, false);
+            Runnable runnable = this.F;
+            if (runnable != null) {
+                bm.r(runnable);
+                this.F = null;
             }
         }
-        if (i6 > 0) {
-            i3 = (((bacVar.O.getMeasuredHeight() - bacVar.O.getPaddingTop()) - bacVar.O.getPaddingBottom()) - i7) + M2;
-        } else {
-            i3 = 0;
+    }
+
+    @Override
+    public final void N() {
+        Runnable runnable = this.F;
+        if (runnable != null) {
+            bm.r(runnable);
+            this.F = null;
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, i3), 1073741824));
+        r9c r9cVar = new r9c(this, (byte) 0);
+        this.F = r9cVar;
+        bm.f3(r9cVar);
+    }
+
+    @Override
+    public final void g() {
+        super.g();
+        Runnable runnable = this.F;
+        if (runnable != null) {
+            bm.r(runnable);
+        }
+        r9c r9cVar = new r9c(this, (byte) 1);
+        this.F = r9cVar;
+        bm.f3(r9cVar);
+    }
+
+    @Override
+    public final void z(hh9 hh9Var) {
+        dac dacVar = this.H;
+        aac aacVar = dacVar.d1;
+        if (aacVar == hh9Var.a) {
+            aacVar.setTranslationX(0.0f);
+            j9c j9cVar = dacVar.P;
+            if (j9cVar != null) {
+                j9cVar.G.clear();
+            }
+            aac aacVar2 = dacVar.d1;
+            if (ft8.B(aacVar2)) {
+                aacVar2.setTopicIcon(aacVar2.c5);
+            }
+            dacVar.d1 = null;
+        }
     }
 }

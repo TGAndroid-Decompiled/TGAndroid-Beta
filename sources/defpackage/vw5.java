@@ -1,66 +1,66 @@
 package defpackage;
 
-import android.graphics.Insets;
+import android.graphics.Bitmap;
+import android.os.SystemClock;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
 public final class vw5 {
-    public static final vw5 e = new vw5(0, 0, 0, 0);
-    public final int a;
+    public volatile Bitmap a;
     public final int b;
     public final int c;
     public final int d;
 
-    public vw5(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-    }
-
-    public static vw5 a(vw5 vw5Var, vw5 vw5Var2) {
-        return b(Math.max(vw5Var.a, vw5Var2.a), Math.max(vw5Var.b, vw5Var2.b), Math.max(vw5Var.c, vw5Var2.c), Math.max(vw5Var.d, vw5Var2.d));
-    }
-
-    public static vw5 b(int i, int i2, int i3, int i4) {
-        if (i == 0 && i2 == 0 && i3 == 0 && i4 == 0) {
-            return e;
+    public vw5(int i, Bitmap bitmap) {
+        n7f.h(bitmap);
+        this.a = bitmap;
+        this.b = bitmap.getWidth();
+        this.c = bitmap.getHeight();
+        boolean z = true;
+        if (i != 0 && i != 90 && i != 180 && i != 270) {
+            z = false;
         }
-        return new vw5(i, i2, i3, i4);
+        n7f.a("Invalid rotation. Only 0, 90, 180, 270 are supported currently.", z);
+        this.d = i;
     }
 
-    public static vw5 c(Insets insets) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        i = insets.left;
-        i2 = insets.top;
-        i3 = insets.right;
-        i4 = insets.bottom;
-        return b(i, i2, i3, i4);
-    }
-
-    public final Insets d() {
-        return td.m(this.a, this.b, this.c, this.d);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static vw5 a(int i, Bitmap bitmap) {
+        zgf b;
+        String a;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        vw5 vw5Var = new vw5(i, bitmap);
+        int height = bitmap.getHeight();
+        int width = bitmap.getWidth();
+        int allocationByteCount = bitmap.getAllocationByteCount();
+        synchronized (uhf.class) {
+            b = uhf.b(new Object());
         }
-        if (obj == null || vw5.class != obj.getClass()) {
-            return false;
+        long elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
+        o1f o1fVar = o1f.INPUT_IMAGE_CONSTRUCTION;
+        Task task = b.e;
+        long elapsedRealtime3 = SystemClock.elapsedRealtime();
+        HashMap hashMap = b.i;
+        if (hashMap.get(o1fVar) != null && elapsedRealtime3 - ((Long) hashMap.get(o1fVar)).longValue() <= 30000) {
+            return vw5Var;
         }
-        vw5 vw5Var = (vw5) obj;
-        if (this.d == vw5Var.d && this.a == vw5Var.a && this.c == vw5Var.c && this.b == vw5Var.b) {
-            return true;
+        hashMap.put(o1fVar, Long.valueOf(elapsedRealtime3));
+        ?? obj = new Object();
+        obj.c = hze.BITMAP;
+        obj.b = i0f.BITMAP;
+        obj.d = Integer.valueOf(allocationByteCount & Integer.MAX_VALUE);
+        obj.f = Integer.valueOf(height & Integer.MAX_VALUE);
+        obj.e = Integer.valueOf(width & Integer.MAX_VALUE);
+        obj.a = Long.valueOf(elapsedRealtime2 & Long.MAX_VALUE);
+        obj.h = Integer.valueOf(i & Integer.MAX_VALUE);
+        r0f r0fVar = new r0f(obj);
+        dyd dydVar = new dyd((byte) 10);
+        dydVar.d = r0fVar;
+        ugc ugcVar = new ugc(dydVar);
+        if (task.isSuccessful()) {
+            a = (String) task.getResult();
+        } else {
+            a = n96.c.a(b.g);
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((((this.a * 31) + this.b) * 31) + this.c) * 31) + this.d;
-    }
-
-    public final String toString() {
-        return "Insets{left=" + this.a + ", top=" + this.b + ", right=" + this.c + ", bottom=" + this.d + '}';
+        n4c.c(1, new b02(b, ugcVar, a));
+        return vw5Var;
     }
 }

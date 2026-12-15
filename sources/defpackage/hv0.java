@@ -2,7 +2,7 @@ package defpackage;
 
 import org.json.JSONObject;
 import org.telegram.tgnet.TLRPC;
-public final class hv0 implements smc {
+public final class hv0 implements vmc {
     public final byte a;
     public final zw0 b;
     public final ww0 c;

@@ -1,20 +1,23 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-public final class ujc implements xmc, ymc {
-    public final vjc a;
+import android.graphics.Canvas;
+import android.graphics.drawable.ColorDrawable;
+public final class ujc extends ColorDrawable {
+    public final int a;
+    public final cyb b;
 
-    @Override
-    public final Boolean i(iic iicVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.d0(iicVar, view));
+    public ujc(int i, cyb cybVar) {
+        super(gyb.u0(i, cybVar));
+        this.a = i;
+        this.b = cybVar;
     }
 
     @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.c0((iic) obj, (View) obj2);
+    public final void draw(Canvas canvas) {
+        int u0 = gyb.u0(this.a, this.b);
+        if (getColor() != u0) {
+            setColor(u0);
+        }
+        super.draw(canvas);
     }
 }

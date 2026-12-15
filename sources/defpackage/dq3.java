@@ -169,9 +169,9 @@ public final class dq3 {
             return null;
         }
         if (z) {
-            iArr = (int[]) i5b.V.clone();
+            iArr = (int[]) k5b.V.clone();
         } else {
-            iArr = (int[]) i5b.W.clone();
+            iArr = (int[]) k5b.W.clone();
         }
         for (int i = 0; i < iArr.length; i++) {
             iArr[i] = e(iArr[i]);
@@ -293,7 +293,7 @@ public final class dq3 {
                         f6 = eq3.d(f12);
                         f3 = eq3.d(f13);
                         c = 1;
-                        f8 = qs9.y(f10, 0.16f, 0.95f, f8);
+                        f8 = ss9.y(f10, 0.16f, 0.95f, f8);
                     } else {
                         c = 1;
                         f6 = h2 - 28.0f;

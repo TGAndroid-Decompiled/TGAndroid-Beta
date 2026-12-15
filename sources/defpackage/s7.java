@@ -12,7 +12,7 @@ import java.util.HashSet;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class s7 extends FrameLayout implements qb4, xxb {
+public final class s7 extends FrameLayout implements qb4, zxb {
     public int E;
     public int F;
     public lp2 G;
@@ -27,31 +27,31 @@ public final class s7 extends FrameLayout implements qb4, xxb {
     public final TextView e;
     public ql4 f;
     public final c1 h;
-    public final ayb n;
+    public final cyb n;
     public boolean r;
     public boolean s;
     public int w;
     public int x;
     public lp2 y;
 
-    public s7(Context context, ayb aybVar) {
+    public s7(Context context, cyb cybVar) {
         super(context);
         this.a = new on0(0, this, f73.h, 380L, false);
         this.h = new c1(this, (byte) 4);
-        this.n = aybVar;
+        this.n = cybVar;
         mf0 mf0Var = new mf0(context);
         this.c = mf0Var;
-        addView(mf0Var, j3f.c(32.0f, 32));
+        addView(mf0Var, l3f.c(32.0f, 32));
         ImageView imageView = new ImageView(context);
         this.d = imageView;
         imageView.setImageResource(2131231275);
-        addView(imageView, j3f.d(24, 24.0f, 16, 8.0f, 0.0f, 0.0f, 0.0f));
+        addView(imageView, l3f.d(24, 24.0f, 16, 8.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.e = textView;
         textView.setSingleLine();
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setTextSize(1, 14.0f);
-        addView(textView, j3f.d(-2, -2.0f, 16, 38.0f, 0.0f, 12.0f, 0.0f));
+        addView(textView, l3f.d(-2, -2.0f, 16, 38.0f, 0.0f, 12.0f, 0.0f));
         this.x = bm.M(28.0f);
         updateColors();
     }
@@ -61,7 +61,7 @@ public final class s7 extends FrameLayout implements qb4, xxb {
         float width = getWidth();
         float height = getHeight();
         int i = this.x;
-        canvas.drawRoundRect(0.0f, 0.0f, width, height, i, i, eyb.j0(this.w));
+        canvas.drawRoundRect(0.0f, 0.0f, width, height, i, i, gyb.j0(this.w));
         super.dispatchDraw(canvas);
     }
 
@@ -83,17 +83,17 @@ public final class s7 extends FrameLayout implements qb4, xxb {
         this.s = false;
         String str = ql4Var.c;
         if (str == null) {
-            str = ii6.M0(ql4Var.b, null);
+            str = ki6.M0(ql4Var.b, null);
         }
         this.e.setText(str);
-        lp2 J = eyb.J(bm.M(32.0f), ql4Var.a);
+        lp2 J = gyb.J(bm.M(32.0f), ql4Var.a);
         this.b = J;
-        int i = eyb.xi;
-        ayb aybVar = this.n;
-        eyb.z1(J, eyb.u0(i, aybVar), false);
+        int i = gyb.xi;
+        cyb cybVar = this.n;
+        gyb.z1(J, gyb.u0(i, cybVar), false);
         lp2 lp2Var = this.b;
-        int i2 = eyb.Bi;
-        eyb.z1(lp2Var, eyb.u0(i2, aybVar), true);
+        int i2 = gyb.Bi;
+        gyb.z1(lp2Var, gyb.u0(i2, cybVar), true);
         byte b = ql4Var.d;
         float f = 16.0f;
         mf0 mf0Var = this.c;
@@ -101,14 +101,14 @@ public final class s7 extends FrameLayout implements qb4, xxb {
             TLObject tLObject = ql4Var.f;
             if (tLObject instanceof TLRPC.User) {
                 TLRPC.User user = (TLRPC.User) tLObject;
-                if (glc.h(glc.t0).f().id == user.id) {
-                    lp2 J2 = eyb.J(bm.M(32.0f), 2131231005);
+                if (ilc.h(ilc.t0).f().id == user.id) {
+                    lp2 J2 = gyb.J(bm.M(32.0f), 2131231005);
                     int M = bm.M(16.0f);
                     int M2 = bm.M(16.0f);
                     J2.e = M;
                     J2.f = M2;
-                    eyb.z1(J2, eyb.u0(i, aybVar), false);
-                    eyb.z1(J2, eyb.u0(i2, aybVar), true);
+                    gyb.z1(J2, gyb.u0(i, cybVar), false);
+                    gyb.z1(J2, gyb.u0(i2, cybVar), true);
                     mf0Var.setImageDrawable(J2);
                     return;
                 }
@@ -127,17 +127,17 @@ public final class s7 extends FrameLayout implements qb4, xxb {
                 mf0Var.getImageReceiver().U(chat, this.b, null);
             }
         } else if (b == 7) {
-            lp2 J3 = eyb.J(bm.M(32.0f), 2131230998);
+            lp2 J3 = gyb.J(bm.M(32.0f), 2131230998);
             int M4 = bm.M(16.0f);
             int M5 = bm.M(16.0f);
             J3.e = M4;
             J3.f = M5;
-            eyb.z1(J3, eyb.u0(i, aybVar), false);
-            eyb.z1(J3, eyb.u0(i2, aybVar), true);
+            gyb.z1(J3, gyb.u0(i, cybVar), false);
+            gyb.z1(J3, gyb.u0(i2, cybVar), true);
             mf0Var.setImageDrawable(J3);
             this.y = J3;
-            this.E = eyb.u0(i, aybVar);
-            this.F = eyb.u0(i2, aybVar);
+            this.E = gyb.u0(i, cybVar);
+            this.F = gyb.u0(i2, cybVar);
         } else {
             mf0Var.setImageDrawable(this.b);
         }
@@ -178,17 +178,17 @@ public final class s7 extends FrameLayout implements qb4, xxb {
         int u0;
         float f = this.a.e;
         boolean z = this.r;
-        ayb aybVar = this.n;
+        cyb cybVar = this.n;
         if (z) {
-            u0 = eyb.p1(0.075f, eyb.u0(eyb.A6, aybVar));
+            u0 = gyb.p1(0.075f, gyb.u0(gyb.A6, cybVar));
         } else {
-            u0 = eyb.u0(eyb.Li, aybVar);
+            u0 = gyb.u0(gyb.Li, cybVar);
         }
-        int i = eyb.xi;
-        int u02 = eyb.u0(i, aybVar);
-        int u03 = eyb.u0(eyb.A6, aybVar);
-        int i2 = eyb.Bi;
-        int u04 = eyb.u0(i2, aybVar);
+        int i = gyb.xi;
+        int u02 = gyb.u0(i, cybVar);
+        int u03 = gyb.u0(gyb.A6, cybVar);
+        int i2 = gyb.Bi;
+        int u04 = gyb.u0(i2, cybVar);
         this.w = hp2.f(f, u0, u02);
         this.e.setTextColor(hp2.f(f, u03, u04));
         ImageView imageView = this.d;
@@ -201,12 +201,12 @@ public final class s7 extends FrameLayout implements qb4, xxb {
         float f2 = 0.82f * f;
         imageView.setScaleX(f2);
         imageView.setScaleY(f2);
-        int u05 = eyb.u0(i, aybVar);
-        int u06 = eyb.u0(i2, aybVar);
+        int u05 = gyb.u0(i, cybVar);
+        int u06 = gyb.u0(i2, cybVar);
         lp2 lp2Var = this.b;
         if (lp2Var != null && (lp2Var != this.G || u05 != this.H || u06 != this.I)) {
-            eyb.z1(lp2Var, u05, false);
-            eyb.z1(this.b, u06, true);
+            gyb.z1(lp2Var, u05, false);
+            gyb.z1(this.b, u06, true);
             this.G = this.b;
             this.H = u05;
             this.I = u06;
@@ -219,8 +219,8 @@ public final class s7 extends FrameLayout implements qb4, xxb {
             lp2 lp2Var2 = this.y;
             if (lp2Var2 != null) {
                 if (u05 != this.E || u06 != this.F) {
-                    eyb.z1(lp2Var2, u05, false);
-                    eyb.z1(this.y, u06, true);
+                    gyb.z1(lp2Var2, u05, false);
+                    gyb.z1(this.y, u06, true);
                     this.E = u05;
                     this.F = u06;
                     mf0Var.invalidate();

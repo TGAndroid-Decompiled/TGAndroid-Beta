@@ -12,7 +12,7 @@ public final class ix2 implements Runnable {
     public final byte a;
     public final String b;
 
-    public ix2(yad yadVar, String str) {
+    public ix2(abd abdVar, String str) {
         this.a = (byte) 9;
         this.b = str;
     }
@@ -77,17 +77,17 @@ public final class ix2 implements Runnable {
                 return;
             case 6:
                 String str5 = this.b;
-                v95 v95Var = kze.b;
-                if (v95Var != null && str5.equals(v95Var.d)) {
-                    kze.b.c("STORAGE_CANCELED");
-                    kze.b.e();
+                x95 x95Var = mze.b;
+                if (x95Var != null && str5.equals(x95Var.d)) {
+                    mze.b.c("STORAGE_CANCELED");
+                    mze.b.e();
                     return;
                 }
                 return;
             case 7:
                 String str6 = this.b;
                 int i2 = SmsReceiver.a;
-                sv7.e().k(263, str6);
+                uv7.e().k(263, str6);
                 return;
             case 8:
                 bm.g(this.b);

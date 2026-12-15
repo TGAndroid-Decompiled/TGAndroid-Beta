@@ -22,7 +22,7 @@ public final class yx0 implements Runnable {
             case 0:
                 TL_bots.toggleUserEmojiStatusPermission toggleuseremojistatuspermission = new TL_bots.toggleUserEmojiStatusPermission();
                 fy0 fy0Var = ay0Var.d;
-                toggleuseremojistatuspermission.bot = mj7.s1(fy0Var.I).o1(fy0Var.J);
+                toggleuseremojistatuspermission.bot = oj7.s1(fy0Var.I).o1(fy0Var.J);
                 toggleuseremojistatuspermission.enabled = false;
                 ConnectionsManager.getInstance(fy0Var.I).sendRequest(toggleuseremojistatuspermission, new zx0(ay0Var, (byte) 1));
                 return;
@@ -34,7 +34,7 @@ public final class yx0 implements Runnable {
                 fy0 fy0Var3 = ay0Var.d;
                 e S = LaunchActivity.S();
                 if (S != null && S.getParentLayout() != null) {
-                    gr5 parentLayout = S.getParentLayout();
+                    ir5 parentLayout = S.getParentLayout();
                     S.presentFragment(ProfileActivity.b3(fy0Var3.J));
                     bm.i3(parentLayout, "botPermissionLocation");
                     fy0Var3.m(true);

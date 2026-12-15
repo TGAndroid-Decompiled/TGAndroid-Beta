@@ -1,8 +1,8 @@
 package defpackage;
 
 import java.util.Map;
-public final class w54 extends av5 {
-    public static final w54 h = new av5(oi9.h, 0);
+public final class w54 extends cv5 {
+    public static final w54 h = new cv5(qi9.h, 0);
 
     @Override
     public final Map a() {
@@ -10,7 +10,7 @@ public final class w54 extends av5 {
     }
 
     @Override
-    public final dv5 m() {
+    public final fv5 m() {
         return this.e;
     }
 }

@@ -1,67 +1,42 @@
 package defpackage;
-public final class rge extends f3f {
-    private static final rge zzf;
-    private static volatile vbf zzg;
-    private int zzc;
-    private String zzd = "";
-    private String zze = "";
+public final class rge {
+    public final byte a;
 
-    static {
-        rge rgeVar = new rge();
-        zzf = rgeVar;
-        f3f.g(rge.class, rgeVar);
-    }
-
-    public static qge k() {
-        return (qge) ((b3f) zzf.d(5));
-    }
-
-    @Override
-    public final Object d(int i) {
-        vbf vbfVar;
-        switch (eie.a[i - 1]) {
-            case 1:
-                return new rge();
-            case 2:
-                return new b3f(zzf);
-            case 3:
-                return new kcf(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzc", "zzd", "zze"});
-            case 4:
-                return zzf;
-            case 5:
-                vbf vbfVar2 = zzg;
-                if (vbfVar2 == null) {
-                    synchronized (rge.class) {
-                        vbf vbfVar3 = zzg;
-                        vbfVar = vbfVar3;
-                        if (vbfVar3 == null) {
-                            ?? obj = new Object();
-                            zzg = obj;
-                            vbfVar = obj;
-                        }
+    public static int a(long j, byte[] bArr, int i, int i2) {
+        int i3;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 == 2) {
+                    byte a = pfe.a(j, bArr);
+                    byte a2 = pfe.a(j + 1, bArr);
+                    rge rgeVar = gge.a;
+                    if (i > -12 || a > -65 || a2 > -65) {
+                        return -1;
                     }
-                    return vbfVar;
+                    i ^= a << 8;
+                    i3 = a2 << 16;
+                } else {
+                    j95.i();
+                    return 0;
                 }
-                return vbfVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                zad.b();
-                break;
+            } else {
+                byte a3 = pfe.a(j, bArr);
+                rge rgeVar2 = gge.a;
+                if (i > -12 || a3 > -65) {
+                    return -1;
+                }
+                i3 = a3 << 8;
+            }
+            return i ^ i3;
         }
-        return null;
+        rge rgeVar3 = gge.a;
+        if (i > -12) {
+            return -1;
+        }
+        return i;
     }
 
-    public final void j(String str) {
-        str.getClass();
-        this.zzc |= 1;
-        this.zzd = str;
-    }
-
-    public final void m(String str) {
-        this.zzc |= 2;
-        this.zze = str;
+    public final boolean b(byte[] r22, int r23, int r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rge.b(byte[], int, int):boolean");
     }
 }

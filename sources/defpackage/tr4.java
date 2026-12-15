@@ -16,10 +16,10 @@ public final class tr4 implements h04 {
     public Handler d;
     public ThreadPoolExecutor e;
     public ThreadPoolExecutor f;
-    public hve h;
+    public jve h;
 
     public tr4(Context context, sr4 sr4Var) {
-        z7f.a(context, "Context cannot be null");
+        b8f.a(context, "Context cannot be null");
         this.a = context.getApplicationContext();
         this.b = sr4Var;
     }
@@ -42,9 +42,9 @@ public final class tr4 implements h04 {
     }
 
     @Override
-    public final void b(hve hveVar) {
+    public final void b(jve jveVar) {
         synchronized (this.c) {
-            this.h = hveVar;
+            this.h = jveVar;
         }
         c();
     }
@@ -87,7 +87,7 @@ public final class tr4 implements h04 {
             lm4.j(jo4.n(z ? 1 : 0, "fetchFonts failed (", ")"));
             return null;
         } catch (PackageManager.NameNotFoundException e) {
-            pfc.h("provider not found", e);
+            rfc.h("provider not found", e);
             return null;
         }
     }

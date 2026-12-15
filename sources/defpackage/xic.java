@@ -1,15 +1,37 @@
 package defpackage;
-public final class xic implements Runnable {
-    public final byte a;
-    public final bjc b;
 
-    public xic(bjc bjcVar, byte b) {
-        this.a = b;
-        this.b = bjcVar;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+public final class xic extends OutputStream {
+    public final FileOutputStream a;
+
+    public xic(FileOutputStream fileOutputStream) {
+        this.a = fileOutputStream;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xic.run():void");
+    public final void flush() {
+        this.a.flush();
+    }
+
+    @Override
+    public final void write(byte[] bArr) {
+        bArr.getClass();
+        this.a.write(bArr);
+    }
+
+    @Override
+    public final void write(int i) {
+        this.a.write(i);
+    }
+
+    @Override
+    public final void write(byte[] bArr, int i, int i2) {
+        bArr.getClass();
+        this.a.write(bArr, i, i2);
+    }
+
+    @Override
+    public final void close() {
     }
 }

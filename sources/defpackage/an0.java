@@ -16,7 +16,7 @@ import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import java.util.HashSet;
-public final class an0 extends Drawable implements xxb {
+public final class an0 extends Drawable implements zxb {
     public final Paint E;
     public int F;
     public boolean G;
@@ -87,14 +87,14 @@ public final class an0 extends Drawable implements xxb {
         Rect bounds = getBounds();
         if (!bounds.isEmpty() && this.H != 0) {
             rm0 rm0Var = this.b;
-            e55 w = rm0.w(rm0Var.r);
+            g55 w = rm0.w(rm0Var.r);
             int i2 = 0;
             if (!this.G) {
-                boolean z2 = w instanceof j55;
+                boolean z2 = w instanceof l55;
                 Matrix matrix = this.c;
                 Matrix matrix2 = this.e;
                 if (z2) {
-                    int i3 = ((j55) w).b;
+                    int i3 = ((l55) w).b;
                     int i4 = this.F;
                     Paint paint = this.E;
                     if (i4 != i3 || this.f == null) {
@@ -112,9 +112,9 @@ public final class an0 extends Drawable implements xxb {
                     paint.setAlpha(this.H);
                     canvas.drawRect(bounds, paint);
                     return;
-                } else if ((w instanceof i55) && (i = Build.VERSION.SDK_INT) >= 28) {
-                    i55 i55Var = (i55) w;
-                    Bitmap bitmap = i55Var.f;
+                } else if ((w instanceof k55) && (i = Build.VERSION.SDK_INT) >= 28) {
+                    k55 k55Var = (k55) w;
+                    Bitmap bitmap = k55Var.f;
                     if (bitmap != null) {
                         boolean z3 = true;
                         if (this.F == -16777216 && this.f != null) {
@@ -147,7 +147,7 @@ public final class an0 extends Drawable implements xxb {
                         matrix2.set(matrix);
                         matrix2.postTranslate(bounds.left, bounds.top + i2);
                         this.f.setLocalMatrix(matrix2);
-                        Matrix b = i55Var.b();
+                        Matrix b = k55Var.b();
                         Matrix matrix3 = this.r;
                         matrix3.set(b);
                         matrix3.postTranslate(-rm0Var.d, -rm0Var.e);

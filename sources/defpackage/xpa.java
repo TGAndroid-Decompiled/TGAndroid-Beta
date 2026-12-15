@@ -1,52 +1,22 @@
 package defpackage;
+public final class xpa extends dc5 {
+    public final tsa Q;
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class xpa extends pg9 {
-    public final rpa a;
-
-    public xpa(rpa rpaVar) {
-        this.a = rpaVar;
+    public xpa(tsa tsaVar) {
+        super(3);
+        this.Q = tsaVar;
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, ch9 ch9Var) {
-        boolean z;
-        boolean z2;
-        if (view instanceof usa) {
-            usa usaVar = (usa) view;
-            rpa rpaVar = this.a;
-            rpaVar.n.getClass();
-            int T = RecyclerView.T(usaVar);
-            int i = rpaVar.r.J;
-            boolean z3 = true;
-            if (T < i) {
-                z = true;
-            } else {
-                z = false;
-            }
-            usaVar.b0 = z;
-            int i2 = T % i;
-            if (i2 == 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            usaVar.W = z2;
-            if (i2 != i - 1) {
-                z3 = false;
-            }
-            usaVar.a0 = z3;
-            rect.left = 0;
-            rect.top = 0;
-            rect.bottom = 0;
-            rect.right = 0;
-            return;
+    public final int n0(int i, yj2 yj2Var, eh9 eh9Var) {
+        if (this.Q.r1) {
+            i = 0;
         }
-        rect.left = 0;
-        rect.top = 0;
-        rect.bottom = 0;
-        rect.right = 0;
+        return super.n0(i, yj2Var, eh9Var);
+    }
+
+    @Override
+    public final boolean x0() {
+        return false;
     }
 }

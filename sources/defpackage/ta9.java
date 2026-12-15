@@ -1,75 +1,81 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.text.TextPaint;
-import android.text.style.LineHeightSpan;
-import android.text.style.MetricAffectingSpan;
-public final class ta9 extends MetricAffectingSpan implements LineHeightSpan {
-    public ua9 a;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class ta9 extends Drawable {
+    public final View a;
+    public final Paint b;
+    private final Path c;
+    public int d;
+    public boolean e;
+    public final gn f;
 
-    @Override
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        int i5;
-        int i6;
-        ua9 ua9Var = this.a;
-        if (ua9Var.b) {
-            int i7 = 2;
-            if (ua9Var.f) {
-                i5 = 7;
-            } else {
-                i5 = 2;
-            }
-            if (i <= ua9Var.c) {
-                int i8 = fontMetricsInt.ascent;
-                if (ua9Var.n) {
-                    i6 = 2;
-                } else {
-                    i6 = 0;
-                }
-                fontMetricsInt.ascent = i8 - bm.M(i6 + i5);
-                int i9 = fontMetricsInt.top;
-                if (!this.a.n) {
-                    i7 = 0;
-                }
-                fontMetricsInt.top = i9 - bm.M(i7 + i5);
-            }
-            if (i2 >= this.a.d) {
-                float f = i5;
-                fontMetricsInt.descent = bm.M(f) + fontMetricsInt.descent;
-                fontMetricsInt.bottom = bm.M(f) + fontMetricsInt.bottom;
-            }
-        }
+    public ta9(View view) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Path path = new Path();
+        this.c = path;
+        this.d = 255;
+        this.a = view;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(bm.M(1.0f));
+        this.f = new gn(view, 0L, 350L, f73.h);
+        float O = bm.O(4.66f);
+        float O2 = bm.O(2.16f);
+        path.rewind();
+        path.moveTo(O / 2.0f, 0.0f);
+        float f = (-O) / 2.0f;
+        path.lineTo(f, 0.0f);
+        float f2 = f + O2;
+        path.lineTo(f2, -O2);
+        path.moveTo(f, 0.0f);
+        path.lineTo(f2, O2);
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        float f;
-        if (textPaint == null) {
-            return;
-        }
-        if (this.a.a) {
-            f = 16.0f;
-        } else {
-            f = hoa.S0 - 2;
-        }
-        textPaint.setTextSize(bm.M(f));
+    public final void draw(Canvas canvas) {
+        int centerX = getBounds().centerX();
+        int centerY = getBounds().centerY();
+        float d = this.f.d(this.e);
+        float O = bm.O(2.51f);
+        canvas.save();
+        canvas.translate(centerX, centerY);
+        canvas.save();
+        canvas.translate(O, O);
+        canvas.rotate(45.0f);
+        canvas.scale(bm.U1(-1.0f, 1.0f, d), 1.0f);
+        Path path = this.c;
+        Paint paint = this.b;
+        canvas.drawPath(path, paint);
+        canvas.restore();
+        canvas.save();
+        float f = -O;
+        canvas.translate(f, f);
+        canvas.rotate(225.0f);
+        canvas.scale(bm.U1(-1.0f, 1.0f, d), 1.0f);
+        canvas.drawPath(this.c, paint);
+        canvas.restore();
+        canvas.restore();
     }
 
     @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        float f;
-        float f2;
-        if (this.a.a) {
-            f = 16.0f;
-        } else {
-            f = hoa.S0 - 2;
-        }
-        textPaint.setTextSize(bm.M(f));
-        if (this.a.a) {
-            f2 = 1.1f;
-        } else {
-            f2 = 1.0f;
-        }
-        textPaint.setTextScaleX(f2);
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.d = i;
+        this.b.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

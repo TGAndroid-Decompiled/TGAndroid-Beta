@@ -11,11 +11,11 @@ import android.widget.TextView;
 import java.util.regex.Pattern;
 import org.telegram.tgnet.TLRPC;
 public final class i14 extends FrameLayout {
-    public final gd6 a;
+    public final id6 a;
     public final TextView b;
     public final TextView c;
     public final TextView d;
-    public final jt8 e;
+    public final lt8 e;
     public final t7 f;
     public final boolean h;
     public final zv0 n;
@@ -38,12 +38,12 @@ public final class i14 extends FrameLayout {
         if (!z) {
             Pattern pattern = m14.L1;
             float f4 = 8.0f;
-            if (!glc.h(m14Var.a).p()) {
+            if (!ilc.h(m14Var.a).p()) {
                 f3 = 16.0f;
                 f2 = 28.0f;
-                jt8 jt8Var = new jt8(bm.M(4.0f), m14Var.H0, context, false);
-                this.e = jt8Var;
-                jt8Var.b(ii6.M0(2131743434, null), new View.OnClickListener(this) {
+                lt8 lt8Var = new lt8(bm.M(4.0f), m14Var.H0, context, false);
+                this.e = lt8Var;
+                lt8Var.b(ki6.M0(2131743434, null), new View.OnClickListener(this) {
                     public final i14 b;
 
                     {
@@ -70,7 +70,7 @@ public final class i14 extends FrameLayout {
                                 wy3 wy3Var = new wy3(i14Var, (byte) 5);
                                 Pattern pattern2 = m14.L1;
                                 if (zv0Var != null && tL_messages_stickerSet != null && zv0Var.getFragmentView() != null) {
-                                    qy6.d0(zv0Var.getCurrentAccount()).j2(zv0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, zv0Var, null, true, true, wy3Var, true);
+                                    sy6.d0(zv0Var.getCurrentAccount()).j2(zv0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, zv0Var, null, true, true, wy3Var, true);
                                 }
                                 i14Var.a(false, true);
                                 return;
@@ -80,18 +80,18 @@ public final class i14 extends FrameLayout {
                         }
                     }
                 }, false);
-                jt8Var.setIcon(2131624313);
-                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) jt8Var.getIconView().getLayoutParams();
+                lt8Var.setIcon(2131624313);
+                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) lt8Var.getIconView().getLayoutParams();
                 marginLayoutParams.leftMargin = bm.M(1.0f);
                 marginLayoutParams.topMargin = bm.M(1.0f);
                 int M = bm.M(20.0f);
                 marginLayoutParams.height = M;
                 marginLayoutParams.width = M;
-                ((ViewGroup.MarginLayoutParams) jt8Var.getTextView().getLayoutParams()).leftMargin = bm.M(3.0f);
-                jt8Var.getChildAt(0).setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
-                addView(jt8Var, j3f.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
-                jt8Var.measure(-2147383649, View.MeasureSpec.makeMeasureSpec(bm.M(28.0f), 1073741824));
-                f4 = (bm.M(16.0f) + jt8Var.getMeasuredWidth()) / bm.p;
+                ((ViewGroup.MarginLayoutParams) lt8Var.getTextView().getLayoutParams()).leftMargin = bm.M(3.0f);
+                lt8Var.getChildAt(0).setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
+                addView(lt8Var, l3f.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
+                lt8Var.measure(-2147383649, View.MeasureSpec.makeMeasureSpec(bm.M(28.0f), 1073741824));
+                f4 = (bm.M(16.0f) + lt8Var.getMeasuredWidth()) / bm.p;
             } else {
                 f2 = 28.0f;
                 f3 = 16.0f;
@@ -100,15 +100,15 @@ public final class i14 extends FrameLayout {
             TextView textView = new TextView(context);
             this.c = textView;
             textView.setTypeface(bm.o());
-            gzb.X(textView, eyb.Bi, m14Var.H0);
-            int i = eyb.xi;
-            xv9 e = wxb.e(eyb.u0(i, m14Var.H0), 14.0f);
-            czb M2 = gzb.M(i);
-            czb e2 = gzb.e(i);
-            ayb aybVar = m14Var.H0;
+            izb.X(textView, gyb.Bi, m14Var.H0);
+            int i = gyb.xi;
+            zv9 e = yxb.e(gyb.u0(i, m14Var.H0), 14.0f);
+            ezb M2 = izb.M(i);
+            ezb e2 = izb.e(i);
+            cyb cybVar = m14Var.H0;
             textView.setBackground(e);
-            gzb.j(textView, e, M2, e2, aybVar);
-            textView.setText(ii6.M0(2131754479, null));
+            izb.j(textView, e, M2, e2, cybVar);
+            textView.setText(ki6.M0(2131754479, null));
             textView.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
             textView.setGravity(17);
             textView.setOnClickListener(new View.OnClickListener(this) {
@@ -138,7 +138,7 @@ public final class i14 extends FrameLayout {
                             wy3 wy3Var = new wy3(i14Var, (byte) 5);
                             Pattern pattern2 = m14.L1;
                             if (zv0Var != null && tL_messages_stickerSet != null && zv0Var.getFragmentView() != null) {
-                                qy6.d0(zv0Var.getCurrentAccount()).j2(zv0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, zv0Var, null, true, true, wy3Var, true);
+                                sy6.d0(zv0Var.getCurrentAccount()).j2(zv0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, zv0Var, null, true, true, wy3Var, true);
                             }
                             i14Var.a(false, true);
                             return;
@@ -148,19 +148,19 @@ public final class i14 extends FrameLayout {
                     }
                 }
             });
-            addView(textView, j3f.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
+            addView(textView, l3f.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
             textView.measure(-2147383649, View.MeasureSpec.makeMeasureSpec(bm.M(f2), 1073741824));
             float max = Math.max(f5, (bm.M(f3) + textView.getMeasuredWidth()) / bm.p);
             TextView textView2 = new TextView(context);
             this.d = textView2;
             textView2.setTypeface(bm.o());
-            gzb.X(textView2, i, m14Var.H0);
-            xv9 V = eyb.V(eyb.u0(i, m14Var.H0) & 268435455, 4, 4);
-            czb g = gzb.g(i, 15);
-            ayb aybVar2 = m14Var.H0;
+            izb.X(textView2, i, m14Var.H0);
+            zv9 V = gyb.V(gyb.u0(i, m14Var.H0) & 268435455, 4, 4);
+            ezb g = izb.g(i, 15);
+            cyb cybVar2 = m14Var.H0;
             textView2.setBackground(V);
-            gzb.j(textView2, V, null, g, aybVar2);
-            textView2.setText(ii6.M0(2131744415, null));
+            izb.j(textView2, V, null, g, cybVar2);
+            textView2.setText(ki6.M0(2131744415, null));
             textView2.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
             textView2.setGravity(17);
             textView2.setOnClickListener(new View.OnClickListener(this) {
@@ -190,7 +190,7 @@ public final class i14 extends FrameLayout {
                             wy3 wy3Var = new wy3(i14Var, (byte) 5);
                             Pattern pattern2 = m14.L1;
                             if (zv0Var != null && tL_messages_stickerSet != null && zv0Var.getFragmentView() != null) {
-                                qy6.d0(zv0Var.getCurrentAccount()).j2(zv0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, zv0Var, null, true, true, wy3Var, true);
+                                sy6.d0(zv0Var.getCurrentAccount()).j2(zv0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, zv0Var, null, true, true, wy3Var, true);
                             }
                             i14Var.a(false, true);
                             return;
@@ -201,7 +201,7 @@ public final class i14 extends FrameLayout {
                 }
             });
             textView2.setClickable(false);
-            addView(textView2, j3f.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
+            addView(textView2, l3f.i(-2.0f, 28.0f, 8388661, 0.0f, 15.66f, 5.66f, 0.0f));
             textView2.setScaleX(0.0f);
             textView2.setScaleY(0.0f);
             textView2.setAlpha(0.0f);
@@ -212,33 +212,33 @@ public final class i14 extends FrameLayout {
         }
         float f6 = f;
         Pattern pattern2 = m14.L1;
-        gd6 gd6Var = new gd6(context, m14Var.H0);
-        this.a = gd6Var;
-        gd6Var.setPadding(bm.M(2.0f), 0, bm.M(2.0f), 0);
-        gd6Var.setTypeface(bm.o());
+        id6 id6Var = new id6(context, m14Var.H0);
+        this.a = id6Var;
+        id6Var.setPadding(bm.M(2.0f), 0, bm.M(2.0f), 0);
+        id6Var.setTypeface(bm.o());
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        gd6Var.setEllipsize(truncateAt);
-        gd6Var.setSingleLine(true);
-        gd6Var.setLines(1);
-        gzb.G(gd6Var, eyb.D6, m14Var.H0);
-        gzb.X(gd6Var, eyb.d5, m14Var.H0);
+        id6Var.setEllipsize(truncateAt);
+        id6Var.setSingleLine(true);
+        id6Var.setLines(1);
+        izb.G(id6Var, gyb.D6, m14Var.H0);
+        izb.X(id6Var, gyb.d5, m14Var.H0);
         if (z) {
-            gd6Var.setTextSize(1, 20.0f);
-            addView(gd6Var, j3f.i(-1.0f, -2.0f, 8388659, 12.0f, 11.0f, f6, 0.0f));
-            t7 t7Var = new t7(context, null, 0, eyb.u0(eyb.sj, m14Var.H0), false, m14Var.H0);
+            id6Var.setTextSize(1, 20.0f);
+            addView(id6Var, l3f.i(-1.0f, -2.0f, 8388659, 12.0f, 11.0f, f6, 0.0f));
+            t7 t7Var = new t7(context, null, 0, gyb.u0(gyb.sj, m14Var.H0), false, m14Var.H0);
             this.f = t7Var;
             t7Var.setLongClickEnabled(false);
             t7Var.setSubMenuOpenSide(2);
             t7Var.setIcon(2131231250);
-            int i2 = eyb.wj;
-            xv9 c0 = eyb.c0(eyb.u0(i2, m14Var.H0), 1, -1);
-            czb M3 = gzb.M(i2);
-            ayb aybVar3 = m14Var.H0;
+            int i2 = gyb.wj;
+            zv9 c0 = gyb.c0(gyb.u0(i2, m14Var.H0), 1, -1);
+            ezb M3 = izb.M(i2);
+            cyb cybVar3 = m14Var.H0;
             t7Var.setBackground(c0);
-            gzb.j(t7Var, c0, null, M3, aybVar3);
-            addView(t7Var, j3f.d(40, 40.0f, 53, 0.0f, 5.0f, 5.0f - (m14Var.s0 / bm.p), 0.0f));
-            t7Var.e(1, 2131232373, ii6.M0(2131744406, null));
-            t7Var.e(2, 2131232213, ii6.M0(2131751721, null));
+            izb.j(t7Var, c0, null, M3, cybVar3);
+            addView(t7Var, l3f.d(40, 40.0f, 53, 0.0f, 5.0f, 5.0f - (m14Var.s0 / bm.p), 0.0f));
+            t7Var.e(1, 2131232373, ki6.M0(2131744406, null));
+            t7Var.e(2, 2131232213, ki6.M0(2131751721, null));
             t7Var.setOnClickListener(new View.OnClickListener(this) {
                 public final i14 b;
 
@@ -266,7 +266,7 @@ public final class i14 extends FrameLayout {
                             wy3 wy3Var = new wy3(i14Var, (byte) 5);
                             Pattern pattern22 = m14.L1;
                             if (zv0Var != null && tL_messages_stickerSet != null && zv0Var.getFragmentView() != null) {
-                                qy6.d0(zv0Var.getCurrentAccount()).j2(zv0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, zv0Var, null, true, true, wy3Var, true);
+                                sy6.d0(zv0Var.getCurrentAccount()).j2(zv0Var.getFragmentView().getContext(), tL_messages_stickerSet, null, 0, zv0Var, null, true, true, wy3Var, true);
                             }
                             i14Var.a(false, true);
                             return;
@@ -277,19 +277,19 @@ public final class i14 extends FrameLayout {
                 }
             });
             t7Var.setDelegate(new hx3(m14Var, (byte) 3));
-            t7Var.setContentDescription(ii6.M0(2131754834, null));
+            t7Var.setContentDescription(ki6.M0(2131754834, null));
             return;
         }
-        gd6Var.setTextSize(1, 17.0f);
-        addView(gd6Var, j3f.i(-1.0f, -2.0f, 8388659, 6.0f, 10.0f, f6, 0.0f));
+        id6Var.setTextSize(1, 17.0f);
+        addView(id6Var, l3f.i(-1.0f, -2.0f, 8388659, 6.0f, 10.0f, f6, 0.0f));
         TextView textView3 = new TextView(context);
         this.b = textView3;
         textView3.setTextSize(1, 13.0f);
-        gzb.X(textView3, eyb.k5, m14Var.H0);
+        izb.X(textView3, gyb.k5, m14Var.H0);
         textView3.setEllipsize(truncateAt);
         textView3.setSingleLine(true);
         textView3.setLines(1);
-        addView(textView3, j3f.i(-1.0f, -2.0f, 8388659, 8.0f, 31.66f, f6, 0.0f));
+        addView(textView3, l3f.i(-1.0f, -2.0f, 8388659, 8.0f, 31.66f, f6, 0.0f));
     }
 
     public final void a(boolean z, boolean z2) {

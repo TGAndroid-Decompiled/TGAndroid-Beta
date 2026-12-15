@@ -7,8 +7,8 @@ public final class rs3 extends vh0 {
     public ws3 d;
 
     @Override
-    public final jg9 a() {
-        ws3 ws3Var = new ws3(glc.t0, this.a);
+    public final lg9 a() {
+        ws3 ws3Var = new ws3(ilc.t0, this.a);
         this.d = ws3Var;
         ws3Var.r = this;
         return ws3Var;

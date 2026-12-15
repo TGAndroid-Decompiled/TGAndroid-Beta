@@ -1,17 +1,11 @@
 package defpackage;
-public enum v4c extends c7c {
+public enum v4c extends e7c {
     public v4c() {
-        super("ScriptDataEndTagOpen", 17);
+        super("RawtextEndTagName", 15);
     }
 
     @Override
-    public final void c(m4c m4cVar, ul1 ul1Var) {
-        if (ul1Var.o()) {
-            m4cVar.d(false);
-            m4cVar.c = c7c.I;
-            return;
-        }
-        m4cVar.h("</");
-        m4cVar.c = c7c.f;
+    public final void c(o4c o4cVar, ul1 ul1Var) {
+        e7c.b(o4cVar, ul1Var, e7c.e);
     }
 }

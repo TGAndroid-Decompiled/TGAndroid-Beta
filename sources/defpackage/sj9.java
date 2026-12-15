@@ -1,12 +1,29 @@
 package defpackage;
+public final class sj9 {
+    public static final sj9 c = new sj9(0, false);
+    public final byte a;
+    public final boolean b;
 
-import java.util.ArrayList;
-public final class sj9 implements Comparable {
-    public long b = -9223372036854775807L;
-    public final ArrayList a = new ArrayList();
+    public sj9(int i, boolean z) {
+        this.a = i;
+        this.b = z;
+    }
 
-    @Override
-    public final int compareTo(Object obj) {
-        return Long.compare(this.b, ((sj9) obj).b);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && sj9.class == obj.getClass()) {
+                sj9 sj9Var = (sj9) obj;
+                if (this.a == sj9Var.a && this.b == sj9Var.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return (this.a << 1) + (this.b ? 1 : 0);
     }
 }

@@ -1,12 +1,26 @@
 package defpackage;
-public final class lq9 implements qu9, xo9 {
-    public final kr9 a;
+public final class lq9 implements Runnable {
+    public final byte a;
+    public final mr9 b;
+    public final int c;
+    public final int d;
 
-    public lq9(kr9 kr9Var) {
-        this.a = kr9Var;
+    public lq9(mr9 mr9Var, int i, int i2, byte b) {
+        this.a = b;
+        this.b = mr9Var;
+        this.c = i;
+        this.d = i2;
     }
 
-    public final void a(defpackage.zo9 r11, defpackage.yr9 r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lq9.a(zo9, yr9, boolean):void");
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                this.b.b2(this.c, this.d);
+                return;
+            default:
+                this.b.n4(this.c, this.d);
+                return;
+        }
     }
 }

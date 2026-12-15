@@ -5,7 +5,7 @@ public final class ag3 implements Comparable {
 
     public ag3(is4 is4Var, int i) {
         this.a = (is4Var.e & 1) != 0;
-        this.b = e37.c(i, false);
+        this.b = g37.c(i, false);
     }
 
     @Override

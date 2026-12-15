@@ -17,7 +17,7 @@ public class lj4 extends ReplacementSpan {
     public final int h;
     public boolean n;
     public int r;
-    public ayb s;
+    public cyb s;
     public String w;
 
     public lj4(int i) {
@@ -53,7 +53,7 @@ public class lj4 extends ReplacementSpan {
         float f2;
         a();
         if (this.n) {
-            this.f = eyb.u0(this.r, this.s);
+            this.f = gyb.u0(this.r, this.s);
         }
         int i7 = this.f;
         if (i7 == 0) {

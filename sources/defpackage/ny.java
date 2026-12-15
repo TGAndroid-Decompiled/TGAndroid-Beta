@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.HandlerThread;
-public final class ny implements rpb {
+public final class ny implements tpb {
     public final byte a;
     public final int b;
 

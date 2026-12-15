@@ -12,8 +12,8 @@ public final class se4 {
         this.b = map;
     }
 
-    public static v37 a(String str) {
-        return new v37(str);
+    public static x37 a(String str) {
+        return new x37(str);
     }
 
     public static se4 c(String str) {

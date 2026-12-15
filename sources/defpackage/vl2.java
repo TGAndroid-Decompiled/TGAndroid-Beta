@@ -1,7 +1,7 @@
 package defpackage;
-public final class vl2 implements d07, c07 {
-    public final d07 a;
-    public c07 b;
+public final class vl2 implements f07, e07 {
+    public final f07 a;
+    public e07 b;
     public ul2[] c = new ul2[0];
     public long d;
     public boolean e;
@@ -11,9 +11,9 @@ public final class vl2 implements d07, c07 {
     public long r;
     public xl2 s;
 
-    public vl2(d07 d07Var, boolean z, long j, long j2, int i) {
+    public vl2(f07 f07Var, boolean z, long j, long j2, int i) {
         long j3;
-        this.a = d07Var;
+        this.a = f07Var;
         if (z) {
             j3 = j;
         } else {
@@ -26,13 +26,13 @@ public final class vl2 implements d07, c07 {
     }
 
     @Override
-    public final void a(d07 d07Var) {
+    public final void a(f07 f07Var) {
         if (this.s != null) {
             return;
         }
-        c07 c07Var = this.b;
-        c07Var.getClass();
-        c07Var.a(this);
+        e07 e07Var = this.b;
+        e07Var.getClass();
+        e07Var.a(this);
     }
 
     public final boolean b() {
@@ -43,11 +43,11 @@ public final class vl2 implements d07, c07 {
     }
 
     @Override
-    public final void c(jha jhaVar) {
-        d07 d07Var = (d07) jhaVar;
-        c07 c07Var = this.b;
-        c07Var.getClass();
-        c07Var.c(this);
+    public final void c(lha lhaVar) {
+        f07 f07Var = (f07) lhaVar;
+        e07 e07Var = this.b;
+        e07Var.getClass();
+        e07Var.c(this);
     }
 
     @Override
@@ -56,8 +56,8 @@ public final class vl2 implements d07, c07 {
     }
 
     @Override
-    public final long e(defpackage.da4[] r18, boolean[] r19, defpackage.y1a[] r20, boolean[] r21, long r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vl2.e(da4[], boolean[], y1a[], boolean[], long):long");
+    public final long e(defpackage.da4[] r18, boolean[] r19, defpackage.a2a[] r20, boolean[] r21, long r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vl2.e(da4[], boolean[], a2a[], boolean[], long):long");
     }
 
     @Override
@@ -79,25 +79,25 @@ public final class vl2 implements d07, c07 {
     }
 
     @Override
-    public final long h(long j, z7a z7aVar) {
+    public final long h(long j, b8a b8aVar) {
         long j2;
         long j3 = this.n;
         if (j == j3) {
             return j3;
         }
-        long j4 = pmc.j(z7aVar.a, 0L, j - j3);
-        long j5 = z7aVar.b;
+        long j4 = smc.j(b8aVar.a, 0L, j - j3);
+        long j5 = b8aVar.b;
         long j6 = this.r;
         if (j6 == Long.MIN_VALUE) {
             j2 = Long.MAX_VALUE;
         } else {
             j2 = j6 - j;
         }
-        long j7 = pmc.j(j5, 0L, j2);
-        if (j4 != z7aVar.a || j7 != z7aVar.b) {
-            z7aVar = new z7a(j4, j7);
+        long j7 = smc.j(j5, 0L, j2);
+        if (j4 != b8aVar.a || j7 != b8aVar.b) {
+            b8aVar = new b8a(j4, j7);
         }
-        return this.a.h(j, z7aVar);
+        return this.a.h(j, b8aVar);
     }
 
     @Override
@@ -164,19 +164,19 @@ public final class vl2 implements d07, c07 {
     }
 
     @Override
-    public final void q(c07 c07Var, long j) {
-        this.b = c07Var;
+    public final void q(e07 e07Var, long j) {
+        this.b = e07Var;
         this.a.q(this, j);
     }
 
     @Override
-    public final ccc s() {
+    public final ecc s() {
         return this.a.s();
     }
 
     @Override
-    public final boolean u(qh6 qh6Var) {
-        return this.a.u(qh6Var);
+    public final boolean u(sh6 sh6Var) {
+        return this.a.u(sh6Var);
     }
 
     @Override

@@ -1,28 +1,48 @@
 package defpackage;
-public final class j0c implements q0c {
-    public boolean a;
-    public final gw1 b;
 
-    public j0c(gw1 gw1Var, boolean z) {
-        this.b = gw1Var;
-        this.a = z;
+import android.graphics.Point;
+public final class j0c extends v3e {
+    public final byte a;
+    public final qv7 b;
+
+    public j0c(qv7 qv7Var, byte b) {
+        this.a = b;
+        this.b = qv7Var;
     }
 
     @Override
-    public final void N(boolean z) {
-        boolean z2 = !this.a;
-        this.a = z2;
-        ew1 ew1Var = this.b.Ga;
-        ew1Var.r(ew1Var.f, ew1Var.g, z, Boolean.valueOf(z2), false);
+    public final void a() {
+        switch (this.a) {
+            case 1:
+                ((avc) this.b).w.invalidate();
+                return;
+            default:
+                return;
+        }
     }
 
     @Override
-    public final boolean a() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean p() {
-        return true;
+    public final void b(int i, int i2) {
+        boolean z;
+        switch (this.a) {
+            case 0:
+                Point point = bm.q;
+                boolean z2 = false;
+                if (point.x <= point.y) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (i <= i2) {
+                    z2 = true;
+                }
+                if (z == z2) {
+                    ((a1c) this.b).z0.invalidate();
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
     }
 }

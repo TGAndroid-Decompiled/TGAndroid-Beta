@@ -1,94 +1,56 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class l19 extends Drawable {
-    public final io a;
-    public final Paint b;
-    public int c;
-    public float d;
-    public float e;
-    public final wk1 f;
-    public lm1 g;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+public final class l19 {
+    public final String a;
+    public final Runnable b;
+    public final String c;
+    public final String[] d;
+    public final int e;
+    public final short f;
+    public int g;
+    public String h;
 
-    public l19(String str) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.d = 1.0f;
-        this.e = 1.0f;
-        this.f = new wk1(this);
-        io ioVar = new io(false, false, false);
-        this.a = ioVar;
-        ioVar.setCallback(new ko(this, (byte) 7));
-        ioVar.t(str, true, true);
-        ioVar.w(bm.M(11.0f));
-        ioVar.b = 17;
-        paint.setColor(520093696);
-    }
-
-    public final void a(int i) {
-        Paint paint = this.b;
-        if (paint.getColor() != i) {
-            paint.setColor(i);
-            invalidateSelf();
+    public l19(int i, String str, String str2, String str3, String str4, int i2, Runnable runnable) {
+        this.f = i;
+        this.a = str;
+        this.c = str2;
+        this.b = runnable;
+        this.e = i2;
+        if (str3 != null) {
+            if (str4 != null) {
+                this.d = new String[]{str3, str4};
+            } else {
+                this.d = new String[]{str3};
+            }
         }
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        float f = this.d * this.e;
-        if (f <= 0.0f) {
-            return;
+    public final boolean equals(Object obj) {
+        if ((obj instanceof l19) && this.f == ((l19) obj).f) {
+            return true;
         }
-        RectF rectF = bm.P;
-        rectF.set(getBounds());
-        canvas.save();
-        float a = this.f.a(0.1f);
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        Paint paint = this.b;
-        int alpha = paint.getAlpha();
-        paint.setAlpha((int) (alpha * f));
-        canvas.drawRoundRect(rectF, bm.M(20.0f), bm.M(20.0f), paint);
-        paint.setAlpha(alpha);
-        int i = this.c;
-        io ioVar = this.a;
-        ioVar.u(i);
-        ioVar.C = (int) (f * 255.0f);
-        ioVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        ioVar.draw(canvas);
-        canvas.restore();
+        return false;
     }
 
-    @Override
-    public final int getAlpha() {
-        return (int) (this.d * 255.0f);
+    public final String toString() {
+        SerializedData serializedData = new SerializedData();
+        serializedData.writeInt32(this.g);
+        serializedData.writeInt32(1);
+        serializedData.writeInt32(this.f);
+        return Utilities.f(serializedData.toByteArray());
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(17.33f);
+    public l19(int i, String str, String str2, int i2, Runnable runnable) {
+        this(i, str, null, str2, null, i2, runnable);
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return (int) (this.a.d + bm.M(11.0f));
+    public l19(int i, String str, String str2, String str3, int i2, Runnable runnable) {
+        this(i, str, str2, str3, null, i2, runnable);
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-        invalidateSelf();
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public l19(int i, String str, int i2, Runnable runnable) {
+        this(i, str, null, null, null, i2, runnable);
     }
 }

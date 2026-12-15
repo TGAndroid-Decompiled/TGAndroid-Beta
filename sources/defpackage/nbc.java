@@ -1,60 +1,49 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class nbc extends hic {
-    public static final int b = 0;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class nbc extends Drawable {
+    public final Drawable a;
+    public final Paint b = new Paint(1);
+    public final RectF c = new RectF();
 
-    static {
-        hic.h(new hic());
+    public nbc(Context context) {
+        this.a = o40.e(context, 2131231912);
     }
 
     @Override
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
-        boolean z2;
-        int i;
-        obc obcVar = (obc) view;
-        boolean z3 = false;
-        if (iicVar.s) {
-            obcVar.f();
-        } else {
-            Object obj = iicVar.H;
-            if (obj == null) {
-                if (iicVar.d == -2) {
-                    obcVar.c();
-                } else {
-                    if ((iicVar.z & 1) != 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    obcVar.d(z2, iicVar.r, iicVar.e);
-                }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                boolean z4 = iicVar.J;
-                long j = iicVar.y;
-                if (!z4) {
-                    obcVar.g(j, (TLRPC.TL_forumTopic) obj, iicVar.e);
-                } else {
-                    obcVar.b(j, (TLRPC.TL_forumTopic) obj, iicVar.e);
-                }
-            }
-        }
-        if (l4e.a(iicVar.z, 8)) {
-            i = bm.M(10.0f);
-        } else {
-            i = 0;
-        }
-        obcVar.M = i;
-        if (yjcVar != null && yjcVar.l3 && obcVar.s) {
-            z3 = true;
-        }
-        obcVar.setReorder(z3);
+    public final void draw(Canvas canvas) {
+        Paint paint = this.b;
+        canvas.drawRoundRect(this.c, bm.M(10.0f), bm.M(10.0f), paint);
+        this.a.draw(canvas);
     }
 
     @Override
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        return new obc(i, aybVar, context);
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.c.set(rect);
+        int centerX = rect.centerX() - bm.M(12.0f);
+        int centerY = rect.centerY() - bm.M(12.0f);
+        this.a.setBounds(centerX, centerY, bm.M(24.0f) + centerX, bm.M(24.0f) + centerY);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

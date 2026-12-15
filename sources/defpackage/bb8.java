@@ -3,7 +3,7 @@ package defpackage;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.p;
-public final class bb8 implements qb8 {
+public final class bb8 implements sb8 {
     public final p a;
 
     public bb8(p pVar) {

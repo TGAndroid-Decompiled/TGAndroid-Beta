@@ -1,4 +1,3 @@
 package defpackage;
-public final class cnb implements qa4 {
-    public final byte a;
+public final class cnb extends b83 {
 }

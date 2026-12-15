@@ -2,13 +2,13 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class dc extends hic {
+public final class dc extends jic {
     static {
-        hic.h(new hic());
+        jic.h(new jic());
     }
 
-    public static iic i(int i, String str, String str2) {
-        iic M = iic.M(dc.class);
+    public static kic i(int i, String str, String str2) {
+        kic M = kic.M(dc.class);
         M.k = i;
         M.m = str;
         M.n = str2;
@@ -16,13 +16,13 @@ public final class dc extends hic {
     }
 
     @Override
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
-        ((ec) view).a(iicVar.k, iicVar.m, iicVar.n);
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
+        ((ec) view).a(kicVar.k, kicVar.m, kicVar.n);
     }
 
     @Override
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        return new ec(aybVar, context, false);
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        return new ec(cybVar, context, false);
     }
 
     @Override

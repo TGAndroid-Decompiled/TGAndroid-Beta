@@ -1,8 +1,25 @@
 package defpackage;
-public final class bm8 {
-    public final float a;
 
-    public bm8(float f) {
-        this.a = f;
-    }
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+public final class bm8 {
+    public ImageReceiver a;
+    public int b;
+    public int c;
+    public View d;
+    public yt5 e;
+    public long f;
+    public long g;
+    public int[] h;
+    public int i;
+    public int j;
+    public boolean l;
+    public fqa m;
+    public int n;
+    public boolean p;
+    public int q;
+    public boolean r;
+    public boolean s;
+    public float k = 1.0f;
+    public boolean o = true;
 }

@@ -8,9 +8,9 @@ public final class ma1 extends FragmentContextView {
     public final byte X0 = 1;
     public final e Y0;
 
-    public ma1(bac bacVar, Context context, bac bacVar2) {
-        super(context, bacVar2, null, false, null);
-        this.Y0 = bacVar;
+    public ma1(dac dacVar, Context context, dac dacVar2) {
+        super(context, dacVar2, null, false, null);
+        this.Y0 = dacVar;
     }
 
     @Override
@@ -29,9 +29,9 @@ public final class ma1 extends FragmentContextView {
                 rm3Var.j(frameLayout, z, true);
                 return;
             default:
-                bac bacVar = (bac) eVar;
-                rm3 rm3Var2 = bacVar.V0;
-                FrameLayout frameLayout2 = bacVar.G0;
+                dac dacVar = (dac) eVar;
+                rm3 rm3Var2 = dacVar.V0;
+                FrameLayout frameLayout2 = dacVar.G0;
                 if (i == 0) {
                     z = true;
                 }
@@ -40,8 +40,8 @@ public final class ma1 extends FragmentContextView {
         }
     }
 
-    public ma1(wa1 wa1Var, Context context, wa1 wa1Var2, ka1 ka1Var, ayb aybVar) {
-        super(context, wa1Var2, ka1Var, false, aybVar);
+    public ma1(wa1 wa1Var, Context context, wa1 wa1Var2, ka1 ka1Var, cyb cybVar) {
+        super(context, wa1Var2, ka1Var, false, cybVar);
         this.Y0 = wa1Var;
     }
 }

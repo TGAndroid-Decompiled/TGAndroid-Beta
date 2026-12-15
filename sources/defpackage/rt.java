@@ -26,12 +26,12 @@ public final class rt implements Collection, Set {
         int a;
         int i2 = this.c;
         if (obj == null) {
-            a = m2e.a(this, null, 0);
+            a = o2e.a(this, null, 0);
             i = 0;
         } else {
             int hashCode = obj.hashCode();
             i = hashCode;
-            a = m2e.a(this, obj, hashCode);
+            a = o2e.a(this, obj, hashCode);
         }
         if (a >= 0) {
             return false;
@@ -126,9 +126,9 @@ public final class rt implements Collection, Set {
     public final boolean contains(Object obj) {
         int a;
         if (obj == null) {
-            a = m2e.a(this, null, 0);
+            a = o2e.a(this, null, 0);
         } else {
-            a = m2e.a(this, obj, obj.hashCode());
+            a = o2e.a(this, obj, obj.hashCode());
         }
         if (a < 0) {
             return false;
@@ -239,9 +239,9 @@ public final class rt implements Collection, Set {
     public final boolean remove(Object obj) {
         int a;
         if (obj == null) {
-            a = m2e.a(this, null, 0);
+            a = o2e.a(this, null, 0);
         } else {
-            a = m2e.a(this, obj, obj.hashCode());
+            a = o2e.a(this, obj, obj.hashCode());
         }
         if (a < 0) {
             return false;
@@ -285,7 +285,7 @@ public final class rt implements Collection, Set {
                             }
                             Object next = it.next();
                             if (i3 >= 0) {
-                                if (ey5.a(obj, next)) {
+                                if (gy5.a(obj, next)) {
                                     i2 = i3;
                                     break;
                                 }

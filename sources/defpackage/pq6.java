@@ -1,61 +1,48 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class pq6 extends LinearLayout implements ov7 {
-    public final mf0 a;
-    public final int b;
+public final class pq6 implements oc6 {
+    public final yq6 a;
 
-    public pq6(Context context) {
-        super(context);
-        this.b = glc.t0;
-        setPadding(0, bm.M(12.0f), 0, bm.M(12.0f));
-        setOrientation(1);
-        mf0 mf0Var = new mf0(context);
-        this.a = mf0Var;
-        addView(mf0Var, j3f.t(104, 104, 49, 0, 2, 0, 0));
-    }
-
-    public final void a() {
-        boolean z;
-        int i = this.b;
-        TLRPC.TL_messages_stickerSet q0 = qy6.d0(i).q0("tg_placeholders_android");
-        if (q0 == null) {
-            q0 = qy6.d0(i).o0("tg_placeholders_android");
-        }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
-        if (tL_messages_stickerSet != null && tL_messages_stickerSet.documents.size() >= 4) {
-            TLRPC.Document document = tL_messages_stickerSet.documents.get(3);
-            this.a.o(tt5.b(document), "104_104", "tgs", ls3.f(document, eyb.U6, 1.0f, null), tL_messages_stickerSet);
-            return;
-        }
-        qy6 d0 = qy6.d0(i);
-        if (tL_messages_stickerSet == null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        d0.e1("tg_placeholders_android", false, z);
+    public pq6(yq6 yq6Var) {
+        this.a = yq6Var;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == sv7.A0 && "tg_placeholders_android".equals((String) objArr[0])) {
-            a();
+    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+        this.a.k0(tL_chatInviteExported);
+    }
+
+    @Override
+    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
+        yq6 yq6Var = this.a;
+        ArrayList arrayList = yq6Var.j0;
+        if (tLObject instanceof TLRPC.TL_messages_exportedChatInvite) {
+            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) ((TLRPC.TL_messages_exportedChatInvite) tLObject).invite;
+            yq6Var.g0(tL_chatInviteExported2);
+            for (int i = 0; i < arrayList.size(); i++) {
+                if (((TLRPC.TL_chatInviteExported) arrayList.get(i)).link.equals(tL_chatInviteExported.link)) {
+                    if (tL_chatInviteExported2.revoked) {
+                        qq6 m0 = yq6Var.m0();
+                        arrayList.remove(i);
+                        yq6Var.k0.add(0, tL_chatInviteExported2);
+                        yq6Var.o0(m0);
+                        return;
+                    }
+                    arrayList.set(i, tL_chatInviteExported2);
+                    yq6Var.p0(true);
+                    return;
+                }
+            }
         }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-        sv7.f(this.b).b(this, sv7.A0);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        sv7.f(this.b).n(this, sv7.A0);
+    public final void c(TLObject tLObject) {
+        if (tLObject instanceof TLRPC.TL_chatInviteExported) {
+            bm.g3(new qo6(this, tLObject, (byte) 2), 200L);
+        }
     }
 }

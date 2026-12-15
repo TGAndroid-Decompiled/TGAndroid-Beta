@@ -13,7 +13,7 @@ import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 public final class hf4 {
-    public static qu5 l1;
+    public static su5 l1;
     public File A;
     public boolean A0;
     public final boolean B;
@@ -60,7 +60,7 @@ public final class hf4 {
     public boolean V0;
     public final TLRPC.InputWebFileLocation W;
     public int W0;
-    public final n8d X;
+    public final p8d X;
     public final ig4 X0;
     public volatile byte Y;
     public volatile boolean Y0;
@@ -144,8 +144,8 @@ public final class hf4 {
         this.Y = (byte) 0;
         this.F0 = new ArrayList();
         this.f1 = new xe4(this, (byte) 4);
-        this.k = bb7.M4(document);
-        if (document != null && !bb7.P2(document)) {
+        this.k = db7.M4(document);
+        if (document != null && !db7.P2(document)) {
             "application/x-tgwallpattern".equals(document.mime_type);
         }
         s();
@@ -223,7 +223,7 @@ public final class hf4 {
                 this.b1 = 50331648;
             } else {
                 String str2 = document.mime_type;
-                if (!"video/mp4".equals(str2) && (!hoa.y0 || !"video/x-matroska".equals(str2))) {
+                if (!"video/mp4".equals(str2) && (!joa.y0 || !"video/x-matroska".equals(str2))) {
                     this.b1 = 67108864;
                 } else {
                     this.b1 = 33554432;
@@ -679,7 +679,7 @@ public final class hf4 {
         g();
         b();
         if (!this.y && !z2) {
-            k1.b(new yfa(this, this.M0, this.N0, this.A, this.J0, z, (byte) 9));
+            k1.b(new aga(this, this.M0, this.N0, this.A, this.J0, z, (byte) 9));
             this.M0 = null;
             this.N0 = null;
             this.A = null;
@@ -756,9 +756,9 @@ public final class hf4 {
         this.A0 = true;
         this.B0 = true;
         Object obj = this.p0;
-        if (obj instanceof bb7) {
-            bb7 bb7Var = (bb7) obj;
-            if (bb7Var.f1() < 0 && (message = bb7Var.k) != null && (messageMedia = message.media) != null && (webPage = messageMedia.webpage) != null) {
+        if (obj instanceof db7) {
+            db7 db7Var = (db7) obj;
+            if (db7Var.f1() < 0 && (message = db7Var.k) != null && (messageMedia = message.media) != null && (webPage = messageMedia.webpage) != null) {
                 this.p0 = webPage;
                 this.j = false;
             }
@@ -807,14 +807,14 @@ public final class hf4 {
     public final void r() {
         boolean z;
         byte b;
-        if (!mj7.s1(this.R).n4.D0.f && this.b0 > 0 && this.h0 == null && !this.n0 && !this.y && this.J == 0) {
+        if (!oj7.s1(this.R).n4.D0.f && this.b0 > 0 && this.h0 == null && !this.n0 && !this.y && this.J == 0) {
             z = true;
         } else {
             z = false;
         }
         this.f = z;
         if (z) {
-            boolean p = glc.h(this.R).p();
+            boolean p = ilc.h(this.R).p();
             int i = 2;
             if (p) {
                 b = 8;
@@ -832,7 +832,7 @@ public final class hf4 {
     public final void s() {
         int i;
         int i2 = 131072;
-        if ((this.J > 0 || mj7.s1(this.R).n4.a3.f) && !this.e) {
+        if ((this.J > 0 || oj7.s1(this.R).n4.a3.f) && !this.e) {
             i = 524288;
             this.n = 524288;
             this.o = (byte) 8;
@@ -852,7 +852,7 @@ public final class hf4 {
         this.q = (int) (2097152000 / i2);
     }
 
-    public hf4(l7a l7aVar) {
+    public hf4(n7a n7aVar) {
         this.g = (byte) 2;
         this.h = new xe4(this, (byte) 0);
         this.n = 131072;
@@ -866,7 +866,7 @@ public final class hf4 {
         s();
         TLRPC.TL_inputSecureFileLocation tL_inputSecureFileLocation = new TLRPC.TL_inputSecureFileLocation();
         this.V = tL_inputSecureFileLocation;
-        TLRPC.TL_secureFile tL_secureFile = l7aVar.b;
+        TLRPC.TL_secureFile tL_secureFile = n7aVar.b;
         tL_inputSecureFileLocation.id = tL_secureFile.id;
         tL_inputSecureFileLocation.access_hash = tL_secureFile.access_hash;
         this.T = tL_secureFile.dc_id;
@@ -876,7 +876,7 @@ public final class hf4 {
         this.P0 = ".jpg";
     }
 
-    public hf4(int i, n8d n8dVar) {
+    public hf4(int i, p8d p8dVar) {
         this.g = (byte) 2;
         this.h = new xe4(this, (byte) 0);
         this.n = 131072;
@@ -889,27 +889,27 @@ public final class hf4 {
         this.f1 = new xe4(this, (byte) 4);
         s();
         this.R = i;
-        this.X = n8dVar;
-        this.W = n8dVar.b;
-        this.b0 = n8dVar.d;
-        int i2 = mj7.s1(i).u3;
+        this.X = p8dVar;
+        this.W = p8dVar.b;
+        this.b0 = p8dVar.d;
+        int i2 = oj7.s1(i).u3;
         this.T = i2;
         this.U = i2;
-        String I = xf4.I(n8dVar.e);
-        if (n8dVar.e.startsWith("image/")) {
+        String I = xf4.I(p8dVar.e);
+        if (p8dVar.e.startsWith("image/")) {
             this.b1 = 16777216;
-        } else if (n8dVar.e.equals("audio/ogg")) {
+        } else if (p8dVar.e.equals("audio/ogg")) {
             this.b1 = 50331648;
-        } else if (n8dVar.e.startsWith("video/")) {
+        } else if (p8dVar.e.startsWith("video/")) {
             this.b1 = 33554432;
         } else {
             this.b1 = 67108864;
         }
         this.o0 = true;
-        this.P0 = st5.x(n8dVar.a, I);
+        this.P0 = ut5.x(p8dVar.a, I);
     }
 
-    public hf4(tt5 tt5Var, Object obj, String str, long j) {
+    public hf4(vt5 vt5Var, Object obj, String str, long j) {
         TLRPC.InputFileLocation tL_inputDocumentFileLocation;
         this.g = (byte) 2;
         boolean z = false;
@@ -926,65 +926,65 @@ public final class hf4 {
         this.p0 = obj;
         this.j = obj instanceof TL_stories.TL_storyItem;
         this.X0 = xf4.F(obj);
-        this.r0 = tt5Var.p == 2;
-        if (tt5Var.c != null) {
+        this.r0 = vt5Var.p == 2;
+        if (vt5Var.c != null) {
             TLRPC.TL_inputEncryptedFileLocation tL_inputEncryptedFileLocation = new TLRPC.TL_inputEncryptedFileLocation();
             this.V = tL_inputEncryptedFileLocation;
-            TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = tt5Var.f;
+            TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = vt5Var.f;
             long j2 = tL_fileLocationToBeDeprecated.volume_id;
             tL_inputEncryptedFileLocation.id = j2;
             tL_inputEncryptedFileLocation.volume_id = j2;
             tL_inputEncryptedFileLocation.local_id = tL_fileLocationToBeDeprecated.local_id;
-            tL_inputEncryptedFileLocation.access_hash = tt5Var.e;
+            tL_inputEncryptedFileLocation.access_hash = vt5Var.e;
             byte[] bArr = new byte[32];
             this.i0 = bArr;
-            System.arraycopy(tt5Var.d, 0, bArr, 0, 32);
-            this.h0 = tt5Var.c;
-        } else if (tt5Var.n != null) {
+            System.arraycopy(vt5Var.d, 0, bArr, 0, 32);
+            this.h0 = vt5Var.c;
+        } else if (vt5Var.n != null) {
             TLRPC.TL_inputPeerPhotoFileLocation tL_inputPeerPhotoFileLocation = new TLRPC.TL_inputPeerPhotoFileLocation();
-            TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated2 = tt5Var.f;
+            TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated2 = vt5Var.f;
             long j3 = tL_fileLocationToBeDeprecated2.volume_id;
             tL_inputPeerPhotoFileLocation.id = j3;
             tL_inputPeerPhotoFileLocation.volume_id = j3;
             tL_inputPeerPhotoFileLocation.local_id = tL_fileLocationToBeDeprecated2.local_id;
-            tL_inputPeerPhotoFileLocation.photo_id = tt5Var.s;
-            tL_inputPeerPhotoFileLocation.big = tt5Var.m == 0;
-            tL_inputPeerPhotoFileLocation.peer = tt5Var.n;
+            tL_inputPeerPhotoFileLocation.photo_id = vt5Var.s;
+            tL_inputPeerPhotoFileLocation.big = vt5Var.m == 0;
+            tL_inputPeerPhotoFileLocation.peer = vt5Var.n;
             this.V = tL_inputPeerPhotoFileLocation;
-        } else if (tt5Var.o != null) {
+        } else if (vt5Var.o != null) {
             TLRPC.TL_inputStickerSetThumb tL_inputStickerSetThumb = new TLRPC.TL_inputStickerSetThumb();
-            TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated3 = tt5Var.f;
+            TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated3 = vt5Var.f;
             long j4 = tL_fileLocationToBeDeprecated3.volume_id;
             tL_inputStickerSetThumb.id = j4;
             tL_inputStickerSetThumb.volume_id = j4;
             tL_inputStickerSetThumb.local_id = tL_fileLocationToBeDeprecated3.local_id;
-            tL_inputStickerSetThumb.thumb_version = tt5Var.q;
-            tL_inputStickerSetThumb.stickerset = tt5Var.o;
+            tL_inputStickerSetThumb.thumb_version = vt5Var.q;
+            tL_inputStickerSetThumb.stickerset = vt5Var.o;
             this.V = tL_inputStickerSetThumb;
-        } else if (tt5Var.u != null) {
-            if (tt5Var.s != 0) {
+        } else if (vt5Var.u != null) {
+            if (vt5Var.s != 0) {
                 tL_inputDocumentFileLocation = new TLRPC.TL_inputPhotoFileLocation();
                 this.V = tL_inputDocumentFileLocation;
-                tL_inputDocumentFileLocation.id = tt5Var.s;
-                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated4 = tt5Var.f;
+                tL_inputDocumentFileLocation.id = vt5Var.s;
+                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated4 = vt5Var.f;
                 tL_inputDocumentFileLocation.volume_id = tL_fileLocationToBeDeprecated4.volume_id;
                 tL_inputDocumentFileLocation.local_id = tL_fileLocationToBeDeprecated4.local_id;
-                tL_inputDocumentFileLocation.access_hash = tt5Var.e;
-                tL_inputDocumentFileLocation.file_reference = tt5Var.b;
-                tL_inputDocumentFileLocation.thumb_size = tt5Var.u;
-                if (tt5Var.p == 2) {
+                tL_inputDocumentFileLocation.access_hash = vt5Var.e;
+                tL_inputDocumentFileLocation.file_reference = vt5Var.b;
+                tL_inputDocumentFileLocation.thumb_size = vt5Var.u;
+                if (vt5Var.p == 2) {
                     this.o0 = true;
                 }
             } else {
                 tL_inputDocumentFileLocation = new TLRPC.TL_inputDocumentFileLocation();
                 this.V = tL_inputDocumentFileLocation;
-                tL_inputDocumentFileLocation.id = tt5Var.t;
-                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated5 = tt5Var.f;
+                tL_inputDocumentFileLocation.id = vt5Var.t;
+                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated5 = vt5Var.f;
                 tL_inputDocumentFileLocation.volume_id = tL_fileLocationToBeDeprecated5.volume_id;
                 tL_inputDocumentFileLocation.local_id = tL_fileLocationToBeDeprecated5.local_id;
-                tL_inputDocumentFileLocation.access_hash = tt5Var.e;
-                tL_inputDocumentFileLocation.file_reference = tt5Var.b;
-                tL_inputDocumentFileLocation.thumb_size = tt5Var.u;
+                tL_inputDocumentFileLocation.access_hash = vt5Var.e;
+                tL_inputDocumentFileLocation.file_reference = vt5Var.b;
+                tL_inputDocumentFileLocation.thumb_size = vt5Var.u;
             }
             if (tL_inputDocumentFileLocation.file_reference == null) {
                 tL_inputDocumentFileLocation.file_reference = new byte[0];
@@ -992,20 +992,20 @@ public final class hf4 {
         } else {
             TLRPC.TL_inputFileLocation tL_inputFileLocation = new TLRPC.TL_inputFileLocation();
             this.V = tL_inputFileLocation;
-            TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated6 = tt5Var.f;
+            TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated6 = vt5Var.f;
             tL_inputFileLocation.volume_id = tL_fileLocationToBeDeprecated6.volume_id;
             tL_inputFileLocation.local_id = tL_fileLocationToBeDeprecated6.local_id;
-            tL_inputFileLocation.secret = tt5Var.e;
-            byte[] bArr2 = tt5Var.b;
+            tL_inputFileLocation.secret = vt5Var.e;
+            byte[] bArr2 = vt5Var.b;
             tL_inputFileLocation.file_reference = bArr2;
             if (bArr2 == null) {
                 tL_inputFileLocation.file_reference = new byte[0];
             }
             this.o0 = true;
         }
-        byte b = tt5Var.p;
+        byte b = vt5Var.p;
         this.a1 = (b == 1 || b == 3) ? true : z;
-        int i = tt5Var.a;
+        int i = vt5Var.a;
         this.T = i;
         this.U = i;
         this.b1 = 16777216;

@@ -1,34 +1,16 @@
 package defpackage;
-public enum b5c extends c7c {
+public enum b5c extends e7c {
     public b5c() {
-        super("ScriptDataEscapedDash", 22);
+        super("ScriptDataEscapeStartDash", 20);
     }
 
     @Override
-    public final void c(m4c m4cVar, ul1 ul1Var) {
-        if (ul1Var.j()) {
-            m4cVar.l(this);
-            m4cVar.c = c7c.a;
+    public final void c(o4c o4cVar, ul1 ul1Var) {
+        if (ul1Var.m('-')) {
+            o4cVar.f('-');
+            o4cVar.a(e7c.N);
             return;
         }
-        char d = ul1Var.d();
-        a5c a5cVar = c7c.L;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != '<') {
-                    m4cVar.f(d);
-                    m4cVar.c = a5cVar;
-                    return;
-                }
-                m4cVar.c = c7c.O;
-                return;
-            }
-            m4cVar.f(d);
-            m4cVar.c = c7c.N;
-            return;
-        }
-        m4cVar.m(this);
-        m4cVar.f((char) 65533);
-        m4cVar.c = a5cVar;
+        o4cVar.c = e7c.f;
     }
 }

@@ -1,75 +1,124 @@
 package defpackage;
 
-import android.os.Build;
-public final class up6 implements Runnable {
+import java.io.DataInputStream;
+import java.io.EOFException;
+public abstract class up6 {
     public final byte a;
-    public final zp6 b;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
 
-    public up6(zp6 zp6Var, byte b) {
-        this.a = b;
-        this.b = zp6Var;
+    public up6(u61 u61Var, up6 up6Var, String str) {
+        this.a = (byte) 0;
+        this.b = u61Var;
+        this.c = up6Var;
+        this.d = str;
+        this.e = new DataInputStream(u61Var);
     }
 
-    @Override
-    public final void run() {
-        n55 n55Var;
-        q55[] q55VarArr;
-        byte b = this.a;
-        zp6 zp6Var = this.b;
-        switch (b) {
-            case 0:
-                if (Build.VERSION.SDK_INT >= 31 && (n55Var = zp6Var.X) != null) {
-                    n55Var.c.d = 0L;
-                    zp6Var.Y.c.d = 0L;
-                    zp6Var.e0();
-                    return;
-                }
-                return;
-            case 1:
-                bm.E2(zp6Var.U);
-                return;
-            case 2:
-                zp6Var.q0();
-                return;
-            case 3:
-                wa1.l0(zp6Var);
-                return;
-            case 4:
-                zp6Var.r0();
-                return;
-            case 5:
-                new fs7(zp6Var, zp6Var.getParentActivity()).show();
-                return;
-            case 6:
-                zp6Var.presentFragment(new wa1(zu2.j("needFinishFragment", false)));
-                return;
-            case 7:
-                zp6Var.i0();
-                return;
-            case 8:
-                zp6Var.j0(false);
-                return;
-            default:
-                if (zp6Var.getParentActivity() != null && (q55VarArr = zp6Var.O) != null) {
-                    q55 q55Var = q55VarArr[5];
-                    float width = ((q55Var.getWidth() / 2.0f) + (zp6Var.b.getWidth() - ((q55Var.getX() + zp6Var.J.getX()) + q55Var.getWidth()))) / bm.p;
-                    vm5 vm5Var = new vm5(zp6Var.getParentActivity(), 3);
-                    zp6Var.U = vm5Var;
-                    vm5Var.setTranslationY(bm.M(4.0f) + (-zp6Var.P));
-                    zp6Var.U.setPadding(bm.M(7.33f), 0, bm.M(7.33f), 0);
-                    zp6Var.U.q(false);
-                    zp6Var.U.j(true);
-                    zp6Var.U.u(ii6.M0(2131743857, null));
-                    zp6Var.U.o(1.0f, (-width) + 7.33f);
-                    zp6Var.b.addView(zp6Var.U, j3f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 72.0f));
-                    vm5 vm5Var2 = zp6Var.U;
-                    vm5Var2.r0 = new up6(zp6Var, (byte) 1);
-                    vm5Var2.d = 8000L;
-                    vm5Var2.w();
-                    xm5.r.b();
-                    return;
-                }
-                return;
+    public void a(n1e n1eVar) {
+        n1eVar.v(this);
+    }
+
+    public final void b(up6 up6Var) {
+        up6Var.g();
+        up6Var.e(this);
+        up6 up6Var2 = (up6) this.d;
+        if (up6Var2 != null) {
+            up6Var2.f = up6Var;
+            up6Var.e = up6Var2;
+            this.d = up6Var;
+            return;
         }
+        this.c = up6Var;
+        this.d = up6Var;
+    }
+
+    public final tp6 c() {
+        rb9 rb9Var;
+        u61 u61Var = (u61) this.b;
+        DataInputStream dataInputStream = (DataInputStream) this.e;
+        tp6 tp6Var = (tp6) this.f;
+        if (tp6Var != null) {
+            while (tp6Var.i() > 0) {
+                if (((rb9) ((u61) tp6Var.b)).skip(tp6Var.i()) == 0) {
+                    throw new EOFException("Cannot skip atom");
+                }
+            }
+        }
+        int readInt = dataInputStream.readInt();
+        byte[] bArr = new byte[4];
+        dataInputStream.readFully(bArr);
+        String str = new String(bArr, "ISO8859_1");
+        if (readInt == 1) {
+            rb9Var = new rb9(u61Var, 16L, dataInputStream.readLong() - 16);
+        } else {
+            rb9Var = new rb9(u61Var, 8L, readInt - 8);
+        }
+        tp6 tp6Var2 = new tp6(rb9Var, this, str, (byte) 0);
+        this.f = tp6Var2;
+        return tp6Var2;
+    }
+
+    public final tp6 d(String str) {
+        tp6 c = c();
+        String str2 = (String) c.d;
+        if (str2.matches(str)) {
+            return c;
+        }
+        wu3.d(jo4.q("atom type mismatch, expected ", str, ", got ", str2));
+        return null;
+    }
+
+    public void e(up6 up6Var) {
+        this.b = up6Var;
+    }
+
+    public String f() {
+        return "";
+    }
+
+    public final void g() {
+        up6 up6Var = (up6) this.e;
+        if (up6Var != null) {
+            up6Var.f = (up6) this.f;
+        } else {
+            up6 up6Var2 = (up6) this.b;
+            if (up6Var2 != null) {
+                up6Var2.c = (up6) this.f;
+            }
+        }
+        up6 up6Var3 = (up6) this.f;
+        if (up6Var3 != null) {
+            up6Var3.e = up6Var;
+        } else {
+            up6 up6Var4 = (up6) this.b;
+            if (up6Var4 != null) {
+                up6Var4.d = up6Var;
+            }
+        }
+        this.b = null;
+        this.f = null;
+        this.e = null;
+    }
+
+    public String toString() {
+        switch (this.a) {
+            case 1:
+                return getClass().getSimpleName() + "{" + f() + "}";
+            default:
+                return super.toString();
+        }
+    }
+
+    public up6() {
+        this.a = (byte) 1;
+        this.b = null;
+        this.c = null;
+        this.d = null;
+        this.e = null;
+        this.f = null;
     }
 }

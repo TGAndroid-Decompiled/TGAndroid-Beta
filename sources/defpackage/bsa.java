@@ -1,34 +1,39 @@
 package defpackage;
 
 import android.content.Context;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public final class bsa extends ki3 {
-    public final csa a5;
+public final class bsa extends yd2 {
+    public final byte je = 1;
 
-    public bsa(csa csaVar, Context context, int i, ayb aybVar) {
-        super(null, context, true, i, aybVar);
-        this.a5 = csaVar;
+    public bsa(Context context, int i) {
+        super(context, i);
     }
 
     @Override
-    public final boolean X() {
-        return false;
-    }
-
-    @Override
-    public final boolean getIsPinned() {
-        csa csaVar = this.a5;
-        ArrayList arrayList = csaVar.f;
-        upa upaVar = csaVar.s;
-        if (upaVar != null && upaVar.getAdapter() == csaVar) {
-            csaVar.s.getClass();
-            int T = RecyclerView.T(this);
-            if (T >= 0 && T < arrayList.size()) {
-                return ((k2a) arrayList.get(T)).b;
-            }
-            return false;
+    public final int getParentWidth() {
+        int i;
+        int M;
+        switch (this.je) {
+            case 1:
+                if (getMeasuredWidth() != 0) {
+                    i = getMeasuredWidth();
+                    M = bm.M(24.0f);
+                } else {
+                    i = bm.q.x;
+                    M = bm.M(24.0f);
+                }
+                return i - M;
+            default:
+                return super.getParentWidth();
         }
+    }
+
+    @Override
+    public final boolean isPressed() {
+        byte b = this.je;
         return false;
+    }
+
+    public bsa(Context context, int i, boolean z, y37 y37Var, cyb cybVar) {
+        super(context, i, z, y37Var, cybVar);
     }
 }

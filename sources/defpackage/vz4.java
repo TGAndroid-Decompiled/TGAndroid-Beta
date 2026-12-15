@@ -1,9 +1,8 @@
 package defpackage;
-public final class vz4 extends pz4 {
-    public static final int b = 0;
-    public static final int c = 0;
+public final class vz4 extends d53 {
+    public final String e;
 
-    public vz4(defpackage.i1 r2, java.lang.String r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vz4.<init>(i1, java.lang.String):void");
+    public vz4(java.lang.String r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vz4.<init>(java.lang.String):void");
     }
 }

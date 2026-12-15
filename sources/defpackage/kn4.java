@@ -13,7 +13,7 @@ public final class kn4 {
         if (this != obj) {
             if (obj instanceof kn4) {
                 kn4 kn4Var = (kn4) obj;
-                if (!this.a.equals(kn4Var.a) || !ey5.a(this.b, kn4Var.b)) {
+                if (!this.a.equals(kn4Var.a) || !gy5.a(this.b, kn4Var.b)) {
                     return false;
                 }
                 return true;

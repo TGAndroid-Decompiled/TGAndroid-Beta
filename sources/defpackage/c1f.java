@@ -1,17 +1,40 @@
 package defpackage;
-public final class c1f implements gz7 {
-    public static final c1f a = new Object();
-
-    static {
-        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)));
+public abstract class c1f {
+    public static void a(yub yubVar, yub yubVar2, int i) {
+        if (yubVar != null && yubVar2 != null && yubVar != yubVar2) {
+            StringBuilder sb = new StringBuilder(i);
+            sb.append(yubVar.g);
+            up6 up6Var = (up6) yubVar2.f;
+            for (up6 up6Var2 = (up6) yubVar.f; up6Var2 != up6Var; up6Var2 = (up6) up6Var2.f) {
+                sb.append(((yub) up6Var2).g);
+                up6Var2.g();
+            }
+            yubVar.g = sb.toString();
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+    public static void b(up6 up6Var, up6 up6Var2) {
+        yub yubVar = null;
+        yub yubVar2 = null;
+        int i = 0;
+        while (up6Var != null) {
+            if (up6Var instanceof yub) {
+                yubVar2 = (yub) up6Var;
+                if (yubVar == null) {
+                    yubVar = yubVar2;
+                }
+                i = yubVar2.g.length() + i;
+            } else {
+                a(yubVar, yubVar2, i);
+                yubVar = null;
+                yubVar2 = null;
+                i = 0;
+            }
+            if (up6Var == up6Var2) {
+                break;
+            }
+            up6Var = (up6) up6Var.f;
         }
-        throw new ClassCastException();
+        a(yubVar, yubVar2, i);
     }
 }

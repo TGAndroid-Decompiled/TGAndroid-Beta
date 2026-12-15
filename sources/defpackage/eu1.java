@@ -3,7 +3,7 @@ package defpackage;
 import android.app.Activity;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
-public final class eu1 extends t35 {
+public final class eu1 extends v35 {
     public final gw1 i1;
 
     public eu1(gw1 gw1Var, Activity activity, e eVar) {

@@ -1,73 +1,71 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class p1c extends w16 {
-    public static final long h = cy.a.objectFieldOffset(p1c.class.getDeclaredField("_state$volatile"));
-    private volatile int _state$volatile;
-    public final Thread e = Thread.currentThread();
-    public es3 f;
+import java.util.Arrays;
+public abstract class p1c {
+    public static final long b = cy.a.objectFieldOffset(p1c.class.getDeclaredField("_size$volatile"));
+    private volatile int _size$volatile;
+    public b84[] a;
 
-    public static void n(int i) {
-        throw new IllegalStateException(("Illegal state " + i).toString());
+    public final void a(b84 b84Var) {
+        b84Var.d((c84) this);
+        b84[] b84VarArr = this.a;
+        if (b84VarArr == null) {
+            b84VarArr = new b84[4];
+            this.a = b84VarArr;
+        } else if (b() >= b84VarArr.length) {
+            b84VarArr = (b84[]) Arrays.copyOf(b84VarArr, b() << 1);
+            this.a = b84VarArr;
+        }
+        int b2 = b();
+        cy.a.putIntVolatile(this, b, b2 + 1);
+        b84VarArr[b2] = b84Var;
+        b84Var.b = b2;
+        e(b2);
     }
 
-    @Override
-    public final boolean k() {
-        return true;
+    public final int b() {
+        return cy.a.getIntVolatile(this, b);
     }
 
-    @Override
-    public final void l(Throwable th) {
-        while (true) {
-            Unsafe unsafe = cy.a;
-            long j = h;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile != 1 && intVolatile != 2 && intVolatile != 3) {
-                    n(intVolatile);
-                    throw null;
-                }
-                return;
+    public final void c(b84 b84Var) {
+        synchronized (this) {
+            if (b84Var.b() != null) {
+                d(b84Var.b);
             }
-            p1c p1cVar = this;
-            if (unsafe.compareAndSwapInt(p1cVar, h, intVolatile, 2)) {
-                p1cVar.e.interrupt();
-                unsafe.putIntVolatile(p1cVar, j, 3);
-                return;
-            }
-            this = p1cVar;
         }
     }
 
-    public final void m() {
-        p1c p1cVar;
-        while (true) {
-            Unsafe unsafe = cy.a;
-            long j = h;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile != 2) {
-                    if (intVolatile == 3) {
-                        Thread.interrupted();
-                        return;
-                    } else {
-                        n(intVolatile);
-                        throw null;
-                    }
-                }
-                p1cVar = this;
-            } else {
-                p1cVar = this;
-                if (unsafe.compareAndSwapInt(p1cVar, j, intVolatile, 1)) {
-                    es3 es3Var = p1cVar.f;
-                    if (es3Var != null) {
-                        es3Var.dispose();
-                        return;
-                    }
-                    return;
-                }
+    public final defpackage.b84 d(int r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p1c.d(int):b84");
+    }
+
+    public final void e(int i) {
+        while (i > 0) {
+            b84[] b84VarArr = this.a;
+            b84VarArr.getClass();
+            int i2 = (i - 1) / 2;
+            b84 b84Var = b84VarArr[i2];
+            b84Var.getClass();
+            b84 b84Var2 = b84VarArr[i];
+            b84Var2.getClass();
+            if (b84Var.compareTo(b84Var2) <= 0) {
+                return;
             }
-            this = p1cVar;
+            f(i, i2);
+            i = i2;
         }
+    }
+
+    public final void f(int i, int i2) {
+        b84[] b84VarArr = this.a;
+        b84VarArr.getClass();
+        b84 b84Var = b84VarArr[i2];
+        b84Var.getClass();
+        b84 b84Var2 = b84VarArr[i];
+        b84Var2.getClass();
+        b84VarArr[i] = b84Var;
+        b84VarArr[i2] = b84Var2;
+        b84Var.b = i;
+        b84Var2.b = i2;
     }
 }

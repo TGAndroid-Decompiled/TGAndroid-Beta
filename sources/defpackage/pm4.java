@@ -21,27 +21,27 @@ public final class pm4 {
     public static final Pattern d = Pattern.compile("[0-9]+s");
     public static final Charset e = Charset.forName("UTF-8");
     public final Context a;
-    public final b69 b;
+    public final d69 b;
     public final gf1 c;
 
-    public pm4(Context context, b69 b69Var) {
+    public pm4(Context context, d69 d69Var) {
         this.a = context;
-        this.b = b69Var;
+        this.b = d69Var;
         ?? obj = new Object();
-        wle wleVar = wle.E;
-        wle wleVar2 = wleVar;
-        if (wleVar == null) {
-            Pattern pattern = dnc.b;
+        yle yleVar = yle.E;
+        yle yleVar2 = yleVar;
+        if (yleVar == null) {
+            Pattern pattern = gnc.b;
             ?? obj2 = new Object();
-            wle.E = obj2;
-            wleVar2 = obj2;
+            yle.E = obj2;
+            yleVar2 = obj2;
         }
-        dnc dncVar = dnc.c;
-        if (dncVar == null) {
-            dncVar = new dnc(wleVar2);
-            dnc.c = dncVar;
+        gnc gncVar = gnc.c;
+        if (gncVar == null) {
+            gncVar = new gnc(yleVar2);
+            gnc.c = gncVar;
         }
-        obj.c = dncVar;
+        obj.c = gncVar;
         this.c = obj;
     }
 
@@ -95,7 +95,7 @@ public final class pm4 {
     }
 
     public static long d(String str) {
-        l7f.a("Invalid Expiration Timestamp.", d.matcher(str).matches());
+        n7f.a("Invalid Expiration Timestamp.", d.matcher(str).matches());
         if (str != null && str.length() != 0) {
             return Long.parseLong(str.substring(0, str.length() - 1));
         }
@@ -138,7 +138,7 @@ public final class pm4 {
                     bc0Var = new bc0(str, j, 0);
                     jsonReader.endObject();
                 } else {
-                    trb.b("Missing required properties: tokenExpirationTimestamp");
+                    vrb.b("Missing required properties: tokenExpirationTimestamp");
                     return null;
                 }
             } else {
@@ -175,7 +175,7 @@ public final class pm4 {
         if (b == 1) {
             return new bc0(str, j, 1);
         }
-        trb.b("Missing required properties: tokenExpirationTimestamp");
+        vrb.b("Missing required properties: tokenExpirationTimestamp");
         return null;
     }
 
@@ -188,7 +188,7 @@ public final class pm4 {
             jSONObject.put("sdkVersion", "a:19.1.2");
             i(httpURLConnection, jSONObject.toString().getBytes("UTF-8"));
         } catch (JSONException e2) {
-            kja.l(e2);
+            mja.l(e2);
         }
     }
 
@@ -200,7 +200,7 @@ public final class pm4 {
             jSONObject2.put("installation", jSONObject);
             i(httpURLConnection, jSONObject2.toString().getBytes("UTF-8"));
         } catch (JSONException e2) {
-            kja.l(e2);
+            mja.l(e2);
         }
     }
 

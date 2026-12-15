@@ -1,5 +1,5 @@
 package defpackage;
-public final class i43 extends tw4 implements hw4 {
+public final class i43 extends vw4 implements jw4 {
     public final byte a;
 
     public i43(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {

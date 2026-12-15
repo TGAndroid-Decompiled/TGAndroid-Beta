@@ -10,7 +10,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_chatlists;
-public final class ji4 extends dg9 {
+public final class ji4 extends fg9 {
     public final ki4 c;
 
     public ji4(ki4 ki4Var) {
@@ -18,8 +18,8 @@ public final class ji4 extends dg9 {
     }
 
     @Override
-    public final boolean D(fh9 fh9Var) {
-        if (fh9Var.f == 4) {
+    public final boolean D(hh9 hh9Var) {
+        if (hh9Var.f == 4) {
             return true;
         }
         return false;
@@ -52,7 +52,7 @@ public final class ji4 extends dg9 {
     }
 
     @Override
-    public final void t(fh9 fh9Var, int i) {
+    public final void t(hh9 hh9Var, int i) {
         String str;
         String str2;
         TLRPC.Chat chat;
@@ -61,24 +61,24 @@ public final class ji4 extends dg9 {
         ki4 ki4Var = this.c;
         ArrayList arrayList = ki4Var.f;
         TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite = ki4Var.d;
-        int i2 = fh9Var.f;
-        View view = fh9Var.a;
+        int i2 = hh9Var.f;
+        View view = hh9Var.a;
         if (i2 == 0) {
             ki4Var.Q = (yh4) view;
             ki4Var.m0();
         } else if (i2 == 2) {
-            ovb ovbVar = (ovb) view;
+            qvb qvbVar = (qvb) view;
             if (i == ki4Var.O) {
-                ovbVar.setFixedSize(0);
+                qvbVar.setFixedSize(0);
                 if (tL_exportedChatlistInvite != null && !arrayList.isEmpty()) {
-                    ovbVar.setText(ii6.M0(2131750706, null));
+                    qvbVar.setText(ki6.M0(2131750706, null));
                     return;
                 } else {
-                    ovbVar.setText(ii6.M0(2131750705, null));
+                    qvbVar.setText(ki6.M0(2131750705, null));
                     return;
                 }
             }
-            ovbVar.setFixedSize(12);
+            qvbVar.setFixedSize(12);
         } else {
             int i3 = 1;
             if (i2 == 3) {
@@ -89,7 +89,7 @@ public final class ji4 extends dg9 {
                     str3 = tL_exportedChatlistInvite.url;
                 }
                 TextView textView = ci4Var.n;
-                wva wvaVar = ci4Var.c;
+                yva yvaVar = ci4Var.c;
                 ImageView imageView = ci4Var.d;
                 ac acVar = ci4Var.f;
                 ac acVar2 = ci4Var.h;
@@ -102,7 +102,7 @@ public final class ji4 extends dg9 {
                         str3 = str3.substring(8);
                     }
                 }
-                wvaVar.l(str3, false);
+                yvaVar.l(str3, false);
                 float f2 = ci4Var.w;
                 if (str3 == null) {
                     i3 = 0;
@@ -126,7 +126,7 @@ public final class ji4 extends dg9 {
                     acVar2.setAlpha(ci4Var.w);
                     imageView.setAlpha(ci4Var.w);
                     ci4Var.n.setAlpha(1.0f - ci4Var.w);
-                    wvaVar.setAlpha(ci4Var.w);
+                    yvaVar.setAlpha(ci4Var.w);
                     ci4Var.b.setAlpha(1.0f - ci4Var.w);
                     if (str3 == null) {
                         textView.setVisibility(0);
@@ -141,13 +141,13 @@ public final class ji4 extends dg9 {
                     acVar2.setVisibility(0);
                 }
             } else if (i2 == 4) {
-                kj5 kj5Var = (kj5) view;
+                mj5 mj5Var = (mj5) view;
                 Long l = (Long) ki4Var.h.get(i - ki4Var.M);
                 long longValue = l.longValue();
                 if (longValue >= 0) {
                     TLRPC.User X1 = ki4Var.getMessagesController().X1(l);
                     if (X1 != null) {
-                        str = tlc.r(X1);
+                        str = wlc.r(X1);
                     } else {
                         str = null;
                     }
@@ -161,17 +161,17 @@ public final class ji4 extends dg9 {
                             boolean V = bf2.V(M0);
                             int i4 = M0.participants_count;
                             if (V) {
-                                str2 = ii6.H(',', "Subscribers", i4);
+                                str2 = ki6.H(',', "Subscribers", i4);
                                 chat = M0;
                             } else {
-                                str2 = ii6.H(',', "Members", i4);
+                                str2 = ki6.H(',', "Members", i4);
                                 chat = M0;
                             }
                         } else if (bf2.V(M0)) {
-                            str2 = ii6.N0("ChannelPublic");
+                            str2 = ki6.N0("ChannelPublic");
                             chat = M0;
                         } else {
-                            str2 = ii6.N0("MegaPublic");
+                            str2 = ki6.N0("MegaPublic");
                             chat = M0;
                         }
                     } else {
@@ -181,34 +181,34 @@ public final class ji4 extends dg9 {
                     }
                 }
                 if (arrayList.contains(l)) {
-                    kj5Var.setForbiddenCheck(false);
-                    kj5Var.c(ki4Var.e.contains(l), false);
+                    mj5Var.setForbiddenCheck(false);
+                    mj5Var.c(ki4Var.e.contains(l), false);
                 } else {
-                    kj5Var.setForbiddenCheck(true);
-                    kj5Var.c(false, false);
+                    mj5Var.setForbiddenCheck(true);
+                    mj5Var.c(false, false);
                     if (chat instanceof TLRPC.User) {
                         if (((TLRPC.User) chat).bot) {
-                            str2 = ii6.M0(2131750730, null);
+                            str2 = ki6.M0(2131750730, null);
                         } else {
-                            str2 = ii6.M0(2131750698, null);
+                            str2 = ki6.M0(2131750698, null);
                         }
                     } else if (chat instanceof TLRPC.Chat) {
                         if (bf2.V(chat)) {
-                            str2 = ii6.M0(2131750728, null);
+                            str2 = ki6.M0(2131750728, null);
                         } else {
-                            str2 = ii6.M0(2131750717, null);
+                            str2 = ki6.M0(2131750717, null);
                         }
                     }
                 }
-                kj5Var.setTag(l);
-                kj5Var.d(chat, str, str2);
+                mj5Var.setTag(l);
+                mj5Var.d(chat, str, str2);
             } else if (i2 == 5) {
                 kr4 kr4Var = (kr4) view;
                 if (kr4Var == ki4Var.P) {
                     ki4Var.P = null;
                 }
                 if (i == ki4Var.J) {
-                    kr4Var.b(ii6.M0(2131748870, null), false);
+                    kr4Var.b(ki6.M0(2131748870, null), false);
                     kr4Var.a("", null);
                     return;
                 }
@@ -217,14 +217,14 @@ public final class ji4 extends dg9 {
                     ki4Var.l0(false);
                     return;
                 }
-                kr4Var.b(ii6.M0(2131750712, null), false);
+                kr4Var.b(ki6.M0(2131750712, null), false);
                 kr4Var.a("", null);
             }
         }
     }
 
     @Override
-    public final fh9 x(ViewGroup viewGroup, int i) {
+    public final hh9 x(ViewGroup viewGroup, int i) {
         View view;
         ki4 ki4Var = this.c;
         View view2 = null;
@@ -236,35 +236,35 @@ public final class ji4 extends dg9 {
             imageView.setScaleType(ImageView.ScaleType.CENTER);
             imageView.d();
             imageView.setImportantForAccessibility(2);
-            frameLayout.addView(imageView, j3f.d(90, 90.0f, 49, 0.0f, 14.0f, 0.0f, 0.0f));
-            lza lzaVar = new lza(parentActivity);
-            frameLayout.a = lzaVar;
-            gzb.X(lzaVar, eyb.v6, null);
-            lzaVar.setTextSize(1, 14.0f);
-            lzaVar.setGravity(17);
-            lzaVar.setLines(2);
-            frameLayout.addView(lzaVar, j3f.d(-1, -2.0f, 49, 40.0f, 121.0f, 40.0f, 24.0f));
+            frameLayout.addView(imageView, l3f.d(90, 90.0f, 49, 0.0f, 14.0f, 0.0f, 0.0f));
+            nza nzaVar = new nza(parentActivity);
+            frameLayout.a = nzaVar;
+            izb.X(nzaVar, gyb.v6, null);
+            nzaVar.setTextSize(1, 14.0f);
+            nzaVar.setGravity(17);
+            nzaVar.setLines(2);
+            frameLayout.addView(nzaVar, l3f.d(-1, -2.0f, 49, 40.0f, 121.0f, 40.0f, 24.0f));
             view = frameLayout;
         } else {
             if (i == 2) {
-                view2 = new ovb(ki4Var.getParentActivity());
+                view2 = new qvb(ki4Var.getParentActivity());
             } else if (i == 3) {
                 View ii4Var = new ii4(this, ki4Var.getParentActivity(), ki4Var);
-                ii4Var.setLayoutParams(new rg9(-1, -2));
-                gzb.h(eyb.X5, null, ii4Var);
+                ii4Var.setLayoutParams(new tg9(-1, -2));
+                izb.h(gyb.X5, null, ii4Var);
                 view2 = ii4Var;
             } else if (i == 4) {
-                View kj5Var = new kj5(ki4Var.getParentActivity(), 1, 0, false);
-                gzb.h(eyb.X5, null, kj5Var);
-                view = kj5Var;
+                View mj5Var = new mj5(ki4Var.getParentActivity(), 1, 0, false);
+                izb.h(gyb.X5, null, mj5Var);
+                view = mj5Var;
             } else if (i == 5) {
                 View kr4Var = new kr4(ki4Var.getParentActivity());
-                gzb.h(eyb.X5, null, kr4Var);
+                izb.h(gyb.X5, null, kr4Var);
                 view = kr4Var;
             }
-            return new fh9(view2);
+            return new hh9(view2);
         }
         view2 = view;
-        return new fh9(view2);
+        return new hh9(view2);
     }
 }

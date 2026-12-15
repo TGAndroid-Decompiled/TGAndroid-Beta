@@ -1,33 +1,19 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.TextView;
-public final class w2b extends TextView {
-    public final float a;
+import org.telegram.tgnet.RequestDelegate;
+public final class w2b implements RequestDelegate {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public w2b(Context context, float f) {
-        super(context);
-        this.a = f;
+    public w2b(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        float measureText;
-        float f;
-        if (View.MeasureSpec.getMode(i) != 0) {
-            int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
-            TextPaint textPaint = new TextPaint(getPaint());
-            float f2 = this.a;
-            textPaint.setTextSize(f2);
-            if (textPaint.measureText("0000 0000 0000 0000") > size && size > 0) {
-                f2 = (float) Math.floor((f2 * f) / measureText);
-            }
-            if (getTextSize() != f2) {
-                setTextSize(0, f2);
-            }
-        }
-        super.onMeasure(i, i2);
+    public final void run(org.telegram.tgnet.TLObject r14, org.telegram.tgnet.TLRPC.TL_error r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w2b.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 }

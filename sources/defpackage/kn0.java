@@ -30,11 +30,11 @@ public final class kn0 implements Runnable {
                 }
                 return;
             case 1:
-                rga.B(i).q0(pga.b("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                tga.B(i).q0(rga.b("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
                 return;
             case 2:
                 try {
-                    SQLitePreparedStatement executeFast = am7.a0(i).b.executeFast("REPLACE INTO search_recent VALUES(?, ?)");
+                    SQLitePreparedStatement executeFast = cm7.a0(i).b.executeFast("REPLACE INTO search_recent VALUES(?, ?)");
                     executeFast.requery();
                     executeFast.bindLong(1, j);
                     executeFast.bindInteger(2, (int) (System.currentTimeMillis() / 1000));
@@ -53,15 +53,15 @@ public final class kn0 implements Runnable {
                         return;
                     }
                     long j2 = -j;
-                    if (bf2.V(mj7.s1(i).M0(Long.valueOf(j2)))) {
-                        S2.presentFragment(new ds8(j2));
+                    if (bf2.V(oj7.s1(i).M0(Long.valueOf(j2)))) {
+                        S2.presentFragment(new fs8(j2));
                         return;
                     }
                     Bundle bundle = new Bundle();
                     bundle.putLong("chat_id", j2);
                     bundle.putInt("type", 3);
                     ji2 ji2Var = new ji2(bundle);
-                    ji2Var.C0(mj7.s1(i).N0(j2));
+                    ji2Var.C0(oj7.s1(i).N0(j2));
                     S2.presentFragment(ji2Var);
                     return;
                 }

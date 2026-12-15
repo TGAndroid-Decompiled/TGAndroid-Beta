@@ -14,7 +14,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
 import java.util.HashSet;
-public final class mr4 extends FrameLayout implements xxb {
+public final class mr4 extends FrameLayout implements zxb {
     public final boolean a;
     public final CharSequence b;
     public final lr4 c;
@@ -29,8 +29,8 @@ public final class mr4 extends FrameLayout implements xxb {
         int i2;
         this.f = nr4Var;
         this.a = z;
-        String M0 = ii6.M0(2131750605, null);
-        String M02 = ii6.M0(2131750604, null);
+        String M0 = ki6.M0(2131750605, null);
+        String M02 = ki6.M0(2131750604, null);
         if (charSequence == null) {
             spannableStringBuilder = "";
         } else {
@@ -52,44 +52,44 @@ public final class mr4 extends FrameLayout implements xxb {
         view.x = paint3;
         view.y = new Matrix();
         view.E = new Matrix();
-        int i3 = eyb.ni;
-        textPaint.setColor(eyb.p1(0.8f, eyb.v0(null, i3, false)));
-        qs9.o(textPaint, bm.M(15.33f));
-        int i4 = eyb.i6;
-        textPaint2.setColor(eyb.v0(null, i4, false));
-        qs9.o(textPaint2, bm.M(17.0f));
-        paint.setColor(eyb.v0(null, eyb.Ci, false));
+        int i3 = gyb.ni;
+        textPaint.setColor(gyb.p1(0.8f, gyb.v0(null, i3, false)));
+        ss9.o(textPaint, bm.M(15.33f));
+        int i4 = gyb.i6;
+        textPaint2.setColor(gyb.v0(null, i4, false));
+        ss9.o(textPaint2, bm.M(17.0f));
+        paint.setColor(gyb.v0(null, gyb.Ci, false));
         io ioVar = new io(false, true, true);
         view.F = ioVar;
         ioVar.n(0.3f, 250L, f73.h);
         ioVar.setCallback(view);
         ioVar.w(bm.M(11.66f));
-        ioVar.u(eyb.v0(null, eyb.X5, false));
+        ioVar.u(gyb.v0(null, gyb.X5, false));
         ioVar.x(bm.o());
         ioVar.b = 1;
-        int p1 = eyb.p1(0.8f, eyb.v0(null, i3, false));
-        int v0 = eyb.v0(null, i4, false);
-        vub vubVar = new vub(lr4.a(M0), 15.33f, bm.o());
-        vubVar.q(view);
-        vubVar.a.setColor(p1);
-        view.f = vubVar;
+        int p1 = gyb.p1(0.8f, gyb.v0(null, i3, false));
+        int v0 = gyb.v0(null, i4, false);
+        xub xubVar = new xub(lr4.a(M0), 15.33f, bm.o());
+        xubVar.q(view);
+        xubVar.a.setColor(p1);
+        view.f = xubVar;
         CharSequence a = lr4.a(spannableStringBuilder);
-        vub vubVar2 = new vub(a, 15.33f, bm.o());
-        vubVar2.q(view);
-        TextPaint textPaint3 = vubVar2.a;
+        xub xubVar2 = new xub(a, 15.33f, bm.o());
+        xubVar2.q(view);
+        TextPaint textPaint3 = xubVar2.a;
         textPaint3.setColor(v0);
-        view.h = vubVar2;
-        vubVar2.p(bb7.E5(ry3.m(a, textPaint3.getFontMetricsInt(), false, null, 0), arrayList, textPaint3.getFontMetricsInt(), false));
+        view.h = xubVar2;
+        xubVar2.p(db7.E5(ry3.m(a, textPaint3.getFontMetricsInt(), false, null, 0), arrayList, textPaint3.getFontMetricsInt(), false));
         if (z2) {
             i = 26;
         } else {
             i = 0;
         }
-        vubVar2.n(i);
-        vub vubVar3 = new vub(lr4.a(M02), 15.33f, bm.o());
-        vubVar3.q(view);
-        vubVar3.a.setColor(p1);
-        view.n = vubVar3;
+        xubVar2.n(i);
+        xub xubVar3 = new xub(lr4.a(M02), 15.33f, bm.o());
+        xubVar3.q(view);
+        xubVar3.a.setColor(p1);
+        view.n = xubVar3;
         float M = bm.M(3.0f);
         fArr[3] = M;
         fArr[2] = M;
@@ -111,18 +111,18 @@ public final class mr4 extends FrameLayout implements xxb {
         paint3.setShader(linearGradient2);
         paint3.setXfermode(new PorterDuffXfermode(mode));
         this.c = view;
-        addView((View) view, j3f.d(-1, 44.0f, 55, 0.0f, 17.33f, 0.0f, 0.0f));
+        addView((View) view, l3f.d(-1, 44.0f, 55, 0.0f, 17.33f, 0.0f, 0.0f));
         an anVar = new an(context);
         this.d = anVar;
-        int i5 = eyb.A6;
-        gzb.X(anVar, i5, null);
+        int i5 = gyb.A6;
+        izb.X(anVar, i5, null);
         anVar.setTextSize(1, 20.0f);
         anVar.setTypeface(bm.o());
         anVar.setGravity(17);
         anVar.setLineSpacing(bm.M(-1.0f), 1.0f);
         CharSequence n = ry3.n(new SpannableStringBuilder(charSequence), anVar.getPaint().getFontMetricsInt(), false, null, 0, 0.8f, 0);
         this.b = n;
-        this.b = bb7.F5(n, arrayList, anVar.getPaint().getFontMetricsInt(), false, 0.8f, 0);
+        this.b = db7.F5(n, arrayList, anVar.getPaint().getFontMetricsInt(), false, 0.8f, 0);
         anVar.setText(nr4Var.E0());
         if (z2) {
             i2 = 26;
@@ -130,16 +130,16 @@ public final class mr4 extends FrameLayout implements xxb {
             i2 = 0;
         }
         anVar.setCacheType(i2);
-        anVar.setEmojiColor(eyb.u0(eyb.xi, nr4Var.H0));
-        addView(anVar, j3f.d(-1, -2.0f, 48, 32.0f, 78.3f, 32.0f, 0.0f));
+        anVar.setEmojiColor(gyb.u0(gyb.xi, nr4Var.H0));
+        addView(anVar, l3f.d(-1, -2.0f, 48, 32.0f, 78.3f, 32.0f, 0.0f));
         an anVar2 = new an(context);
         this.e = anVar2;
-        gzb.X(anVar2, i5, null);
+        izb.X(anVar2, i5, null);
         anVar2.setTextSize(1, 14.0f);
         anVar2.setLines(2);
         anVar2.setGravity(17);
         anVar2.setLineSpacing(0.0f, 1.15f);
-        addView(anVar2, j3f.d(-1, -2.0f, 48, 32.0f, 113.0f, 32.0f, 0.0f));
+        addView(anVar2, l3f.d(-1, -2.0f, 48, 32.0f, 113.0f, 32.0f, 0.0f));
         a();
     }
 
@@ -153,7 +153,7 @@ public final class mr4 extends FrameLayout implements xxb {
         CharSequence charSequence = this.b;
         an anVar = this.e;
         if (z) {
-            anVar.setText(bm.U2(ii6.V(null, null, 2131750591, charSequence)));
+            anVar.setText(bm.U2(ki6.V(null, null, 2131750591, charSequence)));
         } else if (this.a) {
             if (arrayList != null) {
                 i = arrayList.size();
@@ -163,7 +163,7 @@ public final class mr4 extends FrameLayout implements xxb {
             lr4 lr4Var = this.c;
             io ioVar = lr4Var.F;
             if (i > 0) {
-                str = qs9.j(i, "+");
+                str = ss9.j(i, "+");
             } else {
                 str = "";
             }
@@ -175,14 +175,14 @@ public final class mr4 extends FrameLayout implements xxb {
                 } else {
                     i2 = 0;
                 }
-                anVar.setText(bm.U2(ii6.F("FolderLinkSubtitleChats", i2, charSequence)));
+                anVar.setText(bm.U2(ki6.F("FolderLinkSubtitleChats", i2, charSequence)));
                 return;
             }
-            anVar.setText(bm.U2(ii6.V(null, null, 2131750595, charSequence)));
+            anVar.setText(bm.U2(ki6.V(null, null, 2131750595, charSequence)));
         } else if (arrayList != null && !arrayList.isEmpty()) {
-            anVar.setText(bm.U2(ii6.V(null, null, 2131750596, charSequence)));
+            anVar.setText(bm.U2(ki6.V(null, null, 2131750596, charSequence)));
         } else {
-            anVar.setText(bm.U2(ii6.V(null, null, 2131750595, charSequence)));
+            anVar.setText(bm.U2(ki6.V(null, null, 2131750595, charSequence)));
         }
     }
 
@@ -196,10 +196,10 @@ public final class mr4 extends FrameLayout implements xxb {
         try {
             an anVar = this.d;
             if (anVar != null) {
-                int i = eyb.xi;
+                int i = gyb.xi;
                 nr4 nr4Var = this.f;
                 int i2 = nr4.w2;
-                anVar.setEmojiColor(eyb.u0(i, nr4Var.H0));
+                anVar.setEmojiColor(gyb.u0(i, nr4Var.H0));
             }
         } catch (Exception e) {
             cg4.g(e, true);

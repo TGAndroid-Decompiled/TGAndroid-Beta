@@ -65,28 +65,28 @@ public final class rm {
                 this.c = width - 0.1f;
             }
         }
-        qed qedVar = Utilities.c;
-        this.b = o40.B(Math.abs(((int) qedVar.nextLong()) % 100), 100.0f, rect.height() * 0.1f, rect.height() * 0.45f);
+        sed sedVar = Utilities.c;
+        this.b = o40.B(Math.abs(((int) sedVar.nextLong()) % 100), 100.0f, rect.height() * 0.1f, rect.height() * 0.45f);
         if (z) {
-            float B = o40.B(Math.abs(((int) qedVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
+            float B = o40.B(Math.abs(((int) sedVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
             this.f = B;
-            this.g = (((Math.abs(((int) qedVar.nextLong()) % 100) / 100.0f) * 1.5f) + 1.5f) * B;
-            this.d = o40.B(Math.abs(((int) qedVar.nextLong()) % 100), 100.0f, rect.height() * 0.1f, this.f / 2.0f);
+            this.g = (((Math.abs(((int) sedVar.nextLong()) % 100) / 100.0f) * 1.5f) + 1.5f) * B;
+            this.d = o40.B(Math.abs(((int) sedVar.nextLong()) % 100), 100.0f, rect.height() * 0.1f, this.f / 2.0f);
             this.e = rect.height() + this.f;
-            j = Math.abs(((int) qedVar.nextLong()) % 600) + 1000;
+            j = Math.abs(((int) sedVar.nextLong()) % 600) + 1000;
             this.i = j;
         } else {
-            float B2 = o40.B(Math.abs(((int) qedVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
+            float B2 = o40.B(Math.abs(((int) sedVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
             this.f = B2;
-            this.g = (((Math.abs(((int) qedVar.nextLong()) % 100) / 100.0f) * 0.5f) + 1.5f) * B2;
+            this.g = (((Math.abs(((int) sedVar.nextLong()) % 100) / 100.0f) * 0.5f) + 1.5f) * B2;
             this.d = c;
             this.e = c + rect.height();
             j = 1800;
             this.i = 1800L;
         }
         this.i = ((float) j) / 1.75f;
-        this.j = qedVar.nextBoolean();
-        this.k = ((((int) qedVar.nextLong()) % 100) / 100.0f) * 20.0f;
+        this.j = sedVar.nextBoolean();
+        this.k = ((((int) sedVar.nextLong()) % 100) / 100.0f) * 20.0f;
     }
 
     public final float b() {

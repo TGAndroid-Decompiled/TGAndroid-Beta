@@ -15,7 +15,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.RadialProgress2;
 import org.telegram.ui.o;
-public final class yu extends View implements jt3, gwb {
+public final class yu extends View implements jt3, iwb {
     public int E;
     public int F;
     public int G;
@@ -25,13 +25,13 @@ public final class yu extends View implements jt3, gwb {
     public final int K;
     public TL_iv.pageBlockAudio L;
     public TLRPC.Document M;
-    public bb7 N;
-    public final hp5 a;
+    public db7 N;
+    public final jp5 a;
     public final ay b;
     public yw c;
     public yw d;
     public final RadialProgress2 e;
-    public final q7a f;
+    public final s7a f;
     public boolean h;
     public int n;
     public final int r;
@@ -40,18 +40,18 @@ public final class yu extends View implements jt3, gwb {
     public yw x;
     public StaticLayout y;
 
-    public yu(Activity activity, hp5 hp5Var, ay ayVar) {
+    public yu(Activity activity, jp5 jp5Var, ay ayVar) {
         super(activity);
         this.r = bm.M(58.0f);
-        this.a = hp5Var;
+        this.a = jp5Var;
         this.b = ayVar;
         RadialProgress2 radialProgress2 = new RadialProgress2(this, null);
         this.e = radialProgress2;
         radialProgress2.setCircleRadius(bm.M(24.0f));
-        this.K = lt3.q(((o) hp5Var).Y).k();
-        q7a q7aVar = new q7a(this);
-        this.f = q7aVar;
-        q7aVar.h = new m0(this, (byte) 19);
+        this.K = lt3.q(((o) jp5Var).Y).k();
+        s7a s7aVar = new s7a(this);
+        this.f = s7aVar;
+        s7aVar.h = new m0(this, (byte) 19);
     }
 
     private int getIconForCurrentState() {
@@ -107,7 +107,7 @@ public final class yu extends View implements jt3, gwb {
                 radialProgress2.setIcon(getIconForCurrentState(), false, z);
             } else {
                 this.I = (byte) 3;
-                Float s2 = st5.z().s(s);
+                Float s2 = ut5.z().s(s);
                 if (s2 != null) {
                     radialProgress2.n(z, s2.floatValue());
                 } else {
@@ -120,12 +120,12 @@ public final class yu extends View implements jt3, gwb {
     }
 
     public final void b() {
-        bb7 bb7Var;
+        db7 db7Var;
         int i;
-        if (this.M != null && (bb7Var = this.N) != null) {
-            q7a q7aVar = this.f;
-            if (!q7aVar.e) {
-                q7aVar.g(bb7Var.b0);
+        if (this.M != null && (db7Var = this.N) != null) {
+            s7a s7aVar = this.f;
+            if (!s7aVar.e) {
+                s7aVar.g(db7Var.b0);
             }
             if (MediaController.y().H(this.N)) {
                 i = this.N.i0;
@@ -155,12 +155,12 @@ public final class yu extends View implements jt3, gwb {
             }
             TextPaint textPaint2 = o.g1;
             ((o) this.a).getClass();
-            textPaint2.setColor(eyb.v0(null, eyb.A6, false));
+            textPaint2.setColor(gyb.v0(null, gyb.A6, false));
             invalidate();
         }
     }
 
-    public bb7 getMessageObject() {
+    public db7 getMessageObject() {
         return this.N;
     }
 
@@ -234,36 +234,36 @@ public final class yu extends View implements jt3, gwb {
         if (this.L == null) {
             return;
         }
-        int i = eyb.Te;
-        int i2 = eyb.Ue;
-        int i3 = eyb.fd;
-        int i4 = eyb.gd;
+        int i = gyb.Te;
+        int i2 = gyb.Ue;
+        int i3 = gyb.fd;
+        int i4 = gyb.gd;
         RadialProgress2 radialProgress2 = this.e;
         radialProgress2.f(i, i2, i3, i4);
-        int i5 = eyb.me;
-        hp5 hp5Var = this.a;
-        ((o) hp5Var).getClass();
-        radialProgress2.d = eyb.t0(i5);
+        int i5 = gyb.me;
+        jp5 jp5Var = this.a;
+        ((o) jp5Var).getClass();
+        radialProgress2.d = gyb.t0(i5);
         radialProgress2.draw(canvas);
         canvas.save();
         canvas.translate(this.E, this.F);
-        int i6 = eyb.fe;
-        ((o) hp5Var).getClass();
-        int t0 = eyb.t0(i6);
-        int i7 = eyb.ge;
-        ((o) hp5Var).getClass();
-        int t02 = eyb.t0(i7);
-        int i8 = eyb.ie;
-        ((o) hp5Var).getClass();
-        int t03 = eyb.t0(i8);
-        ((o) hp5Var).getClass();
-        int t04 = eyb.t0(i8);
-        int i9 = eyb.he;
-        ((o) hp5Var).getClass();
-        int t05 = eyb.t0(i9);
-        q7a q7aVar = this.f;
-        q7aVar.f(t0, t02, t03, t04, t05);
-        q7aVar.b(canvas);
+        int i6 = gyb.fe;
+        ((o) jp5Var).getClass();
+        int t0 = gyb.t0(i6);
+        int i7 = gyb.ge;
+        ((o) jp5Var).getClass();
+        int t02 = gyb.t0(i7);
+        int i8 = gyb.ie;
+        ((o) jp5Var).getClass();
+        int t03 = gyb.t0(i8);
+        ((o) jp5Var).getClass();
+        int t04 = gyb.t0(i8);
+        int i9 = gyb.he;
+        ((o) jp5Var).getClass();
+        int t05 = gyb.t0(i9);
+        s7a s7aVar = this.f;
+        s7aVar.f(t0, t02, t03, t04, t05);
+        s7aVar.b(canvas);
         canvas.restore();
         if (this.y != null) {
             canvas.save();
@@ -278,7 +278,7 @@ public final class yu extends View implements jt3, gwb {
             this.x.w = this.F - bm.M(16.0f);
             yw ywVar = this.x;
             canvas.translate(ywVar.s, ywVar.w);
-            o.s(hp5Var, canvas, this, 0);
+            o.s(jp5Var, canvas, this, 0);
             this.x.d(canvas, this);
             canvas.restore();
             i10 = 1;
@@ -292,7 +292,7 @@ public final class yu extends View implements jt3, gwb {
             ywVar3.s = i12;
             ywVar3.w = i11;
             canvas.translate(i12, i11);
-            o.s(hp5Var, canvas, this, i10);
+            o.s(jp5Var, canvas, this, i10);
             this.c.d(canvas, this);
             canvas.restore();
             i10++;
@@ -305,18 +305,18 @@ public final class yu extends View implements jt3, gwb {
             int i14 = this.s;
             ywVar4.w = i11 + i14;
             canvas.translate(i13, i11 + i14);
-            o.s(hp5Var, canvas, this, i10);
+            o.s(jp5Var, canvas, this, i10);
             this.d.d(canvas, this);
             canvas.restore();
         }
-        o.r(canvas, hp5Var, this.L, getMeasuredHeight());
+        o.r(canvas, jp5Var, this.L, getMeasuredHeight());
     }
 
     @Override
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(ii6.M0(2131754869, null));
+        StringBuilder sb = new StringBuilder(ki6.M0(2131754869, null));
         if (this.x != null) {
             sb.append(", ");
             sb.append(this.x.d.getText());
@@ -363,14 +363,14 @@ public final class yu extends View implements jt3, gwb {
             if (m != null) {
                 int height = this.c.d.getHeight() + bm.M(8.0f);
                 this.s = height;
-                M2 = qs9.v(8.0f, height, M2);
+                M2 = ss9.v(8.0f, height, M2);
             }
             i3 = M2;
             TL_iv.pageBlockAudio pageblockaudio3 = this.L;
             TL_iv.RichText richText = pageblockaudio3.caption.credit;
             int i6 = this.r + this.s;
             if (this.b.H) {
-                alignment = lab.a();
+                alignment = nab.a();
             } else {
                 alignment = Layout.Alignment.ALIGN_NORMAL;
             }
@@ -385,7 +385,7 @@ public final class yu extends View implements jt3, gwb {
             }
             String x1 = this.N.x1(false);
             String z1 = this.N.z1(false);
-            int v = qs9.v(50.0f, this.G, M4);
+            int v = ss9.v(50.0f, this.G, M4);
             this.E = v;
             int M6 = (size - v) - bm.M(18.0f);
             if (TextUtils.isEmpty(z1) && TextUtils.isEmpty(x1)) {
@@ -400,9 +400,9 @@ public final class yu extends View implements jt3, gwb {
                     spannableStringBuilder = new SpannableStringBuilder(x1);
                 }
                 if (!TextUtils.isEmpty(x1)) {
-                    spannableStringBuilder.setSpan(new fic(bm.o()), 0, x1.length(), 18);
+                    spannableStringBuilder.setSpan(new hic(bm.o()), 0, x1.length(), 18);
                 }
-                CharSequence ellipsize = TextUtils.ellipsize(spannableStringBuilder, eyb.I2, M6, TextUtils.TruncateAt.END);
+                CharSequence ellipsize = TextUtils.ellipsize(spannableStringBuilder, gyb.I2, M6, TextUtils.TruncateAt.END);
                 yw ywVar = new yw(this.a);
                 this.x = ywVar;
                 ywVar.d = new StaticLayout(ellipsize, o.g1, M6, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);

@@ -1,11 +1,16 @@
 package defpackage;
-public final class cu5 {
-    public static final cu5 c = new cu5(-9223372036854775807L, -9223372036854775807L);
-    public final long a;
-    public final long b;
 
-    public cu5(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-    }
+import android.graphics.drawable.Drawable;
+public final class cu5 {
+    public vt5 a;
+    public String b;
+    public vt5 c;
+    public String d;
+    public vt5 e;
+    public String f;
+    public Drawable g;
+    public long h;
+    public int i;
+    public Object j;
+    public String k;
 }

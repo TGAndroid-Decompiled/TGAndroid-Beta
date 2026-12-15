@@ -1,43 +1,54 @@
 package defpackage;
+public final class b3b implements a31 {
+    public final int[] a = new int[2];
+    public final my0 b;
+    public final v4b c;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-public final class b3b extends LinearLayout {
-    public final byte a;
-    public final t4b b;
-
-    public b3b(t4b t4bVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = t4bVar;
+    public b3b(v4b v4bVar, my0 my0Var) {
+        this.c = v4bVar;
+        this.b = my0Var;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.a;
-        t4b t4bVar = this.b;
-        switch (b) {
-            case 0:
-                if (!t4bVar.W2.c(0)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 1:
-                if (!t4bVar.W2.c(1)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 2:
-                if (!t4bVar.W2.c(2)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                if (!t4bVar.W2.c(3)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-        }
+    public final boolean a() {
+        return true;
+    }
+
+    @Override
+    public final boolean d() {
+        return true;
+    }
+
+    @Override
+    public final int e(int i) {
+        my0 my0Var = this.b;
+        int[] iArr = this.a;
+        my0Var.getLocationInWindow(iArr);
+        int i2 = iArr[1];
+        g3b g3bVar = this.c.P1;
+        g3bVar.getLocationInWindow(iArr);
+        return bm.M(4.0f) + (((my0Var.getHeight() + i2) - my0Var.getPaddingBottom()) - ((int) (g3bVar.b() + iArr[1])));
+    }
+
+    @Override
+    public final boolean f(int i) {
+        return false;
+    }
+
+    @Override
+    public final int h(int i) {
+        return 0;
+    }
+
+    @Override
+    public final void b(float f) {
+    }
+
+    @Override
+    public final void c(e41 e41Var) {
+    }
+
+    @Override
+    public final void g(e41 e41Var) {
     }
 }

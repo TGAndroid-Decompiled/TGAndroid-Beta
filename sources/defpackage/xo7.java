@@ -1,27 +1,27 @@
 package defpackage;
+public final class xo7 implements Runnable {
+    public final byte a;
+    public final ep7 b;
 
-import android.content.Context;
-public final class xo7 extends vba {
-    public final byte n;
-
-    public xo7(Context context, ayb aybVar, byte b) {
-        super(context, aybVar);
-        this.n = b;
+    public xo7(ep7 ep7Var, byte b) {
+        this.a = b;
+        this.b = ep7Var;
     }
 
     @Override
-    public final int getHeaderHeight() {
-        switch (this.n) {
+    public final void run() {
+        byte b = this.a;
+        ep7 ep7Var = this.b;
+        switch (b) {
             case 0:
-                if (getResources().getConfiguration().orientation == 2) {
-                    return bm.M(48.0f);
-                }
-                return bm.M(54.0f);
+                ep7Var.dismiss();
+                return;
+            case 1:
+                ep7Var.W0(true, false);
+                return;
             default:
-                if (getResources().getConfiguration().orientation == 2) {
-                    return bm.M(48.0f);
-                }
-                return bm.M(54.0f);
+                ep7Var.W0(true, false);
+                return;
         }
     }
 }

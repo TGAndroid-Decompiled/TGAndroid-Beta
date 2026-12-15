@@ -12,7 +12,7 @@ public final class o91 extends AnimatorListenerAdapter {
     public final byte a;
     public final Object b;
 
-    public o91(e52 e52Var, qg9 qg9Var) {
+    public o91(e52 e52Var, sg9 sg9Var) {
         this.a = (byte) 28;
         this.b = e52Var;
     }
@@ -192,9 +192,9 @@ public final class o91 extends AnimatorListenerAdapter {
                 ((ra2) obj).w.setVisibility(4);
                 return;
             case 23:
-                va7 va7Var = (va7) obj;
-                va7Var.j = false;
-                va7Var.i = false;
+                xa7 xa7Var = (xa7) obj;
+                xa7Var.j = false;
+                xa7Var.i = false;
                 return;
             case 24:
                 hf2 hf2Var = (hf2) obj;
@@ -224,9 +224,9 @@ public final class o91 extends AnimatorListenerAdapter {
                 return;
             case 26:
                 vg2 vg2Var = (vg2) obj;
-                e1c e1cVar = vg2Var.G1;
-                if (e1cVar != null) {
-                    if (e1cVar.getParent() != null) {
+                g1c g1cVar = vg2Var.G1;
+                if (g1cVar != null) {
+                    if (g1cVar.getParent() != null) {
                         ((ViewGroup) vg2Var.G1.getParent()).removeView(vg2Var.G1);
                     }
                     vg2Var.G1 = null;
@@ -235,19 +235,19 @@ public final class o91 extends AnimatorListenerAdapter {
                 super.onAnimationEnd(animator);
                 return;
             case 27:
-                e1c e1cVar2 = (e1c) obj;
-                e1cVar2.c = null;
-                e1cVar2.a.setShader(null);
-                e1cVar2.n = null;
-                e1cVar2.r = null;
-                e1cVar2.setImageDrawable(null);
-                bm.E2(e1cVar2);
+                g1c g1cVar2 = (g1c) obj;
+                g1cVar2.c = null;
+                g1cVar2.a.setShader(null);
+                g1cVar2.n = null;
+                g1cVar2.r = null;
+                g1cVar2.setImageDrawable(null);
+                bm.E2(g1cVar2);
                 return;
             case 28:
                 e52 e52Var = (e52) obj;
                 ro4 ro4Var = e52Var.b;
                 ro4Var.setAlpha(1.0f);
-                qg9.w0(ro4Var);
+                sg9.w0(ro4Var);
                 ((ji2) e52Var.d).c.removeView(ro4Var);
                 return;
             case 29:

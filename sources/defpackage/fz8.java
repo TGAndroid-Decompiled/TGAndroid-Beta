@@ -1,84 +1,20 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ProfileActivity;
-public final class fz8 extends vg9 {
-    public final byte a;
-    public final ProfileActivity b;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+public final class fz8 extends wna {
+    public final gz8 Q2;
 
-    public fz8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    public fz8(gz8 gz8Var, Activity activity, String str) {
+        super(activity, null, str, false, null, false, null);
+        this.Q2 = gz8Var;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        boolean z;
-        View m;
-        byte b = this.a;
-        boolean z2 = true;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                if (i == 1) {
-                    bm.w1(profileActivity.getParentActivity().getCurrentFocus());
-                    return;
-                }
-                return;
-            default:
-                if (i == 1) {
-                    bm.w1(profileActivity.getParentActivity().getCurrentFocus());
-                }
-                if (profileActivity.G0 && i != 2) {
-                    profileActivity.G0 = false;
-                }
-                if (i == 0 && !profileActivity.G1 && (m = profileActivity.c.m(0)) != null) {
-                    profileActivity.L3(m, 0.0f);
-                }
-                jva jvaVar = profileActivity.U0;
-                if (jvaVar != null) {
-                    if (i != 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    profileActivity.z1 = z;
-                    if (z || profileActivity.q2) {
-                        z2 = false;
-                    }
-                    jvaVar.setEnabled(z2);
-                }
-                xy8 xy8Var = profileActivity.O;
-                boolean z3 = profileActivity.a.J1;
-                xy8Var.getClass();
-                return;
+    public final void G0(wo6 wo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (!z) {
+            return;
         }
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        switch (this.a) {
-            case 1:
-                ProfileActivity profileActivity = this.b;
-                vm5 vm5Var = profileActivity.X;
-                boolean z = true;
-                if (vm5Var != null) {
-                    vm5Var.f(true);
-                }
-                profileActivity.M1();
-                if (profileActivity.C1 != null && !profileActivity.D1 && profileActivity.c.M0() > profileActivity.y4 - 8) {
-                    profileActivity.i2(false);
-                }
-                xy8 xy8Var = profileActivity.O;
-                if (xy8Var.getY() > 0.0f) {
-                    z = false;
-                }
-                xy8Var.setPinnedToTop(z);
-                profileActivity.U3();
-                return;
-            default:
-                return;
-        }
+        bm.g3(new hl8(this, wo6Var, i), 250L);
     }
 }

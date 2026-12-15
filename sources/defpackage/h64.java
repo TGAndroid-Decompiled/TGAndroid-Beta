@@ -11,23 +11,23 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.io.Serializable;
 import java.util.HashSet;
-public final class h64 extends LinearLayout implements xxb {
-    public final ayb a;
+public final class h64 extends LinearLayout implements zxb {
+    public final cyb a;
     public final FrameLayout[] b;
     public final mf0[] c;
     public final FrameLayout[] d;
     public final FrameLayout[] e;
     public final float[] f;
     public final int[] h;
-    public zmc n;
-    public iic r;
+    public cnc n;
+    public kic r;
     public int s;
     public ValueAnimator w;
     public int x;
     public static final int[] y = {2131624296, 2131624294, 2131624295};
     public static final int[] E = {2131743543, 2131743544, 2131743540};
 
-    public h64(Context context, ayb aybVar) {
+    public h64(Context context, cyb cybVar) {
         super(context);
         int i = 3;
         this.b = new FrameLayout[3];
@@ -38,7 +38,7 @@ public final class h64 extends LinearLayout implements xxb {
         this.h = new int[3];
         int i2 = -1;
         this.s = -1;
-        this.a = aybVar;
+        this.a = cybVar;
         ?? r5 = 0;
         setOrientation(0);
         setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
@@ -47,35 +47,35 @@ public final class h64 extends LinearLayout implements xxb {
         while (i3 < i) {
             FrameLayout frameLayout = new FrameLayout(context);
             frameLayout.setClipChildren(r5);
-            t9f.b(frameLayout, 0.05f, 1.25f);
+            v9f.b(frameLayout, 0.05f, 1.25f);
             frameLayout.setOnClickListener(new w0(this, i3, (byte) 6));
-            addView(frameLayout, j3f.p(r5, i2, 1.0f, 119));
+            addView(frameLayout, l3f.p(r5, i2, 1.0f, 119));
             this.b[i3] = frameLayout;
             mf0 mf0Var = new mf0(context);
-            mf0Var.setImageDrawable(new eb9(y[i3], bm.M(160.0f), bm.M(160.0f)));
-            frameLayout.addView(mf0Var, j3f.d(160, 160.0f, 49, 0.0f, 12.0f, 0.0f, 0.0f));
+            mf0Var.setImageDrawable(new gb9(y[i3], bm.M(160.0f), bm.M(160.0f)));
+            frameLayout.addView(mf0Var, l3f.d(160, 160.0f, 49, 0.0f, 12.0f, 0.0f, 0.0f));
             this.c[i3] = mf0Var;
             FrameLayout frameLayout2 = new FrameLayout(context);
-            TextView b = mbf.b(context, 14.0f, eyb.t6, true, null);
+            TextView b = obf.b(context, 14.0f, gyb.t6, true, null);
             int[] iArr = E;
-            b.setText(ii6.M0(iArr[i3], null));
+            b.setText(ki6.M0(iArr[i3], null));
             b.setSingleLine();
             b.setPadding(bm.M(10.0f), r5, bm.M(10.0f), r5);
-            frameLayout2.addView(b, j3f.e(-2, -2, 17));
+            frameLayout2.addView(b, l3f.e(-2, -2, 17));
             FrameLayout frameLayout3 = new FrameLayout(context);
             frameLayout3.setPadding(bm.M(10.0f), r5, bm.M(10.0f), r5);
             int M = bm.M(13.0f);
-            int i4 = eyb.xi;
-            ShapeDrawable Y = eyb.Y(M, eyb.u0(i4, aybVar));
-            czb M2 = gzb.M(i4);
+            int i4 = gyb.xi;
+            ShapeDrawable Y = gyb.Y(M, gyb.u0(i4, cybVar));
+            ezb M2 = izb.M(i4);
             frameLayout3.setBackground(Y);
-            gzb.j(frameLayout3, Y, M2, null, aybVar);
-            frameLayout2.addView(frameLayout3, j3f.e(-2, 26, 17));
-            TextView b2 = mbf.b(context, 14.0f, eyb.a6, true, null);
-            b2.setText(ii6.M0(iArr[i3], null));
+            izb.j(frameLayout3, Y, M2, null, cybVar);
+            frameLayout2.addView(frameLayout3, l3f.e(-2, 26, 17));
+            TextView b2 = obf.b(context, 14.0f, gyb.a6, true, null);
+            b2.setText(ki6.M0(iArr[i3], null));
             b2.setSingleLine();
-            frameLayout3.addView(b2, j3f.e(-2, -2, 17));
-            frameLayout.addView(frameLayout2, j3f.e(-2, 26, 49));
+            frameLayout3.addView(b2, l3f.e(-2, -2, 17));
+            frameLayout.addView(frameLayout2, l3f.e(-2, 26, 49));
             this.d[i3] = frameLayout2;
             this.e[i3] = frameLayout3;
             i3++;
@@ -89,9 +89,9 @@ public final class h64 extends LinearLayout implements xxb {
 
     public final void a() {
         for (int i = 0; i < 3; i++) {
-            int i2 = eyb.w6;
-            ayb aybVar = this.a;
-            int f = hp2.f(this.f[i], eyb.u0(i2, aybVar), eyb.u0(eyb.xi, aybVar));
+            int i2 = gyb.w6;
+            cyb cybVar = this.a;
+            int f = hp2.f(this.f[i], gyb.u0(i2, cybVar), gyb.u0(gyb.xi, cybVar));
             int[] iArr = this.h;
             if (f != iArr[i]) {
                 iArr[i] = f;
@@ -104,7 +104,7 @@ public final class h64 extends LinearLayout implements xxb {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(eyb.w6));
+        hashSet.add(Integer.valueOf(gyb.w6));
     }
 
     public final void b(int i, boolean z) {
@@ -127,7 +127,7 @@ public final class h64 extends LinearLayout implements xxb {
                 }
                 FrameLayout[] frameLayoutArr = this.e;
                 if (z) {
-                    dt8.u(frameLayoutArr[i2].animate().scaleX(f2).scaleY(f2).alpha(f2), f73.h, 320L);
+                    ft8.u(frameLayoutArr[i2].animate().scaleX(f2).scaleY(f2).alpha(f2), f73.h, 320L);
                 } else {
                     frameLayoutArr[i2].animate().cancel();
                     frameLayoutArr[i2].setScaleX(f2);
@@ -156,7 +156,7 @@ public final class h64 extends LinearLayout implements xxb {
                 }
                 a();
             }
-            eb9 y2 = this.c[i].getImageReceiver().y();
+            gb9 y2 = this.c[i].getImageReceiver().y();
             if (y2 != null) {
                 if (y2.p() > 0.8f) {
                     y2.P(false, 0.0f);

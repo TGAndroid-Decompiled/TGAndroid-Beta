@@ -1,17 +1,46 @@
 package defpackage;
-public final class lxd implements gz7 {
-    public static final lxd a = new Object();
+public final class lxd extends sxd {
+    public final transient int r;
+    public final transient int s;
+    public final sxd w;
 
-    static {
-        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)));
+    public lxd(sxd sxdVar, int i, int i2) {
+        super((byte) 4);
+        this.w = sxdVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        ogf.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override
+    public final int q() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.w.v();
+    }
+
+    @Override
+    public final sxd subList(int i, int i2) {
+        ogf.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

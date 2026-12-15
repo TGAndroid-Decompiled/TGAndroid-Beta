@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public final class xg1 extends sl8 {
+public final class xg1 extends ul8 {
     public final ih1 a;
 
     public xg1(ih1 ih1Var) {
@@ -11,11 +11,11 @@ public final class xg1 extends sl8 {
     }
 
     @Override
-    public final zl8 M(bb7 bb7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+    public final bm8 M(db7 db7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
         lm1 lm1Var;
-        bb7 messageObject;
+        db7 messageObject;
         yd2 yd2Var;
-        bb7 messageObject2;
+        db7 messageObject2;
         ih1 ih1Var = this.a;
         int childCount = ih1Var.w.getChildCount();
         int i2 = 0;
@@ -26,12 +26,12 @@ public final class xg1 extends sl8 {
             }
             View childAt = ih1Var.w.getChildAt(i2);
             if (childAt instanceof yd2) {
-                if (bb7Var != null && (messageObject2 = (yd2Var = (yd2) childAt).getMessageObject()) != null && messageObject2.f1() == bb7Var.f1()) {
+                if (db7Var != null && (messageObject2 = (yd2Var = (yd2) childAt).getMessageObject()) != null && messageObject2.f1() == db7Var.f1()) {
                     imageReceiver = yd2Var.getPhotoImage();
                 }
             } else if ((childAt instanceof lm1) && (messageObject = (lm1Var = (lm1) childAt).getMessageObject()) != null) {
-                if (bb7Var != null) {
-                    if (messageObject.f1() == bb7Var.f1()) {
+                if (db7Var != null) {
+                    if (messageObject.f1() == db7Var.f1()) {
                         imageReceiver = lm1Var.getPhotoImage();
                     }
                 } else if (fileLocation != null && messageObject.p0 != null) {
@@ -52,15 +52,15 @@ public final class xg1 extends sl8 {
             if (imageReceiver != null) {
                 int[] iArr = new int[2];
                 childAt.getLocationInWindow(iArr);
-                zl8 zl8Var = new zl8();
-                zl8Var.b = iArr[0];
-                zl8Var.c = iArr[1];
-                zl8Var.d = ih1Var.w;
-                zl8Var.a = imageReceiver;
-                zl8Var.e = imageReceiver.p();
-                zl8Var.h = imageReceiver.z();
-                zl8Var.l = true;
-                return zl8Var;
+                bm8 bm8Var = new bm8();
+                bm8Var.b = iArr[0];
+                bm8Var.c = iArr[1];
+                bm8Var.d = ih1Var.w;
+                bm8Var.a = imageReceiver;
+                bm8Var.e = imageReceiver.p();
+                bm8Var.h = imageReceiver.z();
+                bm8Var.l = true;
+                return bm8Var;
             }
             i2++;
         }

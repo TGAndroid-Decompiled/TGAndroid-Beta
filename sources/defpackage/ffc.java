@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.ArrayList;
 public final class ffc {
-    public du0 a;
+    public lfb a;
     public String e;
     public int g;
     public final ArrayList b = new ArrayList();

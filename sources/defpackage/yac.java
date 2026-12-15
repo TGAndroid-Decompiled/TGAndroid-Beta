@@ -1,49 +1,61 @@
 package defpackage;
 
-import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.os.Build;
-import android.util.Log;
-import java.util.concurrent.TimeUnit;
-public final class yac extends BroadcastReceiver {
-    public zac a;
-    public final zac b;
+import com.google.firebase.messaging.FirebaseMessaging;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class yac implements Callable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    public yac(zac zacVar, zac zacVar2) {
-        this.b = zacVar;
-        this.a = zacVar2;
-    }
-
-    public final void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-            Log.d("FirebaseMessaging", "Connectivity change received registered");
-        }
-        this.b.a.registerReceiver(this, new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"));
+    public yac(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+        this.f = obj5;
+        this.g = obj6;
     }
 
     @Override
-    public final synchronized void onReceive(Context context, Intent intent) {
-        boolean z;
-        zac zacVar = this.a;
-        if (zacVar == null) {
-            return;
+    public final Object call() {
+        xac xacVar;
+        Void lambda$emulateSendNFT$23;
+        switch (this.a) {
+            case 0:
+                Context context = (Context) this.b;
+                ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = (ScheduledThreadPoolExecutor) this.c;
+                mm7 mm7Var = (mm7) this.d;
+                jm4 jm4Var = (jm4) this.e;
+                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.f;
+                sm4 sm4Var = (sm4) this.g;
+                synchronized (xac.class) {
+                    WeakReference weakReference = xac.d;
+                    if (weakReference != null) {
+                        xacVar = (xac) weakReference.get();
+                    } else {
+                        xacVar = null;
+                    }
+                    if (xacVar == null) {
+                        xac xacVar2 = new xac(context.getSharedPreferences("com.google.android.gms.appid", 0), scheduledThreadPoolExecutor);
+                        xacVar2.b();
+                        xac.d = new WeakReference(xacVar2);
+                        xacVar = xacVar2;
+                    }
+                }
+                return new zac(mm7Var, xacVar, new en9(jm4Var, firebaseMessaging, sm4Var), context, scheduledThreadPoolExecutor);
+            default:
+                lambda$emulateSendNFT$23 = ((WalletEngine2) this.b).lambda$emulateSendNFT$23((AtomicBoolean) this.c, (String) this.d, (String) this.e, (String) this.f, (vmc) this.g);
+                return lambda$emulateSendNFT$23;
         }
-        if (!zacVar.d()) {
-            return;
-        }
-        if (!Log.isLoggable("FirebaseMessaging", 3) && (Build.VERSION.SDK_INT != 23 || !Log.isLoggable("FirebaseMessaging", 3))) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (z) {
-            Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
-        }
-        zac zacVar2 = this.a;
-        zacVar2.d.e.schedule(zacVar2, 0L, TimeUnit.SECONDS);
-        context.unregisterReceiver(this);
-        this.a = null;
     }
 }

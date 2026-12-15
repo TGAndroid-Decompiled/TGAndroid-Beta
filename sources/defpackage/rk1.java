@@ -26,7 +26,7 @@ public final class rk1 extends LinearLayout {
     public final boolean[] x;
     public final vk1 y;
 
-    public rk1(vk1 vk1Var, Activity activity, int i, long j, int i2, zj1 zj1Var, ayb aybVar) {
+    public rk1(vk1 vk1Var, Activity activity, int i, long j, int i2, zj1 zj1Var, cyb cybVar) {
         super(activity);
         this.y = vk1Var;
         this.n = "";
@@ -40,15 +40,15 @@ public final class rk1 extends LinearLayout {
         setOrientation(1);
         setClipChildren(false);
         setClipToPadding(false);
-        nk1 nk1Var = new nk1(this, activity, aybVar, vk1Var);
+        nk1 nk1Var = new nk1(this, activity, cybVar, vk1Var);
         this.b = nk1Var;
-        qk1 qk1Var = new qk1(this, activity, i, j, i2, aybVar);
+        qk1 qk1Var = new qk1(this, activity, i, j, i2, cybVar);
         this.c = qk1Var;
         nk1Var.setAdapter(qk1Var);
-        etc l = nk1Var.l(-2, true);
-        m45 m45Var = vk1Var.d1;
-        if (m45Var != null) {
-            m45Var.c(nk1Var);
+        gtc l = nk1Var.l(-2, true);
+        o45 o45Var = vk1Var.d1;
+        if (o45Var != null) {
+            o45Var.c(nk1Var);
         }
         kd kdVar = new kd((byte) 8, activity, this);
         this.d = kdVar;
@@ -56,9 +56,9 @@ public final class rk1 extends LinearLayout {
         this.e = frameLayout;
         frameLayout.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
         l.setWrapContent(true);
-        frameLayout.addView(l, j3f.e(-2, 48, 48));
-        kdVar.addView(frameLayout, j3f.e(-2, -2, 49));
-        addView(nk1Var, j3f.o(-1, -1));
+        frameLayout.addView(l, l3f.e(-2, 48, 48));
+        kdVar.addView(frameLayout, l3f.e(-2, -2, 49));
+        addView(nk1Var, l3f.o(-1, -1));
         c(1);
         c(0);
     }
@@ -95,7 +95,7 @@ public final class rk1 extends LinearLayout {
                     zArr[i] = true;
                     TL_stars.TL_payments_getStarsTransactions tL_payments_getStarsTransactions = new TL_stars.TL_payments_getStarsTransactions();
                     tL_payments_getStarsTransactions.ton = true;
-                    tL_payments_getStarsTransactions.peer = mj7.s1(i3).j1(j);
+                    tL_payments_getStarsTransactions.peer = oj7.s1(i3).j1(j);
                     tL_payments_getStarsTransactions.offset = this.n;
                     if (this.r.isEmpty()) {
                         i2 = 5;
@@ -133,8 +133,8 @@ public final class rk1 extends LinearLayout {
                                                     int i6 = rk1Var2.a;
                                                     if (tLObject2 instanceof TL_stars.StarsStatus) {
                                                         TL_stars.StarsStatus starsStatus = (TL_stars.StarsStatus) tLObject2;
-                                                        mj7.s1(i6).k4(starsStatus.users, false);
-                                                        mj7.s1(i6).d4(starsStatus.chats, false);
+                                                        oj7.s1(i6).k4(starsStatus.users, false);
+                                                        oj7.s1(i6).d4(starsStatus.chats, false);
                                                         rk1Var2.s.addAll(starsStatus.history);
                                                         rk1Var2.w = starsStatus.next_offset;
                                                         rk1Var2.x[i5] = false;
@@ -155,8 +155,8 @@ public final class rk1 extends LinearLayout {
                                                     int i7 = rk1Var2.a;
                                                     if (tLObject2 instanceof TL_stars.StarsStatus) {
                                                         TL_stars.StarsStatus starsStatus2 = (TL_stars.StarsStatus) tLObject2;
-                                                        mj7.s1(i7).k4(starsStatus2.users, false);
-                                                        mj7.s1(i7).d4(starsStatus2.chats, false);
+                                                        oj7.s1(i7).k4(starsStatus2.users, false);
+                                                        oj7.s1(i7).d4(starsStatus2.chats, false);
                                                         rk1Var2.r.addAll(starsStatus2.history);
                                                         rk1Var2.n = starsStatus2.next_offset;
                                                         zArr2[i5] = false;
@@ -202,8 +202,8 @@ public final class rk1 extends LinearLayout {
                                                     int i6 = rk1Var22.a;
                                                     if (tLObject2 instanceof TL_stars.StarsStatus) {
                                                         TL_stars.StarsStatus starsStatus = (TL_stars.StarsStatus) tLObject2;
-                                                        mj7.s1(i6).k4(starsStatus.users, false);
-                                                        mj7.s1(i6).d4(starsStatus.chats, false);
+                                                        oj7.s1(i6).k4(starsStatus.users, false);
+                                                        oj7.s1(i6).d4(starsStatus.chats, false);
                                                         rk1Var22.s.addAll(starsStatus.history);
                                                         rk1Var22.w = starsStatus.next_offset;
                                                         rk1Var22.x[i52] = false;
@@ -224,8 +224,8 @@ public final class rk1 extends LinearLayout {
                                                     int i7 = rk1Var22.a;
                                                     if (tLObject2 instanceof TL_stars.StarsStatus) {
                                                         TL_stars.StarsStatus starsStatus2 = (TL_stars.StarsStatus) tLObject2;
-                                                        mj7.s1(i7).k4(starsStatus2.users, false);
-                                                        mj7.s1(i7).d4(starsStatus2.chats, false);
+                                                        oj7.s1(i7).k4(starsStatus2.users, false);
+                                                        oj7.s1(i7).d4(starsStatus2.chats, false);
                                                         rk1Var22.r.addAll(starsStatus2.history);
                                                         rk1Var22.n = starsStatus2.next_offset;
                                                         zArr2[i52] = false;
@@ -257,7 +257,7 @@ public final class rk1 extends LinearLayout {
                 zArr[i] = true;
                 TL_stars.TL_payments_getStarsTransactions tL_payments_getStarsTransactions2 = new TL_stars.TL_payments_getStarsTransactions();
                 tL_payments_getStarsTransactions2.ton = false;
-                tL_payments_getStarsTransactions2.peer = mj7.s1(i3).j1(j);
+                tL_payments_getStarsTransactions2.peer = oj7.s1(i3).j1(j);
                 tL_payments_getStarsTransactions2.offset = this.w;
                 if (this.s.isEmpty()) {
                     i2 = 5;
@@ -295,8 +295,8 @@ public final class rk1 extends LinearLayout {
                                                 int i6 = rk1Var22.a;
                                                 if (tLObject2 instanceof TL_stars.StarsStatus) {
                                                     TL_stars.StarsStatus starsStatus = (TL_stars.StarsStatus) tLObject2;
-                                                    mj7.s1(i6).k4(starsStatus.users, false);
-                                                    mj7.s1(i6).d4(starsStatus.chats, false);
+                                                    oj7.s1(i6).k4(starsStatus.users, false);
+                                                    oj7.s1(i6).d4(starsStatus.chats, false);
                                                     rk1Var22.s.addAll(starsStatus.history);
                                                     rk1Var22.w = starsStatus.next_offset;
                                                     rk1Var22.x[i52] = false;
@@ -317,8 +317,8 @@ public final class rk1 extends LinearLayout {
                                                 int i7 = rk1Var22.a;
                                                 if (tLObject2 instanceof TL_stars.StarsStatus) {
                                                     TL_stars.StarsStatus starsStatus2 = (TL_stars.StarsStatus) tLObject2;
-                                                    mj7.s1(i7).k4(starsStatus2.users, false);
-                                                    mj7.s1(i7).d4(starsStatus2.chats, false);
+                                                    oj7.s1(i7).k4(starsStatus2.users, false);
+                                                    oj7.s1(i7).d4(starsStatus2.chats, false);
                                                     rk1Var22.r.addAll(starsStatus2.history);
                                                     rk1Var22.n = starsStatus2.next_offset;
                                                     zArr2[i52] = false;
@@ -364,8 +364,8 @@ public final class rk1 extends LinearLayout {
                                                 int i6 = rk1Var22.a;
                                                 if (tLObject2 instanceof TL_stars.StarsStatus) {
                                                     TL_stars.StarsStatus starsStatus = (TL_stars.StarsStatus) tLObject2;
-                                                    mj7.s1(i6).k4(starsStatus.users, false);
-                                                    mj7.s1(i6).d4(starsStatus.chats, false);
+                                                    oj7.s1(i6).k4(starsStatus.users, false);
+                                                    oj7.s1(i6).d4(starsStatus.chats, false);
                                                     rk1Var22.s.addAll(starsStatus.history);
                                                     rk1Var22.w = starsStatus.next_offset;
                                                     rk1Var22.x[i52] = false;
@@ -386,8 +386,8 @@ public final class rk1 extends LinearLayout {
                                                 int i7 = rk1Var22.a;
                                                 if (tLObject2 instanceof TL_stars.StarsStatus) {
                                                     TL_stars.StarsStatus starsStatus2 = (TL_stars.StarsStatus) tLObject2;
-                                                    mj7.s1(i7).k4(starsStatus2.users, false);
-                                                    mj7.s1(i7).d4(starsStatus2.chats, false);
+                                                    oj7.s1(i7).k4(starsStatus2.users, false);
+                                                    oj7.s1(i7).d4(starsStatus2.chats, false);
                                                     rk1Var22.r.addAll(starsStatus2.history);
                                                     rk1Var22.n = starsStatus2.next_offset;
                                                     zArr2[i52] = false;
@@ -426,11 +426,11 @@ public final class rk1 extends LinearLayout {
                 View view = nk1Var.getViewPages()[i];
                 if (view instanceof pk1) {
                     pk1 pk1Var = (pk1) view;
-                    yjc yjcVar = pk1Var.a;
-                    yjcVar.h3.O(true);
-                    if (yjcVar.canScrollVertically(1)) {
-                        for (int i2 = 0; i2 < yjcVar.getChildCount(); i2++) {
-                            if (!(yjcVar.getChildAt(i2) instanceof ro4)) {
+                    akc akcVar = pk1Var.a;
+                    akcVar.h3.O(true);
+                    if (akcVar.canScrollVertically(1)) {
+                        for (int i2 = 0; i2 < akcVar.getChildCount(); i2++) {
+                            if (!(akcVar.getChildAt(i2) instanceof ro4)) {
                             }
                         }
                     }
@@ -480,7 +480,7 @@ public final class rk1 extends LinearLayout {
         this.y.s();
     }
 
-    public eg9 getCurrentListView() {
+    public gg9 getCurrentListView() {
         View currentView = this.b.getCurrentView();
         if (!(currentView instanceof pk1)) {
             return null;

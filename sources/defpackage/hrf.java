@@ -1,19 +1,22 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
 public final class hrf {
-    public static final hrf d = new hrf();
-    public final Runnable a;
-    public final Executor b;
-    public hrf c;
+    public static final hrf c;
+    public static final hrf d;
+    public final boolean a;
+    public final RuntimeException b;
 
-    public hrf() {
-        this.a = null;
-        this.b = null;
+    static {
+        if (prf.d) {
+            d = null;
+            c = null;
+            return;
+        }
+        d = new hrf(false, null);
+        c = new hrf(true, null);
     }
 
-    public hrf(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    public hrf(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
     }
 }

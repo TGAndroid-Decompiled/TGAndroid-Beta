@@ -8,41 +8,41 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_payments;
-public final class vh1 extends hic {
+public final class vh1 extends jic {
     public static final int b = 0;
 
     static {
-        hic.h(new hic());
+        jic.h(new jic());
     }
 
     @Override
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
         int i;
         int i2;
         int i3;
         int i4;
         float f;
-        Object obj = iicVar.H;
+        Object obj = kicVar.H;
         int i5 = 0;
         if (obj instanceof TL_payments.connectedBotStarRef) {
             wh1 wh1Var = (wh1) view;
             TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) obj;
-            boolean z2 = iicVar.s;
-            ayb aybVar = wh1Var.b;
+            boolean z2 = kicVar.s;
+            cyb cybVar = wh1Var.b;
             View view2 = wh1Var.e;
             ImageView imageView = wh1Var.f;
-            TLRPC.User X1 = mj7.s1(wh1Var.a).X1(Long.valueOf(connectedbotstarref.bot_id));
-            ad0 ad0Var = new ad0((ayb) null);
+            TLRPC.User X1 = oj7.s1(wh1Var.a).X1(Long.valueOf(connectedbotstarref.bot_id));
+            ad0 ad0Var = new ad0((cyb) null);
             ad0Var.q(X1);
             wh1Var.c.g(X1, ad0Var);
             TextView textView = wh1Var.h;
-            textView.setText(ry3.m(tlc.r(X1), textView.getPaint().getFontMetricsInt(), false, null, 0));
+            textView.setText(ry3.m(wlc.r(X1), textView.getPaint().getFontMetricsInt(), false, null, 0));
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
             if (connectedbotstarref.commission_permille > 0) {
                 spannableStringBuilder.append((CharSequence) " d");
                 lj4 lj4Var = new lj4();
-                int i6 = eyb.dk;
-                lj4Var.f = eyb.u0(i6, null);
+                int i6 = gyb.dk;
+                lj4Var.f = gyb.u0(i6, null);
                 lj4Var.r = i6;
                 lj4Var.s = null;
                 lj4Var.n = true;
@@ -55,11 +55,11 @@ public final class vh1 extends hic {
             }
             int i7 = connectedbotstarref.duration_months;
             if (i7 == 0) {
-                spannableStringBuilder.append((CharSequence) ii6.M0(2131748704, null));
+                spannableStringBuilder.append((CharSequence) ki6.M0(2131748704, null));
             } else if (i7 >= 12 && i7 % 12 == 0) {
-                spannableStringBuilder.append((CharSequence) ii6.G(i7 / 12, "Years", new Object[0]));
+                spannableStringBuilder.append((CharSequence) ki6.G(i7 / 12, "Years", new Object[0]));
             } else {
-                spannableStringBuilder.append((CharSequence) ii6.G(i7, "Months", new Object[0]));
+                spannableStringBuilder.append((CharSequence) ki6.G(i7, "Months", new Object[0]));
             }
             wh1Var.n.setText(spannableStringBuilder);
             ImageView imageView2 = wh1Var.r;
@@ -74,19 +74,19 @@ public final class vh1 extends hic {
             view2.setVisibility(0);
             int M = bm.M(9.665f);
             if (connectedbotstarref.revoked) {
-                i2 = eyb.fk;
+                i2 = gyb.fk;
             } else {
-                i2 = eyb.dk;
+                i2 = gyb.dk;
             }
-            ShapeDrawable H = eyb.H(M, eyb.u0(i2, aybVar));
+            ShapeDrawable H = gyb.H(M, gyb.u0(i2, cybVar));
             if (connectedbotstarref.revoked) {
-                i3 = eyb.fk;
+                i3 = gyb.fk;
             } else {
-                i3 = eyb.dk;
+                i3 = gyb.dk;
             }
-            czb M2 = gzb.M(i3);
+            ezb M2 = izb.M(i3);
             view2.setBackground(H);
-            gzb.j(view2, H, M2, null, aybVar);
+            izb.j(view2, H, M2, null, cybVar);
             if (connectedbotstarref.revoked) {
                 i4 = 2131232216;
             } else {
@@ -109,18 +109,18 @@ public final class vh1 extends hic {
         } else if (obj instanceof TL_payments.starRefProgram) {
             wh1 wh1Var2 = (wh1) view;
             TL_payments.starRefProgram starrefprogram = (TL_payments.starRefProgram) obj;
-            boolean z3 = iicVar.s;
-            TLRPC.User X12 = mj7.s1(wh1Var2.a).X1(Long.valueOf(starrefprogram.bot_id));
-            ad0 ad0Var2 = new ad0((ayb) null);
+            boolean z3 = kicVar.s;
+            TLRPC.User X12 = oj7.s1(wh1Var2.a).X1(Long.valueOf(starrefprogram.bot_id));
+            ad0 ad0Var2 = new ad0((cyb) null);
             ad0Var2.q(X12);
             wh1Var2.c.g(X12, ad0Var2);
-            wh1Var2.h.setText(tlc.r(X12));
+            wh1Var2.h.setText(wlc.r(X12));
             SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
             if (starrefprogram.commission_permille > 0) {
                 spannableStringBuilder2.append((CharSequence) " d");
                 lj4 lj4Var2 = new lj4();
-                int i8 = eyb.dk;
-                lj4Var2.f = eyb.u0(i8, null);
+                int i8 = gyb.dk;
+                lj4Var2.f = gyb.u0(i8, null);
                 lj4Var2.r = i8;
                 lj4Var2.s = null;
                 lj4Var2.n = true;
@@ -133,11 +133,11 @@ public final class vh1 extends hic {
             }
             int i9 = starrefprogram.duration_months;
             if (i9 == 0) {
-                spannableStringBuilder2.append((CharSequence) ii6.M0(2131748704, null));
+                spannableStringBuilder2.append((CharSequence) ki6.M0(2131748704, null));
             } else if (i9 >= 12 && i9 % 12 == 0) {
-                spannableStringBuilder2.append((CharSequence) ii6.G(i9 / 12, "Years", new Object[0]));
+                spannableStringBuilder2.append((CharSequence) ki6.G(i9 / 12, "Years", new Object[0]));
             } else {
-                spannableStringBuilder2.append((CharSequence) ii6.G(i9, "Months", new Object[0]));
+                spannableStringBuilder2.append((CharSequence) ki6.G(i9, "Months", new Object[0]));
             }
             wh1Var2.n.setText(spannableStringBuilder2);
             ImageView imageView3 = wh1Var2.r;
@@ -154,7 +154,7 @@ public final class vh1 extends hic {
     }
 
     @Override
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        return new wh1(i, aybVar, context);
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        return new wh1(i, cybVar, context);
     }
 }

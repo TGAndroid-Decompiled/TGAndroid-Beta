@@ -26,12 +26,12 @@ public final class kn implements Comparator {
                 spanStart2 = spanned.getSpanStart((um2) obj);
                 break;
             case 2:
-                spanStart = spanned.getSpanStart((mwb) obj2);
-                spanStart2 = spanned.getSpanStart((mwb) obj);
+                spanStart = spanned.getSpanStart((owb) obj2);
+                spanStart2 = spanned.getSpanStart((owb) obj);
                 break;
             default:
-                spanStart = spanned.getSpanStart((ct9) obj2);
-                spanStart2 = spanned.getSpanStart((ct9) obj);
+                spanStart = spanned.getSpanStart((et9) obj2);
+                spanStart2 = spanned.getSpanStart((et9) obj);
                 break;
         }
         return spanStart - spanStart2;

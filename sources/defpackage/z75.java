@@ -1,95 +1,91 @@
 package defpackage;
 
+import android.text.TextUtils;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
-public final class z75 implements Runnable {
-    public final zmc E;
-    public final eb5 F;
+public final class z75 implements vmc {
     public final byte a;
     public final c b;
-    public final String c;
-    public final zmc d;
-    public final TL_wallet.nftItem e;
-    public final String f;
-    public final String h;
-    public final byte[] n;
-    public final long r;
-    public final x85 s;
-    public final eb5 w;
-    public final TLRPC.User x;
-    public final String y;
 
-    public z75(c cVar, String str, zmc zmcVar, TL_wallet.nftItem nftitem, String str2, String str3, byte[] bArr, long j, x85 x85Var, eb5 eb5Var, TLRPC.User user, String str4, zmc zmcVar2, eb5 eb5Var2, byte b) {
+    public z75(c cVar, byte b) {
         this.a = b;
         this.b = cVar;
-        this.c = str;
-        this.d = zmcVar;
-        this.e = nftitem;
-        this.f = str2;
-        this.h = str3;
-        this.n = bArr;
-        this.r = j;
-        this.s = x85Var;
-        this.w = eb5Var;
-        this.x = user;
-        this.y = str4;
-        this.E = zmcVar2;
-        this.F = eb5Var2;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        String str = "NULL_ERROR";
+        c cVar = this.b;
+        switch (b) {
             case 0:
-                c cVar = this.b;
-                String str = this.c;
-                zmc zmcVar = this.d;
-                z75 z75Var = new z75(cVar, str, zmcVar, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x, this.y, this.E, this.F, (byte) 1);
-                if (cVar.V() && !cVar.U()) {
-                    c.S("send " + str + ": asking passcode");
-                    e S = LaunchActivity.S();
-                    if (S == 0) {
-                        zmcVar.a("PASSCODE_FAILED");
-                        return;
-                    }
-                    ?? obj = new Object();
-                    obj.a = true;
-                    boolean[] zArr = {false};
-                    o85 o85Var = new o85(zArr, zmcVar);
-                    o85Var.W = new si4(zArr, z75Var, (byte) 20);
-                    S.showAsSheet(o85Var, obj);
+                TL_wallet.existingBalance existingbalance = (TL_wallet.existingBalance) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                cVar.F = -1;
+                if (existingbalance != null) {
+                    cVar.i = Boolean.valueOf(existingbalance.has_balance);
+                    cVar.j = existingbalance.url;
+                }
+                Boolean bool = cVar.i;
+                if (bool != null && bool.booleanValue() && !TextUtils.isEmpty(cVar.j)) {
+                    cVar.W();
                     return;
                 }
-                z75Var.run();
+                return;
+            case 1:
+                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                cVar.D = -1;
+                if (walletState == null) {
+                    StringBuilder sb = new StringBuilder("requesting gasless info: ");
+                    if (tL_error2 != null) {
+                        str = tL_error2.text;
+                    }
+                    sb.append(str);
+                    c.m(sb.toString());
+                    cVar.p0();
+                    return;
+                }
+                long currentTimeMillis = System.currentTimeMillis();
+                if (walletState instanceof TL_wallet.TL_walletState) {
+                    TL_wallet.WalletState walletState2 = cVar.e;
+                    if ((walletState2 instanceof TL_wallet.TL_walletState) && cVar.l) {
+                        TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) walletState2;
+                        TL_wallet.TL_walletState tL_walletState2 = (TL_wallet.TL_walletState) walletState;
+                        if (currentTimeMillis - cVar.k < 30000) {
+                            tL_walletState2.balance = tL_walletState.balance;
+                        } else {
+                            cVar.l = false;
+                        }
+                        cVar.e = walletState;
+                        cVar.Y();
+                        cVar.W();
+                        cVar.p0();
+                        return;
+                    }
+                }
+                cVar.l = false;
+                cVar.e = walletState;
+                cVar.Y();
+                cVar.W();
+                cVar.p0();
                 return;
             default:
-                StringBuilder sb = new StringBuilder("send ");
-                final String str2 = this.c;
-                sb.append(str2);
-                sb.append(": ready, get secret phrase");
-                c.S(sb.toString());
-                final c cVar2 = this.b;
-                final zmc zmcVar2 = this.d;
-                final TL_wallet.nftItem nftitem = this.e;
-                final String str3 = this.f;
-                final String str4 = this.h;
-                final byte[] bArr = this.n;
-                final long j = this.r;
-                final x85 x85Var = this.s;
-                final eb5 eb5Var = this.w;
-                final TLRPC.User user = this.x;
-                final String str5 = this.y;
-                final zmc zmcVar3 = this.E;
-                final eb5 eb5Var2 = this.F;
-                cVar2.F(false, true, true, new smc() {
-                    @Override
-                    public final void a(java.lang.Object r38, java.lang.Object r39) {
-                        throw new UnsupportedOperationException("Method not decompiled: defpackage.b85.a(java.lang.Object, java.lang.Object):void");
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                cVar.E = -1;
+                if (updates == null) {
+                    StringBuilder sb2 = new StringBuilder("requesting gasless info: ");
+                    if (tL_error3 != null) {
+                        str = tL_error3.text;
                     }
-                });
+                    sb2.append(str);
+                    c.m(sb2.toString());
+                    return;
+                }
+                Utilities.d.b(new si4(cVar, updates, (byte) 18));
                 return;
         }
     }

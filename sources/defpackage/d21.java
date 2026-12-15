@@ -15,7 +15,7 @@ public final class d21 extends e21 {
         if (i >= 0 && i <= list.size()) {
             return (d21) list.get(i);
         }
-        h95.k("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
+        j95.k("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
         return null;
     }
 
@@ -69,15 +69,15 @@ public final class d21 extends e21 {
     public final String m() {
         switch (this.b) {
             case 0:
-                return ii6.M0(2131747318, null);
+                return ki6.M0(2131747318, null);
             case 1:
-                return ii6.M0(2131747316, null);
+                return ki6.M0(2131747316, null);
             case 2:
-                return ii6.M0(2131747315, null);
+                return ki6.M0(2131747315, null);
             case 3:
-                return ii6.M0(2131747304, null);
+                return ki6.M0(2131747304, null);
             default:
-                return ii6.M0(2131747303, null);
+                return ki6.M0(2131747303, null);
         }
     }
 

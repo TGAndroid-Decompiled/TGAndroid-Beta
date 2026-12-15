@@ -1,24 +1,15 @@
 package defpackage;
-public final class zr7 implements Runnable {
-    public final byte a;
-    public final fs7 b;
 
-    public zr7(fs7 fs7Var, byte b) {
-        this.a = b;
-        this.b = fs7Var;
-    }
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Executor;
+public final class zr7 {
+    public final WeakReference a;
+    public final Executor b;
+    public final oy2 c;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        fs7 fs7Var = this.b;
-        switch (b) {
-            case 0:
-                bm.w1(fs7Var.h1);
-                return;
-            default:
-                bm.H3(fs7Var.i1.getEditText());
-                return;
-        }
+    public zr7(oy2 oy2Var, fd3 fd3Var, Executor executor) {
+        this.c = oy2Var;
+        this.a = new WeakReference(fd3Var);
+        this.b = executor;
     }
 }

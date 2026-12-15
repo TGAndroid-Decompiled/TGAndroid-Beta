@@ -274,7 +274,7 @@ public abstract class ry3 {
         Spannable newSpannable;
         int i4;
         String charSequence2;
-        if (!hoa.Q0 && charSequence != null && charSequence.length() != 0) {
+        if (!joa.Q0 && charSequence != null && charSequence.length() != 0) {
             if (!z && (charSequence instanceof Spannable)) {
                 newSpannable = (Spannable) charSequence;
             } else {
@@ -286,7 +286,7 @@ public abstract class ry3 {
             }
             bn[] bnVarArr = (bn[]) newSpannable.getSpans(0, newSpannable.length(), bn.class);
             ip2[] ip2VarArr = (ip2[]) newSpannable.getSpans(0, newSpannable.length(), ip2.class);
-            if (hoa.o() >= 2) {
+            if (joa.o() >= 2) {
                 i4 = 100;
             } else {
                 i4 = 50;
@@ -352,13 +352,13 @@ public abstract class ry3 {
         int i3;
         TLRPC.Document document;
         bn bnVar;
-        if (hoa.Q0 || charSequence == null || charSequence.length() == 0) {
+        if (joa.Q0 || charSequence == null || charSequence.length() == 0) {
             return charSequence;
         }
-        int i4 = glc.t0;
+        int i4 = ilc.t0;
         TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
         tL_inputStickerSetShortName.short_name = "RestrictedEmoji";
-        qy6 d0 = qy6.d0(i4);
+        sy6 d0 = sy6.d0(i4);
         if (runnable == null) {
             bi3Var = null;
         } else {
@@ -375,7 +375,7 @@ public abstract class ry3 {
             return charSequence;
         }
         bn[] bnVarArr = (bn[]) newSpannable.getSpans(0, newSpannable.length(), bn.class);
-        if (hoa.o() >= 2) {
+        if (joa.o() >= 2) {
             i3 = 100;
         } else {
             i3 = 50;
@@ -398,7 +398,7 @@ public abstract class ry3 {
                         TLRPC.Document document2 = arrayList.get(i7);
                         i7++;
                         document = document2;
-                        if (bb7.V(document, null, null).contains(py3Var.c)) {
+                        if (db7.V(document, null, null).contains(py3Var.c)) {
                             break;
                         }
                     }
@@ -427,7 +427,7 @@ public abstract class ry3 {
     }
 
     public static void r() {
-        SharedPreferences d1 = mj7.d1();
+        SharedPreferences d1 = oj7.d1();
         StringBuilder sb = new StringBuilder();
         for (Map.Entry entry : j.entrySet()) {
             if (sb.length() != 0) {
@@ -441,7 +441,7 @@ public abstract class ry3 {
     }
 
     public static void s() {
-        SharedPreferences d1 = mj7.d1();
+        SharedPreferences d1 = oj7.d1();
         StringBuilder sb = new StringBuilder();
         for (Map.Entry entry : h.entrySet()) {
             if (sb.length() != 0) {

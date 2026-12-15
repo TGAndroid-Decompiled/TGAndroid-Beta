@@ -1,26 +1,39 @@
 package defpackage;
 
-import android.view.View;
-public final class ks7 implements View.OnClickListener {
-    public final byte a;
-    public final nt7 b;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class ks7 extends iw5 {
+    public static final Pattern e = Pattern.compile(" *$");
 
-    public ks7(nt7 nt7Var, byte b) {
-        this.a = b;
-        this.b = nt7Var;
+    @Override
+    public final up6 b() {
+        int i;
+        this.d++;
+        up6 up6Var = (up6) this.b.d;
+        if (up6Var instanceof yub) {
+            yub yubVar = (yub) up6Var;
+            if (yubVar.g.endsWith(" ")) {
+                String str = yubVar.g;
+                Matcher matcher = e.matcher(str);
+                if (matcher.find()) {
+                    i = matcher.end() - matcher.start();
+                } else {
+                    i = 0;
+                }
+                if (i > 0) {
+                    yubVar.g = zu2.l(i, 0, str);
+                }
+                if (i >= 2) {
+                    return new q54((byte) 1);
+                }
+                return new q54((byte) 2);
+            }
+        }
+        return new q54((byte) 2);
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        nt7 nt7Var = this.b;
-        switch (b) {
-            case 0:
-                nt7Var.g1();
-                return;
-            default:
-                nt7Var.finishPreviewFragment();
-                return;
-        }
+    public final char c() {
+        return '\n';
     }
 }

@@ -2,7 +2,7 @@ package defpackage;
 
 import android.graphics.RectF;
 import android.view.View;
-public final class wj4 implements tf9, uf9 {
+public final class wj4 implements vf9, wf9 {
     public final gk4 a;
 
     public wj4(gk4 gk4Var) {

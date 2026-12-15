@@ -1,4 +1,7 @@
 package defpackage;
-public interface ov7 {
-    void didReceivedNotification(int i, int i2, Object... objArr);
+
+import android.os.SystemClock;
+public final class ov7 {
+    public int[] a;
+    public final long b = SystemClock.elapsedRealtime();
 }

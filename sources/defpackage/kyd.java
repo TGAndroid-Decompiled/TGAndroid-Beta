@@ -1,28 +1,17 @@
 package defpackage;
-public final class kyd extends and {
-    public static final kyd n = new kyd(null, new Object[0], 0);
-    public final transient Object e;
-    public final transient Object[] f;
-    public final transient int h;
+public final class kyd implements iz7 {
+    public static final kyd a = new Object();
 
-    public kyd(Object obj, Object[] objArr, int i) {
-        super((byte) 3);
-        this.e = obj;
-        this.f = objArr;
-        this.h = i;
-    }
-
-    public static defpackage.kyd c(int r19, java.lang.Object[] r20, defpackage.kq r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kyd.c(int, java.lang.Object[], kq):kyd");
+    static {
+        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final java.lang.Object get(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kyd.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return this.h;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

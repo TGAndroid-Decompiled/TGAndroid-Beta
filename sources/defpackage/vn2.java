@@ -16,7 +16,7 @@ public final class vn2 {
     public boolean f;
     public ln2 h;
     public boolean m;
-    public gib n;
+    public iib n;
     public ValueAnimator o;
     public final wn2 p;
     public volatile long g = -1;
@@ -31,7 +31,7 @@ public final class vn2 {
         this.c = new ImageReceiver(wn2Var);
     }
 
-    public final void a(gib gibVar) {
+    public final void a(iib iibVar) {
         String str;
         float f;
         un2 un2Var = this.d;
@@ -46,33 +46,33 @@ public final class vn2 {
             this.e = null;
         }
         this.f = false;
-        this.n = gibVar;
+        this.n = iibVar;
         StringBuilder sb = new StringBuilder();
         Point point = bm.q;
         sb.append((int) Math.ceil(point.x / bm.p));
         sb.append("_");
         sb.append((int) Math.ceil(point.y / bm.p));
-        if (gibVar != null && gibVar.K) {
+        if (iibVar != null && iibVar.K) {
             str = "_g";
         } else {
             str = "";
         }
         String l = o40.l(sb, str, "_exif");
-        gib gibVar2 = this.n;
+        iib iibVar2 = this.n;
         wn2 wn2Var = this.p;
         ImageReceiver imageReceiver = this.c;
-        if (gibVar2 == null) {
+        if (iibVar2 == null) {
             imageReceiver.f();
-        } else if (gibVar2.K) {
-            Bitmap bitmap = gibVar2.M0;
+        } else if (iibVar2.K) {
+            Bitmap bitmap = iibVar2.M0;
             if (bitmap != null) {
                 imageReceiver.f0(bitmap);
             } else {
-                Bitmap bitmap2 = gibVar2.b1;
+                Bitmap bitmap2 = iibVar2.b1;
                 if (bitmap2 != null) {
                     imageReceiver.f0(bitmap2);
                 } else {
-                    String str2 = gibVar2.N;
+                    String str2 = iibVar2.N;
                     if (str2 != null) {
                         imageReceiver.e0(str2, l, null, null, 0L);
                     } else {
@@ -90,9 +90,9 @@ public final class vn2 {
             this.d.preparePlayer(Uri.fromFile(this.n.L), false, 1.0f);
             un2 un2Var3 = this.d;
             if (!wn2Var.w0) {
-                gib gibVar3 = this.n;
-                if (!gibVar3.Y && wn2Var.o0) {
-                    f = gibVar3.P;
+                iib iibVar3 = this.n;
+                if (!iibVar3.Y && wn2Var.o0) {
+                    f = iibVar3.P;
                     un2Var3.setVolume(f);
                     if (!wn2Var.o0 && !wn2Var.r0) {
                         this.d.pause();
@@ -107,7 +107,7 @@ public final class vn2 {
             }
             this.d.play();
         } else {
-            imageReceiver.e0(gibVar2.L.getAbsolutePath(), l, null, null, 0L);
+            imageReceiver.e0(iibVar2.L.getAbsolutePath(), l, null, null, 0L);
         }
         wn2Var.invalidate();
     }

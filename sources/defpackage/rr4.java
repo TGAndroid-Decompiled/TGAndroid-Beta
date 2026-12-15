@@ -16,12 +16,12 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 public abstract class rr4 {
-    public static final ep6 a = new ep6(2);
+    public static final gp6 a = new gp6(2);
     public static final v23 b = new v23((byte) 20);
 
     public static ds4 a(Context context, List list) {
         ds4 ds4Var;
-        ycf.a("FontProvider.getFontFamilyResult");
+        adf.a("FontProvider.getFontFamilyResult");
         try {
             ArrayList arrayList = new ArrayList();
             int i = 0;
@@ -48,20 +48,20 @@ public abstract class rr4 {
 
     public static ProviderInfo b(PackageManager packageManager, sr4 sr4Var, Resources resources) {
         v23 v23Var = b;
-        ep6 ep6Var = a;
-        ycf.a("FontProvider.getProvider");
+        gp6 gp6Var = a;
+        adf.a("FontProvider.getProvider");
         try {
             List list = sr4Var.d;
             String str = sr4Var.a;
             String str2 = sr4Var.b;
             if (list == null) {
-                list = hye.b(resources, 0);
+                list = jye.b(resources, 0);
             }
             ?? obj = new Object();
             obj.a = str;
             obj.b = str2;
             obj.c = list;
-            ProviderInfo providerInfo = (ProviderInfo) ep6Var.a(obj);
+            ProviderInfo providerInfo = (ProviderInfo) gp6Var.a(obj);
             if (providerInfo == null) {
                 providerInfo = packageManager.resolveContentProvider(str, 0);
                 if (providerInfo != null) {
@@ -81,7 +81,7 @@ public abstract class rr4 {
                                         break;
                                     }
                                 }
-                                ep6Var.b(obj, providerInfo);
+                                gp6Var.b(obj, providerInfo);
                             }
                         }
                         Trace.endSection();
@@ -104,7 +104,7 @@ public abstract class rr4 {
         Uri withAppendedId;
         int i3;
         boolean z;
-        ycf.a("FontProvider.query");
+        adf.a("FontProvider.query");
         try {
             ArrayList arrayList = new ArrayList();
             Uri build = new Uri.Builder().scheme("content").authority(str).build();
@@ -115,7 +115,7 @@ public abstract class rr4 {
                 yl4Var = new yl4(context, build);
             }
             String[] strArr = {"_id", "file_id", "font_ttc_index", "font_variation_settings", "font_weight", "font_italic", "result_code"};
-            ycf.a("ContentQueryWrapper.query");
+            adf.a("ContentQueryWrapper.query");
             try {
                 Cursor t = yl4Var.t(build, strArr, new String[]{sr4Var.c});
                 Trace.endSection();

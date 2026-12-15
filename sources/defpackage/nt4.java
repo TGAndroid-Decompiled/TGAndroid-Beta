@@ -32,7 +32,7 @@ public final class nt4 extends AnimatorListenerAdapter {
                     fragmentContextView.setVisibility(8);
                     ut4 ut4Var = fragmentContextView.p0;
                     if (ut4Var != null) {
-                        ((roa) ut4Var).b(false);
+                        ((toa) ut4Var).b(false);
                     }
                     fragmentContextView.f = null;
                     if (fragmentContextView.x0) {
@@ -57,7 +57,7 @@ public final class nt4 extends AnimatorListenerAdapter {
                 if (animatorSet3 != null && animatorSet3.equals(animator)) {
                     ut4 ut4Var2 = fragmentContextView.p0;
                     if (ut4Var2 != null) {
-                        ((roa) ut4Var2).b(false);
+                        ((toa) ut4Var2).b(false);
                     }
                     fragmentContextView.f = null;
                     if (fragmentContextView.x0) {
@@ -104,7 +104,7 @@ public final class nt4 extends AnimatorListenerAdapter {
                 if (animatorSet5 != null && animatorSet5.equals(animator)) {
                     ut4 ut4Var3 = fragmentContextView.p0;
                     if (ut4Var3 != null) {
-                        ((roa) ut4Var3).b(false);
+                        ((toa) ut4Var3).b(false);
                     }
                     fragmentContextView.f = null;
                     if (fragmentContextView.x0) {

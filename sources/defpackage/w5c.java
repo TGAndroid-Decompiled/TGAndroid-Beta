@@ -1,26 +1,63 @@
 package defpackage;
-public enum w5c extends c7c {
+public enum w5c extends e7c {
     public w5c() {
-        super("SelfClosingStartTag", 41);
+        super("AttributeValue_unquoted", 39);
     }
 
     @Override
-    public final void c(m4c m4cVar, ul1 ul1Var) {
+    public final void c(o4c o4cVar, ul1 ul1Var) {
+        String h = ul1Var.h(e7c.I0);
+        if (h.length() > 0) {
+            o4cVar.i.w(h);
+        }
         char d = ul1Var.d();
-        x4c x4cVar = c7c.a;
-        if (d != '>') {
-            if (d != 65535) {
-                m4cVar.m(this);
-                ul1Var.q();
-                m4cVar.c = c7c.X;
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != '\"' && d != '`') {
+                    z4c z4cVar = e7c.a;
+                    if (d != 65535) {
+                        if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                            if (d != '&') {
+                                if (d != '\'') {
+                                    switch (d) {
+                                        case '<':
+                                        case '=':
+                                            break;
+                                        case '>':
+                                            o4cVar.k();
+                                            o4cVar.c = z4cVar;
+                                            return;
+                                        default:
+                                            o4cVar.i.v(d);
+                                            return;
+                                    }
+                                }
+                            } else {
+                                int[] c = o4cVar.c('>', true);
+                                i4c i4cVar = o4cVar.i;
+                                if (c != null) {
+                                    i4cVar.x(c);
+                                    return;
+                                } else {
+                                    i4cVar.v('&');
+                                    return;
+                                }
+                            }
+                        }
+                    } else {
+                        o4cVar.l(this);
+                        o4cVar.c = z4cVar;
+                        return;
+                    }
+                }
+                o4cVar.m(this);
+                o4cVar.i.v(d);
                 return;
             }
-            m4cVar.l(this);
-            m4cVar.c = x4cVar;
+            o4cVar.c = e7c.X;
             return;
         }
-        m4cVar.i.l = true;
-        m4cVar.k();
-        m4cVar.c = x4cVar;
+        o4cVar.m(this);
+        o4cVar.i.v((char) 65533);
     }
 }

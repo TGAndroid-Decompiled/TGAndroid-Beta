@@ -3,7 +3,7 @@ package defpackage;
 import android.content.Context;
 import android.view.ActionMode;
 import android.view.Menu;
-public final class r82 extends uq8 {
+public final class r82 extends wq8 {
     public final t82 G;
 
     public r82(t82 t82Var, Context context, int i) {
@@ -28,9 +28,9 @@ public final class r82 extends uq8 {
     }
 
     @Override
-    public final void k(uq8 uq8Var) {
+    public final void k(wq8 wq8Var) {
         f73 f73Var = v82.E1;
-        ((v82) this.G.e).r0(uq8Var);
+        ((v82) this.G.e).r0(wq8Var);
     }
 
     @Override

@@ -1,26 +1,15 @@
 package defpackage;
-public final class r9d implements Runnable {
-    public final byte a;
-    public final u9d b;
 
-    public r9d(u9d u9dVar, byte b) {
-        this.a = b;
-        this.b = u9dVar;
-    }
+import org.telegram.tgnet.RequestTimeDelegate;
+public final class r9d {
+    public final ff1 a;
+    public final r69 b;
+    public final RequestTimeDelegate c;
+    public int d;
 
-    private final void a() {
-        u9d u9dVar = this.b;
-        u9dVar.g();
-        synchronized (u9dVar.a) {
-            if (u9dVar.u) {
-                return;
-            }
-            bm.g3(new r9d(u9dVar, (byte) 2), 1000L);
-        }
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r9d.run():void");
+    public r9d(ff1 ff1Var, r69 r69Var, RequestTimeDelegate requestTimeDelegate) {
+        this.a = ff1Var;
+        this.b = r69Var;
+        this.c = requestTimeDelegate;
     }
 }

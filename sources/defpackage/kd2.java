@@ -53,12 +53,12 @@ public final class kd2 {
                         yd2Var.Q5 = i3;
                         yd2Var.s2();
                         if (fq0Var.s == null) {
-                            xv9 V = eyb.V(eyb.u0(eyb.Yc, yd2Var.ic), 6, 6);
+                            zv9 V = gyb.V(gyb.u0(gyb.Yc, yd2Var.ic), 6, 6);
                             fq0Var.s = V;
                             V.setCallback(yd2Var);
-                            xv9 xv9Var = fq0Var.s;
+                            zv9 zv9Var = fq0Var.s;
                             int i4 = ((int) (fq0Var.c * f3)) + M;
-                            xv9Var.setBounds(i4, M2, ((int) (fq0Var.e * f3)) + i4, fq0Var.f + M2);
+                            zv9Var.setBounds(i4, M2, ((int) (fq0Var.e * f3)) + i4, fq0Var.f + M2);
                         }
                         fq0Var.s.setHotspot(f2, O1);
                         fq0Var.s.setState(yd2Var.N2);
@@ -71,13 +71,13 @@ public final class kd2 {
                 if (yd2Var.Q5 != -1) {
                     yd2Var.playSoundEffect(0);
                     fq0 fq0Var2 = (fq0) arrayList.get(yd2Var.Q5);
-                    xv9 xv9Var2 = fq0Var2.s;
-                    if (xv9Var2 != null) {
-                        xv9Var2.setState(StateSet.NOTHING);
+                    zv9 zv9Var2 = fq0Var2.s;
+                    if (zv9Var2 != null) {
+                        zv9Var2.setState(StateSet.NOTHING);
                     }
                     fq0Var2.c(false);
                     if (yd2Var.T5.r1) {
-                        Toast.makeText(yd2Var.getContext(), ii6.M0(2131748248, null), 1).show();
+                        Toast.makeText(yd2Var.getContext(), ki6.M0(2131748248, null), 1).show();
                     } else {
                         sd2 sd2Var = yd2Var.kb;
                         if (sd2Var != null && !fq0Var2.m) {
@@ -98,9 +98,9 @@ public final class kd2 {
                 }
             } else if (motionEvent.getAction() == 3 && (i = yd2Var.Q5) != -1) {
                 fq0 fq0Var3 = (fq0) arrayList.get(i);
-                xv9 xv9Var3 = fq0Var3.s;
-                if (xv9Var3 != null) {
-                    xv9Var3.setState(StateSet.NOTHING);
+                zv9 zv9Var3 = fq0Var3.s;
+                if (zv9Var3 != null) {
+                    zv9Var3.setState(StateSet.NOTHING);
                 }
                 fq0Var3.c(false);
                 yd2Var.Q5 = -1;
@@ -114,7 +114,7 @@ public final class kd2 {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.kd2.b(android.graphics.Canvas, java.util.ArrayList, int):void");
     }
 
-    public final void c(defpackage.bb7 r32, defpackage.qd r33, int r34, boolean r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kd2.c(bb7, qd, int, boolean):void");
+    public final void c(defpackage.db7 r32, defpackage.qd r33, int r34, boolean r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kd2.c(db7, qd, int, boolean):void");
     }
 }

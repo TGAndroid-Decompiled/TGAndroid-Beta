@@ -1,18 +1,18 @@
 package defpackage;
 public final class rh3 {
-    public static final rh3 c = new rh3(new in7((byte) 18));
+    public static final rh3 c = new rh3(new kn7((byte) 18));
     public static final String d;
     public static final String e;
     public final int a = 0;
     public final int b = 0;
 
     static {
-        String str = pmc.a;
+        String str = smc.a;
         d = "1";
         e = "2";
     }
 
-    public rh3(in7 in7Var) {
+    public rh3(kn7 kn7Var) {
     }
 
     public final boolean equals(Object obj) {

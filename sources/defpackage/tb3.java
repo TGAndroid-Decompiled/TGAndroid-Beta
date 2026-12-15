@@ -7,7 +7,7 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.view.View;
 import java.util.HashSet;
-public final class tb3 extends View implements xxb {
+public final class tb3 extends View implements zxb {
     Path a;
     public Paint b;
     public boolean c;
@@ -49,7 +49,7 @@ public final class tb3 extends View implements xxb {
     @Override
     public final void updateColors() {
         try {
-            this.b.setColor(eyb.v0(null, eyb.X5, false));
+            this.b.setColor(gyb.v0(null, gyb.X5, false));
             invalidate();
         } catch (Exception e) {
             cg4.g(e, true);

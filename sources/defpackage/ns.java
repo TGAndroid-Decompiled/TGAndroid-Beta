@@ -7,7 +7,7 @@ import android.graphics.RectF;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.HashSet;
-public final class ns extends LinearLayout implements xxb {
+public final class ns extends LinearLayout implements zxb {
     public static final int h = 0;
     public Paint a;
     public Paint b;
@@ -20,11 +20,11 @@ public final class ns extends LinearLayout implements xxb {
         this.e = f;
         this.f = true;
         TextView textView = this.d;
-        int v0 = eyb.v0(null, eyb.A6, false);
-        int i = eyb.C6;
-        textView.setTextColor(hp2.f(f, v0, eyb.v0(null, i, false)));
+        int v0 = gyb.v0(null, gyb.A6, false);
+        int i = gyb.C6;
+        textView.setTextColor(hp2.f(f, v0, gyb.v0(null, i, false)));
         Paint paint = this.a;
-        paint.setColor(hp2.f(f, hp2.o(eyb.v0(null, eyb.G6, false), 63), eyb.v0(null, i, false)));
+        paint.setColor(hp2.f(f, hp2.o(gyb.v0(null, gyb.G6, false), 63), gyb.v0(null, i, false)));
         paint.setStrokeWidth(Math.max(2, bm.M(bm.U1(0.5f, 2.0f, f))));
         invalidate();
     }

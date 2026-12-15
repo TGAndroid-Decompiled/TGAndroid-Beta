@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.List;
-public final class ij0 implements lj0, m79 {
+public final class ij0 implements lj0, o79 {
     public final byte a;
     public final mj0 b;
 

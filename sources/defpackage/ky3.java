@@ -37,13 +37,13 @@ public final class ky3 extends vy0 {
     public int F1;
     public final int G1;
     public final fy3 H1;
-    public hn8 I1;
+    public jn8 I1;
     public View J1;
     public int K1;
     public int L1;
-    public final ckd M1;
+    public final ekd M1;
     public final gy3 h1;
-    public final m9d i1;
+    public final o9d i1;
     public View j1;
     public final FrameLayout k1;
     public WebChromeClient.CustomViewCallback l1;
@@ -76,12 +76,12 @@ public final class ky3 extends vy0 {
         this.u1 = new int[2];
         this.B1 = -2;
         this.H1 = new fy3(this);
-        this.M1 = new ckd(this);
+        this.M1 = new ekd(this);
         this.U = true;
         this.t0 = false;
         this.u0 = false;
         this.G1 = i3;
-        if (dt8.B(activity)) {
+        if (ft8.B(activity)) {
             this.o1 = activity;
         }
         this.A1 = str4;
@@ -105,7 +105,7 @@ public final class ky3 extends vy0 {
         frameLayout.setBackgroundColor(-16777216);
         frameLayout.setFitsSystemWindows(true);
         frameLayout.setOnTouchListener(new y52((byte) 5));
-        this.c.addView(frameLayout, j3f.c(-1.0f, -1));
+        this.c.addView(frameLayout, l3f.c(-1.0f, -1));
         frameLayout.setVisibility(4);
         kd kdVar = new kd((byte) 17, activity, this);
         this.r1 = kdVar;
@@ -125,16 +125,16 @@ public final class ky3 extends vy0 {
         } else {
             i4 = 0;
         }
-        kdVar.addView(gy3Var, j3f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, i4 + 84));
-        m9d m9dVar = new m9d(activity, true, new hy3(this));
-        this.i1 = m9dVar;
-        m9dVar.setVisibility(4);
+        kdVar.addView(gy3Var, l3f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, i4 + 84));
+        o9d o9dVar = new o9d(activity, true, new hy3(this));
+        this.i1 = o9dVar;
+        o9dVar.setVisibility(4);
         if (z) {
             i5 = 22;
         } else {
             i5 = 0;
         }
-        kdVar.addView(m9dVar, j3f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, i5 + 74));
+        kdVar.addView(o9dVar, l3f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, i5 + 74));
         View view = new View(activity);
         this.m1 = view;
         view.setBackgroundColor(-16777216);
@@ -144,7 +144,7 @@ public final class ky3 extends vy0 {
         } else {
             i6 = 0;
         }
-        kdVar.addView(view, j3f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, i6 + 84));
+        kdVar.addView(view, l3f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, i6 + 84));
         RadialProgressView radialProgressView = new RadialProgressView(activity, null);
         this.n1 = radialProgressView;
         radialProgressView.setVisibility(4);
@@ -153,57 +153,57 @@ public final class ky3 extends vy0 {
         } else {
             i7 = 0;
         }
-        kdVar.addView(radialProgressView, j3f.d(-2, -2.0f, 17, 0.0f, 0.0f, 0.0f, (i7 + 84) / 2));
+        kdVar.addView(radialProgressView, l3f.d(-2, -2.0f, 17, 0.0f, 0.0f, 0.0f, (i7 + 84) / 2));
         if (z) {
             TextView textView = new TextView(activity);
             f = 18.0f;
             textView.setTextSize(1, 16.0f);
-            gzb.X(textView, eyb.d5, null);
+            izb.X(textView, gyb.d5, null);
             textView.setText(str2);
             textView.setSingleLine(true);
             textView.setTypeface(bm.o());
             textView.setEllipsize(TextUtils.TruncateAt.END);
             textView.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
-            kdVar.addView(textView, j3f.d(-1, -2.0f, 83, 0.0f, 0.0f, 0.0f, 77.0f));
+            kdVar.addView(textView, l3f.d(-1, -2.0f, 83, 0.0f, 0.0f, 0.0f, 77.0f));
         } else {
             f = 18.0f;
         }
         TextView textView2 = new TextView(activity);
         textView2.setTextSize(1, 14.0f);
-        gzb.X(textView2, eyb.j5, null);
+        izb.X(textView2, gyb.j5, null);
         textView2.setText(str);
         textView2.setSingleLine(true);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView2.setEllipsize(truncateAt);
         textView2.setPadding(bm.M(f), 0, bm.M(f), 0);
-        kdVar.addView(textView2, j3f.d(-1, -2.0f, 83, 0.0f, 0.0f, 0.0f, 57.0f));
+        kdVar.addView(textView2, l3f.d(-1, -2.0f, 83, 0.0f, 0.0f, 0.0f, 57.0f));
         View view2 = new View(activity);
-        gzb.h(eyb.E5, null, view2);
+        izb.h(gyb.E5, null, view2);
         kdVar.addView(view2, new FrameLayout.LayoutParams(-1, 1, 83));
         ((FrameLayout.LayoutParams) view2.getLayoutParams()).bottomMargin = bm.M(48.0f);
         FrameLayout frameLayout2 = new FrameLayout(activity);
-        gzb.h(eyb.b5, null, frameLayout2);
-        kdVar.addView(frameLayout2, j3f.e(-1, 48, 83));
+        izb.h(gyb.b5, null, frameLayout2);
+        kdVar.addView(frameLayout2, l3f.e(-1, 48, 83));
         LinearLayout linearLayout = new LinearLayout(activity);
         linearLayout.setOrientation(0);
         linearLayout.setWeightSum(1.0f);
-        frameLayout2.addView(linearLayout, j3f.e(-2, -1, 53));
+        frameLayout2.addView(linearLayout, l3f.e(-2, -1, 53));
         TextView textView3 = new TextView(activity);
         textView3.setTextSize(1, 14.0f);
-        int i9 = eyb.i5;
-        gzb.X(textView3, i9, null);
+        int i9 = gyb.i5;
+        izb.X(textView3, i9, null);
         textView3.setGravity(17);
         textView3.setSingleLine(true);
         textView3.setEllipsize(truncateAt);
-        int i10 = eyb.C5;
-        xv9 c0 = eyb.c0(eyb.v0(null, i10, false), 0, -1);
-        czb M = gzb.M(i10);
+        int i10 = gyb.C5;
+        zv9 c0 = gyb.c0(gyb.v0(null, i10, false), 0, -1);
+        ezb M = izb.M(i10);
         textView3.setBackground(c0);
-        gzb.j(textView3, c0, null, M, null);
+        izb.j(textView3, c0, null, M, null);
         textView3.setPadding(bm.M(f), 0, bm.M(f), 0);
-        textView3.setText(ii6.M0(2131752000, null).toUpperCase());
+        textView3.setText(ki6.M0(2131752000, null).toUpperCase());
         textView3.setTypeface(bm.o());
-        frameLayout2.addView(textView3, j3f.r(-2, -1, 51));
+        frameLayout2.addView(textView3, l3f.r(-2, -1, 51));
         textView3.setOnClickListener(new View.OnClickListener(this) {
             public final ky3 b;
 
@@ -221,7 +221,7 @@ public final class ky3 extends vy0 {
                         return;
                     case 1:
                         gy3 gy3Var2 = ky3Var.h1;
-                        hn8 a = bf3.c().a();
+                        jn8 a = bf3.c().a();
                         if (a != null) {
                             a.b();
                             Objects.requireNonNull(view3);
@@ -260,22 +260,22 @@ public final class ky3 extends vy0 {
         LinearLayout linearLayout2 = new LinearLayout(activity);
         this.p1 = linearLayout2;
         linearLayout2.setVisibility(4);
-        frameLayout2.addView(linearLayout2, j3f.e(-2, -1, 17));
+        frameLayout2.addView(linearLayout2, l3f.e(-2, -1, 17));
         ImageView imageView = new ImageView(activity);
         this.s1 = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
         imageView.setImageResource(2131231280);
-        imageView.setContentDescription(ii6.M0(2131754803, null));
+        imageView.setContentDescription(ki6.M0(2131754803, null));
         imageView.setEnabled(false);
         imageView.setAlpha(0.5f);
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        gzb.s(imageView, i9, null, mode);
-        xv9 c02 = eyb.c0(eyb.v0(null, i10, false), 0, -1);
-        czb M2 = gzb.M(i10);
+        izb.s(imageView, i9, null, mode);
+        zv9 c02 = gyb.c0(gyb.v0(null, i10, false), 0, -1);
+        ezb M2 = izb.M(i10);
         imageView.setBackground(c02);
-        gzb.j(imageView, c02, null, M2, null);
-        linearLayout2.addView(imageView, j3f.d(48, 48.0f, 51, 0.0f, 0.0f, 4.0f, 0.0f));
+        izb.j(imageView, c02, null, M2, null);
+        linearLayout2.addView(imageView, l3f.d(48, 48.0f, 51, 0.0f, 0.0f, 4.0f, 0.0f));
         imageView.setOnClickListener(new View.OnClickListener(this) {
             public final ky3 b;
 
@@ -293,7 +293,7 @@ public final class ky3 extends vy0 {
                         return;
                     case 1:
                         gy3 gy3Var2 = ky3Var.h1;
-                        hn8 a = bf3.c().a();
+                        jn8 a = bf3.c().a();
                         if (a != null) {
                             a.b();
                             Objects.requireNonNull(view3);
@@ -346,7 +346,7 @@ public final class ky3 extends vy0 {
                         return;
                     case 1:
                         gy3 gy3Var2 = ky3Var.h1;
-                        hn8 a = bf3.c().a();
+                        jn8 a = bf3.c().a();
                         if (a != null) {
                             a.b();
                             Objects.requireNonNull(view3);
@@ -385,44 +385,44 @@ public final class ky3 extends vy0 {
         ImageView imageView2 = new ImageView(activity);
         imageView2.setScaleType(scaleType);
         imageView2.setImageResource(2131232113);
-        imageView2.setContentDescription(ii6.M0(2131751721, null));
-        gzb.s(imageView2, i9, null, mode);
-        xv9 c03 = eyb.c0(eyb.v0(null, i10, false), 0, -1);
-        czb M3 = gzb.M(i10);
+        imageView2.setContentDescription(ki6.M0(2131751721, null));
+        izb.s(imageView2, i9, null, mode);
+        zv9 c03 = gyb.c0(gyb.v0(null, i10, false), 0, -1);
+        ezb M3 = izb.M(i10);
         imageView2.setBackground(c03);
-        gzb.j(imageView2, c03, null, M3, null);
-        linearLayout2.addView(imageView2, j3f.e(48, 48, 51));
+        izb.j(imageView2, c03, null, M3, null);
+        linearLayout2.addView(imageView2, l3f.e(48, 48, 51));
         imageView2.setOnClickListener(onClickListener);
         TextView textView4 = new TextView(activity);
         this.q1 = textView4;
         textView4.setTextSize(1, 14.0f);
-        gzb.X(textView4, i9, null);
+        izb.X(textView4, i9, null);
         textView4.setGravity(17);
         textView4.setSingleLine(true);
         textView4.setEllipsize(truncateAt);
-        xv9 c04 = eyb.c0(eyb.v0(null, i10, false), 0, -1);
-        czb M4 = gzb.M(i10);
+        zv9 c04 = gyb.c0(gyb.v0(null, i10, false), 0, -1);
+        ezb M4 = izb.M(i10);
         textView4.setBackground(c04);
-        gzb.j(textView4, c04, null, M4, null);
+        izb.j(textView4, c04, null, M4, null);
         textView4.setPadding(bm.M(f), 0, bm.M(f), 0);
-        textView4.setText(ii6.M0(2131751726, null).toUpperCase());
+        textView4.setText(ki6.M0(2131751726, null).toUpperCase());
         textView4.setTypeface(bm.o());
-        linearLayout.addView(textView4, j3f.e(-2, -1, 51));
+        linearLayout.addView(textView4, l3f.e(-2, -1, 51));
         textView4.setOnClickListener(onClickListener);
         TextView textView5 = new TextView(activity);
         textView5.setTextSize(1, 14.0f);
-        gzb.X(textView5, i9, null);
+        izb.X(textView5, i9, null);
         textView5.setGravity(17);
         textView5.setSingleLine(true);
         textView5.setEllipsize(truncateAt);
-        xv9 c05 = eyb.c0(eyb.v0(null, i10, false), 0, -1);
-        czb M5 = gzb.M(i10);
+        zv9 c05 = gyb.c0(gyb.v0(null, i10, false), 0, -1);
+        ezb M5 = izb.M(i10);
         textView5.setBackground(c05);
-        gzb.j(textView5, c05, null, M5, null);
+        izb.j(textView5, c05, null, M5, null);
         textView5.setPadding(bm.M(f), 0, bm.M(f), 0);
-        textView5.setText(ii6.M0(2131747440, null).toUpperCase());
+        textView5.setText(ki6.M0(2131747440, null).toUpperCase());
         textView5.setTypeface(bm.o());
-        linearLayout.addView(textView5, j3f.e(-2, -1, 51));
+        linearLayout.addView(textView5, l3f.e(-2, -1, 51));
         textView5.setOnClickListener(new View.OnClickListener(this) {
             public final ky3 b;
 
@@ -440,7 +440,7 @@ public final class ky3 extends vy0 {
                         return;
                     case 1:
                         gy3 gy3Var2 = ky3Var.h1;
-                        hn8 a = bf3.c().a();
+                        jn8 a = bf3.c().a();
                         if (a != null) {
                             a.b();
                             Objects.requireNonNull(view3);
@@ -476,7 +476,7 @@ public final class ky3 extends vy0 {
                 }
             }
         });
-        if (!m9d.a(str4) && !m9d.a(str3)) {
+        if (!o9d.a(str4) && !o9d.a(str3)) {
             z2 = false;
         } else {
             z2 = true;
@@ -486,19 +486,19 @@ public final class ky3 extends vy0 {
         } else {
             i8 = 4;
         }
-        m9dVar.setVisibility(i8);
+        o9dVar.setVisibility(i8);
         if (z2) {
-            i9d i9dVar = m9dVar.g0;
-            i9dVar.setVisibility(4);
+            k9d k9dVar = o9dVar.g0;
+            k9dVar.setVisibility(4);
             b = 0;
-            i9dVar.d(false, false);
-            m9dVar.j(true, false);
+            k9dVar.d(false, false);
+            o9dVar.j(true, false);
         } else {
             b = 0;
         }
         this.x0 = new iy3(this, z2);
         this.v1 = new ey3(b, a.b, this);
-        String e = m9d.e(str4);
+        String e = o9d.e(str4);
         if (e != null || !z2) {
             radialProgressView.setVisibility(b);
             gy3Var.setVisibility(b);
@@ -508,13 +508,13 @@ public final class ky3 extends vy0 {
             }
             textView4.setVisibility(4);
             gy3Var.setKeepScreenOn(true);
-            m9dVar.setVisibility(4);
-            m9dVar.getControlsView().setVisibility(4);
-            m9dVar.getTextureView().setVisibility(4);
-            if (m9dVar.getTextureImageView() != null) {
-                m9dVar.getTextureImageView().setVisibility(4);
+            o9dVar.setVisibility(4);
+            o9dVar.getControlsView().setVisibility(4);
+            o9dVar.getTextureView().setVisibility(4);
+            if (o9dVar.getTextureImageView() != null) {
+                o9dVar.getTextureImageView().setVisibility(4);
             }
-            if (e != null && "disabled".equals(mj7.s1(this.a).n4.R0.f)) {
+            if (e != null && "disabled".equals(oj7.s1(this.a).n4.R0.f)) {
                 imageView.setVisibility(8);
             }
         }
@@ -529,21 +529,21 @@ public final class ky3 extends vy0 {
         N1 = this;
     }
 
-    public static void D0(e eVar, bb7 bb7Var, sl8 sl8Var, String str, String str2, String str3, String str4, int i, int i2, int i3, boolean z) {
+    public static void D0(e eVar, db7 db7Var, ul8 ul8Var, String str, String str2, String str3, String str4, int i, int i2, int i3, boolean z) {
         String str5;
         TLRPC.MessageMedia messageMedia;
         ky3 ky3Var = N1;
         if (ky3Var != null) {
             ky3Var.z0();
         }
-        if (bb7Var != null && (messageMedia = bb7Var.k.media) != null && messageMedia.webpage != null) {
-            str5 = m9d.e(str4);
+        if (db7Var != null && (messageMedia = db7Var.k.media) != null && messageMedia.webpage != null) {
+            str5 = o9d.e(str4);
         } else {
             str5 = null;
         }
         if (str5 != null) {
             PhotoViewer.r0().T1(null, eVar, null);
-            PhotoViewer.r0().m1(bb7Var, null, null, null, null, null, null, 0, sl8Var, null, 0L, 0L, 0L, true, null, Integer.valueOf(i3));
+            PhotoViewer.r0().m1(db7Var, null, null, null, null, null, null, 0, ul8Var, null, 0L, 0L, 0L, true, null, Integer.valueOf(i3));
             return;
         }
         ky3 ky3Var2 = new ky3(eVar.getParentActivity(), str, str2, str3, str4, i, i2, i3);
@@ -554,8 +554,8 @@ public final class ky3 extends vy0 {
 
     @Override
     public final boolean A() {
-        m9d m9dVar = this.i1;
-        if (m9dVar.getVisibility() == 0 && m9dVar.U) {
+        o9d o9dVar = this.i1;
+        if (o9dVar.getVisibility() == 0 && o9dVar.U) {
             return false;
         }
         return true;
@@ -566,8 +566,8 @@ public final class ky3 extends vy0 {
         ImageView imageView;
         if (this.h1 != null && C0()) {
             if (this.J1 != this.h1) {
-                m9d m9dVar = this.i1;
-                if (m9dVar.V && (imageView = m9dVar.e0) != null) {
+                o9d o9dVar = this.i1;
+                if (o9dVar.V && (imageView = o9dVar.e0) != null) {
                     imageView.callOnClick();
                     return;
                 }
@@ -594,7 +594,7 @@ public final class ky3 extends vy0 {
             } else {
                 i = 0;
             }
-            kdVar.addView(gy3Var, 0, j3f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, i + 84));
+            kdVar.addView(gy3Var, 0, l3f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, i + 84));
             this.d0 = true;
             show();
             y0();
@@ -609,11 +609,11 @@ public final class ky3 extends vy0 {
         return false;
     }
 
-    public final bf9 B0(boolean z, float f) {
-        hn8 hn8Var;
+    public final df9 B0(boolean z, float f) {
+        jn8 jn8Var;
         up4 up4Var;
         RectF rectF = new RectF();
-        if (!z && (hn8Var = this.I1) != null && (up4Var = hn8Var.e) != null) {
+        if (!z && (jn8Var = this.I1) != null && (up4Var = jn8Var.e) != null) {
             up4Var.g(rectF);
         } else {
             up4.k(rectF, 1000, Math.round(1000.0f / f));
@@ -627,22 +627,22 @@ public final class ky3 extends vy0 {
     }
 
     public final boolean C0() {
-        hn8 hn8Var = this.I1;
-        if (hn8Var != null && hn8Var.g()) {
+        jn8 jn8Var = this.I1;
+        if (jn8Var != null && jn8Var.g()) {
             return true;
         }
         return false;
     }
 
     public final void E0(View view, int i, int i2) {
-        hn8 a = bf3.c().a();
+        jn8 a = bf3.c().a();
         if (a != null) {
             a.b();
         }
         this.J1 = view;
         this.K1 = i;
         this.L1 = i2;
-        hn8 k = bf3.c().k(this.M1);
+        jn8 k = bf3.c().k(this.M1);
         this.I1 = k;
         k.i(this.o1, null, true);
     }
@@ -658,22 +658,22 @@ public final class ky3 extends vy0 {
     }
 
     public final void F0() {
-        m9d m9dVar = this.i1;
-        View aspectRatioView = m9dVar.getAspectRatioView();
+        o9d o9dVar = this.i1;
+        View aspectRatioView = o9dVar.getAspectRatioView();
         int[] iArr = this.u1;
         aspectRatioView.getLocationInWindow(iArr);
         iArr[0] = iArr[0] - M();
-        if (!m9dVar.f() && !this.E1) {
-            TextureView textureView = m9dVar.getTextureView();
+        if (!o9dVar.f() && !this.E1) {
+            TextureView textureView = o9dVar.getTextureView();
             textureView.setTranslationX(iArr[0]);
             textureView.setTranslationY(iArr[1]);
-            ImageView textureImageView = m9dVar.getTextureImageView();
+            ImageView textureImageView = o9dVar.getTextureImageView();
             if (textureImageView != null) {
                 textureImageView.setTranslationX(iArr[0]);
                 textureImageView.setTranslationY(iArr[1]);
             }
         }
-        View controlsView = m9dVar.getControlsView();
+        View controlsView = o9dVar.getControlsView();
         if (controlsView.getParent() == this.c) {
             controlsView.setTranslationY(iArr[1]);
         } else {
@@ -683,20 +683,20 @@ public final class ky3 extends vy0 {
 
     @Override
     public final void W(Configuration configuration) {
-        m9d m9dVar = this.i1;
-        if (m9dVar.getVisibility() == 0 && m9dVar.x && !m9dVar.f()) {
+        o9d o9dVar = this.i1;
+        if (o9dVar.getVisibility() == 0 && o9dVar.x && !o9dVar.f()) {
             int i = configuration.orientation;
-            boolean z = m9dVar.U;
+            boolean z = o9dVar.U;
             if (i == 2) {
                 if (!z && !z) {
-                    m9dVar.U = true;
-                    m9dVar.m();
-                    m9dVar.l(false);
+                    o9dVar.U = true;
+                    o9dVar.m();
+                    o9dVar.l(false);
                 }
             } else if (z && z) {
-                m9dVar.U = false;
-                m9dVar.m();
-                m9dVar.l(false);
+                o9dVar.U = false;
+                o9dVar.m();
+                o9dVar.l(false);
             }
         }
     }
@@ -708,28 +708,28 @@ public final class ky3 extends vy0 {
             int i2 = i - 1;
             this.F1 = i2;
             if (i2 == 0) {
-                m9d m9dVar = this.i1;
-                TextureView textureView = m9dVar.d;
-                ImageView imageView = m9dVar.e;
+                o9d o9dVar = this.i1;
+                TextureView textureView = o9dVar.d;
+                ImageView imageView = o9dVar.e;
                 if (imageView != null) {
                     try {
                         int width = textureView.getWidth();
                         int height = textureView.getHeight();
                         Bitmap.Config config = Bitmap.Config.ARGB_8888;
                         Bitmap a = zd1.a(width, height);
-                        m9dVar.h = a;
-                        m9dVar.n.getBitmap(a);
+                        o9dVar.h = a;
+                        o9dVar.n.getBitmap(a);
                     } catch (Throwable th) {
-                        Bitmap bitmap = m9dVar.h;
+                        Bitmap bitmap = o9dVar.h;
                         if (bitmap != null) {
                             bitmap.recycle();
-                            m9dVar.h = null;
+                            o9dVar.h = null;
                         }
                         cg4.g(th, true);
                     }
-                    if (m9dVar.h != null) {
+                    if (o9dVar.h != null) {
                         imageView.setVisibility(0);
-                        imageView.setImageBitmap(m9dVar.h);
+                        imageView.setImageBitmap(o9dVar.h);
                     } else {
                         imageView.setImageDrawable(null);
                     }
@@ -758,12 +758,12 @@ public final class ky3 extends vy0 {
     @Override
     public final boolean e0(View view) {
         int M;
-        m9d m9dVar = this.i1;
-        if (view == m9dVar.getControlsView()) {
+        o9d o9dVar = this.i1;
+        if (view == o9dVar.getControlsView()) {
             ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-            layoutParams.width = m9dVar.getMeasuredWidth();
-            int measuredHeight = m9dVar.getAspectRatioView().getMeasuredHeight();
-            if (m9dVar.U) {
+            layoutParams.width = o9dVar.getMeasuredWidth();
+            int measuredHeight = o9dVar.getAspectRatioView().getMeasuredHeight();
+            if (o9dVar.U) {
                 M = 0;
             } else {
                 M = bm.M(10.0f);
@@ -774,11 +774,11 @@ public final class ky3 extends vy0 {
     }
 
     public final void y0() {
-        hn8 hn8Var = this.I1;
-        if (hn8Var != null) {
+        jn8 jn8Var = this.I1;
+        if (jn8Var != null) {
             this.I1 = null;
-            hn8Var.a(new jn0((byte) 10));
-            hn8Var.h();
+            jn8Var.a(new jn0((byte) 10));
+            jn8Var.h();
         }
     }
 
@@ -790,14 +790,14 @@ public final class ky3 extends vy0 {
             gy3Var.loadUrl("about:blank");
             gy3Var.destroy();
         }
-        hn8 hn8Var = this.I1;
-        if (hn8Var != null) {
+        jn8 jn8Var = this.I1;
+        if (jn8Var != null) {
             this.I1 = null;
-            hn8Var.b();
+            jn8Var.b();
         }
-        m9d m9dVar = this.i1;
-        if (m9dVar != null) {
-            m9dVar.b();
+        o9d o9dVar = this.i1;
+        if (o9dVar != null) {
+            o9dVar.b();
         }
         N1 = null;
         F();

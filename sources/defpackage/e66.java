@@ -1,52 +1,94 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import org.telegram.messenger.a;
-import ru.noties.jlatexmath.JLatexMathAndroid;
-import ru.noties.jlatexmath.JLatexMathDrawable;
-public final class e66 {
-    public static volatile boolean e = false;
-    public final Bitmap a;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class e66 extends c4 {
+    public static final Parcelable.Creator<e66> CREATOR = new rvf((byte) 2);
+    public final long a;
     public final int b;
-    public final int c;
-    public final int d;
+    public final boolean c;
+    public final String d;
+    public final x2e e;
 
-    public e66(Bitmap bitmap, int i, int i2, int i3) {
-        this.a = bitmap;
+    public e66(long j, int i, boolean z, String str, x2e x2eVar) {
+        this.a = j;
         this.b = i;
-        this.c = i2;
-        this.d = i3;
+        this.c = z;
+        this.d = str;
+        this.e = x2eVar;
     }
 
-    public static e66 a(String str, float f, boolean z) {
-        if (str != null && !str.isEmpty()) {
-            try {
-                if (!e) {
-                    synchronized (e66.class) {
-                        if (!e) {
-                            JLatexMathAndroid.init(a.b);
-                            e = true;
-                        }
-                    }
-                }
-                JLatexMathDrawable build = JLatexMathDrawable.builder(str).textSize(f).build();
-                int intrinsicWidth = build.getIntrinsicWidth();
-                int intrinsicHeight = build.getIntrinsicHeight();
-                if (intrinsicWidth > 0 && intrinsicHeight > 0) {
-                    Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, intrinsicHeight, Bitmap.Config.ALPHA_8);
-                    int i = 0;
-                    build.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
-                    build.draw(new Canvas(createBitmap));
-                    if (z) {
-                        i = build.icon().getIconDepth();
-                    }
-                    return new e66(createBitmap, intrinsicWidth, intrinsicHeight, i);
-                }
-            } catch (Throwable th) {
-                cg4.g(th, true);
-            }
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof e66)) {
+            return false;
         }
-        return null;
+        e66 e66Var = (e66) obj;
+        if (this.a != e66Var.a || this.b != e66Var.b || this.c != e66Var.c || !l6f.a(this.d, e66Var.d) || !l6f.a(this.e, e66Var.e)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Integer.valueOf(this.b), Boolean.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder r = jo4.r("LastLocationRequest[");
+        long j = this.a;
+        if (j != Long.MAX_VALUE) {
+            r.append("maxAge=");
+            n5e.a(j, r);
+        }
+        int i = this.b;
+        if (i != 0) {
+            r.append(", ");
+            if (i != 0) {
+                if (i != 1) {
+                    if (i == 2) {
+                        str = "GRANULARITY_FINE";
+                    } else {
+                        ld8.h();
+                        return null;
+                    }
+                } else {
+                    str = "GRANULARITY_COARSE";
+                }
+            } else {
+                str = "GRANULARITY_PERMISSION_LEVEL";
+            }
+            r.append(str);
+        }
+        if (this.c) {
+            r.append(", bypass");
+        }
+        String str2 = this.d;
+        if (str2 != null) {
+            r.append(", moduleId=");
+            r.append(str2);
+        }
+        x2e x2eVar = this.e;
+        if (x2eVar != null) {
+            r.append(", impersonation=");
+            r.append(x2eVar);
+        }
+        r.append(']');
+        return r.toString();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.q(parcel, 1, 8);
+        parcel.writeLong(this.a);
+        q9f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        q9f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        q9f.l(parcel, 4, this.d);
+        q9f.k(parcel, 5, this.e, i);
+        q9f.s(parcel, r);
     }
 }

@@ -11,12 +11,12 @@ public abstract class g03 extends d2 implements b03 {
     }
 
     public boolean d(d03 d03Var) {
-        return !(this instanceof wic);
+        return !(this instanceof yic);
     }
 
     public g03 e(int i) {
-        u3f.a(i);
-        return new db6(this, i);
+        w3f.a(i);
+        return new fb6(this, i);
     }
 
     @Override

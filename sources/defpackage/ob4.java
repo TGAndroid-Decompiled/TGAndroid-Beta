@@ -55,20 +55,20 @@ public final class ob4 {
         return ob4Var2;
     }
 
-    public final void a(bb7 bb7Var, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
+    public final void a(db7 db7Var, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
         TLRPC.TL_editFactCheck tL_editFactCheck;
         if (TextUtils.isEmpty(tL_textWithEntities.text)) {
             if (z) {
                 return;
             }
             TLRPC.TL_deleteFactCheck tL_deleteFactCheck = new TLRPC.TL_deleteFactCheck();
-            tL_deleteFactCheck.peer = mj7.s1(this.a).j1(bb7.B0(bb7Var.k));
-            tL_deleteFactCheck.msg_id = bb7Var.f1();
+            tL_deleteFactCheck.peer = oj7.s1(this.a).j1(db7.B0(db7Var.k));
+            tL_deleteFactCheck.msg_id = db7Var.f1();
             tL_editFactCheck = tL_deleteFactCheck;
         } else {
             TLRPC.TL_editFactCheck tL_editFactCheck2 = new TLRPC.TL_editFactCheck();
-            tL_editFactCheck2.peer = mj7.s1(this.a).j1(bb7.B0(bb7Var.k));
-            tL_editFactCheck2.msg_id = bb7Var.f1();
+            tL_editFactCheck2.peer = oj7.s1(this.a).j1(db7.B0(db7Var.k));
+            tL_editFactCheck2.msg_id = db7Var.f1();
             tL_editFactCheck2.text = tL_textWithEntities;
             tL_editFactCheck = tL_editFactCheck2;
         }
@@ -81,7 +81,7 @@ public final class ob4 {
         ConnectionsManager.getInstance(this.a).sendRequest(tL_editFactCheck, new ek1(this, tL_textWithEntities, z, deVar, (byte) 6));
     }
 
-    public final void c(Activity activity, ayb aybVar, bb7 bb7Var) {
+    public final void c(Activity activity, cyb cybVar, db7 db7Var) {
         View view;
         boolean z;
         AlertDialog$Builder alertDialog$Builder;
@@ -95,59 +95,59 @@ public final class ob4 {
         } else {
             view = null;
         }
-        if (Q != null && (Q.getFragmentView() instanceof nwa) && ((nwa) Q.getFragmentView()).J() > bm.M(20.0f)) {
+        if (Q != null && (Q.getFragmentView() instanceof pwa) && ((pwa) Q.getFragmentView()).J() > bm.M(20.0f)) {
             z = true;
         } else {
             z = false;
         }
         de[] deVarArr = new de[1];
         if (z) {
-            alertDialog$Builder = new AlertDialog$Builder(0, aybVar, activity);
+            alertDialog$Builder = new AlertDialog$Builder(0, cybVar, activity);
         } else {
-            alertDialog$Builder = new AlertDialog$Builder(0, aybVar, activity);
+            alertDialog$Builder = new AlertDialog$Builder(0, cybVar, activity);
         }
         AlertDialog$Builder alertDialog$Builder2 = alertDialog$Builder;
         TextView[] textViewArr = new TextView[1];
-        if (bb7Var != null && (message = bb7Var.k) != null && message.factcheck != null) {
+        if (db7Var != null && (message = db7Var.k) != null && message.factcheck != null) {
             z2 = false;
         } else {
             z2 = true;
         }
-        String M0 = ii6.M0(2131750811, null);
+        String M0 = ki6.M0(2131750811, null);
         de deVar = alertDialog$Builder2.a;
         deVar.S = M0;
         int i2 = this.a;
-        int f = mj7.s1(i2).n4.f3.f();
-        final kb4 kb4Var = new kb4(activity, aybVar, f, aybVar);
+        int f = oj7.s1(i2).n4.f3.f();
+        final kb4 kb4Var = new kb4(activity, cybVar, f, cybVar);
         kb4Var.s0 = true;
         boolean z3 = z2;
-        kb4Var.setOnEditorActionListener(new lb4(this, kb4Var, f, bb7Var, z3, deVarArr, view));
-        qy6.d0(i2).O(bm.G0(), true);
+        kb4Var.setOnEditorActionListener(new lb4(this, kb4Var, f, db7Var, z3, deVarArr, view));
+        sy6.d0(i2).O(bm.G0(), true);
         kb4Var.setTextSize(1, 18.0f);
-        gzb.X(kb4Var, eyb.d5, aybVar);
-        gzb.l(kb4Var, 34, eyb.Gi, aybVar);
-        kb4Var.setHintText(ii6.M0(2131750808, null));
+        izb.X(kb4Var, gyb.d5, cybVar);
+        izb.l(kb4Var, 34, gyb.Gi, cybVar);
+        kb4Var.setHintText(ki6.M0(2131750808, null));
         kb4Var.setFocusable(true);
         kb4Var.setInputType(147457);
-        gzb.F(kb4Var, eyb.e6, eyb.f6, eyb.j7, aybVar);
+        izb.F(kb4Var, gyb.e6, gyb.f6, gyb.j7, cybVar);
         kb4Var.setImeOptions(6);
         kb4Var.setBackgroundDrawable(null);
         kb4Var.setPadding(0, bm.M(6.0f), 0, bm.M(6.0f));
-        TLRPC.TL_factCheck S0 = bb7Var.S0();
+        TLRPC.TL_factCheck S0 = db7Var.S0();
         if (S0 != null && (tL_textWithEntities = S0.text) != null) {
             SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(tL_textWithEntities.text);
-            bb7.b(valueOf, S0.text.entities, false, true, false, false, 0);
+            db7.b(valueOf, S0.text.entities, false, true, false, false, 0);
             kb4Var.setText(valueOf);
         }
         kb4Var.addTextChangedListener(new mb4(f, kb4Var, textViewArr, S0));
         LinearLayout linearLayout = new LinearLayout(activity);
         linearLayout.setOrientation(1);
-        linearLayout.addView(kb4Var, j3f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
+        linearLayout.addView(kb4Var, l3f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
         alertDialog$Builder2.b();
         alertDialog$Builder2.n(linearLayout);
         deVar.a = bm.M(292.0f);
-        alertDialog$Builder2.j(ii6.M0(2131751313, null), new aw1(this, kb4Var, f, bb7Var, z3));
-        alertDialog$Builder2.g(ii6.M0(2131752564, "Cancel"), new wu3((byte) 20));
+        alertDialog$Builder2.j(ki6.M0(2131751313, null), new aw1(this, kb4Var, f, db7Var, z3));
+        alertDialog$Builder2.g(ki6.M0(2131752564, "Cancel"), new wu3((byte) 20));
         if (z) {
             i = deVar;
             deVarArr[0] = deVar;

@@ -4,7 +4,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.PopupWindow;
 import java.util.WeakHashMap;
-public final class rp extends ntc {
+public final class rp extends ptc {
     public final byte a;
     public final Object b;
 
@@ -25,8 +25,8 @@ public final class rp extends ntc {
                 bq bqVar = (bq) obj;
                 bqVar.E.setVisibility(0);
                 if (bqVar.E.getParent() instanceof View) {
-                    WeakHashMap weakHashMap = trc.a;
-                    jrc.c((View) bqVar.E.getParent());
+                    WeakHashMap weakHashMap = vrc.a;
+                    lrc.c((View) bqVar.E.getParent());
                     return;
                 }
                 return;
@@ -59,15 +59,15 @@ public final class rp extends ntc {
                 if (popupWindow != null) {
                     popupWindow.dismiss();
                 } else if (bqVar3.E.getParent() instanceof View) {
-                    WeakHashMap weakHashMap = trc.a;
-                    jrc.c((View) bqVar3.E.getParent());
+                    WeakHashMap weakHashMap = vrc.a;
+                    lrc.c((View) bqVar3.E.getParent());
                 }
                 bqVar3.E.e();
                 bqVar3.H.d(null);
                 bqVar3.H = null;
                 ViewGroup viewGroup = bqVar3.K;
-                WeakHashMap weakHashMap2 = trc.a;
-                jrc.c(viewGroup);
+                WeakHashMap weakHashMap2 = vrc.a;
+                lrc.c(viewGroup);
                 return;
         }
     }

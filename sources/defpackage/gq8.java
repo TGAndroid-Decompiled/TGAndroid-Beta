@@ -1,46 +1,40 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public abstract class gq8 extends Drawable {
-    public final xv9 a;
-    public int b;
-    public int c = 255;
+import android.graphics.Canvas;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class gq8 extends wp8 {
+    public final TLRPC.Document b;
+    public final Object c;
 
-    public gq8(ayb aybVar) {
-        int u0 = eyb.u0(eyb.c6, aybVar);
-        this.b = u0;
-        this.a = eyb.V(u0, 0, 0);
-    }
-
-    public abstract void a(int i);
-
-    @Override
-    public final int getAlpha() {
-        return this.c;
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.a.setBounds(rect);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        if (this.c != i) {
-            this.c = i;
-            a(i);
+    public gq8(Object obj, TLRPC.Document document) {
+        boolean z;
+        String str;
+        this.b = document;
+        this.c = obj;
+        db7.J2(document);
+        ImageReceiver imageReceiver = this.a;
+        if (!db7.v4(document) && !db7.P4(document)) {
+            z = false;
+        } else {
+            z = true;
         }
+        db7.M2(document, true);
+        nqb f = ls3.f(document, gyb.Wc, 1.0f, null);
+        vt5 b = vt5.b(document);
+        long j = document.size;
+        if (z) {
+            str = "webp";
+        } else {
+            str = null;
+        }
+        imageReceiver.c0(b, "38_38", f, j, str, obj, 0);
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void c(Canvas canvas, int i, int i2) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(0.0f, 0.0f, i, i2);
+        imageReceiver.h(canvas, null);
     }
 }

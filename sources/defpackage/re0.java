@@ -15,7 +15,7 @@ public final class re0 extends ImageView {
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        zmc zmcVar;
+        cnc cncVar;
         int action = motionEvent.getAction();
         se0 se0Var = this.b;
         if (action == 0) {
@@ -28,8 +28,8 @@ public final class re0 extends ImageView {
             bm.g3(new be(se0Var, 350, (byte) 9), 350L);
         } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
             se0Var.b = false;
-            if (!se0Var.c && (zmcVar = se0Var.d) != null) {
-                zmcVar.a(Boolean.FALSE);
+            if (!se0Var.c && (cncVar = se0Var.d) != null) {
+                cncVar.a(Boolean.FALSE);
                 try {
                     se0Var.a.performHapticFeedback(3);
                 } catch (Exception unused) {

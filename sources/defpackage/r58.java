@@ -2,45 +2,46 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class r58 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
-    public float U;
-    public float V;
-    public final e61 W;
-    public boolean a0;
+import android.graphics.Path;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class r58 extends FrameLayout {
+    Path a;
+    public final s58 b;
 
     public r58(s58 s58Var, Context context) {
-        super(context, s58Var.h1);
-        this.W = new e61(this);
-        this.a0 = true;
+        super(context);
+        this.b = s58Var;
+        this.a = new Path();
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float a = this.W.a(0.05f);
-        int i = (a > 1.0f ? 1 : (a == 1.0f ? 0 : -1));
-        if (i < 0) {
-            canvas.save();
-            canvas.scale(a, a, this.U, this.V);
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        float f;
+        s58 s58Var = this.b;
+        if (s58Var.h != null) {
+            if (s58Var.f) {
+                if (view == s58Var.d) {
+                    f = s58Var.e;
+                    canvas.save();
+                    this.a.rewind();
+                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
+                    canvas.clipPath(this.a);
+                    boolean drawChild = super.drawChild(canvas, view, j);
+                    canvas.restore();
+                    return drawChild;
+                }
+            } else if (view == s58Var.c) {
+                f = 1.0f - s58Var.e;
+                canvas.save();
+                this.a.rewind();
+                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
+                canvas.clipPath(this.a);
+                boolean drawChild2 = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild2;
+            }
         }
-        super.dispatchDraw(canvas);
-        if (i < 0) {
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int action = motionEvent.getAction();
-        e61 e61Var = this.W;
-        if (action == 0) {
-            this.U = motionEvent.getX();
-            this.V = motionEvent.getY();
-            e61Var.c(this.a0);
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            e61Var.c(false);
-        }
-        return super.dispatchTouchEvent(motionEvent);
+        return super.drawChild(canvas, view, j);
     }
 }

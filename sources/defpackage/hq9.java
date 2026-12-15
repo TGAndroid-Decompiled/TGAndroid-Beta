@@ -1,30 +1,26 @@
 package defpackage;
 public final class hq9 implements Runnable {
     public final byte a;
-    public final kr9 b;
-    public final og9 c;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public hq9(kr9 kr9Var, og9 og9Var, byte b) {
+    public hq9(Object obj, Object obj2, v06 v06Var, byte b) {
         this.a = b;
-        this.b = kr9Var;
-        this.c = og9Var;
+        this.b = obj;
+        this.d = obj2;
+        this.c = v06Var;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        og9 og9Var = this.c;
-        kr9 kr9Var = this.b;
-        switch (b) {
-            case 0:
-                kr9Var.setItemAnimator(og9Var);
-                return;
-            case 1:
-                kr9Var.setItemAnimator(og9Var);
-                return;
-            default:
-                kr9Var.setItemAnimator(og9Var);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hq9.run():void");
+    }
+
+    public hq9(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

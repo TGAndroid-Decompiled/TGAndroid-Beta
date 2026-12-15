@@ -1,611 +1,215 @@
 package defpackage;
 
-import android.os.BadParcelableException;
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.data.DataHolder;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.android.gms.wallet.FullWallet;
-import com.google.android.gms.wallet.MaskedWallet;
-public abstract class ved extends Binder implements IInterface {
-    public final byte a;
+import j$.util.Objects;
+import java.util.Arrays;
+public abstract class ved {
+    public static final int[] a = {1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6, 6, 7, 8, 8};
+    public static final int[] b = {-1, 8000, 16000, 32000, -1, -1, 11025, 22050, 44100, -1, -1, 12000, 24000, 48000, -1, -1};
+    public static final int[] c = {64, 112, 128, 192, 224, 256, 384, 448, 512, 640, 768, 896, 1024, 1152, 1280, 1536, 1920, 2048, 2304, 2560, 2688, 2816, 2823, 2944, 3072, 3840, 4096, 6144, 7680};
+    public static final int[] d = {8000, 16000, 32000, 64000, 128000, 22050, 44100, 88200, 176400, 352800, 12000, 24000, 48000, 96000, 192000, 384000};
+    public static final int[] e = {5, 8, 10, 12};
+    public static final int[] f = {6, 9, 12, 15};
+    public static final int[] g = {2, 4, 6, 8};
+    public static final int[] h = {9, 11, 13, 16};
+    public static final int[] i = {5, 8, 10, 12};
 
-    public ved(String str, byte b) {
-        this.a = b;
-        switch (b) {
-            case 2:
-                attachInterface(this, str);
-                return;
-            case 3:
-            case 5:
-            case 7:
-            case 10:
-            case 11:
-            default:
-                attachInterface(this, str);
-                return;
-            case 4:
-                attachInterface(this, str);
-                return;
-            case 6:
-                attachInterface(this, str);
-                return;
-            case 8:
-                attachInterface(this, str);
-                return;
-            case 9:
-                attachInterface(this, str);
-                return;
-            case 12:
-                attachInterface(this, str);
-                return;
-        }
+    public static int a(byte[] r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ved.a(byte[]):int");
     }
 
-    public static void a(Parcel parcel) {
-        int i = jwd.a;
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
-        }
-        StringBuilder sb = new StringBuilder(String.valueOf(dataAvail).length() + 45);
-        sb.append("Parcel data not fully consumed, unread size: ");
-        sb.append(dataAvail);
-        throw new BadParcelableException(sb.toString());
-    }
-
-    public abstract void P(Status status, aw5 aw5Var);
-
-    @Override
-    public final IBinder asBinder() {
-        byte b = this.a;
-        return this;
-    }
-
-    public abstract boolean b(int i, Parcel parcel, Parcel parcel2);
-
-    public abstract boolean c(int i, Parcel parcel, Parcel parcel2);
-
-    public boolean d(int i, Parcel parcel, Parcel parcel2) {
-        return false;
-    }
-
-    public abstract boolean e(Parcel parcel, int i);
-
-    public abstract void f(Status status, m84 m84Var);
-
-    @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        boolean z;
-        ip createFromParcel;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        switch (this.a) {
-            case 0:
-                if (i > 16777215) {
-                    z = super.onTransact(i, parcel, parcel2, i2);
-                } else {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                    z = false;
+    public static int b(int i2) {
+        if (i2 != 2147385345 && i2 != -25230976 && i2 != 536864768 && i2 != -14745368) {
+            if (i2 != 1683496997 && i2 != 622876772) {
+                if (i2 != 1078008818 && i2 != -233094848) {
+                    if (i2 != 1908687592 && i2 != -398277519) {
+                        return 0;
+                    }
+                    return 4;
                 }
-                if (z) {
-                    return true;
+                return 3;
+            }
+            return 2;
+        }
+        return 1;
+    }
+
+    public static nf1 c(byte[] bArr) {
+        byte[] bArr2;
+        byte b2 = bArr[0];
+        if (b2 != Byte.MAX_VALUE && b2 != 100 && b2 != 64 && b2 != 113) {
+            byte[] copyOf = Arrays.copyOf(bArr, bArr.length);
+            byte b3 = copyOf[0];
+            if (b3 == -2 || b3 == -1 || b3 == 37 || b3 == -14 || b3 == -24) {
+                for (int i2 = 0; i2 < copyOf.length - 1; i2 += 2) {
+                    byte b4 = copyOf[i2];
+                    int i3 = i2 + 1;
+                    copyOf[i2] = copyOf[i3];
+                    copyOf[i3] = b4;
                 }
-                pgd pgdVar = (pgd) this;
-                if (i == 3) {
-                    Parcelable.Creator<Status> creator = Status.CREATOR;
-                    int i3 = kfd.a;
-                    Status createFromParcel2 = parcel.readInt() == 0 ? null : creator.createFromParcel(parcel);
-                    xfd createFromParcel3 = parcel.readInt() == 0 ? null : xfd.CREATOR.createFromParcel(parcel);
-                    createFromParcel = parcel.readInt() != 0 ? ip.CREATOR.createFromParcel(parcel) : null;
-                    int dataAvail = parcel.dataAvail();
-                    if (dataAvail <= 0) {
-                        createFromParcel2.getClass();
-                        if (createFromParcel2.b() && createFromParcel3 != null) {
-                            vi0 vi0Var = ued.l;
-                            Log.i(vi0Var.b, vi0Var.b("Verification support info received.", new Object[0]));
-                            vi0Var.a("result: " + createFromParcel3, new Object[0]);
-                        } else {
-                            vi0 vi0Var2 = ued.l;
-                            Log.w(vi0Var2.b, vi0Var2.b("Failed to get verification support info. Status: " + createFromParcel2, new Object[0]));
+            }
+            nf1 nf1Var = new nf1(copyOf.length, copyOf);
+            if (copyOf[0] == 31) {
+                nf1 nf1Var2 = new nf1(copyOf.length, copyOf);
+                while (nf1Var2.b() >= 16) {
+                    nf1Var2.n(2);
+                    int f2 = nf1Var2.f(14) & 16383;
+                    int min = Math.min(8 - nf1Var.d, 14);
+                    int i4 = nf1Var.d;
+                    int i5 = (8 - i4) - min;
+                    int i6 = (65280 >> i4) | ((1 << i5) - 1);
+                    byte[] bArr3 = nf1Var.b;
+                    int i7 = nf1Var.c;
+                    byte b5 = (byte) (bArr3[i7] & i6);
+                    bArr3[i7] = b5;
+                    int i8 = 14 - min;
+                    bArr3[i7] = (byte) (b5 | ((f2 >>> i8) << i5));
+                    int i9 = i7 + 1;
+                    while (true) {
+                        bArr2 = nf1Var.b;
+                        if (i8 > 8) {
+                            bArr2[i9] = (byte) (f2 >>> (i8 - 8));
+                            i8 -= 8;
+                            i9++;
                         }
-                        fbf.a(createFromParcel2, createFromParcel3, pgdVar.b);
-                        return true;
                     }
-                    throw new BadParcelableException(qs9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
+                    int i10 = 8 - i8;
+                    byte b6 = (byte) (bArr2[i9] & ((1 << i10) - 1));
+                    bArr2[i9] = b6;
+                    bArr2[i9] = (byte) (b6 | ((f2 & ((1 << i8) - 1)) << i10));
+                    nf1Var.n(14);
+                    nf1Var.a();
                 }
-                if (i == 4) {
-                    Parcelable.Creator<Status> creator2 = Status.CREATOR;
-                    int i4 = kfd.a;
-                    Status createFromParcel4 = parcel.readInt() == 0 ? null : creator2.createFromParcel(parcel);
-                    pfd createFromParcel5 = parcel.readInt() == 0 ? null : pfd.CREATOR.createFromParcel(parcel);
-                    createFromParcel = parcel.readInt() != 0 ? ip.CREATOR.createFromParcel(parcel) : null;
-                    int dataAvail2 = parcel.dataAvail();
-                    if (dataAvail2 <= 0) {
-                        createFromParcel4.getClass();
-                        zad.b();
-                    } else {
-                        throw new BadParcelableException(qs9.j(dataAvail2, "Parcel data not fully consumed, unread size: "));
-                    }
-                } else if (i == 5) {
-                    Parcelable.Creator<Status> creator3 = Status.CREATOR;
-                    int i5 = kfd.a;
-                    Status createFromParcel6 = parcel.readInt() == 0 ? null : creator3.createFromParcel(parcel);
-                    bgd createFromParcel7 = parcel.readInt() == 0 ? null : bgd.CREATOR.createFromParcel(parcel);
-                    createFromParcel = parcel.readInt() != 0 ? ip.CREATOR.createFromParcel(parcel) : null;
-                    int dataAvail3 = parcel.dataAvail();
-                    if (dataAvail3 <= 0) {
-                        createFromParcel6.getClass();
-                        zad.b();
-                    } else {
-                        throw new BadParcelableException(qs9.j(dataAvail3, "Parcel data not fully consumed, unread size: "));
-                    }
-                }
-                return false;
-            case 1:
-                if (i > 16777215) {
-                    if (super.onTransact(i, parcel, parcel2, i2)) {
-                        return true;
-                    }
-                } else {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                }
-                return b(i, parcel, parcel2);
-            case 2:
-                if (i > 16777215) {
-                    if (super.onTransact(i, parcel, parcel2, i2)) {
-                        return true;
-                    }
-                } else {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                }
-                return c(i, parcel, parcel2);
-            case 3:
-                if (i > 16777215) {
-                    if (super.onTransact(i, parcel, parcel2, i2)) {
-                        return true;
-                    }
-                } else {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                }
-                oxd oxdVar = (oxd) this;
-                if (i == 1) {
-                    int readInt = parcel.readInt();
-                    int i6 = xod.a;
-                    int dataAvail4 = parcel.dataAvail();
-                    if (dataAvail4 <= 0) {
-                        oxdVar.b.a(Integer.valueOf(readInt));
-                        return true;
-                    }
-                    throw new BadParcelableException(qs9.j(dataAvail4, "Parcel data not fully consumed, unread size: "));
-                }
-                return false;
-            case 4:
-                if (i > 16777215) {
-                    if (super.onTransact(i, parcel, parcel2, i2)) {
-                        return true;
-                    }
-                } else {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                }
-                return d(i, parcel, parcel2);
-            case 5:
-                if (i > 16777215) {
-                    z2 = super.onTransact(i, parcel, parcel2, i2);
-                } else {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                    z2 = false;
-                }
-                if (z2) {
-                    return true;
-                }
-                mxe mxeVar = (mxe) this;
-                switch (i) {
-                    case 1:
-                        mxeVar.b.a((Status) dwd.a(parcel, Status.CREATOR));
-                        return true;
-                    case 2:
-                        Status status = (Status) dwd.a(parcel, Status.CREATOR);
-                        zad.b();
-                        break;
-                    case 3:
-                        Status status2 = (Status) dwd.a(parcel, Status.CREATOR);
-                        parcel.readLong();
-                        zad.b();
-                        break;
-                    case 4:
-                        Status status3 = (Status) dwd.a(parcel, Status.CREATOR);
-                        zad.b();
-                        break;
-                    case 5:
-                        Status status4 = (Status) dwd.a(parcel, Status.CREATOR);
-                        parcel.readLong();
-                        zad.b();
-                        break;
-                    case 6:
-                        Status status5 = (Status) dwd.a(parcel, Status.CREATOR);
-                        f9e[] f9eVarArr = (f9e[]) parcel.createTypedArray(f9e.CREATOR);
-                        zad.b();
-                        break;
-                    case 7:
-                        DataHolder dataHolder = (DataHolder) dwd.a(parcel, DataHolder.CREATOR);
-                        zad.b();
-                        break;
-                    case 8:
-                        Status status6 = (Status) dwd.a(parcel, Status.CREATOR);
-                        mwd mwdVar = (mwd) dwd.a(parcel, mwd.CREATOR);
-                        zad.b();
-                        break;
-                    case 9:
-                        Status status7 = (Status) dwd.a(parcel, Status.CREATOR);
-                        mwd mwdVar2 = (mwd) dwd.a(parcel, mwd.CREATOR);
-                        zad.b();
-                        break;
-                }
-                return false;
-            case 6:
-                if (i > 16777215) {
-                    if (super.onTransact(i, parcel, parcel2, i2)) {
-                        return true;
-                    }
-                } else {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                }
-                return d(i, parcel, parcel2);
-            case 7:
-                if (i > 16777215) {
-                    z3 = super.onTransact(i, parcel, parcel2, i2);
-                } else {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                    z3 = false;
-                }
-                if (z3) {
-                    return true;
-                }
-                cy5 cy5Var = (cy5) this;
-                TaskCompletionSource taskCompletionSource = cy5Var.c;
-                byte b = cy5Var.b;
-                switch (i) {
-                    case 1:
-                        Status status8 = (Status) jwd.a(parcel, Status.CREATOR);
-                        gf8 gf8Var = (gf8) jwd.a(parcel, gf8.CREATOR);
-                        a(parcel);
-                        status8.getClass();
-                        switch (b) {
-                            case 1:
-                                fbf.a(status8, gf8Var, taskCompletionSource);
-                                return true;
-                            default:
-                                throw new UnsupportedOperationException();
-                        }
-                    case 2:
-                        hi9 hi9Var = (hi9) jwd.a(parcel, hi9.CREATOR);
-                        a(parcel);
-                        ((Status) jwd.a(parcel, Status.CREATOR)).getClass();
-                        zad.b();
-                        break;
-                    case 3:
-                        kl2 kl2Var = (kl2) jwd.a(parcel, kl2.CREATOR);
-                        a(parcel);
-                        ((Status) jwd.a(parcel, Status.CREATOR)).getClass();
-                        zad.b();
-                        break;
-                    case 4:
-                        hf8 hf8Var = (hf8) jwd.a(parcel, hf8.CREATOR);
-                        a(parcel);
-                        ((Status) jwd.a(parcel, Status.CREATOR)).getClass();
-                        zad.b();
-                        break;
-                    case 5:
-                        wh9 wh9Var = (wh9) jwd.a(parcel, wh9.CREATOR);
-                        a(parcel);
-                        ((Status) jwd.a(parcel, Status.CREATOR)).getClass();
-                        zad.b();
-                        break;
-                    case 6:
-                        v33 v33Var = (v33) jwd.a(parcel, v33.CREATOR);
-                        a(parcel);
-                        ((Status) jwd.a(parcel, Status.CREATOR)).getClass();
-                        zad.b();
-                        break;
-                    case 7:
-                        Status status9 = (Status) jwd.a(parcel, Status.CREATOR);
-                        p33 p33Var = (p33) jwd.a(parcel, p33.CREATOR);
-                        a(parcel);
-                        status9.getClass();
-                        switch (b) {
-                            case 0:
-                                fbf.a(status9, p33Var, taskCompletionSource);
-                                return true;
-                            default:
-                                throw new UnsupportedOperationException();
-                        }
-                    case 8:
-                        vh9 vh9Var = (vh9) jwd.a(parcel, vh9.CREATOR);
-                        a(parcel);
-                        ((Status) jwd.a(parcel, Status.CREATOR)).getClass();
-                        zad.b();
-                        break;
-                    case 9:
-                        dl2 dl2Var = (dl2) jwd.a(parcel, dl2.CREATOR);
-                        a(parcel);
-                        ((Status) jwd.a(parcel, Status.CREATOR)).getClass();
-                        throw new UnsupportedOperationException();
-                    case 10:
-                        pua puaVar = (pua) jwd.a(parcel, pua.CREATOR);
-                        a(parcel);
-                        ((Status) jwd.a(parcel, Status.CREATOR)).getClass();
-                        throw new UnsupportedOperationException();
-                    case 11:
-                        el2 el2Var = (el2) jwd.a(parcel, el2.CREATOR);
-                        a(parcel);
-                        ((Status) jwd.a(parcel, Status.CREATOR)).getClass();
-                        zad.b();
-                        break;
-                    case 12:
-                        mv5 mv5Var = (mv5) jwd.a(parcel, mv5.CREATOR);
-                        a(parcel);
-                        ((Status) jwd.a(parcel, Status.CREATOR)).getClass();
-                        zad.b();
-                        break;
-                    case 13:
-                        ma4 ma4Var = (ma4) jwd.a(parcel, ma4.CREATOR);
-                        a(parcel);
-                        ((Status) jwd.a(parcel, Status.CREATOR)).getClass();
-                        zad.b();
-                        break;
-                    case 14:
-                        z53 z53Var = (z53) jwd.a(parcel, z53.CREATOR);
-                        a(parcel);
-                        ((Status) jwd.a(parcel, Status.CREATOR)).getClass();
-                        zad.b();
-                        break;
-                    case 15:
-                        al2 al2Var = (al2) jwd.a(parcel, al2.CREATOR);
-                        a(parcel);
-                        ((Status) jwd.a(parcel, Status.CREATOR)).getClass();
-                        zad.b();
-                        break;
-                }
-                return false;
-            case 8:
-                if (i > 16777215) {
-                    if (super.onTransact(i, parcel, parcel2, i2)) {
-                        return true;
-                    }
-                } else {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                }
-                return e(parcel, i);
-            case 9:
-                if (i > 16777215) {
-                    if (super.onTransact(i, parcel, parcel2, i2)) {
-                        return true;
-                    }
-                } else {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                }
-                return d(i, parcel, parcel2);
-            case 10:
-            default:
-                return super.onTransact(i, parcel, parcel2, i2);
-            case 11:
-                if (i > 16777215) {
-                    if (super.onTransact(i, parcel, parcel2, i2)) {
-                        return true;
-                    }
-                } else {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                }
-                wof wofVar = (wof) this;
-                if (i == 1) {
-                    wofVar.b.a(new anf((Status) swd.a(parcel, Status.CREATOR), (nkd) swd.a(parcel, nkd.CREATOR)));
-                    return true;
-                }
-                if (i == 2) {
-                    parcel.readString();
-                    zad.b();
-                } else if (i == 3) {
-                    Status status10 = (Status) swd.a(parcel, Status.CREATOR);
-                    d1a d1aVar = (d1a) swd.a(parcel, d1a.CREATOR);
-                    zad.b();
-                } else if (i == 4) {
-                    Status status11 = (Status) swd.a(parcel, Status.CREATOR);
-                    parcel.readInt();
-                    zad.b();
-                } else if (i == 6) {
-                    Status status12 = (Status) swd.a(parcel, Status.CREATOR);
-                    kee keeVar = (kee) swd.a(parcel, kee.CREATOR);
-                    zad.b();
-                } else if (i == 8) {
-                    Status status13 = (Status) swd.a(parcel, Status.CREATOR);
-                    z2e z2eVar = (z2e) swd.a(parcel, z2e.CREATOR);
-                    zad.b();
-                } else if (i == 10) {
-                    Status status14 = (Status) swd.a(parcel, Status.CREATOR);
-                    parcel.readInt();
-                    zad.b();
-                } else if (i == 11) {
-                    Status status15 = (Status) swd.a(parcel, Status.CREATOR);
-                    zad.b();
-                } else if (i == 15) {
-                    Status status16 = (Status) swd.a(parcel, Status.CREATOR);
-                    ase aseVar = (ase) swd.a(parcel, ase.CREATOR);
-                    zad.b();
-                } else if (i == 16) {
-                    Status status17 = (Status) swd.a(parcel, Status.CREATOR);
-                    parcel.readString();
-                    parcel.readInt();
-                    zad.b();
-                }
-                return false;
-            case 12:
-                if (i > 16777215) {
-                    if (super.onTransact(i, parcel, parcel2, i2)) {
-                        return true;
-                    }
-                } else {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                }
-                return d(i, parcel, parcel2);
-            case 13:
-                if (i > 16777215) {
-                    if (super.onTransact(i, parcel, parcel2, i2)) {
-                        return true;
-                    }
-                } else {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                }
-                if (i == 1) {
-                    Status status18 = (Status) rwd.a(parcel, Status.CREATOR);
-                    aw5 aw5Var = (aw5) rwd.a(parcel, aw5.CREATOR);
-                    int dataAvail5 = parcel.dataAvail();
-                    if (dataAvail5 <= 0) {
-                        P(status18, aw5Var);
-                        return true;
-                    }
-                    throw new BadParcelableException(qs9.j(dataAvail5, "Parcel data not fully consumed, unread size: "));
-                } else if (i != 2) {
-                    return false;
-                } else {
-                    Status status19 = (Status) rwd.a(parcel, Status.CREATOR);
-                    m84 m84Var = (m84) rwd.a(parcel, m84.CREATOR);
-                    int dataAvail6 = parcel.dataAvail();
-                    if (dataAvail6 <= 0) {
-                        f(status19, m84Var);
-                        return true;
-                    }
-                    throw new BadParcelableException(qs9.j(dataAvail6, "Parcel data not fully consumed, unread size: "));
-                }
-            case 14:
-                if (i > 16777215) {
-                    if (super.onTransact(i, parcel, parcel2, i2)) {
-                        return true;
-                    }
-                } else {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                }
-                switch (i) {
-                    case 1:
-                        parcel.readInt();
-                        MaskedWallet maskedWallet = (MaskedWallet) twd.a(parcel, MaskedWallet.CREATOR);
-                        Bundle bundle = (Bundle) twd.a(parcel, Bundle.CREATOR);
-                        return true;
-                    case 2:
-                        parcel.readInt();
-                        FullWallet fullWallet = (FullWallet) twd.a(parcel, FullWallet.CREATOR);
-                        Bundle bundle2 = (Bundle) twd.a(parcel, Bundle.CREATOR);
-                        return true;
-                    case 3:
-                        int readInt2 = parcel.readInt();
-                        int i7 = twd.a;
-                        z4 = parcel.readInt() != 0;
-                        Bundle bundle3 = (Bundle) twd.a(parcel, Bundle.CREATOR);
-                        S(readInt2, z4);
-                        return true;
-                    case 4:
-                        parcel.readInt();
-                        Bundle bundle4 = (Bundle) twd.a(parcel, Bundle.CREATOR);
-                        return true;
-                    case 5:
-                    default:
-                        return false;
-                    case 6:
-                        parcel.readInt();
-                        int i8 = twd.a;
-                        parcel.readInt();
-                        Bundle bundle5 = (Bundle) twd.a(parcel, Bundle.CREATOR);
-                        return true;
-                    case 7:
-                        Status status20 = (Status) twd.a(parcel, Status.CREATOR);
-                        ixe ixeVar = (ixe) twd.a(parcel, ixe.CREATOR);
-                        Bundle bundle6 = (Bundle) twd.a(parcel, Bundle.CREATOR);
-                        return true;
-                    case 8:
-                        Status status21 = (Status) twd.a(parcel, Status.CREATOR);
-                        Bundle bundle7 = (Bundle) twd.a(parcel, Bundle.CREATOR);
-                        return true;
-                    case 9:
-                        Status status22 = (Status) twd.a(parcel, Status.CREATOR);
-                        z4 = parcel.readInt() != 0;
-                        Bundle bundle8 = (Bundle) twd.a(parcel, Bundle.CREATOR);
-                        Q(status22, z4);
-                        return true;
-                    case 10:
-                        Status status23 = (Status) twd.a(parcel, Status.CREATOR);
-                        s7f s7fVar = (s7f) twd.a(parcel, s7f.CREATOR);
-                        Bundle bundle9 = (Bundle) twd.a(parcel, Bundle.CREATOR);
-                        return true;
-                    case 11:
-                        Status status24 = (Status) twd.a(parcel, Status.CREATOR);
-                        Bundle bundle10 = (Bundle) twd.a(parcel, Bundle.CREATOR);
-                        return true;
-                    case 12:
-                        Status status25 = (Status) twd.a(parcel, Status.CREATOR);
-                        opd opdVar = (opd) twd.a(parcel, opd.CREATOR);
-                        Bundle bundle11 = (Bundle) twd.a(parcel, Bundle.CREATOR);
-                        return true;
-                    case 13:
-                        Status status26 = (Status) twd.a(parcel, Status.CREATOR);
-                        Bundle bundle12 = (Bundle) twd.a(parcel, Bundle.CREATOR);
-                        return true;
-                    case 14:
-                        Bundle bundle13 = (Bundle) twd.a(parcel, Bundle.CREATOR);
-                        R((Status) twd.a(parcel, Status.CREATOR), (la8) twd.a(parcel, la8.CREATOR));
-                        return true;
-                    case 15:
-                        Status status27 = (Status) twd.a(parcel, Status.CREATOR);
-                        xof xofVar = (xof) twd.a(parcel, xof.CREATOR);
-                        Bundle bundle14 = (Bundle) twd.a(parcel, Bundle.CREATOR);
-                        return true;
-                    case 16:
-                        Status status28 = (Status) twd.a(parcel, Status.CREATOR);
-                        sff sffVar = (sff) twd.a(parcel, sff.CREATOR);
-                        Bundle bundle15 = (Bundle) twd.a(parcel, Bundle.CREATOR);
-                        return true;
-                    case 17:
-                        Status status29 = (Status) twd.a(parcel, Status.CREATOR);
-                        skf skfVar = (skf) twd.a(parcel, skf.CREATOR);
-                        Bundle bundle16 = (Bundle) twd.a(parcel, Bundle.CREATOR);
-                        return true;
-                    case 18:
-                        parcel.readInt();
-                        Bundle bundle17 = (Bundle) twd.a(parcel, Bundle.CREATOR);
-                        return true;
-                    case 19:
-                        Status status30 = (Status) twd.a(parcel, Status.CREATOR);
-                        ka8 ka8Var = (ka8) twd.a(parcel, ka8.CREATOR);
-                        Bundle bundle18 = (Bundle) twd.a(parcel, Bundle.CREATOR);
-                        return true;
-                }
+            }
+            nf1Var.j(copyOf.length, copyOf);
+            return nf1Var;
         }
+        return new nf1(bArr.length, bArr);
     }
 
-    public void Q(Status status, boolean z) {
-    }
-
-    public void R(Status status, la8 la8Var) {
-    }
-
-    public void S(int i, boolean z) {
-    }
-
-    public ved(byte b) {
-        this.a = b;
-        switch (b) {
-            case 14:
-                attachInterface(this, "com.google.android.gms.wallet.internal.IWalletServiceCallbacks");
-                return;
-            default:
-                attachInterface(this, "com.google.android.gms.recaptchabase.internal.IRecaptchaBaseCallbacks");
-                return;
+    public static int d(int i2) {
+        int i3;
+        if ((i2 & 1) != 0) {
+            i3 = 1;
+        } else {
+            i3 = 0;
         }
+        if ((i2 & 2) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 4) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 8) != 0) {
+            i3++;
+        }
+        if ((i2 & 16) != 0) {
+            i3++;
+        }
+        if ((i2 & 32) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 64) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 128) != 0) {
+            i3++;
+        }
+        if ((i2 & 256) != 0) {
+            i3++;
+        }
+        if ((i2 & 512) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 1024) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 2048) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 4096) != 0) {
+            i3++;
+        }
+        if ((i2 & 8192) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 16384) != 0) {
+            i3++;
+        }
+        if ((i2 & 32768) != 0) {
+            return i3 + 2;
+        }
+        return i3;
+    }
+
+    public static boolean e(String str) {
+        if (!Objects.equals(str, "audio/vnd.dts") && !Objects.equals(str, "audio/vnd.dts.hd")) {
+            return false;
+        }
+        return true;
+    }
+
+    public static defpackage.zu3 f(byte[] r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ved.f(byte[]):zu3");
+    }
+
+    public static int g(nf1 nf1Var, int[] iArr) {
+        int i2 = 0;
+        for (int i3 = 0; i3 < 3 && nf1Var.e(); i3++) {
+            i2++;
+        }
+        int i4 = 0;
+        for (int i5 = 0; i5 < i2; i5++) {
+            i4 += 1 << iArr[i5];
+        }
+        return nf1Var.f(iArr[i2]) + i4;
+    }
+
+    public static is4 h(db4 db4Var, int i2, is4 is4Var) {
+        int i3;
+        v68 v68Var = new v68(i2);
+        if (db4Var.f(v68Var.a, 0, i2, true)) {
+            db4Var.i();
+            int i4 = v68Var.i();
+            if (b(i4) == 1) {
+                if (v68Var.a() >= 10) {
+                    byte[] bArr = new byte[10];
+                    v68Var.k(0, 10, bArr);
+                    int a2 = a(bArr);
+                    if (a2 > 0 && v68Var.c >= a2 + 4) {
+                        v68Var.N(a2);
+                        i4 = v68Var.i();
+                    }
+                }
+            }
+            if (b(i4) == 2 && v68Var.a() >= 7) {
+                int i5 = v68Var.b;
+                byte[] bArr2 = new byte[7];
+                v68Var.k(0, 7, bArr2);
+                v68Var.N(i5);
+                nf1 c2 = c(bArr2);
+                c2.n(42);
+                if (c2.e()) {
+                    i3 = 12;
+                } else {
+                    i3 = 8;
+                }
+                int f2 = c2.f(i3) + 1;
+                if (f2 > 0 && v68Var.a() >= f2) {
+                    byte[] bArr3 = new byte[f2];
+                    v68Var.k(0, f2, bArr3);
+                    String str = f(bArr3).a;
+                    if (str == null) {
+                        str = "audio/vnd.dts.hd";
+                    }
+                    if (Objects.equals(is4Var.t, str)) {
+                        return is4Var;
+                    }
+                    hs4 a3 = is4Var.a();
+                    a3.s = wm7.n(str);
+                    return new is4(a3);
+                }
+            }
+        }
+        return is4Var;
     }
 }

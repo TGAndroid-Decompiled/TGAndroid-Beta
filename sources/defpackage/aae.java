@@ -1,17 +1,10 @@
 package defpackage;
-public final class aae implements gz7 {
-    public static final aae a = new Object();
+public final class aae {
+    public final ryd a;
+    public final bae b;
 
-    static {
-        l4c.y(l4c.o(dod.class, new wmd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public aae(ryd rydVar, String str, Object[] objArr) {
+        this.a = rydVar;
+        this.b = new bae(rydVar.getClass(), str, objArr);
     }
 }

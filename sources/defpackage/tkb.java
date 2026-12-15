@@ -1,30 +1,25 @@
 package defpackage;
+public final class tkb implements Runnable {
+    public final byte a;
+    public final zlb b;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class tkb extends zp7 {
-    private final Path O;
-    public final xlb P;
-
-    public tkb(xlb xlbVar, Activity activity, s83 s83Var, cn0 cn0Var) {
-        super(activity, s83Var, cn0Var);
-        this.P = xlbVar;
-        this.O = new Path();
+    public tkb(zlb zlbVar, byte b) {
+        this.a = b;
+        this.b = zlbVar;
     }
 
     @Override
-    public final void a(gn0 gn0Var, Canvas canvas, RectF rectF, float f) {
-        if (!canvas.isHardwareAccelerated()) {
-            return;
+    public final void run() {
+        byte b = this.a;
+        zlb zlbVar = this.b;
+        switch (b) {
+            case 0:
+                zlbVar.j0(false);
+                zlbVar.f2 = null;
+                return;
+            default:
+                zlbVar.T();
+                return;
         }
-        canvas.save();
-        this.O.rewind();
-        this.O.addRoundRect(rectF, f, f, Path.Direction.CW);
-        canvas.clipPath(this.O);
-        canvas.translate(0.0f, 0.0f);
-        gn0Var.b(canvas, true);
-        canvas.restore();
     }
 }

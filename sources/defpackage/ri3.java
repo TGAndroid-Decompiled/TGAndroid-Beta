@@ -21,7 +21,7 @@ public abstract class ri3 {
         ip2 ip2Var = (ip2) sparseArray.get(i);
         if (ip2Var == null) {
             ip2Var = new ip2(i, 0);
-            ip2Var.a(eyb.Rl);
+            ip2Var.a(gyb.Rl);
             sparseArray.put(i, ip2Var);
         }
         spannableStringBuilder.setSpan(ip2Var, 0, 1, 33);

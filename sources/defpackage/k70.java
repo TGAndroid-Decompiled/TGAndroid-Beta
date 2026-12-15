@@ -1,5 +1,5 @@
 package defpackage;
-public final class k70 implements gz7 {
+public final class k70 implements iz7 {
     public static final k70 a = new Object();
     public static final se4 b = se4.c("generator");
     public static final se4 c = se4.c("identifier");
@@ -17,19 +17,19 @@ public final class k70 implements gz7 {
     @Override
     public final void a(Object obj, Object obj2) {
         r23 r23Var = (r23) obj;
-        hz7 hz7Var = (hz7) obj2;
-        hz7Var.a(b, ((w90) r23Var).a);
+        jz7 jz7Var = (jz7) obj2;
+        jz7Var.a(b, ((w90) r23Var).a);
         w90 w90Var = (w90) r23Var;
-        hz7Var.a(c, w90Var.b.getBytes(s23.a));
-        hz7Var.a(d, w90Var.c);
-        hz7Var.g(e, w90Var.d);
-        hz7Var.a(f, w90Var.e);
-        hz7Var.d(g, w90Var.f);
-        hz7Var.a(h, w90Var.g);
-        hz7Var.a(i, w90Var.h);
-        hz7Var.a(j, w90Var.i);
-        hz7Var.a(k, w90Var.j);
-        hz7Var.a(l, w90Var.k);
-        hz7Var.e(m, w90Var.l);
+        jz7Var.a(c, w90Var.b.getBytes(s23.a));
+        jz7Var.a(d, w90Var.c);
+        jz7Var.g(e, w90Var.d);
+        jz7Var.a(f, w90Var.e);
+        jz7Var.d(g, w90Var.f);
+        jz7Var.a(h, w90Var.g);
+        jz7Var.a(i, w90Var.h);
+        jz7Var.a(j, w90Var.i);
+        jz7Var.a(k, w90Var.j);
+        jz7Var.a(l, w90Var.k);
+        jz7Var.e(m, w90Var.l);
     }
 }

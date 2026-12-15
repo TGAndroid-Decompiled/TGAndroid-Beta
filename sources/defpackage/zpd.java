@@ -1,92 +1,41 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class zpd extends AbstractList implements g0e {
-    public boolean a = true;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class zpd extends c4 {
+    public static final Parcelable.Creator<zpd> CREATOR = new hpd((byte) 6);
+    public final kpd a;
+    public final kpd b;
 
-    @Override
-    public final boolean add(Object obj) {
-        h();
-        return super.add(obj);
+    public zpd(kpd kpdVar, kpd kpdVar2) {
+        this.a = kpdVar;
+        this.b = kpdVar2;
     }
 
-    @Override
-    public boolean addAll(int i, Collection collection) {
-        h();
-        return super.addAll(i, collection);
-    }
-
-    @Override
-    public void clear() {
-        h();
-        super.clear();
-    }
-
-    @Override
     public final boolean equals(Object obj) {
-        if (obj == this) {
+        if (this == obj) {
             return true;
         }
-        if (!(obj instanceof List)) {
+        if (!(obj instanceof zpd)) {
             return false;
         }
-        if (!(obj instanceof RandomAccess)) {
-            return super.equals(obj);
+        zpd zpdVar = (zpd) obj;
+        if (ef1.d(this.a, zpdVar.a) && ef1.d(this.b, zpdVar.b)) {
+            return true;
         }
-        List list = (List) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (!get(i).equals(list.get(i))) {
-                return false;
-            }
-        }
-        return true;
+        return false;
     }
 
-    public final void h() {
-        if (this.a) {
-            return;
-        }
-        zad.b();
-    }
-
-    @Override
     public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
     @Override
-    public final boolean remove(Object obj) {
-        h();
-        return super.remove(obj);
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        h();
-        return super.removeAll(collection);
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        h();
-        return super.retainAll(collection);
-    }
-
-    @Override
-    public boolean addAll(Collection collection) {
-        h();
-        return super.addAll(collection);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.k(parcel, 2, this.a, i);
+        q9f.k(parcel, 3, this.b, i);
+        q9f.s(parcel, r);
     }
 }

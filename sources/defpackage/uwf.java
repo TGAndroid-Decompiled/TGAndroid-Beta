@@ -1,29 +1,42 @@
 package defpackage;
-public final class uwf {
-    public static final uwf e = new uwf(new int[0], new Object[0], false);
-    public final int[] a;
-    public final Object[] b;
-    public int c = -1;
-    public boolean d;
 
-    public uwf(int[] iArr, Object[] objArr, boolean z) {
-        this.a = iArr;
-        this.b = objArr;
-        this.d = z;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class uwf extends b65 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
+        if (queryLocalInterface instanceof gse) {
+            return (gse) queryLocalInterface;
+        }
+        return new gse(iBinder);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || !(obj instanceof uwf)) {
-            return false;
-        }
-        uwf uwfVar = (uwf) obj;
+    @Override
+    public final yb4[] f() {
+        return dud.b;
+    }
+
+    @Override
+    public final int i() {
+        return 12451000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START";
+    }
+
+    @Override
+    public final boolean x() {
         return true;
-    }
-
-    public final int hashCode() {
-        return 506991;
     }
 }

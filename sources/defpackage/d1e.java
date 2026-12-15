@@ -1,15 +1,15 @@
 package defpackage;
-public final class d1e implements gz7 {
+public final class d1e implements iz7 {
     public static final d1e a = new Object();
 
     static {
-        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)), 4)), 5)));
+        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)), 4)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
+            jz7 jz7Var = (jz7) obj2;
             throw null;
         }
         throw new ClassCastException();

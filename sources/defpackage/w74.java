@@ -4,7 +4,7 @@ import j$.util.concurrent.ConcurrentHashMap;
 import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.concurrent.Executor;
-public final class w74 implements kob, i79 {
+public final class w74 implements mob, k79 {
     public final HashMap a = new HashMap();
     public ArrayDeque b = new ArrayDeque();
     public final Executor c;

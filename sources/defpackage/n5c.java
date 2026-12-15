@@ -1,58 +1,17 @@
 package defpackage;
-public enum n5c extends c7c {
+public enum n5c extends e7c {
     public n5c() {
-        super("BeforeAttributeName", 33);
+        super("ScriptDataDoubleEscapedLessthanSign", 31);
     }
 
     @Override
-    public final void c(m4c m4cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        o5c o5cVar = c7c.Y;
-        if (d != 0) {
-            if (d != ' ') {
-                if (d != '\"' && d != '\'') {
-                    if (d != '/') {
-                        x4c x4cVar = c7c.a;
-                        if (d != 65535) {
-                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                                switch (d) {
-                                    case '<':
-                                    case '=':
-                                        break;
-                                    case '>':
-                                        m4cVar.k();
-                                        m4cVar.c = x4cVar;
-                                        return;
-                                    default:
-                                        m4cVar.i.A();
-                                        ul1Var.q();
-                                        m4cVar.c = o5cVar;
-                                        return;
-                                }
-                            } else {
-                                return;
-                            }
-                        } else {
-                            m4cVar.l(this);
-                            m4cVar.c = x4cVar;
-                            return;
-                        }
-                    } else {
-                        m4cVar.c = c7c.f0;
-                        return;
-                    }
-                }
-                m4cVar.m(this);
-                m4cVar.i.A();
-                m4cVar.i.u(d);
-                m4cVar.c = o5cVar;
-                return;
-            }
+    public final void c(o4c o4cVar, ul1 ul1Var) {
+        if (ul1Var.m('/')) {
+            o4cVar.f('/');
+            o4cVar.e();
+            o4cVar.a(e7c.W);
             return;
         }
-        m4cVar.m(this);
-        m4cVar.i.A();
-        ul1Var.q();
-        m4cVar.c = o5cVar;
+        o4cVar.c = e7c.S;
     }
 }

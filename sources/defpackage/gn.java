@@ -43,13 +43,13 @@ public final class gn {
         if (!this.i) {
             return 0.0f;
         }
-        return o4f.a(((float) ((SystemClock.elapsedRealtime() - this.j) - this.f)) / ((float) this.g), 0.0f, 1.0f);
+        return q4f.a(((float) ((SystemClock.elapsedRealtime() - this.j) - this.f)) / ((float) this.g), 0.0f, 1.0f);
     }
 
     public final float c() {
         if (this.i) {
             long elapsedRealtime = SystemClock.elapsedRealtime();
-            float a = o4f.a(((float) ((elapsedRealtime - this.j) - this.f)) / ((float) this.g), 0.0f, 1.0f);
+            float a = q4f.a(((float) ((elapsedRealtime - this.j) - this.f)) / ((float) this.g), 0.0f, 1.0f);
             if (elapsedRealtime - this.j >= this.f) {
                 float f = this.k;
                 float f2 = this.d;

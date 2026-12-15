@@ -1,41 +1,12 @@
 package defpackage;
-public final class nq9 implements Runnable {
-    public final byte a;
-    public final zo9 b;
-    public final int c;
+public final class nq9 implements tu9, zo9 {
+    public final mr9 a;
 
-    public nq9(zo9 zo9Var, int i, byte b) {
-        this.a = b;
-        this.b = zo9Var;
-        this.c = i;
+    public nq9(mr9 mr9Var) {
+        this.a = mr9Var;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        zo9 zo9Var = this.b;
-        switch (b) {
-            case 0:
-                zo9Var.P();
-                zo9Var.setSelection(Math.max(0, Math.min(i, zo9Var.length())));
-                return;
-            case 1:
-                zo9Var.P();
-                zo9Var.setSelection(Math.max(0, Math.min(i, zo9Var.length())));
-                return;
-            case 2:
-                zo9Var.P();
-                zo9Var.setSelection(Math.max(0, Math.min(i, zo9Var.length())));
-                return;
-            case 3:
-                zo9Var.P();
-                zo9Var.setSelection(Math.min(i, zo9Var.length()));
-                return;
-            default:
-                zo9Var.P();
-                zo9Var.setSelection(Math.max(0, Math.min(i, zo9Var.length())));
-                return;
-        }
+    public final void a(defpackage.bp9 r11, defpackage.as9 r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nq9.a(bp9, as9, boolean):void");
     }
 }

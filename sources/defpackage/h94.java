@@ -1,5 +1,5 @@
 package defpackage;
-public final class h94 implements se6, ew2 {
+public final class h94 implements ue6, ew2 {
     public final byte a;
     public final float b;
 
@@ -12,19 +12,19 @@ public final class h94 implements se6, ew2 {
     public final void accept(Object obj) {
         byte b = this.a;
         float f = this.b;
-        jp8 jp8Var = (jp8) obj;
+        lp8 lp8Var = (lp8) obj;
         switch (b) {
             case 1:
-                jp8Var.c(f);
+                lp8Var.c(f);
                 return;
             default:
-                jp8Var.R(f);
+                lp8Var.R(f);
                 return;
         }
     }
 
     @Override
     public final void invoke(Object obj) {
-        ((wo8) obj).q(this.b);
+        ((yo8) obj).q(this.b);
     }
 }

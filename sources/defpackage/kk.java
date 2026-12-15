@@ -19,9 +19,9 @@ public final class kk implements cb4 {
     public int j;
     public long k;
     public eb4 l;
-    public fcc m;
-    public fcc n;
-    public y7a o;
+    public hcc m;
+    public hcc n;
+    public a8a o;
     public boolean p;
     public long q;
     public boolean r;
@@ -29,7 +29,7 @@ public final class kk implements cb4 {
     public int i = -1;
 
     static {
-        String str = pmc.a;
+        String str = smc.a;
         Charset charset = StandardCharsets.UTF_8;
         u = "#!AMR\n".getBytes(charset);
         v = "#!AMR-WB\n".getBytes(charset);
@@ -59,14 +59,14 @@ public final class kk implements cb4 {
         this.f = 0;
         this.g = 0;
         this.q = j2;
-        y7a y7aVar = this.o;
-        if (y7aVar instanceof vv5) {
-            vv5 vv5Var = (vv5) y7aVar;
-            qd qdVar = vv5Var.b;
+        a8a a8aVar = this.o;
+        if (a8aVar instanceof xv5) {
+            xv5 xv5Var = (xv5) a8aVar;
+            qd qdVar = xv5Var.b;
             if (qdVar.b == 0) {
                 g0 = -9223372036854775807L;
             } else {
-                g0 = qdVar.g0(pmc.c(vv5Var.a, j));
+                g0 = qdVar.g0(smc.c(xv5Var.a, j));
             }
             this.k = g0;
             if (Math.abs(this.q - g0) < 20000) {
@@ -74,8 +74,8 @@ public final class kk implements cb4 {
             }
             this.p = true;
             this.n = this.c;
-        } else if (j != 0 && (y7aVar instanceof zv2)) {
-            zv2 zv2Var = (zv2) y7aVar;
+        } else if (j != 0 && (a8aVar instanceof zv2)) {
+            zv2 zv2Var = (zv2) a8aVar;
             this.k = ((Math.max(0L, j - zv2Var.b) << 3) * 1000000) / zv2Var.e;
         } else {
             this.k = 0L;
@@ -84,14 +84,14 @@ public final class kk implements cb4 {
 
     @Override
     public final List e() {
-        xu5 xu5Var = zu5.b;
-        return ji9.e;
+        zu5 zu5Var = bv5.b;
+        return li9.e;
     }
 
     @Override
     public final void f(eb4 eb4Var) {
         this.l = eb4Var;
-        fcc m0 = eb4Var.m0(0, 1);
+        hcc m0 = eb4Var.m0(0, 1);
         this.m = m0;
         this.n = m0;
         eb4Var.C();
@@ -121,9 +121,9 @@ public final class kk implements cb4 {
             sb.append(str);
             sb.append(" frame type ");
             sb.append(i);
-            throw w68.a(sb.toString(), null);
+            throw y68.a(sb.toString(), null);
         }
-        throw w68.a("Invalid padding bits for frame header " + ((int) b), null);
+        throw y68.a("Invalid padding bits for frame header " + ((int) b), null);
     }
 
     public final boolean h(yd3 yd3Var) {

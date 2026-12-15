@@ -1,26 +1,48 @@
 package defpackage;
+public final class okf extends puf {
+    private static final okf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-import java.util.ArrayList;
-public final class okf extends c4 implements en9 {
-    public static final Parcelable.Creator<okf> CREATOR = new uff((byte) 12);
-    public Status a;
-    public ArrayList b;
-    public String[] c;
+    static {
+        ?? pufVar = new puf();
+        zzb = pufVar;
+        puf.e(okf.class, pufVar);
+    }
 
-    @Override
-    public final Status a() {
-        return this.a;
+    public static mkf l() {
+        return (mkf) zzb.j();
+    }
+
+    public static void m(okf okfVar, int i) {
+        okfVar.zzd |= 2;
+        okfVar.zzf = i;
+    }
+
+    public static void n(okf okfVar, int i) {
+        okfVar.zze = i - 1;
+        okfVar.zzd |= 1;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.k(parcel, 1, this.a, i);
-        o9f.p(parcel, 2, this.b);
-        o9f.m(parcel, 3, this.c);
-        o9f.s(parcel, r);
+    public final Object h(int i, puf pufVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new ouf(zzb);
+                }
+                return new puf();
+            }
+            return new mwf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", ilf.y, "zzf"});
+        }
+        return (byte) 1;
     }
 }

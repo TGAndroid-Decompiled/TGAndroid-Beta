@@ -1,27 +1,45 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.messenger.a;
-public final class o65 implements g65 {
-    public final xp5 a;
+import android.location.Location;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+public final class o65 implements OnCompleteListener {
+    public final byte a;
+    public final fw2 b;
 
-    public o65(xp5 xp5Var) {
-        this.a = xp5Var;
+    public o65(fw2 fw2Var, byte b) {
+        this.a = b;
+        this.b = fw2Var;
     }
 
     @Override
-    public final void onConnected(Bundle bundle) {
-        ck6 ck6Var = (ck6) this.a;
-        ck6Var.M = true;
-        try {
-            ((lp3) a.i()).checkLocationSettings(ck6Var.O, new vj6(ck6Var, (byte) 1));
-        } catch (Throwable th) {
-            cg4.g(th, true);
+    public final void onComplete(Task task) {
+        byte b = this.a;
+        fw2 fw2Var = this.b;
+        switch (b) {
+            case 0:
+                if (task.getException() == null) {
+                    fw2Var.accept((Location) task.getResult());
+                    return;
+                }
+                return;
+            default:
+                try {
+                    task.getResult(bp.class);
+                    fw2Var.accept(0);
+                    return;
+                } catch (bp e) {
+                    int statusCode = e.getStatusCode();
+                    if (statusCode != 6) {
+                        if (statusCode == 8502) {
+                            fw2Var.accept(2);
+                            return;
+                        }
+                        return;
+                    }
+                    fw2Var.accept(1);
+                    return;
+                }
         }
-    }
-
-    @Override
-    public final void onConnectionSuspended(int i) {
-        this.a.getClass();
     }
 }

@@ -1,52 +1,63 @@
 package defpackage;
 
 import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.transition.Fade;
+import android.transition.TransitionValues;
+import android.view.View;
+import android.view.ViewGroup;
 import org.telegram.ui.SecretMediaViewer;
-public final class z6a extends AnimatorListenerAdapter {
+public final class z6a extends Fade {
     public final byte a;
-    public final SecretMediaViewer b;
+    public final boolean b;
+    public final boolean c;
+    public final SecretMediaViewer d;
 
-    public z6a(SecretMediaViewer secretMediaViewer, byte b) {
+    public z6a(SecretMediaViewer secretMediaViewer, boolean z, boolean z2, byte b) {
+        super(1);
         this.a = b;
-        this.b = secretMediaViewer;
+        switch (b) {
+            case 1:
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
+                super(2);
+                return;
+            default:
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
+                return;
+        }
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        SecretMediaViewer secretMediaViewer = this.b;
-        switch (b) {
+    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
             case 0:
-                Runnable runnable = secretMediaViewer.n0;
-                if (runnable != null) {
-                    runnable.run();
-                    secretMediaViewer.n0 = null;
-                    return;
+                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+                if (this.b && !this.c && view == this.d.Y) {
+                    onAppear.addListener(new c19(this, (byte) 13));
+                    ((ObjectAnimator) onAppear).addUpdateListener(new h29(this, (byte) 24));
                 }
-                return;
-            case 1:
-                AnimatorSet animatorSet = secretMediaViewer.H;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    secretMediaViewer.G.setVisibility(8);
-                    secretMediaViewer.H = null;
-                    secretMediaViewer.Z.scrollTo(0, 0);
-                    return;
-                }
-                return;
-            case 2:
-                Runnable runnable2 = secretMediaViewer.n0;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    secretMediaViewer.n0 = null;
-                    return;
-                }
-                return;
+                return onAppear;
             default:
-                secretMediaViewer.J0 = null;
-                secretMediaViewer.e.invalidate();
-                return;
+                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+        }
+    }
+
+    @Override
+    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 1:
+                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                if (!this.b && this.c && view == this.d.Y) {
+                    onDisappear.addListener(new c19(this, (byte) 14));
+                    ((ObjectAnimator) onDisappear).addUpdateListener(new h29(this, (byte) 25));
+                }
+                return onDisappear;
+            default:
+                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
         }
     }
 }

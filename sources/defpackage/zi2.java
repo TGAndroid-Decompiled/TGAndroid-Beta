@@ -7,8 +7,6 @@ import android.view.TextureView;
 import android.view.View;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.ui.Components.Crop.CropAreaView;
 public final class zi2 extends AnimatorListenerAdapter {
@@ -23,7 +21,6 @@ public final class zi2 extends AnimatorListenerAdapter {
     @Override
     public final void onAnimationEnd(Animator animator) {
         boolean z;
-        a aVar;
         yu1 yu1Var;
         byte b = this.a;
         float f = 0.0f;
@@ -169,8 +166,7 @@ public final class zi2 extends AnimatorListenerAdapter {
                 om3Var2.k5(true);
                 om3Var2.j3 = false;
                 om3Var2.p3 = false;
-                aVar = ((e) om3Var2).actionBar;
-                aVar.setEnabled(true);
+                om3.h1(om3Var2).setEnabled(true);
                 om3Var2.A0.setEnabled(true);
                 om3Var2.M2(om3Var2.f0[0]);
                 return;
@@ -284,10 +280,10 @@ public final class zi2 extends AnimatorListenerAdapter {
                 return;
             default:
                 super.onAnimationEnd(animator);
-                hx4 hx4Var = ((cx4) obj).b;
-                hx4Var.b.d = 0.0f;
-                hx4Var.e0 = null;
-                hx4Var.j(hx4Var.M);
+                jx4 jx4Var = ((ex4) obj).b;
+                jx4Var.b.d = 0.0f;
+                jx4Var.e0 = null;
+                jx4Var.j(jx4Var.M);
                 return;
         }
     }

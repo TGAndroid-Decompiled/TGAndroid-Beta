@@ -1,22 +1,35 @@
 package defpackage;
+public final class xof extends puf {
+    private static final xof zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.widget.RemoteViews;
-public final class xof extends c4 {
-    public static final Parcelable.Creator<xof> CREATOR = new uff((byte) 17);
-    public String[] a;
-    public int[] b;
-    public RemoteViews c;
-    public byte[] d;
+    static {
+        ?? pufVar = new puf();
+        zzb = pufVar;
+        puf.e(xof.class, pufVar);
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.m(parcel, 1, this.a);
-        o9f.g(parcel, 2, this.b);
-        o9f.k(parcel, 3, this.c, i);
-        o9f.c(parcel, 4, this.d);
-        o9f.s(parcel, r);
+    public final Object h(int i, puf pufVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new ouf(zzb);
+                }
+                return new puf();
+            }
+            return new mwf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", ilf.w, "zzg"});
+        }
+        return (byte) 1;
     }
 }

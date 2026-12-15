@@ -1,11 +1,17 @@
 package defpackage;
+public final class g7f implements iz7 {
+    public static final g7f a = new Object();
 
-import android.os.Build;
-public abstract class g7f {
-    public static boolean a() {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return true;
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

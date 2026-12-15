@@ -1,17 +1,29 @@
 package defpackage;
-public final class jle implements gz7 {
-    public static final jle a = new Object();
 
-    static {
-        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)), 4)), 5)), 6)));
+import java.util.AbstractMap;
+public final class jle extends pje {
+    public final ple r;
+
+    public jle(ple pleVar) {
+        super((byte) 5);
+        this.r = pleVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        ple pleVar = this.r;
+        shf.a(i, pleVar.x);
+        Object[] objArr = pleVar.w;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final int size() {
+        return this.r.x;
     }
 }

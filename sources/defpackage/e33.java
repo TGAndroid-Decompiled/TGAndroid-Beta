@@ -13,11 +13,11 @@ public final class e33 implements DialogInterface.OnDismissListener {
     public final Object f;
     public final Object h;
 
-    public e33(boolean[] zArr, nv6 nv6Var, boolean[] zArr2, zmc zmcVar, int[] iArr, int i) {
+    public e33(boolean[] zArr, pv6 pv6Var, boolean[] zArr2, cnc cncVar, int[] iArr, int i) {
         this.b = zArr;
-        this.e = nv6Var;
+        this.e = pv6Var;
         this.c = zArr2;
-        this.f = zmcVar;
+        this.f = cncVar;
         this.h = iArr;
         this.d = i;
     }
@@ -33,13 +33,13 @@ public final class e33 implements DialogInterface.OnDismissListener {
         boolean[] zArr2 = this.b;
         switch (b) {
             case 0:
-                zmc zmcVar = (zmc) obj2;
+                cnc cncVar = (cnc) obj2;
                 int[] iArr = (int[]) obj;
                 zArr2[0] = true;
-                ((nv6) obj3).run();
+                ((pv6) obj3).run();
                 if (!zArr[0]) {
                     zArr[0] = true;
-                    zmcVar.a(null);
+                    cncVar.a(null);
                 }
                 if (iArr[0] >= 0) {
                     ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
@@ -53,7 +53,7 @@ public final class e33 implements DialogInterface.OnDismissListener {
                 hv0 hv0Var = (hv0) obj;
                 if (!zArr2[0] && !zArr[0]) {
                     zArr[0] = true;
-                    wla.e(context, i, user.id);
+                    yla.e(context, i, user.id);
                     hv0Var.a(Boolean.TRUE, "cancelled");
                     return;
                 }

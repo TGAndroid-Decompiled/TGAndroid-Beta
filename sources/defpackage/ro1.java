@@ -12,8 +12,8 @@ public final class ro1 implements View.OnLongClickListener {
 
     @Override
     public final boolean onLongClick(View view) {
-        bb7 bb7Var;
-        bb7 bb7Var2;
+        db7 db7Var;
+        db7 db7Var2;
         byte b = this.a;
         gw1 gw1Var = this.b;
         switch (b) {
@@ -22,21 +22,21 @@ public final class ro1 implements View.OnLongClickListener {
             case 1:
                 gw1 gw1Var2 = this.b;
                 byte b2 = gw1Var2.pc;
-                if (b2 == 1 && (bb7Var2 = gw1Var2.H5) != null) {
-                    gw1Var2.k(bb7Var2.f1(), 0, true, 0, true, 0);
+                if (b2 == 1 && (db7Var2 = gw1Var2.H5) != null) {
+                    gw1Var2.k(db7Var2.f1(), 0, true, 0, true, 0);
                     return true;
-                } else if (gw1Var2.x5 == null || b2 != 2 || (bb7Var = gw1Var2.F5) == null) {
+                } else if (gw1Var2.x5 == null || b2 != 2 || (db7Var = gw1Var2.F5) == null) {
                     return false;
                 } else {
-                    gw1Var2.k(bb7Var.f1(), 0, true, 0, true, 0);
+                    gw1Var2.k(db7Var.f1(), 0, true, 0, true, 0);
                     return true;
                 }
             default:
-                bb7 bb7Var3 = gw1Var.v5;
-                if (bb7Var3 == null) {
+                db7 db7Var3 = gw1Var.v5;
+                if (db7Var3 == null) {
                     return false;
                 }
-                if (!bm.g(bb7Var3.T0)) {
+                if (!bm.g(db7Var3.T0)) {
                     return true;
                 }
                 new m41(x21.a(gw1Var.getParentActivity()), gw1Var.Ga).k(false).j();

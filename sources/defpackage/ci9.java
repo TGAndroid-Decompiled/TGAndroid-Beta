@@ -1,22 +1,8 @@
 package defpackage;
+public interface ci9 {
+    int a();
 
-import android.os.Bundle;
-import android.util.Log;
-public final class ci9 {
-    public final di9 a;
+    void b(bi9 bi9Var);
 
-    public ci9(di9 di9Var) {
-        this.a = di9Var;
-    }
-
-    public static void a(String str, Bundle bundle) {
-        Log.d("MediaRouteProviderProxy", "Error: " + str + ", data: " + bundle);
-    }
-
-    public final void b(Bundle bundle) {
-        String string = bundle.getString("groupableTitle");
-        di9 di9Var = this.a;
-        di9Var.g = string;
-        di9Var.h = bundle.getString("transferableTitle");
-    }
+    void c();
 }

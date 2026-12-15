@@ -1,105 +1,96 @@
 package defpackage;
 
 import java.math.RoundingMode;
-public final class h7d implements g7d {
+public final class h7d implements i7d {
+    public static final int[] m = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};
+    public static final int[] n = {7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97, 107, 118, 130, 143, 157, 173, 190, 209, 230, 253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024, 3327, 3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442, 11487, 12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767};
     public final eb4 a;
-    public final fcc b;
-    public final fx9 c;
-    public final is4 d;
-    public final int e;
-    public long f;
-    public int g;
-    public long h;
+    public final hcc b;
+    public final hx9 c;
+    public final int d;
+    public final byte[] e;
+    public final v68 f;
+    public final int g;
+    public final is4 h;
+    public int i;
+    public long j;
+    public int k;
+    public long l;
 
-    public h7d(eb4 eb4Var, fcc fccVar, fx9 fx9Var, String str, int i) {
-        int i2;
+    public h7d(eb4 eb4Var, hcc hccVar, hx9 hx9Var) {
+        int i;
         this.a = eb4Var;
-        this.b = fccVar;
-        this.c = fx9Var;
-        int i3 = fx9Var.a;
-        int i4 = fx9Var.b;
-        int i5 = (fx9Var.d * i3) / 8;
-        int i6 = fx9Var.c;
-        if (i6 == i5) {
-            int i7 = i4 * i5;
-            int i8 = i7 << 3;
-            int max = Math.max(i5, i7 / 10);
-            this.e = max;
+        this.b = hccVar;
+        this.c = hx9Var;
+        int i2 = hx9Var.b;
+        int max = Math.max(1, i2 / 10);
+        this.g = max;
+        v68 v68Var = new v68((byte[]) hx9Var.f);
+        v68Var.t();
+        int t = v68Var.t();
+        this.d = t;
+        int i3 = hx9Var.a;
+        int i4 = hx9Var.c;
+        int i5 = (((i4 - (i3 << 2)) << 3) / (hx9Var.d * i3)) + 1;
+        if (t == i5) {
+            int g = smc.g(max, t);
+            this.e = new byte[g * i4];
+            this.f = new v68((t << 1) * i3 * g);
+            int i6 = ((i4 * i2) << 3) / t;
             hs4 hs4Var = new hs4();
-            hs4Var.r = um7.n("audio/wav");
-            hs4Var.s = um7.n(str);
-            hs4Var.i = i8;
-            hs4Var.j = i8;
-            hs4Var.t = max;
+            hs4Var.s = wm7.n("audio/raw");
+            hs4Var.i = i6;
+            hs4Var.j = i6;
+            hs4Var.t = (max << 1) * i3;
             hs4Var.M = i3;
-            int i9 = fx9Var.e;
-            if (i9 == 0) {
-                i2 = -1;
+            int i7 = hx9Var.e;
+            if (i7 == 0) {
+                i = -1;
             } else {
-                i2 = i9 << 2;
+                i = i7 << 2;
             }
-            hs4Var.N = i2;
-            hs4Var.O = i4;
-            hs4Var.P = i;
-            this.d = new is4(hs4Var);
+            hs4Var.N = i;
+            hs4Var.O = i2;
+            hs4Var.P = 2;
+            this.h = new is4(hs4Var);
             return;
         }
-        throw w68.a("Expected block size: " + i5 + "; got: " + i6, null);
+        throw y68.a("Expected frames per block: " + i5 + "; got: " + t, null);
     }
 
     @Override
-    public final boolean a(yd3 yd3Var, long j) {
-        int i;
-        int i2;
-        int i3;
-        long j2 = j;
-        while (true) {
-            i = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
-            if (i <= 0 || (i2 = this.g) >= (i3 = this.e)) {
-                break;
-            }
-            int f = this.b.f(yd3Var, (int) Math.min(i3 - i2, j2), true);
-            if (f == -1) {
-                j2 = 0;
-            } else {
-                this.g += f;
-                j2 -= f;
-            }
-        }
-        fx9 fx9Var = this.c;
-        int i4 = fx9Var.c;
-        int i5 = this.g / i4;
-        if (i5 > 0) {
-            long j3 = this.f;
-            long j4 = this.h;
-            long j5 = fx9Var.b;
-            String str = pmc.a;
-            int i6 = i5 * i4;
-            int i7 = this.g - i6;
-            this.b.a(j3 + pmc.b0(j4, 1000000L, j5, RoundingMode.DOWN), 1, i6, i7, null);
-            this.h += i5;
-            this.g = i7;
-        }
-        if (i <= 0) {
-            return true;
-        }
-        return false;
+    public final boolean a(defpackage.yd3 r26, long r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h7d.a(yd3, long):boolean");
     }
 
     @Override
     public final void b(long j) {
-        this.f = j;
-        this.g = 0;
-        this.h = 0L;
+        this.i = 0;
+        this.j = j;
+        this.k = 0;
+        this.l = 0L;
     }
 
     @Override
     public final void c(int i, long j) {
-        k7d k7dVar = new k7d(this.c, 1, i, j);
-        this.a.w0(k7dVar);
-        is4 is4Var = this.d;
-        fcc fccVar = this.b;
-        fccVar.g(is4Var);
-        fccVar.d(k7dVar.e);
+        m7d m7dVar = new m7d(this.c, this.d, i, j);
+        this.a.w0(m7dVar);
+        is4 is4Var = this.h;
+        hcc hccVar = this.b;
+        hccVar.g(is4Var);
+        hccVar.d(m7dVar.e);
+    }
+
+    public final void d(int i) {
+        long j = this.j;
+        long j2 = this.l;
+        hx9 hx9Var = this.c;
+        long j3 = hx9Var.b;
+        String str = smc.a;
+        long b0 = j + smc.b0(j2, 1000000L, j3, RoundingMode.DOWN);
+        int i2 = (i << 1) * hx9Var.a;
+        this.b.a(b0, 1, i2, this.k - i2, null);
+        this.l += i;
+        this.k -= i2;
     }
 }

@@ -14,10 +14,10 @@ public final class uh4 extends View {
     private final Path c;
     public int d;
     public int e;
-    public vub[] f;
+    public xub[] f;
     public RectF[] h;
     public float n;
-    public vb8 r;
+    public xb8 r;
     public int s;
 
     public uh4(Context context) {
@@ -31,15 +31,15 @@ public final class uh4 extends View {
     }
 
     public final void a(float f, int i, int i2, Canvas canvas) {
-        vub[] vubVarArr = this.f;
-        int length = vubVarArr.length;
+        xub[] xubVarArr = this.f;
+        int length = xubVarArr.length;
         int i3 = 0;
         float f2 = f;
         while (i3 < length) {
-            vub vubVar = vubVarArr[i3];
+            xub xubVar = xubVarArr[i3];
             int i4 = i2;
-            vubVar.c(f2, i / 2.0f, 1.0f, i4, canvas);
-            f2 += vubVar.j() + bm.M(24.0f);
+            xubVar.c(f2, i / 2.0f, 1.0f, i4, canvas);
+            f2 += xubVar.j() + bm.M(24.0f);
             i3++;
             i2 = i4;
         }
@@ -54,14 +54,14 @@ public final class uh4 extends View {
         int width = getWidth();
         int height = getHeight();
         float f2 = 4.0f;
-        int M = bm.M(4.0f) + qs9.x(24.0f, this.f.length, bm.M(4.0f));
+        int M = bm.M(4.0f) + ss9.x(24.0f, this.f.length, bm.M(4.0f));
         int i = 0;
         while (true) {
-            vub[] vubVarArr = this.f;
-            if (i >= vubVarArr.length) {
+            xub[] xubVarArr = this.f;
+            if (i >= xubVarArr.length) {
                 break;
             }
-            M = (int) (vubVarArr[i].j() + M);
+            M = (int) (xubVarArr[i].j() + M);
             i++;
         }
         float M2 = (height - bm.M(36.0f)) / 2.0f;
@@ -123,8 +123,8 @@ public final class uh4 extends View {
         }
         if (i >= 0 && i != this.s) {
             this.s = i;
-            vb8 vb8Var = this.r;
-            if (vb8Var != null && (rs1Var = vb8Var.b.J) != null) {
+            xb8 xb8Var = this.r;
+            if (xb8Var != null && (rs1Var = xb8Var.b.J) != null) {
                 rs1Var.E(i);
             }
         }
@@ -161,10 +161,10 @@ public final class uh4 extends View {
     }
 
     public void setTabs(CharSequence... charSequenceArr) {
-        this.f = new vub[charSequenceArr.length];
+        this.f = new xub[charSequenceArr.length];
         this.h = new RectF[charSequenceArr.length];
         for (int i = 0; i < charSequenceArr.length; i++) {
-            this.f[i] = new vub(charSequenceArr[i], 14.0f, bm.o());
+            this.f[i] = new xub(charSequenceArr[i], 14.0f, bm.o());
             this.h[i] = new RectF();
         }
         invalidate();

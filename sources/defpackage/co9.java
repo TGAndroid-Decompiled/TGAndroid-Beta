@@ -1,60 +1,33 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.Layout;
-import org.telegram.tgnet.tl.TL_iv;
-public final class co9 implements rwb {
-    public final Layout a;
-    public final int b;
-    public final int c;
-    public final eo9 d;
+import android.content.Context;
+import android.view.View;
+public final class co9 extends jic {
+    public static final int b = 0;
 
-    public co9(eo9 eo9Var, Layout layout, int i, int i2) {
-        this.d = eo9Var;
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
+    static {
+        jic.h(new jic());
     }
 
     @Override
-    public final Layout a() {
-        return this.a;
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
+        do9 do9Var = (do9) view;
+        wl0 wl0Var = (wl0) kicVar.H;
+        do9Var.a = wl0Var;
+        do9Var.F = (bo9) kicVar.I;
+        do9Var.c(wl0Var);
+        do9Var.h();
     }
 
     @Override
-    public final Rect c() {
-        return null;
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        do9 do9Var = new do9(i, cybVar, context);
+        do9Var.setBackground(new tp9(gyb.u0(gyb.X5, cybVar)));
+        return do9Var;
     }
 
     @Override
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override
-    public final int getRow() {
-        return 0;
-    }
-
-    @Override
-    public final CharSequence getText() {
-        TL_iv.PageBlock pageBlock;
-        TL_iv.PageCaption pageCaption;
-        TL_iv.RichText richText;
-        wl0 V0 = this.d.c.V0();
-        if (V0 != null && (pageBlock = V0.b) != null && (pageCaption = pageBlock.caption) != null && (richText = pageCaption.text) != null) {
-            return iv9.r(richText, null, true);
-        }
-        return "";
-    }
-
-    @Override
-    public final int getX() {
-        return this.b;
-    }
-
-    @Override
-    public final int getY() {
-        return this.c;
+    public final boolean f() {
+        return false;
     }
 }

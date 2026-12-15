@@ -21,13 +21,13 @@ public final class j22 implements x42 {
         e eVar = b32Var.k1;
         if (eVar instanceof x42) {
             ((x42) eVar).A();
-        } else if (eVar instanceof s98) {
-            s98 s98Var = (s98) eVar;
+        } else if (eVar instanceof u98) {
+            u98 u98Var = (u98) eVar;
             try {
                 Intent intent = new Intent("android.intent.action.GET_CONTENT");
                 intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
                 intent.setType("*/*");
-                s98Var.startActivityForResult(intent, 21);
+                u98Var.startActivityForResult(intent, 21);
             } catch (Exception e) {
                 cg4.g(e, true);
             }
@@ -50,8 +50,8 @@ public final class j22 implements x42 {
         e eVar = b32Var.k1;
         if (eVar instanceof x42) {
             ((x42) eVar).l(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
-        } else if (eVar instanceof s98) {
-            s98 s98Var = (s98) eVar;
+        } else if (eVar instanceof u98) {
+            u98 u98Var = (u98) eVar;
             ArrayList arrayList4 = new ArrayList();
             int size = arrayList.size();
             for (int i2 = 0; i2 < size; i2++) {
@@ -59,7 +59,7 @@ public final class j22 implements x42 {
                 obj.c = (String) arrayList.get(i2);
                 arrayList4.add(obj);
             }
-            s98Var.K1(arrayList4);
+            u98Var.K1(arrayList4);
         }
     }
 
@@ -74,8 +74,8 @@ public final class j22 implements x42 {
         e eVar = b32Var.k1;
         if (eVar instanceof gw1) {
             ((gw1) eVar).n(arrayList, z, i, j);
-        } else if (eVar instanceof s98) {
-            ((s98) eVar).K1(arrayList);
+        } else if (eVar instanceof u98) {
+            ((u98) eVar).K1(arrayList);
         }
     }
 }

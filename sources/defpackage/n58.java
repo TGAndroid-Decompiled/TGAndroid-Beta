@@ -1,137 +1,196 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
-public final class n58 extends a74 {
-    public final Paint h;
-    public long n;
-    public float r;
-    public float s;
-    public int w;
-    public int x;
-    public final blb y;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class n58 implements q44 {
+    public final u58 a;
 
-    public n58(blb blbVar, Context context, xl4 xl4Var) {
-        super(context, xl4Var);
-        this.y = blbVar;
-        Paint paint = new Paint();
-        this.h = paint;
-        setWillNotDraw(false);
-        paint.setStrokeWidth(bm.M(2.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(-1);
+    public n58(u58 u58Var) {
+        this.a = u58Var;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.y.R1) {
+    public final boolean A() {
+        return false;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean c() {
+        return false;
+    }
+
+    @Override
+    public final int f() {
+        return 0;
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final boolean l() {
+        nx3 editText = ((awb) this.a.k0).getEditText();
+        if (editText == null || editText.length() == 0) {
             return false;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        editText.dispatchKeyEvent(new KeyEvent(0, 67));
+        return true;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        int i2;
-        Canvas canvas2;
-        int measuredWidth;
-        float measuredWidth2;
-        int measuredHeight;
-        float measuredHeight2;
-        super.onDraw(canvas);
-        long min = Math.min(16L, System.currentTimeMillis() - this.n);
-        this.n = System.currentTimeMillis();
-        blb blbVar = this.y;
-        h74 h74Var = blbVar.k0;
-        if (h74Var != null && !h74Var.r && h74Var.n) {
-            i = h74Var.getStickyX();
-            i2 = blbVar.k0.getStickyY();
-        } else {
-            i = 0;
-            i2 = 0;
+    public final void m(String str) {
+        awb awbVar;
+        nx3 editText;
+        oy3[] oy3VarArr;
+        h74 h74Var = this.a.k0;
+        if (!(h74Var instanceof awb) || (editText = (awbVar = (awb) h74Var).getEditText()) == null) {
+            return;
         }
-        if (i != 0) {
-            this.w = i;
+        int selectionEnd = editText.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
         }
-        if (i2 != 0) {
-            this.x = i2;
-        }
-        float f = this.r;
-        if (i != 0) {
-            if (f != 1.0f) {
-                this.r = e37.w((float) min, 150.0f, f, 1.0f);
-                invalidate();
+        try {
+            CharSequence m = ry3.m(str, awbVar.getFontMetricsInt(), false, null, 0);
+            if ((m instanceof Spanned) && (oy3VarArr = (oy3[]) ((Spanned) m).getSpans(0, m.length(), oy3.class)) != null) {
+                for (oy3 oy3Var : oy3VarArr) {
+                    oy3Var.b = 0.85f;
+                }
             }
-        } else if (f != 0.0f) {
-            this.r = ds1.w((float) min, 150.0f, f, 0.0f);
-            invalidate();
-        }
-        float f2 = this.s;
-        if (i2 != 0) {
-            if (f2 != 1.0f) {
-                this.s = e37.w((float) min, 150.0f, f2, 1.0f);
-                invalidate();
-            }
-        } else if (f2 != 0.0f) {
-            this.s = ds1.w((float) min, 150.0f, f2, 0.0f);
-            invalidate();
-        }
-        float f3 = this.s;
-        int i3 = (f3 > 0.0f ? 1 : (f3 == 0.0f ? 0 : -1));
-        Paint paint = this.h;
-        if (i3 != 0) {
-            paint.setAlpha((int) (f3 * 255.0f));
-            int i4 = this.x;
-            if (i4 == 1) {
-                measuredHeight = bm.M(64.0f);
-            } else if (i4 == 2) {
-                measuredHeight2 = getMeasuredHeight() / 2.0f;
-                float f4 = measuredHeight2;
-                canvas2 = canvas;
-                canvas2.drawLine(0.0f, f4, getMeasuredWidth(), f4, paint);
-            } else {
-                measuredHeight = getMeasuredHeight() - bm.M(64.0f);
-            }
-            measuredHeight2 = measuredHeight;
-            float f42 = measuredHeight2;
-            canvas2 = canvas;
-            canvas2.drawLine(0.0f, f42, getMeasuredWidth(), f42, paint);
-        } else {
-            canvas2 = canvas;
-        }
-        float f5 = this.r;
-        if (f5 != 0.0f) {
-            paint.setAlpha((int) (f5 * 255.0f));
-            int i5 = this.w;
-            if (i5 == 1) {
-                measuredWidth = bm.M(8.0f);
-            } else if (i5 == 2) {
-                measuredWidth2 = getMeasuredWidth() / 2.0f;
-                float f6 = measuredWidth2;
-                canvas2.drawLine(f6, 0.0f, f6, getMeasuredHeight(), paint);
-            } else {
-                measuredWidth = getMeasuredWidth() - bm.M(8.0f);
-            }
-            measuredWidth2 = measuredWidth;
-            float f62 = measuredWidth2;
-            canvas2.drawLine(f62, 0.0f, f62, getMeasuredHeight(), paint);
+            editText.setText(editText.getText().insert(selectionEnd, m));
+            int length = selectionEnd + m.length();
+            editText.setSelection(length, length);
+        } catch (Exception e) {
+            cg4.g(e, true);
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        blb blbVar = this.y;
-        n58 n58Var = blbVar.s0;
-        if (blbVar.s1 <= 0) {
-            blbVar.s1 = n58Var.getMeasuredWidth();
+    public final void n() {
+        u58 u58Var = this.a;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, u58Var.h1, u58Var.getContext());
+        String M0 = ki6.M0(2131752027, null);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = M0;
+        deVar.U = ki6.M0(2131752028, null);
+        alertDialog$Builder.j(ki6.M0(2131752058, null), new ws6(this, (byte) 27));
+        alertDialog$Builder.g(ki6.M0(2131752564, null), null);
+        alertDialog$Builder.o();
+    }
+
+    @Override
+    public final float o() {
+        return 0.0f;
+    }
+
+    @Override
+    public final void w(long j, TLRPC.Document document, String str, boolean z) {
+        bn bnVar;
+        nx3 editText = ((awb) this.a.k0).getEditText();
+        if (editText == null) {
+            return;
         }
-        if (blbVar.t1 <= 0) {
-            blbVar.t1 = n58Var.getMeasuredHeight();
+        int selectionEnd = editText.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
         }
-        blbVar.B0();
+        try {
+            SpannableString spannableString = new SpannableString(str);
+            if (document != null) {
+                bnVar = new bn(document.id, 1.0f, editText.getPaint().getFontMetricsInt());
+                bnVar.document = document;
+            } else {
+                bnVar = new bn(j, 1.0f, editText.getPaint().getFontMetricsInt());
+            }
+            spannableString.setSpan(bnVar, 0, spannableString.length(), 33);
+            editText.setText(editText.getText().insert(selectionEnd, spannableString));
+            int length = selectionEnd + spannableString.length();
+            editText.setSelection(length, length);
+        } catch (Exception e) {
+            cg4.g(e, true);
+        }
+    }
+
+    @Override
+    public final boolean z() {
+        return false;
+    }
+
+    @Override
+    public final void g(ogc ogcVar) {
+    }
+
+    @Override
+    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void j(int i) {
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void r(int i) {
+    }
+
+    @Override
+    public final void s(ArrayList arrayList) {
+    }
+
+    @Override
+    public final void t() {
+    }
+
+    @Override
+    public final void v() {
+    }
+
+    @Override
+    public final void y(long j) {
+    }
+
+    @Override
+    public final void e(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override
+    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void x(View view, TLRPC.Document document, String str, Object obj, za7 za7Var, boolean z, int i) {
     }
 }

@@ -1,220 +1,215 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.ActivityManager;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.style.ForegroundColorSpan;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class i1d extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final FrameLayout c;
-    public final FrameLayout d;
-    public final FrameLayout e;
-    public ix2 f;
-    public boolean h;
-    public boolean n;
-    public ValueAnimator r;
+import android.view.ViewConfiguration;
+import android.view.animation.DecelerateInterpolator;
+import android.widget.Scroller;
+public final class i1d extends vg9 {
+    public za a;
+    public za c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public float g;
+    public float h;
+    public final m1d j;
+    public final e72 b = new e72(this);
+    public final tlc i = new tlc(this, (byte) 27);
 
-    public i1d(Context context, String str) {
-        super(context);
-        float f;
-        char c;
-        ActivityManager activityManager;
-        addView(new a1d(context, str), j3f.e(-1, -1, 17));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        frameLayout.setBackground(eyb.Y(bm.M(20.0f), -1));
-        frameLayout.setCameraDistance(bm.M(8000.0f));
-        addView(frameLayout, j3f.d(212, 244.0f, 49, 0.0f, 22.0f, 0.0f, 0.0f));
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.d = frameLayout2;
-        frameLayout.addView(frameLayout2, j3f.c(-1.0f, -1));
-        FrameLayout frameLayout3 = new FrameLayout(context);
-        frameLayout2.addView(frameLayout3, j3f.d(164, 164.0f, 49, 0.0f, 24.0f, 0.0f, 0.0f));
-        v79 c2 = w79.c("ton://transfer/".concat(str), 768, r74.H, 1.0f, new ColorDrawable(0));
-        frameLayout3.addView(new ls1(context, c2), j3f.c(-1.0f, -1));
-        if (c2 == null) {
-            f = 0.0f;
-        } else {
-            f = c2.k / c2.b;
-        }
-        if (f > 0.0f) {
-            if (hoa.o() != 0 && !ze6.f() && (activityManager = (ActivityManager) context.getSystemService("activity")) != null && activityManager.getDeviceConfigurationInfo().reqGlEsVersion >= 196608) {
-                int round = Math.round(f * 164.0f * 1.35f);
-                frameLayout3.addView(new b4d(context), j3f.e(round, round, 17));
-            } else {
-                ImageView imageView = new ImageView(context);
-                imageView.setScaleType(ImageView.ScaleType.FIT_XY);
-                imageView.setImageResource(2131231966);
-                int round2 = Math.round(f * 164.0f);
-                frameLayout3.addView(imageView, j3f.e(round2, round2, 17));
-            }
-        }
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setText(ii6.M0(2131742705, null));
-        textView.setTextColor(-15556886);
-        textView.setTextSize(1, 14.0f);
-        textView.setGravity(17);
-        textView.setCompoundDrawablePadding(bm.M(4.0f));
-        textView.setTypeface(bm.q1("fonts/rmedium.ttf"));
-        textView.setPadding(bm.M(10.0f), 0, bm.M(12.0f), 0);
-        int M = bm.M(18.0f);
-        textView.setBackground(eyb.g0(M, M, M, M, -984578, -1903620, -1903620));
-        Drawable e = o40.e(context, 2131232849);
-        e.setColorFilter(new PorterDuffColorFilter(-15556886, PorterDuff.Mode.SRC_IN));
-        e.setBounds(0, 0, bm.M(14.0f), bm.M(14.0f));
-        textView.setCompoundDrawables(e, null, null, null);
-        t9f.a(textView);
-        frameLayout2.addView(textView, j3f.d(-2, 28.0f, 49, 0.0f, 202.0f, 0.0f, 0.0f));
-        FrameLayout frameLayout4 = new FrameLayout(context);
-        this.e = frameLayout4;
-        frameLayout4.setVisibility(4);
-        frameLayout4.setRotationY(180.0f);
-        frameLayout.addView(frameLayout4, j3f.c(-1.0f, -1));
-        TextView textView2 = new TextView(context);
-        String replace = str.replace(" ", "");
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        int i = 0;
-        int i2 = 0;
-        while (i < replace.length()) {
-            if (i2 > 0) {
-                if (i2 % 3 == 0) {
-                    c = '\n';
-                } else {
-                    c = ' ';
-                }
-                spannableStringBuilder.append(c);
-            }
-            int length = spannableStringBuilder.length();
-            int i3 = i + 4;
-            spannableStringBuilder.append((CharSequence) replace, i, Math.min(i3, replace.length()));
-            if ((i2 & 1) != 0) {
-                spannableStringBuilder.setSpan(new ForegroundColorSpan(-7434605), length, spannableStringBuilder.length(), 33);
-            }
-            i2++;
-            i = i3;
-        }
-        textView2.setText(spannableStringBuilder);
-        textView2.setTextColor(-16777216);
-        textView2.setTextSize(1, 18.0f);
-        textView2.setTypeface(k1d.t0(context));
-        textView2.setGravity(17);
-        textView2.setIncludeFontPadding(false);
-        textView2.setMaxLines(4);
-        textView2.setLineSpacing(0.0f, 1.0f);
-        TextView l = dt8.l(this.e, textView2, j3f.d(-1, 112.0f, 55, 8.0f, 32.0f, 8.0f, 0.0f), context);
-        l.setText(ii6.M0(2131742753, null));
-        l.setTextColor(-15556886);
-        l.setTextSize(1, 14.0f);
-        l.setTypeface(bm.q1("fonts/rmedium.ttf"));
-        l.setGravity(17);
-        l.setCompoundDrawablePadding(bm.M(3.0f));
-        Drawable mutate = context.getResources().getDrawable(2131232408).mutate();
-        mutate.setColorFilter(new PorterDuffColorFilter(-15556886, PorterDuff.Mode.SRC_IN));
-        mutate.setBounds(0, 0, bm.M(16.0f), bm.M(16.0f));
-        l.setCompoundDrawables(mutate, null, null, null);
-        TextView l2 = dt8.l(this.e, l, j3f.d(-2, 28.0f, 49, 0.0f, 149.0f, 0.0f, 0.0f), context);
-        this.b = l2;
-        l2.setText(ii6.M0(2131742546, null));
-        l2.setTextColor(-15556886);
-        l2.setTextSize(1, 14.0f);
-        l2.setTypeface(bm.q1("fonts/rmedium.ttf"));
-        l2.setGravity(17);
-        l2.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
-        int M2 = bm.M(18.0f);
-        l2.setBackground(eyb.g0(M2, M2, M2, M2, -984578, -1903620, -1903620));
-        t9f.a(l2);
-        this.e.addView(l2, j3f.d(-2, 28.0f, 49, 0.0f, 202.0f, 0.0f, 0.0f));
-        View.OnClickListener onClickListener = new View.OnClickListener(this) {
-            public final i1d b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                i1d i1dVar = this.b;
-                switch (b) {
-                    case 0:
-                        if (!i1dVar.h && !i1dVar.n) {
-                            ix2 ix2Var = i1dVar.f;
-                            if (ix2Var != null) {
-                                ix2Var.run();
-                            }
-                            i1dVar.a(true);
-                            return;
-                        }
-                        return;
-                    default:
-                        i1dVar.a(false);
-                        return;
-                }
-            }
-        };
-        frameLayout3.setOnClickListener(onClickListener);
-        this.a.setOnClickListener(onClickListener);
-        l2.setOnClickListener(new View.OnClickListener(this) {
-            public final i1d b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                i1d i1dVar = this.b;
-                switch (b) {
-                    case 0:
-                        if (!i1dVar.h && !i1dVar.n) {
-                            ix2 ix2Var = i1dVar.f;
-                            if (ix2Var != null) {
-                                ix2Var.run();
-                            }
-                            i1dVar.a(true);
-                            return;
-                        }
-                        return;
-                    default:
-                        i1dVar.a(false);
-                        return;
-                }
-            }
-        });
+    public i1d(m1d m1dVar) {
+        this.j = m1dVar;
     }
 
-    public final void a(boolean z) {
-        float f;
-        if (this.h != z && !this.n) {
-            this.n = true;
-            this.h = z;
-            FrameLayout frameLayout = this.c;
-            frameLayout.setLayerType(2, null);
-            float rotationY = frameLayout.getRotationY();
-            if (z) {
-                f = 180.0f;
-            } else {
-                f = 0.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(rotationY, f);
-            this.r = ofFloat;
-            ofFloat.setDuration(420L);
-            this.r.setInterpolator(f73.h);
-            this.r.addUpdateListener(new wjb(this, (byte) 24));
-            this.r.addListener(new cxc(this, (byte) 5));
-            this.r.start();
+    public static int d(qb6 qb6Var, int i) {
+        View m = qb6Var.m(i);
+        if (m != null) {
+            return new int[]{0, sg9.y(m) - qb6Var.E()}[1];
         }
+        if (i < qb6Var.K0()) {
+            return -1073741824;
+        }
+        return 1073741823;
+    }
+
+    @Override
+    public final boolean a(int i, int i2) {
+        int minFlingVelocity;
+        int i3;
+        int i4;
+        boolean z = this.f;
+        if (z) {
+            if (z) {
+                this.d = true;
+            }
+            sg9 layoutManager = this.a.getLayoutManager();
+            if (layoutManager != null && this.a.getAdapter() != null && ((Math.abs(i2) > (minFlingVelocity = this.a.getMinFlingVelocity()) || Math.abs(i) > minFlingVelocity) && (layoutManager instanceof qb6))) {
+                mxa mxaVar = new mxa(this, this.a.getContext());
+                if (this.c != null && this.f && Math.abs(i2) >= bm.M(600.0f)) {
+                    m1d m1dVar = this.j;
+                    if (m1dVar.u0()) {
+                        if (i2 > 0) {
+                            i4 = 1;
+                        } else {
+                            i4 = -1;
+                        }
+                        akc s0 = m1dVar.s0();
+                        if (this.c.canScrollVertically(i4) && (i4 >= 0 || s0 == null || !s0.canScrollVertically(-1))) {
+                            int[] h = h(layoutManager);
+                            if (i4 > 0) {
+                                int length = h.length;
+                                for (int i5 = 0; i5 < length; i5++) {
+                                    i3 = h[i5];
+                                    if (d((qb6) layoutManager, i3) > bm.M(2.0f)) {
+                                        break;
+                                    }
+                                }
+                            } else {
+                                for (int length2 = h.length - 1; length2 >= 0; length2--) {
+                                    if (d((qb6) layoutManager, h[length2]) < (-bm.M(2.0f))) {
+                                        i3 = h[length2];
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                i3 = -1;
+                if (i3 != -1) {
+                    mxaVar.a = i3;
+                    layoutManager.v0(mxaVar);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public final void b(za zaVar) {
+        za zaVar2 = this.c;
+        if (zaVar2 != null) {
+            zaVar2.removeCallbacks(this.i);
+        }
+        this.c = zaVar;
+        za zaVar3 = this.a;
+        if (zaVar3 != zaVar) {
+            e72 e72Var = this.b;
+            if (zaVar3 != null) {
+                zaVar3.v0(e72Var);
+                this.a.setOnFlingListener(null);
+            }
+            this.a = zaVar;
+            if (zaVar != null) {
+                if (zaVar.getOnFlingListener() == null) {
+                    this.a.k(e72Var);
+                    this.a.setOnFlingListener(this);
+                    new Scroller(this.a.getContext(), new DecelerateInterpolator());
+                    g();
+                    return;
+                }
+                vrb.b("An instance of OnFlingListener already set.");
+            }
+        }
+    }
+
+    public final void c() {
+        this.e = false;
+        this.f = false;
+        this.d = false;
+        za zaVar = this.c;
+        if (zaVar != null) {
+            zaVar.removeCallbacks(this.i);
+        }
+    }
+
+    public final View e(sg9 sg9Var) {
+        za zaVar;
+        m1d m1dVar;
+        akc s0;
+        int abs;
+        View view = null;
+        if (!this.e && (zaVar = this.c) != null && zaVar.getScrollState() == 0 && (((s0 = (m1dVar = this.j).s0()) == null || s0.getScrollState() == 0) && this.d)) {
+            this.d = false;
+            if (m1dVar.u0()) {
+                int i = Integer.MAX_VALUE;
+                for (int i2 : h(sg9Var)) {
+                    View m = sg9Var.m(i2);
+                    if (m != null && (abs = Math.abs(new int[]{0, sg9.y(m) - sg9Var.E()}[1])) < i) {
+                        view = m;
+                        i = abs;
+                    }
+                }
+            }
+        }
+        return view;
+    }
+
+    public final void f(MotionEvent motionEvent) {
+        boolean z;
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            c();
+            this.e = true;
+            this.g = motionEvent.getX();
+            this.h = motionEvent.getY();
+        } else if (actionMasked == 3) {
+            c();
+        } else if (actionMasked == 2 || actionMasked == 1) {
+            float abs = Math.abs(motionEvent.getX() - this.g);
+            float abs2 = Math.abs(motionEvent.getY() - this.h);
+            if (abs2 > ViewConfiguration.get(this.c.getContext()).getScaledTouchSlop() && abs2 > abs * 1.5f) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.f = z;
+            if (!z) {
+                this.d = false;
+            }
+            if (actionMasked == 1) {
+                this.e = false;
+            }
+        }
+    }
+
+    public final void g() {
+        sg9 layoutManager;
+        View e;
+        za zaVar = this.a;
+        if (zaVar != null && (layoutManager = zaVar.getLayoutManager()) != null && (e = e(layoutManager)) != null) {
+            int[] iArr = {0, sg9.y(e) - layoutManager.E()};
+            int i = iArr[0];
+            if (i == 0 && iArr[1] == 0) {
+                return;
+            }
+            this.a.B0(i, iArr[1], null);
+        }
+    }
+
+    public final int[] h(sg9 sg9Var) {
+        za zaVar;
+        int A = sg9Var.A() - 1;
+        m1d m1dVar = this.j;
+        int i = -1;
+        if (m1dVar.d0 && m1dVar.c0 != null && (zaVar = this.c) != null && zaVar.h3 != null) {
+            int i2 = 0;
+            while (true) {
+                if (i2 < this.c.h3.E.size()) {
+                    kic G = this.c.h3.G(i2);
+                    if (G != null && G.c == m1dVar.c0) {
+                        i = i2;
+                        break;
+                    }
+                    i2++;
+                } else {
+                    break;
+                }
+            }
+        }
+        if (i > 0 && i < A) {
+            return new int[]{0, i, A};
+        }
+        return new int[]{0, A};
     }
 }

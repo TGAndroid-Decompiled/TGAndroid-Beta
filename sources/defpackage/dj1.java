@@ -1,8 +1,8 @@
 package defpackage;
-public final class dj1 extends j1c {
+public final class dj1 extends l1c {
     @Override
     public final String c() {
-        return ii6.M0(2131752306, null);
+        return ki6.M0(2131752306, null);
     }
 
     @Override

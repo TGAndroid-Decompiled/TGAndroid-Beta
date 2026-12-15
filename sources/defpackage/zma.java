@@ -1,77 +1,112 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-public final class zma implements TextWatcher {
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import android.widget.FrameLayout;
+public final class zma extends FrameLayout {
     public final byte a;
-    public final una b;
+    public final wna b;
 
-    public zma(una unaVar, byte b) {
+    public zma(wna wnaVar, Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = unaVar;
+        this.b = wnaVar;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
+    public final void dispatchDraw(Canvas canvas) {
         switch (this.a) {
             case 0:
-                bm.f3(new afa(this, (byte) 4));
+                wna wnaVar = this.b;
+                rm0 rm0Var = wnaVar.N2;
+                rm0Var.setBounds(0, (int) wnaVar.l2, getMeasuredWidth(), getMeasuredHeight());
+                rm0Var.draw(canvas);
+                canvas.save();
+                canvas.clipRect(0.0f, wnaVar.l2, getMeasuredWidth(), getMeasuredHeight());
+                super.dispatchDraw(canvas);
+                canvas.restore();
                 return;
             default:
-                una unaVar = this.b;
-                mna mnaVar = unaVar.B1;
-                xcb xcbVar = unaVar.H1;
-                pu4 pu4Var = unaVar.p2;
-                if (!TextUtils.isEmpty(pu4Var.r.getText())) {
-                    unaVar.y0(false);
-                }
-                if (unaVar.r2) {
-                    String obj = pu4Var.r.getText().toString();
-                    if (obj.length() != 0) {
-                        if (xcbVar != null) {
-                            xcbVar.d.setText(ii6.M0(2131747813, null));
-                        }
-                    } else if (unaVar.w1.getAdapter() != mnaVar) {
-                        int C0 = unaVar.C0();
-                        xcbVar.d.setText(ii6.M0(2131747813, null));
-                        xcbVar.e(false, true);
-                        unaVar.y0(false);
-                        mnaVar.f();
-                        if (C0 > 0) {
-                            unaVar.y1.g1(0, -C0);
-                        }
-                    }
-                    rna rnaVar = unaVar.D1;
-                    if (rnaVar != null) {
-                        rnaVar.E(obj);
-                        return;
-                    }
-                    return;
-                }
+                super.dispatchDraw(canvas);
                 return;
         }
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                wna wnaVar = this.b;
+                zma zmaVar = wnaVar.i1;
+                float f = wnaVar.m2;
+                if (f != 0.0f && f != zmaVar.getTop() + wnaVar.m2) {
+                    ValueAnimator valueAnimator = wnaVar.n2;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                    }
+                    float top = wnaVar.m2 - (zmaVar.getTop() + wnaVar.l2);
+                    wnaVar.l2 = top;
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(top, 0.0f);
+                    wnaVar.n2 = ofFloat;
+                    ofFloat.addUpdateListener(new gaa(this, (byte) 6));
+                    wnaVar.n2.setInterpolator(f73.f);
+                    wnaVar.n2.setDuration(200L);
+                    wnaVar.n2.start();
+                    wnaVar.m2 = 0.0f;
+                }
+                wnaVar.J1[1].setTranslationY((-(zmaVar.getMeasuredHeight() - bm.M(48.0f))) + wnaVar.l2 + wnaVar.k2 + ((1.0f - getAlpha()) * (zmaVar.getMeasuredHeight() - bm.M(48.0f))));
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(ki6.G(this.b.L1.m(), "AccDescrShareInChats", new Object[0]));
+                accessibilityNodeInfo.setClassName(Button.class.getName());
+                accessibilityNodeInfo.setLongClickable(true);
+                accessibilityNodeInfo.setClickable(true);
+                return;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
+        }
     }
 
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    @Override
+    public final void setAlpha(float f) {
+        switch (this.a) {
+            case 0:
+                super.setAlpha(f);
+                invalidate();
+                return;
+            default:
+                super.setAlpha(f);
+                return;
+        }
     }
 
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    @Override
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 0:
+                super.setVisibility(i);
+                if (i != 0) {
+                    this.b.J1[1].setTranslationY(0.0f);
+                    return;
+                }
+                return;
+            default:
+                super.setVisibility(i);
+                return;
+        }
     }
 }

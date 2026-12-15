@@ -31,8 +31,8 @@ public final class or4 extends Drawable {
             Paint paint2 = new Paint(1);
             this.e = paint2;
             paint2.setStyle(Paint.Style.FILL);
-            int[] iArr = eyb.l8;
-            paint2.setColor(eyb.v0(null, iArr[i2 % iArr.length], false));
+            int[] iArr = gyb.l8;
+            paint2.setColor(gyb.v0(null, iArr[i2 % iArr.length], false));
             paint2.setPathEffect(new CornerPathEffect(bm.M(1.0f)));
             return;
         }

@@ -102,8 +102,8 @@ public final class fn extends BitmapDrawable implements Animatable, ml0 {
     public final Paint[] r0;
     public cn s;
     public WeakReference s0;
-    public final rh9 t0;
-    public final rh9 u0;
+    public final th9 t0;
+    public final th9 u0;
     public AnimatedFileDrawableStream v0;
     public cn w;
     public boolean w0;
@@ -113,8 +113,8 @@ public final class fn extends BitmapDrawable implements Animatable, ml0 {
     public boolean y0;
     public int z0;
 
-    public fn(java.io.File r19, boolean r20, long r21, int r23, org.telegram.tgnet.TLRPC.Document r24, defpackage.tt5 r25, java.lang.Object r26, long r27, int r29, boolean r30, int r31, int r32, defpackage.ll0 r33, int r34, boolean r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fn.<init>(java.io.File, boolean, long, int, org.telegram.tgnet.TLRPC$Document, tt5, java.lang.Object, long, int, boolean, int, int, ll0, int, boolean):void");
+    public fn(java.io.File r19, boolean r20, long r21, int r23, org.telegram.tgnet.TLRPC.Document r24, defpackage.vt5 r25, java.lang.Object r26, long r27, int r29, boolean r30, int r31, int r32, defpackage.ll0 r33, int r34, boolean r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fn.<init>(java.io.File, boolean, long, int, org.telegram.tgnet.TLRPC$Document, vt5, java.lang.Object, long, int, boolean, int, int, ll0, int, boolean):void");
     }
 
     public final void A(boolean z) {
@@ -409,14 +409,14 @@ public final class fn extends BitmapDrawable implements Animatable, ml0 {
     }
 
     public final void j() {
-        rh9 rh9Var = this.u0;
-        Iterator it = rh9Var.iterator();
+        th9 th9Var = this.u0;
+        Iterator it = th9Var.iterator();
         int i = 0;
         int i2 = 0;
         while (it.hasNext()) {
             ImageReceiver imageReceiver = (ImageReceiver) it.next();
             if (!imageReceiver.y1) {
-                rh9Var.remove(imageReceiver);
+                th9Var.remove(imageReceiver);
             } else {
                 i++;
             }
@@ -665,7 +665,7 @@ public final class fn extends BitmapDrawable implements Animatable, ml0 {
         }
         if (this.E0 != null) {
             ol0.d();
-            eb9.U0.cancelRunnable(this.E0);
+            gb9.U0.cancelRunnable(this.E0);
             this.E0 = null;
         }
         if (this.e == null) {
@@ -729,18 +729,18 @@ public final class fn extends BitmapDrawable implements Animatable, ml0 {
     }
 
     public final void v(ImageReceiver imageReceiver) {
-        rh9 rh9Var = this.u0;
-        rh9Var.remove(imageReceiver);
-        if (rh9Var.isEmpty()) {
+        th9 th9Var = this.u0;
+        th9Var.remove(imageReceiver);
+        if (th9Var.isEmpty()) {
             this.z0 = 0;
         }
         h();
     }
 
     public final void w(View view) {
-        rh9 rh9Var = this.t0;
-        rh9Var.remove(view);
-        if (rh9Var.isEmpty()) {
+        th9 th9Var = this.t0;
+        th9Var.remove(view);
+        if (th9Var.isEmpty()) {
             if (this.L) {
                 u();
                 return;
@@ -836,7 +836,7 @@ public final class fn extends BitmapDrawable implements Animatable, ml0 {
         this.x0 = true;
     }
 
-    public fn(File file, boolean z, long j, int i, TLRPC.Document document, tt5 tt5Var, Object obj, long j2, int i2, boolean z2) {
-        this(file, z, j, i, document, tt5Var, obj, j2, i2, z2, 0, 0, null, document != null ? 1 : 0, true);
+    public fn(File file, boolean z, long j, int i, TLRPC.Document document, vt5 vt5Var, Object obj, long j2, int i2, boolean z2) {
+        this(file, z, j, i, document, vt5Var, obj, j2, i2, z2, 0, 0, null, document != null ? 1 : 0, true);
     }
 }

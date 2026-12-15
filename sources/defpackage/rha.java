@@ -1,5 +1,24 @@
 package defpackage;
-public final class rha extends z9f {
-    public static final rha b = new z9f();
-    public static final rha c = new z9f();
+
+import java.util.List;
+public interface rha {
+    String a();
+
+    boolean c();
+
+    int d(String str);
+
+    baf e();
+
+    int f();
+
+    String g(int i);
+
+    List getAnnotations();
+
+    List h(int i);
+
+    rha i(int i);
+
+    boolean isInline();
 }

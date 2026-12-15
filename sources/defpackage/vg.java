@@ -7,7 +7,7 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import java.io.IOException;
 import java.util.Calendar;
 import java.util.ConcurrentModificationException;
-public final class vg implements ly7, vd, ny7, mg3, ez4, OnSuccessListener {
+public final class vg implements ny7, vd, py7, mg3, gz4, OnSuccessListener {
     public final byte a;
 
     public vg(nk nkVar) {
@@ -35,26 +35,26 @@ public final class vg implements ly7, vd, ny7, mg3, ez4, OnSuccessListener {
         int i2;
         switch (this.a) {
             case 0:
-                return ii6.M0(2131747550, null);
+                return ki6.M0(2131747550, null);
             case 1:
                 if (i == 0) {
-                    return ii6.M0(2131748249, null);
+                    return ki6.M0(2131748249, null);
                 }
                 Calendar calendar = Calendar.getInstance();
                 int i3 = calendar.get(1);
                 calendar.add(6, i);
                 long timeInMillis = calendar.getTimeInMillis();
                 if (calendar.get(1) == i3) {
-                    return ii6.D0().z0().format(timeInMillis) + ", " + ii6.D0().v0().format(timeInMillis);
+                    return ki6.D0().z0().format(timeInMillis) + ", " + ki6.D0().v0().format(timeInMillis);
                 }
-                return ii6.D0().x0().format(timeInMillis);
+                return ki6.D0().x0().format(timeInMillis);
             case 2:
                 return String.format("%02d", Integer.valueOf(i));
             case 3:
                 return String.format("%02d", Integer.valueOf(i));
             case 4:
                 if (i == 0) {
-                    return ii6.M0(2131748249, null);
+                    return ki6.M0(2131748249, null);
                 }
                 Calendar calendar2 = Calendar.getInstance();
                 int i4 = calendar2.get(1);
@@ -62,11 +62,11 @@ public final class vg implements ly7, vd, ny7, mg3, ez4, OnSuccessListener {
                 long timeInMillis2 = calendar2.getTimeInMillis();
                 if (calendar2.get(1) == i4) {
                     if (i < 7) {
-                        return ii6.D0().z0().format(timeInMillis2) + ", " + ii6.D0().v0().format(timeInMillis2);
+                        return ki6.D0().z0().format(timeInMillis2) + ", " + ki6.D0().v0().format(timeInMillis2);
                     }
-                    return ii6.D0().v0().format(timeInMillis2);
+                    return ki6.D0().v0().format(timeInMillis2);
                 }
-                return ii6.D0().x0().format(timeInMillis2);
+                return ki6.D0().x0().format(timeInMillis2);
             case 5:
                 return String.format("%02d", Integer.valueOf(i));
             case 6:
@@ -76,29 +76,29 @@ public final class vg implements ly7, vd, ny7, mg3, ez4, OnSuccessListener {
                 return String.format("%02d", Integer.valueOf(i));
             case 8:
                 if (i == 0) {
-                    return ii6.M0(2131744995, null);
+                    return ki6.M0(2131744995, null);
                 }
                 if (i >= 1 && i < 16) {
-                    return ii6.c0(i);
+                    return ki6.c0(i);
                 }
                 if (i == 16) {
-                    return ii6.c0(30);
+                    return ki6.c0(30);
                 }
                 if (i == 17) {
-                    return ii6.c0(60);
+                    return ki6.c0(60);
                 }
                 if (i == 18) {
-                    return ii6.c0(3600);
+                    return ki6.c0(3600);
                 }
                 if (i == 19) {
-                    return ii6.c0(86400);
+                    return ki6.c0(86400);
                 }
                 if (i == 20) {
-                    return ii6.c0(604800);
+                    return ki6.c0(604800);
                 }
                 return "";
             case 9:
-                boolean z = ii6.c0;
+                boolean z = ki6.c0;
                 int i5 = 12;
                 if (z) {
                     i2 = 24;
@@ -111,7 +111,7 @@ public final class vg implements ly7, vd, ny7, mg3, ez4, OnSuccessListener {
                 }
                 String format = String.format("%02d", Integer.valueOf(i5));
                 if (i >= 24) {
-                    return ii6.a0(null, null, 2131752722, format);
+                    return ki6.a0(null, null, 2131752722, format);
                 }
                 return format;
             case 10:
@@ -121,29 +121,29 @@ public final class vg implements ly7, vd, ny7, mg3, ez4, OnSuccessListener {
             case 12:
                 switch (i) {
                     case 0:
-                        return ii6.M0(2131748807, null);
+                        return ki6.M0(2131748807, null);
                     case 1:
-                        return ii6.M0(2131750788, null);
+                        return ki6.M0(2131750788, null);
                     case 2:
-                        return ii6.M0(2131748401, null);
+                        return ki6.M0(2131748401, null);
                     case 3:
-                        return ii6.M0(2131754158, null);
+                        return ki6.M0(2131754158, null);
                     case 4:
-                        return ii6.M0(2131748380, null);
+                        return ki6.M0(2131748380, null);
                     case 5:
-                        return ii6.M0(2131748785, null);
+                        return ki6.M0(2131748785, null);
                     case 6:
-                        return ii6.M0(2131748787, null);
+                        return ki6.M0(2131748787, null);
                     case 7:
-                        return ii6.M0(2131753881, null);
+                        return ki6.M0(2131753881, null);
                     case 8:
-                        return ii6.M0(2131745199, null);
+                        return ki6.M0(2131745199, null);
                     case 9:
-                        return ii6.M0(2131747472, null);
+                        return ki6.M0(2131747472, null);
                     case 10:
-                        return ii6.M0(2131747477, null);
+                        return ki6.M0(2131747477, null);
                     default:
-                        return ii6.M0(2131751564, null);
+                        return ki6.M0(2131751564, null);
                 }
             case 13:
                 return String.format("%02d", Integer.valueOf(i));
@@ -155,11 +155,11 @@ public final class vg implements ly7, vd, ny7, mg3, ez4, OnSuccessListener {
     }
 
     @Override
-    public final void d(b69 b69Var) {
+    public final void d(d69 d69Var) {
         if (Log.isLoggable("FirebaseCrashlytics", 3)) {
             Log.d("FirebaseCrashlytics", "AnalyticsConnector now available.", null);
         }
-        b69Var.get().getClass();
+        d69Var.get().getClass();
         throw new ClassCastException();
     }
 
@@ -201,6 +201,6 @@ public final class vg implements ly7, vd, ny7, mg3, ez4, OnSuccessListener {
     }
 
     @Override
-    public final void k(py7 py7Var, int i) {
+    public final void k(ry7 ry7Var, int i) {
     }
 }

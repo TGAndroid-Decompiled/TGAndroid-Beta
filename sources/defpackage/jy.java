@@ -14,7 +14,7 @@ public final class jy implements kh3 {
     }
 
     @Override
-    public final void a(wub wubVar, wub wubVar2, int i) {
+    public final void a(yub yubVar, yub yubVar2, int i) {
         q54 q54Var;
         String.valueOf(this.a);
         if (i == 1) {
@@ -22,21 +22,21 @@ public final class jy implements kh3 {
         } else {
             q54Var = new q54((byte) 3);
         }
-        for (sp6 sp6Var = (sp6) wubVar.f; sp6Var != null && sp6Var != wubVar2; sp6Var = (sp6) sp6Var.f) {
-            q54Var.b(sp6Var);
+        for (up6 up6Var = (up6) yubVar.f; up6Var != null && up6Var != yubVar2; up6Var = (up6) up6Var.f) {
+            q54Var.b(up6Var);
         }
         q54Var.g();
-        sp6 sp6Var2 = (sp6) wubVar.f;
-        q54Var.f = sp6Var2;
-        if (sp6Var2 != null) {
-            sp6Var2.e = q54Var;
+        up6 up6Var2 = (up6) yubVar.f;
+        q54Var.f = up6Var2;
+        if (up6Var2 != null) {
+            up6Var2.e = q54Var;
         }
-        q54Var.e = wubVar;
-        wubVar.f = q54Var;
-        sp6 sp6Var3 = (sp6) wubVar.b;
-        q54Var.b = sp6Var3;
-        if (((sp6) q54Var.f) == null) {
-            sp6Var3.d = q54Var;
+        q54Var.e = yubVar;
+        yubVar.f = q54Var;
+        up6 up6Var3 = (up6) yubVar.b;
+        q54Var.b = up6Var3;
+        if (((up6) q54Var.f) == null) {
+            up6Var3.d = q54Var;
         }
     }
 

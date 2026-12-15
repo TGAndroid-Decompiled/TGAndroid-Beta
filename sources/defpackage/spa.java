@@ -1,95 +1,49 @@
 package defpackage;
 
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class spa extends pa4 {
-    public final iwa X;
-    public final rpa Y;
-    public final rsa Z;
+import android.content.Context;
+import android.graphics.Rect;
+public final class spa extends o49 {
+    public final tsa y;
 
-    public spa(rsa rsaVar, rpa rpaVar) {
-        super(100, false);
-        this.Z = rsaVar;
-        this.Y = rpaVar;
-        this.X = new Object();
+    public spa(tsa tsaVar, Context context, tfb tfbVar, rpa rpaVar, cyb cybVar) {
+        super(context, tfbVar, rpaVar, cybVar);
+        this.y = tsaVar;
     }
 
     @Override
-    public final iwa B1(int i) {
-        TLRPC.Document document;
-        int i2;
-        int i3;
-        jg9 adapter = this.Y.h.getAdapter();
-        rsa rsaVar = this.Z;
-        gsa[] gsaVarArr = rsaVar.w1;
-        if (adapter == rsaVar.R && !gsaVarArr[5].a.isEmpty()) {
-            document = ((bb7) gsaVarArr[5].a.get(i)).F0();
-        } else {
-            document = null;
-        }
-        iwa iwaVar = this.X;
-        iwaVar.b = 100.0f;
-        iwaVar.a = 100.0f;
-        if (document != null) {
-            TLRPC.PhotoSize x = xf4.x(document.thumbs, 90, false, null, false);
-            if (x != null && (i2 = x.w) != 0 && (i3 = x.h) != 0) {
-                iwaVar.a = i2;
-                iwaVar.b = i3;
-            }
-            ArrayList<TLRPC.DocumentAttribute> arrayList = document.attributes;
-            for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
-                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                    iwaVar.a = documentAttribute.w;
-                    iwaVar.b = documentAttribute.h;
-                    break;
+    public final void c() {
+        wpa wpaVar;
+        Rect rect = this.w;
+        rect.set(0, 0, getMeasuredWidth(), (int) getVisualHeight());
+        setClipBounds(rect);
+        invalidate();
+        tsa tsaVar = this.y;
+        nra[] nraVarArr = tsaVar.n0;
+        if (nraVarArr != null) {
+            for (nra nraVar : nraVarArr) {
+                if (nraVar != null && (wpaVar = nraVar.h) != null) {
+                    int paddingTop = wpaVar.getPaddingTop();
+                    wpa wpaVar2 = nraVar.h;
+                    int paddingLeft = wpaVar2.getPaddingLeft();
+                    int V = tsaVar.V(nraVar.F);
+                    int paddingRight = nraVar.h.getPaddingRight();
+                    wpa wpaVar3 = nraVar.h;
+                    int U = tsaVar.U(tsaVar.w0());
+                    wpaVar3.j3 = U;
+                    wpaVar2.setPadding(paddingLeft, V, paddingRight, U);
+                    int paddingTop2 = paddingTop - nraVar.h.getPaddingTop();
+                    if (paddingTop2 != 0) {
+                        bm.K(nraVar.h, new voa(nraVar, paddingTop2, (byte) 2));
+                    }
+                }
+                if (nraVar != null && nraVar.s != null) {
+                    tsaVar.N1(nraVar);
                 }
             }
         }
-        return iwaVar;
-    }
-
-    @Override
-    public final void S(yj2 yj2Var, ch9 ch9Var, View view, v4 v4Var) {
-        pv2 pv2Var;
-        super.S(yj2Var, ch9Var, view, v4Var);
-        AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-        AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
-        if (collectionItemInfo != null) {
-            pv2Var = new pv2(collectionItemInfo);
-        } else {
-            pv2Var = null;
+        rm3 rm3Var = tsaVar.S0;
+        if (rm3Var != null) {
+            rm3Var.setTranslationY(tsaVar.Q1);
         }
-        if (pv2Var != null) {
-            AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo2 = (AccessibilityNodeInfo.CollectionItemInfo) pv2Var.a;
-            if (collectionItemInfo2.isHeading()) {
-                accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo2.getRowIndex(), collectionItemInfo2.getRowSpan(), collectionItemInfo2.getColumnIndex(), collectionItemInfo2.getColumnSpan(), false));
-            }
-        }
-    }
-
-    @Override
-    public final void y0(ch9 ch9Var, int[] iArr) {
-        super.y0(ch9Var, iArr);
-        rpa rpaVar = this.Y;
-        int i = rpaVar.F;
-        if (i != 0 && !rsa.m0(i)) {
-            if (rpaVar.F == 1) {
-                iArr[1] = Math.max(iArr[1], bm.M(56.0f) << 1);
-                return;
-            }
-            return;
-        }
-        iArr[1] = Math.max(iArr[1], vsa.a(1) << 1);
-    }
-
-    @Override
-    public final int z() {
-        if (this.Y.h.getAdapter() != this.Z.R) {
-            return 0;
-        }
-        return A();
     }
 }

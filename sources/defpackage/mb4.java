@@ -48,14 +48,14 @@ public final class mb4 implements TextWatcher {
                 } else {
                     i = 2131745963;
                 }
-                textView.setText(ii6.M0(i, null));
+                textView.setText(ki6.M0(i, null));
                 TextView textView2 = textViewArr[0];
                 if (z) {
-                    i2 = eyb.B5;
+                    i2 = gyb.B5;
                 } else {
-                    i2 = eyb.k7;
+                    i2 = gyb.k7;
                 }
-                textView2.setTextColor(eyb.v0(null, i2, false));
+                textView2.setTextColor(gyb.v0(null, i2, false));
             }
         }
     }

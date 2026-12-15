@@ -1,12 +1,25 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class l0f {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
+import java.util.Collections;
+import java.util.Map;
+public final class l0f {
+    public static volatile l0f a;
+    public static volatile l0f b;
+    public static final l0f c;
+
+    static {
+        ?? obj = new Object();
+        Map map = Collections.EMPTY_MAP;
+        c = obj;
+    }
+
+    public static void a() {
+        if (a == null) {
+            synchronized (l0f.class) {
+                if (a == null) {
+                    a = c;
+                }
+            }
         }
-        return null;
     }
 }

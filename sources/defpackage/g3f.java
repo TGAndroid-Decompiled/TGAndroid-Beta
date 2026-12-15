@@ -1,32 +1,17 @@
 package defpackage;
+public final class g3f implements iz7 {
+    public static final g3f a = new Object();
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.pm.PackageManager;
-import org.telegram.messenger.a;
-public abstract class g3f {
-    public static boolean a(w86 w86Var) {
-        Context context = a.b;
-        int componentEnabledSetting = context.getPackageManager().getComponentEnabledSetting(w86Var.a(context));
-        if (componentEnabledSetting == 1 || (componentEnabledSetting == 0 && w86Var == w86.DEFAULT)) {
-            return true;
-        }
-        return false;
+    static {
+        n4c.y(n4c.p(byd.class, new wvd(1)));
     }
 
-    public static void b(w86 w86Var) {
-        w86[] values;
-        int i;
-        Context context = a.b;
-        PackageManager packageManager = context.getPackageManager();
-        for (w86 w86Var2 : w86.values()) {
-            ComponentName a = w86Var2.a(context);
-            if (w86Var2 == w86Var) {
-                i = 1;
-            } else {
-                i = 2;
-            }
-            packageManager.setComponentEnabledSetting(a, i, 1);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

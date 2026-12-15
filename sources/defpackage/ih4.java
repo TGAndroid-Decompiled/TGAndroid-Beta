@@ -82,11 +82,11 @@ public final class ih4 implements ca3, if4 {
     }
 
     @Override
-    public final void addTransferListener(ddc ddcVar) {
-        ddcVar.getClass();
+    public final void addTransferListener(fdc fdcVar) {
+        fdcVar.getClass();
         ArrayList arrayList = this.F;
-        if (!arrayList.contains(ddcVar)) {
-            arrayList.add(ddcVar);
+        if (!arrayList.contains(fdcVar)) {
+            arrayList.add(fdcVar);
             this.G++;
         }
     }
@@ -116,9 +116,9 @@ public final class ih4 implements ca3, if4 {
         if (this.f) {
             this.f = false;
             ia3 ia3Var = this.H;
-            String str = pmc.a;
+            String str = smc.a;
             for (int i = 0; i < this.G; i++) {
-                ((gd3) ((ddc) this.F.get(i))).g(ia3Var, this.E);
+                ((gd3) ((fdc) this.F.get(i))).g(ia3Var, this.E);
             }
             this.H = null;
         }

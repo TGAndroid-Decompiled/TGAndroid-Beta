@@ -4,10 +4,10 @@ import android.view.View;
 import org.telegram.tgnet.TLRPC;
 public final class hia implements View.OnLongClickListener {
     public final TLRPC.TL_authorization a;
-    public final lia b;
+    public final nia b;
 
-    public hia(lia liaVar, TLRPC.TL_authorization tL_authorization) {
-        this.b = liaVar;
+    public hia(nia niaVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = niaVar;
         this.a = tL_authorization;
     }
 

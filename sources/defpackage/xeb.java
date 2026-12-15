@@ -1,27 +1,28 @@
 package defpackage;
-public final class xeb implements Runnable {
-    public final yeb a;
 
-    public xeb(yeb yebVar) {
-        this.a = yebVar;
-    }
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.NumberTextView;
+public final class xeb implements TextWatcher {
+    public final NumberTextView a;
+    public final web b;
 
-    public final void a() {
-        yeb yebVar = this.a;
-        if (yebVar.R) {
-            return;
-        }
-        yebVar.R = true;
-        yebVar.J.clear();
-        yebVar.K.clear();
-        yebVar.G.clear();
-        yebVar.F.clear();
-        yebVar.H.clear();
-        yebVar.I.clear();
+    public xeb(NumberTextView numberTextView, web webVar) {
+        this.a = numberTextView;
+        this.b = webVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xeb.run():void");
+    public final void afterTextChanged(Editable editable) {
+        this.a.a(50 - Character.codePointCount(editable, 0, editable.length()), true);
+        this.b.setErrorText(null);
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

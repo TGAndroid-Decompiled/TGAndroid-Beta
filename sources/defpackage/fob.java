@@ -1,18 +1,27 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-public final class fob {
-    public final Bitmap a;
+public final class fob extends IllegalStateException {
+    public final byte a;
     public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
 
-    public fob(Bitmap bitmap, int i, int i2, int i3, int i4) {
-        this.a = bitmap;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
+    public fob(int r3, int r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fob.<init>(int, int):void");
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && fob.class == obj.getClass()) {
+                fob fobVar = (fob) obj;
+                if (this.a == fobVar.a && this.b == fobVar.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((527 + this.a) * 31) + this.b;
     }
 }

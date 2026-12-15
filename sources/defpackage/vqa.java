@@ -1,18 +1,40 @@
 package defpackage;
 
-import android.content.Context;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class vqa extends una {
-    public final e Q2;
+public final class vqa implements noa {
+    public final tsa a;
 
-    public vqa(Context context, String str, String str2, ayb aybVar, e eVar) {
-        super(context, null, str, false, str2, false, aybVar);
-        this.Q2 = eVar;
+    public vqa(tsa tsaVar) {
+        this.a = tsaVar;
     }
 
     @Override
-    public final void G0(uo6 uo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        bm.g3(new jy8(this.Q2, uo6Var, i, (byte) 12), 100L);
+    public final void a(TLRPC.WebPage webPage, db7 db7Var) {
+        tsa tsaVar = this.a;
+        ky3.D0(tsaVar.y1, db7Var, tsaVar.u1, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
+    }
+
+    @Override
+    public final boolean b() {
+        return !this.a.F1;
+    }
+
+    @Override
+    public final void c(String str, boolean z) {
+        tsa tsaVar = this.a;
+        e eVar = tsaVar.y1;
+        if (z) {
+            vy0 i = ft8.i(eVar.getParentActivity(), false, 1, null);
+            i.O = str;
+            i.P = false;
+            CharSequence[] charSequenceArr = {ki6.M0(2131747459, "Open"), ki6.M0(2131751726, "Copy")};
+            ii iiVar = new ii(this, str, (byte) 13);
+            i.L = charSequenceArr;
+            i.K = iiVar;
+            eVar.showDialog(i);
+            return;
+        }
+        tsaVar.c1(str);
     }
 }

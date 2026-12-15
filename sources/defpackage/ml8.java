@@ -1,56 +1,25 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import org.telegram.ui.PhotoViewer;
-public final class ml8 extends tcb {
-    private final Path t0;
-    public boolean u0;
-    public final gn v0;
-    public final PhotoViewer w0;
+import android.graphics.Paint;
+import android.text.style.LineHeightSpan;
+public final class ml8 implements LineHeightSpan {
+    public final byte a;
 
-    public ml8(PhotoViewer photoViewer) {
-        super(photoViewer.o5, photoViewer.F, photoViewer.w2, photoViewer.c0);
-        this.w0 = photoViewer;
-        this.t0 = new Path();
-        this.v0 = new gn(this, 0L, 420L, f73.h);
-    }
-
-    public final void m(boolean z, boolean z2) {
-        this.u0 = z;
-        if (!z2) {
-            this.v0.f(z, true);
-        }
-        invalidate();
+    public ml8(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        this.t0.rewind();
-        Path.Direction direction = Path.Direction.CW;
-        this.t0.addRoundRect(this.n0, bm.M(this.r0), bm.M(this.r0), direction);
-        canvas.clipPath(this.t0);
-        canvas.translate(-getX(), -getY());
-        PhotoViewer photoViewer = this.w0;
-        if (this == photoViewer.u5 || this == photoViewer.v5) {
-            canvas.translate(-photoViewer.t5.getX(), -photoViewer.t5.getY());
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                fontMetricsInt.descent = bm.M(4.0f) + fontMetricsInt.descent;
+                fontMetricsInt.ascent = fontMetricsInt.ascent;
+                return;
+            default:
+                fontMetricsInt.ascent -= bm.M(2.0f);
+                fontMetricsInt.top -= bm.M(2.0f);
+                return;
         }
-        photoViewer.Q(canvas, this.m0, -13948117, 855638016, false, true, false);
-        float d = this.v0.d(this.u0);
-        if (d > 0.0f) {
-            canvas.drawColor(eyb.p1(d, -1));
-        }
-        setTextColor(hp2.f(d, -1, -16777216));
-        canvas.restore();
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void onDrawForeground(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.t0);
-        super.onDrawForeground(canvas);
-        canvas.restore();
     }
 }

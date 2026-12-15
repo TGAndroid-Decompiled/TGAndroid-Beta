@@ -1,40 +1,31 @@
 package defpackage;
 
 import android.app.Activity;
-import android.text.TextUtils;
-import java.util.ArrayList;
-public final class f6a extends hn3 {
-    public final om3 g0;
-    public final vl3 h0;
+public final class f6a extends lo3 {
+    public final om3 J0;
+    public final Activity K0;
+    public final vl3 L0;
 
-    public f6a(vl3 vl3Var, eg9 eg9Var, Activity activity, int i, int i2, om3 om3Var) {
-        super(eg9Var, activity, i, i2);
-        this.h0 = vl3Var;
-        this.g0 = om3Var;
+    public f6a(vl3 vl3Var, Activity activity, om3 om3Var, int i, int i2, ve3 ve3Var, boolean z, om3 om3Var2, Activity activity2) {
+        super(activity, om3Var, i, i2, ve3Var, z);
+        this.L0 = vl3Var;
+        this.J0 = om3Var2;
+        this.K0 = activity2;
     }
 
     @Override
-    public final void O(boolean z) {
-        boolean z2;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        ArrayList arrayList3;
-        ArrayList arrayList4;
-        super.O(z);
-        x5a x5aVar = this.h0.j0;
-        if (!this.Z && !this.a0 && (arrayList = this.S) != null && arrayList.isEmpty() && (arrayList2 = this.T) != null && arrayList2.isEmpty() && (arrayList3 = this.V) != null && arrayList3.isEmpty() && (arrayList4 = this.U) != null && arrayList4.isEmpty()) {
-            z2 = false;
-        } else {
-            z2 = true;
+    public final void f() {
+        zc9 zc9Var;
+        int i = this.C0;
+        super.f();
+        vl3 vl3Var = this.L0;
+        if (!vl3Var.L0 && (zc9Var = vl3Var.b0) != null) {
+            zc9Var.A0(0);
+            vl3Var.L0 = true;
         }
-        x5aVar.e(z2, z);
-        if (TextUtils.isEmpty(this.e0)) {
-            x5aVar.d.setText(ii6.M0(2131747877, null));
-            x5aVar.e.setVisibility(0);
-            x5aVar.e.setText(ii6.M0(2131747878, null));
+        if (b() != 0 || i == 0 || this.E0 > 0) {
             return;
         }
-        x5aVar.d.setText(ii6.M0(2131747813, null));
-        x5aVar.e.setVisibility(8);
+        vl3Var.c0.e(false, false);
     }
 }

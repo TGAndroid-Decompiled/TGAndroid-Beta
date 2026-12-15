@@ -1,12 +1,12 @@
 package defpackage;
 
 import java.io.EOFException;
-public final class pr3 implements fcc {
+public final class pr3 implements hcc {
     public final byte[] a = new byte[4096];
 
     @Override
-    public final void b(t68 t68Var, int i, int i2) {
-        t68Var.O(i);
+    public final void b(v68 v68Var, int i, int i2) {
+        v68Var.O(i);
     }
 
     @Override
@@ -23,8 +23,8 @@ public final class pr3 implements fcc {
     }
 
     @Override
-    public final void e(int i, t68 t68Var) {
-        l4c.b(this, t68Var, i);
+    public final void e(int i, v68 v68Var) {
+        n4c.b(this, v68Var, i);
     }
 
     @Override
@@ -41,6 +41,6 @@ public final class pr3 implements fcc {
     }
 
     @Override
-    public final void a(long j, int i, int i2, int i3, ecc eccVar) {
+    public final void a(long j, int i, int i2, int i3, gcc gccVar) {
     }
 }

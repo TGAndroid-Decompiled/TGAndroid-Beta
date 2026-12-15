@@ -1,3 +1,5 @@
 package defpackage;
-public final class mrd extends wed implements kr5 {
+
+import android.os.Parcelable;
+public abstract class mrd implements Parcelable.Creator {
 }

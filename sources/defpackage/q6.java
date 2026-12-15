@@ -49,19 +49,19 @@ public final class q6 implements Runnable {
                 return;
             default:
                 try {
-                    ((cr7) this.d).a.bind(new InetSocketAddress(61578));
+                    ((er7) this.d).a.bind(new InetSocketAddress(61578));
                     this.b = true;
                     do {
                         try {
-                            Socket accept = ((cr7) this.d).a.accept();
+                            Socket accept = ((er7) this.d).a.accept();
                             accept.setSoTimeout(5000);
                             InputStream inputStream = accept.getInputStream();
-                            cr7 cr7Var = (cr7) this.d;
-                            cr7Var.c.u(new uq7(cr7Var, inputStream, accept));
+                            er7 er7Var = (er7) this.d;
+                            er7Var.c.u(new wq7(er7Var, inputStream, accept));
                         } catch (IOException e) {
-                            cr7.d.log(Level.FINE, "Communication with the client broken", (Throwable) e);
+                            er7.d.log(Level.FINE, "Communication with the client broken", (Throwable) e);
                         }
-                    } while (!((cr7) this.d).a.isClosed());
+                    } while (!((er7) this.d).a.isClosed());
                     return;
                 } catch (IOException e2) {
                     this.c = e2;
@@ -70,9 +70,9 @@ public final class q6 implements Runnable {
         }
     }
 
-    public q6(cr7 cr7Var) {
+    public q6(er7 er7Var) {
         this.a = (byte) 2;
-        this.d = cr7Var;
+        this.d = er7Var;
         this.b = false;
     }
 }

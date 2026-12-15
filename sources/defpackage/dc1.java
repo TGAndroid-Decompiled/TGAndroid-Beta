@@ -24,14 +24,14 @@ public final class dc1 implements SurfaceTexture.OnFrameAvailableListener {
                 ((sj4) obj).b(false, true, true);
                 return;
             case 2:
-                my9 my9Var = (my9) obj;
-                synchronized (my9Var.b) {
-                    my9Var.m = true;
-                    my9Var.b.notifyAll();
+                oy9 oy9Var = (oy9) obj;
+                synchronized (oy9Var.b) {
+                    oy9Var.m = true;
+                    oy9Var.b.notifyAll();
                 }
                 return;
             default:
-                ((SurfaceTextureHelper) obj).lambda$new$0(surfaceTexture);
+                SurfaceTextureHelper.d((SurfaceTextureHelper) obj, surfaceTexture);
                 return;
         }
     }

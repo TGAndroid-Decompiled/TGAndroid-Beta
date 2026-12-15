@@ -3,7 +3,7 @@ package defpackage;
 import android.text.TextUtils;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
-public final class n52 implements smc {
+public final class n52 implements vmc {
     public final byte a;
     public final u52 b;
 

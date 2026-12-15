@@ -1,17 +1,12 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class v09 extends View {
-    public final int a;
+import org.telegram.ui.ActionBar.e;
+public final class v09 extends t1 {
+    public final b19 l0;
 
-    public v09(Context context, int i) {
-        super(context);
-        this.a = i;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
+    public v09(b19 b19Var, Context context, e eVar, n09 n09Var) {
+        super(context, eVar, n09Var);
+        this.l0 = b19Var;
     }
 }

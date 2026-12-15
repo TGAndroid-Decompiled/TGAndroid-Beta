@@ -1,45 +1,32 @@
 package defpackage;
 
+import android.graphics.Path;
+import android.text.Layout;
 import android.view.View;
-import android.view.ViewGroup;
 import java.util.ArrayList;
-public final class aza implements Runnable {
-    public final byte a;
-    public final cza b;
+import java.util.List;
+import java.util.Stack;
+public class aza extends Path {
+    public final View a;
+    public final Layout b;
+    public final Stack c;
+    public final List d;
+    public final int e;
+    public final int f;
+    public final ArrayList g;
 
-    public aza(cza czaVar, byte b) {
-        this.a = b;
-        this.b = czaVar;
+    public aza(View view, Layout layout, Stack stack, List list, int i, int i2, ArrayList arrayList) {
+        this.a = view;
+        this.b = layout;
+        this.c = stack;
+        this.d = list;
+        this.e = i;
+        this.f = i2;
+        this.g = arrayList;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        cza czaVar = this.b;
-        switch (b) {
-            case 0:
-                if (czaVar.j.isEmpty()) {
-                    czaVar.i = true;
-                    cza.n = null;
-                    bza bzaVar = czaVar.f;
-                    if (bzaVar != null) {
-                        bzaVar.a = false;
-                        czaVar.f = null;
-                    }
-                    czaVar.d.removeView(czaVar.e);
-                    if (czaVar.d.getParent() instanceof ViewGroup) {
-                        ((ViewGroup) czaVar.d.getParent()).removeView(czaVar.d);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                ArrayList arrayList = czaVar.j;
-                for (int i = 0; i < arrayList.size(); i++) {
-                    ((View) arrayList.get(i)).invalidate();
-                }
-                return;
-        }
+    public final void addRect(float r7, float r8, float r9, float r10, android.graphics.Path.Direction r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.aza.addRect(float, float, float, float, android.graphics.Path$Direction):void");
     }
 }

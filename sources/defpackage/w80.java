@@ -15,10 +15,10 @@ public abstract class w80 {
 
     public static void a(Task task, Activity activity) {
         ?? obj = new Object();
-        int incrementAndGet = xwd.f.incrementAndGet();
+        int incrementAndGet = zwd.f.incrementAndGet();
         obj.a = incrementAndGet;
-        xwd.e.put(incrementAndGet, obj);
-        xwd.d.postDelayed(obj, 600000L);
+        zwd.e.put(incrementAndGet, obj);
+        zwd.d.postDelayed(obj, 600000L);
         task.addOnCompleteListener(obj);
         FragmentTransaction beginTransaction = activity.getFragmentManager().beginTransaction();
         int i = obj.a;

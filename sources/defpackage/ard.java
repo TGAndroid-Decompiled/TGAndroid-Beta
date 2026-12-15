@@ -1,3 +1,3 @@
 package defpackage;
-public final class ard extends cn9 {
+public final class ard extends yed {
 }

@@ -34,20 +34,20 @@ public final class ak2 {
                         this.a.add(str);
                     }
                 } else {
-                    hi6.j("category must not be null");
+                    ji6.j("category must not be null");
                     return;
                 }
             }
         }
     }
 
-    public final h27 b() {
+    public final j27 b() {
         if (this.a == null) {
-            return h27.c;
+            return j27.c;
         }
         Bundle bundle = new Bundle();
         bundle.putStringArrayList("controlCategories", this.a);
-        return new h27(bundle, this.a);
+        return new j27(bundle, this.a);
     }
 
     public final void c(StringBuilder sb) {

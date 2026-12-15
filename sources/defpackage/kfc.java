@@ -1,3 +1,8 @@
 package defpackage;
-public final class kfc extends Exception {
+
+import java.util.HashSet;
+public final class kfc {
+    public HashSet a;
+    public HashSet b;
+    public HashSet c;
 }

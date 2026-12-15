@@ -8,7 +8,7 @@ import java.util.Set;
 import org.scilab.forge.jlatexmath.XMLResourceParseException;
 import org.webrtc.DtmfSender;
 import org.webrtc.NativeLifecycleLock;
-public final class yc3 implements se6, et2, vd, dzb, ezb, ou3, NativeLifecycleLock.NativePointerCallable {
+public final class yc3 implements ue6, et2, vd, fzb, gzb, ou3, NativeLifecycleLock.NativePointerCallable {
     public final byte a;
 
     public static void b(String str, String str2, String str3, String str4) {
@@ -18,17 +18,17 @@ public final class yc3 implements se6, et2, vd, dzb, ezb, ou3, NativeLifecycleLo
     @Override
     public final Object H(mo2 mo2Var) {
         Set H = mo2Var.H(jb0.class);
-        s55 s55Var = s55.b;
-        if (s55Var == null) {
-            synchronized (s55.class) {
-                s55Var = s55.b;
-                if (s55Var == null) {
-                    s55Var = new s55((byte) 0);
-                    s55.b = s55Var;
+        u55 u55Var = u55.b;
+        if (u55Var == null) {
+            synchronized (u55.class) {
+                u55Var = u55.b;
+                if (u55Var == null) {
+                    u55Var = new u55((byte) 0);
+                    u55.b = u55Var;
                 }
             }
         }
-        return new ig3(H, s55Var);
+        return new ig3(H, u55Var);
     }
 
     public final Constructor a() {
@@ -133,10 +133,10 @@ public final class yc3 implements se6, et2, vd, dzb, ezb, ou3, NativeLifecycleLo
     public final void o(de deVar, int i) {
         switch (this.a) {
             case 17:
-                mj7.f1().edit().putBoolean("askedAboutMiuiLockscreen", true).commit();
+                oj7.f1().edit().putBoolean("askedAboutMiuiLockscreen", true).commit();
                 return;
             default:
-                mj7.f1().edit().putBoolean("askedAboutFSILockscreen", true).commit();
+                oj7.f1().edit().putBoolean("askedAboutFSILockscreen", true).commit();
                 return;
         }
     }

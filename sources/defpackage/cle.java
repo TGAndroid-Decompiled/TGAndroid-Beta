@@ -1,12 +1,46 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-public abstract class cle {
-    public static final Object a;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class cle extends c4 {
+    public static final Parcelable.Creator<cle> CREATOR = new lee((byte) 5);
+    public final int a;
+    public final String b;
+    public final byte[] c;
+    public final String d;
 
-    static {
-        Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        a = new Object();
+    public cle(int i, String str, String str2, byte[] bArr) {
+        this.a = i;
+        this.b = str;
+        this.c = bArr;
+        this.d = str2;
+    }
+
+    public final String toString() {
+        Object valueOf;
+        byte[] bArr = this.c;
+        if (bArr == null) {
+            valueOf = "null";
+        } else {
+            valueOf = Integer.valueOf(bArr.length);
+        }
+        String obj = valueOf.toString();
+        StringBuilder sb = new StringBuilder("MessageEventParcelable[");
+        sb.append(this.a);
+        sb.append(",");
+        sb.append(this.b);
+        sb.append(", size=");
+        return o40.l(sb, obj, "]");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        q9f.l(parcel, 3, this.b);
+        q9f.c(parcel, 4, this.c);
+        q9f.l(parcel, 5, this.d);
+        q9f.s(parcel, r);
     }
 }

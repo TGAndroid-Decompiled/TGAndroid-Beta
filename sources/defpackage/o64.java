@@ -6,7 +6,7 @@ public final class o64 {
         if (str != null) {
             this.a = str;
         } else {
-            zad.f("name is null");
+            bbd.f("name is null");
             throw null;
         }
     }

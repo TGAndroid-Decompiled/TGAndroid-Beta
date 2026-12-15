@@ -3,7 +3,7 @@ package defpackage;
 import android.os.Bundle;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
-public abstract class uo4 extends r7a {
+public abstract class uo4 extends t7a {
     public final boolean d;
 
     public uo4(boolean z) {

@@ -1,1457 +1,1797 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-public abstract class rr9 {
-    public static void A(java.util.ArrayList r31, java.util.ArrayList r32, java.util.HashMap r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rr9.A(java.util.ArrayList, java.util.ArrayList, java.util.HashMap):void");
-    }
+public final class rr9 extends FrameLayout implements zxb {
+    public final LinearLayout E;
+    public final ImageView F;
+    public final yk3 G;
+    public final uyb H;
+    public final FrameLayout I;
+    public final jb9 J;
+    public final LinearLayout K;
+    public int L;
+    public final LinearLayout M;
+    public final LinearLayout N;
+    public final LinearLayout O;
+    public final sp9 P;
+    public final sp9 Q;
+    public final sp9 R;
+    public final sp9 S;
+    public final sp9 T;
+    public final ArrayList U;
+    public final ArrayList V;
+    public final ArrayList W;
+    public final m92 a;
+    public boolean a0;
+    public final cyb b;
+    public int b0;
+    public final View c;
+    public int c0;
+    public final View d;
+    public boolean d0;
+    public final FrameLayout e;
+    public final GradientDrawable e0;
+    public final ImageView f;
+    public final GradientDrawable f0;
+    public final ArrayList g0;
+    public final LinearLayout h;
+    public final ArrayList h0;
+    public final ArrayList i0;
+    public final ArrayList j0;
+    public final ArrayList k0;
+    public int l0;
+    public boolean m0;
+    public final ImageView n;
+    public int n0;
+    public boolean o0;
+    public final ImageView r;
+    public final FrameLayout s;
+    public final FrameLayout w;
+    public final LinearLayout x;
+    public final p02 y;
 
-    public static wl0 B(qr9 qr9Var, boolean z) {
-        TL_iv.PageBlock pageblockcollage;
-        if (z) {
-            pageblockcollage = new TL_iv.pageBlockSlideshow();
-        } else {
-            pageblockcollage = new TL_iv.pageBlockCollage();
-        }
-        ArrayList j3 = kr9.j3(pageblockcollage);
-        ArrayList arrayList = qr9Var.e;
-        int size = arrayList.size();
-        CharSequence charSequence = null;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            qr9 qr9Var2 = (qr9) obj;
-            if (!qr9Var2.b) {
-                if ("figcaption".equals(qr9Var2.a)) {
-                    charSequence = w(qr9Var2);
-                } else {
-                    boolean equals = "video".equals(qr9Var2.a);
-                    if (equals || "img".equals(qr9Var2.a)) {
-                        long E = E(qr9Var2.a("src"));
-                        if (E > 0) {
-                            TL_iv.PageBlock y = y(E, equals, qr9Var2.b("data-spoiler"));
-                            J(y);
-                            j3.add(y);
+    public rr9(Context context, final m92 m92Var) {
+        super(context);
+        int i;
+        int i2;
+        this.L = Integer.MAX_VALUE;
+        this.U = new ArrayList();
+        this.V = new ArrayList();
+        ArrayList arrayList = new ArrayList();
+        this.W = arrayList;
+        this.b0 = -1;
+        this.c0 = 0;
+        this.g0 = new ArrayList();
+        this.h0 = new ArrayList();
+        this.i0 = new ArrayList();
+        this.j0 = new ArrayList();
+        this.k0 = new ArrayList();
+        this.a = m92Var;
+        cyb cybVar = m92Var.a.c;
+        this.b = cybVar;
+        setClipChildren(false);
+        setClipToPadding(false);
+        View view = new View(context);
+        this.c = view;
+        GradientDrawable.Orientation orientation = GradientDrawable.Orientation.TOP_BOTTOM;
+        int i3 = gyb.X5;
+        GradientDrawable gradientDrawable = new GradientDrawable(orientation, new int[]{gyb.u0(i3, cybVar), gyb.p1(0.0f, gyb.u0(i3, cybVar))});
+        this.e0 = gradientDrawable;
+        view.setBackground(gradientDrawable);
+        addView(view, l3f.e(-1, 68, 55));
+        View view2 = new View(context);
+        this.d = view2;
+        GradientDrawable gradientDrawable2 = new GradientDrawable(orientation, new int[]{gyb.p1(0.0f, gyb.u0(i3, cybVar)), gyb.u0(i3, cybVar)});
+        this.f0 = gradientDrawable2;
+        view2.setBackground(gradientDrawable2);
+        addView(view2, l3f.e(-1, 68, 87));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.e = frameLayout;
+        frameLayout.setClipChildren(false);
+        frameLayout.setClipToPadding(false);
+        addView(frameLayout, l3f.e(-1, -1, 55));
+        ImageView imageView = new ImageView(context);
+        this.f = imageView;
+        imageView.setImageResource(2131231246);
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        int i4 = gyb.Hl;
+        int u0 = gyb.u0(i4, cybVar);
+        int u02 = gyb.u0(i4, cybVar);
+        int i5 = gyb.c6;
+        zv9 W = gyb.W(u0, gyb.s(u02, gyb.u0(i5, cybVar)), bm.M(22.0f), bm.M(22.0f));
+        f(imageView, i4, W);
+        imageView.setBackground(new vp9(W));
+        int i6 = gyb.A6;
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        izb.s(imageView, i6, cybVar, mode);
+        v9f.a(imageView);
+        imageView.setContentDescription(ki6.M0(2131754874, null));
+        imageView.setOnClickListener(new f20(m92Var, (byte) 14));
+        frameLayout.addView(imageView, l3f.d(44, 44.0f, 51, 8.0f, 8.0f, 8.0f, 8.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.h = linearLayout;
+        linearLayout.setOrientation(0);
+        ShapeDrawable Y = gyb.Y(bm.M(22.0f), gyb.u0(i4, cybVar));
+        f(linearLayout, i4, Y);
+        linearLayout.setBackground(new vp9(Y));
+        frameLayout.addView(linearLayout, l3f.d(82, 44.0f, 53, 8.0f, 8.0f, 8.0f, 8.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.n = imageView2;
+        imageView2.setImageResource(2131231605);
+        imageView2.setScaleType(scaleType);
+        zv9 c0 = gyb.c0(gyb.u0(i5, cybVar), 1, -1);
+        ezb M = izb.M(i5);
+        imageView2.setBackground(c0);
+        izb.j(imageView2, c0, null, M, cybVar);
+        izb.s(imageView2, i6, cybVar, mode);
+        v9f.a(imageView2);
+        imageView2.setContentDescription("Undo");
+        imageView2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view3) {
+                byte b = r2;
+                m92 m92Var2 = m92Var;
+                switch (b) {
+                    case 0:
+                        q92 q92Var = m92Var2.a;
+                        q92Var.K.a5();
+                        q92Var.u0();
+                        return;
+                    case 1:
+                        m92Var2.a.K.g4(view3);
+                        return;
+                    case 2:
+                        m92Var2.a.K.h4();
+                        return;
+                    case 3:
+                        m92Var2.a.K.e4();
+                        return;
+                    case 4:
+                        m92Var2.a.K.i4();
+                        return;
+                    case 5:
+                        q92 q92Var2 = m92Var2.a;
+                        dr9 j2 = q92Var2.K.j2();
+                        if (j2 != null) {
+                            TL_iv.RichMessage a = j2.a();
+                            if (!a.blocks.isEmpty()) {
+                                b1 b1Var = new b1(q92Var2.getContext(), q92Var2.c);
+                                b1Var.j1(a);
+                                b1Var.b2 = new ah2(j2, (byte) 21);
+                                b1Var.show();
+                                return;
+                            }
+                            return;
                         }
-                    }
+                        return;
+                    case 6:
+                        m92Var2.a.X(true, 0, 0, 0L, false);
+                        return;
+                    case 7:
+                        aq9 aq9Var = m92Var2.a.K.S3;
+                        if (aq9Var != null) {
+                            aq9Var.k();
+                            return;
+                        }
+                        return;
+                    case 8:
+                        aq9 aq9Var2 = m92Var2.a.K.S3;
+                        if (aq9Var2 != null) {
+                            aq9Var2.i();
+                            return;
+                        }
+                        return;
+                    case 9:
+                        q92 q92Var3 = m92Var2.a;
+                        new tn9(q92Var3.J, q92Var3.c, new ah2(m92Var2, (byte) 22), q92Var3.getContext()).show();
+                        return;
+                    case 10:
+                        m92Var2.a.r0();
+                        return;
+                    default:
+                        q92 q92Var4 = m92Var2.a;
+                        q92Var4.K.k4 = null;
+                        q92Var4.l0(90, 0);
+                        return;
                 }
             }
-        }
-        if (j3.isEmpty()) {
-            return null;
-        }
-        if (j3.size() == 1) {
-            TL_iv.PageBlock pageBlock = (TL_iv.PageBlock) j3.get(0);
-            if (charSequence != null && charSequence.length() > 0) {
-                I(pageBlock, charSequence);
+        });
+        linearLayout.addView(imageView2, l3f.r(41, 41, 16));
+        ImageView imageView3 = new ImageView(context);
+        this.r = imageView3;
+        imageView3.setImageResource(2131231588);
+        imageView3.setScaleType(scaleType);
+        zv9 c02 = gyb.c0(gyb.u0(i5, cybVar), 1, -1);
+        ezb M2 = izb.M(i5);
+        imageView3.setBackground(c02);
+        izb.j(imageView3, c02, null, M2, cybVar);
+        izb.s(imageView3, i6, cybVar, mode);
+        v9f.a(imageView3);
+        imageView3.setContentDescription("Redo");
+        imageView3.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view3) {
+                byte b = r2;
+                m92 m92Var2 = m92Var;
+                switch (b) {
+                    case 0:
+                        q92 q92Var = m92Var2.a;
+                        q92Var.K.a5();
+                        q92Var.u0();
+                        return;
+                    case 1:
+                        m92Var2.a.K.g4(view3);
+                        return;
+                    case 2:
+                        m92Var2.a.K.h4();
+                        return;
+                    case 3:
+                        m92Var2.a.K.e4();
+                        return;
+                    case 4:
+                        m92Var2.a.K.i4();
+                        return;
+                    case 5:
+                        q92 q92Var2 = m92Var2.a;
+                        dr9 j2 = q92Var2.K.j2();
+                        if (j2 != null) {
+                            TL_iv.RichMessage a = j2.a();
+                            if (!a.blocks.isEmpty()) {
+                                b1 b1Var = new b1(q92Var2.getContext(), q92Var2.c);
+                                b1Var.j1(a);
+                                b1Var.b2 = new ah2(j2, (byte) 21);
+                                b1Var.show();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    case 6:
+                        m92Var2.a.X(true, 0, 0, 0L, false);
+                        return;
+                    case 7:
+                        aq9 aq9Var = m92Var2.a.K.S3;
+                        if (aq9Var != null) {
+                            aq9Var.k();
+                            return;
+                        }
+                        return;
+                    case 8:
+                        aq9 aq9Var2 = m92Var2.a.K.S3;
+                        if (aq9Var2 != null) {
+                            aq9Var2.i();
+                            return;
+                        }
+                        return;
+                    case 9:
+                        q92 q92Var3 = m92Var2.a;
+                        new tn9(q92Var3.J, q92Var3.c, new ah2(m92Var2, (byte) 22), q92Var3.getContext()).show();
+                        return;
+                    case 10:
+                        m92Var2.a.r0();
+                        return;
+                    default:
+                        q92 q92Var4 = m92Var2.a;
+                        q92Var4.K.k4 = null;
+                        q92Var4.l0(90, 0);
+                        return;
+                }
             }
-            return new wl0(pageBlock, 0, 0);
+        });
+        linearLayout.addView(imageView3, l3f.r(41, 41, 16));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.s = frameLayout2;
+        frameLayout2.setClipChildren(false);
+        frameLayout2.setClipToPadding(false);
+        addView(frameLayout2, l3f.e(-1, -1, 87));
+        FrameLayout frameLayout3 = new FrameLayout(context);
+        this.w = frameLayout3;
+        frameLayout3.setClipChildren(false);
+        frameLayout3.setClipToPadding(false);
+        frameLayout2.addView(frameLayout3, l3f.e(-1, 60, 87));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        this.x = linearLayout2;
+        linearLayout2.setClipToPadding(false);
+        linearLayout2.setClipChildren(false);
+        linearLayout2.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
+        frameLayout3.addView(linearLayout2, l3f.e(-1, 60, 87));
+        ImageView imageView4 = new ImageView(context);
+        imageView4.setImageDrawable(new sc(context));
+        imageView4.setScaleType(scaleType);
+        izb.s(imageView4, i6, cybVar, mode);
+        zv9 W2 = gyb.W(gyb.u0(i4, cybVar), gyb.s(gyb.u0(i4, cybVar), gyb.u0(i5, cybVar)), bm.M(22.0f), bm.M(22.0f));
+        f(imageView4, i4, W2);
+        imageView4.setBackground(new vp9(W2));
+        linearLayout2.addView(imageView4, l3f.q(44, 44, 0.0f, 19, 0, 0, 8, 0));
+        v9f.a(imageView4);
+        imageView4.setContentDescription("AI");
+        imageView4.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view3) {
+                byte b = r2;
+                m92 m92Var2 = m92Var;
+                switch (b) {
+                    case 0:
+                        q92 q92Var = m92Var2.a;
+                        q92Var.K.a5();
+                        q92Var.u0();
+                        return;
+                    case 1:
+                        m92Var2.a.K.g4(view3);
+                        return;
+                    case 2:
+                        m92Var2.a.K.h4();
+                        return;
+                    case 3:
+                        m92Var2.a.K.e4();
+                        return;
+                    case 4:
+                        m92Var2.a.K.i4();
+                        return;
+                    case 5:
+                        q92 q92Var2 = m92Var2.a;
+                        dr9 j2 = q92Var2.K.j2();
+                        if (j2 != null) {
+                            TL_iv.RichMessage a = j2.a();
+                            if (!a.blocks.isEmpty()) {
+                                b1 b1Var = new b1(q92Var2.getContext(), q92Var2.c);
+                                b1Var.j1(a);
+                                b1Var.b2 = new ah2(j2, (byte) 21);
+                                b1Var.show();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    case 6:
+                        m92Var2.a.X(true, 0, 0, 0L, false);
+                        return;
+                    case 7:
+                        aq9 aq9Var = m92Var2.a.K.S3;
+                        if (aq9Var != null) {
+                            aq9Var.k();
+                            return;
+                        }
+                        return;
+                    case 8:
+                        aq9 aq9Var2 = m92Var2.a.K.S3;
+                        if (aq9Var2 != null) {
+                            aq9Var2.i();
+                            return;
+                        }
+                        return;
+                    case 9:
+                        q92 q92Var3 = m92Var2.a;
+                        new tn9(q92Var3.J, q92Var3.c, new ah2(m92Var2, (byte) 22), q92Var3.getContext()).show();
+                        return;
+                    case 10:
+                        m92Var2.a.r0();
+                        return;
+                    default:
+                        q92 q92Var4 = m92Var2.a;
+                        q92Var4.K.k4 = null;
+                        q92Var4.l0(90, 0);
+                        return;
+                }
+            }
+        });
+        FrameLayout frameLayout4 = new FrameLayout(context);
+        frameLayout4.setClipToPadding(false);
+        frameLayout4.setClipChildren(false);
+        FrameLayout frameLayout5 = new FrameLayout(context);
+        ShapeDrawable Y2 = gyb.Y(bm.M(22.0f), gyb.u0(i3, cybVar));
+        f(frameLayout5, i3, Y2);
+        frameLayout5.setBackground(new vp9(Y2));
+        frameLayout4.addView(frameLayout5, l3f.e(-2, 44, 81));
+        wc4 wc4Var = new wc4(context, (byte) 2);
+        wc4Var.setClipToOutline(true);
+        wc4Var.setOutlineProvider(new sj((byte) 15));
+        LinearLayout linearLayout3 = new LinearLayout(context);
+        this.E = linearLayout3;
+        linearLayout3.setPadding(bm.M(2.0f), 0, bm.M(2.0f), 0);
+        linearLayout3.setOrientation(0);
+        wc4Var.addView(linearLayout3);
+        frameLayout5.addView(wc4Var, l3f.c(-1.0f, -1));
+        p02 p02Var = new p02(context, 24);
+        this.y = p02Var;
+        p02Var.setPadding(bm.M(7.0f), bm.M(7.0f), bm.M(7.0f), bm.M(7.0f));
+        izb.s(p02Var, i6, cybVar, mode);
+        zv9 W3 = gyb.W(gyb.u0(i3, cybVar), gyb.u0(i5, cybVar), bm.M(20.0f), bm.M(20.0f));
+        ezb M3 = izb.M(i3);
+        ezb M4 = izb.M(i5);
+        p02Var.setBackground(W3);
+        izb.j(p02Var, W3, M3, M4, cybVar);
+        p02Var.j(n02.e, false);
+        linearLayout3.addView(p02Var, l3f.r(38, 38, 16));
+        v9f.a(p02Var);
+        p02Var.setContentDescription("Emoji");
+        p02Var.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view3) {
+                byte b = r2;
+                m92 m92Var2 = m92Var;
+                switch (b) {
+                    case 0:
+                        q92 q92Var = m92Var2.a;
+                        q92Var.K.a5();
+                        q92Var.u0();
+                        return;
+                    case 1:
+                        m92Var2.a.K.g4(view3);
+                        return;
+                    case 2:
+                        m92Var2.a.K.h4();
+                        return;
+                    case 3:
+                        m92Var2.a.K.e4();
+                        return;
+                    case 4:
+                        m92Var2.a.K.i4();
+                        return;
+                    case 5:
+                        q92 q92Var2 = m92Var2.a;
+                        dr9 j2 = q92Var2.K.j2();
+                        if (j2 != null) {
+                            TL_iv.RichMessage a = j2.a();
+                            if (!a.blocks.isEmpty()) {
+                                b1 b1Var = new b1(q92Var2.getContext(), q92Var2.c);
+                                b1Var.j1(a);
+                                b1Var.b2 = new ah2(j2, (byte) 21);
+                                b1Var.show();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    case 6:
+                        m92Var2.a.X(true, 0, 0, 0L, false);
+                        return;
+                    case 7:
+                        aq9 aq9Var = m92Var2.a.K.S3;
+                        if (aq9Var != null) {
+                            aq9Var.k();
+                            return;
+                        }
+                        return;
+                    case 8:
+                        aq9 aq9Var2 = m92Var2.a.K.S3;
+                        if (aq9Var2 != null) {
+                            aq9Var2.i();
+                            return;
+                        }
+                        return;
+                    case 9:
+                        q92 q92Var3 = m92Var2.a;
+                        new tn9(q92Var3.J, q92Var3.c, new ah2(m92Var2, (byte) 22), q92Var3.getContext()).show();
+                        return;
+                    case 10:
+                        m92Var2.a.r0();
+                        return;
+                    default:
+                        q92 q92Var4 = m92Var2.a;
+                        q92Var4.K.k4 = null;
+                        q92Var4.l0(90, 0);
+                        return;
+                }
+            }
+        });
+        a(2131231602, 1, false);
+        a(2131231574, 2, true);
+        a(2131231591, 4, true);
+        a(2131231576, 7, true);
+        ImageView imageView5 = new ImageView(context);
+        this.F = imageView5;
+        imageView5.setImageResource(2131232515);
+        imageView5.setScaleType(scaleType);
+        izb.s(imageView5, i6, cybVar, mode);
+        zv9 W4 = gyb.W(gyb.u0(i3, cybVar), gyb.u0(i5, cybVar), bm.M(20.0f), bm.M(20.0f));
+        ezb M5 = izb.M(i3);
+        ezb M6 = izb.M(i5);
+        imageView5.setBackground(W4);
+        izb.j(imageView5, W4, M5, M6, cybVar);
+        linearLayout3.addView(imageView5, l3f.t(38, 38, 16, 2, 0, 0, 0));
+        v9f.a(imageView5);
+        imageView5.setContentDescription("Attach");
+        imageView5.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view3) {
+                byte b = r2;
+                m92 m92Var2 = m92Var;
+                switch (b) {
+                    case 0:
+                        q92 q92Var = m92Var2.a;
+                        q92Var.K.a5();
+                        q92Var.u0();
+                        return;
+                    case 1:
+                        m92Var2.a.K.g4(view3);
+                        return;
+                    case 2:
+                        m92Var2.a.K.h4();
+                        return;
+                    case 3:
+                        m92Var2.a.K.e4();
+                        return;
+                    case 4:
+                        m92Var2.a.K.i4();
+                        return;
+                    case 5:
+                        q92 q92Var2 = m92Var2.a;
+                        dr9 j2 = q92Var2.K.j2();
+                        if (j2 != null) {
+                            TL_iv.RichMessage a = j2.a();
+                            if (!a.blocks.isEmpty()) {
+                                b1 b1Var = new b1(q92Var2.getContext(), q92Var2.c);
+                                b1Var.j1(a);
+                                b1Var.b2 = new ah2(j2, (byte) 21);
+                                b1Var.show();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    case 6:
+                        m92Var2.a.X(true, 0, 0, 0L, false);
+                        return;
+                    case 7:
+                        aq9 aq9Var = m92Var2.a.K.S3;
+                        if (aq9Var != null) {
+                            aq9Var.k();
+                            return;
+                        }
+                        return;
+                    case 8:
+                        aq9 aq9Var2 = m92Var2.a.K.S3;
+                        if (aq9Var2 != null) {
+                            aq9Var2.i();
+                            return;
+                        }
+                        return;
+                    case 9:
+                        q92 q92Var3 = m92Var2.a;
+                        new tn9(q92Var3.J, q92Var3.c, new ah2(m92Var2, (byte) 22), q92Var3.getContext()).show();
+                        return;
+                    case 10:
+                        m92Var2.a.r0();
+                        return;
+                    default:
+                        q92 q92Var4 = m92Var2.a;
+                        q92Var4.K.k4 = null;
+                        q92Var4.l0(90, 0);
+                        return;
+                }
+            }
+        });
+        linearLayout2.addView(frameLayout4, l3f.l(1.0f, 0, 44));
+        uyb uybVar = new uyb((byte) 13, context, this);
+        this.H = uybVar;
+        uybVar.setOrientation(0);
+        uybVar.setClipToPadding(false);
+        uybVar.setClipChildren(false);
+        uybVar.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
+        frameLayout2.addView(uybVar, l3f.e(-2, 60, 81));
+        FrameLayout frameLayout6 = new FrameLayout(context);
+        this.I = frameLayout6;
+        frameLayout6.setClipChildren(false);
+        frameLayout6.setClipToPadding(false);
+        frameLayout6.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
+        frameLayout2.addView(frameLayout6, l3f.e(80, 60, 81));
+        ?? imageView6 = new ImageView(context);
+        this.J = imageView6;
+        imageView6.f(2131624044, bm.M(16.0f), bm.M(16.0f), null);
+        gb9 animatedDrawable = imageView6.getAnimatedDrawable();
+        if (animatedDrawable != null) {
+            animatedDrawable.h = true;
+            animatedDrawable.G(0);
+            animatedDrawable.L(0);
         }
-        J(pageblockcollage);
-        if (charSequence != null && charSequence.length() > 0) {
-            I(pageblockcollage, charSequence);
+        imageView6.setScaleType(scaleType);
+        imageView6.setColorFilter(new PorterDuffColorFilter(gyb.u0(i6, cybVar), mode));
+        ShapeDrawable Y3 = gyb.Y(bm.M(22.0f), gyb.u0(i4, cybVar));
+        f(imageView6, i4, Y3);
+        imageView6.setBackground(new vp9(Y3));
+        frameLayout6.addView((View) imageView6, l3f.e(-1, -1, 119));
+        FrameLayout frameLayout7 = new FrameLayout(context);
+        ShapeDrawable Y4 = gyb.Y(bm.M(22.0f), gyb.u0(i4, cybVar));
+        f(frameLayout7, i4, Y4);
+        frameLayout7.setBackground(new vp9(Y4));
+        uybVar.addView(frameLayout7, l3f.c(44.0f, -2));
+        qr9 qr9Var = new qr9(this, context, (byte) 0);
+        qr9Var.setHorizontalScrollBarEnabled(false);
+        qr9Var.setClipToOutline(true);
+        qr9Var.setOutlineProvider(new sj((byte) 16));
+        frameLayout7.addView(qr9Var, l3f.c(-1.0f, -1));
+        LinearLayout linearLayout4 = new LinearLayout(context);
+        this.K = linearLayout4;
+        linearLayout4.setOrientation(0);
+        linearLayout4.setPadding(bm.M(2.0f), 0, bm.M(2.0f), 0);
+        qr9Var.addView(linearLayout4, new FrameLayout.LayoutParams(-2, -1));
+        b(2131231205, 1, false);
+        b(2131231207, 2, false);
+        b(2131231213, 16, false);
+        b(2131231212, 8, false);
+        b(2131231211, 256, false);
+        b(2131231558, 4, false);
+        b(2131231589, 16384, true);
+        b(2131231590, 32768, true);
+        sp9 sp9Var = new sp9(2131231587, cybVar, context);
+        this.T = sp9Var;
+        sp9Var.c(i4);
+        sp9Var.setContentDescription(ki6.M0(2131746082, null));
+        sp9Var.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view3) {
+                byte b = r2;
+                m92 m92Var2 = m92Var;
+                switch (b) {
+                    case 0:
+                        q92 q92Var = m92Var2.a;
+                        q92Var.K.a5();
+                        q92Var.u0();
+                        return;
+                    case 1:
+                        m92Var2.a.K.g4(view3);
+                        return;
+                    case 2:
+                        m92Var2.a.K.h4();
+                        return;
+                    case 3:
+                        m92Var2.a.K.e4();
+                        return;
+                    case 4:
+                        m92Var2.a.K.i4();
+                        return;
+                    case 5:
+                        q92 q92Var2 = m92Var2.a;
+                        dr9 j2 = q92Var2.K.j2();
+                        if (j2 != null) {
+                            TL_iv.RichMessage a = j2.a();
+                            if (!a.blocks.isEmpty()) {
+                                b1 b1Var = new b1(q92Var2.getContext(), q92Var2.c);
+                                b1Var.j1(a);
+                                b1Var.b2 = new ah2(j2, (byte) 21);
+                                b1Var.show();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    case 6:
+                        m92Var2.a.X(true, 0, 0, 0L, false);
+                        return;
+                    case 7:
+                        aq9 aq9Var = m92Var2.a.K.S3;
+                        if (aq9Var != null) {
+                            aq9Var.k();
+                            return;
+                        }
+                        return;
+                    case 8:
+                        aq9 aq9Var2 = m92Var2.a.K.S3;
+                        if (aq9Var2 != null) {
+                            aq9Var2.i();
+                            return;
+                        }
+                        return;
+                    case 9:
+                        q92 q92Var3 = m92Var2.a;
+                        new tn9(q92Var3.J, q92Var3.c, new ah2(m92Var2, (byte) 22), q92Var3.getContext()).show();
+                        return;
+                    case 10:
+                        m92Var2.a.r0();
+                        return;
+                    default:
+                        q92 q92Var4 = m92Var2.a;
+                        q92Var4.K.k4 = null;
+                        q92Var4.l0(90, 0);
+                        return;
+                }
+            }
+        });
+        if (linearLayout4.getChildCount() == 0) {
+            i = 0;
+        } else {
+            i = 2;
         }
-        return new wl0(pageblockcollage, 0, 0);
+        linearLayout4.addView(sp9Var, l3f.t(38, 38, 16, i, 0, 0, 0));
+        sp9 sp9Var2 = new sp9(2131231555, cybVar, context);
+        this.Q = sp9Var2;
+        sp9Var2.c(i4);
+        sp9Var2.setContentDescription(ki6.M0(2131745650, null));
+        sp9Var2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view3) {
+                byte b = r2;
+                m92 m92Var2 = m92Var;
+                switch (b) {
+                    case 0:
+                        q92 q92Var = m92Var2.a;
+                        q92Var.K.a5();
+                        q92Var.u0();
+                        return;
+                    case 1:
+                        m92Var2.a.K.g4(view3);
+                        return;
+                    case 2:
+                        m92Var2.a.K.h4();
+                        return;
+                    case 3:
+                        m92Var2.a.K.e4();
+                        return;
+                    case 4:
+                        m92Var2.a.K.i4();
+                        return;
+                    case 5:
+                        q92 q92Var2 = m92Var2.a;
+                        dr9 j2 = q92Var2.K.j2();
+                        if (j2 != null) {
+                            TL_iv.RichMessage a = j2.a();
+                            if (!a.blocks.isEmpty()) {
+                                b1 b1Var = new b1(q92Var2.getContext(), q92Var2.c);
+                                b1Var.j1(a);
+                                b1Var.b2 = new ah2(j2, (byte) 21);
+                                b1Var.show();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    case 6:
+                        m92Var2.a.X(true, 0, 0, 0L, false);
+                        return;
+                    case 7:
+                        aq9 aq9Var = m92Var2.a.K.S3;
+                        if (aq9Var != null) {
+                            aq9Var.k();
+                            return;
+                        }
+                        return;
+                    case 8:
+                        aq9 aq9Var2 = m92Var2.a.K.S3;
+                        if (aq9Var2 != null) {
+                            aq9Var2.i();
+                            return;
+                        }
+                        return;
+                    case 9:
+                        q92 q92Var3 = m92Var2.a;
+                        new tn9(q92Var3.J, q92Var3.c, new ah2(m92Var2, (byte) 22), q92Var3.getContext()).show();
+                        return;
+                    case 10:
+                        m92Var2.a.r0();
+                        return;
+                    default:
+                        q92 q92Var4 = m92Var2.a;
+                        q92Var4.K.k4 = null;
+                        q92Var4.l0(90, 0);
+                        return;
+                }
+            }
+        });
+        if (linearLayout4.getChildCount() == 0) {
+            i2 = 0;
+        } else {
+            i2 = 2;
+        }
+        linearLayout4.addView(sp9Var2, l3f.t(38, 38, 16, i2, 0, 0, 0));
+        LinearLayout linearLayout5 = new LinearLayout(context);
+        this.N = linearLayout5;
+        linearLayout5.setOrientation(0);
+        linearLayout5.setPadding(bm.M(2.0f), 0, bm.M(2.0f), 0);
+        ShapeDrawable Y5 = gyb.Y(bm.M(22.0f), gyb.u0(i4, cybVar));
+        f(linearLayout5, i4, Y5);
+        linearLayout5.setBackground(new vp9(Y5));
+        uybVar.addView(linearLayout5, l3f.d(-2, 44.0f, 80, 8.0f, 0.0f, 0.0f, 0.0f));
+        sp9 sp9Var3 = new sp9(2131231753, cybVar, context);
+        this.P = sp9Var3;
+        sp9Var3.c(i4);
+        sp9Var3.setContentDescription(ki6.M0(2131751703, null));
+        sp9Var3.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view3) {
+                byte b = r2;
+                m92 m92Var2 = m92Var;
+                switch (b) {
+                    case 0:
+                        q92 q92Var = m92Var2.a;
+                        q92Var.K.a5();
+                        q92Var.u0();
+                        return;
+                    case 1:
+                        m92Var2.a.K.g4(view3);
+                        return;
+                    case 2:
+                        m92Var2.a.K.h4();
+                        return;
+                    case 3:
+                        m92Var2.a.K.e4();
+                        return;
+                    case 4:
+                        m92Var2.a.K.i4();
+                        return;
+                    case 5:
+                        q92 q92Var2 = m92Var2.a;
+                        dr9 j2 = q92Var2.K.j2();
+                        if (j2 != null) {
+                            TL_iv.RichMessage a = j2.a();
+                            if (!a.blocks.isEmpty()) {
+                                b1 b1Var = new b1(q92Var2.getContext(), q92Var2.c);
+                                b1Var.j1(a);
+                                b1Var.b2 = new ah2(j2, (byte) 21);
+                                b1Var.show();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    case 6:
+                        m92Var2.a.X(true, 0, 0, 0L, false);
+                        return;
+                    case 7:
+                        aq9 aq9Var = m92Var2.a.K.S3;
+                        if (aq9Var != null) {
+                            aq9Var.k();
+                            return;
+                        }
+                        return;
+                    case 8:
+                        aq9 aq9Var2 = m92Var2.a.K.S3;
+                        if (aq9Var2 != null) {
+                            aq9Var2.i();
+                            return;
+                        }
+                        return;
+                    case 9:
+                        q92 q92Var3 = m92Var2.a;
+                        new tn9(q92Var3.J, q92Var3.c, new ah2(m92Var2, (byte) 22), q92Var3.getContext()).show();
+                        return;
+                    case 10:
+                        m92Var2.a.r0();
+                        return;
+                    default:
+                        q92 q92Var4 = m92Var2.a;
+                        q92Var4.K.k4 = null;
+                        q92Var4.l0(90, 0);
+                        return;
+                }
+            }
+        });
+        linearLayout5.addView(sp9Var3, l3f.r(38, 38, 16));
+        sp9 sp9Var4 = new sp9(2131232087, cybVar, context);
+        this.R = sp9Var4;
+        sp9Var4.c(i4);
+        sp9Var4.setContentDescription(ki6.M0(2131754857, null));
+        sp9Var4.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view3) {
+                byte b = r2;
+                m92 m92Var2 = m92Var;
+                switch (b) {
+                    case 0:
+                        q92 q92Var = m92Var2.a;
+                        q92Var.K.a5();
+                        q92Var.u0();
+                        return;
+                    case 1:
+                        m92Var2.a.K.g4(view3);
+                        return;
+                    case 2:
+                        m92Var2.a.K.h4();
+                        return;
+                    case 3:
+                        m92Var2.a.K.e4();
+                        return;
+                    case 4:
+                        m92Var2.a.K.i4();
+                        return;
+                    case 5:
+                        q92 q92Var2 = m92Var2.a;
+                        dr9 j2 = q92Var2.K.j2();
+                        if (j2 != null) {
+                            TL_iv.RichMessage a = j2.a();
+                            if (!a.blocks.isEmpty()) {
+                                b1 b1Var = new b1(q92Var2.getContext(), q92Var2.c);
+                                b1Var.j1(a);
+                                b1Var.b2 = new ah2(j2, (byte) 21);
+                                b1Var.show();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    case 6:
+                        m92Var2.a.X(true, 0, 0, 0L, false);
+                        return;
+                    case 7:
+                        aq9 aq9Var = m92Var2.a.K.S3;
+                        if (aq9Var != null) {
+                            aq9Var.k();
+                            return;
+                        }
+                        return;
+                    case 8:
+                        aq9 aq9Var2 = m92Var2.a.K.S3;
+                        if (aq9Var2 != null) {
+                            aq9Var2.i();
+                            return;
+                        }
+                        return;
+                    case 9:
+                        q92 q92Var3 = m92Var2.a;
+                        new tn9(q92Var3.J, q92Var3.c, new ah2(m92Var2, (byte) 22), q92Var3.getContext()).show();
+                        return;
+                    case 10:
+                        m92Var2.a.r0();
+                        return;
+                    default:
+                        q92 q92Var4 = m92Var2.a;
+                        q92Var4.K.k4 = null;
+                        q92Var4.l0(90, 0);
+                        return;
+                }
+            }
+        });
+        linearLayout5.addView(sp9Var4, l3f.r(38, 38, 16));
+        LinearLayout linearLayout6 = new LinearLayout(context);
+        this.O = linearLayout6;
+        linearLayout6.setOrientation(0);
+        linearLayout6.setPadding(bm.M(2.0f), 0, bm.M(2.0f), 0);
+        ShapeDrawable Y6 = gyb.Y(bm.M(22.0f), gyb.u0(i4, cybVar));
+        f(linearLayout6, i4, Y6);
+        linearLayout6.setBackground(new vp9(Y6));
+        uybVar.addView(linearLayout6, l3f.d(-2, 44.0f, 80, 8.0f, 0.0f, 0.0f, 0.0f));
+        sp9 sp9Var5 = new sp9(2131231576, cybVar, context);
+        this.S = sp9Var5;
+        sp9Var5.c(i4);
+        sp9Var5.d();
+        arrayList.add(sp9Var5);
+        sp9Var5.setContentDescription(ki6.M0(2131754859, null));
+        sp9Var5.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view3) {
+                byte b = r2;
+                m92 m92Var2 = m92Var;
+                switch (b) {
+                    case 0:
+                        q92 q92Var = m92Var2.a;
+                        q92Var.K.a5();
+                        q92Var.u0();
+                        return;
+                    case 1:
+                        m92Var2.a.K.g4(view3);
+                        return;
+                    case 2:
+                        m92Var2.a.K.h4();
+                        return;
+                    case 3:
+                        m92Var2.a.K.e4();
+                        return;
+                    case 4:
+                        m92Var2.a.K.i4();
+                        return;
+                    case 5:
+                        q92 q92Var2 = m92Var2.a;
+                        dr9 j2 = q92Var2.K.j2();
+                        if (j2 != null) {
+                            TL_iv.RichMessage a = j2.a();
+                            if (!a.blocks.isEmpty()) {
+                                b1 b1Var = new b1(q92Var2.getContext(), q92Var2.c);
+                                b1Var.j1(a);
+                                b1Var.b2 = new ah2(j2, (byte) 21);
+                                b1Var.show();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    case 6:
+                        m92Var2.a.X(true, 0, 0, 0L, false);
+                        return;
+                    case 7:
+                        aq9 aq9Var = m92Var2.a.K.S3;
+                        if (aq9Var != null) {
+                            aq9Var.k();
+                            return;
+                        }
+                        return;
+                    case 8:
+                        aq9 aq9Var2 = m92Var2.a.K.S3;
+                        if (aq9Var2 != null) {
+                            aq9Var2.i();
+                            return;
+                        }
+                        return;
+                    case 9:
+                        q92 q92Var3 = m92Var2.a;
+                        new tn9(q92Var3.J, q92Var3.c, new ah2(m92Var2, (byte) 22), q92Var3.getContext()).show();
+                        return;
+                    case 10:
+                        m92Var2.a.r0();
+                        return;
+                    default:
+                        q92 q92Var4 = m92Var2.a;
+                        q92Var4.K.k4 = null;
+                        q92Var4.l0(90, 0);
+                        return;
+                }
+            }
+        });
+        linearLayout6.addView(sp9Var5, l3f.r(38, 38, 16));
+        LinearLayout linearLayout7 = new LinearLayout(context);
+        this.M = linearLayout7;
+        linearLayout7.setOrientation(0);
+        linearLayout7.setPadding(bm.M(2.0f), 0, bm.M(2.0f), 0);
+        ShapeDrawable Y7 = gyb.Y(bm.M(22.0f), gyb.u0(i4, cybVar));
+        f(linearLayout7, i4, Y7);
+        linearLayout7.setBackground(new vp9(Y7));
+        uybVar.addView(linearLayout7, 0, l3f.d(-2, 44.0f, 80, 0.0f, 0.0f, 8.0f, 0.0f));
+        sp9 sp9Var6 = new sp9(2131231499, cybVar, context);
+        sp9Var6.setImageDrawable(new sc(context));
+        sp9Var6.c(i4);
+        sp9Var6.setContentDescription(ki6.M0(2131755003, null));
+        sp9Var6.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view3) {
+                byte b = r2;
+                m92 m92Var2 = m92Var;
+                switch (b) {
+                    case 0:
+                        q92 q92Var = m92Var2.a;
+                        q92Var.K.a5();
+                        q92Var.u0();
+                        return;
+                    case 1:
+                        m92Var2.a.K.g4(view3);
+                        return;
+                    case 2:
+                        m92Var2.a.K.h4();
+                        return;
+                    case 3:
+                        m92Var2.a.K.e4();
+                        return;
+                    case 4:
+                        m92Var2.a.K.i4();
+                        return;
+                    case 5:
+                        q92 q92Var2 = m92Var2.a;
+                        dr9 j2 = q92Var2.K.j2();
+                        if (j2 != null) {
+                            TL_iv.RichMessage a = j2.a();
+                            if (!a.blocks.isEmpty()) {
+                                b1 b1Var = new b1(q92Var2.getContext(), q92Var2.c);
+                                b1Var.j1(a);
+                                b1Var.b2 = new ah2(j2, (byte) 21);
+                                b1Var.show();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    case 6:
+                        m92Var2.a.X(true, 0, 0, 0L, false);
+                        return;
+                    case 7:
+                        aq9 aq9Var = m92Var2.a.K.S3;
+                        if (aq9Var != null) {
+                            aq9Var.k();
+                            return;
+                        }
+                        return;
+                    case 8:
+                        aq9 aq9Var2 = m92Var2.a.K.S3;
+                        if (aq9Var2 != null) {
+                            aq9Var2.i();
+                            return;
+                        }
+                        return;
+                    case 9:
+                        q92 q92Var3 = m92Var2.a;
+                        new tn9(q92Var3.J, q92Var3.c, new ah2(m92Var2, (byte) 22), q92Var3.getContext()).show();
+                        return;
+                    case 10:
+                        m92Var2.a.r0();
+                        return;
+                    default:
+                        q92 q92Var4 = m92Var2.a;
+                        q92Var4.K.k4 = null;
+                        q92Var4.l0(90, 0);
+                        return;
+                }
+            }
+        });
+        linearLayout7.addView(sp9Var6, l3f.r(38, 38, 16));
+        yk3 yk3Var = new yk3(this, context, cybVar);
+        this.G = yk3Var;
+        int i7 = gyb.Je;
+        ShapeDrawable Y8 = gyb.Y(bm.M(22.0f), gyb.u0(i7, cybVar));
+        f(yk3Var, i7, Y8);
+        yk3Var.setBackground(new vp9(Y8));
+        v9f.a(yk3Var);
+        linearLayout2.addView(yk3Var, l3f.q(44, 44, 0.0f, 5, 8, 0, 0, 0));
+        yk3Var.setContentDescription("Send");
+        yk3Var.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view3) {
+                byte b = r2;
+                m92 m92Var2 = m92Var;
+                switch (b) {
+                    case 0:
+                        q92 q92Var = m92Var2.a;
+                        q92Var.K.a5();
+                        q92Var.u0();
+                        return;
+                    case 1:
+                        m92Var2.a.K.g4(view3);
+                        return;
+                    case 2:
+                        m92Var2.a.K.h4();
+                        return;
+                    case 3:
+                        m92Var2.a.K.e4();
+                        return;
+                    case 4:
+                        m92Var2.a.K.i4();
+                        return;
+                    case 5:
+                        q92 q92Var2 = m92Var2.a;
+                        dr9 j2 = q92Var2.K.j2();
+                        if (j2 != null) {
+                            TL_iv.RichMessage a = j2.a();
+                            if (!a.blocks.isEmpty()) {
+                                b1 b1Var = new b1(q92Var2.getContext(), q92Var2.c);
+                                b1Var.j1(a);
+                                b1Var.b2 = new ah2(j2, (byte) 21);
+                                b1Var.show();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    case 6:
+                        m92Var2.a.X(true, 0, 0, 0L, false);
+                        return;
+                    case 7:
+                        aq9 aq9Var = m92Var2.a.K.S3;
+                        if (aq9Var != null) {
+                            aq9Var.k();
+                            return;
+                        }
+                        return;
+                    case 8:
+                        aq9 aq9Var2 = m92Var2.a.K.S3;
+                        if (aq9Var2 != null) {
+                            aq9Var2.i();
+                            return;
+                        }
+                        return;
+                    case 9:
+                        q92 q92Var3 = m92Var2.a;
+                        new tn9(q92Var3.J, q92Var3.c, new ah2(m92Var2, (byte) 22), q92Var3.getContext()).show();
+                        return;
+                    case 10:
+                        m92Var2.a.r0();
+                        return;
+                    default:
+                        q92 q92Var4 = m92Var2.a;
+                        q92Var4.K.k4 = null;
+                        q92Var4.l0(90, 0);
+                        return;
+                }
+            }
+        });
+        yk3Var.setOnLongClickListener(new yt(m92Var, (byte) 14));
+        g(0, false);
     }
 
-    public static int C(int i, String str) {
-        if (str != null) {
-            try {
-                return Integer.parseInt(str.trim());
-            } catch (Exception unused) {
-                return i;
-            }
-        }
-        return i;
-    }
-
-    public static void D(qr9 qr9Var, ArrayList arrayList, int i, boolean z) {
-        int i2;
-        boolean z2;
-        String a;
-        ArrayList arrayList2;
+    public final void a(int i, int i2, boolean z) {
         int i3;
-        int i4 = i + 1;
-        ArrayList arrayList3 = qr9Var.e;
-        int size = arrayList3.size();
-        int i5 = 1;
-        int i6 = 0;
-        while (i6 < size) {
-            Object obj = arrayList3.get(i6);
-            i6++;
-            qr9 qr9Var2 = (qr9) obj;
-            if (!qr9Var2.b && "li".equals(qr9Var2.a)) {
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                ArrayList arrayList4 = new ArrayList();
-                ArrayList arrayList5 = qr9Var2.e;
-                int size2 = arrayList5.size();
-                int i7 = 0;
-                while (i7 < size2) {
-                    int i8 = i7 + 1;
-                    qr9 qr9Var3 = (qr9) arrayList5.get(i7);
-                    if (!qr9Var3.b && ("ul".equals(qr9Var3.a) || "ol".equals(qr9Var3.a))) {
-                        arrayList4.add(qr9Var3);
-                    } else if (qr9Var3.b) {
-                        spannableStringBuilder.append((CharSequence) q(qr9Var3.c));
-                    } else {
-                        arrayList2 = arrayList5;
-                        i3 = size2;
-                        h(spannableStringBuilder, qr9Var3, 0, null, 0L);
-                        arrayList5 = arrayList2;
-                        i7 = i8;
-                        size2 = i3;
-                    }
-                    arrayList2 = arrayList5;
-                    i3 = size2;
-                    arrayList5 = arrayList2;
-                    i7 = i8;
-                    size2 = i3;
-                }
-                TL_iv.pageBlockParagraph pageblockparagraph = new TL_iv.pageBlockParagraph();
-                pageblockparagraph.text = iv9.f(L(spannableStringBuilder));
-                if (z) {
-                    i2 = i5;
-                } else {
-                    i2 = 0;
-                }
-                wl0 wl0Var = new wl0(pageblockparagraph, i4, i2);
-                if (!qr9Var2.b("data-checkbox") && ((a = qr9Var2.a("class")) == null || !a.toLowerCase().contains("checkbox"))) {
-                    z2 = false;
-                } else {
-                    z2 = true;
-                }
-                wl0Var.e = z2;
-                wl0Var.f = qr9Var2.b("data-checked");
-                arrayList.add(wl0Var);
-                int size3 = arrayList4.size();
-                int i9 = 0;
-                while (i9 < size3) {
-                    Object obj2 = arrayList4.get(i9);
-                    i9++;
-                    qr9 qr9Var4 = (qr9) obj2;
-                    D(qr9Var4, arrayList, i4, "ol".equals(qr9Var4.a));
-                }
-                i5++;
-            }
+        LinearLayout linearLayout = this.E;
+        sp9 sp9Var = new sp9(i, this.b, linearLayout.getContext());
+        sp9Var.c(gyb.X5);
+        if (z) {
+            sp9Var.d();
+            this.W.add(sp9Var);
         }
+        sp9Var.setTag(Integer.valueOf(i2));
+        sp9Var.setContentDescription(wp9.e0(i2));
+        sp9Var.setOnClickListener(new lb(this, i2, (byte) 6));
+        this.U.add(sp9Var);
+        if (linearLayout.getChildCount() == 0) {
+            i3 = 0;
+        } else {
+            i3 = 2;
+        }
+        linearLayout.addView(sp9Var, l3f.t(38, 38, 16, i3, 0, 0, 0));
     }
 
-    public static long E(String str) {
-        if (str != null) {
-            try {
-                return Long.parseLong(str.trim());
-            } catch (Exception unused) {
-                return 0L;
-            }
+    public final void b(int i, final int i2, boolean z) {
+        int i3;
+        sp9 sp9Var = new sp9(i, this.b, getContext());
+        sp9Var.c(gyb.Hl);
+        if (z) {
+            sp9Var.d();
+            this.W.add(sp9Var);
         }
-        return 0L;
+        sp9Var.setTag(Integer.valueOf(i2));
+        sp9Var.setContentDescription(wp9.g0(i2));
+        sp9Var.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view) {
+                rr9.this.a.a.K.f4(i2);
+            }
+        });
+        this.V.add(sp9Var);
+        LinearLayout linearLayout = this.K;
+        if (linearLayout.getChildCount() == 0) {
+            i3 = 0;
+        } else {
+            i3 = 2;
+        }
+        linearLayout.addView(sp9Var, l3f.t(38, 38, 16, i3, 0, 0, 0));
     }
 
-    public static void F(StringBuilder sb, ArrayList arrayList, int[] iArr, int i, int i2, int i3, int i4, int i5, ak2 ak2Var, boolean z, int i6, HashMap hashMap) {
-        int i7;
-        ArrayList arrayList2;
-        boolean z2;
-        String str;
-        String str2;
-        StringBuilder sb2 = sb;
-        ArrayList arrayList3 = arrayList;
-        int i8 = i;
-        ak2 ak2Var2 = ak2Var;
-        int i9 = i6;
-        ArrayList arrayList4 = ak2Var2.a;
-        while (true) {
-            int i10 = iArr[0];
-            if (i10 > i8) {
-                return;
-            }
-            wl0 wl0Var = (wl0) arrayList3.get(i10);
-            if (!wl0Var.i) {
-                if (wl0Var.k.size() > i9) {
-                    ak2Var2.d(sb2);
-                    Long l = (Long) ((wl0) arrayList3.get(iArr[0])).k.get(i9);
-                    long longValue = l.longValue();
-                    int i11 = iArr[0];
-                    while (true) {
-                        int i12 = i11 + 1;
-                        if (i12 > i8) {
-                            break;
-                        }
-                        wl0 wl0Var2 = (wl0) arrayList3.get(i12);
-                        if (wl0Var2.k.size() <= i9 || ((Long) wl0Var2.k.get(i9)).longValue() != longValue) {
-                            break;
-                        }
-                        i11 = i12;
-                    }
-                    sb2.append("<blockquote>");
-                    int i13 = i11;
-                    ak2 ak2Var3 = new ak2((byte) 3);
-                    F(sb2, arrayList3, iArr, i13, i2, i3, i4, i5, ak2Var3, z, i9 + 1, hashMap);
-                    ak2Var3.d(sb2);
-                    c(sb2, hashMap != null ? k((TL_iv.RichText) hashMap.get(l)) : null);
-                    sb2.append("</blockquote>");
-                    i8 = i;
-                    i9 = i6;
-                } else {
-                    if (kr9.A3(wl0Var)) {
-                        ak2Var2.d(sb2);
-                        wl0 wl0Var3 = (wl0) arrayList3.get(iArr[0]);
-                        sb2.append(((TL_iv.pageBlockDetails) wl0Var3.b).open ? "<details open>" : "<details>");
-                        sb2.append("<summary>");
-                        g(sb2, K(wl0Var3, iArr[0], i2, i3, i4, i5));
-                        sb2.append("</summary>");
-                        iArr[0] = iArr[0] + 1;
-                        ak2 ak2Var4 = new ak2((byte) 3);
-                        F(sb2, arrayList3, iArr, i, i2, i3, i4, i5, ak2Var4, true, i6, hashMap);
-                        arrayList2 = arrayList3;
-                        i7 = i;
-                        ak2Var4.d(sb2);
-                        int i14 = iArr[0];
-                        if (i14 <= i7 && i14 < arrayList2.size() && ((wl0) arrayList2.get(iArr[0])).i) {
-                            iArr[0] = iArr[0] + 1;
-                        }
-                        sb2.append("</details>");
-                    } else {
-                        i7 = i;
-                        arrayList2 = arrayList3;
-                        boolean z3 = true;
-                        if (wl0Var.c > 0 && l(wl0Var.b) != null) {
-                            int i15 = wl0Var.c;
-                            boolean z4 = wl0Var.d > 0;
-                            while (arrayList4.size() > i15) {
-                                ak2Var2.c(sb2);
-                            }
-                            while (true) {
-                                str2 = "<ul>";
-                                if (arrayList4.size() >= i15) {
-                                    break;
-                                }
-                                if (z4) {
-                                    str2 = "<ol>";
-                                }
-                                sb2.append(str2);
-                                arrayList4.add(Boolean.valueOf(z4));
-                            }
-                            if (!arrayList4.isEmpty() && ((Boolean) o40.h(1, arrayList4)).booleanValue() != z4) {
-                                ak2Var2.c(sb2);
-                                sb2.append(z4 ? "<ol>" : "<ul>");
-                                arrayList4.add(Boolean.valueOf(z4));
-                            }
-                            sb2.append("<li>");
-                            g(sb2, K(wl0Var, iArr[0], i2, i3, i4, i5));
-                            sb2.append("</li>");
-                            iArr[0] = iArr[0] + 1;
-                        } else {
-                            ak2Var2.d(sb2);
-                            int i16 = iArr[0];
-                            TL_iv.PageBlock pageBlock = wl0Var.b;
-                            if (pageBlock instanceof TL_iv.pageBlockDivider) {
-                                sb2.append("<hr>");
-                            } else if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
-                                TL_iv.pageBlockButtonRow pageblockbuttonrow = (TL_iv.pageBlockButtonRow) pageBlock;
-                                sb2.append("<div class=\"button-row\"");
-                                if (pageblockbuttonrow.align_left) {
-                                    sb2.append(" data-align=\"left\"");
-                                } else if (pageblockbuttonrow.align_center) {
-                                    sb2.append(" data-align=\"center\"");
-                                } else if (pageblockbuttonrow.align_right) {
-                                    sb2.append(" data-align=\"right\"");
-                                } else {
-                                    sb2.append(" data-align=\"fill\"");
-                                }
-                                sb2.append(">");
-                                ArrayList<TL_keyboard.PageButton> arrayList5 = pageblockbuttonrow.buttons;
-                                if (arrayList5 != null) {
-                                    int size = arrayList5.size();
-                                    int i17 = 0;
-                                    while (i17 < size) {
-                                        TL_keyboard.PageButton pageButton = arrayList5.get(i17);
-                                        i17++;
-                                        TL_keyboard.PageButton pageButton2 = pageButton;
-                                        if (pageButton2 != null) {
-                                            d(sb2, pageButton2.text, pageButton2.type, pageButton2.style);
-                                        }
-                                    }
-                                }
-                                sb2.append("</div>");
-                            } else if (pageBlock instanceof TL_iv.pageBlockTable) {
-                                H(sb2, (TL_iv.pageBlockTable) pageBlock);
-                            } else if (pageBlock instanceof TL_iv.pageBlockPhoto) {
-                                G(sb2, "img", ((TL_iv.pageBlockPhoto) pageBlock).photo_id, wl0Var.g, pageBlock);
-                                sb2 = sb;
-                            } else if (pageBlock instanceof TL_iv.pageBlockVideo) {
-                                sb2 = sb;
-                                G(sb2, "video", ((TL_iv.pageBlockVideo) pageBlock).video_id, wl0Var.g, pageBlock);
-                            } else if (pageBlock instanceof TL_iv.pageBlockAudio) {
-                                sb2 = sb;
-                                G(sb2, "audio", ((TL_iv.pageBlockAudio) pageBlock).audio_id, wl0Var.g, pageBlock);
-                            } else if (pageBlock instanceof TL_iv.pageBlockDocument) {
-                                sb2 = sb;
-                                G(sb2, "document", ((TL_iv.pageBlockDocument) pageBlock).document_id, wl0Var.g, pageBlock);
-                            } else {
-                                sb2 = sb;
-                                String str3 = "<figcaption>";
-                                if (kr9.E3(pageBlock)) {
-                                    String str4 = pageBlock instanceof TL_iv.pageBlockSlideshow ? "slideshow" : "collage";
-                                    sb2.append("<div class=\"");
-                                    sb2.append(str4);
-                                    sb2.append("\">");
-                                    ArrayList j3 = kr9.j3(pageBlock);
-                                    if (j3 != null) {
-                                        int i18 = 0;
-                                        while (i18 < j3.size()) {
-                                            TL_iv.PageBlock pageBlock2 = (TL_iv.PageBlock) j3.get(i18);
-                                            ArrayList arrayList6 = wl0Var.h;
-                                            v67 v67Var = (arrayList6 == null || i18 >= arrayList6.size()) ? null : (v67) wl0Var.h.get(i18);
-                                            if (pageBlock2 instanceof TL_iv.pageBlockVideo) {
-                                                z2 = z3;
-                                                long j = ((TL_iv.pageBlockVideo) pageBlock2).video_id;
-                                                if (j != 0) {
-                                                    str = str3;
-                                                    i(sb2, "video", j, v67Var, pageBlock2);
-                                                } else {
-                                                    str = str3;
-                                                }
-                                            } else {
-                                                z2 = z3;
-                                                str = str3;
-                                                if (pageBlock2 instanceof TL_iv.pageBlockPhoto) {
-                                                    long j2 = ((TL_iv.pageBlockPhoto) pageBlock2).photo_id;
-                                                    if (j2 != 0) {
-                                                        sb2 = sb;
-                                                        i(sb2, "img", j2, v67Var, pageBlock2);
-                                                        i18++;
-                                                        str3 = str;
-                                                        z3 = z2;
-                                                    }
-                                                }
-                                            }
-                                            sb2 = sb;
-                                            i18++;
-                                            str3 = str;
-                                            z3 = z2;
-                                        }
-                                    }
-                                    String str5 = str3;
-                                    SpannableStringBuilder o = o(pageBlock);
-                                    if (o != null && o.length() > 0) {
-                                        sb2.append(str5);
-                                        g(sb2, o);
-                                        sb2.append("</figcaption>");
-                                    }
-                                    sb2.append("</div>");
-                                } else if (pageBlock instanceof TL_iv.pageBlockMap) {
-                                    TL_iv.pageBlockMap pageblockmap = (TL_iv.pageBlockMap) pageBlock;
-                                    SpannableStringBuilder o2 = o(pageblockmap);
-                                    boolean z5 = o2 != null && o2.length() > 0;
-                                    if (z5) {
-                                        sb2.append("<figure>");
-                                    }
-                                    sb2.append("<location");
-                                    if (pageblockmap.geo != null) {
-                                        sb2.append(" lat=\"");
-                                        sb2.append(pageblockmap.geo.lat);
-                                        sb2.append('\"');
-                                        sb2.append(" long=\"");
-                                        sb2.append(pageblockmap.geo._long);
-                                        sb2.append('\"');
-                                        if (pageblockmap.geo.access_hash != 0) {
-                                            sb2.append(" access=\"");
-                                            sb2.append(pageblockmap.geo.access_hash);
-                                            sb2.append('\"');
-                                        }
-                                    }
-                                    if (pageblockmap.zoom != 0) {
-                                        sb2.append(" zoom=\"");
-                                        sb2.append(pageblockmap.zoom);
-                                        sb2.append('\"');
-                                    }
-                                    if (pageblockmap.w != 0) {
-                                        sb2.append(" w=\"");
-                                        sb2.append(pageblockmap.w);
-                                        sb2.append('\"');
-                                    }
-                                    if (pageblockmap.h != 0) {
-                                        sb2.append(" h=\"");
-                                        sb2.append(pageblockmap.h);
-                                        sb2.append('\"');
-                                    }
-                                    sb2.append(" />");
-                                    if (z5) {
-                                        sb2.append("<figcaption>");
-                                        g(sb2, o2);
-                                        sb2.append("</figcaption></figure>");
-                                    }
-                                } else {
-                                    String l2 = l(pageBlock);
-                                    if (l2 == null) {
-                                        SpannableStringBuilder o3 = o(pageBlock);
-                                        if (o3 != null && o3.length() > 0) {
-                                            sb2.append("<p>");
-                                            g(sb2, o3);
-                                            sb2.append("</p>");
-                                        }
-                                    } else if (pageBlock instanceof TL_iv.pageBlockPreformatted) {
-                                        String str6 = ((TL_iv.pageBlockPreformatted) pageBlock).language;
-                                        if (!TextUtils.isEmpty(str6)) {
-                                            sb2.append("<pre language=\"");
-                                            sb2.append(s(str6));
-                                            sb2.append("\">");
-                                        } else {
-                                            sb2.append("<pre>");
-                                        }
-                                        g(sb2, K(wl0Var, i16, i2, i3, i4, i5));
-                                        sb2.append("</pre>");
-                                    } else if (pageBlock instanceof TL_iv.pageBlockPullquote) {
-                                        sb2.append("<blockquote class=\"pull\">");
-                                        g(sb2, K(wl0Var, i16, i2, i3, i4, i5));
-                                        c(sb2, k(((TL_iv.pageBlockPullquote) pageBlock).caption));
-                                        sb2.append("</blockquote>");
-                                    } else if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
-                                        TL_iv.pageBlockBlockquote pageblockblockquote = (TL_iv.pageBlockBlockquote) pageBlock;
-                                        if (pageblockblockquote.collapsed) {
-                                            sb2.append("<blockquote collapsed>");
-                                        } else {
-                                            sb2.append("<blockquote>");
-                                        }
-                                        g(sb2, K(wl0Var, i16, i2, i3, i4, i5));
-                                        c(sb2, k(pageblockblockquote.caption));
-                                        sb2.append("</blockquote>");
-                                    } else {
-                                        sb2.append('<');
-                                        sb2.append(l2);
-                                        sb2.append('>');
-                                        g(sb2, K(wl0Var, i16, i2, i3, i4, i5));
-                                        sb2.append("</");
-                                        sb2.append(l2);
-                                        sb2.append('>');
-                                    }
-                                }
-                                iArr[0] = iArr[0] + 1;
-                                ak2Var2 = ak2Var;
-                            }
-                            iArr[0] = iArr[0] + 1;
-                            ak2Var2 = ak2Var;
-                        }
-                    }
-                    i9 = i6;
-                    arrayList3 = arrayList2;
-                    i8 = i7;
-                }
-            } else if (z) {
-                return;
+    public final void c(int i, boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
+        boolean z6;
+        ArrayList arrayList = this.V;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            sp9 sp9Var = (sp9) obj;
+            int intValue = ((Integer) sp9Var.getTag()).intValue();
+            if ((i & intValue) != 0) {
+                z6 = true;
             } else {
-                iArr[0] = iArr[0] + 1;
+                z6 = false;
+            }
+            sp9Var.setSelected(z6);
+            if (intValue == 1 || intValue == 2) {
+                sp9Var.setEnabled(z5);
             }
         }
+        sp9 sp9Var2 = this.P;
+        sp9Var2.setSelected(z);
+        sp9 sp9Var3 = this.R;
+        sp9Var3.setSelected(z2);
+        sp9Var2.setEnabled(z3);
+        this.Q.setEnabled(z4);
+        sp9Var3.setEnabled(z3);
+        this.S.setEnabled(z3);
     }
 
-    public static void G(StringBuilder sb, String str, long j, v67 v67Var, TL_iv.PageBlock pageBlock) {
+    public final void d(int i, int i2) {
         boolean z;
-        if (j != 0) {
-            SpannableStringBuilder o = o(pageBlock);
-            if (o != null && o.length() > 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (z) {
-                sb.append("<figure>");
-            }
-            i(sb, str, j, v67Var, pageBlock);
-            if (z) {
-                sb.append("<figcaption>");
-                g(sb, o);
-                sb.append("</figcaption></figure>");
-            }
-        }
-    }
-
-    public static void H(StringBuilder sb, TL_iv.pageBlockTable pageblocktable) {
-        SpannableStringBuilder spannableStringBuilder;
-        ArrayList<TL_iv.pageTableCell> arrayList;
-        String str;
-        String str2;
-        String str3;
-        sb.append("<table");
-        if (pageblocktable.bordered) {
-            sb.append(" border=\"1\"");
-        }
-        if (pageblocktable.striped || pageblocktable.compact) {
-            sb.append(" class=\"");
-            if (pageblocktable.striped) {
-                sb.append("striped");
-            }
-            if (pageblocktable.striped && pageblocktable.compact) {
-                sb.append(' ');
-            }
-            if (pageblocktable.compact) {
-                sb.append("compact");
-            }
-            sb.append('\"');
-        }
-        sb.append('>');
-        TL_iv.RichText richText = pageblocktable.title;
-        if (richText != null) {
-            spannableStringBuilder = iv9.r(richText, null, true);
-        } else {
-            spannableStringBuilder = null;
-        }
-        if (spannableStringBuilder != null && spannableStringBuilder.length() > 0) {
-            sb.append("<caption>");
-            g(sb, spannableStringBuilder);
-            sb.append("</caption>");
-        }
-        ArrayList<TL_iv.pageTableRow> arrayList2 = pageblocktable.rows;
-        if (arrayList2 != null) {
-            int size = arrayList2.size();
-            int i = 0;
-            while (i < size) {
-                TL_iv.pageTableRow pagetablerow = arrayList2.get(i);
-                i++;
-                TL_iv.pageTableRow pagetablerow2 = pagetablerow;
-                sb.append("<tr>");
-                if (pagetablerow2 != null && (arrayList = pagetablerow2.cells) != null) {
-                    int size2 = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size2) {
-                        TL_iv.pageTableCell pagetablecell = arrayList.get(i2);
-                        i2++;
-                        TL_iv.pageTableCell pagetablecell2 = pagetablecell;
-                        if (pagetablecell2 != null) {
-                            if (pagetablecell2.header) {
-                                str = "th";
-                            } else {
-                                str = "td";
-                            }
-                            sb.append('<');
-                            sb.append(str);
-                            int i3 = pagetablecell2.colspan;
-                            if (i3 <= 1) {
-                                i3 = 0;
-                            }
-                            if (i3 > 0) {
-                                sb.append(" colspan=\"");
-                                sb.append(i3);
-                                sb.append('\"');
-                            }
-                            int i4 = pagetablecell2.rowspan;
-                            if (i4 <= 1) {
-                                i4 = 0;
-                            }
-                            if (i4 > 0) {
-                                sb.append(" rowspan=\"");
-                                sb.append(i4);
-                                sb.append('\"');
-                            }
-                            if (pagetablecell2.align_right) {
-                                str2 = "right";
-                            } else if (pagetablecell2.align_center) {
-                                str2 = "center";
-                            } else {
-                                str2 = null;
-                            }
-                            if (str2 != null) {
-                                sb.append(" align=\"");
-                                sb.append(str2);
-                                sb.append('\"');
-                            }
-                            if (pagetablecell2.valign_bottom) {
-                                str3 = "bottom";
-                            } else if (pagetablecell2.valign_middle) {
-                                str3 = "middle";
-                            } else {
-                                str3 = null;
-                            }
-                            if (str3 != null) {
-                                sb.append(" valign=\"");
-                                sb.append(str3);
-                                sb.append('\"');
-                            }
-                            sb.append('>');
-                            g(sb, gtb.h(pagetablecell2));
-                            sb.append("</");
-                            sb.append(str);
-                            sb.append('>');
-                        }
-                    }
-                }
-                sb.append("</tr>");
-            }
-        }
-        sb.append("</table>");
-    }
-
-    public static void I(TL_iv.PageBlock pageBlock, CharSequence charSequence) {
-        TL_iv.PageCaption pageCaption = new TL_iv.PageCaption();
-        pageCaption.text = iv9.f(charSequence);
-        pageCaption.credit = new TL_iv.textEmpty();
-        pageBlock.caption = pageCaption;
-    }
-
-    public static void J(TL_iv.PageBlock pageBlock) {
-        TL_iv.PageCaption pageCaption = new TL_iv.PageCaption();
-        pageCaption.text = new TL_iv.textEmpty();
-        pageCaption.credit = new TL_iv.textEmpty();
-        pageBlock.caption = pageCaption;
-    }
-
-    public static CharSequence K(wl0 wl0Var, int i, int i2, int i3, int i4, int i5) {
-        CharSequence z;
-        int i6;
-        int i7;
-        boolean A3 = kr9.A3(wl0Var);
-        TL_iv.PageBlock pageBlock = wl0Var.b;
-        if (A3) {
-            z = iv9.r(((TL_iv.pageBlockDetails) pageBlock).title, null, true);
-        } else {
-            z = gv9.z(pageBlock);
-        }
-        if (z == null) {
-            z = "";
-        }
-        int length = z.length();
-        if (i == i2) {
-            i6 = Math.max(0, Math.min(i4, length));
-        } else {
-            i6 = 0;
-        }
-        if (i == i3) {
-            i7 = Math.max(0, Math.min(i5, length));
-        } else {
-            i7 = length;
-        }
-        if (i6 > i7) {
-            int i8 = i6;
-            i6 = i7;
-            i7 = i8;
-        }
-        if (i6 == 0 && i7 == length) {
-            return z;
-        }
-        return z.subSequence(i6, i7);
-    }
-
-    public static CharSequence L(SpannableStringBuilder spannableStringBuilder) {
-        char charAt;
-        int length = spannableStringBuilder.length();
-        int i = 0;
-        while (i < length && ((charAt = spannableStringBuilder.charAt(i)) == ' ' || charAt == '\n' || charAt == '\t' || charAt == '\r')) {
-            i++;
-        }
-        while (length > i) {
-            char charAt2 = spannableStringBuilder.charAt(length - 1);
-            if (charAt2 != ' ' && charAt2 != '\n' && charAt2 != '\t' && charAt2 != '\r') {
-                break;
-            }
-            length--;
-        }
-        if (i == 0 && length == spannableStringBuilder.length()) {
-            return spannableStringBuilder;
-        }
-        return spannableStringBuilder.subSequence(i, length);
-    }
-
-    public static void a(wl0 wl0Var, ArrayList arrayList) {
-        if (wl0Var != null) {
-            arrayList.add(wl0Var);
-        }
-    }
-
-    public static void b(ArrayList arrayList, TL_iv.PageBlock pageBlock, qr9 qr9Var) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        e(spannableStringBuilder, qr9Var, 0, null, 0L);
-        gv9.b(pageBlock, L(spannableStringBuilder));
-        arrayList.add(new wl0(pageBlock, 0, 0));
-    }
-
-    public static void c(StringBuilder sb, SpannableStringBuilder spannableStringBuilder) {
-        if (spannableStringBuilder != null && spannableStringBuilder.length() != 0) {
-            sb.append("<cite>");
-            g(sb, spannableStringBuilder);
-            sb.append("</cite>");
-        }
-    }
-
-    public static void d(StringBuilder sb, TL_iv.RichText richText, TL_keyboard.InlineButtonType inlineButtonType, TL_keyboard.RichButtonStyle richButtonStyle) {
-        String str;
-        if (!yr9.c(inlineButtonType)) {
-            return;
-        }
-        sb.append("<button");
-        if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl) {
-            sb.append(" data-type=\"url\" data-url=\"");
-            sb.append(s(((TL_keyboard.TL_inlineButtonTypeUrl) inlineButtonType).url));
-            sb.append("\"");
-        } else if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy) {
-            sb.append(" data-type=\"copy\" data-copy-text=\"");
-            sb.append(s(((TL_keyboard.TL_inlineButtonTypeCopy) inlineButtonType).copy_text));
-            sb.append("\"");
-        } else if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile) {
-            sb.append(" data-type=\"user-profile\" data-user-id=\"");
-            sb.append(((TL_keyboard.TL_inlineButtonTypeUserProfile) inlineButtonType).user_id);
-            sb.append("\"");
-        }
-        if (richButtonStyle != null) {
-            if (richButtonStyle.bg_primary) {
-                str = "primary";
-            } else if (richButtonStyle.bg_danger) {
-                str = "danger";
-            } else if (richButtonStyle.bg_success) {
-                str = "success";
-            } else {
-                str = "default";
-            }
-            dt8.A(" data-style=\"", str, "\"", sb);
-        }
-        sb.append(">");
-        g(sb, iv9.r(richText, null, true));
-        sb.append("</button>");
-    }
-
-    public static void e(SpannableStringBuilder spannableStringBuilder, qr9 qr9Var, int i, String str, long j) {
-        SpannableStringBuilder spannableStringBuilder2;
-        int i2;
-        String str2;
-        long j2;
-        ArrayList arrayList = qr9Var.e;
+        ArrayList arrayList = this.U;
         int size = arrayList.size();
         int i3 = 0;
         while (i3 < size) {
             Object obj = arrayList.get(i3);
             i3++;
-            qr9 qr9Var2 = (qr9) obj;
-            if (qr9Var2.b) {
-                spannableStringBuilder2 = spannableStringBuilder;
-                i2 = i;
-                str2 = str;
-                j2 = j;
-                j(spannableStringBuilder2, q(qr9Var2.c), i2, str2, j2);
+            sp9 sp9Var = (sp9) obj;
+            if (i == ((Integer) sp9Var.getTag()).intValue()) {
+                z = true;
             } else {
-                spannableStringBuilder2 = spannableStringBuilder;
-                i2 = i;
-                str2 = str;
-                j2 = j;
-                h(spannableStringBuilder2, qr9Var2, i2, str2, j2);
+                z = false;
             }
-            spannableStringBuilder = spannableStringBuilder2;
-            i = i2;
-            str = str2;
-            j = j2;
+            sp9Var.setSelected(z);
+            if (z && i2 != 0) {
+                sp9Var.e(i2);
+            } else {
+                sp9Var.a();
+            }
         }
     }
 
-    public static void f(SpannableStringBuilder spannableStringBuilder, qr9 qr9Var) {
-        SpannableStringBuilder spannableStringBuilder2;
-        ArrayList arrayList = qr9Var.e;
+    public final void e(boolean z, boolean z2) {
+        float f;
+        int i;
+        if (this.d0 != z || !z2) {
+            this.d0 = z;
+            if (z) {
+                f = 1.15f;
+            } else {
+                f = 1.0f;
+            }
+            jb9 jb9Var = this.J;
+            if (z2) {
+                jb9Var.animate().scaleX(f).scaleY(f).setDuration(180L).setInterpolator(f73.h).start();
+            } else {
+                jb9Var.animate().cancel();
+                jb9Var.setScaleX(f);
+                jb9Var.setScaleY(f);
+            }
+            if (z) {
+                i = gyb.k7;
+            } else {
+                i = gyb.A6;
+            }
+            jb9Var.setColorFilter(new PorterDuffColorFilter(gyb.u0(i, this.b), PorterDuff.Mode.SRC_IN));
+            gb9 animatedDrawable = jb9Var.getAnimatedDrawable();
+            if (animatedDrawable != null) {
+                if (z) {
+                    if (animatedDrawable.b0 > 34) {
+                        animatedDrawable.J(0, false, false);
+                    }
+                    animatedDrawable.L(33);
+                } else {
+                    animatedDrawable.L(0);
+                }
+                animatedDrawable.start();
+            }
+        }
+    }
+
+    public final void f(View view, int i, Drawable drawable) {
+        int i2;
+        this.g0.add(view);
+        this.h0.add(drawable);
+        this.i0.add(Integer.valueOf(i));
+        cyb cybVar = this.b;
+        this.j0.add(Integer.valueOf(gyb.u0(i, cybVar)));
+        if (drawable instanceof RippleDrawable) {
+            i2 = gyb.s(gyb.u0(i, cybVar), gyb.u0(gyb.c6, cybVar));
+        } else {
+            i2 = 0;
+        }
+        this.k0.add(Integer.valueOf(i2));
+    }
+
+    public final void g(int i, boolean z) {
+        int i2;
+        float f;
+        float f2;
+        float f3;
+        float M;
+        int i3;
+        float f4;
+        float f5;
+        float f6;
+        float M2;
+        float f7;
+        float f8;
+        float f9;
+        float f10;
+        float M3;
+        float f11;
+        float f12;
+        float f13;
+        float M4;
+        float f14;
+        if (this.b0 == i) {
+            return;
+        }
+        this.b0 = i;
+        FrameLayout frameLayout = this.I;
+        int i4 = 0;
+        LinearLayout linearLayout = this.x;
+        uyb uybVar = this.H;
+        float f15 = 0.0f;
+        float f16 = 0.8f;
+        if (z) {
+            linearLayout.setVisibility(0);
+            ViewPropertyAnimator animate = linearLayout.animate();
+            if (i == 0) {
+                f8 = 1.0f;
+            } else {
+                f8 = 0.0f;
+            }
+            ViewPropertyAnimator alpha = animate.alpha(f8);
+            if (i == 0) {
+                f9 = 1.0f;
+            } else {
+                f9 = 0.8f;
+            }
+            ViewPropertyAnimator scaleX = alpha.scaleX(f9);
+            if (i == 0) {
+                f10 = 1.0f;
+            } else {
+                f10 = 0.8f;
+            }
+            ViewPropertyAnimator scaleY = scaleX.scaleY(f10);
+            if (i == 0) {
+                M3 = 0.0f;
+            } else {
+                M3 = bm.M(30.0f);
+            }
+            ViewPropertyAnimator duration = scaleY.translationY(M3).setDuration(420L);
+            f73 f73Var = f73.h;
+            duration.setInterpolator(f73Var).withEndAction(new Runnable(this) {
+                public final rr9 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    byte b = r2;
+                    rr9 rr9Var = this.b;
+                    switch (b) {
+                        case 0:
+                            if (rr9Var.b0 != 0) {
+                                rr9Var.x.setVisibility(8);
+                                return;
+                            }
+                            return;
+                        case 1:
+                            if (rr9Var.b0 != 1) {
+                                rr9Var.H.setVisibility(8);
+                                return;
+                            }
+                            return;
+                        default:
+                            if (rr9Var.b0 != 2) {
+                                rr9Var.I.setVisibility(8);
+                                return;
+                            }
+                            return;
+                    }
+                }
+            }).start();
+            uybVar.setVisibility(0);
+            ViewPropertyAnimator animate2 = uybVar.animate();
+            if (i == 1) {
+                f11 = 1.0f;
+            } else {
+                f11 = 0.0f;
+            }
+            ViewPropertyAnimator alpha2 = animate2.alpha(f11);
+            if (i == 1) {
+                f12 = 1.0f;
+            } else {
+                f12 = 0.8f;
+            }
+            ViewPropertyAnimator scaleX2 = alpha2.scaleX(f12);
+            if (i == 1) {
+                f13 = 1.0f;
+            } else {
+                f13 = 0.8f;
+            }
+            ViewPropertyAnimator scaleY2 = scaleX2.scaleY(f13);
+            if (i == 1) {
+                M4 = 0.0f;
+            } else {
+                M4 = bm.M(30.0f);
+            }
+            scaleY2.translationY(M4).setDuration(420L).setInterpolator(f73Var).withEndAction(new Runnable(this) {
+                public final rr9 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    byte b = r2;
+                    rr9 rr9Var = this.b;
+                    switch (b) {
+                        case 0:
+                            if (rr9Var.b0 != 0) {
+                                rr9Var.x.setVisibility(8);
+                                return;
+                            }
+                            return;
+                        case 1:
+                            if (rr9Var.b0 != 1) {
+                                rr9Var.H.setVisibility(8);
+                                return;
+                            }
+                            return;
+                        default:
+                            if (rr9Var.b0 != 2) {
+                                rr9Var.I.setVisibility(8);
+                                return;
+                            }
+                            return;
+                    }
+                }
+            }).start();
+            frameLayout.setVisibility(0);
+            ViewPropertyAnimator animate3 = frameLayout.animate();
+            if (i == 2) {
+                f15 = 1.0f;
+            }
+            ViewPropertyAnimator alpha3 = animate3.alpha(f15);
+            if (i == 2) {
+                f14 = 1.0f;
+            } else {
+                f14 = 0.8f;
+            }
+            ViewPropertyAnimator scaleX3 = alpha3.scaleX(f14);
+            if (i == 2) {
+                f16 = 1.0f;
+            }
+            scaleX3.scaleY(f16).setDuration(420L).setInterpolator(f73Var).withEndAction(new Runnable(this) {
+                public final rr9 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    byte b = r2;
+                    rr9 rr9Var = this.b;
+                    switch (b) {
+                        case 0:
+                            if (rr9Var.b0 != 0) {
+                                rr9Var.x.setVisibility(8);
+                                return;
+                            }
+                            return;
+                        case 1:
+                            if (rr9Var.b0 != 1) {
+                                rr9Var.H.setVisibility(8);
+                                return;
+                            }
+                            return;
+                        default:
+                            if (rr9Var.b0 != 2) {
+                                rr9Var.I.setVisibility(8);
+                                return;
+                            }
+                            return;
+                    }
+                }
+            }).start();
+            return;
+        }
+        if (i == 0) {
+            i2 = 0;
+        } else {
+            i2 = 8;
+        }
+        linearLayout.setVisibility(i2);
+        if (i == 0) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        linearLayout.setAlpha(f);
+        if (i == 0) {
+            f2 = 1.0f;
+        } else {
+            f2 = 0.8f;
+        }
+        linearLayout.setScaleX(f2);
+        if (i == 0) {
+            f3 = 1.0f;
+        } else {
+            f3 = 0.8f;
+        }
+        linearLayout.setScaleY(f3);
+        if (i == 0) {
+            M = 0.0f;
+        } else {
+            M = bm.M(30.0f);
+        }
+        linearLayout.setTranslationY(M);
+        if (i == 1) {
+            i3 = 0;
+        } else {
+            i3 = 8;
+        }
+        uybVar.setVisibility(i3);
+        if (i == 1) {
+            f4 = 1.0f;
+        } else {
+            f4 = 0.0f;
+        }
+        uybVar.setAlpha(f4);
+        if (i == 1) {
+            f5 = 1.0f;
+        } else {
+            f5 = 0.8f;
+        }
+        uybVar.setScaleX(f5);
+        if (i == 1) {
+            f6 = 1.0f;
+        } else {
+            f6 = 0.8f;
+        }
+        uybVar.setScaleY(f6);
+        if (i == 1) {
+            M2 = 0.0f;
+        } else {
+            M2 = bm.M(30.0f);
+        }
+        uybVar.setTranslationY(M2);
+        if (i != 2) {
+            i4 = 8;
+        }
+        frameLayout.setVisibility(i4);
+        if (i == 2) {
+            f15 = 1.0f;
+        }
+        frameLayout.setAlpha(f15);
+        if (i == 2) {
+            f7 = 1.0f;
+        } else {
+            f7 = 0.8f;
+        }
+        frameLayout.setScaleX(f7);
+        if (i == 2) {
+            f16 = 1.0f;
+        }
+        frameLayout.setScaleY(f16);
+    }
+
+    public ImageView getAddButton() {
+        return this.F;
+    }
+
+    public FrameLayout getBottomContainer() {
+        return this.s;
+    }
+
+    public FrameLayout getBottomInnerContainer() {
+        return this.w;
+    }
+
+    public LinearLayout getBottomPanel() {
+        return this.x;
+    }
+
+    public View getEmojiButton() {
+        return this.y;
+    }
+
+    public i02 getSendButton() {
+        return this.G;
+    }
+
+    public void setBackVisible(boolean z) {
+        int i;
+        if (z) {
+            i = 0;
+        } else {
+            i = 8;
+        }
+        this.f.setVisibility(i);
+    }
+
+    public void setBottomGradientTranslationY(float f) {
+        this.d.setTranslationY(f);
+    }
+
+    public void setEmojiOpened(boolean z) {
+        n02 n02Var;
+        String str;
+        if (z) {
+            n02Var = n02.d;
+        } else {
+            n02Var = n02.e;
+        }
+        p02 p02Var = this.y;
+        p02Var.j(n02Var, true);
+        if (z) {
+            str = "Keyboard";
+        } else {
+            str = "Emoji";
+        }
+        p02Var.setContentDescription(str);
+    }
+
+    public void setPremiumLocked(boolean z) {
+        ArrayList arrayList = this.W;
         int size = arrayList.size();
         int i = 0;
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            qr9 qr9Var2 = (qr9) obj;
-            if (qr9Var2.b) {
-                spannableStringBuilder2 = spannableStringBuilder;
-                j(spannableStringBuilder2, q(qr9Var2.c), 0, null, 0L);
-            } else {
-                spannableStringBuilder2 = spannableStringBuilder;
-                if (!"cite".equals(qr9Var2.a)) {
-                    h(spannableStringBuilder2, qr9Var2, 0, null, 0L);
-                }
-            }
-            spannableStringBuilder = spannableStringBuilder2;
+            ((sp9) obj).setPremiumLocked(z);
         }
     }
 
-    public static void g(java.lang.StringBuilder r22, java.lang.CharSequence r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rr9.g(java.lang.StringBuilder, java.lang.CharSequence):void");
+    public void setQuoteState(boolean z) {
+        this.T.setSelected(z);
     }
 
-    public static void h(SpannableStringBuilder spannableStringBuilder, qr9 qr9Var, int i, String str, long j) {
-        int i2;
-        String str2;
-        int i3;
-        long j2;
-        TL_keyboard.InlineButtonType v;
-        if ("button".equals(qr9Var.a) && (v = v(qr9Var)) != null) {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-            e(spannableStringBuilder2, qr9Var, i, str, j);
-            if (spannableStringBuilder2.length() > 0) {
-                int length = spannableStringBuilder.length();
-                spannableStringBuilder.append((CharSequence) spannableStringBuilder2);
-                TL_iv.textButton textbutton = new TL_iv.textButton();
-                textbutton.text = iv9.f(spannableStringBuilder2);
-                textbutton.type = v;
-                textbutton.style = u(qr9Var);
-                spannableStringBuilder.setSpan(new yr9(textbutton), length, spannableStringBuilder.length(), 33);
-                return;
-            }
-            return;
-        }
-        String str3 = qr9Var.a;
-        str3.getClass();
-        char c = 65535;
-        switch (str3.hashCode()) {
-            case -1999048254:
-                if (str3.equals("spoiler")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case -891985998:
-                if (str3.equals("strike")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case -891980137:
-                if (str3.equals("strong")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case 97:
-                if (str3.equals("a")) {
-                    c = 3;
-                    break;
-                }
-                break;
-            case 98:
-                if (str3.equals("b")) {
-                    c = 4;
-                    break;
-                }
-                break;
-            case 105:
-                if (str3.equals("i")) {
-                    c = 5;
-                    break;
-                }
-                break;
-            case 115:
-                if (str3.equals("s")) {
-                    c = 6;
-                    break;
-                }
-                break;
-            case 117:
-                if (str3.equals("u")) {
-                    c = 7;
-                    break;
-                }
-                break;
-            case 3152:
-                if (str3.equals("br")) {
-                    c = '\b';
-                    break;
-                }
-                break;
-            case 3240:
-                if (str3.equals("em")) {
-                    c = '\t';
-                    break;
-                }
-                break;
-            case 3712:
-                if (str3.equals("tt")) {
-                    c = '\n';
-                    break;
-                }
-                break;
-            case 99339:
-                if (str3.equals("del")) {
-                    c = 11;
-                    break;
-                }
-                break;
-            case 114240:
-                if (str3.equals("sub")) {
-                    c = '\f';
-                    break;
-                }
-                break;
-            case 114254:
-                if (str3.equals("sup")) {
-                    c = '\r';
-                    break;
-                }
-                break;
-            case 3059181:
-                if (str3.equals("code")) {
-                    c = 14;
-                    break;
-                }
-                break;
-            case 3344077:
-                if (str3.equals("mark")) {
-                    c = 15;
-                    break;
-                }
-                break;
-            case 1438365596:
-                if (str3.equals("animated-emoji")) {
-                    c = 16;
-                    break;
-                }
-                break;
-        }
-        switch (c) {
-            case 0:
-                i2 = i | 256;
-                str2 = str;
-                j2 = j;
-                break;
-            case 1:
-            case 6:
-            case 11:
-                i2 = i | 8;
-                str2 = str;
-                j2 = j;
-                break;
-            case 2:
-            case 4:
-                i2 = i | 1;
-                str2 = str;
-                j2 = j;
-                break;
-            case 3:
-                String a = qr9Var.a("href");
-                if (a != null) {
-                    str2 = a;
-                    i2 = i;
-                    j2 = j;
-                    break;
-                }
-                i2 = i;
-                str2 = str;
-                j2 = j;
-            case 5:
-            case '\t':
-                i2 = i | 2;
-                str2 = str;
-                j2 = j;
-                break;
-            case 7:
-                i2 = i | 16;
-                str2 = str;
-                j2 = j;
-                break;
-            case '\b':
-                j(spannableStringBuilder, "\n", i, str, j);
-                return;
-            case '\n':
-            case 14:
-                i2 = i | 4;
-                str2 = str;
-                j2 = j;
-                break;
-            case '\f':
-                i2 = i | 16384;
-                str2 = str;
-                j2 = j;
-                break;
-            case '\r':
-                i3 = 32768;
-                i2 = i3 | i;
-                str2 = str;
-                j2 = j;
-                break;
-            case 15:
-                i3 = 65536;
-                i2 = i3 | i;
-                str2 = str;
-                j2 = j;
-                break;
-            case 16:
-                String a2 = qr9Var.a("data-document-id");
-                if (a2 != null) {
-                    try {
-                        j2 = Long.parseLong(a2.trim());
-                        i2 = i;
-                        str2 = str;
-                        break;
-                    } catch (Exception unused) {
-                    }
-                }
-                i2 = i;
-                str2 = str;
-                j2 = j;
-                break;
-            default:
-                i2 = i;
-                str2 = str;
-                j2 = j;
-                break;
-        }
-        if (qr9Var.e.isEmpty() && !qr9Var.b) {
-            return;
-        }
-        e(spannableStringBuilder, qr9Var, i2, str2, j2);
+    public void setSelectedBlockType(int i) {
+        d(i, 0);
     }
 
-    public static void i(StringBuilder sb, String str, long j, v67 v67Var, TL_iv.PageBlock pageBlock) {
-        sb.append('<');
-        sb.append(str);
-        sb.append(" src=\"");
-        sb.append(j);
-        sb.append('\"');
-        if (v67Var != null) {
-            if (v67Var.j > 0) {
-                sb.append(" width=\"");
-                sb.append(v67Var.j);
-                sb.append('\"');
-            }
-            if (v67Var.k > 0) {
-                sb.append(" height=\"");
-                sb.append(v67Var.k);
-                sb.append('\"');
-            }
-        }
-        if ((pageBlock instanceof TL_iv.pageBlockPhoto) && ((TL_iv.pageBlockPhoto) pageBlock).spoiler) {
-            sb.append(" data-spoiler=\"1\"");
-        }
-        if ((pageBlock instanceof TL_iv.pageBlockVideo) && ((TL_iv.pageBlockVideo) pageBlock).spoiler) {
-            sb.append(" data-spoiler=\"1\"");
-        }
-        sb.append(" />");
-    }
-
-    public static void j(SpannableStringBuilder spannableStringBuilder, String str, int i, String str2, long j) {
-        if (str.length() != 0) {
-            int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) str);
-            int length2 = spannableStringBuilder.length();
-            if (j != 0) {
-                spannableStringBuilder.setSpan(new bn(j, (Paint.FontMetricsInt) null), length, length2, 33);
-            }
-            if (i != 0) {
-                ?? obj = new Object();
-                obj.a = i & 114975;
-                spannableStringBuilder.setSpan(new ywb(obj, bm.M(hoa.S0)), length, length2, 33);
-            }
-            if (str2 != null) {
-                spannableStringBuilder.setSpan(iv9.k(str2), length, length2, 33);
-            }
-        }
-    }
-
-    public static SpannableStringBuilder k(TL_iv.RichText richText) {
-        if (richText != null && !(richText instanceof TL_iv.textEmpty)) {
-            SpannableStringBuilder r = iv9.r(richText, null, true);
-            if (r.length() > 0) {
-                return r;
-            }
-        }
-        return null;
-    }
-
-    public static String l(TL_iv.PageBlock pageBlock) {
-        if (pageBlock instanceof TL_iv.pageBlockHeading1) {
-            return "h1";
-        }
-        if (pageBlock instanceof TL_iv.pageBlockHeading2) {
-            return "h2";
-        }
-        if (pageBlock instanceof TL_iv.pageBlockHeading3) {
-            return "h3";
-        }
-        if (pageBlock instanceof TL_iv.pageBlockHeading4) {
-            return "h4";
-        }
-        if (pageBlock instanceof TL_iv.pageBlockHeading5) {
-            return "h5";
-        }
-        if (pageBlock instanceof TL_iv.pageBlockHeading6) {
-            return "h6";
-        }
-        if ((pageBlock instanceof TL_iv.pageBlockBlockquote) || (pageBlock instanceof TL_iv.pageBlockPullquote)) {
-            return "blockquote";
-        }
-        if (pageBlock instanceof TL_iv.pageBlockPreformatted) {
-            return "pre";
-        }
-        if (pageBlock instanceof TL_iv.pageBlockFooter) {
-            return "footer";
-        }
-        if (pageBlock instanceof TL_iv.pageBlockParagraph) {
-            return "p";
-        }
-        return null;
-    }
-
-    public static defpackage.wl0 m(defpackage.qr9 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rr9.m(qr9):wl0");
-    }
-
-    public static wl0 n(qr9 qr9Var, boolean z) {
-        long E = E(qr9Var.a("src"));
-        if (E <= 0) {
-            return null;
-        }
-        TL_iv.PageBlock y = y(E, z, qr9Var.b("data-spoiler"));
-        J(y);
-        return new wl0(y, 0, 0);
-    }
-
-    public static SpannableStringBuilder o(TL_iv.PageBlock pageBlock) {
-        TL_iv.PageCaption pageCaption;
-        TL_iv.RichText richText;
-        if (pageBlock != null && (pageCaption = pageBlock.caption) != null && (richText = pageCaption.text) != null) {
-            SpannableStringBuilder r = iv9.r(richText, null, true);
-            if (r.length() > 0) {
-                return r;
-            }
-        }
-        return null;
-    }
-
-    public static void p(qr9 qr9Var, TL_iv.pageBlockTable pageblocktable) {
-        boolean z;
-        String lowerCase;
-        int indexOf;
-        ArrayList arrayList = qr9Var.e;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            qr9 qr9Var2 = (qr9) obj;
-            if (!qr9Var2.b) {
-                String str = qr9Var2.a;
-                str.getClass();
-                int i3 = -1;
-                switch (str.hashCode()) {
-                    case 3710:
-                        if (str.equals("tr")) {
-                            i3 = i;
-                            break;
-                        }
-                        break;
-                    case 110157846:
-                        if (str.equals("tbody")) {
-                            i3 = 1;
-                            break;
-                        }
-                        break;
-                    case 110277346:
-                        if (str.equals("tfoot")) {
-                            i3 = 2;
-                            break;
-                        }
-                        break;
-                    case 110326868:
-                        if (str.equals("thead")) {
-                            i3 = 3;
-                            break;
-                        }
-                        break;
-                    case 552573414:
-                        if (str.equals("caption")) {
-                            i3 = 4;
-                            break;
-                        }
-                        break;
-                }
-                switch (i3) {
-                    case 0:
-                        ArrayList<TL_iv.pageTableRow> arrayList2 = pageblocktable.rows;
-                        TL_iv.pageTableRow pagetablerow = new TL_iv.pageTableRow();
-                        pagetablerow.cells = new ArrayList<>();
-                        ArrayList arrayList3 = qr9Var2.e;
-                        int size2 = arrayList3.size();
-                        int i4 = i;
-                        while (i4 < size2) {
-                            Object obj2 = arrayList3.get(i4);
-                            i4++;
-                            qr9 qr9Var3 = (qr9) obj2;
-                            if (!qr9Var3.b) {
-                                if ("td".equals(qr9Var3.a) || "th".equals(qr9Var3.a)) {
-                                    TL_iv.pageTableCell pagetablecell = new TL_iv.pageTableCell();
-                                    pagetablecell.colspan = C(i, qr9Var3.a("colspan"));
-                                    pagetablecell.rowspan = C(i, qr9Var3.a("rowspan"));
-                                    gtb.d(pagetablecell, w(qr9Var3));
-                                    if (!"th".equals(qr9Var3.a) && !qr9Var3.b("header")) {
-                                        z = i;
-                                    } else {
-                                        z = 1;
-                                    }
-                                    gtb.l(pagetablecell, z);
-                                    String a = qr9Var3.a("align");
-                                    if (a == null) {
-                                        String a2 = qr9Var3.a("style");
-                                        if (a2 != null && (indexOf = (lowerCase = a2.toLowerCase()).indexOf("text-align")) >= 0) {
-                                            if (lowerCase.indexOf("center", indexOf) >= 0) {
-                                                a = "center";
-                                            } else if (lowerCase.indexOf("right", indexOf) >= 0) {
-                                                a = "right";
-                                            }
-                                        }
-                                        a = null;
-                                    }
-                                    if ("center".equalsIgnoreCase(a)) {
-                                        gtb.k(pagetablecell, 1);
-                                    } else if ("right".equalsIgnoreCase(a)) {
-                                        gtb.k(pagetablecell, 2);
-                                    }
-                                    String a3 = qr9Var3.a("valign");
-                                    if ("middle".equalsIgnoreCase(a3)) {
-                                        gtb.m(pagetablecell, 1);
-                                    } else if ("bottom".equalsIgnoreCase(a3)) {
-                                        gtb.m(pagetablecell, 2);
-                                    }
-                                    pagetablerow.cells.add(pagetablecell);
-                                }
-                            }
-                            i = 0;
-                        }
-                        if (pagetablerow.cells.isEmpty()) {
-                            pagetablerow.cells.add(gtb.f());
-                        }
-                        arrayList2.add(pagetablerow);
-                        break;
-                    case 1:
-                    case 2:
-                    case 3:
-                        p(qr9Var2, pageblocktable);
-                        break;
-                    case 4:
-                        pageblocktable.title = iv9.f(w(qr9Var2));
-                        break;
-                }
-                i = 0;
-            }
-        }
-    }
-
-    public static String q(String str) {
-        String str2;
-        int parseInt;
-        if (str == null) {
-            return "";
-        }
-        if (str.indexOf(38) < 0) {
-            return str;
-        }
-        StringBuilder sb = new StringBuilder(str.length());
-        int i = 0;
-        while (i < str.length()) {
-            char charAt = str.charAt(i);
-            if (charAt != '&') {
-                sb.append(charAt);
-            } else {
-                int i2 = i + 1;
-                int indexOf = str.indexOf(59, i2);
-                if (indexOf >= 0 && indexOf - i <= 12) {
-                    String substring = str.substring(i2, indexOf);
-                    char c = 65535;
-                    switch (substring.hashCode()) {
-                        case 3309:
-                            if (substring.equals("gt")) {
-                                c = 0;
-                                break;
-                            }
-                            break;
-                        case 3464:
-                            if (substring.equals("lt")) {
-                                c = 1;
-                                break;
-                            }
-                            break;
-                        case 96708:
-                            if (substring.equals("amp")) {
-                                c = 2;
-                                break;
-                            }
-                            break;
-                        case 3000915:
-                            if (substring.equals("apos")) {
-                                c = 3;
-                                break;
-                            }
-                            break;
-                        case 3374865:
-                            if (substring.equals("nbsp")) {
-                                c = 4;
-                                break;
-                            }
-                            break;
-                        case 3482377:
-                            if (substring.equals("quot")) {
-                                c = 5;
-                                break;
-                            }
-                            break;
-                    }
-                    switch (c) {
-                        case 0:
-                            str2 = ">";
-                            break;
-                        case 1:
-                            str2 = "<";
-                            break;
-                        case 2:
-                            str2 = "&";
-                            break;
-                        case 3:
-                            str2 = "'";
-                            break;
-                        case 4:
-                            str2 = " ";
-                            break;
-                        case 5:
-                            str2 = "\"";
-                            break;
-                        default:
-                            str2 = null;
-                            if (substring.length() > 1 && substring.charAt(0) == '#') {
-                                try {
-                                    if (substring.charAt(1) != 'x' && substring.charAt(1) != 'X') {
-                                        parseInt = Integer.parseInt(substring.substring(1));
-                                    } else {
-                                        parseInt = Integer.parseInt(substring.substring(2), 16);
-                                    }
-                                    str2 = new String(Character.toChars(parseInt));
-                                    break;
-                                } catch (Exception unused) {
-                                    break;
-                                }
-                            }
-                            break;
-                    }
-                    if (str2 != null) {
-                        sb.append(str2);
-                        i = indexOf;
-                    } else {
-                        sb.append(charAt);
-                    }
-                } else {
-                    sb.append(charAt);
-                }
-            }
-            i++;
-        }
-        return sb.toString();
-    }
-
-    public static void r(StringBuilder sb, CharSequence charSequence, int i, int i2) {
-        while (i < i2) {
-            char charAt = charSequence.charAt(i);
-            if (charAt == '\n') {
-                sb.append("<br>");
-            } else if (charAt == '<') {
-                sb.append("&lt;");
-            } else if (charAt == '>') {
-                sb.append("&gt;");
-            } else if (charAt == '&') {
-                sb.append("&amp;");
-            } else {
-                sb.append(charAt);
-            }
-            i++;
-        }
-    }
-
-    public static String s(String str) {
-        if (str == null) {
-            return "";
-        }
-        return str.replace("&", "&amp;").replace("\"", "&quot;").replace("<", "&lt;").replace(">", "&gt;");
-    }
-
-    public static void t(ArrayList arrayList, SpannableStringBuilder spannableStringBuilder) {
-        if (spannableStringBuilder != null && !x(spannableStringBuilder.toString())) {
-            TL_iv.pageBlockParagraph pageblockparagraph = new TL_iv.pageBlockParagraph();
-            pageblockparagraph.text = iv9.f(L(spannableStringBuilder));
-            arrayList.add(new wl0(pageblockparagraph, 0, 0));
-        }
-    }
-
-    public static TL_keyboard.RichButtonStyle u(qr9 qr9Var) {
-        TL_keyboard.RichButtonStyle richButtonStyle = new TL_keyboard.RichButtonStyle();
-        String a = qr9Var.a("data-style");
-        richButtonStyle.bg_primary = "primary".equals(a);
-        richButtonStyle.bg_danger = "danger".equals(a);
-        richButtonStyle.bg_success = "success".equals(a);
-        return richButtonStyle;
-    }
-
-    public static TL_keyboard.InlineButtonType v(qr9 qr9Var) {
-        String a = qr9Var.a("data-type");
-        if ("url".equals(a)) {
-            String a2 = qr9Var.a("data-url");
-            if (!TextUtils.isEmpty(a2)) {
-                TL_keyboard.TL_inlineButtonTypeUrl tL_inlineButtonTypeUrl = new TL_keyboard.TL_inlineButtonTypeUrl();
-                tL_inlineButtonTypeUrl.url = a2;
-                return tL_inlineButtonTypeUrl;
-            }
-            return null;
-        } else if ("copy".equals(a)) {
-            String a3 = qr9Var.a("data-copy-text");
-            if (!TextUtils.isEmpty(a3)) {
-                TL_keyboard.TL_inlineButtonTypeCopy tL_inlineButtonTypeCopy = new TL_keyboard.TL_inlineButtonTypeCopy();
-                tL_inlineButtonTypeCopy.copy_text = a3;
-                return tL_inlineButtonTypeCopy;
-            }
-            return null;
-        } else if ("user-profile".equals(a)) {
-            long E = E(qr9Var.a("data-user-id"));
-            if (E > 0) {
-                TL_keyboard.TL_inlineButtonTypeUserProfile tL_inlineButtonTypeUserProfile = new TL_keyboard.TL_inlineButtonTypeUserProfile();
-                tL_inlineButtonTypeUserProfile.user_id = E;
-                return tL_inlineButtonTypeUserProfile;
-            }
-            return null;
-        } else {
-            return null;
-        }
-    }
-
-    public static CharSequence w(qr9 qr9Var) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        e(spannableStringBuilder, qr9Var, 0, null, 0L);
-        return L(spannableStringBuilder);
-    }
-
-    public static boolean x(String str) {
-        if (str == null) {
-            return true;
-        }
-        for (int i = 0; i < str.length(); i++) {
-            char charAt = str.charAt(i);
-            if (charAt != ' ' && charAt != '\n' && charAt != '\t' && charAt != '\r' && charAt != 160) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public static TL_iv.PageBlock y(long j, boolean z, boolean z2) {
+    public void setSendEditing(boolean z) {
+        int i;
         if (z) {
-            TL_iv.pageBlockVideo pageblockvideo = new TL_iv.pageBlockVideo();
-            if (j <= 0) {
-                j = 0;
-            }
-            pageblockvideo.video_id = j;
-            pageblockvideo.spoiler = z2;
-            return pageblockvideo;
+            i = 2131231508;
+        } else {
+            i = 2131232720;
         }
-        TL_iv.pageBlockPhoto pageblockphoto = new TL_iv.pageBlockPhoto();
-        if (j <= 0) {
-            j = 0;
-        }
-        pageblockphoto.photo_id = j;
-        pageblockphoto.spoiler = z2;
-        return pageblockphoto;
+        this.G.setResourceId(i);
     }
 
-    public static java.util.ArrayList z(java.lang.String r16, java.util.HashMap r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rr9.z(java.lang.String, java.util.HashMap):java.util.ArrayList");
+    public void setSendEnabled(boolean z) {
+        float f;
+        yk3 yk3Var = this.G;
+        if (yk3Var.isEnabled() == z) {
+            return;
+        }
+        yk3Var.setEnabled(z);
+        ViewPropertyAnimator animate = yk3Var.animate();
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.5f;
+        }
+        ft8.t(animate, f, 150L);
+    }
+
+    public void setSendLoading(boolean z) {
+        if (this.a0 == z) {
+            return;
+        }
+        this.a0 = z;
+        this.G.invalidate();
+    }
+
+    public void setTopButtonsOffset(int i) {
+        LinearLayout linearLayout = this.h;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) linearLayout.getLayoutParams();
+        if (layoutParams.topMargin != i) {
+            layoutParams.topMargin = i;
+            linearLayout.setLayoutParams(layoutParams);
+        }
+        ImageView imageView = this.f;
+        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) imageView.getLayoutParams();
+        if (layoutParams2.topMargin != i) {
+            layoutParams2.topMargin = i;
+            imageView.setLayoutParams(layoutParams2);
+        }
+    }
+
+    public void setTopButtonsTranslationY(float f) {
+        this.h.setTranslationY(f);
+        this.f.setTranslationY(f);
+    }
+
+    public void setTopGradientVisible(boolean z) {
+        int i;
+        if (z) {
+            i = 0;
+        } else {
+            i = 8;
+        }
+        this.c.setVisibility(i);
+    }
+
+    public void setTopPanelVisible(boolean z) {
+        int i;
+        int i2 = 8;
+        if (z) {
+            i = 0;
+        } else {
+            i = 8;
+        }
+        this.e.setVisibility(i);
+        if (z) {
+            i2 = 0;
+        }
+        this.c.setVisibility(i2);
+    }
+
+    @Override
+    public final void updateColors() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rr9.updateColors():void");
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

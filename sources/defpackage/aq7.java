@@ -1,304 +1,387 @@
 package defpackage;
 
-import android.content.Intent;
-import android.view.KeyEvent;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.MusicPlayerService;
-public final class aq7 extends i37 {
-    public final byte g;
-    public final Object h;
+import android.content.ContentUris;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.os.Build;
+import android.provider.MediaStore;
+import android.text.TextUtils;
+import android.util.Size;
+import android.view.MotionEvent;
+import android.view.View;
+import java.io.File;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+public final class aq7 extends View implements zxb {
+    public float E;
+    public final gn F;
+    public final gn G;
+    public final cyb a;
+    public final ImageReceiver b;
+    public final Paint c;
+    public final Paint d;
+    public final io e;
+    public boolean f;
+    public boolean h;
+    public View.OnClickListener n;
+    public final e61 r;
+    public int s;
+    public String w;
+    public float x;
+    public float y;
 
-    public aq7(Object obj, byte b) {
-        super((byte) 1);
-        this.g = b;
-        this.h = obj;
+    public aq7(Context context, cyb cybVar) {
+        super(context);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        io ioVar = new io(false, false, false);
+        this.e = ioVar;
+        this.r = new e61(this);
+        this.s = -1;
+        f73 f73Var = f73.h;
+        this.F = new gn(this, 0L, 320L, f73Var);
+        this.G = new gn(this, 0L, 320L, f73Var);
+        ioVar.setCallback(this);
+        ioVar.u(-1);
+        ioVar.b = 17;
+        ioVar.w(bm.M(16.0f));
+        ioVar.x(bm.q1("fonts/num.otf"));
+        ioVar.N = bm.q.x;
+        ioVar.n(0.65f, 480L, f73Var);
+        ioVar.B = 0.35f;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(-1);
+        this.a = cybVar;
+        paint2.setColor(gyb.u0(gyb.xi, cybVar));
+        imageReceiver.q0(bm.M(6.0f));
+        v9f.a(this);
     }
 
-    @Override
-    public final void G(long j) {
-        byte b = this.g;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                bb7 bb7Var = MediaController.y().v0;
-                if (bb7Var != null) {
-                    MediaController.y().f0(bb7Var, ((float) (j / 1000)) / ((float) bb7Var.M0()));
-                    boolean z = MusicPlayerService.s;
-                    ((MusicPlayerService) obj).f(j);
-                    return;
-                }
-                return;
-            default:
-                cwf.v.b("onSeekTo %d", Long.valueOf(j));
-                vi9 vi9Var = ((cwf) obj).n;
-                if (vi9Var != null) {
-                    vi9Var.q(new w27(j));
-                    return;
-                }
-                return;
+    public final void a(int i, int i2, final iib iibVar) {
+        String str;
+        Uri withAppendedId;
+        if (this.s != i) {
+            this.w = null;
+            this.b.f();
+            this.s = i;
         }
-    }
+        this.e.t(Integer.toString(i2 + 1), false, true);
+        File file = iibVar.O0;
+        if (file != null) {
+            if (!TextUtils.equals(this.w, file.getPath())) {
+                this.w = iibVar.O0.getPath();
+                Utilities.g.b(new Runnable(this) {
+                    public final aq7 b;
 
-    @Override
-    public final void M(int i) {
-        switch (this.g) {
-            case 0:
-                MusicPlayerService musicPlayerService = (MusicPlayerService) this.h;
-                int i2 = 2;
-                if (i != 1) {
-                    if (i != 2 && i != 3) {
-                        i2 = 0;
-                    } else {
-                        i2 = 1;
+                    {
+                        this.b = this;
                     }
-                }
-                hoa.D(i2);
-                MusicPlayerService.g();
-                bb7 bb7Var = MediaController.y().v0;
-                if (bb7Var != null) {
-                    musicPlayerService.a(bb7Var, false);
-                    return;
-                }
-                return;
-            default:
-                super.M(i);
-                return;
-        }
-    }
 
-    @Override
-    public final void P(int i) {
-        switch (this.g) {
-            case 0:
-                MusicPlayerService musicPlayerService = (MusicPlayerService) this.h;
-                if (i != 1 && i != 2) {
-                    if (hoa.J0) {
-                        MediaController.y().j0(0);
-                    }
-                } else if (!hoa.J0) {
-                    MediaController.y().j0(2);
-                }
-                w37 w37Var = MusicPlayerService.w;
-                if (w37Var != null) {
-                    w37Var.r0(hoa.J0 ? 1 : 0);
-                }
-                bb7 bb7Var = MediaController.y().v0;
-                if (bb7Var != null) {
-                    musicPlayerService.a(bb7Var, false);
-                    return;
-                }
-                return;
-            default:
-                super.P(i);
-                return;
-        }
-    }
-
-    @Override
-    public final void S() {
-        switch (this.g) {
-            case 0:
-                bb7 bb7Var = MediaController.y().v0;
-                if (bb7Var != null && bb7Var.K3()) {
-                    MediaController.y().S(false);
-                    return;
-                }
-                return;
-            default:
-                cwf.v.b("onSkipToNext", new Object[0]);
-                vi9 vi9Var = ((cwf) this.h).n;
-                if (vi9Var != null) {
-                    l7f.e("Must be called from the main thread.");
-                    if (!vi9Var.w()) {
-                        vi9.t();
-                        return;
-                    } else {
-                        vi9.x(new sld(vi9Var, (byte) 2));
-                        return;
-                    }
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void V() {
-        switch (this.g) {
-            case 0:
-                bb7 bb7Var = MediaController.y().v0;
-                if (bb7Var != null && bb7Var.K3()) {
-                    MediaController.y().T();
-                    return;
-                }
-                return;
-            default:
-                cwf.v.b("onSkipToPrevious", new Object[0]);
-                vi9 vi9Var = ((cwf) this.h).n;
-                if (vi9Var != null) {
-                    l7f.e("Must be called from the main thread.");
-                    if (!vi9Var.w()) {
-                        vi9.t();
-                        return;
-                    } else {
-                        vi9.x(new sld(vi9Var, (byte) 1));
-                        return;
-                    }
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void f(String str) {
-        byte b = this.g;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                MusicPlayerService musicPlayerService = (MusicPlayerService) obj;
-                if ("org.telegram.android.musicplayer.repeat".equals(str)) {
-                    hoa.D((hoa.O0 + 1) % 3);
-                    MusicPlayerService.g();
-                    p30 p30Var = p30.O2;
-                    if (p30Var != null) {
-                        p30Var.S0();
-                    }
-                } else if ("org.telegram.android.musicplayer.shuffle".equals(str)) {
-                    if (hoa.J0) {
-                        MediaController.y().j0(0);
-                    } else {
-                        MediaController.y().j0(2);
-                    }
-                    w37 w37Var = MusicPlayerService.w;
-                    if (w37Var != null) {
-                        w37Var.r0(hoa.J0 ? 1 : 0);
-                    }
-                    p30 p30Var2 = p30.O2;
-                    if (p30Var2 != null) {
-                        p30Var2.S0();
-                    }
-                }
-                bb7 bb7Var = MediaController.y().v0;
-                if (bb7Var != null) {
-                    boolean z = MusicPlayerService.s;
-                    musicPlayerService.a(bb7Var, false);
-                    return;
-                }
-                return;
-            default:
-                cwf cwfVar = (cwf) obj;
-                cwf.v.b("onCustomAction with action = %s", str);
-                switch (str.hashCode()) {
-                    case -1699820260:
-                        if (str.equals("com.google.android.gms.cast.framework.action.REWIND")) {
-                            long j = -cwfVar.e.c;
-                            vi9 vi9Var = cwfVar.n;
-                            if (vi9Var != null) {
-                                long min = Math.min(vi9Var.g(), Math.max(0L, vi9Var.a() + j));
-                                vi9 vi9Var2 = cwfVar.n;
-                                if (vi9Var2 != null) {
-                                    vi9Var2.q(new w27(min));
-                                    return;
-                                }
+                    @Override
+                    public final void run() {
+                        byte b = r3;
+                        iib iibVar2 = iibVar;
+                        final aq7 aq7Var = this.b;
+                        switch (b) {
+                            case 0:
+                                BitmapFactory.Options options = new BitmapFactory.Options();
+                                options.inJustDecodeBounds = true;
+                                BitmapFactory.decodeFile(iibVar2.O0.getPath(), options);
+                                iib.B(options, bm.M(94.0f));
+                                options.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                                options.inDither = true;
+                                options.inJustDecodeBounds = false;
+                                final Bitmap decodeFile = BitmapFactory.decodeFile(iibVar2.O0.getPath(), options);
+                                bm.f3(new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        Bitmap bitmap = decodeFile;
+                                        aq7 aq7Var2 = aq7Var;
+                                        switch (b2) {
+                                            case 0:
+                                                aq7Var2.b.f0(bitmap);
+                                                return;
+                                            default:
+                                                aq7Var2.b.f0(bitmap);
+                                                return;
+                                        }
+                                    }
+                                });
                                 return;
-                            }
-                            return;
-                        }
-                        break;
-                    case -668151673:
-                        if (str.equals("com.google.android.gms.cast.framework.action.STOP_CASTING")) {
-                            hja hjaVar = cwfVar.d;
-                            if (hjaVar != null) {
-                                hjaVar.b(true);
+                            default:
+                                BitmapFactory.Options options2 = new BitmapFactory.Options();
+                                options2.inJustDecodeBounds = true;
+                                BitmapFactory.decodeFile(iibVar2.L.getPath(), options2);
+                                iib.B(options2, bm.M(94.0f));
+                                options2.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                                options2.inDither = true;
+                                options2.inJustDecodeBounds = false;
+                                final Bitmap decodeFile2 = BitmapFactory.decodeFile(iibVar2.L.getPath(), options2);
+                                bm.f3(new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        Bitmap bitmap = decodeFile2;
+                                        aq7 aq7Var2 = aq7Var;
+                                        switch (b2) {
+                                            case 0:
+                                                aq7Var2.b.f0(bitmap);
+                                                return;
+                                            default:
+                                                aq7Var2.b.f0(bitmap);
+                                                return;
+                                        }
+                                    }
+                                });
                                 return;
-                            }
-                            return;
                         }
-                        break;
-                    case -124479363:
-                        if (str.equals("com.google.android.gms.cast.framework.action.DISCONNECT")) {
-                            hja hjaVar2 = cwfVar.d;
-                            if (hjaVar2 != null) {
-                                hjaVar2.b(false);
-                                return;
-                            }
-                            return;
-                        }
-                        break;
-                    case 1362116196:
-                        if (str.equals("com.google.android.gms.cast.framework.action.FORWARD")) {
-                            long j2 = cwfVar.e.c;
-                            vi9 vi9Var3 = cwfVar.n;
-                            if (vi9Var3 != null) {
-                                long min2 = Math.min(vi9Var3.g(), Math.max(0L, vi9Var3.a() + j2));
-                                vi9 vi9Var4 = cwfVar.n;
-                                if (vi9Var4 != null) {
-                                    vi9Var4.q(new w27(min2));
-                                    return;
-                                }
-                                return;
-                            }
-                            return;
-                        }
-                        break;
-                }
-                Intent intent = new Intent(str);
-                intent.setComponent(cwfVar.g);
-                cwfVar.a.sendBroadcast(intent);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean i(Intent intent) {
-        vi9 vi9Var;
-        switch (this.g) {
-            case 1:
-                cwf.v.b("onMediaButtonEvent", new Object[0]);
-                KeyEvent keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT");
-                if (keyEvent != null) {
-                    if ((keyEvent.getKeyCode() == 127 || keyEvent.getKeyCode() == 126) && (vi9Var = ((cwf) this.h).n) != null) {
-                        vi9Var.r();
-                        return true;
                     }
-                    return true;
+                });
+            }
+        } else if (iibVar.K) {
+            Bitmap bitmap = iibVar.M0;
+            if (bitmap == null) {
+                bitmap = null;
+            }
+            if (bitmap == null && (str = iibVar.N) != null && str.startsWith("vthumb://")) {
+                if (!TextUtils.equals(this.w, iibVar.N)) {
+                    String str2 = iibVar.N;
+                    this.w = str2;
+                    long parseLong = Long.parseLong(str2.substring(9));
+                    if (bitmap == null && Build.VERSION.SDK_INT >= 29) {
+                        try {
+                            if (iibVar.K) {
+                                withAppendedId = ContentUris.withAppendedId(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, parseLong);
+                            } else {
+                                withAppendedId = ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, parseLong);
+                            }
+                            bitmap = getContext().getContentResolver().loadThumbnail(withAppendedId, new Size(bm.M(94.0f), bm.M(112.0f)), null);
+                        } catch (Exception unused) {
+                        }
+                    }
+                } else {
+                    return;
                 }
-                return true;
-            default:
-                return super.i(intent);
+            }
+            this.b.f0(bitmap);
+        } else {
+            File file2 = iibVar.L;
+            if (file2 != null && !TextUtils.equals(this.w, file2.getPath())) {
+                this.w = iibVar.L.getPath();
+                Utilities.g.b(new Runnable(this) {
+                    public final aq7 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void run() {
+                        byte b = r3;
+                        iib iibVar2 = iibVar;
+                        final aq7 aq7Var = this.b;
+                        switch (b) {
+                            case 0:
+                                BitmapFactory.Options options = new BitmapFactory.Options();
+                                options.inJustDecodeBounds = true;
+                                BitmapFactory.decodeFile(iibVar2.O0.getPath(), options);
+                                iib.B(options, bm.M(94.0f));
+                                options.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                                options.inDither = true;
+                                options.inJustDecodeBounds = false;
+                                final Bitmap decodeFile = BitmapFactory.decodeFile(iibVar2.O0.getPath(), options);
+                                bm.f3(new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        Bitmap bitmap2 = decodeFile;
+                                        aq7 aq7Var2 = aq7Var;
+                                        switch (b2) {
+                                            case 0:
+                                                aq7Var2.b.f0(bitmap2);
+                                                return;
+                                            default:
+                                                aq7Var2.b.f0(bitmap2);
+                                                return;
+                                        }
+                                    }
+                                });
+                                return;
+                            default:
+                                BitmapFactory.Options options2 = new BitmapFactory.Options();
+                                options2.inJustDecodeBounds = true;
+                                BitmapFactory.decodeFile(iibVar2.L.getPath(), options2);
+                                iib.B(options2, bm.M(94.0f));
+                                options2.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                                options2.inDither = true;
+                                options2.inJustDecodeBounds = false;
+                                final Bitmap decodeFile2 = BitmapFactory.decodeFile(iibVar2.L.getPath(), options2);
+                                bm.f3(new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        Bitmap bitmap2 = decodeFile2;
+                                        aq7 aq7Var2 = aq7Var;
+                                        switch (b2) {
+                                            case 0:
+                                                aq7Var2.b.f0(bitmap2);
+                                                return;
+                                            default:
+                                                aq7Var2.b.f0(bitmap2);
+                                                return;
+                                        }
+                                    }
+                                });
+                                return;
+                        }
+                    }
+                });
+            }
+        }
+    }
+
+    public final void b(boolean z, boolean z2) {
+        if (this.f == z) {
+            return;
+        }
+        this.f = z;
+        if (!z2) {
+            this.F.a(z);
+        }
+        invalidate();
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.i0(bm.M(2.0f), bm.M(4.0f), bm.M(94.0f), bm.M(112.0f));
+        imageReceiver.h(canvas, null);
+        Paint paint = this.c;
+        paint.setStrokeWidth(bm.M(1.5f));
+        float d = this.F.d(this.f);
+        if (d > 0.0f) {
+            RectF rectF = bm.P;
+            rectF.set(bm.M(2.0f), bm.M(4.0f), bm.M(96.0f), bm.M(116.0f));
+            paint.setAlpha((int) (d * 255.0f));
+            canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), paint);
+        }
+        this.x = (getWidth() - bm.M(17.163f)) - bm.M(3.0f);
+        this.y = bm.M(3.0f) + bm.M(17.833f);
+        this.E = bm.M(12.833f);
+        float d2 = this.G.d(this.h);
+        float a = this.r.a(0.075f);
+        canvas.save();
+        canvas.scale(a, a, this.x, this.y);
+        int i = (d2 > 0.0f ? 1 : (d2 == 0.0f ? 0 : -1));
+        if (i > 0) {
+            Paint paint2 = this.d;
+            paint2.setAlpha((int) (d2 * 255.0f));
+            canvas.drawCircle(this.x, this.y, this.E, paint2);
+        }
+        paint.setAlpha(255);
+        canvas.drawCircle(this.x, this.y, this.E - bm.M(1.0f), paint);
+        if (i > 0) {
+            float f = this.x;
+            float f2 = this.E;
+            float f3 = this.y;
+            io ioVar = this.e;
+            ioVar.o(f - f2, f3, f + f2, f3);
+            ioVar.C = (int) (d2 * 255.0f);
+            ioVar.draw(canvas);
+        }
+        canvas.restore();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b.I();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.b.K();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(98.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(120.0f), 1073741824));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        View.OnClickListener onClickListener;
+        if (motionEvent.getX() >= this.x - bm.M(14.0f) && motionEvent.getX() <= this.x + bm.M(14.0f) && motionEvent.getY() >= this.y - bm.M(14.0f) && motionEvent.getY() <= this.y + bm.M(14.0f)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int action = motionEvent.getAction();
+        e61 e61Var = this.r;
+        if (action == 0) {
+            e61Var.c(z);
+        } else if (motionEvent.getAction() == 1) {
+            if (e61Var.i && z && (onClickListener = this.n) != null) {
+                onClickListener.onClick(this);
+            }
+            e61Var.c(false);
+        } else if (motionEvent.getAction() == 3) {
+            e61Var.c(false);
+        }
+        if (e61Var.i || super.onTouchEvent(motionEvent)) {
+            return true;
+        }
+        return false;
+    }
+
+    public void setOnCheckboxClick(View.OnClickListener onClickListener) {
+        this.n = onClickListener;
+    }
+
+    public void setPosition(int i) {
+        String num;
+        if (i < 0) {
+            num = "";
+        } else {
+            num = Integer.toString(i + 1);
+        }
+        this.e.t(num, true, true);
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.d.setColor(gyb.u0(gyb.xi, this.a));
+            invalidate();
+        } catch (Exception e) {
+            cg4.g(e, true);
         }
     }
 
     @Override
-    public final void k() {
-        switch (this.g) {
-            case 0:
-                MediaController.y().P(MediaController.y().v0, true);
-                return;
-            default:
-                cwf.v.b("onPause", new Object[0]);
-                vi9 vi9Var = ((cwf) this.h).n;
-                if (vi9Var != null) {
-                    vi9Var.r();
-                    return;
-                }
-                return;
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.e && !super.verifyDrawable(drawable)) {
+            return false;
         }
+        return true;
     }
 
     @Override
-    public final void n() {
-        switch (this.g) {
-            case 0:
-                MediaController.y().Q(MediaController.y().v0);
-                return;
-            default:
-                cwf.v.b("onPlay", new Object[0]);
-                vi9 vi9Var = ((cwf) this.h).n;
-                if (vi9Var != null) {
-                    vi9Var.r();
-                    return;
-                }
-                return;
-        }
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

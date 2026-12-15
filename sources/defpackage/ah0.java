@@ -7,17 +7,17 @@ public abstract class ah0 implements ca3 {
     private ia3 dataSpec;
     private final boolean isNetwork;
     private int listenerCount;
-    private final ArrayList<ddc> listeners = new ArrayList<>(1);
+    private final ArrayList<fdc> listeners = new ArrayList<>(1);
 
     public ah0(boolean z) {
         this.isNetwork = z;
     }
 
     @Override
-    public final void addTransferListener(ddc ddcVar) {
-        ddcVar.getClass();
-        if (!this.listeners.contains(ddcVar)) {
-            this.listeners.add(ddcVar);
+    public final void addTransferListener(fdc fdcVar) {
+        fdcVar.getClass();
+        if (!this.listeners.contains(fdcVar)) {
+            this.listeners.add(fdcVar);
             this.listenerCount++;
         }
     }
@@ -33,7 +33,7 @@ public abstract class ah0 implements ca3 {
 
     public final void transferEnded() {
         ia3 ia3Var = this.dataSpec;
-        String str = pmc.a;
+        String str = smc.a;
         for (int i = 0; i < this.listenerCount; i++) {
             ((gd3) this.listeners.get(i)).g(ia3Var, this.isNetwork);
         }

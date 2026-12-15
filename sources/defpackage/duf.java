@@ -1,46 +1,30 @@
 package defpackage;
-public final class duf extends bvf {
-    public final transient int h;
-    public final transient int n;
-    public final bvf r;
 
-    public duf(bvf bvfVar, int i, int i2) {
-        super((byte) 3);
-        this.r = bvfVar;
-        this.h = i;
-        this.n = i2;
+import android.content.Context;
+import java.lang.ref.WeakReference;
+import org.telegram.ui.LaunchActivity;
+public final class duf {
+    public static WeakReference b;
+    public final qe4 a;
+
+    public duf(Context context) {
+        this.a = new f65(context, y8e.a, xo.g, new ytf((byte) 19));
     }
 
-    @Override
-    public final Object get(int i) {
-        ljf.a(i, this.n);
-        return this.r.get(i + this.h);
-    }
-
-    @Override
-    public final int i() {
-        return this.r.j() + this.h + this.n;
-    }
-
-    @Override
-    public final int j() {
-        return this.r.j() + this.h;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override
-    public final bvf subList(int i, int i2) {
-        ljf.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public static synchronized duf a(LaunchActivity launchActivity) {
+        duf dufVar;
+        synchronized (duf.class) {
+            WeakReference weakReference = b;
+            if (weakReference == null) {
+                dufVar = null;
+            } else {
+                dufVar = (duf) weakReference.get();
+            }
+            if (dufVar == null) {
+                dufVar = new duf(launchActivity.getApplicationContext());
+                b = new WeakReference(dufVar);
+            }
+        }
+        return dufVar;
     }
 }

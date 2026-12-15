@@ -8,8 +8,8 @@ public final class st1 extends UndoView {
     public final byte k0 = 0;
     public final Object l0;
 
-    public st1(gw1 gw1Var, Activity activity, gw1 gw1Var2, ayb aybVar) {
-        super(activity, gw1Var2, true, aybVar);
+    public st1(gw1 gw1Var, Activity activity, gw1 gw1Var2, cyb cybVar) {
+        super(activity, gw1Var2, true, cybVar);
         this.l0 = gw1Var;
     }
 
@@ -29,7 +29,7 @@ public final class st1 extends UndoView {
         switch (this.k0) {
             case 1:
                 super.invalidate();
-                ((rd5) this.l0).invalidate();
+                ((td5) this.l0).invalidate();
                 return;
             default:
                 super.invalidate();
@@ -58,8 +58,8 @@ public final class st1 extends UndoView {
         }
     }
 
-    public st1(rd5 rd5Var, LaunchActivity launchActivity) {
+    public st1(td5 td5Var, LaunchActivity launchActivity) {
         super(launchActivity);
-        this.l0 = rd5Var;
+        this.l0 = td5Var;
     }
 }

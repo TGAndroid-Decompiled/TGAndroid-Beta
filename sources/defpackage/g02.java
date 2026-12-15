@@ -9,7 +9,7 @@ import android.view.View;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
 public final class g02 extends View {
-    public eb9 E;
+    public gb9 E;
     public final float[] F;
     public boolean G;
     public long H;
@@ -19,7 +19,7 @@ public final class g02 extends View {
     public float a;
     public boolean b;
     public boolean c;
-    public final eb9 d;
+    public final gb9 d;
     public boolean e;
     public boolean f;
     public long h;
@@ -37,9 +37,9 @@ public final class g02 extends View {
         this.F = new float[3];
         this.H = -1L;
         this.I = new Paint(1);
-        eb9 eb9Var = new eb9(2131623975, bm.M(28.0f), bm.M(28.0f), false, null);
-        this.d = eb9Var;
-        eb9Var.p0 = true;
+        gb9 gb9Var = new gb9(2131623975, bm.M(28.0f), bm.M(28.0f), false, null);
+        this.d = gb9Var;
+        gb9Var.p0 = true;
         f();
     }
 
@@ -50,16 +50,16 @@ public final class g02 extends View {
     public final void b() {
         this.c = true;
         this.J = SystemClock.uptimeMillis();
-        eb9 eb9Var = this.d;
-        eb9Var.P(true, 0.0f);
+        gb9 gb9Var = this.d;
+        gb9Var.P(true, 0.0f);
         if (this.b) {
-            eb9Var.start();
+            gb9Var.start();
         }
     }
 
     public final void c() {
         ChatActivityEnterView chatActivityEnterView = this.K;
-        chatActivityEnterView.l4.setColor(chatActivityEnterView.I0(eyb.Uf));
+        chatActivityEnterView.l4.setColor(chatActivityEnterView.I0(gyb.Uf));
         this.a = 1.0f;
         System.currentTimeMillis();
         this.H = -1L;
@@ -86,48 +86,48 @@ public final class g02 extends View {
 
     public final float e() {
         float i = (1.0f - Utilities.i(this.x / 0.8f, 1.0f, 0.0f)) * this.w;
-        return l4c.z(i, 2.0f, 3.0f, 12.0f * i * i);
+        return n4c.z(i, 2.0f, 3.0f, 12.0f * i * i);
     }
 
     public final void f() {
-        int i = eyb.Uf;
+        int i = gyb.Uf;
         int i2 = ChatActivityEnterView.U7;
         ChatActivityEnterView chatActivityEnterView = this.K;
         int I0 = chatActivityEnterView.I0(i);
-        int I02 = chatActivityEnterView.I0(eyb.De);
-        int I03 = chatActivityEnterView.I0(eyb.Pf);
+        int I02 = chatActivityEnterView.I0(gyb.De);
+        int I03 = chatActivityEnterView.I0(gyb.Pf);
         chatActivityEnterView.l4.setColor(I0);
-        eb9 eb9Var = this.d;
-        eb9Var.a0 = true;
-        eb9Var.M(I03, "Cup Red");
-        eb9Var.M(I03, "Box Red");
-        eb9Var.M(I03, "Cup Grey");
-        eb9Var.M(I03, "Box Grey");
-        eb9Var.M(I03, "Box_Grey 2");
-        eb9Var.M(I03, "Line 1");
-        eb9Var.M(I03, "Line 2");
-        eb9Var.M(I03, "Line 3");
-        eb9Var.M(I02, "Line 1 Dup");
-        eb9Var.M(I02, "Line 2 Dup");
-        eb9Var.M(I02, "Line 3 Dup");
-        eb9Var.j();
+        gb9 gb9Var = this.d;
+        gb9Var.a0 = true;
+        gb9Var.M(I03, "Cup Red");
+        gb9Var.M(I03, "Box Red");
+        gb9Var.M(I03, "Cup Grey");
+        gb9Var.M(I03, "Box Grey");
+        gb9Var.M(I03, "Box_Grey 2");
+        gb9Var.M(I03, "Line 1");
+        gb9Var.M(I03, "Line 2");
+        gb9Var.M(I03, "Line 3");
+        gb9Var.M(I02, "Line 1 Dup");
+        gb9Var.M(I02, "Line 2 Dup");
+        gb9Var.M(I02, "Line 3 Dup");
+        gb9Var.j();
         ColorMatrix colorMatrix = new ColorMatrix();
         colorMatrix.setSaturation(0.0f);
-        eb9Var.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+        gb9Var.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
     }
 
-    public final eb9 g() {
+    public final gb9 g() {
         if (this.E == null) {
-            eb9 eb9Var = new eb9(2131623977, bm.M(28.0f), bm.M(28.0f), false, null);
-            this.E = eb9Var;
-            eb9Var.F(true);
+            gb9 gb9Var = new gb9(2131623977, bm.M(28.0f), bm.M(28.0f), false, null);
+            this.E = gb9Var;
+            gb9Var.F(true);
             this.E.p0 = false;
-            int i = eyb.Pf;
+            int i = gyb.Pf;
             int i2 = ChatActivityEnterView.U7;
             int I0 = this.K.I0(i);
-            eb9 eb9Var2 = this.E;
-            eb9Var2.a0 = true;
-            eb9Var2.M(I0, "Cup Grey");
+            gb9 gb9Var2 = this.E;
+            gb9Var2.a0 = true;
+            gb9Var2.M(I0, "Cup Grey");
             this.E.M(I0, "Box_Grey 2");
             this.E.M(I0, "Box Grey");
             this.E.j();
@@ -142,20 +142,20 @@ public final class g02 extends View {
         super.onAttachedToWindow();
         this.b = true;
         boolean z = this.c;
-        eb9 eb9Var = this.d;
+        gb9 gb9Var = this.d;
         if (z) {
-            eb9Var.start();
+            gb9Var.start();
         }
-        eb9Var.N(this);
+        gb9Var.N(this);
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         this.b = false;
-        eb9 eb9Var = this.d;
-        eb9Var.stop();
-        eb9Var.N(null);
+        gb9 gb9Var = this.d;
+        gb9Var.stop();
+        gb9Var.N(null);
     }
 
     @Override

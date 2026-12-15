@@ -7,16 +7,16 @@ public final class pn4 {
     public Serializable c;
     public Object d;
 
-    public final void a(f46 f46Var, boolean z) {
-        xb5 xb5Var = (xb5) this.d;
-        if (((f46) this.c) != f46Var) {
-            bm.r(xb5Var);
-            this.c = f46Var;
+    public final void a(h46 h46Var, boolean z) {
+        ra5 ra5Var = (ra5) this.d;
+        if (((h46) this.c) != h46Var) {
+            bm.r(ra5Var);
+            this.c = h46Var;
             if (z) {
-                ((s3d) this.b).a(f46Var);
+                ((u3d) this.b).a(h46Var);
             }
-            if (f46Var == f46.b || f46Var == f46.c) {
-                bm.g3(xb5Var, this.a);
+            if (h46Var == h46.b || h46Var == h46.c) {
+                bm.g3(ra5Var, this.a);
             }
         }
     }

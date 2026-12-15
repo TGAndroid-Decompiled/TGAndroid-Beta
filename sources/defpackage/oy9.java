@@ -1,199 +1,172 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PointF;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
-public final class oy9 extends h74 {
-    public float A0;
-    private final Path B0;
-    public boolean C0;
-    public boolean D0;
-    public final gn E0;
-    public final int s0;
-    public boolean t0;
-    public final gn u0;
-    public final iwa v0;
-    public final TextureView w0;
-    public final Bitmap x0;
-    public final Rect y0;
-    public final Rect z0;
+import android.graphics.SurfaceTexture;
+import android.opengl.EGL14;
+import android.opengl.EGLConfig;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+import android.opengl.GLES20;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.FloatBuffer;
+public final class oy9 {
+    public static final float[] n = {-1.0f, -1.0f, 0.0f, 0.0f, 1.0f, -1.0f, 1.0f, 0.0f, -1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f};
+    public final short a;
+    public final FloatBuffer d;
+    public final HandlerThread e;
+    public int i;
+    public int j;
+    public SurfaceTexture k;
+    public Surface l;
+    public boolean m;
+    public final Object b = new Object();
+    public final float[] c = new float[16];
+    public EGLDisplay f = EGL14.EGL_NO_DISPLAY;
+    public EGLContext g = EGL14.EGL_NO_CONTEXT;
+    public EGLSurface h = EGL14.EGL_NO_SURFACE;
 
-    public oy9(Context context, PointF pointF, iwa iwaVar, String str) {
-        super(context, pointF);
-        this.s0 = -1;
-        this.t0 = false;
-        Rect rect = new Rect();
-        this.y0 = rect;
-        this.z0 = new Rect();
-        this.A0 = 1.0f;
-        this.B0 = new Path();
-        this.C0 = true;
-        this.D0 = true;
-        f73 f73Var = f73.h;
-        this.E0 = new gn(this, 0L, 350L, f73Var);
-        new Paint(1).setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        setRotation(0.0f);
-        setScale(1.0f);
-        this.v0 = iwaVar;
-        Bitmap decodeFile = BitmapFactory.decodeFile(str);
-        this.x0 = decodeFile;
-        if (decodeFile != null) {
-            this.A0 = decodeFile.getWidth() / decodeFile.getHeight();
-            rect.set(0, 0, decodeFile.getWidth(), decodeFile.getHeight());
+    public oy9(Surface surface, int i) {
+        this.a = i;
+        FloatBuffer asFloatBuffer = ByteBuffer.allocateDirect(64).order(ByteOrder.nativeOrder()).asFloatBuffer();
+        this.d = asFloatBuffer;
+        asFloatBuffer.put(n).position(0);
+        HandlerThread handlerThread = new HandlerThread("RoundVideoTranscoderFrames");
+        this.e = handlerThread;
+        handlerThread.start();
+        try {
+            c(surface);
+            this.i = b();
+            int[] iArr = new int[1];
+            GLES20.glGenTextures(1, iArr, 0);
+            int i2 = iArr[0];
+            this.j = i2;
+            GLES20.glBindTexture(36197, i2);
+            GLES20.glTexParameteri(36197, 10241, 9729);
+            GLES20.glTexParameteri(36197, 10240, 9729);
+            GLES20.glTexParameteri(36197, 10242, 33071);
+            GLES20.glTexParameteri(36197, 10243, 33071);
+            SurfaceTexture surfaceTexture = new SurfaceTexture(this.j);
+            this.k = surfaceTexture;
+            surfaceTexture.setOnFrameAvailableListener(new dc1(this, (byte) 2), new Handler(handlerThread.getLooper()));
+            this.l = new Surface(this.k);
+        } catch (RuntimeException e) {
+            d();
+            throw e;
         }
-        TextureView textureView = new TextureView(context);
-        this.w0 = textureView;
-        addView(textureView, j3f.c(-1.0f, -1));
-        this.u0 = new gn(this, 0L, 500L, f73Var);
-        k();
-        setWillNotDraw(false);
     }
 
-    @Override
-    public final g74 a() {
-        return new uc9(this, getContext());
+    public static int a(int i, String str) {
+        int glCreateShader = GLES20.glCreateShader(i);
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        int[] iArr = new int[1];
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] != 0) {
+            return glCreateShader;
+        }
+        String glGetShaderInfoLog = GLES20.glGetShaderInfoLog(glCreateShader);
+        GLES20.glDeleteShader(glCreateShader);
+        vrb.b(o40.j("Unable to compile shader: ", glGetShaderInfoLog));
+        return 0;
     }
 
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        Rect rect;
-        Bitmap bitmap;
-        boolean drawChild;
-        if (!this.C0) {
-            return false;
+    public static int b() {
+        int a = a(35633, "uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * aTextureCoord).xy;\n}\n");
+        int a2 = a(35632, "#extension GL_OES_EGL_image_external : require\nprecision mediump float;\nvarying vec2 vTextureCoord;\nuniform samplerExternalOES sTexture;\nvoid main() {\n    gl_FragColor = texture2D(sTexture, vTextureCoord);\n}\n");
+        int glCreateProgram = GLES20.glCreateProgram();
+        GLES20.glAttachShader(glCreateProgram, a);
+        GLES20.glAttachShader(glCreateProgram, a2);
+        GLES20.glLinkProgram(glCreateProgram);
+        GLES20.glDeleteShader(a);
+        GLES20.glDeleteShader(a2);
+        int[] iArr = new int[1];
+        GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
+        if (iArr[0] != 0) {
+            return glCreateProgram;
         }
-        if (view == this.w0) {
-            canvas.save();
-            float d = this.u0.d(this.t0);
-            canvas.scale(1.0f - (d * 2.0f), 1.0f, getMeasuredWidth() / 2.0f, 0.0f);
-            canvas.skew(0.0f, jo4.y(1.0f, d, 4.0f * d, 0.25f));
-            float d2 = this.E0.d(this.D0);
-            float width = (view.getWidth() / 2.0f) + view.getX();
-            float height = (view.getHeight() / 2.0f) + view.getY();
-            float min = Math.min(view.getWidth() / 2.0f, view.getHeight() / 2.0f);
-            int i = (d2 > 1.0f ? 1 : (d2 == 1.0f ? 0 : -1));
-            Rect rect2 = this.y0;
-            Rect rect3 = this.z0;
-            Bitmap bitmap2 = this.x0;
-            if (i < 0) {
-                bitmap = bitmap2;
-                rect = rect3;
-                canvas.saveLayerAlpha(view.getX(), view.getY(), view.getX() + view.getWidth(), view.getY() + view.getHeight(), 128, 31);
-                this.B0.rewind();
-                this.B0.addCircle(width, height, min, Path.Direction.CW);
-                canvas.clipPath(this.B0);
-                if (bitmap != null) {
-                    rect.set(0, 0, view.getWidth(), view.getHeight());
-                    canvas.drawBitmap(bitmap, rect2, rect, (Paint) null);
+        String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
+        GLES20.glDeleteProgram(glCreateProgram);
+        vrb.b(o40.j("Unable to link program: ", glGetProgramInfoLog));
+        return 0;
+    }
+
+    public final void c(Surface surface) {
+        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
+        this.f = eglGetDisplay;
+        int[] iArr = new int[2];
+        if (eglGetDisplay != EGL14.EGL_NO_DISPLAY && EGL14.eglInitialize(eglGetDisplay, iArr, 0, iArr, 1)) {
+            EGLConfig[] eGLConfigArr = new EGLConfig[1];
+            int[] iArr2 = new int[1];
+            if (EGL14.eglChooseConfig(this.f, new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12352, 4, 12610, 1, 12344}, 0, eGLConfigArr, 0, 1, iArr2, 0) && iArr2[0] != 0) {
+                EGLContext eglCreateContext = EGL14.eglCreateContext(this.f, eGLConfigArr[0], EGL14.EGL_NO_CONTEXT, new int[]{12440, 2, 12344}, 0);
+                this.g = eglCreateContext;
+                if (eglCreateContext != EGL14.EGL_NO_CONTEXT) {
+                    EGLSurface eglCreateWindowSurface = EGL14.eglCreateWindowSurface(this.f, eGLConfigArr[0], surface, new int[]{12344}, 0);
+                    this.h = eglCreateWindowSurface;
+                    if (eglCreateWindowSurface != EGL14.EGL_NO_SURFACE) {
+                        if (EGL14.eglMakeCurrent(this.f, eglCreateWindowSurface, eglCreateWindowSurface, this.g)) {
+                            return;
+                        }
+                        vrb.b("Unable to make EGL context current");
+                        return;
+                    }
+                    vrb.b("Unable to create EGL surface");
+                    return;
                 }
-                super.drawChild(canvas, view, j);
-                canvas.restore();
-            } else {
-                rect = rect3;
-                bitmap = bitmap2;
+                vrb.b("Unable to create EGL context");
+                return;
             }
-            canvas.save();
-            this.B0.rewind();
-            this.B0.addCircle(width, height, min * d2, Path.Direction.CW);
-            canvas.clipPath(this.B0);
-            if (bitmap != null) {
-                rect.set(0, 0, view.getWidth(), view.getHeight());
-                canvas.drawBitmap(bitmap, rect2, rect, (Paint) null);
+            vrb.b("Unable to choose EGL config");
+            return;
+        }
+        vrb.b("Unable to initialize EGL");
+    }
+
+    public final void d() {
+        EGLDisplay eGLDisplay = this.f;
+        if (eGLDisplay != EGL14.EGL_NO_DISPLAY) {
+            EGLSurface eGLSurface = this.h;
+            EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.g);
+            int i = this.i;
+            if (i != 0) {
+                GLES20.glDeleteProgram(i);
             }
-            if ((getParent() instanceof a74) && ((a74) getParent()).a) {
-                drawChild = true;
-            } else {
-                drawChild = super.drawChild(canvas, view, j);
+            int i2 = this.j;
+            if (i2 != 0) {
+                GLES20.glDeleteTextures(1, new int[]{i2}, 0);
             }
-            canvas.restore();
-            canvas.restore();
-            return drawChild;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    public int getAnchor() {
-        return this.s0;
-    }
-
-    public iwa getBaseSize() {
-        return this.v0;
-    }
-
-    @Override
-    public bf9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new Object();
-        }
-        float scaleX = viewGroup.getScaleX();
-        float scale = getScale();
-        float M = (bm.M(64.0f) / scaleX) + (scale * getMeasuredWidth());
-        float scale2 = getScale();
-        float M2 = (bm.M(64.0f) / scaleX) + (scale2 * getMeasuredHeight());
-        float e = qs9.e(M, 2.0f, getPositionX(), scaleX);
-        return new bf9(e, qs9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
-    }
-
-    @Override
-    public final void k() {
-        iwa iwaVar = this.v0;
-        setX(getPositionX() - (iwaVar.a / 2.0f));
-        setY(getPositionY() - (iwaVar.b / 2.0f));
-        m();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        TextureView textureView = this.w0;
-        if (textureView != null) {
-            int measuredHeight = ((i4 - i2) - textureView.getMeasuredHeight()) / 2;
-            int measuredWidth = ((i3 - i) - textureView.getMeasuredWidth()) / 2;
-            textureView.layout(measuredWidth, measuredHeight, textureView.getMeasuredWidth() + measuredWidth, textureView.getMeasuredHeight() + measuredHeight);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int i4;
-        iwa iwaVar = this.v0;
-        int i5 = (int) iwaVar.a;
-        int i6 = (int) iwaVar.b;
-        TextureView textureView = this.w0;
-        if (textureView != null) {
-            float f = this.A0;
-            if (f >= 1.0f) {
-                i3 = (int) (f * i6);
-            } else {
-                i3 = i5;
+            EGLDisplay eGLDisplay2 = this.f;
+            EGLSurface eGLSurface2 = EGL14.EGL_NO_SURFACE;
+            EGL14.eglMakeCurrent(eGLDisplay2, eGLSurface2, eGLSurface2, EGL14.EGL_NO_CONTEXT);
+            EGLSurface eGLSurface3 = this.h;
+            if (eGLSurface3 != EGL14.EGL_NO_SURFACE) {
+                EGL14.eglDestroySurface(this.f, eGLSurface3);
             }
-            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(i3, 1073741824);
-            float f2 = this.A0;
-            if (f2 >= 1.0f) {
-                i4 = i6;
-            } else {
-                i4 = (int) (i5 / f2);
+            EGLContext eGLContext = this.g;
+            if (eGLContext != EGL14.EGL_NO_CONTEXT) {
+                EGL14.eglDestroyContext(this.f, eGLContext);
             }
-            textureView.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(i4, 1073741824));
+            EGL14.eglReleaseThread();
         }
-        setMeasuredDimension(i5, i6);
-    }
-
-    public void setDraw(boolean z) {
-        if (this.C0 != z) {
-            this.C0 = z;
-            invalidate();
+        this.f = EGL14.EGL_NO_DISPLAY;
+        this.g = EGL14.EGL_NO_CONTEXT;
+        this.h = EGL14.EGL_NO_SURFACE;
+        this.i = 0;
+        this.j = 0;
+        Surface surface = this.l;
+        if (surface != null) {
+            surface.release();
+            this.l = null;
         }
+        SurfaceTexture surfaceTexture = this.k;
+        if (surfaceTexture != null) {
+            surfaceTexture.release();
+            this.k = null;
+        }
+        this.e.quitSafely();
     }
 }

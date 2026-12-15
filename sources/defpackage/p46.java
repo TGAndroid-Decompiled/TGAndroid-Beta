@@ -1,25 +1,24 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-public final class p46 implements ValueAnimator.AnimatorUpdateListener {
+public final class p46 implements fw2 {
     public final byte a;
-    public final k56 b;
+    public final bl8 b;
 
-    public p46(k56 k56Var, byte b) {
+    public p46(bl8 bl8Var, byte b) {
         this.a = b;
-        this.b = k56Var;
+        this.b = bl8Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void accept(Object obj) {
         byte b = this.a;
-        k56 k56Var = this.b;
+        bl8 bl8Var = this.b;
+        Integer num = (Integer) obj;
         switch (b) {
             case 0:
-                k56Var.K1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                bl8Var.g0(num);
                 return;
             default:
-                k56Var.K1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                bl8Var.f0(num);
                 return;
         }
     }

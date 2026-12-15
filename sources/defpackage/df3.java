@@ -1,5 +1,5 @@
 package defpackage;
-public final class df3 implements rpb {
+public final class df3 implements tpb {
     public final byte a;
     public final Object b;
 
@@ -15,9 +15,9 @@ public final class df3 implements rpb {
         switch (b) {
             case 0:
                 try {
-                    return (z57) ((Class) obj).getConstructor(null).newInstance(null);
+                    return (b67) ((Class) obj).getConstructor(null).newInstance(null);
                 } catch (Exception e) {
-                    kja.l(e);
+                    mja.l(e);
                     return null;
                 }
             case 1:
@@ -27,7 +27,7 @@ public final class df3 implements rpb {
             case 3:
                 return (kf3) obj;
             default:
-                return (m0a) obj;
+                return (o0a) obj;
         }
     }
 }

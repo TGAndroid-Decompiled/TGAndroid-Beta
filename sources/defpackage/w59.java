@@ -1,240 +1,76 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.io.OutputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.charset.Charset;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
-public final class w59 implements hz7 {
-    public static final Charset e = Charset.forName("UTF-8");
-    public static final se4 f = new se4("key", o40.o(o40.n(t59.class, new ty(1))));
-    public static final se4 g = new se4("value", o40.o(o40.n(t59.class, new ty(2))));
-    public static final f36 h = new f36((byte) 1);
-    public OutputStream a;
-    public final HashMap b;
-    public final HashMap c;
-    public final y59 d = new y59(this, (byte) 0);
+import j$.util.concurrent.ConcurrentHashMap;
+public final class w59 {
+    public static final w59 c = new w59();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final ekd a = new ekd((byte) 1);
 
-    public w59(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
-        this.a = byteArrayOutputStream;
-        this.b = hashMap;
-        this.c = hashMap2;
-    }
-
-    public static int k(se4 se4Var) {
-        t59 t59Var = (t59) se4Var.b(t59.class);
-        if (t59Var != null) {
-            return t59Var.tag();
-        }
-        throw new RuntimeException("Field has no @Protobuf config");
-    }
-
-    @Override
-    public final hz7 a(se4 se4Var, Object obj) {
-        i(se4Var, obj, true);
-        return this;
-    }
-
-    public final void b(se4 se4Var, double d, boolean z) {
-        if (z && d == 0.0d) {
-            return;
-        }
-        l((k(se4Var) << 3) | 1);
-        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
-    }
-
-    public final void c(se4 se4Var, int i, boolean z) {
-        if (!z || i != 0) {
-            t59 t59Var = (t59) se4Var.b(t59.class);
-            if (t59Var != null) {
-                int ordinal = t59Var.intEncoding().ordinal();
-                if (ordinal != 0) {
-                    if (ordinal != 1) {
-                        if (ordinal != 2) {
-                            return;
-                        }
-                        l((t59Var.tag() << 3) | 5);
-                        this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
-                        return;
-                    }
-                    l(t59Var.tag() << 3);
-                    l((i << 1) ^ (i >> 31));
-                    return;
-                }
-                l(t59Var.tag() << 3);
-                l(i);
-                return;
+    public final f3a a(Class cls) {
+        boolean z;
+        va4 va4Var;
+        f3a w;
+        Class cls2;
+        by5.a(cls, "messageType");
+        ConcurrentHashMap concurrentHashMap = this.b;
+        f3a f3aVar = (f3a) concurrentHashMap.get(cls);
+        if (f3aVar == null) {
+            Class cls3 = i3a.a;
+            va4 va4Var2 = null;
+            if (!cz4.class.isAssignableFrom(cls) && (cls2 = i3a.a) != null && !cls2.isAssignableFrom(cls)) {
+                ji6.j("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+                return null;
             }
-            throw new RuntimeException("Field has no @Protobuf config");
-        }
-    }
-
-    @Override
-    public final hz7 d(se4 se4Var, boolean z) {
-        c(se4Var, z ? 1 : 0, true);
-        return this;
-    }
-
-    @Override
-    public final hz7 e(se4 se4Var, int i) {
-        c(se4Var, i, true);
-        return this;
-    }
-
-    @Override
-    public final hz7 f(se4 se4Var, double d) {
-        b(se4Var, d, true);
-        return this;
-    }
-
-    @Override
-    public final hz7 g(se4 se4Var, long j) {
-        h(se4Var, j, true);
-        return this;
-    }
-
-    public final void h(se4 se4Var, long j, boolean z) {
-        if (!z || j != 0) {
-            t59 t59Var = (t59) se4Var.b(t59.class);
-            if (t59Var != null) {
-                int ordinal = t59Var.intEncoding().ordinal();
-                if (ordinal != 0) {
-                    if (ordinal != 1) {
-                        if (ordinal != 2) {
-                            return;
-                        }
-                        l((t59Var.tag() << 3) | 1);
-                        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
-                        return;
-                    }
-                    l(t59Var.tag() << 3);
-                    m((j << 1) ^ (j >> 63));
-                    return;
-                }
-                l(t59Var.tag() << 3);
-                m(j);
-                return;
-            }
-            throw new RuntimeException("Field has no @Protobuf config");
-        }
-    }
-
-    public final void i(se4 se4Var, Object obj, boolean z) {
-        if (obj != null) {
-            if (obj instanceof CharSequence) {
-                CharSequence charSequence = (CharSequence) obj;
-                if (!z || charSequence.length() != 0) {
-                    l((k(se4Var) << 3) | 2);
-                    byte[] bytes = charSequence.toString().getBytes(e);
-                    l(bytes.length);
-                    this.a.write(bytes);
-                }
-            } else if (obj instanceof Collection) {
-                for (Object obj2 : (Collection) obj) {
-                    i(se4Var, obj2, false);
-                }
-            } else if (obj instanceof Map) {
-                for (Map.Entry entry : ((Map) obj).entrySet()) {
-                    j(h, se4Var, entry, false);
-                }
-            } else if (obj instanceof Double) {
-                b(se4Var, ((Double) obj).doubleValue(), z);
-            } else if (obj instanceof Float) {
-                float floatValue = ((Float) obj).floatValue();
-                if (!z || floatValue != 0.0f) {
-                    l((k(se4Var) << 3) | 5);
-                    this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
-                }
-            } else if (obj instanceof Number) {
-                h(se4Var, ((Number) obj).longValue(), z);
-            } else if (obj instanceof Boolean) {
-                c(se4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
-            } else if (obj instanceof byte[]) {
-                byte[] bArr = (byte[]) obj;
-                if (z && bArr.length == 0) {
-                    return;
-                }
-                l((k(se4Var) << 3) | 2);
-                l(bArr.length);
-                this.a.write(bArr);
+            ac9 a = ((zq6) this.a.a).a(cls);
+            if ((a.d & 2) == 2) {
+                z = true;
             } else {
-                gz7 gz7Var = (gz7) this.b.get(obj.getClass());
-                if (gz7Var != null) {
-                    j(gz7Var, se4Var, obj, z);
-                    return;
-                }
-                inc incVar = (inc) this.c.get(obj.getClass());
-                if (incVar != null) {
-                    y59 y59Var = this.d;
-                    y59Var.b = false;
-                    y59Var.d = se4Var;
-                    y59Var.c = z;
-                    incVar.a(obj, y59Var);
-                } else if (obj instanceof r59) {
-                    c(se4Var, ((r59) obj).a(), true);
-                } else if (obj instanceof Enum) {
-                    c(se4Var, ((Enum) obj).ordinal(), true);
+                z = false;
+            }
+            if (z) {
+                if (cz4.class.isAssignableFrom(cls)) {
+                    w = new fd7(i3a.c, wa4.a, a.a);
                 } else {
-                    j(isd.a, se4Var, obj, z);
+                    dkc dkcVar = i3a.b;
+                    va4 va4Var3 = wa4.b;
+                    if (va4Var3 != null) {
+                        w = new fd7(dkcVar, va4Var3, a.a);
+                    } else {
+                        vrb.b("Protobuf runtime is not correctly loaded.");
+                        return null;
+                    }
                 }
-            }
-        }
-    }
-
-    public final void j(gz7 gz7Var, se4 se4Var, Object obj, boolean z) {
-        h96 h96Var = new h96((byte) 0);
-        h96Var.b = 0L;
-        try {
-            OutputStream outputStream = this.a;
-            this.a = h96Var;
-            gz7Var.a(obj, this);
-            this.a = outputStream;
-            long j = h96Var.b;
-            h96Var.close();
-            if (z && j == 0) {
-                return;
-            }
-            l((k(se4Var) << 3) | 2);
-            m(j);
-            gz7Var.a(obj, this);
-        } catch (Throwable th) {
-            try {
-                h96Var.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-            }
-            throw th;
-        }
-    }
-
-    public final void l(int i) {
-        while (true) {
-            int i2 = ((i & (-128)) > 0L ? 1 : ((i & (-128)) == 0L ? 0 : -1));
-            OutputStream outputStream = this.a;
-            if (i2 != 0) {
-                outputStream.write((i & 127) | 128);
-                i >>>= 7;
+            } else if (cz4.class.isAssignableFrom(cls)) {
+                is7 is7Var = js7.b;
+                ae6 ae6Var = be6.b;
+                dkc dkcVar2 = i3a.c;
+                if (ft8.F(a.a()) != 1) {
+                    va4Var2 = wa4.a;
+                }
+                w = jc7.w(a, is7Var, ae6Var, dkcVar2, va4Var2, er6.b);
             } else {
-                outputStream.write(i & 127);
-                return;
+                is7 is7Var2 = js7.a;
+                ae6 ae6Var2 = be6.a;
+                dkc dkcVar3 = i3a.b;
+                if (ft8.F(a.a()) != 1) {
+                    va4 va4Var4 = wa4.b;
+                    if (va4Var4 != null) {
+                        va4Var = va4Var4;
+                    } else {
+                        vrb.b("Protobuf runtime is not correctly loaded.");
+                        return null;
+                    }
+                } else {
+                    va4Var = null;
+                }
+                w = jc7.w(a, is7Var2, ae6Var2, dkcVar3, va4Var, er6.a);
             }
-        }
-    }
-
-    public final void m(long j) {
-        while (true) {
-            int i = (((-128) & j) > 0L ? 1 : (((-128) & j) == 0L ? 0 : -1));
-            OutputStream outputStream = this.a;
-            if (i != 0) {
-                outputStream.write((((int) j) & 127) | 128);
-                j >>>= 7;
-            } else {
-                outputStream.write(((int) j) & 127);
-                return;
+            f3a f3aVar2 = (f3a) concurrentHashMap.putIfAbsent(cls, w);
+            if (f3aVar2 != null) {
+                return f3aVar2;
             }
+            return w;
         }
+        return f3aVar;
     }
 }

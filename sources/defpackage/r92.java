@@ -6,20 +6,20 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 public final class r92 extends p22 {
     public final c64 J;
-    public final eg9 K;
+    public final gg9 K;
     public final byte L;
     public final js M;
     public int N;
 
-    public r92(int i, b32 b32Var, ayb aybVar, Context context) {
-        super(b32Var, aybVar, context);
+    public r92(int i, b32 b32Var, cyb cybVar, Context context) {
+        super(b32Var, cybVar, context);
         this.L = i;
-        c64 c64Var = new c64(context, aybVar);
+        c64 c64Var = new c64(context, cybVar);
         this.J = c64Var;
-        c64Var.setText(ii6.M0(2131747826, null));
+        c64Var.setText(ki6.M0(2131747826, null));
         c64Var.setOnTouchListener(null);
         c64Var.setTextSize(16);
-        addView(c64Var, j3f.c(-2.0f, -1));
+        addView(c64Var, l3f.c(-2.0f, -1));
         c64Var.a(2131624089, 150, 150);
         TLRPC.Chat h0 = this.d.h0();
         if (i == 1) {
@@ -32,19 +32,19 @@ public final class r92 extends p22 {
             c64Var.setText(bf2.L(22, h0));
         }
         c64Var.c();
-        eg9 eg9Var = new eg9(context, aybVar);
-        this.K = eg9Var;
-        eg9Var.setSectionsType(2);
-        eg9Var.setVerticalScrollBarEnabled(false);
-        eg9Var.setLayoutManager(new ob6());
-        eg9Var.setClipToPadding(false);
+        gg9 gg9Var = new gg9(context, cybVar);
+        this.K = gg9Var;
+        gg9Var.setSectionsType(2);
+        gg9Var.setVerticalScrollBarEnabled(false);
+        gg9Var.setLayoutManager(new qb6());
+        gg9Var.setClipToPadding(false);
         js jsVar = new js(this, (byte) 4);
         this.M = jsVar;
-        eg9Var.setAdapter(jsVar);
-        eg9Var.setPadding(0, 0, 0, bm.M(48.0f));
-        eg9Var.setOnScrollListener(new y(this, (byte) 24));
-        addView(eg9Var, j3f.c(-1.0f, -1));
-        a(eg9Var);
+        gg9Var.setAdapter(jsVar);
+        gg9Var.setPadding(0, 0, 0, bm.M(48.0f));
+        gg9Var.setOnScrollListener(new y(this, (byte) 24));
+        addView(gg9Var, l3f.c(-1.0f, -1));
+        a(gg9Var);
     }
 
     @Override
@@ -66,26 +66,26 @@ public final class r92 extends p22 {
         if (M >= 0) {
             i4 = M;
         }
-        eg9 eg9Var = this.K;
-        if (eg9Var.getPaddingTop() != i4) {
-            eg9Var.setPadding(bm.M(6.0f), i4, bm.M(6.0f), bm.M(48.0f));
+        gg9 gg9Var = this.K;
+        if (gg9Var.getPaddingTop() != i4) {
+            gg9Var.setPadding(bm.M(6.0f), i4, bm.M(6.0f), bm.M(48.0f));
         }
     }
 
     @Override
     public int getCurrentItemTop() {
-        eg9 eg9Var = this.K;
-        if (eg9Var.getChildCount() <= 0) {
+        gg9 gg9Var = this.K;
+        if (gg9Var.getChildCount() <= 0) {
             return Integer.MAX_VALUE;
         }
         int i = 0;
-        View childAt = eg9Var.getChildAt(0);
-        of9 of9Var = (of9) eg9Var.I(childAt);
+        View childAt = gg9Var.getChildAt(0);
+        qf9 qf9Var = (qf9) gg9Var.I(childAt);
         int top = childAt.getTop() - bm.M(8.0f);
-        if (top > 0 && of9Var != null && of9Var.b() == 0) {
+        if (top > 0 && qf9Var != null && qf9Var.b() == 0) {
             i = top;
         }
-        if (top < 0 || of9Var == null || of9Var.b() != 0) {
+        if (top < 0 || qf9Var == null || qf9Var.b() != 0) {
             top = i;
         }
         c64 c64Var = this.J;

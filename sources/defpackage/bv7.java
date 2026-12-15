@@ -1,17 +1,22 @@
 package defpackage;
-public final class bv7 extends de9 {
-    public static final bv7 c;
+public final class bv7 implements es3, hj2 {
+    public static final bv7 a = new Object();
 
-    static {
-        ?? exc = new Exception();
-        c = exc;
-        exc.setStackTrace(de9.b);
+    @Override
+    public final boolean a(Throwable th) {
+        return false;
     }
 
-    public static bv7 a() {
-        if (de9.a) {
-            return new Exception();
-        }
-        return c;
+    @Override
+    public final u16 getParent() {
+        return null;
+    }
+
+    public final String toString() {
+        return "NonDisposableHandle";
+    }
+
+    @Override
+    public final void dispose() {
     }
 }

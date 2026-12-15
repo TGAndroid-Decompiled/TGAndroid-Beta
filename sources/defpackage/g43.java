@@ -22,7 +22,7 @@ public final class g43 implements Runnable {
                     a53Var.M(obj);
                     return;
                 } else {
-                    ey5.e("callback");
+                    gy5.e("callback");
                     throw null;
                 }
             default:
@@ -34,7 +34,7 @@ public final class g43 implements Runnable {
                     a53Var2.M(obj);
                     return;
                 }
-                ey5.e("callback");
+                gy5.e("callback");
                 throw null;
         }
     }

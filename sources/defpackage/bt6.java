@@ -1,4 +1,10 @@
 package defpackage;
 public interface bt6 {
-    ct6 a(eq eqVar);
+    public static final cif z = new cif((byte) 21);
+
+    long a();
+
+    long d();
+
+    boolean next();
 }

@@ -22,7 +22,7 @@ public final class m53 implements Runnable {
                     a53Var.M(new l43(new i1((byte) 26), th.getMessage()));
                     return;
                 } else {
-                    ey5.e("callback");
+                    gy5.e("callback");
                     throw null;
                 }
             default:
@@ -31,7 +31,7 @@ public final class m53 implements Runnable {
                     a53Var2.M(new n33(th.getMessage(), (byte) 2));
                     return;
                 } else {
-                    ey5.e("callback");
+                    gy5.e("callback");
                     throw null;
                 }
         }

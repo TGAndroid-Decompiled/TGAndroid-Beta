@@ -1,122 +1,88 @@
 package defpackage;
 
 import android.os.Binder;
-import android.os.Bundle;
 import android.os.IBinder;
 import android.os.Parcel;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.MediaSessionCompat$QueueItem;
-import android.support.v4.media.session.ParcelableVolumeInfo;
-import android.support.v4.media.session.PlaybackStateCompat;
-import android.text.TextUtils;
 import java.lang.ref.WeakReference;
-public final class dv6 extends Binder implements uq5 {
+public final class dv6 extends Binder implements vq5 {
     public final WeakReference a;
 
-    public dv6(d17 d17Var) {
+    public dv6() {
         attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
-        this.a = new WeakReference(d17Var);
-    }
-
-    @Override
-    public final void N(PlaybackStateCompat playbackStateCompat) {
-        d17 d17Var = (d17) this.a.get();
-        if (d17Var != null) {
-            d17Var.e(2, playbackStateCompat, null);
-        }
+        this.a = new WeakReference(null);
     }
 
     @Override
     public final void g(int i) {
-        d17 d17Var = (d17) this.a.get();
-        if (d17Var != null) {
-            d17Var.e(9, Integer.valueOf(i), null);
+        if (this.a.get() == null) {
+            return;
         }
+        rfc.e();
     }
 
     @Override
     public final void i(int i) {
-        d17 d17Var = (d17) this.a.get();
-        if (d17Var != null) {
-            d17Var.e(12, Integer.valueOf(i), null);
+        if (this.a.get() == null) {
+            return;
         }
+        rfc.e();
+    }
+
+    @Override
+    public final void j(po8 po8Var) {
+        if (this.a.get() == null) {
+            return;
+        }
+        rfc.e();
     }
 
     @Override
     public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i >= 1 && i <= 16777215) {
+        po8 po8Var;
+        if (i != 3) {
+            if (i != 9) {
+                if (i != 1598968902) {
+                    WeakReference weakReference = this.a;
+                    switch (i) {
+                        case 11:
+                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+                            parcel.readInt();
+                            if (weakReference.get() != null) {
+                                rfc.e();
+                                return false;
+                            }
+                            break;
+                        case 12:
+                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+                            i(parcel.readInt());
+                            return true;
+                        case 13:
+                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+                            if (weakReference.get() != null) {
+                                rfc.e();
+                                return false;
+                            }
+                            break;
+                        default:
+                            return super.onTransact(i, parcel, parcel2, i2);
+                    }
+                    return true;
+                }
+                parcel2.getClass();
+                parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
+                return true;
+            }
             parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-        }
-        if (i == 1598968902) {
-            parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
+            g(parcel.readInt());
             return true;
         }
-        boolean z = false;
-        switch (i) {
-            case 1:
-                String readString = parcel.readString();
-                Bundle bundle = (Bundle) k0f.a(parcel, Bundle.CREATOR);
-                d17 d17Var = (d17) this.a.get();
-                if (d17Var != null) {
-                    d17Var.e(1, readString, bundle);
-                    break;
-                }
-                break;
-            case 2:
-                h95.i();
-                return false;
-            case 3:
-                N((PlaybackStateCompat) k0f.a(parcel, PlaybackStateCompat.CREATOR));
-                break;
-            case 4:
-                MediaMetadataCompat mediaMetadataCompat = (MediaMetadataCompat) k0f.a(parcel, MediaMetadataCompat.CREATOR);
-                h95.i();
-                return false;
-            case 5:
-                parcel.createTypedArrayList(MediaSessionCompat$QueueItem.CREATOR);
-                h95.i();
-                return false;
-            case 6:
-                CharSequence charSequence = (CharSequence) k0f.a(parcel, TextUtils.CHAR_SEQUENCE_CREATOR);
-                h95.i();
-                return false;
-            case 7:
-                Bundle bundle2 = (Bundle) k0f.a(parcel, Bundle.CREATOR);
-                h95.i();
-                return false;
-            case 8:
-                ParcelableVolumeInfo parcelableVolumeInfo = (ParcelableVolumeInfo) k0f.a(parcel, ParcelableVolumeInfo.CREATOR);
-                h95.i();
-                return false;
-            case 9:
-                g(parcel.readInt());
-                break;
-            case 10:
-                parcel.readInt();
-                break;
-            case 11:
-                if (parcel.readInt() != 0) {
-                    z = true;
-                }
-                d17 d17Var2 = (d17) this.a.get();
-                if (d17Var2 != null) {
-                    d17Var2.e(11, Boolean.valueOf(z), null);
-                    break;
-                }
-                break;
-            case 12:
-                i(parcel.readInt());
-                break;
-            case 13:
-                d17 d17Var3 = (d17) this.a.get();
-                if (d17Var3 != null) {
-                    d17Var3.e(13, null, null);
-                    break;
-                }
-                break;
-            default:
-                return super.onTransact(i, parcel, parcel2, i2);
+        parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+        if (parcel.readInt() != 0) {
+            po8Var = po8.CREATOR.createFromParcel(parcel);
+        } else {
+            po8Var = null;
         }
+        j(po8Var);
         return true;
     }
 

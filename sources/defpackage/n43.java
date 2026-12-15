@@ -12,7 +12,7 @@ public final class n43 extends w33 {
             } catch (Exception unused) {
             }
         }
-        hi6.j("registrationResponseJson must not be empty, and must be a valid JSON");
+        ji6.j("registrationResponseJson must not be empty, and must be a valid JSON");
         throw null;
     }
 }

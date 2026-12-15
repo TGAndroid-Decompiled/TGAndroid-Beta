@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class o8f {
-    public static boolean a(float[] fArr) {
-        if (fArr != null && fArr.length == 8) {
-            float f = fArr[0];
-            if (f == fArr[1] && f == fArr[2] && f == fArr[3] && f == fArr[4] && f == fArr[5] && f == fArr[6] && f == fArr[7]) {
-                return true;
-            }
+public final class o8f implements iz7 {
+    public static final o8f a = new Object();
+
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

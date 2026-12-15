@@ -1,37 +1,38 @@
 package defpackage;
-
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class y25 implements zmc {
+public final class y25 implements Runnable {
     public final byte a;
-    public final e b;
+    public final s35 b;
+    public final cnc c;
 
-    public y25(e eVar, byte b) {
+    public y25(s35 s35Var, cnc cncVar, byte b) {
         this.a = b;
-        this.b = eVar;
+        this.b = s35Var;
+        this.c = cncVar;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        e eVar = this.b;
+        cnc cncVar = this.c;
+        s35 s35Var = this.b;
         switch (b) {
             case 0:
-                ?? obj2 = new Object();
-                obj2.a = true;
-                eVar.showAsSheet((e) obj, obj2);
+                if (cncVar != null) {
+                    cncVar.a(Boolean.FALSE);
+                }
+                s35Var.dismiss();
+                return;
+            case 1:
+                if (cncVar != null) {
+                    cncVar.a(Boolean.FALSE);
+                }
+                s35Var.dismiss();
                 return;
             default:
-                Long l = (Long) obj;
-                if (!eVar.isFinished) {
-                    if (l != null && l.longValue() != Long.MAX_VALUE) {
-                        eVar.presentFragment(ProfileActivity.b3(l.longValue()), true);
-                        return;
-                    } else {
-                        bm.f3(new ln6((byte) 17));
-                        return;
-                    }
+                if (cncVar != null) {
+                    cncVar.a(Boolean.FALSE);
                 }
+                s35Var.dismiss();
                 return;
         }
     }

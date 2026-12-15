@@ -11,7 +11,7 @@ public abstract class h03 {
         try {
             Iterator it = Arrays.asList(new yk()).iterator();
             it.getClass();
-            a = lha.a(new bw2(new mha(it, (byte) 1)));
+            a = nha.a(new bw2(new oha(it, (byte) 1)));
         } catch (Throwable th) {
             throw new ServiceConfigurationError(th.getMessage(), th);
         }

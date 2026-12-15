@@ -1,17 +1,17 @@
 package defpackage;
-public abstract class c7e {
-    public static final boolean a(char c, char c2, boolean z) {
-        if (c == c2) {
-            return true;
+public final class c7e implements iz7 {
+    public static final c7e a = new Object();
+
+    static {
+        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        if (!z) {
-            return false;
-        }
-        char upperCase = Character.toUpperCase(c);
-        char upperCase2 = Character.toUpperCase(c2);
-        if (upperCase == upperCase2 || Character.toLowerCase(upperCase) == Character.toLowerCase(upperCase2)) {
-            return true;
-        }
-        return false;
+        throw new ClassCastException();
     }
 }

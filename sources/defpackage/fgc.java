@@ -1,43 +1,66 @@
 package defpackage;
 
+import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class fgc extends vg9 {
-    public final mgc a;
+public final class fgc extends sh4 {
+    public final ogc Y;
 
-    public fgc(mgc mgcVar) {
-        this.a = mgcVar;
+    public fgc(ogc ogcVar, int i, egc egcVar) {
+        super(5, i, egcVar);
+        this.Y = ogcVar;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        vg9 vg9Var = this.a.E;
-        if (vg9Var != null) {
-            vg9Var.a(recyclerView, i);
+    public final boolean A1() {
+        ogc ogcVar = this.Y;
+        if (ogcVar.n.getAdapter() == ogcVar.w) {
+            return true;
         }
+        return false;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        mgc mgcVar = this.a;
-        lgc lgcVar = mgcVar.s;
-        cgc cgcVar = mgcVar.n;
-        vg9 vg9Var = mgcVar.E;
-        if (vg9Var != null) {
-            vg9Var.b(cgcVar, i, i2);
+    public final boolean X0() {
+        return ki6.a0;
+    }
+
+    @Override
+    public final int n0(int i, yj2 yj2Var, eh9 eh9Var) {
+        int i2;
+        View m;
+        ogc ogcVar = this.Y;
+        if (ogcVar.O) {
+            return super.n0(i, yj2Var, eh9Var);
         }
-        if (i2 > 0 && cgcVar.getAdapter() == lgcVar && mgcVar.K && !lgcVar.r && !lgcVar.s) {
-            if (mgcVar.r.M0() >= ((lgcVar.x + 1) - ((lgcVar.w + 1) * 10)) - 1) {
-                mgc mgcVar2 = lgcVar.y;
-                if (mgcVar2.K && !lgcVar.r && !lgcVar.s) {
-                    lgcVar.r = true;
-                    TLRPC.TL_messages_getOldFeaturedStickers tL_messages_getOldFeaturedStickers = new TLRPC.TL_messages_getOldFeaturedStickers();
-                    tL_messages_getOldFeaturedStickers.offset = lgcVar.n.size();
-                    tL_messages_getOldFeaturedStickers.limit = 40;
-                    ConnectionsManager.getInstance(mgcVar2.a).sendRequest(tL_messages_getOldFeaturedStickers, new vv9(lgcVar, (byte) 19));
+        int i3 = 0;
+        if (ogcVar.M != null) {
+            return 0;
+        }
+        if (ogcVar.N) {
+            while (true) {
+                i2 = 1;
+                if (i3 >= r()) {
+                    break;
                 }
+                egc egcVar = ogcVar.n;
+                View q = q(i3);
+                egcVar.getClass();
+                int T = RecyclerView.T(q);
+                if (T < 1) {
+                    i2 = T;
+                    break;
+                }
+                i3++;
+            }
+            if (i2 == 0 && (m = ogcVar.r.m(i2)) != null && m.getTop() - i > bm.M(58.0f)) {
+                i = m.getTop() - bm.M(58.0f);
             }
         }
+        return super.n0(i, yj2Var, eh9Var);
+    }
+
+    @Override
+    public final boolean x0() {
+        return false;
     }
 }

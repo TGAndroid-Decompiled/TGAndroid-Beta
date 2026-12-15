@@ -1,74 +1,82 @@
 package defpackage;
 
-import java.nio.charset.StandardCharsets;
-import java.util.List;
-import java.util.zip.Inflater;
-public final class txc implements wob {
-    public static final k73 e;
-    public final t68 a = new t68();
-    public final t68 b = new t68();
-    public final sxc c;
-    public Inflater d;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class txc extends FrameLayout {
+    public final wtc a;
+    public sxc b;
+    public int c;
+    public final TextView d;
+    public final TextView e;
+    public int f;
 
-    static {
-        xu5 xu5Var = zu5.b;
-        e = new k73(-9223372036854775807L, -9223372036854775807L, ji9.e);
+    public txc(Activity activity, wtc wtcVar) {
+        super(activity);
+        this.a = wtcVar;
+        setWillNotDraw(true);
+        sxc sxcVar = new sxc(activity, wtcVar);
+        this.b = sxcVar;
+        addView(sxcVar, l3f.a(53.5f, 53.5f, 1));
+        TextView textView = new TextView(activity);
+        this.d = textView;
+        textView.setGravity(1);
+        textView.setTextSize(1, 11.0f);
+        textView.setTextColor(-1);
+        textView.setImportantForAccessibility(2);
+        addView(textView, l3f.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
+        TextView textView2 = new TextView(activity);
+        this.e = textView2;
+        textView2.setGravity(1);
+        textView2.setTextSize(1, 11.0f);
+        textView2.setTextColor(-1);
+        textView2.setImportantForAccessibility(2);
+        addView(textView2, l3f.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
+        textView.setVisibility(8);
+        textView2.setVisibility(8);
     }
 
-    public txc(List list) {
-        String[] split;
-        int i;
-        sxc sxcVar = new sxc();
-        this.c = sxcVar;
-        String trim = new String((byte[]) list.get(0), StandardCharsets.UTF_8).trim();
-        String str = pmc.a;
-        for (String str2 : trim.split("\\r?\\n", -1)) {
-            if (str2.startsWith("palette: ")) {
-                String[] split2 = str2.substring(9).split(",", -1);
-                sxcVar.f = new int[split2.length];
-                for (int i2 = 0; i2 < split2.length; i2++) {
-                    int[] iArr = sxcVar.f;
-                    try {
-                        i = Integer.parseInt(split2[i2].trim(), 16);
-                    } catch (RuntimeException e2) {
-                        lqd.g("VobsubParser", "Parsing color failed", e2);
-                        i = 0;
-                    }
-                    iArr[i2] = i;
-                }
-            } else if (str2.startsWith("size: ")) {
-                String[] split3 = str2.substring(6).trim().split("x", -1);
-                if (split3.length != 2) {
-                    lqd.f("VobsubParser", "Ignoring malformed IDX size line: '" + str2 + "'");
-                } else {
-                    try {
-                        sxcVar.g = Integer.parseInt(split3[0]);
-                        sxcVar.h = Integer.parseInt(split3[1]);
-                        sxcVar.d = true;
-                    } catch (RuntimeException e3) {
-                        lqd.g("VobsubParser", "Parsing IDX failed", e3);
-                    }
-                }
-            }
+    public final void a(int i) {
+        this.b.a = new gb9(2131623946, i, i, true, null);
+        this.b.b = new gb9(2131623946, i, i, true, null);
+        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+    }
+
+    public final void b(int i, int i2, int i3, boolean z) {
+        sxc sxcVar = new sxc(getContext(), this.a);
+        if (i == 2131623963) {
+            gb9 gb9Var = new gb9(i, i2, i2, true, null);
+            sxcVar.c = gb9Var;
+            gb9Var.N(sxcVar);
+        } else {
+            sxcVar.a = new gb9(i, i2, i2, true, null);
+            gb9 gb9Var2 = new gb9(i, i2, i2, true, null);
+            sxcVar.b = gb9Var2;
+            gb9Var2.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
         }
+        sxcVar.a(i3, z, false);
+        sxcVar.setAlpha(0.0f);
+        sxcVar.setOnBtnClickedListener(this.b.y);
+        addView(sxcVar, l3f.a(53.5f, 53.5f, 1));
+        sxc sxcVar2 = this.b;
+        this.b = sxcVar;
+        sxcVar.animate().alpha(1.0f).setDuration(250L).start();
+        sxcVar2.animate().alpha(0.0f).setDuration(250L).setListener(new c98((Object) this, (Object) sxcVar2, (byte) 26)).start();
     }
 
-    @Override
-    public final mob j(int i, int i2, byte[] bArr) {
-        return qs9.c(this, bArr, i2);
+    public final void c(int i) {
+        this.b.a = new gb9(2131624203, i, i, true, null);
+        this.b.b = new gb9(2131624203, i, i, true, null);
+        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
     }
 
-    @Override
-    public final void m(byte[] r26, int r27, int r28, defpackage.vob r29, defpackage.ew2 r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.txc.m(byte[], int, int, vob, ew2):void");
+    public final void d(int r17, boolean r18, boolean r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.txc.d(int, boolean, boolean):void");
     }
 
-    @Override
-    public final int p() {
-        return 2;
-    }
-
-    @Override
-    public final void reset() {
+    public void setOnBtnClickedListener(rxc rxcVar) {
+        this.b.setOnBtnClickedListener(rxcVar);
     }
 }

@@ -28,7 +28,7 @@ public final class q82 implements TextWatcher {
         } else {
             i = v82Var.y0;
         }
-        fh9 M = v82Var.L.M(i);
+        hh9 M = v82Var.L.M(i);
         if (M != null && v82Var.O != null) {
             for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
                 editable.removeSpan(imageSpan);

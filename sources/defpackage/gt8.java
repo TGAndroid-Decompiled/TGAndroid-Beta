@@ -1,131 +1,187 @@
 package defpackage;
+public final class gt8 extends cz4 {
+    public static final int BOOLEAN_FIELD_NUMBER = 1;
+    public static final int BYTES_FIELD_NUMBER = 8;
+    private static final gt8 DEFAULT_INSTANCE;
+    public static final int DOUBLE_FIELD_NUMBER = 7;
+    public static final int FLOAT_FIELD_NUMBER = 2;
+    public static final int INTEGER_FIELD_NUMBER = 3;
+    public static final int LONG_FIELD_NUMBER = 4;
+    private static volatile x68 PARSER = null;
+    public static final int STRING_FIELD_NUMBER = 5;
+    public static final int STRING_SET_FIELD_NUMBER = 6;
+    private int valueCase_ = 0;
+    private Object value_;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class gt8 extends FrameLayout implements i38 {
-    public final ayb a;
-    public final ArrayList b;
-    public final ft8 c;
-    public final ft8 d;
-    public final ft8 e;
-    public final boolean f;
-
-    public gt8(Context context, ayb aybVar) {
-        super(context);
-        w86[] values;
-        this.b = new ArrayList();
-        this.a = aybVar;
-        for (w86 w86Var : w86.values()) {
-            if (w86Var.e) {
-                this.b.add(w86Var);
-            }
-            if (this.b.size() == 3) {
-                break;
-            }
-        }
-        if (this.b.size() < 3) {
-            cg4.g(new IllegalArgumentException("There should be at least 3 premium icons!"), true);
-            this.f = true;
-            return;
-        }
-        this.c = a(context, 0);
-        this.d = a(context, 1);
-        this.e = a(context, 2);
-        setClipChildren(false);
+    static {
+        gt8 gt8Var = new gt8();
+        DEFAULT_INSTANCE = gt8Var;
+        cz4.j(gt8.class, gt8Var);
     }
 
-    public final ft8 a(Context context, int i) {
-        w86 w86Var = (w86) this.b.get(i);
-        ?? msVar = new ms(context);
-        z4b z4bVar = new z4b(20);
-        msVar.e = z4bVar;
-        Paint paint = new Paint(1);
-        msVar.f = paint;
-        z4bVar.r = (byte) 12;
-        z4bVar.s = (byte) 8;
-        z4bVar.t = (byte) 6;
-        if (i == 1) {
-            z4bVar.N = 1001;
-        }
-        if (i == 0) {
-            z4bVar.N = 1002;
-        }
-        z4bVar.O = this.a;
-        z4bVar.P = eyb.Ik;
-        z4bVar.c();
-        paint.setColor(-1);
-        msVar.setLayoutParams(j3f.d(-2, -2.0f, 17, 0.0f, 52.0f, 0.0f, 0.0f));
-        msVar.setForeground(w86Var.c);
-        msVar.setBackgroundResource(w86Var.b);
-        msVar.setPadding(bm.M(8.0f));
-        msVar.setBackgroundOuterPadding(bm.M(32.0f));
-        addView(msVar);
-        return msVar;
+    public static gt8 n() {
+        return DEFAULT_INSTANCE;
+    }
+
+    public static et8 v() {
+        return (et8) ((az4) DEFAULT_INSTANCE.c(5));
+    }
+
+    public final void A(int i) {
+        this.valueCase_ = 3;
+        this.value_ = Integer.valueOf(i);
+    }
+
+    public final void B(long j) {
+        this.valueCase_ = 4;
+        this.value_ = Long.valueOf(j);
+    }
+
+    public final void C(String str) {
+        this.valueCase_ = 5;
+        this.value_ = str;
+    }
+
+    public final void D(dt8 dt8Var) {
+        this.value_ = dt8Var;
+        this.valueCase_ = 6;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (this.f) {
-            return;
+    public final Object c(int i) {
+        x68 x68Var;
+        switch (ft8.F(i)) {
+            case 0:
+                return (byte) 1;
+            case 1:
+                return null;
+            case 2:
+                return new ac9(DEFAULT_INSTANCE, "\u0001\b\u0001\u0000\u0001\b\b\u0000\u0000\u0000\u0001:\u0000\u00024\u0000\u00037\u0000\u00045\u0000\u0005;\u0000\u0006<\u0000\u00073\u0000\b=\u0000", new Object[]{"value_", "valueCase_", dt8.class});
+            case 3:
+                return new gt8();
+            case 4:
+                return new az4(DEFAULT_INSTANCE);
+            case 5:
+                return DEFAULT_INSTANCE;
+            case 6:
+                x68 x68Var2 = PARSER;
+                if (x68Var2 == null) {
+                    synchronized (gt8.class) {
+                        x68 x68Var3 = PARSER;
+                        x68Var = x68Var3;
+                        if (x68Var3 == null) {
+                            ?? obj = new Object();
+                            PARSER = obj;
+                            x68Var = obj;
+                        }
+                    }
+                    return x68Var;
+                }
+                return x68Var2;
+            default:
+                bbd.b();
+                return null;
         }
-        int min = Math.min(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        int M = bm.M(76.0f);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.c.getLayoutParams();
-        layoutParams.height = M;
-        layoutParams.width = M;
-        float f = M;
-        layoutParams.bottomMargin = (int) ((min * 0.1f) + f);
-        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) this.d.getLayoutParams();
-        layoutParams2.height = M;
-        layoutParams2.width = M;
-        int i3 = (int) (f * 0.95f);
-        layoutParams2.rightMargin = i3;
-        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) this.e.getLayoutParams();
-        layoutParams3.height = M;
-        layoutParams3.width = M;
-        layoutParams3.leftMargin = i3;
     }
 
-    @Override
-    public void setOffset(float f) {
-        if (this.f) {
-            return;
+    public final boolean l() {
+        if (this.valueCase_ == 1) {
+            return ((Boolean) this.value_).booleanValue();
         }
-        float abs = Math.abs(f / getMeasuredWidth());
-        float interpolation = f73.i.getInterpolation(abs);
-        int right = getRight();
-        ft8 ft8Var = this.e;
-        ft8Var.setTranslationX(((ft8Var.getWidth() * 1.5f) + (right - ft8Var.getRight()) + bm.M(32.0f)) * interpolation);
-        ft8Var.setTranslationY(bm.M(16.0f) * interpolation);
-        float f2 = 1.0f;
-        float i = Utilities.i(bm.U1(1.0f, 1.5f, interpolation), 1.0f, 0.0f);
-        ft8Var.setScaleX(i);
-        ft8Var.setScaleY(i);
-        int top = getTop();
-        ft8 ft8Var2 = this.c;
-        ft8Var2.setTranslationY((((top - ft8Var2.getTop()) - (ft8Var2.getHeight() * 1.8f)) - bm.M(32.0f)) * abs);
-        ft8Var2.setTranslationX(bm.M(16.0f) * abs);
-        float i2 = Utilities.i(bm.U1(1.0f, 1.8f, abs), 1.0f, 0.0f);
-        ft8Var2.setScaleX(i2);
-        ft8Var2.setScaleY(i2);
-        float interpolation2 = f73.g.getInterpolation(abs);
-        int left = getLeft();
-        ft8 ft8Var3 = this.d;
-        ft8Var3.setTranslationX((((left - ft8Var3.getLeft()) - (ft8Var3.getWidth() * 2.5f)) + bm.M(32.0f)) * interpolation2);
-        ft8Var3.setTranslationY(((ft8Var3.getHeight() * 2.5f) + (getBottom() - ft8Var3.getBottom()) + bm.M(32.0f)) * interpolation2);
-        float i3 = Utilities.i(bm.U1(1.0f, 2.5f, abs), 1.0f, 0.0f);
-        ft8Var3.setScaleX(i3);
-        ft8Var3.setScaleY(i3);
-        if (abs < 0.4f) {
-            f2 = abs / 0.4f;
+        return false;
+    }
+
+    public final z61 m() {
+        if (this.valueCase_ == 8) {
+            return (z61) this.value_;
         }
-        ft8Var.h = f2;
-        ft8Var2.h = f2;
-        ft8Var3.h = f2;
+        return z61.c;
+    }
+
+    public final double o() {
+        if (this.valueCase_ == 7) {
+            return ((Double) this.value_).doubleValue();
+        }
+        return 0.0d;
+    }
+
+    public final float p() {
+        if (this.valueCase_ == 2) {
+            return ((Float) this.value_).floatValue();
+        }
+        return 0.0f;
+    }
+
+    public final int q() {
+        if (this.valueCase_ == 3) {
+            return ((Integer) this.value_).intValue();
+        }
+        return 0;
+    }
+
+    public final long r() {
+        if (this.valueCase_ == 4) {
+            return ((Long) this.value_).longValue();
+        }
+        return 0L;
+    }
+
+    public final String s() {
+        if (this.valueCase_ == 5) {
+            return (String) this.value_;
+        }
+        return "";
+    }
+
+    public final dt8 t() {
+        if (this.valueCase_ == 6) {
+            return (dt8) this.value_;
+        }
+        return dt8.m();
+    }
+
+    public final int u() {
+        switch (this.valueCase_) {
+            case 0:
+                return 9;
+            case 1:
+                return 1;
+            case 2:
+                return 2;
+            case 3:
+                return 3;
+            case 4:
+                return 4;
+            case 5:
+                return 5;
+            case 6:
+                return 6;
+            case 7:
+                return 7;
+            case 8:
+                return 8;
+            default:
+                return 0;
+        }
+    }
+
+    public final void w(boolean z) {
+        this.valueCase_ = 1;
+        this.value_ = Boolean.valueOf(z);
+    }
+
+    public final void x(z61 z61Var) {
+        this.valueCase_ = 8;
+        this.value_ = z61Var;
+    }
+
+    public final void y(double d) {
+        this.valueCase_ = 7;
+        this.value_ = Double.valueOf(d);
+    }
+
+    public final void z(float f) {
+        this.valueCase_ = 2;
+        this.value_ = Float.valueOf(f);
     }
 }

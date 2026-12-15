@@ -17,7 +17,7 @@ public final class iq1 implements Runnable {
     public final void run() {
         ws1 ws1Var;
         yd2 yd2Var;
-        bb7 primaryMessageObject;
+        db7 primaryMessageObject;
         TLRPC.Message message;
         byte b = this.a;
         gw1 gw1Var = this.b;
@@ -56,12 +56,12 @@ public final class iq1 implements Runnable {
                 gw1Var.E5();
                 return;
             case 4:
-                h8c g0 = h8c.g0(-gw1Var.l6, 0L);
+                j8c g0 = j8c.g0(-gw1Var.l6, 0L);
                 g0.E = gw1Var;
                 gw1Var.presentFragment(g0);
                 return;
             case 5:
-                FrameLayout.LayoutParams e = j3f.e(-1, -2, 87);
+                FrameLayout.LayoutParams e = l3f.e(-1, -2, 87);
                 e.bottomMargin = gw1Var.a0.getMeasuredHeight();
                 gw1Var.m1.addView(gw1Var.N1, e);
                 gw1Var.N1.setTranslationY(-bm.n);
@@ -92,7 +92,7 @@ public final class iq1 implements Runnable {
                 return;
             default:
                 if (gw1Var.getParentLayout() != null) {
-                    bac.N0(gw1Var);
+                    dac.N0(gw1Var);
                     return;
                 }
                 return;

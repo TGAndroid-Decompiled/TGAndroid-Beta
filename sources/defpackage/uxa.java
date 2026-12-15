@@ -1,40 +1,64 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public interface uxa {
-    void a(int i, ByteBuffer byteBuffer);
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.inputmethod.InputMethodManager;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class uxa extends lv8 {
+    public View c;
 
-    void b(int i, ByteBuffer byteBuffer);
+    @Override
+    public final void P2() {
+        WindowInsetsController windowInsetsController;
+        View view = this.c;
+        if (view != null && Build.VERSION.SDK_INT < 33) {
+            ((InputMethodManager) view.getContext().getSystemService("input_method")).isActive();
+        }
+        if (view != null) {
+            windowInsetsController = view.getWindowInsetsController();
+        } else {
+            windowInsetsController = null;
+        }
+        if (windowInsetsController != null) {
+            windowInsetsController.show(WindowInsets.Type.ime());
+        }
+        super.P2();
+    }
 
-    void c(int i, int i2);
-
-    void d(int i, int i2);
-
-    int e(int i, int i2, int i3);
-
-    void f();
-
-    void flush();
-
-    Object g();
-
-    Object h();
-
-    void i(int i);
-
-    boolean j();
-
-    void k(long j, int i, long j2);
-
-    Object l();
-
-    void m(int i, int i2, int i3, int i4, int i5);
-
-    void n(int i);
-
-    int o();
-
-    void p(int i);
-
-    int q(int i, int i2);
+    @Override
+    public final void v2() {
+        WindowInsetsController windowInsetsController;
+        View view = this.c;
+        if (view != null) {
+            windowInsetsController = view.getWindowInsetsController();
+        } else {
+            windowInsetsController = null;
+        }
+        if (windowInsetsController != null) {
+            final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
+            WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListener = new WindowInsetsController.OnControllableInsetsChangedListener() {
+                @Override
+                public final void onControllableInsetsChanged(WindowInsetsController windowInsetsController2, int i) {
+                    boolean z;
+                    AtomicBoolean atomicBoolean2 = atomicBoolean;
+                    if ((i & 8) != 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    atomicBoolean2.set(z);
+                }
+            };
+            windowInsetsController.addOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
+            if (!atomicBoolean.get() && view != null) {
+                ((InputMethodManager) view.getContext().getSystemService("input_method")).hideSoftInputFromWindow(view.getWindowToken(), 0);
+            }
+            windowInsetsController.removeOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
+            windowInsetsController.hide(WindowInsets.Type.ime());
+            return;
+        }
+        super.v2();
+    }
 }

@@ -1,17 +1,8 @@
 package defpackage;
+public final class eid {
+    public final x37 a;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-public final class eid extends BasePendingResult {
-    public final Status o;
-
-    public eid(Status status) {
-        super(null);
-        this.o = status;
-    }
-
-    @Override
-    public final en9 d(Status status) {
-        return this.o;
+    public eid(x37 x37Var) {
+        this.a = x37Var;
     }
 }

@@ -1,10 +1,10 @@
 package defpackage;
 public interface eb4 {
-    public static final aif v = new aif((byte) 19);
+    public static final cif v = new cif((byte) 19);
 
     void C();
 
-    fcc m0(int i, int i2);
+    hcc m0(int i, int i2);
 
-    void w0(y7a y7aVar);
+    void w0(a8a a8aVar);
 }

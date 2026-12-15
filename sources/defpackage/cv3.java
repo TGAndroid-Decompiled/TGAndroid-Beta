@@ -7,8 +7,8 @@ public final class cv3 implements Comparable {
 
     static {
         int i = ev3.a;
-        b = cve.a(4611686018427387903L);
-        c = cve.a(-4611686018427387903L);
+        b = eve.a(4611686018427387903L);
+        c = eve.a(-4611686018427387903L);
     }
 
     public static final void a(StringBuilder sb, int i, int i2, int i3, String str, boolean z) {
@@ -60,7 +60,7 @@ public final class cv3 implements Comparable {
                     sb.append((CharSequence) obj, 0, ((i5 + 3) / 3) * 3);
                 }
             } else {
-                hi6.j(jo4.n(i3, "Desired length ", " is less than zero."));
+                ji6.j(jo4.n(i3, "Desired length ", " is less than zero."));
                 return;
             }
         }

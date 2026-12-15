@@ -1,15 +1,21 @@
 package defpackage;
-public abstract class hbf {
-    public static final lbf a;
-    public static final lbf b;
 
-    static {
-        lbf lbfVar = null;
-        try {
-            lbfVar = (lbf) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public abstract class hbf {
+    public static void a(Status status, Object obj, TaskCompletionSource taskCompletionSource) {
+        if (status.b()) {
+            taskCompletionSource.setResult(obj);
+        } else {
+            taskCompletionSource.setException(d2e.a(status));
         }
-        a = lbfVar;
-        b = new Object();
+    }
+
+    public static void b(Status status, Object obj, TaskCompletionSource taskCompletionSource) {
+        if (status.b()) {
+            taskCompletionSource.trySetResult(obj);
+        } else {
+            taskCompletionSource.trySetException(d2e.a(status));
+        }
     }
 }

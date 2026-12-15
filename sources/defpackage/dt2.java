@@ -3,7 +3,7 @@ package defpackage;
 import android.util.Log;
 import com.google.firebase.components.ComponentRegistrar;
 import java.lang.reflect.InvocationTargetException;
-public final class dt2 implements b69 {
+public final class dt2 implements d69 {
     public final byte a;
     public final Object b;
 
@@ -40,7 +40,7 @@ public final class dt2 implements b69 {
             case 1:
                 return (ComponentRegistrar) obj;
             default:
-                return new ns5((jm4) obj);
+                return new ps5((jm4) obj);
         }
     }
 }

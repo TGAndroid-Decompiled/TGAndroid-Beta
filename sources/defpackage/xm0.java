@@ -1,6 +1,6 @@
 package defpackage;
 public class xm0 implements um0 {
-    public final ayb a;
+    public final cyb a;
     public wm0 b;
     public wm0 c;
     public wm0 d;
@@ -10,8 +10,8 @@ public class xm0 implements um0 {
     public float n;
     public float r;
 
-    public xm0(ayb aybVar) {
-        this.a = aybVar;
+    public xm0(cyb cybVar) {
+        this.a = cybVar;
         float O = bm.O(1.0f);
         float O2 = bm.O(0.33333334f);
         this.n = O;
@@ -67,11 +67,11 @@ public class xm0 implements um0 {
         if (wm0Var == null) {
             return 0;
         }
-        ayb aybVar = this.a;
-        if ((aybVar instanceof s83) || (aybVar == null ? eyb.I.o() : aybVar.a())) {
+        cyb cybVar = this.a;
+        if ((cybVar instanceof s83) || (cybVar == null ? gyb.I.o() : cybVar.a())) {
             z = true;
         }
-        return wm0Var.m(aybVar, z);
+        return wm0Var.m(cybVar, z);
     }
 
     public final void b(int i, int i2) {

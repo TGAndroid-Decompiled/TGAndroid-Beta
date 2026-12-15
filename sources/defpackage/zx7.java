@@ -1,36 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class zx7 implements Runnable {
-    public final byte a;
-    public final ay7 b;
-    public final String c;
+import android.widget.ImageView;
+public final class zx7 extends avb {
+    public ImageView b0;
 
-    public zx7(ay7 ay7Var, String str, byte b) {
-        this.a = b;
-        this.b = ay7Var;
-        this.c = str;
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M;
+        super.onLayout(z, i, i2, i3, i4);
+        int i5 = i3 - i;
+        if (ki6.a0) {
+            M = bm.M(17.0f);
+        } else {
+            M = i5 - bm.M(41.0f);
+        }
+        int E = ft8.E(24.0f, i4 - i2, 2);
+        this.b0.layout(M, E, bm.M(24.0f) + M, bm.M(24.0f) + E);
     }
 
     @Override
-    public final void run() {
-        boolean z = true;
-        switch (this.a) {
-            case 0:
-                ay7 ay7Var = this.b;
-                String str = this.c;
-                ay7Var.getClass();
-                bm.f3(new zx7(ay7Var, str, (byte) 1));
-                return;
-            default:
-                ay7 ay7Var2 = this.b;
-                String str2 = this.c;
-                q4a q4aVar = ay7Var2.h;
-                int i = ay7Var2.n.s;
-                q4aVar.g(str2, true, (i == 1 || i == 3) ? false : false, true, false, 0L, false, 0, 0);
-                Utilities.g.b(new gj7(ay7Var2, str2, new ArrayList(ay7Var2.n.x), (byte) 19));
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.b0.measure(i, i2);
     }
 }

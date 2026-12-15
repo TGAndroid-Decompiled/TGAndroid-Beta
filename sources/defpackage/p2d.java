@@ -1,20 +1,29 @@
 package defpackage;
+public final class p2d implements Runnable {
+    public final byte a;
+    public final t2d b;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class p2d extends ro3 {
-    public final q2d M;
-
-    public p2d(q2d q2dVar, Context context) {
-        super(context);
-        this.M = q2dVar;
+    public p2d(t2d t2dVar, byte b) {
+        this.a = b;
+        this.b = t2dVar;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.M.y && super.onTouchEvent(motionEvent)) {
-            return true;
+    public final void run() {
+        byte b = this.a;
+        t2d t2dVar = this.b;
+        switch (b) {
+            case 0:
+                t2dVar.i();
+                return;
+            default:
+                Runnable runnable = t2dVar.d0;
+                t2dVar.d0 = null;
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
         }
-        return false;
     }
 }

@@ -1,15 +1,28 @@
 package defpackage;
+public final class v8f {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final mxf e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-import java.lang.ref.Reference;
-import java.util.ArrayList;
-public abstract class v8f {
-    public static void a(ArrayList arrayList, Object obj) {
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            Object obj2 = ((Reference) arrayList.get(size)).get();
-            if (obj2 == null || obj2 == obj) {
-                arrayList.remove(size);
-                return;
-            }
-        }
+    public v8f(j8f j8fVar) {
+        this.a = j8fVar.a;
+        this.b = j8fVar.b;
+        this.c = j8fVar.c;
+        this.d = j8fVar.d;
+        this.e = (mxf) j8fVar.k;
+        this.f = j8fVar.e;
+        this.g = j8fVar.f;
+        this.h = j8fVar.g;
+        this.i = j8fVar.h;
+        this.j = j8fVar.i;
+        this.k = j8fVar.j;
     }
 }

@@ -1,17 +1,15 @@
 package defpackage;
-public final class m3f implements gz7 {
-    public static final m3f a = new Object();
-
-    static {
-        l4c.y(l4c.p(zxd.class, new uvd(1)));
+public abstract class m3f {
+    public static z86 a(tv4 tv4Var) {
+        cm5 cm5Var = cm5.d;
+        ?? obj = new Object();
+        obj.a = tv4Var;
+        obj.b = cm5Var;
+        return obj;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static arb b(tv4 tv4Var) {
+        tv4Var.getClass();
+        return new arb(tv4Var);
     }
 }

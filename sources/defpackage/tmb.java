@@ -1,20 +1,11 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
-public final class tmb extends fk6 {
-    public final umb S;
+public abstract class tmb {
+    public abstract void a(Canvas canvas, float f);
 
-    public tmb(umb umbVar, Context context, float f) {
-        super(context, f);
-        this.S = umbVar;
-    }
+    public abstract void b(boolean z);
 
-    @Override
-    public final void invalidate() {
-        View view = this.S.c;
-        if (view != null) {
-            view.invalidate();
-        }
-    }
+    public abstract void c(View view);
 }

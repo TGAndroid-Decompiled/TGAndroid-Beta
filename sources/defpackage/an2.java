@@ -42,7 +42,7 @@ public final class an2 {
             if (iBinder != null) {
                 iBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IWearableService");
             }
-            new rkd();
+            new tkd();
             for (Map.Entry entry : this.a.entrySet()) {
                 if (entry.getValue() == null) {
                     try {

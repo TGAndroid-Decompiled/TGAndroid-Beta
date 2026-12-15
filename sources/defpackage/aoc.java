@@ -1,43 +1,45 @@
 package defpackage;
+public abstract class aoc extends znc {
+    public ja8[] a;
+    public String b;
+    public int c;
 
-import android.content.res.Resources;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.VectorDrawable;
-public final class aoc extends Drawable.ConstantState {
-    public final Drawable.ConstantState a;
-
-    public aoc(Drawable.ConstantState constantState) {
-        this.a = constantState;
+    public aoc(aoc aocVar) {
+        this.a = null;
+        this.c = 0;
+        this.b = aocVar.b;
+        this.a = z6f.e(aocVar.a);
     }
 
-    @Override
-    public final boolean canApplyTheme() {
-        return this.a.canApplyTheme();
+    public ja8[] getPathData() {
+        return this.a;
     }
 
-    @Override
-    public int getChangingConfigurations() {
-        return this.a.getChangingConfigurations();
+    public String getPathName() {
+        return this.b;
     }
 
-    @Override
-    public final Drawable newDrawable() {
-        boc bocVar = new boc();
-        bocVar.b = (VectorDrawable) this.a.newDrawable();
-        return bocVar;
+    public void setPathData(ja8[] ja8VarArr) {
+        if (!z6f.a(this.a, ja8VarArr)) {
+            this.a = z6f.e(ja8VarArr);
+            return;
+        }
+        ja8[] ja8VarArr2 = this.a;
+        for (int i = 0; i < ja8VarArr.length; i++) {
+            ja8VarArr2[i].a = ja8VarArr[i].a;
+            int i2 = 0;
+            while (true) {
+                float[] fArr = ja8VarArr[i].b;
+                if (i2 < fArr.length) {
+                    ja8VarArr2[i].b[i2] = fArr[i2];
+                    i2++;
+                }
+            }
+        }
     }
 
-    @Override
-    public final Drawable newDrawable(Resources resources) {
-        boc bocVar = new boc();
-        bocVar.b = (VectorDrawable) this.a.newDrawable(resources);
-        return bocVar;
-    }
-
-    @Override
-    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
-        boc bocVar = new boc();
-        bocVar.b = (VectorDrawable) this.a.newDrawable(resources, theme);
-        return bocVar;
+    public aoc() {
+        this.a = null;
+        this.c = 0;
     }
 }

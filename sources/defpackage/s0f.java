@@ -1,7 +1,12 @@
 package defpackage;
-public final class s0f extends xfe {
-    public final void c() {
-        b();
-        d1f.s((d1f) this.b);
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class s0f {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
+        }
+        return null;
     }
 }

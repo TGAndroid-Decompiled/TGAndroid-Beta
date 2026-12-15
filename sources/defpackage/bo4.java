@@ -65,7 +65,7 @@ public final class bo4 {
                             yj0Var.d();
                             return c(yd3Var, j6, e31Var);
                         }
-                        trb.b("Invalid case");
+                        vrb.b("Invalid case");
                         return 0;
                     }
                     vj0Var.e = j5;

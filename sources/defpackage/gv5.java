@@ -1,19 +1,28 @@
 package defpackage;
 
 import j$.util.Objects;
-public final class gv5 extends dkc {
-    public int b;
+import java.util.Map;
+public final class gv5 extends fkc {
+    public final fkc b;
     public Object c;
-    public final dkc d;
+    public fkc d;
 
-    public gv5(dkc dkcVar) {
+    public gv5(cv5 cv5Var) {
         super((byte) 0);
-        this.d = dkcVar;
+        qi9 qi9Var = cv5Var.e;
+        nv5 nv5Var = qi9Var.a;
+        if (nv5Var == null) {
+            nv5Var = qi9Var.c();
+            qi9Var.a = nv5Var;
+        }
+        this.b = nv5Var.n();
+        this.c = null;
+        this.d = e16.e;
     }
 
     @Override
     public final boolean hasNext() {
-        if (this.b <= 0 && !this.d.hasNext()) {
+        if (!this.d.hasNext() && !this.b.hasNext()) {
             return false;
         }
         return true;
@@ -21,16 +30,13 @@ public final class gv5 extends dkc {
 
     @Override
     public final Object next() {
-        int i = this.b;
-        if (i <= 0) {
-            cz7 cz7Var = (cz7) this.d.next();
-            this.c = cz7Var.a;
-            i = cz7Var.a();
-            this.b = i;
+        if (!this.d.hasNext()) {
+            Map.Entry entry = (Map.Entry) this.b.next();
+            this.c = entry.getKey();
+            this.d = ((vu5) entry.getValue()).n();
         }
-        this.b = i - 1;
         Object obj = this.c;
         Objects.requireNonNull(obj);
-        return obj;
+        return new wu5(obj, this.d.next());
     }
 }

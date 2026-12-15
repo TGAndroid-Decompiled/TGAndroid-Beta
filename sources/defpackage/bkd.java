@@ -1,35 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Bundle;
+import android.os.Parcel;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
-import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
-import java.util.Set;
-public abstract class bkd {
-    public static final vi0 a = new vi0("GoogleSignInCommon", new String[0]);
+import com.google.android.gms.common.api.Status;
+public final class bkd extends th0 {
+    public final byte q;
 
-    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
-        a.a("getSignInIntent()", new Object[0]);
-        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
-        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
-        intent.setPackage(context.getPackageName());
-        intent.setClass(context, SignInHubActivity.class);
-        Bundle bundle = new Bundle();
-        bundle.putParcelable("config", signInConfiguration);
-        intent.putExtra("config", bundle);
-        return intent;
+    public bkd(rhd rhdVar, byte b) {
+        super(y50.a, rhdVar);
+        this.q = b;
     }
 
-    public static void b(Context context) {
-        ckd.P2(context).Q2();
-        Set<i65> set = i65.a;
-        synchronized (set) {
+    @Override
+    public final void a(gn9 gn9Var) {
+        a(gn9Var);
+    }
+
+    @Override
+    public final gn9 d(Status status) {
+        byte b = this.q;
+        return status;
+    }
+
+    @Override
+    public final void n(b65 b65Var) {
+        switch (this.q) {
+            case 0:
+                vjd vjdVar = (vjd) b65Var;
+                fkd fkdVar = (fkd) vjdVar.k();
+                yjd yjdVar = new yjd(this, (byte) 0);
+                GoogleSignInOptions googleSignInOptions = vjdVar.F;
+                Parcel e = fkdVar.e();
+                int i = sjd.a;
+                e.writeStrongBinder(yjdVar);
+                sjd.c(e, googleSignInOptions);
+                fkdVar.f(e, 102);
+                return;
+            default:
+                vjd vjdVar2 = (vjd) b65Var;
+                fkd fkdVar2 = (fkd) vjdVar2.k();
+                yjd yjdVar2 = new yjd(this, (byte) 1);
+                GoogleSignInOptions googleSignInOptions2 = vjdVar2.F;
+                Parcel e2 = fkdVar2.e();
+                int i2 = sjd.a;
+                e2.writeStrongBinder(yjdVar2);
+                sjd.c(e2, googleSignInOptions2);
+                fkdVar2.f(e2, 103);
+                return;
         }
-        for (i65 i65Var : set) {
-            i65Var.e();
-        }
-        j65.a();
     }
 }

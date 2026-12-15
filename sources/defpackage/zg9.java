@@ -1,19 +1,31 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class zg9 extends x1 {
-    public static final Parcelable.Creator<zg9> CREATOR = new w1((byte) 1);
-    public Parcelable c;
+import android.util.SparseArray;
+public final class zg9 {
+    public final SparseArray a = new SparseArray();
+    public int b = 0;
 
-    public zg9(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        this.c = parcel.readParcelable(classLoader == null ? qg9.class.getClassLoader() : classLoader);
+    public final void a() {
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.a;
+            if (i < sparseArray.size()) {
+                ((yg9) sparseArray.valueAt(i)).a.clear();
+                i++;
+            } else {
+                return;
+            }
+        }
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeParcelable(this.c, 0);
+    public final yg9 b(int i) {
+        SparseArray sparseArray = this.a;
+        yg9 yg9Var = (yg9) sparseArray.get(i);
+        if (yg9Var == null) {
+            yg9 yg9Var2 = new yg9();
+            sparseArray.put(i, yg9Var2);
+            return yg9Var2;
+        }
+        return yg9Var;
     }
 }

@@ -76,7 +76,7 @@ public final class f83 extends ViewGroup {
         d83 d83Var = new d83(this, context, new xl4(context, new t32(this, ViewConfiguration.get(context).getScaledTouchSlop(), (byte) 1)), (byte) 0);
         this.a = d83Var;
         d83Var.setImageResource(2131232103);
-        gzb.s(d83Var, eyb.A6, null, PorterDuff.Mode.SRC_ATOP);
+        izb.s(d83Var, gyb.A6, null, PorterDuff.Mode.SRC_ATOP);
         int M = bm.M(11.0f);
         d83Var.setPadding(M, M, M, M);
         d83Var.setOnClickListener(new f20((byte) 1));
@@ -87,7 +87,7 @@ public final class f83 extends ViewGroup {
             if (i2 < viewArr.length) {
                 View view = viewArr[i2];
                 if (view != null) {
-                    t9f.b(view, 0.02f, 1.2f);
+                    v9f.b(view, 0.02f, 1.2f);
                     a(i2, view);
                 }
                 i2++;
@@ -124,9 +124,9 @@ public final class f83 extends ViewGroup {
         if (i <= 8) {
             z4 = false;
         }
-        int i3 = eyb.c6;
-        int v0 = eyb.v0(null, i3, false);
-        int o = hp2.o(eyb.v0(null, i3, false), 30);
+        int i3 = gyb.c6;
+        int v0 = gyb.v0(null, i3, false);
+        int o = hp2.o(gyb.v0(null, i3, false), 30);
         float f4 = 12.0f;
         if (z2 && z) {
             f = 24.0f;
@@ -149,11 +149,11 @@ public final class f83 extends ViewGroup {
         if (z2 && z4) {
             f4 = 24.0f;
         }
-        xv9 g0 = eyb.g0(M, M2, M3, bm.M(f4), v0, o, o);
-        czb M4 = gzb.M(i3);
-        czb g = gzb.g(i3, 30);
+        zv9 g0 = gyb.g0(M, M2, M3, bm.M(f4), v0, o, o);
+        ezb M4 = izb.M(i3);
+        ezb g = izb.g(i3, 30);
         view.setBackground(g0);
-        gzb.j(view, g0, M4, g, null);
+        izb.j(view, g0, M4, g, null);
     }
 
     @Override
@@ -163,8 +163,8 @@ public final class f83 extends ViewGroup {
 
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int E = dt8.E(32.0f, getWidth(), 3);
-        int E2 = dt8.E(42.0f, getHeight(), 4);
+        int E = ft8.E(32.0f, getWidth(), 3);
+        int E2 = ft8.E(42.0f, getHeight(), 4);
         int i5 = 0;
         while (true) {
             View[] viewArr = this.c;
@@ -188,8 +188,8 @@ public final class f83 extends ViewGroup {
     public final void onMeasure(int i, int i2) {
         View[] viewArr;
         setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        int E = dt8.E(32.0f, getWidth(), 3);
-        int E2 = dt8.E(42.0f, getHeight(), 4);
+        int E = ft8.E(32.0f, getWidth(), 3);
+        int E2 = ft8.E(42.0f, getHeight(), 4);
         for (View view : this.c) {
             if (view != null) {
                 view.measure(View.MeasureSpec.makeMeasureSpec(E, 1073741824), View.MeasureSpec.makeMeasureSpec(E2, 1073741824));

@@ -1,6 +1,8 @@
 package defpackage;
-
-import android.view.View;
 public interface wz7 {
-    pdd r1(View view, pdd pddVar);
+    void T(long j);
+
+    long g(yd3 yd3Var);
+
+    a8a j();
 }

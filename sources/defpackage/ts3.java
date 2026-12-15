@@ -12,7 +12,7 @@ public final class ts3 extends xg0 {
         if (xg0.C1) {
             ArrayList arrayList = this.d;
             int i = 0;
-            if (((fb6) arrayList.get(0)).n) {
+            if (((hb6) arrayList.get(0)).n) {
                 super.K();
                 return;
             }
@@ -21,9 +21,9 @@ public final class ts3 extends xg0 {
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                fb6 fb6Var = (fb6) obj;
-                if (fb6Var.n) {
-                    long j2 = fb6Var.a.e;
+                hb6 hb6Var = (hb6) obj;
+                if (hb6Var.n) {
+                    long j2 = hb6Var.a.e;
                     if (j2 > j) {
                         j = j2;
                     }
@@ -63,8 +63,8 @@ public final class ts3 extends xg0 {
     }
 
     @Override
-    public final fb6 h(zl1 zl1Var) {
-        return new fb6(zl1Var, false, this.X0);
+    public final hb6 h(zl1 zl1Var) {
+        return new hb6(zl1Var, false, this.X0);
     }
 
     @Override
@@ -86,20 +86,20 @@ public final class ts3 extends xg0 {
         if (this.i0 != null) {
             int i7 = 0;
             while (i7 < size) {
-                fb6 fb6Var = (fb6) arrayList3.get(i7);
-                boolean z2 = fb6Var.n;
-                float[] fArr = fb6Var.l;
-                Paint paint = fb6Var.b;
+                hb6 hb6Var = (hb6) arrayList3.get(i7);
+                boolean z2 = hb6Var.n;
+                float[] fArr = hb6Var.l;
+                Paint paint = hb6Var.b;
                 float f2 = 0.0f;
-                if (!z2 && fb6Var.o == 0.0f) {
+                if (!z2 && hb6Var.o == 0.0f) {
                     i = i6;
                     arrayList = arrayList3;
                     i2 = measuredHeight2;
                 } else {
-                    fb6Var.e.reset();
+                    hb6Var.e.reset();
                     int length = ((ss3) this.i0).b.length;
-                    long[] jArr = fb6Var.a.a;
-                    fb6Var.f.reset();
+                    long[] jArr = hb6Var.a.a;
+                    hb6Var.f.reset();
                     int i8 = 0;
                     int i9 = 0;
                     while (true) {
@@ -143,7 +143,7 @@ public final class ts3 extends xg0 {
                                     fArr[i11] = f5;
                                 }
                             } else {
-                                Path path = fb6Var.e;
+                                Path path = hb6Var.e;
                                 if (i8 == 0) {
                                     path.moveTo(f4, f5);
                                 } else {
@@ -162,13 +162,13 @@ public final class ts3 extends xg0 {
                     arrayList = arrayList3;
                     i2 = measuredHeight2;
                     float f6 = f2;
-                    fb6Var.j = i9;
-                    if (fb6Var.n || fb6Var.o != f6) {
-                        paint.setAlpha((int) (fb6Var.o * 255.0f));
+                    hb6Var.j = i9;
+                    if (hb6Var.n || hb6Var.o != f6) {
+                        paint.setAlpha((int) (hb6Var.o * 255.0f));
                         if (z) {
-                            canvas.drawLines(fArr, 0, fb6Var.j, paint);
+                            canvas.drawLines(fArr, 0, hb6Var.j, paint);
                         } else {
-                            canvas.drawPath(fb6Var.e, paint);
+                            canvas.drawPath(hb6Var.e, paint);
                         }
                     }
                 }
@@ -200,16 +200,16 @@ public final class ts3 extends xg0 {
                 this.o0 = i2;
                 int i3 = this.o0;
                 if (i3 < this.n0) {
-                    fb6 fb6Var = (fb6) arrayList.get(i3);
-                    boolean z = fb6Var.n;
-                    Paint paint2 = fb6Var.d;
-                    if (z || fb6Var.o != 0.0f) {
-                        float f6 = ((float) fb6Var.a.a[this.t0]) * ((ss3) this.i0).l[this.o0];
+                    hb6 hb6Var = (hb6) arrayList.get(i3);
+                    boolean z = hb6Var.n;
+                    Paint paint2 = hb6Var.d;
+                    if (z || hb6Var.o != 0.0f) {
+                        float f6 = ((float) hb6Var.a.a[this.t0]) * ((ss3) this.i0).l[this.o0];
                         float f7 = this.x;
                         float measuredHeight = (getMeasuredHeight() - this.s) - (((f6 - f7) / (this.w - f7)) * ((getMeasuredHeight() - this.s) - xg0.o1));
-                        paint2.setAlpha((int) (fb6Var.o * 255.0f * this.w0));
+                        paint2.setAlpha((int) (hb6Var.o * 255.0f * this.w0));
                         Paint paint3 = this.T;
-                        paint3.setAlpha((int) (fb6Var.o * 255.0f * this.w0));
+                        paint3.setAlpha((int) (hb6Var.o * 255.0f * this.w0));
                         canvas.drawPoint(f5, measuredHeight, paint2);
                         canvas.drawPoint(f5, measuredHeight, paint3);
                     }
@@ -236,7 +236,7 @@ public final class ts3 extends xg0 {
         int size = arrayList.size();
         long j2 = 0;
         for (int i3 = 0; i3 < size; i3++) {
-            if (((fb6) arrayList.get(i3)).n) {
+            if (((hb6) arrayList.get(i3)).n) {
                 j = ((float) ((zl1) ((ss3) this.i0).d.get(i3)).b.W(i, i2)) * ((ss3) this.i0).l[i3];
             } else {
                 j = 0;
@@ -258,7 +258,7 @@ public final class ts3 extends xg0 {
         int size = arrayList.size();
         long j2 = Long.MAX_VALUE;
         for (int i3 = 0; i3 < size; i3++) {
-            if (((fb6) arrayList.get(i3)).n) {
+            if (((hb6) arrayList.get(i3)).n) {
                 j = (int) (((float) ((zl1) ((ss3) this.i0).d.get(i3)).b.d0(i, i2)) * ((ss3) this.i0).l[i3]);
             } else {
                 j = 2147483647L;

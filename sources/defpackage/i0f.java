@@ -1,17 +1,20 @@
 package defpackage;
-public final class i0f implements gz7 {
-    public static final i0f a = new Object();
+public enum i0f implements tmd {
+    SOURCE_UNKNOWN(0),
+    BITMAP(1),
+    BYTEARRAY(2),
+    BYTEBUFFER(3),
+    FILEPATH(4),
+    ANDROID_MEDIA_IMAGE(5);
+    
+    public final byte a;
 
-    static {
-        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)));
+    i0f(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final int zza() {
+        return this.a;
     }
 }

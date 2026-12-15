@@ -1,17 +1,8 @@
 package defpackage;
-public final class k2e implements gz7 {
-    public static final k2e a = new Object();
 
-    static {
-        l4c.y(l4c.n(bnd.class, new yld(1)));
-    }
+import java.util.List;
+public interface k2e extends List {
+    List c();
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    k2e g();
 }

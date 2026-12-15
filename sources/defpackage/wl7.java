@@ -1,6 +1,4 @@
 package defpackage;
-public final class wl7 {
-    public int a;
-    public int b;
-    public int c;
+public interface wl7 {
+    void run(long j);
 }

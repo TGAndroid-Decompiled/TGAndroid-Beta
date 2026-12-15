@@ -1,110 +1,64 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Point;
+import android.view.KeyEvent;
 import android.view.View;
-public final class vh8 extends nwa {
-    public int U;
-    public boolean V;
-    public int W;
-    public final ai8 a0;
+public final class vh8 implements vd, bk, wf9, m8 {
+    public final byte a;
+    public final ci8 b;
 
-    public vh8(ai8 ai8Var, Context context) {
-        super(context, null);
-        this.a0 = ai8Var;
+    public vh8(ci8 ci8Var, byte b) {
+        this.a = b;
+        this.b = ci8Var;
     }
 
     @Override
-    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vh8.onLayout(boolean, int, int, int, int):void");
+    public final void H(int i, int i2, boolean z) {
+        byte b = this.a;
+        ci8 ci8Var = this.b;
+        switch (b) {
+            case 1:
+                ci8Var.k0(i, z);
+                return;
+            default:
+                ci8Var.k0(i, z);
+                return;
+        }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        mx3 mx3Var;
-        int size = View.MeasureSpec.getSize(i2);
-        int size2 = View.MeasureSpec.getSize(i);
-        boolean R1 = bm.R1();
-        ai8 ai8Var = this.a0;
-        if (R1) {
-            ai8Var.h0 = (byte) 4;
+    public final boolean c(int i, View view) {
+        ci8 ci8Var = this.b;
+        if (ci8Var.Z) {
+            ci8Var.g0(view, ci8Var.K.e.get(i));
+            return true;
+        } else if (view instanceof wg8) {
+            lh9 lh9Var = ci8Var.W;
+            boolean z = !((wg8) view).c();
+            ci8Var.Y = z;
+            lh9Var.d(i, view, z);
+            return false;
         } else {
-            Point point = bm.q;
-            if (point.x > point.y) {
-                ai8Var.h0 = (byte) 4;
-            } else {
-                ai8Var.h0 = (byte) 3;
-            }
-        }
-        this.V = true;
-        int M = ((size2 - bm.M(4.0f)) - bm.M(4.0f)) / ai8Var.h0;
-        ai8Var.S = M;
-        if (this.W != M) {
-            this.W = M;
-            bm.f3(new j38(this, (byte) 22));
-        }
-        boolean z = ai8Var.Z;
-        wh8 wh8Var = ai8Var.N;
-        if (z) {
-            wh8Var.x1(1);
-        } else {
-            wh8Var.x1(Math.max(1, ((ai8Var.h0 - 1) * bm.M(2.0f)) + (ai8Var.S * ai8Var.h0)));
-        }
-        this.V = false;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
-        int size3 = View.MeasureSpec.getSize(i);
-        int size4 = View.MeasureSpec.getSize(makeMeasureSpec);
-        setMeasuredDimension(size3, size4);
-        int J = J();
-        if (bm.M(20.0f) >= 0 && !bm.E && ai8Var.e0 != null && ai8Var.a0.getParent() == this) {
-            size4 -= ai8Var.e0.getEmojiPadding();
-            makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size4, 1073741824);
-        }
-        int i3 = size4;
-        int i4 = makeMeasureSpec;
-        if (J > bm.M(20.0f) && (mx3Var = ai8Var.e0) != null) {
-            this.V = true;
-            mx3Var.k();
-            this.V = false;
-        }
-        mx3 mx3Var2 = ai8Var.e0;
-        if (mx3Var2 != null && mx3Var2.e) {
-            ai8Var.fragmentView.setTranslationY(0.0f);
-            ai8Var.L.setTranslationY(0.0f);
-            ai8Var.O.setTranslationY(0.0f);
-        }
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                mx3 mx3Var3 = ai8Var.e0;
-                if (mx3Var3 != null && mx3Var3.n(childAt)) {
-                    if (!bm.E && !bm.R1()) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, 1073741824));
-                    } else if (bm.R1()) {
-                        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(size3, 1073741824);
-                        if (bm.R1()) {
-                            f = 200.0f;
-                        } else {
-                            f = 320.0f;
-                        }
-                        childAt.measure(makeMeasureSpec2, View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(f), getPaddingTop() + (i3 - bm.m)), 1073741824));
-                    } else {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (i3 - bm.m), 1073741824));
-                    }
-                } else {
-                    measureChildWithMargins(childAt, i, 0, i4, 0);
-                }
-            }
+            return false;
         }
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.V) {
-            return;
+    public final void n(KeyEvent keyEvent) {
+        ci8 ci8Var;
+        o8 o8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (ci8Var = this.b).n0) != null && o8Var.isShowing()) {
+            ci8Var.n0.d(true);
         }
-        super.requestLayout();
+    }
+
+    @Override
+    public final void o(de deVar, int i) {
+        ci8 ci8Var = this.b;
+        bi8 bi8Var = ci8Var.u0;
+        if (bi8Var != null) {
+            bi8Var.d();
+        } else {
+            ci8Var.d0();
+        }
     }
 }

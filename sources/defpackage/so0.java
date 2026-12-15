@@ -5,26 +5,26 @@ import org.telegram.messenger.ShortcutResultReceiver;
 import org.telegram.ui.LaunchActivity;
 public final class so0 implements Runnable {
     public final byte a;
-    public final zmc b;
+    public final cnc b;
 
-    public so0(zmc zmcVar, byte b) {
+    public so0(cnc cncVar, byte b) {
         this.a = b;
-        this.b = zmcVar;
+        this.b = cncVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        zmc zmcVar = this.b;
+        cnc cncVar = this.b;
         switch (b) {
             case 0:
-                zmcVar.a(null);
+                cncVar.a(null);
                 return;
             case 1:
-                zmcVar.a(null);
+                cncVar.a(null);
                 return;
             case 2:
-                bm.f3(new so0(zmcVar, (byte) 1));
+                bm.f3(new so0(cncVar, (byte) 1));
                 return;
             case 3:
                 l81.i0 = false;
@@ -43,70 +43,70 @@ public final class so0 implements Runnable {
                 l81.k0 = Long.valueOf(o011);
                 l81.j0 = System.currentTimeMillis();
                 if (!l81.i0) {
-                    bm.f3(new qf(zmcVar, o011, (byte) 1));
+                    bm.f3(new qf(cncVar, o011, (byte) 1));
                     return;
                 }
                 return;
             case 4:
-                if (zmcVar != null) {
-                    zmcVar.a(null);
+                if (cncVar != null) {
+                    cncVar.a(null);
                     return;
                 }
                 return;
             case 5:
-                if (zmcVar != null) {
-                    zmcVar.a(null);
+                if (cncVar != null) {
+                    cncVar.a(null);
                     return;
                 }
                 return;
             case 6:
-                if (zmcVar != null) {
-                    zmcVar.a(null);
+                if (cncVar != null) {
+                    cncVar.a(null);
                     return;
                 }
                 return;
             case 7:
-                if (zmcVar != null) {
-                    zmcVar.a(null);
+                if (cncVar != null) {
+                    cncVar.a(null);
                     return;
                 }
                 return;
             case 8:
-                if (zmcVar != null) {
-                    zmcVar.a(null);
+                if (cncVar != null) {
+                    cncVar.a(null);
                     return;
                 }
                 return;
             case 9:
-                zmcVar.a(null);
+                cncVar.a(null);
                 return;
             case 10:
-                if (zmcVar != null) {
-                    zmcVar.a(null);
+                if (cncVar != null) {
+                    cncVar.a(null);
                     return;
                 }
                 return;
             case 11:
-                if (zmcVar != null) {
-                    zmcVar.a(null);
+                if (cncVar != null) {
+                    cncVar.a(null);
                     return;
                 }
                 return;
             case 12:
                 int i = ShortcutResultReceiver.a;
-                zmcVar.a(Boolean.TRUE);
+                cncVar.a(Boolean.TRUE);
                 return;
             case 13:
-                zmcVar.a(LaunchActivity.S());
+                cncVar.a(LaunchActivity.S());
                 return;
             case 14:
-                zmcVar.a("Wallet engine is closed");
+                cncVar.a("Wallet engine is closed");
                 return;
             case 15:
-                zmcVar.a(null);
+                cncVar.a(null);
                 return;
             default:
-                zmcVar.a(null);
+                cncVar.a(null);
                 return;
         }
     }

@@ -1,33 +1,32 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class kbc extends Drawable {
-    public Paint a;
-    public RectF b;
+import androidx.recyclerview.widget.RecyclerView;
+public final class kbc extends xg9 {
+    public final byte a;
+    public final vbc b;
 
-    @Override
-    public final void draw(Canvas canvas) {
-        RectF rectF = this.b;
-        rectF.set(getBounds());
-        rectF.inset(bm.M(1.0f), (rectF.height() - bm.M(28.0f)) / 2.0f);
-        canvas.drawRoundRect(rectF, bm.M(14.0f), bm.M(14.0f), this.a);
+    public kbc(vbc vbcVar, byte b) {
+        this.a = b;
+        this.b = vbcVar;
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        vbc vbcVar = this.b;
+        switch (b) {
+            case 0:
+                if (vbcVar.i()) {
+                    vbcVar.j();
+                    return;
+                }
+                return;
+            default:
+                if (vbcVar.i()) {
+                    vbcVar.j();
+                    return;
+                }
+                return;
+        }
     }
 }

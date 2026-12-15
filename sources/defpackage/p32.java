@@ -9,7 +9,7 @@ import org.telegram.messenger.a;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.utils.code.highlight.PrismaHighlighter;
-public final class p32 implements rva, sva, ez4, ey4, vd, tmc, aa3, ymc, ft2 {
+public final class p32 implements tva, uva, gz4, gy4, vd, wmc, aa3, bnc, ft2 {
     public final byte a;
 
     public p32(byte b) {
@@ -102,12 +102,12 @@ public final class p32 implements rva, sva, ez4, ey4, vd, tmc, aa3, ymc, ft2 {
     }
 
     @Override
-    public final boolean d(uu6 uu6Var) {
+    public final boolean d(wu6 wu6Var) {
         switch (this.a) {
             case 5:
                 return false;
             default:
-                return ChatAttachAlertPhotoLayout.Y1.containsValue(uu6Var);
+                return ChatAttachAlertPhotoLayout.Y1.containsValue(wu6Var);
         }
     }
 
@@ -120,7 +120,7 @@ public final class p32 implements rva, sva, ez4, ey4, vd, tmc, aa3, ymc, ft2 {
     public final Object f(Integer num, Object obj) {
         Integer num2 = (Integer) obj;
         if (num.intValue() == 0) {
-            return ii6.H(',', "Stars", num2.intValue());
+            return ki6.H(',', "Stars", num2.intValue());
         }
         return String.valueOf(num2);
     }
@@ -144,7 +144,7 @@ public final class p32 implements rva, sva, ez4, ey4, vd, tmc, aa3, ymc, ft2 {
     }
 
     @Override
-    public final Boolean i(iic iicVar, View view, Integer num, Float f, Float f2) {
+    public final Boolean i(kic kicVar, View view, Integer num, Float f, Float f2) {
         byte b = this.a;
         return Boolean.FALSE;
     }
@@ -154,7 +154,7 @@ public final class p32 implements rva, sva, ez4, ey4, vd, tmc, aa3, ymc, ft2 {
         Void r1 = (Void) obj;
         switch (this.a) {
             case 4:
-                tva tvaVar = v32.c0;
+                vva vvaVar = v32.c0;
                 return Boolean.FALSE;
             default:
                 return CheckBoxBase.I;

@@ -1,5 +1,5 @@
 package defpackage;
-public abstract class ai0 implements zs6 {
+public abstract class ai0 implements bt6 {
     public final long a;
     public final long b;
     public long c;
@@ -15,7 +15,7 @@ public abstract class ai0 implements zs6 {
         if (j >= this.a && j <= this.b) {
             return;
         }
-        h95.p();
+        j95.p();
     }
 
     @Override

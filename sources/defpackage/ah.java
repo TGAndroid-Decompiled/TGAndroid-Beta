@@ -35,7 +35,7 @@ public final class ah implements RequestDelegate {
                 return;
             case 2:
                 ie2 ie2Var = (ie2) obj2;
-                bb7 bb7Var = (bb7) obj;
+                db7 db7Var = (db7) obj;
                 if (tLObject != null) {
                     TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
                     if (tL_stories_stories.stories.size() > 0) {
@@ -49,50 +49,50 @@ public final class ah implements RequestDelegate {
                     TL_stories.StoryItem storyItem2 = storyItem;
                     storyItem2.lastUpdateTime = System.currentTimeMillis();
                     storyItem2.id = i;
-                    bm.f3(new sg7(ie2Var, bb7Var, this.c, storyItem2, (byte) 6));
+                    bm.f3(new ug7(ie2Var, db7Var, this.c, storyItem2, (byte) 6));
                     return;
                 }
                 return;
             case 3:
-                bm.f3(new g00((qy6) obj2, tLObject, this.b, (zmc) obj, this.c, (byte) 5));
+                bm.f3(new g00((sy6) obj2, tLObject, this.b, (cnc) obj, this.c, (byte) 5));
                 return;
             case 4:
-                bm.f3(new bf((mc7) obj2, tL_error, tLObject, this.c, this.b, (TLRPC.Chat) obj));
+                bm.f3(new bf((oc7) obj2, tL_error, tLObject, this.c, this.b, (TLRPC.Chat) obj));
                 return;
             case 5:
-                mj7 mj7Var = (mj7) obj2;
+                oj7 oj7Var = (oj7) obj2;
                 TLRPC.TL_help_promoData tL_help_promoData = (TLRPC.TL_help_promoData) obj;
-                if (i == mj7Var.r2) {
-                    mj7Var.q2 = 0;
+                if (i == oj7Var.r2) {
+                    oj7Var.q2 = 0;
                     TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs = (TLRPC.TL_messages_peerDialogs) tLObject;
                     if (tL_messages_peerDialogs != null && !tL_messages_peerDialogs.dialogs.isEmpty()) {
-                        mj7Var.getMessagesStorage().q1(tL_help_promoData.users, tL_help_promoData.chats, true, true);
+                        oj7Var.getMessagesStorage().q1(tL_help_promoData.users, tL_help_promoData.chats, true, true);
                         TLRPC.TL_messages_dialogs tL_messages_dialogs = new TLRPC.TL_messages_dialogs();
                         tL_messages_dialogs.chats = tL_messages_peerDialogs.chats;
                         tL_messages_dialogs.users = tL_messages_peerDialogs.users;
                         tL_messages_dialogs.dialogs = tL_messages_peerDialogs.dialogs;
                         tL_messages_dialogs.messages = tL_messages_peerDialogs.messages;
-                        mj7Var.getMessagesStorage().h1(tL_messages_dialogs, 2);
-                        bm.f3(new sg7(mj7Var, tL_help_promoData, tL_messages_peerDialogs, this.c, (byte) 1));
+                        oj7Var.getMessagesStorage().h1(tL_messages_dialogs, 2);
+                        bm.f3(new ug7(oj7Var, tL_help_promoData, tL_messages_peerDialogs, this.c, (byte) 1));
                     } else {
-                        bm.f3(new yg7(mj7Var, (byte) 1));
+                        bm.f3(new ah7(oj7Var, (byte) 1));
                     }
-                    mj7Var.p2 = false;
+                    oj7Var.p2 = false;
                     return;
                 }
                 return;
             case 6:
-                bm.f3(new he7((o61) obj2, (vy0[]) obj, this.b, this.c, (byte) 18));
+                bm.f3(new je7((o61) obj2, (vy0[]) obj, this.b, this.c, (byte) 18));
                 return;
             default:
-                bm.f3(new g00((cgb) obj2, tLObject, this.b, (String) obj, this.c, (byte) 12));
+                bm.f3(new g00((egb) obj2, tLObject, this.b, (String) obj, this.c, (byte) 12));
                 return;
         }
     }
 
-    public ah(mc7 mc7Var, long j, int i, TLRPC.Chat chat) {
+    public ah(oc7 oc7Var, long j, int i, TLRPC.Chat chat) {
         this.a = (byte) 4;
-        this.d = mc7Var;
+        this.d = oc7Var;
         this.c = j;
         this.b = i;
         this.e = chat;

@@ -10,9 +10,9 @@ public final class rh4 extends Thread {
     public final byte a = 0;
     public final Object b;
 
-    public rh4(qva qvaVar) {
+    public rh4(sva svaVar) {
         super("ExoPlayer:SimpleDecoder");
-        this.b = qvaVar;
+        this.b = svaVar;
     }
 
     @Override
@@ -21,14 +21,14 @@ public final class rh4 extends Thread {
             case 0:
                 FilesMigrationService filesMigrationService = (FilesMigrationService) this.b;
                 File externalStorageDirectory = Environment.getExternalStorageDirectory();
-                if (!TextUtils.isEmpty(hoa.d0)) {
+                if (!TextUtils.isEmpty(joa.d0)) {
                     ArrayList f1 = bm.f1();
                     int size = f1.size();
                     int i = 0;
                     while (true) {
                         if (i < size) {
                             File file = (File) f1.get(i);
-                            if (file.getAbsolutePath().startsWith(hoa.d0)) {
+                            if (file.getAbsolutePath().startsWith(joa.d0)) {
                                 externalStorageDirectory = file;
                             } else {
                                 i++;
@@ -51,10 +51,10 @@ public final class rh4 extends Thread {
                 do {
                     try {
                     } catch (InterruptedException e) {
-                        kja.l(e);
+                        mja.l(e);
                         return;
                     }
-                } while (((qva) this.b).j());
+                } while (((sva) this.b).j());
                 return;
         }
     }

@@ -1,38 +1,34 @@
 package defpackage;
-public abstract class pxd {
-    public static final int[] a;
-    public static final int[] b;
 
-    static {
-        int[] iArr = new int[a1e.values().length];
-        b = iArr;
-        try {
-            iArr[a1e.BYTE_STRING.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            b[a1e.MESSAGE.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            int[] iArr2 = b;
-            a1e a1eVar = a1e.VOID;
-            iArr2[6] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        int[] iArr3 = new int[dt8.G(4).length];
-        a = iArr3;
-        try {
-            iArr3[3] = 1;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[1] = 2;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[0] = 3;
-        } catch (NoSuchFieldError unused6) {
-        }
+import j$.util.Objects;
+import java.util.AbstractMap;
+public final class pxd extends avd {
+    public final wxd c;
+
+    public pxd(wxd wxdVar) {
+        this.c = wxdVar;
+    }
+
+    @Override
+    public final Object get(int i) {
+        wxd wxdVar = this.c;
+        igf.a(i, wxdVar.e);
+        Object[] objArr = wxdVar.d;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + 1];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final int size() {
+        return this.c.e;
     }
 }

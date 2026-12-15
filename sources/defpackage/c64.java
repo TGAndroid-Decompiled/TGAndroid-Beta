@@ -10,18 +10,18 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.ui.Components.RadialProgressView;
 public final class c64 extends FrameLayout {
-    public final ayb a;
+    public final cyb a;
     public final TextView b;
     public final RadialProgressView c;
-    public final hb9 d;
+    public final jb9 d;
     public boolean e;
     public int f;
 
-    public c64(Context context, ayb aybVar) {
+    public c64(Context context, cyb cybVar) {
         super(context);
-        this.a = aybVar;
+        this.a = cybVar;
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        addView(radialProgressView, j3f.c(-2.0f, -2));
+        addView(radialProgressView, l3f.c(-2.0f, -2));
         this.c = radialProgressView;
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setPadding(bm.M(20.0f), 0, bm.M(20.0f), 0);
@@ -34,14 +34,14 @@ public final class c64 extends FrameLayout {
         imageView.setScaleType(ImageView.ScaleType.FIT_XY);
         imageView.setImportantForAccessibility(2);
         imageView.setVisibility(8);
-        linearLayout.addView((View) imageView, j3f.t(150, 150, 17, 0, 0, 0, 20));
+        linearLayout.addView((View) imageView, l3f.t(150, 150, 17, 0, 0, 0, 20));
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setTextSize(1, 20.0f);
-        gzb.X(textView, eyb.W6, aybVar);
-        qs9.p(textView, 1, null, 2131747813);
-        linearLayout.addView(textView, j3f.r(-2, -2, 17));
-        addView(linearLayout, j3f.c(-2.0f, -2));
+        izb.X(textView, gyb.W6, cybVar);
+        ss9.p(textView, 1, null, 2131747813);
+        linearLayout.addView(textView, l3f.r(-2, -2, 17));
+        addView(linearLayout, l3f.c(-2.0f, -2));
         bm.W3(textView, false, 2.0f, true, false);
         bm.W3(radialProgressView, false, 1.0f, true, false);
         setOnTouchListener(new y52((byte) 7));
@@ -54,11 +54,11 @@ public final class c64 extends FrameLayout {
         } else {
             i4 = 8;
         }
-        hb9 hb9Var = this.d;
-        hb9Var.setVisibility(i4);
+        jb9 jb9Var = this.d;
+        jb9Var.setVisibility(i4);
         if (i != 0) {
-            hb9Var.f(i, i2, i3, null);
-            hb9Var.d();
+            jb9Var.f(i, i2, i3, null);
+            jb9Var.d();
         }
     }
 
@@ -116,7 +116,7 @@ public final class c64 extends FrameLayout {
 
     public void setProgressBarColor(int i) {
         RadialProgressView radialProgressView = this.c;
-        if (dt8.B(radialProgressView)) {
+        if (ft8.B(radialProgressView)) {
             radialProgressView.setProgressColor(i);
         }
     }
@@ -141,7 +141,7 @@ public final class c64 extends FrameLayout {
 
     public void setTextColor(int i) {
         TextView textView = this.b;
-        gzb.q(textView);
+        izb.q(textView);
         textView.setTextColor(i);
     }
 
@@ -157,7 +157,7 @@ public final class c64 extends FrameLayout {
         }
         Drawable mutate = getContext().getResources().getDrawable(i).mutate();
         if (mutate != null) {
-            gzb.x(this, mutate, eyb.W6, this.a, PorterDuff.Mode.MULTIPLY);
+            izb.x(this, mutate, gyb.W6, this.a, PorterDuff.Mode.MULTIPLY);
         }
         textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, mutate, (Drawable) null, (Drawable) null);
         textView.setCompoundDrawablePadding(bm.M(1.0f));

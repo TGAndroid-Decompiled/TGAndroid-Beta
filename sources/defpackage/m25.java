@@ -1,83 +1,53 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class m25 implements Runnable {
+import org.telegram.tgnet.tl.TL_account;
+public final class m25 implements cnc {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+    public final w25 b;
 
-    public m25(byte b, Object obj, Object obj2, Object obj3, Object obj4, TLRPC.TL_error tL_error) {
+    public m25(w25 w25Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.f = tL_error;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-    }
-
-    private final void a() {
-        fs7 fs7Var = (fs7) this.b;
-        TLRPC.TL_contacts_importedContacts tL_contacts_importedContacts = (TLRPC.TL_contacts_importedContacts) this.c;
-        TLRPC.TL_inputPhoneContact tL_inputPhoneContact = (TLRPC.TL_inputPhoneContact) this.d;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.f;
-        TLRPC.TL_contacts_importContacts tL_contacts_importContacts = (TLRPC.TL_contacts_importContacts) this.e;
-        e eVar = fs7Var.B1;
-        fs7Var.w1 = false;
-        if (tL_contacts_importedContacts != null) {
-            if (!tL_contacts_importedContacts.users.isEmpty()) {
-                mj7.s1(fs7Var.a).k4(tL_contacts_importedContacts.users, false);
-                mj7.s1(fs7Var.a).J3(tL_contacts_importedContacts.users.get(0), null, eVar, 1);
-                fs7Var.dismiss();
-                return;
-            } else if (eVar.getParentActivity() == null) {
-                return;
-            } else {
-                bm.W3(fs7Var.M1, true, 0.5f, true, true);
-                bm.W3(fs7Var.N1, false, 0.5f, true, true);
-                dk.u(eVar, tL_inputPhoneContact.first_name, tL_inputPhoneContact.last_name, tL_inputPhoneContact.phone);
-                return;
-            }
-        }
-        bm.W3(fs7Var.M1, true, 0.5f, true, true);
-        bm.W3(fs7Var.N1, false, 0.5f, true, true);
-        dk.c0(fs7Var.a, tL_error, eVar, tL_contacts_importContacts, new Object[0]);
+        this.b = w25Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m25.run():void");
-    }
-
-    public m25(KeyEvent.Callback callback, TLObject tLObject, Object obj, TLRPC.TL_error tL_error, TLObject tLObject2, byte b) {
-        this.a = b;
-        this.b = callback;
-        this.c = tLObject;
-        this.d = obj;
-        this.f = tL_error;
-        this.e = tLObject2;
-    }
-
-    public m25(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-        this.f = obj5;
-    }
-
-    public m25(Object obj, Object obj2, TLObject tLObject, TLObject tLObject2, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = tLObject;
-        this.e = tLObject2;
-        this.f = tL_error;
+    public final void a(Object obj) {
+        TL_account.TL_birthday tL_birthday;
+        byte b = this.a;
+        w25 w25Var = this.b;
+        switch (b) {
+            case 0:
+                ((Boolean) obj).getClass();
+                w25Var.dismiss();
+                return;
+            case 1:
+                ArrayList arrayList = w25Var.d2;
+                arrayList.clear();
+                arrayList.addAll((List) obj);
+                return;
+            default:
+                TL_account.TL_birthday tL_birthday2 = (TL_account.TL_birthday) obj;
+                TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
+                updatebirthday.flags |= 1;
+                updatebirthday.birthday = tL_birthday2;
+                TLRPC.UserFull Y1 = oj7.s1(w25Var.a).Y1(ilc.h(w25Var.a).e());
+                if (Y1 != null) {
+                    tL_birthday = Y1.birthday;
+                    Y1.flags2 |= 32;
+                    Y1.birthday = tL_birthday2;
+                } else {
+                    tL_birthday = null;
+                }
+                ConnectionsManager.getInstance(w25Var.a).sendRequest(updatebirthday, new oo0(w25Var, Y1, tL_birthday, (byte) 27), 1024);
+                oj7.s1(w25Var.a).j2();
+                oj7.s1(w25Var.a).w4(0L, "BIRTHDAY_SETUP");
+                uv7.f(w25Var.a).k(110, new Object[0]);
+                w25Var.e2.O(true);
+                return;
+        }
     }
 }

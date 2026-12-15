@@ -1,25 +1,30 @@
 package defpackage;
 
+import android.util.SparseArray;
 import org.telegram.tgnet.TLRPC;
-public final class ggc implements neb {
-    public final mgc a;
+public final class ggc extends yp {
+    public final ogc c;
 
-    public ggc(mgc mgcVar) {
-        this.a = mgcVar;
+    public ggc(ogc ogcVar) {
+        this.c = ogcVar;
     }
 
     @Override
-    public final boolean b() {
-        return this.a.b.a();
-    }
-
-    @Override
-    public final boolean c() {
-        return this.a.b.c();
-    }
-
-    @Override
-    public final void e(TLRPC.Document document, String str, Object obj, xa7 xa7Var, boolean z, boolean z2, int i, int i2) {
-        this.a.b.f(i, obj, document, z2);
+    public final int i(int i) {
+        ogc ogcVar = this.c;
+        lg9 adapter = ogcVar.n.getAdapter();
+        ngc ngcVar = ogcVar.s;
+        if (adapter == ngcVar) {
+            if ((ngcVar.d.get(i) instanceof Integer) || i >= ngcVar.x) {
+                return ngcVar.w;
+            }
+            return 1;
+        }
+        afb afbVar = ogcVar.w;
+        SparseArray sparseArray = afbVar.s;
+        if (i != afbVar.E && (sparseArray.get(i) == null || (sparseArray.get(i) instanceof TLRPC.Document))) {
+            return 1;
+        }
+        return afbVar.e.a();
     }
 }

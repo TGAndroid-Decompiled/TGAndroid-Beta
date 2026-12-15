@@ -36,9 +36,9 @@ public final class g extends AnimatorListenerAdapter {
                 arrayList2.add(arrayList.remove(size));
             }
             oVar.Q0.Q(oVar.v0[0].b);
-            hwb hwbVar = oVar.Q0;
-            hwbVar.z0 = oVar.v0[0].d;
-            hwbVar.e(true);
+            jwb jwbVar = oVar.Q0;
+            jwbVar.z0 = oVar.v0[0].d;
+            jwbVar.e(true);
             oVar.g0(false);
             oVar.d0();
             oVar.v0[1].a();
@@ -52,7 +52,7 @@ public final class g extends AnimatorListenerAdapter {
                     ((ww) obj).a();
                 }
                 if (obj instanceof TLRPC.WebPage) {
-                    w8d.o((TLRPC.WebPage) obj);
+                    y8d.o((TLRPC.WebPage) obj);
                 }
             }
         } else {

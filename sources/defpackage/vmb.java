@@ -1,39 +1,20 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stories;
-public final class vmb extends xt5 {
-    public final ArrayList a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
+import android.content.Context;
+import android.view.View;
+public final class vmb extends hk6 {
+    public final wmb S;
 
-    public vmb(TL_stories.StoryItem storyItem) {
-        for (int i = 0; i < storyItem.media_areas.size(); i++) {
-            if (storyItem.media_areas.get(i) instanceof TL_stories.TL_mediaAreaSuggestedReaction) {
-                if (this.a == null) {
-                    this.a = new ArrayList();
-                }
-                this.a.add(new smb(this, (TL_stories.TL_mediaAreaSuggestedReaction) storyItem.media_areas.get(i)));
-            } else if (storyItem.media_areas.get(i) instanceof TL_stories.TL_mediaAreaWeather) {
-                if (this.a == null) {
-                    this.a = new ArrayList();
-                }
-                this.a.add(new umb(this, (TL_stories.TL_mediaAreaWeather) storyItem.media_areas.get(i)));
-            }
-        }
+    public vmb(wmb wmbVar, Context context, float f) {
+        super(context, f);
+        this.S = wmbVar;
     }
 
     @Override
-    public final void a(ImageReceiver imageReceiver) {
-        ArrayList arrayList = this.a;
-        if (arrayList != null) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                ((rmb) arrayList.get(i)).c(imageReceiver.e);
-                ((rmb) arrayList.get(i)).b(true);
-            }
+    public final void invalidate() {
+        View view = this.S.c;
+        if (view != null) {
+            view.invalidate();
         }
     }
 }

@@ -1,19 +1,18 @@
 package defpackage;
-public final class ht7 extends ob6 {
-    public final int I;
-    public final it7 J;
-
-    public ht7(it7 it7Var, int i) {
-        super(1, false);
-        this.J = it7Var;
-        this.I = i;
-    }
-
-    @Override
-    public final boolean e() {
-        if (!this.J.F3.X0(this.I) && super.e()) {
-            return true;
-        }
-        return false;
-    }
+public final class ht7 {
+    public float a;
+    public float b;
+    public boolean c;
+    public boolean d;
+    public int e;
+    public float f;
+    public float g;
+    public boolean h;
+    public float i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
+    public float n;
+    public float o;
 }

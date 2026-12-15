@@ -45,12 +45,12 @@ public final class pb4 extends AnimatorListenerAdapter {
                 a();
                 return;
             default:
-                guc gucVar = (guc) this.d;
-                gucVar.P = false;
-                gucVar.N = true;
-                gucVar.a0 = this.b;
-                gucVar.b0 = this.c;
-                gucVar.requestLayout();
+                iuc iucVar = (iuc) this.d;
+                iucVar.P = false;
+                iucVar.N = true;
+                iucVar.a0 = this.b;
+                iucVar.b0 = this.c;
+                iucVar.requestLayout();
                 return;
         }
     }

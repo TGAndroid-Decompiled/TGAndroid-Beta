@@ -1,25 +1,12 @@
 package defpackage;
 public final class ay9 {
-    public static final ay9 a;
-    public static final ay9 b;
-    public static final ay9 c;
-    public static final ay9[] d;
+    public final by9 a;
+    public final int b;
+    public final float c;
 
-    static {
-        ?? r0 = new Enum("HIGH", 0);
-        a = r0;
-        ?? r1 = new Enum("MEDIUM", 1);
-        b = r1;
-        ?? r3 = new Enum("LOW", 2);
-        c = r3;
-        d = new ay9[]{r0, r1, r3};
-    }
-
-    public static ay9 valueOf(String str) {
-        return (ay9) Enum.valueOf(ay9.class, str);
-    }
-
-    public static ay9[] values() {
-        return (ay9[]) d.clone();
+    public ay9(by9 by9Var, by9 by9Var2, int i, float f) {
+        this.a = by9Var;
+        this.b = i;
+        this.c = f;
     }
 }

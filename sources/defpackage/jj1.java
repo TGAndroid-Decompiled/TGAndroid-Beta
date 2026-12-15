@@ -35,17 +35,17 @@ public final class jj1 implements Runnable {
                 return;
             case 3:
                 sj1Var.m0(false);
-                smc smcVar = sj1Var.u0;
-                if (smcVar != null) {
-                    smcVar.a(sj1Var, Long.valueOf(sj1Var.j0));
+                vmc vmcVar = sj1Var.u0;
+                if (vmcVar != null) {
+                    vmcVar.a(sj1Var, Long.valueOf(sj1Var.j0));
                     return;
                 }
                 return;
             case 4:
                 sj1Var.m0(false);
-                smc smcVar2 = sj1Var.u0;
-                if (smcVar2 != null) {
-                    smcVar2.a(sj1Var, Long.valueOf(sj1Var.j0));
+                vmc vmcVar2 = sj1Var.u0;
+                if (vmcVar2 != null) {
+                    vmcVar2.a(sj1Var, Long.valueOf(sj1Var.j0));
                     return;
                 }
                 return;

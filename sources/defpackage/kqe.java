@@ -1,38 +1,169 @@
 package defpackage;
-public final class kqe implements gz7 {
-    public static final kqe a = new Object();
-    public static final se4 b = new se4("appId", o40.o(l4c.n(bnd.class, new yld(1))));
-    public static final se4 c = new se4("appVersion", o40.o(l4c.n(bnd.class, new yld(2))));
-    public static final se4 d = new se4("firebaseProjectId", o40.o(l4c.n(bnd.class, new yld(3))));
-    public static final se4 e = new se4("mlSdkVersion", o40.o(l4c.n(bnd.class, new yld(4))));
-    public static final se4 f = new se4("tfliteSchemaVersion", o40.o(l4c.n(bnd.class, new yld(5))));
-    public static final se4 g = new se4("gcmSenderId", o40.o(l4c.n(bnd.class, new yld(6))));
-    public static final se4 h = new se4("apiKey", o40.o(l4c.n(bnd.class, new yld(7))));
-    public static final se4 i = new se4("languages", o40.o(l4c.n(bnd.class, new yld(8))));
-    public static final se4 j = new se4("mlSdkInstanceId", o40.o(l4c.n(bnd.class, new yld(9))));
-    public static final se4 k = new se4("isClearcutClient", o40.o(l4c.n(bnd.class, new yld(10))));
-    public static final se4 l = new se4("isStandaloneMlkit", o40.o(l4c.n(bnd.class, new yld(11))));
-    public static final se4 m = new se4("isJsonLogging", o40.o(l4c.n(bnd.class, new yld(12))));
-    public static final se4 n = new se4("buildLevel", o40.o(l4c.n(bnd.class, new yld(13))));
-    public static final se4 o = new se4("optionalModuleVersion", o40.o(l4c.n(bnd.class, new yld(14))));
+
+import java.io.ByteArrayInputStream;
+import java.io.Serializable;
+import java.util.Iterator;
+import java.util.Locale;
+public class kqe implements Iterable, Serializable {
+    public static final kqe c = new kqe(tse.a);
+    public int a = 0;
+    public final byte[] b;
+
+    static {
+        int i = voe.a;
+    }
+
+    public kqe(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
+    }
+
+    public static int n(int i, int i2, int i3) {
+        int i4 = i2 - i;
+        if ((i | i2 | i4 | (i3 - i2)) < 0) {
+            if (i >= 0) {
+                if (i2 < i) {
+                    wu3.g(o40.i(i, i2, "Beginning index larger than ending index: ", ", "));
+                    return 0;
+                }
+                wu3.g(o40.i(i2, i3, "End index: ", " >= "));
+                return 0;
+            }
+            wu3.g(jo4.n(i, "Beginning index: ", " < 0"));
+            return 0;
+        }
+        return i4;
+    }
+
+    public static kqe o(int i, byte[] bArr) {
+        n(0, i, bArr.length);
+        byte[] bArr2 = new byte[i];
+        System.arraycopy(bArr, 0, bArr2, 0, i);
+        return new kqe(bArr2);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if ((obj instanceof kqe) && k() == ((kqe) obj).k()) {
+                if (k() != 0) {
+                    if (obj instanceof kqe) {
+                        kqe kqeVar = (kqe) obj;
+                        int i = this.a;
+                        int i2 = kqeVar.a;
+                        if (i == 0 || i2 == 0 || i == i2) {
+                            int k = k();
+                            if (k <= kqeVar.k()) {
+                                if (k <= kqeVar.k()) {
+                                    byte[] bArr = kqeVar.b;
+                                    int j = j() + k;
+                                    int j2 = j();
+                                    int j3 = kqeVar.j();
+                                    while (j2 < j) {
+                                        if (this.b[j2] == bArr[j3]) {
+                                            j2++;
+                                            j3++;
+                                        }
+                                    }
+                                    return true;
+                                }
+                                ji6.j(o40.i(k, kqeVar.k(), "Ran off end of other: 0, ", ", "));
+                                return false;
+                            }
+                            sqf.a(k, k());
+                            return false;
+                        }
+                    } else {
+                        return obj.equals(this);
+                    }
+                } else {
+                    return true;
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public byte h(int i) {
+        return this.b[i];
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i == 0) {
+            int k = k();
+            int j = j();
+            byte[] bArr = tse.a;
+            int i2 = k;
+            for (int i3 = j; i3 < j + k; i3++) {
+                i2 = (i2 * 31) + this.b[i3];
+            }
+            if (i2 == 0) {
+                i2 = 1;
+            }
+            this.a = i2;
+            return i2;
+        }
+        return i;
+    }
+
+    public byte i(int i) {
+        return this.b[i];
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        hcf hcfVar = (hcf) obj;
-        hz7 hz7Var = (hz7) obj2;
-        hz7Var.a(b, hcfVar.a);
-        hz7Var.a(c, hcfVar.b);
-        hz7Var.a(d, null);
-        hz7Var.a(e, hcfVar.c);
-        hz7Var.a(f, hcfVar.d);
-        hz7Var.a(g, null);
-        hz7Var.a(h, null);
-        hz7Var.a(i, hcfVar.e);
-        hz7Var.a(j, hcfVar.f);
-        hz7Var.a(k, hcfVar.g);
-        hz7Var.a(l, hcfVar.h);
-        hz7Var.a(m, hcfVar.i);
-        hz7Var.a(n, hcfVar.j);
-        hz7Var.a(o, hcfVar.k);
+    public final Iterator iterator() {
+        return new w61(this);
+    }
+
+    public int j() {
+        return 0;
+    }
+
+    public int k() {
+        return this.b.length;
+    }
+
+    public void l(int i, byte[] bArr) {
+        System.arraycopy(this.b, 0, bArr, 0, i);
+    }
+
+    public final ByteArrayInputStream m() {
+        return new ByteArrayInputStream(this.b, j(), k());
+    }
+
+    public final byte[] p() {
+        int k = k();
+        if (k == 0) {
+            return tse.a;
+        }
+        byte[] bArr = new byte[k];
+        l(k, bArr);
+        return bArr;
+    }
+
+    public final String toString() {
+        kqe tpeVar;
+        String concat;
+        Locale locale = Locale.ROOT;
+        String hexString = Integer.toHexString(System.identityHashCode(this));
+        int k = k();
+        if (k() <= 50) {
+            concat = jif.a(this);
+        } else {
+            int n = n(0, 47, k());
+            if (n == 0) {
+                tpeVar = c;
+            } else {
+                tpeVar = new tpe(this.b, j(), n);
+            }
+            concat = jif.a(tpeVar).concat("...");
+        }
+        StringBuilder sb = new StringBuilder("<ByteString@");
+        sb.append(hexString);
+        sb.append(" size=");
+        sb.append(k);
+        sb.append(" contents=\"");
+        return o40.l(sb, concat, "\">");
     }
 }

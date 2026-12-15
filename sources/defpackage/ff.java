@@ -10,7 +10,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class ff implements zmc {
+public final class ff implements cnc {
     public final byte a = 0;
     public final long b;
     public final int c;
@@ -20,13 +20,13 @@ public final class ff implements zmc {
     public final Object g;
     public final Serializable h;
 
-    public ff(int i, long j, ayb aybVar, zmc zmcVar, Activity activity, ArrayList arrayList, HashMap hashMap) {
+    public ff(int i, long j, cyb cybVar, cnc cncVar, Activity activity, ArrayList arrayList, HashMap hashMap) {
         this.c = i;
         this.d = arrayList;
         this.b = j;
         this.e = activity;
-        this.f = aybVar;
-        this.g = zmcVar;
+        this.f = cybVar;
+        this.g = cncVar;
         this.h = hashMap;
     }
 
@@ -43,13 +43,13 @@ public final class ff implements zmc {
             case 0:
                 ArrayList arrayList = (ArrayList) obj5;
                 Activity activity = (Activity) obj4;
-                ayb aybVar = (ayb) obj3;
-                zmc zmcVar = (zmc) obj2;
+                cyb cybVar = (cyb) obj3;
+                cnc cncVar = (cnc) obj2;
                 HashMap hashMap = (HashMap) serializable;
                 boolean booleanValue = ((Boolean) obj).booleanValue();
                 int i = this.c;
                 if (booleanValue) {
-                    SharedPreferences.Editor edit = mj7.s1(i).a4.edit();
+                    SharedPreferences.Editor edit = oj7.s1(i).a4.edit();
                     int size = arrayList.size();
                     int i2 = 0;
                     while (i2 < size) {
@@ -57,18 +57,18 @@ public final class ff implements zmc {
                         i2++;
                         Long l = (Long) obj6;
                         long longValue = l.longValue();
-                        long M1 = mj7.s1(i).M1(longValue);
+                        long M1 = oj7.s1(i).M1(longValue);
                         if (M1 <= 0 && longValue > 0) {
-                            M1 = si3.j(mj7.s1(i).P2(longValue));
+                            M1 = si3.j(oj7.s1(i).P2(longValue));
                         }
-                        edit.putLong(dt8.n(longValue, "ask_paid_message_", "_price"), M1);
-                        e7b.v(i, false).O.put(l, Long.valueOf(System.currentTimeMillis()));
+                        edit.putLong(ft8.n(longValue, "ask_paid_message_", "_price"), M1);
+                        g7b.v(i, false).O.put(l, Long.valueOf(System.currentTimeMillis()));
                     }
                     edit.apply();
                 }
-                lf lfVar = new lf(i, this.b, aybVar, zmcVar, activity, arrayList, hashMap);
-                if (!e7b.v(i, false).e) {
-                    e7b v = e7b.v(i, false);
+                lf lfVar = new lf(i, this.b, cybVar, cncVar, activity, arrayList, hashMap);
+                if (!g7b.v(i, false).e) {
+                    g7b v = g7b.v(i, false);
                     v.e = false;
                     v.n(lfVar, false, true);
                     v.e = true;
@@ -99,7 +99,7 @@ public final class ff implements zmc {
                 String str2 = LaunchActivity.D1;
                 TLRPC.TL_messages_toggleBotInAttachMenu tL_messages_toggleBotInAttachMenu = new TLRPC.TL_messages_toggleBotInAttachMenu();
                 int i3 = this.c;
-                tL_messages_toggleBotInAttachMenu.bot = mj7.s1(i3).o1(this.b);
+                tL_messages_toggleBotInAttachMenu.bot = oj7.s1(i3).o1(this.b);
                 tL_messages_toggleBotInAttachMenu.enabled = true;
                 tL_messages_toggleBotInAttachMenu.write_allowed = true;
                 ConnectionsManager.getInstance(i3).sendRequest(tL_messages_toggleBotInAttachMenu, new ou((LaunchActivity) obj5, i3, (om3) obj4, (e) obj3, (TLRPC.User) obj2, (String) serializable), 66);

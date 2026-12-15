@@ -1,27 +1,31 @@
 package defpackage;
 
-import android.media.AudioManager;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
-public final class lwc implements Runnable {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class lwc implements RequestDelegate {
     public final byte a;
-    public final AudioManager b;
+    public final VoIPService b;
+    public final cm7 c;
 
-    public lwc(AudioManager audioManager, byte b) {
+    public lwc(VoIPService voIPService, cm7 cm7Var, byte b) {
         this.a = b;
-        this.b = audioManager;
+        this.b = voIPService;
+        this.c = cm7Var;
     }
 
     @Override
-    public final void run() {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        AudioManager audioManager = this.b;
+        cm7 cm7Var = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                VoIPService.lambda$onDestroy$95(audioManager);
+                voIPService.lambda$startOutgoingCall$11(cm7Var, tLObject, tL_error);
                 return;
             default:
-                VoipAudioManager.a(audioManager);
+                voIPService.lambda$acceptIncomingCall$100(cm7Var, tLObject, tL_error);
                 return;
         }
     }

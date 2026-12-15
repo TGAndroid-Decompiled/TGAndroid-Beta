@@ -15,7 +15,7 @@ import android.widget.ImageView;
 import java.util.HashMap;
 import org.telegram.messenger.BringAppForegroundService;
 import org.telegram.messenger.a;
-public final class hy3 implements j9d {
+public final class hy3 implements l9d {
     public final ky3 a;
 
     public hy3(ky3 ky3Var) {
@@ -23,7 +23,7 @@ public final class hy3 implements j9d {
     }
 
     @Override
-    public final void a(boolean z, f9d f9dVar, float f, boolean z2) {
+    public final void a(boolean z, h9d h9dVar, float f, boolean z2) {
         if (z) {
             ky3 ky3Var = this.a;
             if (ky3Var.o1 != null) {
@@ -49,7 +49,7 @@ public final class hy3 implements j9d {
                 TextureView textureView = ky3Var3.i1.getTextureView();
                 View controlsView = this.a.i1.getControlsView();
                 ImageView textureImageView = this.a.i1.getTextureImageView();
-                bf9 B0 = this.a.B0(true, f);
+                df9 B0 = this.a.B0(true, f);
                 float width = B0.c / textureView.getWidth();
                 AnimatorSet animatorSet = new AnimatorSet();
                 Property property = View.SCALE_X;
@@ -72,7 +72,7 @@ public final class hy3 implements j9d {
                 animatorSet.playTogether(ofFloat, ofFloat2, ofFloat3, ofFloat4, ofFloat5, ofFloat6, ofFloat7, ofFloat8, ofFloat9, ofInt, ObjectAnimator.ofFloat(frameLayout, property5, 0.0f), ObjectAnimator.ofFloat(controlsView, property5, 0.0f));
                 animatorSet.setInterpolator(new DecelerateInterpolator());
                 animatorSet.setDuration(250L);
-                animatorSet.addListener(new v5(this, f9dVar, (byte) 21));
+                animatorSet.addListener(new v5(this, h9dVar, (byte) 21));
                 animatorSet.start();
                 return;
             }
@@ -80,7 +80,7 @@ public final class hy3 implements j9d {
                 this.a.k1.setAlpha(1.0f);
                 this.a.k1.setVisibility(4);
             }
-            f9dVar.run();
+            h9dVar.run();
             this.a.F();
             return;
         }
@@ -94,7 +94,7 @@ public final class hy3 implements j9d {
         ky3 ky3Var4 = this.a;
         if (z2) {
             ky3Var4.setOnShowListener(ky3Var4.H1);
-            bf9 B02 = this.a.B0(false, f);
+            df9 B02 = this.a.B0(false, f);
             TextureView textureView2 = this.a.i1.getTextureView();
             ImageView textureImageView2 = this.a.i1.getTextureImageView();
             float f2 = B02.c / textureView2.getLayoutParams().width;
@@ -182,12 +182,12 @@ public final class hy3 implements j9d {
         ky3Var.p1.setVisibility(0);
         ky3Var.q1.setVisibility(4);
         gy3Var.setKeepScreenOn(true);
-        m9d m9dVar = ky3Var.i1;
-        m9dVar.setVisibility(4);
-        m9dVar.getControlsView().setVisibility(4);
-        m9dVar.getTextureView().setVisibility(4);
-        if (m9dVar.getTextureImageView() != null) {
-            m9dVar.getTextureImageView().setVisibility(4);
+        o9d o9dVar = ky3Var.i1;
+        o9dVar.setVisibility(4);
+        o9dVar.getControlsView().setVisibility(4);
+        o9dVar.getTextureView().setVisibility(4);
+        if (o9dVar.getTextureImageView() != null) {
+            o9dVar.getTextureImageView().setVisibility(4);
         }
         ky3Var.i1.g(null, null, null, null, false);
         HashMap hashMap = new HashMap();
@@ -202,7 +202,7 @@ public final class hy3 implements j9d {
     @Override
     public final TextureView f(View view, boolean z, int i, int i2, boolean z2) {
         ky3 ky3Var = this.a;
-        m9d m9dVar = ky3Var.i1;
+        o9d o9dVar = ky3Var.i1;
         int[] iArr = ky3Var.u1;
         if (z) {
             view.setTranslationY(0.0f);
@@ -211,11 +211,11 @@ public final class hy3 implements j9d {
             return textureView;
         } else if (z2) {
             ky3Var.E1 = true;
-            m9dVar.getAspectRatioView().getLocationInWindow(iArr);
+            o9dVar.getAspectRatioView().getLocationInWindow(iArr);
             iArr[0] = iArr[0] - ky3Var.M();
             iArr[1] = (int) (iArr[1] - ky3Var.b.getTranslationY());
-            TextureView textureView2 = m9dVar.getTextureView();
-            ImageView textureImageView = m9dVar.getTextureImageView();
+            TextureView textureView2 = o9dVar.getTextureView();
+            ImageView textureImageView = o9dVar.getTextureImageView();
             AnimatorSet animatorSet = new AnimatorSet();
             Property property = View.SCALE_X;
             ObjectAnimator ofFloat = ObjectAnimator.ofFloat(textureImageView, property, 1.0f);
@@ -237,7 +237,7 @@ public final class hy3 implements j9d {
     }
 
     @Override
-    public final void g(m9d m9dVar, boolean z) {
+    public final void g(o9d o9dVar, boolean z) {
         Activity activity = this.a.o1;
         if (z) {
             try {

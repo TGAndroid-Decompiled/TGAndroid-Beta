@@ -7,7 +7,7 @@ public final class oe4 extends rl0 {
     public String k;
 
     @Override
-    public final void a(l1e l1eVar) {
-        l1eVar.f(this);
+    public final void a(n1e n1eVar) {
+        n1eVar.f(this);
     }
 }

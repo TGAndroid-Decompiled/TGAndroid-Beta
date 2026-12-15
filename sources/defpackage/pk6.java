@@ -1,131 +1,189 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public abstract class pk6 {
-    public static final long a;
-    public static final long b;
-    public static final long c;
-    private volatile Object _next$volatile = this;
-    private volatile Object _prev$volatile = this;
-    private volatile Object _removedRef$volatile;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class pk6 extends h74 {
+    public final hk6 s0;
+    public boolean t0;
+    public int u0;
+    public int v0;
+    public TLRPC.MessageMedia w0;
+    public TL_stories.MediaArea x0;
 
-    static {
-        Unsafe unsafe = cy.a;
-        a = unsafe.objectFieldOffset(pk6.class.getDeclaredField("_next$volatile"));
-        b = unsafe.objectFieldOffset(pk6.class.getDeclaredField("_prev$volatile"));
-        c = unsafe.objectFieldOffset(pk6.class.getDeclaredField("_removedRef$volatile"));
+    public pk6(Context context, PointF pointF, int i, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea, float f, int i2) {
+        super(context, pointF);
+        hk6 hk6Var = new hk6(context, f);
+        this.s0 = hk6Var;
+        hk6Var.setMaxWidth(i2);
+        r(i, messageMedia, mediaArea);
+        hk6Var.e(0, this.u0);
+        addView(hk6Var, l3f.e(-2, -2, 51));
+        setClipChildren(false);
+        setClipToPadding(false);
+        k();
     }
 
-    public final boolean c(pk6 pk6Var, int i) {
-        pk6 pk6Var2;
-        pk6 pk6Var3;
-        while (true) {
-            pk6 h = this.h();
-            if (h instanceof xd6) {
-                if ((((xd6) h).d & i) == 0 && h.c(pk6Var, i)) {
-                    return true;
-                }
-                return false;
-            }
-            Unsafe unsafe = cy.a;
-            unsafe.putObjectVolatile(pk6Var, b, h);
-            long j = a;
-            unsafe.putObjectVolatile(pk6Var, j, this);
-            while (true) {
-                Unsafe unsafe2 = cy.a;
-                pk6Var2 = this;
-                pk6Var3 = pk6Var;
-                if (unsafe2.compareAndSwapObject(h, a, pk6Var2, pk6Var3)) {
-                    pk6Var3.e(pk6Var2);
-                    return true;
-                } else if (unsafe2.getObjectVolatile(h, j) != pk6Var2) {
-                    break;
-                } else {
-                    this = pk6Var2;
-                    pk6Var = pk6Var3;
-                }
-            }
-            this = pk6Var2;
-            pk6Var = pk6Var3;
-        }
-    }
-
-    public final defpackage.pk6 d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pk6.d():pk6");
-    }
-
-    public final void e(pk6 pk6Var) {
-        pk6 pk6Var2;
-        while (true) {
-            Unsafe unsafe = cy.a;
-            long j = b;
-            pk6 pk6Var3 = (pk6) unsafe.getObjectVolatile(pk6Var, j);
-            if (this.f() != pk6Var) {
-                return;
-            }
-            while (true) {
-                Unsafe unsafe2 = cy.a;
-                pk6Var2 = this;
-                pk6 pk6Var4 = pk6Var;
-                if (unsafe2.compareAndSwapObject(pk6Var4, b, pk6Var3, pk6Var2)) {
-                    if (pk6Var2.i()) {
-                        pk6Var4.d();
-                        return;
-                    }
-                    return;
-                }
-                pk6Var = pk6Var4;
-                if (unsafe2.getObjectVolatile(pk6Var4, j) != pk6Var3) {
-                    break;
-                }
-                this = pk6Var2;
-            }
-            this = pk6Var2;
-        }
-    }
-
-    public final Object f() {
-        return cy.a.getObjectVolatile(this, a);
-    }
-
-    public final pk6 g() {
-        fj9 fj9Var;
-        Object f = f();
-        if (f instanceof fj9) {
-            fj9Var = (fj9) f;
+    public static String q(double d) {
+        String str;
+        String str2;
+        String str3;
+        double abs = Math.abs(d);
+        double floor = Math.floor(abs);
+        String str4 = "";
+        String k = ss9.k(new StringBuilder(""), (int) floor, "°");
+        double floor2 = Math.floor((abs - floor) * 60.0d);
+        StringBuilder sb = new StringBuilder(k);
+        if (floor2 > 0.0d) {
+            str = "";
         } else {
-            fj9Var = null;
+            str = "0";
         }
-        if (fj9Var != null) {
-            return fj9Var.a;
-        }
-        f.getClass();
-        return (pk6) f;
-    }
-
-    public final pk6 h() {
-        pk6 d = d();
-        if (d == null) {
-            Unsafe unsafe = cy.a;
-            long j = b;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            while (true) {
-                pk6 pk6Var = (pk6) objectVolatile;
-                if (!pk6Var.i()) {
-                    return pk6Var;
-                }
-                objectVolatile = cy.a.getObjectVolatile(pk6Var, j);
-            }
+        sb.append(str);
+        if (floor2 >= 10.0d) {
+            str2 = "";
         } else {
-            return d;
+            str2 = "0";
         }
+        sb.append(str2);
+        String k2 = ss9.k(sb, (int) floor2, "'");
+        double floor3 = Math.floor(Math.floor(floor2) * 60.0d);
+        StringBuilder sb2 = new StringBuilder(k2);
+        if (floor3 > 0.0d) {
+            str3 = "";
+        } else {
+            str3 = "0";
+        }
+        sb2.append(str3);
+        if (floor3 < 10.0d) {
+            str4 = "0";
+        }
+        sb2.append(str4);
+        return ss9.k(sb2, (int) floor3, "\"");
     }
 
-    public boolean i() {
-        return f() instanceof fj9;
+    @Override
+    public final g74 a() {
+        return new ok6(this, getContext());
     }
 
-    public String toString() {
-        return new o59(this, gc3.class, "classSimpleName", "getClassSimpleName(Ljava/lang/Object;)Ljava/lang/String;", 1) + '@' + gc3.a(this);
+    public int getColor() {
+        return this.u0;
+    }
+
+    @Override
+    public float getMaxScale() {
+        return 1.5f;
+    }
+
+    @Override
+    public df9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new Object();
+        }
+        float scaleX = viewGroup.getScaleX();
+        float scale = getScale();
+        float M = (bm.M(64.0f) / scaleX) + (scale * getMeasuredWidth());
+        float scale2 = getScale();
+        float M2 = (bm.M(64.0f) / scaleX) + (scale2 * getMeasuredHeight());
+        float e = ss9.e(M, 2.0f, getPositionX(), scaleX);
+        return new df9(e, ss9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
+    }
+
+    @Override
+    public float getStickyPaddingBottom() {
+        return this.s0.K;
+    }
+
+    @Override
+    public float getStickyPaddingLeft() {
+        return this.s0.J;
+    }
+
+    @Override
+    public float getStickyPaddingRight() {
+        return this.s0.J;
+    }
+
+    @Override
+    public float getStickyPaddingTop() {
+        return this.s0.K;
+    }
+
+    public int getType() {
+        return this.v0;
+    }
+
+    public int getTypesCount() {
+        return this.s0.getTypesCount() - (!this.t0 ? 1 : 0);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        k();
+    }
+
+    public final void r(int i, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea) {
+        String str;
+        String str2;
+        String str3;
+        this.w0 = messageMedia;
+        this.x0 = mediaArea;
+        String str4 = null;
+        if (messageMedia instanceof TLRPC.TL_messageMediaGeo) {
+            TLRPC.GeoPoint geoPoint = messageMedia.geo;
+            double d = geoPoint.lat;
+            double d2 = geoPoint._long;
+            StringBuilder sb = new StringBuilder(q(d));
+            if (d > 0.0d) {
+                str2 = "N";
+            } else {
+                str2 = "S";
+            }
+            sb.append(str2);
+            sb.append(" ");
+            sb.append(q(d2));
+            if (d2 > 0.0d) {
+                str3 = "E";
+            } else {
+                str3 = "W";
+            }
+            sb.append(str3);
+            str = sb.toString();
+        } else if (messageMedia instanceof TLRPC.TL_messageMediaVenue) {
+            String upperCase = messageMedia.title.toUpperCase();
+            str4 = ((TLRPC.TL_messageMediaVenue) messageMedia).emoji;
+            str = upperCase;
+        } else {
+            str = "";
+        }
+        hk6 hk6Var = this.s0;
+        hk6Var.d(i, str4);
+        hk6Var.setText(str);
+        m();
+    }
+
+    public void setColor(int i) {
+        this.t0 = true;
+        this.u0 = i;
+    }
+
+    public void setMaxWidth(int i) {
+        this.s0.setMaxWidth(i);
+    }
+
+    public void setType(int i) {
+        this.v0 = i;
+        this.s0.e(i, this.u0);
     }
 }

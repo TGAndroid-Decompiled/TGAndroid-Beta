@@ -1,51 +1,35 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
-public final class r29 implements View.OnClickListener {
+import org.telegram.ui.ProfileActivity;
+public final class r29 implements cnc {
     public final byte a;
-    public final boolean b;
-    public final int c;
-    public final FrameLayout d;
+    public final m39 b;
 
-    public r29(FrameLayout frameLayout, boolean z, int i, byte b) {
+    public r29(m39 m39Var, byte b) {
         this.a = b;
-        this.d = frameLayout;
-        this.b = z;
-        this.c = i;
+        this.b = m39Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void a(Object obj) {
         byte b = this.a;
-        boolean z = this.b;
-        FrameLayout frameLayout = this.d;
+        m39 m39Var = this.b;
         switch (b) {
             case 0:
-                mpa mpaVar = (mpa) frameLayout;
-                if (mpaVar.e.h() && mpaVar.h.getCurrentPosition() != 0) {
-                    mpaVar.a();
-                    return;
+                m39Var.f(true);
+                gtc gtcVar = m39Var.n;
+                int i = ((TL_stars.TL_starGiftCollection) obj).collection_id;
+                gtcVar.f(i, m39Var.e.f(i) + 1);
+                e eVar = m39Var.a;
+                if (eVar instanceof ProfileActivity) {
+                    ((ProfileActivity) eVar).v3(true);
                 }
-                int i = this.c;
-                if (z) {
-                    q35 q35Var = new q35(mpaVar.getContext(), i, mpaVar.c, null, null);
-                    q35Var.V0(zk0.a(i).c(mpaVar.c));
-                    q35Var.show();
-                    return;
-                }
-                u25.a1(false, zk0.a(i).b());
+                m39Var.r();
                 return;
             default:
-                rsa rsaVar = (rsa) frameLayout;
-                e eVar = rsaVar.y1;
-                if (z) {
-                    rsaVar.Y0(this.c, rsaVar.m1, eVar);
-                    return;
-                }
-                eVar.getMessagesController().a4.edit().putBoolean("story_keep", true).apply();
-                xlb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
+                m39Var.e.b(new r29(m39Var, (byte) 0), (String) obj);
                 return;
         }
     }

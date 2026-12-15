@@ -20,9 +20,9 @@ import java.io.File;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public class MusicPlayerService extends Service implements ov7 {
+public class MusicPlayerService extends Service implements qv7 {
     public static final boolean s;
-    public static w37 w;
+    public static y37 w;
     public RemoteControlClient a;
     public AudioManager b;
     public f c;
@@ -44,16 +44,16 @@ public class MusicPlayerService extends Service implements ov7 {
     }
 
     public static int b(int i) {
-        if (Build.VERSION.SDK_INT < 31 && tef.b()) {
+        if (Build.VERSION.SDK_INT < 31 && vef.b()) {
             return i & (-100663297);
         }
         return i;
     }
 
-    public static float d(bb7 bb7Var, boolean z) {
+    public static float d(db7 db7Var, boolean z) {
         if (z) {
-            if (bb7Var != null) {
-                if (bb7.T4(bb7Var.k) || bb7Var.i4()) {
+            if (db7Var != null) {
+                if (db7.T4(db7Var.k) || db7Var.i4()) {
                     return MediaController.y().q0;
                 }
                 return 1.0f;
@@ -65,7 +65,7 @@ public class MusicPlayerService extends Service implements ov7 {
 
     public static void g() {
         if (w != null) {
-            int i = hoa.O0;
+            int i = joa.O0;
             int i2 = 2;
             if (i != 1) {
                 if (i != 2) {
@@ -78,8 +78,8 @@ public class MusicPlayerService extends Service implements ov7 {
         }
     }
 
-    public final void a(defpackage.bb7 r37, boolean r38) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MusicPlayerService.a(bb7, boolean):void");
+    public final void a(defpackage.db7 r37, boolean r38) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MusicPlayerService.a(db7, boolean):void");
     }
 
     public final Bitmap c(TLObject tLObject, boolean z, boolean z2) {
@@ -103,15 +103,15 @@ public class MusicPlayerService extends Service implements ov7 {
                     fileLocation2 = userProfilePhoto.photo_small;
                 }
                 if (fileLocation2 != null) {
-                    xf4.H(glc.t0);
+                    xf4.H(ilc.t0);
                     File L = xf4.L(fileLocation2, null, true, true);
                     if (L.exists()) {
                         float f = i2;
-                        return st5.H(L.getAbsolutePath(), null, f, f, false);
+                        return ut5.H(L.getAbsolutePath(), null, f, f, false);
                     } else if (z) {
                         if (z2) {
                             this.n = xf4.s(null, fileLocation2);
-                            this.f.d0(tt5.l(glc.t0, 0, user), "", null, null, null, 0);
+                            this.f.d0(vt5.l(ilc.t0, 0, user), "", null, null, null, 0);
                         } else {
                             this.n = null;
                         }
@@ -126,15 +126,15 @@ public class MusicPlayerService extends Service implements ov7 {
                     fileLocation = chatPhoto.photo_small;
                 }
                 if (fileLocation != null) {
-                    xf4.H(glc.t0);
+                    xf4.H(ilc.t0);
                     File L2 = xf4.L(fileLocation, null, true, true);
                     if (L2.exists()) {
                         float f2 = i2;
-                        return st5.H(L2.getAbsolutePath(), null, f2, f2, false);
+                        return ut5.H(L2.getAbsolutePath(), null, f2, f2, false);
                     } else if (z) {
                         if (z2) {
                             this.n = xf4.s(null, fileLocation);
-                            this.f.d0(tt5.a(0, chat), "", null, null, null, 0);
+                            this.f.d0(vt5.a(0, chat), "", null, null, null, 0);
                         } else {
                             this.n = null;
                         }
@@ -147,7 +147,7 @@ public class MusicPlayerService extends Service implements ov7 {
         if (z) {
             return null;
         }
-        eyb.P(this);
+        gyb.P(this);
         if (tLObject instanceof TLRPC.User) {
             ad0Var = new ad0(0, (TLRPC.User) tLObject);
         } else {
@@ -167,17 +167,17 @@ public class MusicPlayerService extends Service implements ov7 {
         String str2;
         int i3;
         float f;
-        if (i == sv7.i2) {
-            bb7 bb7Var = MediaController.y().v0;
-            if (bb7Var != null) {
-                a(bb7Var, false);
+        if (i == uv7.i2) {
+            db7 db7Var = MediaController.y().v0;
+            if (db7Var != null) {
+                a(db7Var, false);
             } else {
                 stopSelf();
             }
-        } else if (i == sv7.k2) {
-            bb7 bb7Var2 = MediaController.y().v0;
-            if (bb7Var2 != null) {
-                long round = Math.round(((Float) objArr[1]).floatValue() * bb7Var2.j0) * 1000;
+        } else if (i == uv7.k2) {
+            db7 db7Var2 = MediaController.y().v0;
+            if (db7Var2 != null) {
+                long round = Math.round(((Float) objArr[1]).floatValue() * db7Var2.j0) * 1000;
                 f(round);
                 RemoteControlClient remoteControlClient = this.a;
                 if (remoteControlClient != null) {
@@ -194,24 +194,24 @@ public class MusicPlayerService extends Service implements ov7 {
                     remoteControlClient.setPlaybackState(i3, round, f);
                 }
             }
-        } else if (i == sv7.T1) {
+        } else if (i == uv7.T1) {
             String str3 = (String) objArr[0];
-            bb7 bb7Var3 = MediaController.y().v0;
-            if (bb7Var3 != null && (str2 = this.n) != null && str2.equals(str3)) {
-                a(bb7Var3, false);
+            db7 db7Var3 = MediaController.y().v0;
+            if (db7Var3 != null && (str2 = this.n) != null && str2.equals(str3)) {
+                a(db7Var3, false);
             }
-        } else if (i == sv7.a2) {
+        } else if (i == uv7.a2) {
             String str4 = (String) objArr[0];
-            bb7 bb7Var4 = MediaController.y().v0;
-            if (bb7Var4 != null && (str = this.n) != null && str.equals(str4)) {
-                a(bb7Var4, false);
+            db7 db7Var4 = MediaController.y().v0;
+            if (db7Var4 != null && (str = this.n) != null && str.equals(str4)) {
+                a(db7Var4, false);
             }
         }
     }
 
     public final Bitmap e(String str, boolean z, boolean z2) {
         float f;
-        File w2 = st5.w(str);
+        File w2 = ut5.w(str);
         if (w2.exists()) {
             String absolutePath = w2.getAbsolutePath();
             if (z) {
@@ -219,7 +219,7 @@ public class MusicPlayerService extends Service implements ov7 {
             } else {
                 f = 100.0f;
             }
-            return st5.H(absolutePath, null, f, f, false);
+            return ut5.H(absolutePath, null, f, f, false);
         } else if (z2) {
             this.n = w2.getAbsolutePath();
             if (!z) {
@@ -245,20 +245,20 @@ public class MusicPlayerService extends Service implements ov7 {
             fVar.c(6, 0L, 1.0f);
             fVar.e = 0L;
         } else {
-            bb7 bb7Var = MediaController.y().v0;
-            if (bb7Var != null && bb7Var.K3()) {
-                if (hoa.J0) {
+            db7 db7Var = MediaController.y().v0;
+            if (db7Var != null && db7Var.K3()) {
+                if (joa.J0) {
                     i3 = 2131232583;
                 } else {
                     i3 = 2131232584;
                 }
                 f fVar2 = this.c;
-                String M0 = ii6.M0(2131744956, null);
+                String M0 = ki6.M0(2131744956, null);
                 if (!TextUtils.isEmpty(M0)) {
                     fVar2.a(new PlaybackStateCompat.CustomAction("org.telegram.android.musicplayer.shuffle", M0, i3, null));
                     j2 = 2360118;
                 } else {
-                    hi6.j("You must specify a name to build a CustomAction");
+                    ji6.j("You must specify a name to build a CustomAction");
                     return;
                 }
             } else {
@@ -270,10 +270,10 @@ public class MusicPlayerService extends Service implements ov7 {
             } else {
                 i = 2;
             }
-            fVar3.c(i, j, d(bb7Var, z));
+            fVar3.c(i, j, d(db7Var, z));
             fVar3.e = j2;
-            if (bb7Var != null && bb7Var.K3()) {
-                int i4 = hoa.O0;
+            if (db7Var != null && db7Var.K3()) {
+                int i4 = joa.O0;
                 if (i4 != 1) {
                     if (i4 != 2) {
                         i2 = 2131232578;
@@ -284,11 +284,11 @@ public class MusicPlayerService extends Service implements ov7 {
                     i2 = 2131232581;
                 }
                 f fVar4 = this.c;
-                String M02 = ii6.M0(2131745913, null);
+                String M02 = ki6.M0(2131745913, null);
                 if (!TextUtils.isEmpty(M02)) {
                     fVar4.a(new PlaybackStateCompat.CustomAction("org.telegram.android.musicplayer.repeat", M02, i2, null));
                 } else {
-                    hi6.j("You must specify a name to build a CustomAction");
+                    ji6.j("You must specify a name to build a CustomAction");
                     return;
                 }
             }
@@ -305,28 +305,28 @@ public class MusicPlayerService extends Service implements ov7 {
     public final void onCreate() {
         this.b = (AudioManager) getSystemService("audio");
         for (int i = 0; i < 4; i++) {
-            sv7.f(i).a(this, sv7.k2);
-            sv7.f(i).a(this, sv7.i2);
-            sv7.f(i).a(this, sv7.T1);
-            sv7.f(i).a(this, sv7.a2);
+            uv7.f(i).a(this, uv7.k2);
+            uv7.f(i).a(this, uv7.i2);
+            uv7.f(i).a(this, uv7.T1);
+            uv7.f(i).a(this, uv7.a2);
         }
         ImageReceiver imageReceiver = new ImageReceiver(null);
         this.f = imageReceiver;
-        imageReceiver.h1 = new us6(this, (byte) 17);
+        imageReceiver.h1 = new ws6(this, (byte) 17);
         if (w == null) {
-            w = new w37(getApplicationContext(), "telegramAudioPlayer", (ComponentName) null, (PendingIntent) null);
+            w = new y37(getApplicationContext(), "telegramAudioPlayer", (ComponentName) null, (PendingIntent) null);
         }
         this.c = new f();
         this.d = Bitmap.createBitmap(bm.M(102.0f), bm.M(102.0f), Bitmap.Config.ARGB_8888);
         Drawable drawable = getResources().getDrawable(2131232474);
         drawable.setBounds(0, 0, this.d.getWidth(), this.d.getHeight());
         drawable.draw(new Canvas(this.d));
-        w.l0(new aq7(this, (byte) 0), null);
+        w.l0(new cq7(this, (byte) 0), null);
         w.j0(true);
         g();
-        w37 w37Var = w;
-        if (w37Var != null) {
-            w37Var.r0(hoa.J0 ? 1 : 0);
+        y37 y37Var = w;
+        if (y37Var != null) {
+            y37Var.r0(joa.J0 ? 1 : 0);
         }
         registerReceiver(this.r, new IntentFilter("android.media.AUDIO_BECOMING_NOISY"));
         super.onCreate();
@@ -345,9 +345,9 @@ public class MusicPlayerService extends Service implements ov7 {
             editMetadata.apply();
             this.b.unregisterRemoteControlClient(this.a);
         }
-        w37 w37Var = w;
-        if (w37Var != null) {
-            w37Var.l0(null, null);
+        y37 y37Var = w;
+        if (y37Var != null) {
+            y37Var.l0(null, null);
             w.o0(new PlaybackStateCompat(1, 0L, 0L, 0.0f, 0L, 0, null, SystemClock.elapsedRealtime(), new ArrayList(), -1L, null));
             w.n0(null);
             i = 0;
@@ -356,10 +356,10 @@ public class MusicPlayerService extends Service implements ov7 {
             i = 0;
         }
         for (int i2 = i; i2 < 4; i2++) {
-            sv7.f(i2).n(this, sv7.k2);
-            sv7.f(i2).n(this, sv7.i2);
-            sv7.f(i2).n(this, sv7.T1);
-            sv7.f(i2).n(this, sv7.a2);
+            uv7.f(i2).n(this, uv7.k2);
+            uv7.f(i2).n(this, uv7.i2);
+            uv7.f(i2).n(this, uv7.T1);
+            uv7.f(i2).n(this, uv7.a2);
         }
     }
 
@@ -375,9 +375,9 @@ public class MusicPlayerService extends Service implements ov7 {
                 e.printStackTrace();
             }
         }
-        bb7 bb7Var = MediaController.y().v0;
-        if (bb7Var == null) {
-            bm.f3(new da7(this, (byte) 9));
+        db7 db7Var = MediaController.y().v0;
+        if (db7Var == null) {
+            bm.f3(new da7(this, (byte) 10));
             return 1;
         }
         if (s) {
@@ -396,7 +396,7 @@ public class MusicPlayerService extends Service implements ov7 {
                 cg4.g(e2, true);
             }
         }
-        a(bb7Var, false);
+        a(db7Var, false);
         return 1;
     }
 }

@@ -13,20 +13,20 @@ public final class zb4 extends AnimatorListenerAdapter {
     @Override
     public final void onAnimationEnd(Animator animator) {
         bc4 bc4Var = this.a;
-        jt8 jt8Var = bc4Var.n;
+        lt8 lt8Var = bc4Var.n;
         TextView textView = bc4Var.h;
-        a59 a59Var = bc4Var.f;
+        c59 c59Var = bc4Var.f;
         if (bc4Var.x) {
-            a59Var.setVisibility(4);
+            c59Var.setVisibility(4);
             textView.setVisibility(4);
-            jt8Var.setVisibility(0);
+            lt8Var.setVisibility(0);
             return;
         }
         if (bc4Var.w) {
-            a59Var.setVisibility(4);
+            c59Var.setVisibility(4);
         } else {
             textView.setVisibility(4);
         }
-        jt8Var.setVisibility(8);
+        lt8Var.setVisibility(8);
     }
 }

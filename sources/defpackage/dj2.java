@@ -24,7 +24,7 @@ public final class dj2 extends FrameLayout {
     public View J;
     public View K;
     public int a;
-    public final ayb b;
+    public final cyb b;
     public final gg1 c;
     public final bj2 d;
     public final View e;
@@ -37,7 +37,7 @@ public final class dj2 extends FrameLayout {
     public final mf0 x;
     public final ad0 y;
 
-    public dj2(Context context, int i, int i2, boolean z, ayb aybVar) {
+    public dj2(Context context, int i, int i2, boolean z, cyb cybVar) {
         super(context);
         int i3;
         int i4;
@@ -67,41 +67,41 @@ public final class dj2 extends FrameLayout {
         int i28;
         int i29;
         int i30;
-        this.b = aybVar;
+        this.b = cybVar;
         this.E = i;
         this.I = z;
         boolean z2 = true;
         if (z) {
             bj2 bj2Var = new bj2(this, context, (byte) 0);
             this.d = bj2Var;
-            sv7.i(bj2Var);
+            uv7.i(bj2Var);
             bj2Var.setEllipsizeByGradient(true);
             bj2Var.setRightPadding(bm.M(8.0f));
             bj2Var.getDrawable().r(true, false);
             if (i != 1 && i != 5) {
-                i22 = eyb.A6;
+                i22 = gyb.A6;
             } else {
-                i22 = eyb.d5;
+                i22 = gyb.d5;
             }
-            bj2Var.setTag(Integer.valueOf(eyb.u0(i22, aybVar)));
+            bj2Var.setTag(Integer.valueOf(gyb.u0(i22, cybVar)));
             bj2Var.setTextSize(bm.M(16.0f));
             if (i == 7) {
                 bj2Var.setTypeface(bm.o());
             }
             if (i == 3) {
                 bj2Var.setGravity(19);
-                addView(bj2Var, j3f.d(-1, -2.0f, 19, 29.0f, 0.0f, 0.0f, 0.0f));
+                addView(bj2Var, l3f.d(-1, -2.0f, 19, 29.0f, 0.0f, 0.0f, 0.0f));
                 bj2Var.setPadding(0, 0, 0, bm.M(3.0f));
             } else {
                 bj2Var.setRightPadding(bm.M(i2));
-                if (ii6.a0) {
+                if (ki6.a0) {
                     i23 = 5;
                 } else {
                     i23 = 3;
                 }
                 bj2Var.setGravity(i23 | 16);
                 if (i == 2) {
-                    boolean z3 = ii6.a0;
+                    boolean z3 = ki6.a0;
                     if (z3) {
                         i28 = 5;
                     } else {
@@ -119,7 +119,7 @@ public final class dj2 extends FrameLayout {
                     } else {
                         i30 = 8;
                     }
-                    addView(bj2Var, j3f.d(-1, -2.0f, i31, f, 0.0f, i30, 0.0f));
+                    addView(bj2Var, l3f.d(-1, -2.0f, i31, f, 0.0f, i30, 0.0f));
                 } else {
                     if (a()) {
                         i24 = 56;
@@ -127,7 +127,7 @@ public final class dj2 extends FrameLayout {
                         i24 = 46;
                     }
                     i24 = i == 7 ? i24 + 39 : i24;
-                    boolean z4 = ii6.a0;
+                    boolean z4 = ki6.a0;
                     if (z4) {
                         i25 = 5;
                     } else {
@@ -145,20 +145,20 @@ public final class dj2 extends FrameLayout {
                     } else {
                         i27 = i2;
                     }
-                    addView(bj2Var, j3f.d(-1, -2.0f, i32, f2, 0.0f, i27, 0.0f));
+                    addView(bj2Var, l3f.d(-1, -2.0f, i32, f2, 0.0f, i27, 0.0f));
                 }
             }
             this.e = bj2Var;
         } else {
             gg1 gg1Var = new gg1((byte) 2, context, this);
             this.c = gg1Var;
-            sv7.i(gg1Var);
+            uv7.i(gg1Var);
             if (i != 1 && i != 5) {
-                i3 = eyb.A6;
+                i3 = gyb.A6;
             } else {
-                i3 = eyb.d5;
+                i3 = gyb.d5;
             }
-            gg1Var.setTag(Integer.valueOf(eyb.u0(i3, aybVar)));
+            gg1Var.setTag(Integer.valueOf(gyb.u0(i3, cybVar)));
             gg1Var.setTextSize(1, 16.0f);
             gg1Var.setLines(1);
             gg1Var.setMaxLines(1);
@@ -169,17 +169,17 @@ public final class dj2 extends FrameLayout {
             }
             if (i == 3) {
                 gg1Var.setGravity(19);
-                addView(gg1Var, j3f.d(-1, -2.0f, 19, 29.0f, 0.0f, 0.0f, 0.0f));
+                addView(gg1Var, l3f.d(-1, -2.0f, 19, 29.0f, 0.0f, 0.0f, 0.0f));
                 gg1Var.setPadding(0, 0, 0, bm.M(3.0f));
             } else {
-                if (ii6.a0) {
+                if (ki6.a0) {
                     i4 = 5;
                 } else {
                     i4 = 3;
                 }
                 gg1Var.setGravity(i4 | 16);
                 if (i == 2) {
-                    boolean z5 = ii6.a0;
+                    boolean z5 = ki6.a0;
                     if (z5) {
                         i10 = 5;
                     } else {
@@ -197,7 +197,7 @@ public final class dj2 extends FrameLayout {
                     } else {
                         i12 = 8;
                     }
-                    addView(gg1Var, j3f.d(-1, -2.0f, i33, f3, 0.0f, i12, 0.0f));
+                    addView(gg1Var, l3f.d(-1, -2.0f, i33, f3, 0.0f, i12, 0.0f));
                 } else {
                     if (a()) {
                         i5 = 56;
@@ -211,7 +211,7 @@ public final class dj2 extends FrameLayout {
                         i6 = -1;
                     }
                     int i34 = i6;
-                    boolean z6 = ii6.a0;
+                    boolean z6 = ki6.a0;
                     if (z6) {
                         i7 = 5;
                     } else {
@@ -229,7 +229,7 @@ public final class dj2 extends FrameLayout {
                     } else {
                         i9 = i2;
                     }
-                    addView(gg1Var, j3f.d(i34, -2.0f, i35, f4, 0.0f, i9, 0.0f));
+                    addView(gg1Var, l3f.d(i34, -2.0f, i35, f4, 0.0f, i9, 0.0f));
                 }
             }
             this.e = gg1Var;
@@ -237,9 +237,9 @@ public final class dj2 extends FrameLayout {
         TextView textView = new TextView(context);
         this.f = textView;
         if (i != 1 && i != 5) {
-            i13 = eyb.C6;
+            i13 = gyb.C6;
         } else {
-            i13 = eyb.g5;
+            i13 = gyb.g5;
         }
         textView.setTag(Integer.valueOf(i13));
         textView.setTextSize(1, 16.0f);
@@ -247,29 +247,29 @@ public final class dj2 extends FrameLayout {
         textView.setMaxLines(1);
         textView.setSingleLine(true);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        if (ii6.a0) {
+        if (ki6.a0) {
             i14 = 3;
         } else {
             i14 = 5;
         }
         textView.setGravity(i14 | 16);
-        if (ii6.a0) {
+        if (ki6.a0) {
             i15 = 3;
         } else {
             i15 = 5;
         }
         int i36 = i15 | 48;
         float f5 = i2;
-        addView(textView, j3f.d(-2, -1.0f, i36, f5, 0.0f, f5, 0.0f));
+        addView(textView, l3f.d(-2, -1.0f, i36, f5, 0.0f, f5, 0.0f));
         if (a()) {
-            yi2 yi2Var = new yi2(21, aybVar, context);
+            yi2 yi2Var = new yi2(21, cybVar, context);
             this.r = yi2Var;
             this.h = yi2Var;
             yi2Var.setDrawUnchecked(true);
             yi2Var.a(true, false);
             yi2Var.setDrawBackgroundAsArc(10);
             this.F = (byte) 21;
-            boolean z7 = ii6.a0;
+            boolean z7 = ki6.a0;
             int i37 = (z7 ? 5 : 3) | 48;
             if (z7) {
                 i20 = 0;
@@ -282,17 +282,17 @@ public final class dj2 extends FrameLayout {
             } else {
                 i21 = 0;
             }
-            addView(yi2Var, j3f.d(21, 21.0f, i37, f6, 16.0f, i21, 0.0f));
+            addView(yi2Var, l3f.d(21, 21.0f, i37, f6, 16.0f, i21, 0.0f));
         } else {
             if (i != 1 && i != 5) {
                 z2 = false;
             }
-            CheckBoxSquare checkBoxSquare = new CheckBoxSquare(aybVar, context, z2);
+            CheckBoxSquare checkBoxSquare = new CheckBoxSquare(cybVar, context, z2);
             this.n = checkBoxSquare;
             this.h = checkBoxSquare;
             this.F = (byte) 18;
             if (i == 5) {
-                boolean z8 = ii6.a0;
+                boolean z8 = ki6.a0;
                 int i38 = (z8 ? 5 : 3) | 16;
                 if (z8) {
                     i18 = 0;
@@ -305,13 +305,13 @@ public final class dj2 extends FrameLayout {
                 } else {
                     i19 = 0;
                 }
-                addView(checkBoxSquare, j3f.d(18, 18.0f, i38, f7, 0.0f, i19, 0.0f));
+                addView(checkBoxSquare, l3f.d(18, 18.0f, i38, f7, 0.0f, i19, 0.0f));
             } else if (i == 3) {
-                addView(checkBoxSquare, j3f.d(18, 18.0f, 51, 0.0f, 15.0f, 0.0f, 0.0f));
+                addView(checkBoxSquare, l3f.d(18, 18.0f, 51, 0.0f, 15.0f, 0.0f, 0.0f));
             } else {
-                boolean z9 = ii6.a0;
+                boolean z9 = ki6.a0;
                 if (i == 2) {
-                    addView(checkBoxSquare, j3f.d(18, 18.0f, (z9 ? 5 : 3) | 48, 0.0f, 15.0f, 0.0f, 0.0f));
+                    addView(checkBoxSquare, l3f.d(18, 18.0f, (z9 ? 5 : 3) | 48, 0.0f, 15.0f, 0.0f, 0.0f));
                 } else {
                     int i39 = (z9 ? 5 : 3) | 48;
                     if (z9) {
@@ -325,24 +325,24 @@ public final class dj2 extends FrameLayout {
                     } else {
                         i17 = 0;
                     }
-                    addView(checkBoxSquare, j3f.d(18, 18.0f, i39, f8, 16.0f, i17, 0.0f));
+                    addView(checkBoxSquare, l3f.d(18, 18.0f, i39, f8, 16.0f, i17, 0.0f));
                 }
             }
         }
         if (i == 6) {
             cj2 cj2Var = new cj2(this, context, 2131232170);
             this.w = cj2Var;
-            addView(cj2Var, j3f.i(-2.0f, -2.0f, 8388629, f5, 0.0f, i2 - 11, 0.0f));
+            addView(cj2Var, l3f.i(-2.0f, -2.0f, 8388629, f5, 0.0f, i2 - 11, 0.0f));
         } else if (i == 8) {
             cj2 cj2Var2 = new cj2(this, context, 0);
             this.w = cj2Var2;
-            addView(cj2Var2, j3f.i(-2.0f, -2.0f, 8388629, f5, 0.0f, i2 - 11, 0.0f));
+            addView(cj2Var2, l3f.i(-2.0f, -2.0f, 8388629, f5, 0.0f, i2 - 11, 0.0f));
         } else if (i == 7) {
-            this.y = new ad0((ayb) null);
+            this.y = new ad0((cyb) null);
             mf0 mf0Var = new mf0(context);
             this.x = mf0Var;
             mf0Var.setRoundRadius(bm.M(17.0f));
-            addView(mf0Var, j3f.i(34.0f, 34.0f, 8388627, 56.0f, 0.0f, 0.0f, 0.0f));
+            addView(mf0Var, l3f.i(34.0f, 34.0f, 8388627, 56.0f, 0.0f, 0.0f, 0.0f));
         }
         g();
     }
@@ -384,13 +384,13 @@ public final class dj2 extends FrameLayout {
             if (view == null) {
                 View view2 = new View(getContext());
                 this.J = view2;
-                int i2 = eyb.c6;
-                ayb aybVar = this.b;
-                xv9 c0 = eyb.c0(eyb.u0(i2, aybVar), 2, -1);
-                czb M = gzb.M(i2);
+                int i2 = gyb.c6;
+                cyb cybVar = this.b;
+                zv9 c0 = gyb.c0(gyb.u0(i2, cybVar), 2, -1);
+                ezb M = izb.M(i2);
                 view2.setBackground(c0);
-                gzb.j(view2, c0, null, M, aybVar);
-                addView(this.J, j3f.e(-1, -1, 119));
+                izb.j(view2, c0, null, M, cybVar);
+                addView(this.J, l3f.e(-1, -1, 119));
             }
             this.J.setOnClickListener(k1Var);
         }
@@ -406,12 +406,12 @@ public final class dj2 extends FrameLayout {
         if (view3 == null) {
             View view4 = new View(getContext());
             this.K = view4;
-            if (ii6.a0) {
+            if (ki6.a0) {
                 i = 5;
             } else {
                 i = 3;
             }
-            addView(view4, j3f.e(56, -1, i));
+            addView(view4, l3f.e(56, -1, i));
         }
         this.K.setOnClickListener(tVar);
     }
@@ -446,7 +446,7 @@ public final class dj2 extends FrameLayout {
         } catch (Exception unused) {
             f = 0.0f;
         }
-        if (ii6.a0) {
+        if (ki6.a0) {
             left = (view.getRight() - f) - bm.M(20.0f);
         } else {
             left = view.getLeft() + f + bm.M(4.0f);
@@ -460,36 +460,36 @@ public final class dj2 extends FrameLayout {
         int i3;
         int i4;
         boolean z = this.I;
-        ayb aybVar = this.b;
+        cyb cybVar = this.b;
         byte b = this.E;
         if (z) {
             if (b != 1 && b != 5) {
-                i4 = eyb.A6;
+                i4 = gyb.A6;
             } else {
-                i4 = eyb.d5;
+                i4 = gyb.d5;
             }
-            gzb.U(this.d, i4, aybVar);
+            izb.U(this.d, i4, cybVar);
         } else {
             if (b != 1 && b != 5) {
-                i = eyb.A6;
+                i = gyb.A6;
             } else {
-                i = eyb.d5;
+                i = gyb.d5;
             }
             gg1 gg1Var = this.c;
-            gzb.X(gg1Var, i, aybVar);
+            izb.X(gg1Var, i, cybVar);
             if (b != 1 && b != 5) {
-                i2 = eyb.D6;
+                i2 = gyb.D6;
             } else {
-                i2 = eyb.e5;
+                i2 = gyb.e5;
             }
-            gzb.G(gg1Var, i2, aybVar);
+            izb.G(gg1Var, i2, cybVar);
         }
         if (b != 1 && b != 5) {
-            i3 = eyb.C6;
+            i3 = gyb.C6;
         } else {
-            i3 = eyb.g5;
+            i3 = gyb.g5;
         }
-        gzb.X(this.f, i3, aybVar);
+        izb.X(this.f, i3, cybVar);
     }
 
     public jo getAnimatedTextView() {
@@ -527,17 +527,17 @@ public final class dj2 extends FrameLayout {
             if (this.E == 7) {
                 M += bm.M(39.0f);
             }
-            ayb aybVar = this.b;
-            if (aybVar != null) {
-                paint = aybVar.c("paintDivider");
+            cyb cybVar = this.b;
+            if (cybVar != null) {
+                paint = cybVar.c("paintDivider");
             } else {
                 paint = null;
             }
             if (paint == null) {
-                paint = eyb.h0;
+                paint = gyb.h0;
             }
             Paint paint2 = paint;
-            if (ii6.a0) {
+            if (ki6.a0) {
                 f2 = 0.0f;
             } else {
                 f2 = M;
@@ -545,7 +545,7 @@ public final class dj2 extends FrameLayout {
             float f3 = f2;
             float measuredHeight = getMeasuredHeight() - 1;
             int measuredWidth = getMeasuredWidth();
-            if (!ii6.a0) {
+            if (!ki6.a0) {
                 M = 0;
             }
             canvas.drawLine(f3, measuredHeight, measuredWidth - M, getMeasuredHeight() - 1, paint2);
@@ -613,9 +613,9 @@ public final class dj2 extends FrameLayout {
                 measuredWidth2 = ds1.k(11.0f, cj2Var.getMeasuredWidth(), measuredWidth2);
             }
             if (view2.getLayoutParams().width == -1) {
-                view2.measure(dt8.f(8.0f, (M - ((int) Math.abs(view2.getTranslationX()))) - measuredWidth2, 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), Integer.MIN_VALUE));
+                view2.measure(ft8.f(8.0f, (M - ((int) Math.abs(view2.getTranslationX()))) - measuredWidth2, 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), Integer.MIN_VALUE));
             } else {
-                view2.measure(dt8.f(8.0f, (M - ((int) Math.abs(view2.getTranslationX()))) - measuredWidth2, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), Integer.MIN_VALUE));
+                view2.measure(ft8.f(8.0f, (M - ((int) Math.abs(view2.getTranslationX()))) - measuredWidth2, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), Integer.MIN_VALUE));
             }
             mf0 mf0Var = this.x;
             if (mf0Var != null) {
@@ -653,9 +653,9 @@ public final class dj2 extends FrameLayout {
         if (view == null) {
             this.s = new View(getContext());
             Drawable mutate = getContext().getResources().getDrawable(2131230874).mutate();
-            gzb.x(this, mutate, eyb.A6, this.b, PorterDuff.Mode.MULTIPLY);
+            izb.x(this, mutate, gyb.A6, this.b, PorterDuff.Mode.MULTIPLY);
             this.s.setBackground(mutate);
-            addView(this.s, j3f.e(16, 16, 16));
+            addView(this.s, l3f.e(16, 16, 16));
         }
         f();
         this.s.animate().cancel();
@@ -736,7 +736,7 @@ public final class dj2 extends FrameLayout {
     public void setPad(int i) {
         int i2;
         int i3 = i * 40;
-        if (ii6.a0) {
+        if (ki6.a0) {
             i2 = -1;
         } else {
             i2 = 1;
@@ -766,24 +766,24 @@ public final class dj2 extends FrameLayout {
         int i2;
         if (this.I) {
             bj2 bj2Var = this.d;
-            gzb.q(bj2Var);
+            izb.q(bj2Var);
             bj2Var.setTextColor(i);
             return;
         }
         gg1 gg1Var = this.c;
-        gzb.q(gg1Var);
+        izb.q(gg1Var);
         gg1Var.setTextColor(i);
         byte b = this.E;
         if (b != 1 && b != 5) {
-            i2 = eyb.D6;
+            i2 = gyb.D6;
         } else {
-            i2 = eyb.e5;
+            i2 = gyb.e5;
         }
         if (gg1Var.getLinkTextColors() != null) {
             int defaultColor = gg1Var.getLinkTextColors().getDefaultColor();
-            ayb aybVar = this.b;
-            if (defaultColor == eyb.u0(i2, aybVar)) {
-                gzb.G(gg1Var, i2, aybVar);
+            cyb cybVar = this.b;
+            if (defaultColor == gyb.u0(i2, cybVar)) {
+                izb.G(gg1Var, i2, cybVar);
             }
         }
     }
@@ -795,12 +795,12 @@ public final class dj2 extends FrameLayout {
         this.x.g(tLObject, ad0Var);
         boolean z = tLObject instanceof TLRPC.User;
         if (z) {
-            o = tlc.r((TLRPC.User) tLObject);
+            o = wlc.r((TLRPC.User) tLObject);
         } else {
             o = by2.o(tLObject);
         }
-        if (z && ((TLRPC.User) tLObject).id == mj7.s1(glc.t0).O3) {
-            o = ii6.M0(2131752429, null);
+        if (z && ((TLRPC.User) tLObject).id == oj7.s1(ilc.t0).O3) {
+            o = ki6.M0(2131752429, null);
         }
         if (this.I) {
             bj2 bj2Var = this.d;
@@ -814,7 +814,7 @@ public final class dj2 extends FrameLayout {
         this(context, i, 17, false, null);
     }
 
-    public dj2(int i, ayb aybVar, Context context) {
-        this(context, i, 17, false, aybVar);
+    public dj2(int i, cyb cybVar, Context context) {
+        this(context, i, 17, false, cybVar);
     }
 }

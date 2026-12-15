@@ -1,68 +1,79 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class ama extends View {
-    public int a;
-    public final int b;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import android.os.Build;
+import java.lang.ref.WeakReference;
+public final class ama {
+    public static final Matrix e = new Matrix();
+    public static final float[] f = new float[4];
+    public final Shader.TileMode a;
+    public WeakReference b;
     public boolean c;
-    public boolean d;
+    public BitmapShader d;
 
-    public ama(Context context, qs9 qs9Var) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.a = 12;
-        int i = this.b;
-        if (i == 0) {
-            setBackground(null);
-        } else {
-            setBackgroundColor(i);
-        }
+    public ama(Shader.TileMode tileMode) {
+        this.a = tileMode;
     }
 
-    private int getBackgroundResId() {
-        boolean z = this.c;
-        boolean z2 = this.d;
-        if (z) {
-            if (z2) {
-                return 2131231235;
+    public static boolean a(float f2) {
+        if (Math.abs(f2 - 1.0f) <= 1.0E-4f) {
+            return true;
+        }
+        return false;
+    }
+
+    public static void d(Matrix matrix, float[] fArr) {
+        Matrix matrix2 = e;
+        matrix.invert(matrix2);
+        float[] fArr2 = f;
+        fArr2[0] = 0.0f;
+        fArr2[1] = 0.0f;
+        fArr2[2] = 1.0f;
+        fArr2[3] = 1.0f;
+        matrix2.mapPoints(fArr2);
+        fArr[0] = fArr2[2] - fArr2[0];
+        fArr[1] = fArr2[3] - fArr2[1];
+        fArr[2] = fArr2[0];
+        fArr[3] = fArr2[1];
+    }
+
+    public final void b(boolean z) {
+        int i;
+        if (this.c != z) {
+            this.c = z;
+            BitmapShader bitmapShader = this.d;
+            if (bitmapShader != null && Build.VERSION.SDK_INT >= 33) {
+                if (z) {
+                    i = 1;
+                } else {
+                    i = 2;
+                }
+                bitmapShader.setFilterMode(i);
             }
-            return 2131231236;
-        } else if (z2) {
-            return 2131231237;
-        } else {
-            return 2131232823;
         }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(this.a), 1073741824));
-    }
-
-    public void setSize(int i) {
-        this.a = i;
-    }
-
-    public ama(Context context, Object obj) {
-        this(context, (qs9) null);
-    }
-
-    public ama(Context context) {
-        this(context, (qs9) null);
-    }
-
-    public ama(Context context, int i, int i2) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.b = i;
-        this.a = 12;
-        if (i == 0) {
-            setBackground(null);
-        } else {
-            setBackgroundColor(i);
+    public final boolean c(Bitmap bitmap) {
+        int i;
+        WeakReference weakReference;
+        if (this.d != null && (weakReference = this.b) != null && weakReference.get() == bitmap) {
+            return false;
         }
+        this.b = new WeakReference(bitmap);
+        Shader.TileMode tileMode = this.a;
+        BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+        this.d = bitmapShader;
+        if (Build.VERSION.SDK_INT >= 33) {
+            if (this.c) {
+                i = 1;
+            } else {
+                i = 2;
+            }
+            bitmapShader.setFilterMode(i);
+        }
+        return true;
     }
 }

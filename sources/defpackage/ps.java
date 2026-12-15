@@ -1,5 +1,5 @@
 package defpackage;
-public final class ps implements jm7 {
+public final class ps implements lm7 {
     public final int a;
     public final String b;
 
@@ -26,6 +26,6 @@ public final class ps implements jm7 {
     }
 
     @Override
-    public final void b(rz6 rz6Var) {
+    public final void b(tz6 tz6Var) {
     }
 }

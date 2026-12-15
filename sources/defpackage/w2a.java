@@ -1,106 +1,123 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-public final class w2a extends Drawable {
-    public final RectF a = new RectF();
-    public final Paint b;
-    public final TextPaint c;
-    public int d;
-    public String e;
-    public final int f;
-    public int g;
-    public final short h;
+import android.app.Application;
+import android.os.Bundle;
+import java.lang.reflect.Constructor;
+public final class w2a implements dsc {
+    public final Application a;
+    public final csc b;
+    public final Bundle c;
+    public final s96 d;
+    public final op e;
 
-    public w2a(int i) {
-        String M0;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        this.g = 255;
-        this.h = (short) 255;
-        this.f = i;
-        qs9.o(textPaint, bm.M(11.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(1.0f));
-        if (i != 0) {
-            if (i != 2) {
-                M0 = ii6.M0(2131750802, null);
-            } else {
-                M0 = ii6.M0(2131744906, null);
+    public w2a(Application application, v2a v2aVar, Bundle bundle) {
+        csc cscVar;
+        this.e = v2aVar.g();
+        this.d = v2aVar.m();
+        this.c = bundle;
+        this.a = application;
+        if (application != null) {
+            cscVar = csc.H;
+            if (cscVar == null) {
+                cscVar = new csc(application);
+                csc.H = cscVar;
             }
         } else {
-            M0 = ii6.M0(2131745502, null);
+            cscVar = new csc(null);
         }
-        this.e = M0;
-        this.d = (int) Math.ceil(textPaint.measureText(M0));
+        this.b = cscVar;
     }
 
-    public final void a() {
-        String M0;
-        int i = this.f;
-        if (i != 0) {
-            if (i != 2) {
-                M0 = ii6.M0(2131750802, null);
+    @Override
+    public final asc e(Class cls, x43 x43Var) {
+        Constructor a;
+        asc b;
+        AutoCloseable autoCloseable;
+        Application application;
+        Constructor a2;
+        x43Var.getClass();
+        String str = (String) x43Var.b(cff.e);
+        if (str != null) {
+            if (x43Var.b(qsd.a) != null && x43Var.b(qsd.b) != null) {
+                Application application2 = (Application) x43Var.b(csc.I);
+                boolean isAssignableFrom = cm.class.isAssignableFrom(cls);
+                if (isAssignableFrom && application2 != null) {
+                    a2 = x2a.a(cls, x2a.a);
+                } else {
+                    a2 = x2a.a(cls, x2a.b);
+                }
+                if (a2 == null) {
+                    return this.b.e(cls, x43Var);
+                }
+                if (isAssignableFrom && application2 != null) {
+                    return x2a.b(cls, a2, application2, qsd.a(x43Var));
+                }
+                return x2a.b(cls, a2, qsd.a(x43Var));
+            } else if (this.d != null) {
+                s96 s96Var = this.d;
+                if (s96Var != null) {
+                    boolean isAssignableFrom2 = cm.class.isAssignableFrom(cls);
+                    if (isAssignableFrom2 && this.a != null) {
+                        a = x2a.a(cls, x2a.a);
+                    } else {
+                        a = x2a.a(cls, x2a.b);
+                    }
+                    if (a == null) {
+                        if (this.a != null) {
+                            return this.b.g(cls);
+                        }
+                        cm5 cm5Var = cm5.F;
+                        if (cm5Var == null) {
+                            cm5Var = new cm5((byte) 29);
+                            cm5.F = cm5Var;
+                        }
+                        return cm5Var.g(cls);
+                    }
+                    op opVar = this.e;
+                    opVar.getClass();
+                    Bundle bundle = this.c;
+                    Bundle c = opVar.c(str);
+                    Class[] clsArr = o2a.f;
+                    o2a a3 = u9f.a(c, bundle);
+                    p2a p2aVar = new p2a(str, a3);
+                    p2aVar.a(opVar, s96Var);
+                    r96 r96Var = ((ca6) s96Var).b;
+                    if (r96Var != r96.b && r96Var.compareTo(r96.d) < 0) {
+                        s96Var.a(new xe3(s96Var, opVar, (byte) 1));
+                    } else {
+                        opVar.g();
+                    }
+                    if (isAssignableFrom2 && (application = this.a) != null) {
+                        b = x2a.b(cls, a, application, a3);
+                    } else {
+                        b = x2a.b(cls, a, a3);
+                    }
+                    asc ascVar = b;
+                    ascVar.getClass();
+                    bsc bscVar = ascVar.a;
+                    if (bscVar.d) {
+                        bsc.a(p2aVar);
+                        return ascVar;
+                    }
+                    synchronized (bscVar.a) {
+                        autoCloseable = (AutoCloseable) bscVar.b.put("androidx.lifecycle.savedstate.vm.tag", p2aVar);
+                    }
+                    bsc.a(autoCloseable);
+                    return ascVar;
+                }
+                rfc.g("SavedStateViewModelFactory constructed with empty constructor supports only calls to create(modelClass: Class<T>, extras: CreationExtras).");
+                return null;
             } else {
-                M0 = ii6.M0(2131744906, null);
+                vrb.b("SAVED_STATE_REGISTRY_OWNER_KEY andVIEW_MODEL_STORE_OWNER_KEY must be provided in the creation extras tosuccessfully create a ViewModel.");
+                return null;
             }
-        } else {
-            M0 = ii6.M0(2131745502, null);
         }
-        if (!M0.equals(this.e)) {
-            this.e = M0;
-            this.d = (int) Math.ceil(this.c.measureText(M0));
-        }
-    }
-
-    public final void b(int i) {
-        this.c.setColor(i);
-        this.b.setColor(i);
-        this.g = Color.alpha(i);
+        vrb.b("VIEW_MODEL_KEY must always be provided by ViewModelProvider");
+        return null;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.a;
-        rectF.set(bounds);
-        canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), this.b);
-        canvas.drawText(this.e, rectF.left + bm.M(5.0f), rectF.top + bm.M(12.0f), this.c);
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(16.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(10.0f) + this.d;
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        if (this.h != i) {
-            int i2 = (int) ((i / 255.0f) * this.g);
-            this.b.setAlpha(i2);
-            this.c.setAlpha(i2);
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final asc f(uk2 uk2Var, x43 x43Var) {
+        return n4c.a(this, uk2Var, x43Var);
     }
 }

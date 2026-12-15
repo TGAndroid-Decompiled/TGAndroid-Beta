@@ -10,9 +10,9 @@ public final class yj4 extends ve3 {
     }
 
     @Override
-    public final void C(fh9 fh9Var, ue3 ue3Var) {
-        super.C(fh9Var, ue3Var);
-        View view = fh9Var.a;
+    public final void C(hh9 hh9Var, ue3 ue3Var) {
+        super.C(hh9Var, ue3Var);
+        View view = hh9Var.a;
         if (view instanceof ek4) {
             ek4 ek4Var = (ek4) view;
             if (ek4Var.x) {
@@ -33,9 +33,9 @@ public final class yj4 extends ve3 {
     }
 
     @Override
-    public final void f(fh9 fh9Var) {
-        super.f(fh9Var);
-        View view = fh9Var.a;
+    public final void f(hh9 hh9Var) {
+        super.f(hh9Var);
+        View view = hh9Var.a;
         view.setTranslationX(0.0f);
         if (view instanceof ek4) {
             ((ek4) view).a();
@@ -58,14 +58,14 @@ public final class yj4 extends ve3 {
     }
 
     @Override
-    public final boolean r(defpackage.fh9 r23, defpackage.p99 r24, int r25, int r26, int r27, int r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yj4.r(fh9, p99, int, int, int, int):boolean");
+    public final boolean r(defpackage.hh9 r23, defpackage.r99 r24, int r25, int r26, int r27, int r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yj4.r(hh9, r99, int, int, int, int):boolean");
     }
 
     @Override
-    public final void x(fh9 fh9Var) {
-        fh9Var.a.setTranslationX(0.0f);
-        View view = fh9Var.a;
+    public final void x(hh9 hh9Var) {
+        hh9Var.a.setTranslationX(0.0f);
+        View view = hh9Var.a;
         if (view instanceof ek4) {
             ((ek4) view).a();
         }

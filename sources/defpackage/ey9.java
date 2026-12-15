@@ -1,11 +1,15 @@
 package defpackage;
-public enum ey9 {
-    P480(480),
-    P360(360);
-    
-    public final short a;
 
-    ey9(int i) {
-        this.a = i;
+import java.io.File;
+public final class ey9 {
+    public final long a;
+    public final File b;
+    public volatile long c;
+    public volatile boolean d;
+    public volatile boolean e;
+
+    public ey9(long j, File file) {
+        this.a = j;
+        this.b = file;
     }
 }

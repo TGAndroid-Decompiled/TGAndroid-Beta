@@ -1,7 +1,20 @@
 package defpackage;
-public final class he5 extends py7 {
+
+import android.graphics.Paint;
+import android.view.ViewGroup;
+public final class he5 extends Paint {
+    public final xf5 a;
+
+    public he5(xf5 xf5Var) {
+        this.a = xf5Var;
+    }
+
     @Override
-    public final CharSequence d(int i) {
-        return ii6.G(i, "Minutes", new Object[0]);
+    public final void setAlpha(int i) {
+        super.setAlpha(i);
+        ViewGroup viewGroup = this.a.b;
+        if (viewGroup != null) {
+            viewGroup.invalidate();
+        }
     }
 }

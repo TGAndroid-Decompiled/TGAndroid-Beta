@@ -1,20 +1,21 @@
 package defpackage;
 public abstract class spe {
-    public static final void a(d03 d03Var, Throwable th) {
-        try {
-            yk ykVar = (yk) d03Var.get(am5.b);
-            if (ykVar != null) {
-                ykVar.c(th);
-            } else {
-                kpe.a(d03Var, th);
+    public static bne a(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        if (i != 4) {
+                            return null;
+                        }
+                        return bne.NEVER;
+                    }
+                    return bne.FAST_IF_RADIO_AWAKE;
+                }
+                return bne.UNMETERED_OR_DAILY;
             }
-        } catch (Throwable th2) {
-            if (th != th2) {
-                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                wve.a(runtimeException, th);
-                th = runtimeException;
-            }
-            kpe.a(d03Var, th);
+            return bne.UNMETERED_ONLY;
         }
+        return bne.DEFAULT;
     }
 }

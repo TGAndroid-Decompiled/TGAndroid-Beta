@@ -1,29 +1,31 @@
 package defpackage;
-
-import android.os.Build;
-import androidx.recyclerview.widget.RecyclerView;
-public final class r9c extends vg9 {
+public final class r9c implements Runnable {
     public final byte a;
-    public final bac b;
+    public final s9c b;
 
-    public r9c(bac bacVar, byte b) {
+    public r9c(s9c s9cVar, byte b) {
         this.a = b;
-        this.b = bacVar;
+        this.b = s9cVar;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        tt3 tt3Var;
+    public final void run() {
         byte b = this.a;
-        bac bacVar = this.b;
+        s9c s9cVar = this.b;
         switch (b) {
             case 0:
-                bacVar.A0();
+                s9cVar.F = null;
+                if (s9cVar.G != -1) {
+                    s9cVar.H.getNotificationCenter().j(s9cVar.G);
+                    s9cVar.G = -1;
+                    return;
+                }
                 return;
             default:
-                if (Build.VERSION.SDK_INT >= 31 && (tt3Var = bacVar.i1) != null) {
-                    tt3Var.f(i, i2);
-                    bacVar.z0();
+                s9cVar.F = null;
+                if (s9cVar.G != -1) {
+                    s9cVar.H.getNotificationCenter().j(s9cVar.G);
+                    s9cVar.G = -1;
                     return;
                 }
                 return;

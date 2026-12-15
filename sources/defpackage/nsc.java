@@ -1,8 +1,8 @@
 package defpackage;
-public interface nsc {
-    void a(int i);
-
-    void b(float f, int i, int i2);
-
-    void c(int i);
+public final class nsc {
+    public Object a;
+    public int b;
+    public boolean c;
+    public float d;
+    public float e;
 }

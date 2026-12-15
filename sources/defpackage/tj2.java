@@ -13,9 +13,9 @@ public final class tj2 implements Choreographer.FrameCallback {
     public static tj2 s;
     public final Choreographer a;
     public final SparseArray b;
-    public final rh9 c;
-    public final rh9 d;
-    public final rh9 e;
+    public final th9 c;
+    public final th9 d;
+    public final th9 e;
     public long f;
     public long h;
     public int n;
@@ -99,9 +99,9 @@ public final class tj2 implements Choreographer.FrameCallback {
         Choreographer choreographer = Choreographer.getInstance();
         this.a = choreographer;
         this.b = new SparseArray();
-        this.c = new rh9(0, false);
-        this.d = new rh9(0, false);
-        this.e = new rh9(0, false);
+        this.c = new th9(0, false);
+        this.d = new th9(0, false);
+        this.e = new th9(0, false);
         choreographer.postFrameCallback(this);
     }
 
@@ -109,7 +109,7 @@ public final class tj2 implements Choreographer.FrameCallback {
         if (Looper.myLooper() == Looper.getMainLooper()) {
             return;
         }
-        trb.b("Choreographer60FpsContent must be used on the main thread");
+        vrb.b("Choreographer60FpsContent must be used on the main thread");
     }
 
     public static tj2 d() {
@@ -152,19 +152,19 @@ public final class tj2 implements Choreographer.FrameCallback {
             this.h = j;
             if (j4 >= 16666666) {
                 this.f = j4 % 16666666;
-                rh9 rh9Var = this.d;
-                rh9 rh9Var2 = this.c;
-                rh9 rh9Var3 = this.e;
+                th9 th9Var = this.d;
+                th9 th9Var2 = this.c;
+                th9 th9Var3 = this.e;
                 SparseArray sparseArray = this.b;
                 long j5 = 1 << this.n;
                 int i = 0;
                 while (i < sparseArray.size()) {
                     sj2 sj2Var = (sj2) sparseArray.valueAt(i);
                     if ((sj2Var.a & j5) != j3) {
-                        rh9 rh9Var4 = sj2Var.d;
-                        if (rh9Var4 != null) {
+                        th9 th9Var4 = sj2Var.d;
+                        if (th9Var4 != null) {
                             sj2Var.d = null;
-                            Iterator it = rh9Var4.iterator();
+                            Iterator it = th9Var4.iterator();
                             while (it.hasNext()) {
                                 ((Runnable) it.next()).run();
                             }
@@ -193,18 +193,18 @@ public final class tj2 implements Choreographer.FrameCallback {
                                     ((EditTextBoldCursor) enVar.b).invalidate();
                                     break;
                                 default:
-                                    eb9 eb9Var = (eb9) enVar.b;
-                                    int i3 = eb9Var.L0 + 1;
-                                    eb9Var.L0 = i3;
+                                    gb9 gb9Var = (gb9) enVar.b;
+                                    int i3 = gb9Var.L0 + 1;
+                                    gb9Var.L0 = i3;
                                     if (i3 > 10) {
-                                        eb9Var.M0 = true;
+                                        gb9Var.M0 = true;
                                     }
-                                    eb9Var.h();
-                                    if (!eb9Var.P0) {
+                                    gb9Var.h();
+                                    if (!gb9Var.P0) {
                                         break;
                                     } else {
-                                        eb9Var.O0 = true;
-                                        eb9Var.t();
+                                        gb9Var.O0 = true;
+                                        gb9Var.t();
                                         break;
                                     }
                             }
@@ -217,22 +217,22 @@ public final class tj2 implements Choreographer.FrameCallback {
                     i++;
                     j3 = 0;
                 }
-                Iterator it4 = rh9Var3.iterator();
+                Iterator it4 = th9Var3.iterator();
                 while (it4.hasNext()) {
                     ((View) it4.next()).invalidate();
                 }
-                Iterator it5 = rh9Var2.iterator();
+                Iterator it5 = th9Var2.iterator();
                 while (it5.hasNext()) {
                     ((Drawable) it5.next()).invalidateSelf();
                 }
-                rh9Var3.clear();
-                rh9Var2.clear();
+                th9Var3.clear();
+                th9Var2.clear();
                 if (this.n % 2 == 0) {
-                    Iterator it6 = rh9Var.iterator();
+                    Iterator it6 = th9Var.iterator();
                     while (it6.hasNext()) {
                         ((Drawable) it6.next()).invalidateSelf();
                     }
-                    rh9Var.clear();
+                    th9Var.clear();
                 }
                 int i4 = this.n + 1;
                 this.n = i4;
@@ -293,8 +293,8 @@ public final class tj2 implements Choreographer.FrameCallback {
             while (true) {
                 SparseArray sparseArray = this.b;
                 if (i < sparseArray.size()) {
-                    rh9 rh9Var = ((sj2) sparseArray.valueAt(i)).d;
-                    if (rh9Var == null || !rh9Var.remove(runnable)) {
+                    th9 th9Var = ((sj2) sparseArray.valueAt(i)).d;
+                    if (th9Var == null || !th9Var.remove(runnable)) {
                         i++;
                     } else {
                         return;

@@ -1,60 +1,67 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class s3c extends yd2 {
-    private final Path je;
-    public final Paint ke;
-    public final int le;
-    public final int me;
-    public final int ne;
-    public final u3c oe;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
+public final class s3c implements View.OnClickListener {
+    public final oc7 a;
+    public final gw1 b;
+    public final gg9 c;
+    public final LinearLayout d;
+    public final v06 e;
+    public final v06 f;
+    public final w3c h;
 
-    public s3c(u3c u3cVar, Context context, int i, ayb aybVar, int i2, int i3, int i4) {
-        super(context, i, false, null, aybVar);
-        this.oe = u3cVar;
-        this.le = i2;
-        this.me = i3;
-        this.ne = i4;
-        this.je = new Path();
-        this.ke = new Paint(1);
+    public s3c(w3c w3cVar, oc7 oc7Var, gw1 gw1Var, gg9 gg9Var, LinearLayout linearLayout, v06 v06Var, v06 v06Var2) {
+        this.h = w3cVar;
+        this.a = oc7Var;
+        this.b = gw1Var;
+        this.c = gg9Var;
+        this.d = linearLayout;
+        this.e = v06Var;
+        this.f = v06Var2;
     }
 
     @Override
-    public final void i1(Canvas canvas) {
-        this.V4 = 0;
-        this.W4 = this.T4.size() - 1;
-        super.i1(canvas);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        int e2 = e2(this.le);
-        float W1 = W1(e2);
-        float V1 = V1(e2);
-        RectF rectF = bm.P;
-        rectF.set(getPollButtonsLeft(), W1, getPollButtonsRight(), V1);
-        this.je.rewind();
-        this.je.addRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), Path.Direction.CW);
-        Paint paint = this.ke;
-        paint.setColor(0);
-        paint.setShadowLayer(bm.M(2.0f), 0.0f, bm.M(0.66f), eyb.p1(this.oe.y * 0.2f, -16777216));
-        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), paint);
-        canvas.clipPath(this.je);
-        c1(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(this.me, this.ne);
-    }
-
-    @Override
-    public final void setPressed(boolean z) {
+    public final void onClick(View view) {
+        oc7 oc7Var = this.a;
+        ArrayList arrayList = oc7Var.b;
+        ArrayList arrayList2 = oc7Var.c;
+        if (!arrayList2.isEmpty()) {
+            int size = arrayList2.size();
+            w3c w3cVar = this.h;
+            gw1 gw1Var = this.b;
+            if (size == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
+                TLObject tLObject = (TLObject) arrayList2.get(0);
+                if (tLObject == null) {
+                    return;
+                }
+                Bundle bundle = new Bundle();
+                if (tLObject instanceof TLRPC.User) {
+                    bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
+                } else if (tLObject instanceof TLRPC.Chat) {
+                    bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
+                }
+                gw1Var.presentFragment(new ProfileActivity(bundle, null));
+                w3cVar.b(false);
+                return;
+            }
+            if (joa.Y0 > 0 && gw1Var.m1.getKeyboardHeight() < bm.M(20.0f)) {
+                e41 t = new m41(x21.a(w3cVar.getContext()), w3cVar.a).t(bm.V2(ki6.M0(2131748206, null)), null);
+                gw1Var.C1 = t;
+                t.j = 4000;
+                t.j();
+                joa.O(joa.Y0 - 1);
+            }
+            gg9 gg9Var = this.c;
+            gg9Var.requestLayout();
+            this.d.requestLayout();
+            gg9Var.getAdapter().f();
+            this.e.N(this.f);
+        }
     }
 }

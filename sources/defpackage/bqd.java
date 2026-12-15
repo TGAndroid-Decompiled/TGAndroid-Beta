@@ -1,30 +1,92 @@
 package defpackage;
-public abstract class bqd {
-    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
 
-    public static String a(int i, byte[] bArr) {
-        int i2;
-        int length = bArr.length;
-        int i3 = length << 1;
-        if (i > 0) {
-            i2 = length / i;
-        } else {
-            i2 = 0;
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+public abstract class bqd extends AbstractList implements i0e {
+    public boolean a = true;
+
+    @Override
+    public final boolean add(Object obj) {
+        h();
+        return super.add(obj);
+    }
+
+    @Override
+    public boolean addAll(int i, Collection collection) {
+        h();
+        return super.addAll(i, collection);
+    }
+
+    @Override
+    public void clear() {
+        h();
+        super.clear();
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        char[] cArr = new char[i3 + i2];
-        int i4 = 0;
-        for (int i5 = 0; i5 < length; i5++) {
-            if (i > 0 && i5 % i == 0 && i4 > 0) {
-                cArr[i4] = '-';
-                i4++;
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
             }
-            int i6 = i4 + 1;
-            byte b = bArr[i5];
-            char[] cArr2 = a;
-            cArr[i4] = cArr2[(b & 240) >>> 4];
-            i4 += 2;
-            cArr[i6] = cArr2[b & 15];
         }
-        return new String(cArr);
+        return true;
+    }
+
+    public final void h() {
+        if (this.a) {
+            return;
+        }
+        bbd.b();
+    }
+
+    @Override
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        h();
+        return super.remove(obj);
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        h();
+        return super.removeAll(collection);
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        h();
+        return super.retainAll(collection);
+    }
+
+    @Override
+    public boolean addAll(Collection collection) {
+        h();
+        return super.addAll(collection);
     }
 }

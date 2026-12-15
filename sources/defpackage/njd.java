@@ -1,40 +1,62 @@
 package defpackage;
 
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.URL;
-public final class njd implements Runnable {
-    public static final vi0 c = new vi0("RevokeAccessOperation", new String[0]);
-    public final String a;
-    public final bcb b;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+public final class njd extends b65 {
+    public final Bundle F;
 
-    public njd(String str) {
-        l7f.f(str);
-        this.a = str;
-        this.b = new bcb(null, (byte) 0);
+    public njd(hh4 hh4Var, i65 i65Var, j65 j65Var, Context context, Looper looper) {
+        super(212, hh4Var, i65Var, j65Var, context, looper);
+        this.F = new Bundle();
     }
 
     @Override
-    public final void run() {
-        vi0 vi0Var = c;
-        Status status = Status.h;
-        try {
-            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://accounts.google.com/o/oauth2/revoke?token=".concat(this.a)).openConnection();
-            httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
-            int responseCode = httpURLConnection.getResponseCode();
-            if (responseCode == 200) {
-                status = Status.e;
-            } else {
-                Log.e(vi0Var.b, vi0Var.b("Unable to revoke access!", new Object[0]));
-            }
-            vi0Var.a("Response Code: " + responseCode, new Object[0]);
-        } catch (IOException e) {
-            Log.e(vi0Var.b, vi0Var.b("IOException when revoking access: ".concat(String.valueOf(e.toString())), new Object[0]));
-        } catch (Exception e2) {
-            Log.e(vi0Var.b, vi0Var.b("Exception when revoking access: ".concat(String.valueOf(e2.toString())), new Object[0]));
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        this.b.a(status);
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.identity.internal.ISignInService");
+        if (queryLocalInterface instanceof hkd) {
+            return (hkd) queryLocalInterface;
+        }
+        return new yed(iBinder, "com.google.android.gms.auth.api.identity.internal.ISignInService", (byte) 2);
+    }
+
+    @Override
+    public final yb4[] f() {
+        return aud.b;
+    }
+
+    @Override
+    public final Bundle h() {
+        return this.F;
+    }
+
+    @Override
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.auth.api.identity.internal.ISignInService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.auth.api.identity.service.signin.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

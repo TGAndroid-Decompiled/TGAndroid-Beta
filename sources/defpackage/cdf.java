@@ -1,24 +1,28 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class cdf {
-    public final Float a;
+import java.util.concurrent.Callable;
+public final class cdf implements Callable {
+    public final byte a;
+    public final ysa b;
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof cdf)) {
-            return false;
-        }
-        cdf cdfVar = (cdf) obj;
-        if (j6f.a(null, null) && j6f.a(this.a, cdfVar.a) && j6f.a(null, null)) {
-            return true;
-        }
-        return false;
+    public cdf(ysa ysaVar, byte b) {
+        this.a = b;
+        this.b = ysaVar;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, this.a, null});
+    @Override
+    public final Object call() {
+        switch (this.a) {
+            case 0:
+                return this.b.a();
+            case 1:
+                return this.b.a();
+            case 2:
+                return this.b.a();
+            case 3:
+                return this.b.a();
+            default:
+                return this.b.a();
+        }
     }
 }

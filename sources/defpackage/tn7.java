@@ -1,44 +1,69 @@
 package defpackage;
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.Delayed;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
-public final class tn7 extends qn7 implements ScheduledExecutorService {
-    public final ScheduledExecutorService b;
+public final class tn7 extends nye implements ScheduledFuture, qe6, Future {
+    public final u2 b;
+    public final ScheduledFuture c;
 
-    public tn7(ScheduledExecutorService scheduledExecutorService) {
-        super(scheduledExecutorService);
-        this.b = scheduledExecutorService;
+    public tn7(u2 u2Var, ScheduledFuture scheduledFuture) {
+        this.b = u2Var;
+        this.c = scheduledFuture;
     }
 
     @Override
-    public final void close() {
-        a3.g(this);
+    public final void b(Runnable runnable, Executor executor) {
+        this.b.b(runnable, executor);
     }
 
     @Override
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        rgc rgcVar = new rgc(Executors.callable(runnable, null));
-        return new rn7(rgcVar, this.b.schedule(rgcVar, j, timeUnit));
+    public final boolean cancel(boolean z) {
+        boolean e = e(z);
+        if (e) {
+            this.c.cancel(z);
+        }
+        return e;
     }
 
     @Override
-    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        sn7 sn7Var = new sn7(runnable);
-        return new rn7(sn7Var, this.b.scheduleAtFixedRate(sn7Var, j, j2, timeUnit));
+    public final int compareTo(Delayed delayed) {
+        return this.c.compareTo(delayed);
     }
 
     @Override
-    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        sn7 sn7Var = new sn7(runnable);
-        return new rn7(sn7Var, this.b.scheduleWithFixedDelay(sn7Var, j, j2, timeUnit));
+    public final Object d() {
+        return this.b;
+    }
+
+    public final boolean e(boolean z) {
+        return this.b.cancel(z);
     }
 
     @Override
-    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        rgc rgcVar = new rgc(callable);
-        return new rn7(rgcVar, this.b.schedule(rgcVar, j, timeUnit));
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.c.getDelay(timeUnit);
+    }
+
+    @Override
+    public final boolean isCancelled() {
+        return this.b.isCancelled();
+    }
+
+    @Override
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    @Override
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

@@ -8,7 +8,7 @@ import android.os.Parcel;
 import android.os.SystemClock;
 import android.util.Log;
 import java.nio.charset.StandardCharsets;
-public final class n extends Binder implements ur5 {
+public final class n extends Binder implements wr5 {
     public static final int b = 0;
     public final WidgetEngineService a;
 
@@ -28,24 +28,24 @@ public final class n extends Binder implements ur5 {
     }
 
     @Override
-    public final long G(byte[] bArr, byte[] bArr2, float f, float f2, int i, byte[] bArr3, byte[] bArr4, byte[] bArr5, byte[] bArr6, boolean z, wr5 wr5Var) {
+    public final long G(byte[] bArr, byte[] bArr2, float f, float f2, int i, byte[] bArr3, byte[] bArr4, byte[] bArr5, byte[] bArr6, boolean z, yr5 yr5Var) {
         if (WidgetSandboxNative.available()) {
             if (!WidgetEngineService.e) {
                 SystemClock.uptimeMillis();
-                String g = WidgetEngineService.g(new f3c(this.a.getAssets(), (byte) 23));
+                String g = WidgetEngineService.g(new h3c(this.a.getAssets(), (byte) 23));
                 SystemClock.uptimeMillis();
-                long create = WidgetSandboxNative.create(g.getBytes(StandardCharsets.UTF_8), bArr, bArr2, f, f2, i, bArr3, bArr4, bArr5, bArr6, z, new WidgetEngineBackend(wr5Var, f2));
-                Object obj = mtd.a;
+                long create = WidgetSandboxNative.create(g.getBytes(StandardCharsets.UTF_8), bArr, bArr2, f, f2, i, bArr3, bArr4, bArr5, bArr6, z, new WidgetEngineBackend(yr5Var, f2));
+                Object obj = otd.a;
                 synchronized (obj) {
-                    mtd.b++;
+                    otd.b++;
                     obj.notifyAll();
                 }
                 return create;
             }
-            trb.b("Widget engine: no seccomp filter on this device");
+            vrb.b("Widget engine: no seccomp filter on this device");
             return 0L;
         }
-        trb.b(WidgetEngineService.e());
+        vrb.b(WidgetEngineService.e());
         return 0L;
     }
 
@@ -64,7 +64,7 @@ public final class n extends Binder implements ur5 {
         if (!WidgetEngineService.e && WidgetSandboxNative.available()) {
             SystemClock.uptimeMillis();
             try {
-                String g = WidgetEngineService.g(new f3c(this.a.getAssets(), (byte) 23));
+                String g = WidgetEngineService.g(new h3c(this.a.getAssets(), (byte) 23));
                 SystemClock.uptimeMillis();
                 WidgetEngineBackend.warmFonts(this.a.getResources().getDisplayMetrics().density);
                 SystemClock.uptimeMillis();
@@ -93,7 +93,7 @@ public final class n extends Binder implements ur5 {
     @Override
     public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
         Parcel parcel3;
-        wr5 wr5Var;
+        yr5 yr5Var;
         boolean z;
         boolean z2;
         boolean z3;
@@ -126,18 +126,18 @@ public final class n extends Binder implements ur5 {
                 }
                 IBinder readStrongBinder = parcel.readStrongBinder();
                 if (readStrongBinder == null) {
-                    wr5Var = null;
+                    yr5Var = null;
                 } else {
                     IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("org.telegram.utils.twidget.IWidgetEngineCallback");
-                    if (queryLocalInterface != null && (queryLocalInterface instanceof wr5)) {
-                        wr5Var = (wr5) queryLocalInterface;
+                    if (queryLocalInterface != null && (queryLocalInterface instanceof yr5)) {
+                        yr5Var = (yr5) queryLocalInterface;
                     } else {
                         ?? obj = new Object();
                         obj.a = readStrongBinder;
-                        wr5Var = obj;
+                        yr5Var = obj;
                     }
                 }
-                long G = G(createByteArray, createByteArray2, readFloat, readFloat2, readInt, createByteArray3, createByteArray4, createByteArray5, createByteArray6, z6, wr5Var);
+                long G = G(createByteArray, createByteArray2, readFloat, readFloat2, readInt, createByteArray3, createByteArray4, createByteArray5, createByteArray6, z6, yr5Var);
                 parcel2.writeNoException();
                 parcel2.writeLong(G);
                 break;
@@ -238,8 +238,8 @@ public final class n extends Binder implements ur5 {
             @Override
             public final void run() {
                 WidgetSandboxNative.destroy(j);
-                synchronized (mtd.a) {
-                    mtd.b = Math.max(0, mtd.b - 1);
+                synchronized (otd.a) {
+                    otd.b = Math.max(0, otd.b - 1);
                 }
             }
         });
@@ -264,7 +264,7 @@ public final class n extends Binder implements ur5 {
             }
             return;
         }
-        trb.b(WidgetEngineService.e());
+        vrb.b(WidgetEngineService.e());
     }
 
     @Override

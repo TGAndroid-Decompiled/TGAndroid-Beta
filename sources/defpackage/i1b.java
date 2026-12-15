@@ -1,67 +1,45 @@
 package defpackage;
 
-import android.content.Context;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class i1b implements zmc {
-    public final t4b a;
-    public final b25 b;
-    public final jk c;
-    public final TL_stars.TL_starGiftUnique d;
+public final class i1b implements RequestDelegate {
+    public final byte a = 1;
+    public final v4b b;
+    public final long c;
+    public final long d;
     public final long e;
-    public final TLRPC.TL_textWithEntities f;
-    public final boolean g;
+    public final Object f;
 
-    public i1b(t4b t4bVar, b25 b25Var, jk jkVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
-        this.a = t4bVar;
-        this.b = b25Var;
-        this.c = jkVar;
-        this.d = tL_starGiftUnique;
-        this.e = j;
-        this.f = tL_textWithEntities;
-        this.g = z;
+    public i1b(v4b v4bVar, long j, long j2, cnc cncVar, long j3) {
+        this.b = v4bVar;
+        this.c = j;
+        this.d = j2;
+        this.f = cncVar;
+        this.e = j3;
     }
 
     @Override
-    public final void a(Object obj) {
-        TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift = (TLRPC.TL_payments_paymentFormStarGift) obj;
-        final t4b t4bVar = this.a;
-        t4bVar.b2.setLoading(false);
-        final b25 b25Var = this.b;
-        if (b25Var != null) {
-            b25Var.z0(false);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                v4b v4bVar = this.b;
+                v4bVar.getClass();
+                bm.f3(new v1b(v4bVar, (de) obj, tLObject, this.c, this.d, this.e, tL_error));
+                return;
+            default:
+                bm.f3(new v1b(this.b, tLObject, this.c, this.d, (cnc) obj, tL_error, this.e));
+                return;
         }
-        if (tL_payments_paymentFormStarGift == null) {
-            return;
-        }
-        v3b v3bVar = new v3b(this.c, tL_payments_paymentFormStarGift);
-        Context context = t4bVar.getContext();
-        ayb aybVar = t4bVar.H0;
-        int i = t4bVar.a;
-        String o1 = t4bVar.o1();
-        final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
-        final long j = this.e;
-        final TLRPC.TL_textWithEntities tL_textWithEntities = this.f;
-        final boolean z = this.g;
-        x3b x3bVar = new x3b(context, aybVar, tL_starGiftUnique, v3bVar, i, j, o1, false, new smc() {
-            @Override
-            public final void a(Object obj2, Object obj3) {
-                v3b v3bVar2 = (v3b) obj2;
-                u11 u11Var = (u11) obj3;
-                u11Var.d();
-                t4b t4bVar2 = t4b.this;
-                e7b u = e7b.u(t4bVar2.a, v3bVar2.a);
-                TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift2 = v3bVar2.b;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
-                long j2 = j;
-                u.f(tL_payments_paymentFormStarGift2, tL_starGiftUnique2, j2, tL_textWithEntities, z, new yb8(t4bVar2, u11Var, tL_starGiftUnique2, j2, b25Var, (byte) 1));
-            }
-        });
-        x3bVar.p = tL_textWithEntities;
-        x3bVar.q = z;
-        if (w18.g(t4bVar.a, tL_starGiftUnique, j)) {
-            x3bVar.k = new du0(t4bVar, tL_starGiftUnique, j, tL_textWithEntities, z, b25Var, (byte) 7);
-        }
-        x3bVar.b();
+    }
+
+    public i1b(v4b v4bVar, de deVar, long j, long j2, long j3) {
+        this.b = v4bVar;
+        this.f = deVar;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
     }
 }

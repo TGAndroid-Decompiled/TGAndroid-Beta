@@ -19,19 +19,19 @@ public final class tp4 extends ViewGroup {
         int i2;
         up4 up4Var = this.a;
         boolean z = up4Var.d;
-        if (z && eyb.e3 != null) {
+        if (z && gyb.e3 != null) {
             if (z) {
                 i = bm.M(3.0f);
             } else {
                 i = 0;
             }
-            eyb.e3.setAlpha(255);
-            eyb.e3.setBounds(i - bm.M(2.0f), i - bm.M(1.0f), bm.M(2.0f) + (up4Var.A - i), bm.M(2.0f) + (up4Var.B - i));
-            eyb.e3.draw(canvas);
-            Paint paint = eyb.Q1;
+            gyb.e3.setAlpha(255);
+            gyb.e3.setBounds(i - bm.M(2.0f), i - bm.M(1.0f), bm.M(2.0f) + (up4Var.A - i), bm.M(2.0f) + (up4Var.B - i));
+            gyb.e3.draw(canvas);
+            Paint paint = gyb.Q1;
             if (paint != null) {
-                paint.setColor(eyb.v0(null, eyb.la, false));
-                canvas.drawCircle(up4Var.A / 2.0f, up4Var.B / 2.0f, ((i2 - (i << 1)) / 2.0f) - bm.M(0.5f), eyb.Q1);
+                paint.setColor(gyb.v0(null, gyb.la, false));
+                canvas.drawCircle(up4Var.A / 2.0f, up4Var.B / 2.0f, ((i2 - (i << 1)) / 2.0f) - bm.M(0.5f), gyb.Q1);
             }
         }
         super.dispatchDraw(canvas);

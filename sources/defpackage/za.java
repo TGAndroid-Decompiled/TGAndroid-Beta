@@ -3,14 +3,14 @@ package defpackage;
 import android.app.Activity;
 import android.content.Context;
 import org.telegram.ui.ActionBar.e;
-public final class za extends yjc {
+public final class za extends akc {
     public final byte o3;
     public final Object p3;
 
-    public za(Context context, int i, gr8 gr8Var, z29 z29Var, z29 z29Var2, ayb aybVar, mpa mpaVar) {
-        super(context, i, 0, false, gr8Var, z29Var, z29Var2, aybVar, 3, 1);
+    public za(Context context, int i, ir8 ir8Var, b39 b39Var, b39 b39Var2, cyb cybVar, opa opaVar) {
+        super(context, i, 0, false, ir8Var, b39Var, b39Var2, cybVar, 3, 1);
         this.o3 = (byte) 3;
-        this.p3 = mpaVar;
+        this.p3 = opaVar;
     }
 
     @Override
@@ -50,7 +50,7 @@ public final class za extends yjc {
     public final void R1() {
         switch (this.o3) {
             case 2:
-                bm.e0(((tkb) this.p3).b, new mb7(this, (byte) 4));
+                bm.e0(((vkb) this.p3).b, new ob7(this, (byte) 4));
                 return;
             default:
                 return;
@@ -86,15 +86,15 @@ public final class za extends yjc {
                 return;
             case 3:
                 super.onLayout(z, i, i2, i3, i4);
-                ((mpa) obj).s();
+                ((opa) obj).s();
                 return;
             case 4:
                 super.onLayout(z, i, i2, i3, i4);
-                ((im9) obj).z0();
+                ((km9) obj).z0();
                 return;
             case 5:
                 super.onLayout(z, i, i2, i3, i4);
-                ((vjc) obj).c = -1;
+                ((xjc) obj).c = -1;
                 return;
         }
     }
@@ -114,26 +114,26 @@ public final class za extends yjc {
         }
     }
 
-    public za(tkb tkbVar, Activity activity, int i, up7 up7Var, us6 us6Var, s83 s83Var) {
-        super(activity, i, 0, false, up7Var, us6Var, null, s83Var, -1, 0);
+    public za(vkb vkbVar, Activity activity, int i, wp7 wp7Var, ws6 ws6Var, s83 s83Var) {
+        super(activity, i, 0, false, wp7Var, ws6Var, null, s83Var, -1, 0);
         this.o3 = (byte) 2;
-        this.p3 = tkbVar;
+        this.p3 = vkbVar;
     }
 
-    public za(ib ibVar, Activity activity, int i, c cVar, xa xaVar, er5 er5Var) {
-        super(activity, i, 0, false, cVar, xaVar, null, er5Var);
+    public za(ib ibVar, Activity activity, int i, c cVar, xa xaVar, gr5 gr5Var) {
+        super(activity, i, 0, false, cVar, xaVar, null, gr5Var);
         this.o3 = (byte) 0;
         this.p3 = ibVar;
     }
 
-    public za(l32 l32Var, Context context, int i, c cVar, f32 f32Var, f32 f32Var2, ayb aybVar) {
-        super(context, i, 0, false, cVar, f32Var, f32Var2, aybVar);
+    public za(l32 l32Var, Context context, int i, c cVar, f32 f32Var, f32 f32Var2, cyb cybVar) {
+        super(context, i, 0, false, cVar, f32Var, f32Var2, cybVar);
         this.o3 = (byte) 1;
         this.p3 = l32Var;
     }
 
-    public za(e eVar, e eVar2, smc smcVar, xmc xmcVar, ymc ymcVar, byte b) {
-        super(eVar2, smcVar, xmcVar, ymcVar);
+    public za(e eVar, e eVar2, vmc vmcVar, anc ancVar, bnc bncVar, byte b) {
+        super(eVar2, vmcVar, ancVar, bncVar);
         this.o3 = b;
         this.p3 = eVar;
     }

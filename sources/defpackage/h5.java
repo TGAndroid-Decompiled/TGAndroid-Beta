@@ -18,7 +18,7 @@ public final class h5 implements DialogInterface.OnDismissListener {
             case 1:
                 return;
             case 2:
-                faf.a.edit().putInt("dismissed_count", faf.a.getInt("dismissed_count", 0) + 1).apply();
+                haf.a.edit().putInt("dismissed_count", haf.a.getInt("dismissed_count", 0) + 1).apply();
                 return;
             case 3:
             case 4:
@@ -29,7 +29,7 @@ public final class h5 implements DialogInterface.OnDismissListener {
             case 6:
                 return;
             default:
-                pbd.i = false;
+                rbd.i = false;
                 return;
         }
     }

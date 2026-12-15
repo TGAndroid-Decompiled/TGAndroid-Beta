@@ -1,17 +1,37 @@
 package defpackage;
-public final class rvd implements gz7 {
-    public static final rvd a = new Object();
 
-    static {
-        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)));
+import java.util.Iterator;
+public final class rvd extends ysd {
+    public final transient bwd h;
+    public final transient vvd n;
+
+    public rvd(bwd bwdVar, vvd vvdVar) {
+        super((byte) 1);
+        this.h = bwdVar;
+        this.n = vvdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

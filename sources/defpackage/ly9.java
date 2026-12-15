@@ -1,107 +1,107 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.lang.reflect.Array;
-import org.telegram.messenger.a;
-public abstract class ly9 {
-    public static final String[] a = {"round_video_switch_back_to_front_ms", "round_video_switch_front_to_back_ms"};
-    public static final int[][] b = (int[][]) Array.newInstance(Integer.TYPE, 2, 8);
-    public static final int[] c = new int[2];
-    public static final int[] d = new int[2];
-    public static boolean e;
+import android.content.Context;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.Locale;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+public final class ly9 extends e {
+    public static final int[] d = {750000, 1000000, 1200000, 2000000};
+    public final byte a;
+    public gg9 b;
+    public fg9 c;
 
-    public static int a(int i) {
-        int i2 = c[i];
-        if (i2 == 0) {
-            if (i == 0) {
-                return 680;
-            }
-            return 630;
-        }
-        int i3 = 0;
-        for (int i4 = 0; i4 < i2; i4++) {
-            i3 += b[i][i4];
-        }
-        return Math.round(i3 / i2);
+    public ly9(Bundle bundle, byte b) {
+        super(bundle);
+        this.a = b;
     }
 
-    public static void b() {
-        int[] iArr = c;
-        if (!e) {
-            e = true;
-            SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
-            int i = 0;
-            while (true) {
-                String[] strArr = a;
-                if (i < 2) {
-                    String string = sharedPreferences.getString(strArr[i], null);
-                    if (string != null && !string.isEmpty()) {
-                        String[] split = string.split(",");
-                        for (int max = Math.max(0, split.length - 8); max < split.length; max++) {
-                            try {
-                                int max2 = Math.max(200, Math.min(2000, Integer.parseInt(split[max])));
-                                int[] iArr2 = b[i];
-                                int i2 = iArr[i];
-                                iArr[i] = i2 + 1;
-                                iArr2[i2] = max2;
-                            } catch (NumberFormatException unused) {
-                            }
-                        }
-                        d[i] = iArr[i] % 8;
-                    }
-                    i++;
-                } else {
-                    return;
-                }
-            }
-        }
-    }
-
-    public static void c(int i) {
-        int i2;
-        int i3 = c[i];
-        if (i3 == 8) {
-            i2 = d[i];
+    public static String a0(int i) {
+        if (i % 1000000 == 0) {
+            return (i / 1000000) + " Mbps";
+        } else if (i > 1000000) {
+            return String.format(Locale.US, "%.1f Mbps", Float.valueOf(i / 1000000.0f));
         } else {
-            i2 = 0;
+            return (i / 1000) + " kbps";
         }
-        StringBuilder sb = new StringBuilder(i3 * 5);
-        for (int i4 = 0; i4 < i3; i4++) {
-            if (i4 > 0) {
-                sb.append(',');
-            }
-            sb.append(b[i][(i2 + i4) % 8]);
-        }
-        a.b.getSharedPreferences("mainconfig", 0).edit().putString(a[i], sb.toString()).apply();
     }
 
-    public static synchronized int d(zx9 zx9Var, zx9 zx9Var2, int i) {
-        int i2;
-        int a2;
-        synchronized (ly9.class) {
-            b();
-            if (zx9Var != zx9Var2) {
-                if (zx9Var == zx9.b) {
-                    i2 = 0;
-                } else {
-                    i2 = 1;
-                }
-                int max = Math.max(200, Math.min(2000, i));
-                int[] iArr = b[i2];
-                int[] iArr2 = d;
-                iArr[iArr2[i2]] = max;
-                iArr2[i2] = (iArr2[i2] + 1) % 8;
-                int[] iArr3 = c;
-                int i3 = iArr3[i2];
-                if (i3 < 8) {
-                    iArr3[i2] = i3 + 1;
-                }
-                c(i2);
-                a2 = a(i2);
-            } else {
-                throw new IllegalArgumentException("Camera switch direction must change");
-            }
+    public final void b0(int i, CharSequence[] charSequenceArr, ky9 ky9Var) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+        String M0 = ki6.M0(i, null);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = M0;
+        alertDialog$Builder.e(charSequenceArr, new ii(this, ky9Var, (byte) 10));
+        showDialog(deVar);
+    }
+
+    @Override
+    public final View createView(Context context) {
+        switch (this.a) {
+            case 0:
+                setHasOwnBackground(true);
+                this.simpleActionBar.setBackButtonImage(2131231246);
+                this.simpleActionBar.setTitle(ki6.M0(2131745624, null));
+                this.simpleActionBar.setActionBarMenuOnItemClick(new rw8(this, (byte) 10));
+                FrameLayout frameLayout = new FrameLayout(context);
+                this.fragmentView = frameLayout;
+                gg9 gg9Var = new gg9(context, null);
+                this.b = gg9Var;
+                gg9Var.y1();
+                this.b.setSectionsDrawBackground(true);
+                this.b.setLayoutManager(new qb6());
+                this.b.setVerticalScrollBarEnabled(false);
+                gg9 gg9Var2 = this.b;
+                z30 z30Var = new z30(context, (byte) 1);
+                this.c = z30Var;
+                gg9Var2.setAdapter(z30Var);
+                this.b.setOnItemClickListener(new jc9(this, (byte) 4));
+                frameLayout.addView(this.b, l3f.c(-1.0f, -1));
+                return this.fragmentView;
+            default:
+                setHasOwnBackground(true);
+                this.simpleActionBar.setBackButtonImage(2131231246);
+                this.simpleActionBar.setTitle(ki6.M0(2131753904, null));
+                this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 4));
+                FrameLayout frameLayout2 = new FrameLayout(context);
+                this.fragmentView = frameLayout2;
+                gg9 gg9Var3 = new gg9(context, null);
+                this.b = gg9Var3;
+                gg9Var3.setSectionsDrawBackground(true);
+                this.b.y1();
+                this.b.setLayoutManager(new qb6());
+                this.b.setVerticalScrollBarEnabled(false);
+                gg9 gg9Var4 = this.b;
+                z30 z30Var2 = new z30(context, (byte) 0);
+                this.c = z30Var2;
+                gg9Var4.setAdapter(z30Var2);
+                this.b.setOnItemClickListener(new u(this, (byte) 5));
+                frameLayout2.addView(this.b, l3f.c(-1.0f, -1));
+                return this.fragmentView;
         }
-        return a2;
+    }
+
+    @Override
+    public final gg9 getListViewForSimpleGlass() {
+        switch (this.a) {
+            case 0:
+                return this.b;
+            default:
+                return this.b;
+        }
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        byte b = this.a;
+        return true;
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        byte b = this.a;
+        return true;
     }
 }

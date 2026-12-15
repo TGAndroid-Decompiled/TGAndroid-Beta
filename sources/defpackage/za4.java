@@ -2,11 +2,11 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class za4 extends nwa {
+public final class za4 extends pwa {
     public final byte U;
 
-    public za4(Context context, gr5 gr5Var, byte b) {
-        super(context, gr5Var);
+    public za4(Context context, ir5 ir5Var, byte b) {
+        super(context, ir5Var);
         this.U = b;
     }
 

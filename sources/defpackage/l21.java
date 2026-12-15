@@ -7,10 +7,10 @@ public abstract class l21 {
 
     static {
         if (Build.VERSION.SDK_INT >= 30) {
-            xta.g(30);
-            xta.g(31);
-            xta.g(33);
-            xta.g(1000000);
+            zta.g(30);
+            zta.g(31);
+            zta.g(33);
+            zta.g(1000000);
         }
     }
 

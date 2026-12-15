@@ -10,10 +10,10 @@ public final class d1 extends Handler {
     public final byte a;
     public final Object b;
 
-    public d1(m07 m07Var) {
+    public d1(o07 o07Var) {
         super(Looper.getMainLooper());
         this.a = (byte) 6;
-        this.b = m07Var;
+        this.b = o07Var;
     }
 
     private final void a(Message message) {
@@ -31,12 +31,12 @@ public final class d1 extends Handler {
                         yl4 yl4Var = od3Var.y;
                         yl4Var.getClass();
                         bm2Var = new bm2((byte) 21);
-                        ((wu5) yl4Var.b).f();
+                        ((yu5) yl4Var.b).f();
                         od3Var.y = null;
                     }
                     if (!(obj2 instanceof Exception) && !(obj2 instanceof NoSuchMethodError)) {
                         try {
-                            byte[] r = od3Var.b.r(od3Var.v, ((uy6) obj2).a);
+                            byte[] r = od3Var.b.r(od3Var.v, ((wy6) obj2).a);
                             if (od3Var.w != null && r != null && r.length != 0) {
                                 od3Var.w = r;
                             }
@@ -65,12 +65,12 @@ public final class d1 extends Handler {
                     return;
                 }
                 try {
-                    od3Var2.b.s(((uy6) obj2).a);
+                    od3Var2.b.s(((wy6) obj2).a);
                     vj2Var.c = null;
                     HashSet hashSet = (HashSet) vj2Var.b;
-                    zu5 q = zu5.q(hashSet);
+                    bv5 q = bv5.q(hashSet);
                     hashSet.clear();
-                    xu5 listIterator = q.listIterator(0);
+                    zu5 listIterator = q.listIterator(0);
                     while (listIterator.hasNext()) {
                         od3 od3Var3 = (od3) listIterator.next();
                         if (od3Var3.n()) {
@@ -85,37 +85,37 @@ public final class d1 extends Handler {
     }
 
     private final void b(Message message) {
-        j37 j37Var;
-        i37 i37Var;
+        l37 l37Var;
+        k37 k37Var;
         d1 d1Var;
         if (message.what == 1) {
-            synchronized (((i37) this.b).b) {
-                j37Var = (j37) ((i37) this.b).d.get();
-                i37Var = (i37) this.b;
-                d1Var = (d1) i37Var.f;
+            synchronized (((k37) this.b).b) {
+                l37Var = (l37) ((k37) this.b).d.get();
+                k37Var = (k37) this.b;
+                d1Var = (d1) k37Var.f;
             }
-            if (j37Var != null && i37Var == j37Var.b() && d1Var != null) {
-                j37Var.e((x47) message.obj);
-                ((i37) this.b).a(j37Var, d1Var);
-                j37Var.e(null);
+            if (l37Var != null && k37Var == l37Var.b() && d1Var != null) {
+                l37Var.e((z47) message.obj);
+                ((k37) this.b).a(l37Var, d1Var);
+                l37Var.e(null);
             }
         }
     }
 
     private final void c(Message message) {
-        l37 l37Var;
-        i37 i37Var;
+        n37 n37Var;
+        k37 k37Var;
         d1 d1Var;
         if (message.what == 1) {
-            synchronized (((i37) this.b).b) {
-                l37Var = (l37) ((i37) this.b).d.get();
-                i37Var = (i37) this.b;
-                d1Var = (d1) i37Var.f;
+            synchronized (((k37) this.b).b) {
+                n37Var = (n37) ((k37) this.b).d.get();
+                k37Var = (k37) this.b;
+                d1Var = (d1) k37Var.f;
             }
-            if (l37Var != null && i37Var == l37Var.b() && d1Var != null) {
-                l37Var.d((w47) message.obj);
-                ((i37) this.b).b(l37Var, d1Var);
-                l37Var.d(null);
+            if (n37Var != null && k37Var == n37Var.b() && d1Var != null) {
+                n37Var.d((y47) message.obj);
+                ((k37) this.b).b(n37Var, d1Var);
+                n37Var.d(null);
             }
         }
     }
@@ -129,7 +129,7 @@ public final class d1 extends Handler {
                     return;
                 } catch (Exception e) {
                     Logging.e("VoIPEglRenderer", "Exception on VoIPEglRenderer thread", e);
-                    ((auc) this.b).run();
+                    ((cuc) this.b).run();
                     throw e;
                 }
             default:

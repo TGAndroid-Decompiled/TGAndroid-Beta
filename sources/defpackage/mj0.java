@@ -22,8 +22,8 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 public final class mj0 implements fj0 {
-    public static final o99 k;
-    public static sx8 l;
+    public static final q99 k;
+    public static ux8 l;
     public static mj0 m;
     public static boolean n;
     public static NumberFormat o;
@@ -52,32 +52,32 @@ public final class mj0 implements fj0 {
         nkVar.c = this;
         if (context != null) {
             if (((mj0) nkVar.c) != null) {
-                if (((wle) nkVar.a) != null) {
-                    ((wle) nkVar.a).getClass();
+                if (((yle) nkVar.a) != null) {
+                    ((yle) nkVar.a).getClass();
                     mj0 mj0Var = (mj0) nkVar.c;
-                    wle wleVar = (wle) nkVar.a;
+                    yle yleVar = (yle) nkVar.a;
                     if (mj0Var != null) {
                         mj0 mj0Var2 = (mj0) nkVar.c;
                         if (nkVar.a()) {
-                            ej0Var = new fyd(wleVar, context, mj0Var2, nkVar);
+                            ej0Var = new hyd(yleVar, context, mj0Var2, nkVar);
                         } else {
-                            ej0Var = new ej0(wleVar, context, mj0Var2, nkVar);
+                            ej0Var = new ej0(yleVar, context, mj0Var2, nkVar);
                         }
                     } else if (nkVar.a()) {
-                        ej0Var = new fyd(wleVar, context, nkVar);
+                        ej0Var = new hyd(yleVar, context, nkVar);
                     } else {
-                        ej0Var = new ej0(wleVar, context, nkVar);
+                        ej0Var = new ej0(yleVar, context, nkVar);
                     }
                     this.d = ej0Var;
                     return;
                 }
-                hi6.j("Pending purchases for one-time products must be supported.");
+                ji6.j("Pending purchases for one-time products must be supported.");
                 throw null;
             }
-            hi6.j("Please provide a valid listener for purchases updates.");
+            ji6.j("Please provide a valid listener for purchases updates.");
             throw null;
         }
-        hi6.j("Please provide a valid Context.");
+        ji6.j("Please provide a valid Context.");
         throw null;
     }
 
@@ -86,7 +86,7 @@ public final class mj0 implements fj0 {
             if ("TON".equalsIgnoreCase(str)) {
                 return "TON " + (j / 1.0E9d);
             } else if ("XTR".equalsIgnoreCase(str)) {
-                return "XTR ".concat(ii6.E(j, ','));
+                return "XTR ".concat(ki6.E(j, ','));
             } else {
                 Currency currency = Currency.getInstance(str);
                 if (currency != null) {
@@ -161,7 +161,7 @@ public final class mj0 implements fj0 {
             return;
         }
         n = true;
-        sv7.e().m(sv7.o5, new Object[0]);
+        uv7.e().m(uv7.o5, new Object[0]);
     }
 
     @Override
@@ -218,7 +218,7 @@ public final class mj0 implements fj0 {
             this.d.a(obj, new cf(inputStorePaymentPurpose, purchase, runnable, (byte) 4));
             return;
         }
-        hi6.j("Purchase token must be set");
+        ji6.j("Purchase token must be set");
     }
 
     public final String e(long j, String str) {
@@ -252,13 +252,13 @@ public final class mj0 implements fj0 {
             if (z) {
                 cg4.b("BillingController.launchBillingFlow, consumables checked, launching flow...");
             }
-            boolean o2 = glc.h(k5Var.a).o();
+            boolean o2 = ilc.h(k5Var.a).o();
             int i = k5Var.a;
             boolean z2 = false;
             if (o2) {
-                encodeToString = Base64.encodeToString(String.valueOf(glc.h(i).e()).getBytes(xl1.a), 0);
+                encodeToString = Base64.encodeToString(String.valueOf(ilc.h(i).e()).getBytes(xl1.a), 0);
             } else {
-                encodeToString = Base64.encodeToString(qs9.j(i, "account-").getBytes(xl1.a), 0);
+                encodeToString = Base64.encodeToString(ss9.j(i, "account-").getBytes(xl1.a), 0);
             }
             long nextLong = Utilities.b.nextLong();
             cg4.b("BillingUtilities.savePurpose id=" + nextLong + " paymentPurpose=" + inputStorePaymentPurpose);
@@ -311,7 +311,7 @@ public final class mj0 implements fj0 {
                     Object obj4 = arrayList.get(i2);
                     i2++;
                     if (((nj0) obj4) == null) {
-                        hi6.j("ProductDetailsParams cannot be null.");
+                        ji6.j("ProductDetailsParams cannot be null.");
                         return;
                     }
                 }
@@ -324,7 +324,7 @@ public final class mj0 implements fj0 {
                 obj5.c = f3;
                 boolean isEmpty2 = TextUtils.isEmpty((String) ee3Var.c);
                 if (!ee3Var.a && isEmpty2) {
-                    hi6.j("Old SKU purchase information(token/id) or original external transaction id must be provided.");
+                    ji6.j("Old SKU purchase information(token/id) or original external transaction id must be provided.");
                 } else {
                     ?? obj6 = new Object();
                     obj6.b = (String) ee3Var.c;
@@ -333,7 +333,7 @@ public final class mj0 implements fj0 {
                 }
                 obj5.d = obj;
                 obj5.f = new ArrayList();
-                obj5.e = yud.p(arrayList);
+                obj5.e = avd.p(arrayList);
                 int i3 = ej0Var.b(activity, obj5).a;
                 if (i3 != 0) {
                     StringBuilder sb2 = new StringBuilder("Billing: Launch Error: ");
@@ -341,17 +341,17 @@ public final class mj0 implements fj0 {
                     sb2.append(", ");
                     sb2.append(encodeToString);
                     sb2.append(", ");
-                    qs9.r(f3, sb2);
+                    ss9.r(f3, sb2);
                     return;
                 }
                 return;
             }
-            hi6.j("Details of the products must be provided.");
+            ji6.j("Details of the products must be provided.");
         }
     }
 
-    public final void m(defpackage.qj0 r19, java.util.List r20, final defpackage.jy6 r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mj0.m(qj0, java.util.List, jy6):void");
+    public final void m(defpackage.qj0 r19, java.util.List r20, final defpackage.ly6 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mj0.m(qj0, java.util.List, ly6):void");
     }
 
     public final void n(qj0 qj0Var, List list) {
@@ -360,9 +360,9 @@ public final class mj0 implements fj0 {
         if (qj0Var.a == 0) {
             Iterator it = list.iterator();
             while (it.hasNext()) {
-                sx8 sx8Var = (sx8) it.next();
-                if (sx8Var.c.equals("telegram_premium")) {
-                    l = sx8Var;
+                ux8 ux8Var = (ux8) it.next();
+                if (ux8Var.c.equals("telegram_premium")) {
+                    l = ux8Var;
                 }
             }
             if (l == null) {
@@ -370,12 +370,12 @@ public final class mj0 implements fj0 {
                 return;
             }
             boolean z = n;
-            int i = sv7.o5;
+            int i = uv7.o5;
             if (z) {
                 n = false;
-                sv7.e().m(i, new Object[0]);
+                uv7.e().m(i, new Object[0]);
             }
-            sv7.e().m(i, new Object[0]);
+            uv7.e().m(i, new Object[0]);
             return;
         }
         r();
@@ -393,43 +393,43 @@ public final class mj0 implements fj0 {
 
     public final void o(List list, lj0 lj0Var) {
         if (j()) {
-            lx8 lx8Var = new lx8((byte) 4);
+            nx8 nx8Var = new nx8((byte) 4);
             if (list != null && !list.isEmpty()) {
                 HashSet hashSet = new HashSet();
                 Iterator it = list.iterator();
                 while (it.hasNext()) {
-                    o99 o99Var = (o99) it.next();
-                    if (!"play_pass_subs".equals(o99Var.b)) {
-                        hashSet.add(o99Var.b);
+                    q99 q99Var = (q99) it.next();
+                    if (!"play_pass_subs".equals(q99Var.b)) {
+                        hashSet.add(q99Var.b);
                     }
                 }
                 if (hashSet.size() <= 1) {
-                    yud p = yud.p(list);
-                    lx8Var.b = p;
+                    avd p = avd.p(list);
+                    nx8Var.b = p;
                     if (p != null) {
-                        this.d.c(new a09(lx8Var), new mh0(lj0Var, (byte) 2));
+                        this.d.c(new c09(nx8Var), new mh0(lj0Var, (byte) 2));
                         return;
                     }
-                    hi6.j("Product list must be set to a non empty list.");
+                    ji6.j("Product list must be set to a non empty list.");
                     return;
                 }
-                hi6.j("All products should be of the same product type.");
+                ji6.j("All products should be of the same product type.");
                 return;
             }
-            hi6.j("Product list cannot be empty.");
+            ji6.j("Product list cannot be empty.");
             return;
         }
-        trb.b("Billing: Controller should be ready for this call!");
+        vrb.b("Billing: Controller should be ready for this call!");
     }
 
-    public final void p(String str, m79 m79Var) {
+    public final void p(String str, o79 o79Var) {
         ej0 ej0Var = this.d;
         ej0Var.getClass();
-        if (ej0.f(new jkd(ej0Var, m79Var, str), 30000L, new ww4(ej0Var, m79Var, (byte) 18), ej0Var.r(), ej0Var.e()) == null) {
+        if (ej0.f(new lkd(ej0Var, o79Var, str), 30000L, new yw4(ej0Var, o79Var, (byte) 18), ej0Var.r(), ej0Var.e()) == null) {
             qj0 u = ej0Var.u();
             ej0Var.y(25, 9, u);
-            mud mudVar = yud.b;
-            m79Var.a(u, gxd.e);
+            oud oudVar = avd.b;
+            o79Var.a(u, ixd.e);
         }
     }
 

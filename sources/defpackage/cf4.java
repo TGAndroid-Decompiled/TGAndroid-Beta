@@ -34,16 +34,16 @@ public final class cf4 implements Runnable {
                 if (z) {
                     int i = hf4Var.b1;
                     if (i == 50331648) {
-                        xbb.c(hf4Var.R).g(a.f(), 3, 1);
+                        zbb.c(hf4Var.R).g(a.f(), 3, 1);
                     } else if (i == 33554432) {
-                        xbb.c(hf4Var.R).g(a.f(), 2, 1);
+                        zbb.c(hf4Var.R).g(a.f(), 2, 1);
                     } else if (i == 16777216) {
-                        xbb.c(hf4Var.R).g(a.f(), 4, 1);
+                        zbb.c(hf4Var.R).g(a.f(), 4, 1);
                     } else if (i == 67108864) {
                         if (str != null && (str.toLowerCase().endsWith("mp3") || str.toLowerCase().endsWith("m4a"))) {
-                            xbb.c(hf4Var.R).g(a.f(), 7, 1);
+                            zbb.c(hf4Var.R).g(a.f(), 7, 1);
                         } else {
-                            xbb.c(hf4Var.R).g(a.f(), 5, 1);
+                            zbb.c(hf4Var.R).g(a.f(), 5, 1);
                         }
                     }
                 }

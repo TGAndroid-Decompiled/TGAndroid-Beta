@@ -1,311 +1,293 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.content.Intent;
 import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
 import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
 import java.util.ArrayList;
-public final class okb implements View.OnClickListener {
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.messenger.camera.CameraView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class okb implements CameraView.CameraViewDelegate, vd, woc, gib, yz7, ted, ljb {
     public final byte a;
-    public final xlb b;
+    public final zlb b;
 
-    public okb(xlb xlbVar, byte b) {
+    public okb(zlb zlbVar, byte b) {
         this.a = b;
-        this.b = xlbVar;
+        this.b = zlbVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        boolean z;
-        int i;
-        String M0;
-        int i2;
-        int i3;
-        qn2 qn2Var;
-        long j;
-        f73 f73Var;
-        byte b = this.a;
-        boolean z2 = false;
-        xlb xlbVar = this.b;
-        switch (b) {
-            case 0:
-                xlbVar.l0(-1, false, true);
-                return;
-            case 1:
-                xlbVar.l0(-1, false, true);
-                return;
-            case 2:
-                if (!xlbVar.T1) {
-                    xlbVar.L();
-                    return;
-                }
-                return;
-            case 3:
-                gib gibVar = xlbVar.L1;
-                if (gibVar != null && !xlbVar.T1) {
-                    gibVar.Y = !gibVar.Y;
-                    ArrayList arrayList = gibVar.T;
-                    if (arrayList != null) {
-                        int size = arrayList.size();
-                        int i4 = 0;
-                        while (i4 < size) {
-                            Object obj = arrayList.get(i4);
-                            i4++;
-                            ((gib) obj).Y = xlbVar.L1.Y;
-                        }
-                    }
-                    boolean isEmpty = TextUtils.isEmpty(xlbVar.L1.y);
-                    gib gibVar2 = xlbVar.L1;
-                    if (gibVar2.o0 != null) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (xlbVar.h0 == -1) {
-                        vm5 vm5Var = xlbVar.l1;
-                        if (gibVar2.Y) {
-                            if (isEmpty && !z) {
-                                i2 = 2131744017;
-                            } else {
-                                i2 = 2131744149;
-                            }
-                            M0 = ii6.M0(i2, null);
-                        } else {
-                            if (isEmpty && !z) {
-                                i = 2131744016;
-                            } else {
-                                i = 2131744148;
-                            }
-                            M0 = ii6.M0(i, null);
-                        }
-                        boolean z3 = xlbVar.l1.W;
-                        if (vm5Var.getMeasuredWidth() < 0) {
-                            vm5Var.H = M0;
-                        } else {
-                            io ioVar = vm5Var.I;
-                            if (!ii6.a0 && z3) {
-                                z2 = true;
-                            }
-                            ioVar.t(M0, z2, true);
-                        }
-                        xlbVar.l1.w();
-                    }
-                    xlbVar.f0(xlbVar.L1.Y, true);
-                    xlbVar.Y0.b();
-                    return;
-                }
-                return;
-            case 4:
-                boolean j2 = xlbVar.Y0.j();
-                xlbVar.Y0.x(-9982, j2);
-                ((ho8) xlbVar.k1.c).a(!j2, true);
-                return;
-            case 5:
-                if (xlbVar.C0 != null && !xlbVar.T1) {
-                    String B = xlbVar.B();
-                    String E = xlbVar.E();
-                    if (B != null && !B.equals(E)) {
-                        clb clbVar = xlbVar.C0;
-                        if (clbVar != null && clbVar.getCameraSession() != null) {
-                            if (xlbVar.C0.isFrontface() && !xlbVar.C0.getCameraSession().hasFlashModes()) {
-                                int indexOf = xlbVar.v2.indexOf(E);
-                                if (indexOf >= 0) {
-                                    xlbVar.u2 = indexOf;
-                                    mj7.e1().edit().putInt("frontflash", xlbVar.u2).apply();
-                                }
-                            } else {
-                                xlbVar.C0.getCameraSession().setCurrentFlashMode(E);
-                            }
-                        }
-                        xlbVar.e0(E);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 6:
-                clb clbVar2 = xlbVar.C0;
-                if (clbVar2 != null && xlbVar.g0 == 0) {
-                    clbVar2.toggleDual();
-                    xlbVar.G0.setValue(xlbVar.C0.isDual());
-                    y3c y3cVar = xlbVar.G0;
-                    if (xlbVar.C0.isDual()) {
-                        i3 = 2131754882;
-                    } else {
-                        i3 = 2131754883;
-                    }
-                    y3cVar.setContentDescription(ii6.M0(i3, null));
-                    xlbVar.m1.f(true);
-                    mj7.e1().edit().putInt("storydualhint", 2).apply();
-                    if (xlbVar.n1.W) {
-                        mj7.e1().edit().putInt("storysvddualhint", 2).apply();
-                    }
-                    xlbVar.n1.f(true);
-                    return;
-                }
-                return;
-            case 7:
-                if (xlbVar.g0 == 0 && !xlbVar.b2) {
-                    clb clbVar3 = xlbVar.C0;
-                    if (clbVar3 != null && clbVar3.isDual()) {
-                        xlbVar.C0.toggleDual();
-                    }
-                    if (!xlbVar.J0.e && !xlbVar.B0.i()) {
-                        xlbVar.B0.o(xlbVar.A0);
-                        xlbVar.J0.setSelected(xlbVar.A0);
-                        xlbVar.H0.a(new nn2(xlbVar.A0, false), true);
-                        xlbVar.H0.setSelected(true);
-                        clb clbVar4 = xlbVar.C0;
-                        if (clbVar4 != null) {
-                            clbVar4.recordHevc = !xlbVar.B0.i();
-                        }
-                        iy4 iy4Var = xlbVar.N0;
-                        if (iy4Var != null) {
-                            iy4Var.setMultipleOnClick(xlbVar.B0.i());
-                            xlbVar.N0.setMaxCount(Math.min(10, mn2.b() - xlbVar.B0.getFilledCount()));
-                        }
-                    }
-                    xlbVar.J0.a(!qn2Var.e, true);
-                    xlbVar.m0(true);
-                    return;
-                }
-                return;
-            case 8:
-                xlbVar.B0.o(null);
-                xlbVar.B0.b();
-                xlbVar.J0.setSelected((mn2) null);
-                clb clbVar5 = xlbVar.C0;
-                if (clbVar5 != null) {
-                    clbVar5.recordHevc = !xlbVar.B0.i();
-                }
-                xlbVar.J0.a(false, true);
-                xlbVar.m0(true);
-                iy4 iy4Var2 = xlbVar.N0;
-                if (iy4Var2 != null) {
-                    iy4Var2.setMultipleOnClick(xlbVar.B0.i());
-                    xlbVar.N0.setMaxCount(Math.min(10, mn2.b() - xlbVar.B0.getFilledCount()));
-                    return;
-                }
-                return;
-            case 9:
-                xlbVar.k0();
-                return;
-            case 10:
-                clb clbVar6 = xlbVar.C0;
-                if (clbVar6 != null && !xlbVar.T1 && !xlbVar.Q1 && clbVar6.isInited() && xlbVar.g0 == 0) {
-                    xlbVar.C0.switchCamera();
-                    xlbVar.P0.d(180.0f);
-                    mj7.e1().edit().putBoolean("stories_camera", xlbVar.C0.isFrontface()).apply();
-                    boolean q0 = xlbVar.q0();
-                    po4 po4Var = xlbVar.s;
-                    if (q0) {
-                        po4Var.c(null);
-                        return;
-                    } else {
-                        po4Var.d();
-                        return;
-                    }
-                }
-                return;
+    public final void a(sj4 sj4Var) {
+        iib iibVar;
+        yu6 yu6Var;
+        if (sj4Var != null && (iibVar = this.b.L1) != null && (yu6Var = iibVar.a1) != null) {
+            sj4Var.c(new pv2(yu6Var));
+        }
+    }
+
+    @Override
+    public final void b(float f) {
+        zlb zlbVar = this.b;
+        elb elbVar = zlbVar.C0;
+        if (elbVar != null) {
+            zlbVar.U1 = f;
+            elbVar.setZoom(f);
+        }
+        zlbVar.j0(true);
+    }
+
+    @Override
+    public final void c(final bkb bkbVar, final boolean z, final boolean z2, boolean z3, final boolean z4, final TLRPC.InputPeer inputPeer, final int i, veb vebVar, final g8b g8bVar) {
+        int i2 = 0;
+        switch (this.a) {
             case 11:
-                xlbVar.k0();
-                return;
-            case 12:
-                gib gibVar3 = xlbVar.L1;
-                if (gibVar3 != null) {
-                    gibVar3.f0 = true;
-                    gibVar3.e0 = xlbVar.N1;
-                    xlbVar.X();
-                    gib gibVar4 = xlbVar.L1;
-                    if (gibVar4 != null && !gibVar4.b0) {
-                        bm.g3(new gkb(xlbVar, (byte) 28), 400L);
-                        return;
+                ArrayList arrayList = bkbVar.b;
+                zlb zlbVar = this.b;
+                if (zlbVar.L1 != null) {
+                    zlbVar.Y0.x(5, true);
+                    zlbVar.L1.E0 = bkbVar;
+                    int i3 = zlbVar.c;
+                    int i4 = fkb.a;
+                    SerializedData serializedData = new SerializedData(true);
+                    fkb.c(serializedData, bkbVar);
+                    SerializedData serializedData2 = new SerializedData(serializedData.length());
+                    serializedData.cleanup();
+                    fkb.c(serializedData2, bkbVar);
+                    oj7.s1(i3).a4.edit().putString("story_privacy2", Utilities.f(serializedData2.toByteArray())).apply();
+                    serializedData2.cleanup();
+                    iib iibVar = zlbVar.L1;
+                    iibVar.G0 = z3;
+                    iibVar.H0 = z2;
+                    iibVar.F0.clear();
+                    zlbVar.L1.F0.addAll(arrayList);
+                    iib iibVar2 = zlbVar.L1;
+                    iibVar2.l = true;
+                    iibVar2.v0 = inputPeer;
+                    ArrayList arrayList2 = zlbVar.I1;
+                    if (arrayList2 != null) {
+                        int size = arrayList2.size();
+                        while (i2 < size) {
+                            Object obj = arrayList2.get(i2);
+                            i2++;
+                            iib iibVar3 = (iib) obj;
+                            iibVar3.E0 = bkbVar;
+                            ArrayList arrayList3 = iibVar3.F0;
+                            iibVar3.G0 = z3;
+                            iibVar3.H0 = z2;
+                            arrayList3.clear();
+                            arrayList3.addAll(arrayList);
+                            iibVar3.l = true;
+                            iibVar3.v0 = inputPeer;
+                        }
                     }
-                    return;
-                }
-                return;
-            case 13:
-                if (xlbVar.t2) {
-                    xlbVar.a0(true);
+                    zlbVar.g(new veb(zlbVar, vebVar, (byte) 28));
                     return;
                 }
                 return;
             default:
-                xlb xlbVar2 = this.b;
-                if (xlbVar2.L1 != null && xlbVar2.E2 == null && xlbVar2.j1 != null) {
-                    ValueAnimator valueAnimator = xlbVar2.G2;
-                    if (valueAnimator == null || !valueAnimator.isRunning()) {
-                        boolean z4 = xlbVar2.L1.y0;
-                        Bitmap createBitmap = Bitmap.createBitmap(xlbVar2.n.getWidth(), xlbVar2.n.getHeight(), Bitmap.Config.ARGB_8888);
-                        Canvas canvas = new Canvas(createBitmap);
-                        xlbVar2.j1.setAlpha(0.0f);
-                        mlb mlbVar = xlbVar2.Y0;
-                        if (mlbVar != null) {
-                            mlbVar.h0 = true;
+                String[] strArr = z4 ? new String[0] : new String[]{"android.permission.CAMERA", "android.permission.RECORD_AUDIO"};
+                final zlb zlbVar2 = this.b;
+                b7f.b(strArr, strArr, new cnc() {
+                    @Override
+                    public final void a(Object obj2) {
+                        boolean z5;
+                        final boolean z6;
+                        TLRPC.InputPeer inputPeer2;
+                        long e;
+                        final zlb zlbVar3 = zlb.this;
+                        int i5 = zlbVar3.c;
+                        boolean booleanValue = ((Boolean) obj2).booleanValue();
+                        final g8b g8bVar2 = g8bVar;
+                        if (!booleanValue) {
+                            g8bVar2.run();
+                            return;
                         }
-                        blb blbVar = xlbVar2.w1;
-                        if (blbVar != null) {
-                            blbVar.j0 = true;
-                        }
-                        xlbVar2.n.draw(canvas);
-                        mlb mlbVar2 = xlbVar2.Y0;
-                        if (mlbVar2 != null) {
-                            mlbVar2.h0 = false;
-                        }
-                        blb blbVar2 = xlbVar2.w1;
-                        if (blbVar2 != null) {
-                            blbVar2.j0 = false;
-                        }
-                        xlbVar2.j1.setAlpha(1.0f);
-                        Paint paint = new Paint(1);
-                        paint.setColor(-16777216);
-                        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-                        Paint paint2 = new Paint(1);
-                        paint2.setFilterBitmap(true);
-                        int[] iArr = new int[2];
-                        xlbVar2.j1.getLocationInWindow(iArr);
-                        float f = iArr[0];
-                        float f2 = iArr[1];
-                        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                        paint2.setShader(new BitmapShader(createBitmap, tileMode, tileMode));
-                        hlb hlbVar = new hlb(xlbVar2, xlbVar2.b, z4, canvas, (xlbVar2.j1.getMeasuredWidth() / 2.0f) + f, (xlbVar2.j1.getMeasuredHeight() / 2.0f) + f2, Math.max(createBitmap.getHeight(), createBitmap.getWidth()) + bm.n, paint, createBitmap, paint2, f, f2);
-                        xlbVar2.E2 = hlbVar;
-                        hlbVar.setOnTouchListener(new y52((byte) 23));
-                        xlbVar2.F2 = 0.0f;
-                        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                        xlbVar2.G2 = ofFloat;
-                        ofFloat.addUpdateListener(new ti1(xlbVar2, (byte) 2));
-                        xlbVar2.G2.addListener(new zkb(xlbVar2, (byte) 2));
-                        xlbVar2.G2.setStartDelay(80L);
-                        ValueAnimator valueAnimator2 = xlbVar2.G2;
-                        if (z4) {
-                            j = 320;
+                        elb elbVar = zlbVar3.C0;
+                        if (elbVar != null && !elbVar.isFrontface()) {
+                            z6 = false;
+                            z5 = true;
                         } else {
-                            j = 450;
+                            z5 = true;
+                            z6 = true;
                         }
-                        valueAnimator2.setDuration(j);
-                        ValueAnimator valueAnimator3 = xlbVar2.G2;
-                        if (z4) {
-                            f73Var = f73.i;
+                        final TL_stories.TL_startLive tL_startLive = new TL_stories.TL_startLive();
+                        tL_startLive.noforwards = z2 ^ z5;
+                        TLRPC.InputPeer inputPeer3 = inputPeer;
+                        if (inputPeer3 == null) {
+                            inputPeer2 = new TLRPC.TL_inputPeerSelf();
                         } else {
-                            f73Var = f73.h;
+                            inputPeer2 = inputPeer3;
                         }
-                        valueAnimator3.setInterpolator(f73Var);
-                        xlbVar2.G2.start();
-                        xlbVar2.n.addView(xlbVar2.E2, new ViewGroup.LayoutParams(-1, -1));
-                        bm.f3(new gkb(xlbVar2, (byte) 4));
-                        return;
+                        tL_startLive.peer = inputPeer2;
+                        if (inputPeer3 != null && !(inputPeer3 instanceof TLRPC.TL_inputPeerSelf)) {
+                            e = si3.m(inputPeer3);
+                        } else {
+                            e = ilc.h(i5).e();
+                        }
+                        final long j = e;
+                        tL_startLive.privacy_rules.addAll(bkbVar.b);
+                        tL_startLive.random_id = Utilities.b.nextLong();
+                        final boolean z7 = z4;
+                        tL_startLive.rtmp_stream = z7;
+                        tL_startLive.messages_enabled = Boolean.valueOf(z);
+                        tL_startLive.send_paid_messages_stars = Long.valueOf(i);
+                        ConnectionsManager.getInstance(i5).sendRequest(tL_startLive, new RequestDelegate() {
+                            @Override
+                            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                                bm.f3(new i6b(zlb.this, tLObject, tL_startLive, z7, j, z6, tL_error, g8bVar2));
+                            }
+                        });
                     }
+                });
+                return;
+        }
+    }
+
+    @Override
+    public final Bitmap g(BitmapFactory.Options options) {
+        return BitmapFactory.decodeFile(this.b.L1.L.getAbsolutePath(), options);
+    }
+
+    @Override
+    public final void o(de deVar, int i) {
+        byte b = this.a;
+        iib iibVar = null;
+        zlb zlbVar = this.b;
+        switch (b) {
+            case 1:
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    zlbVar.b.startActivity(intent);
+                    return;
+                } catch (Exception e) {
+                    cg4.g(e, true);
+                    return;
+                }
+            case 2:
+            case 4:
+            case 7:
+            case 8:
+            default:
+                iib iibVar2 = zlbVar.L1;
+                if (iibVar2 != null && !iibVar2.g && ((!iibVar2.n || iibVar2.u) && iibVar2.c)) {
+                    oj7.s1(zlbVar.c).O1().w.b(zlbVar.L1);
+                    zlbVar.L1 = null;
+                } else {
+                    iibVar = iibVar2;
+                }
+                if (iibVar != null && (iibVar.o || iibVar.g || (iibVar.n && !iibVar.u))) {
+                    zlbVar.p(true);
+                    return;
+                } else {
+                    zlbVar.J(0, true);
+                    return;
+                }
+            case 3:
+                try {
+                    Intent intent2 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent2.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    zlbVar.b.startActivity(intent2);
+                    return;
+                } catch (Exception e2) {
+                    cg4.g(e2, true);
+                    return;
+                }
+            case 5:
+                try {
+                    Intent intent3 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent3.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    zlbVar.b.startActivity(intent3);
+                    return;
+                } catch (Exception e3) {
+                    cg4.g(e3, true);
+                    return;
+                }
+            case 6:
+                try {
+                    Intent intent4 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent4.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    zlbVar.b.startActivity(intent4);
+                    return;
+                } catch (Exception e4) {
+                    cg4.g(e4, true);
+                    return;
+                }
+            case 9:
+                int i2 = zlbVar.c;
+                iib iibVar3 = zlbVar.L1;
+                if (iibVar3 != null) {
+                    iibVar3.D0 = oj7.s1(i2).m5();
+                    zlbVar.W1 = !zlbVar.L1.c;
+                    zlbVar.g(null);
+                    zlbVar.j();
+                    zlbVar.k();
+                    zlbVar.x();
+                    iib iibVar4 = zlbVar.L1;
+                    iibVar4.i(true);
+                    iibVar4.C0 = zlbVar.d1.getText();
+                    zlbVar.L1 = null;
+                    zlbVar.W(iibVar4, true);
+                    au3 au3Var = oj7.s1(i2).O1().w;
+                    if (iibVar4.c) {
+                        au3Var.d(iibVar4);
+                    } else {
+                        ArrayList arrayList = au3Var.b;
+                        if (!iibVar4.u) {
+                            au3Var.e(iibVar4);
+                            iibVar4.b = Utilities.b.nextLong();
+                            zt3 zt3Var = new zt3(iibVar4);
+                            arrayList.remove(iibVar4);
+                            arrayList.add(0, iibVar4);
+                            au3Var.a(zt3Var);
+                        }
+                    }
+                    zlbVar.J(0, true);
                     return;
                 }
                 return;
         }
+    }
+
+    @Override
+    public final void onCameraInit() {
+        zlb zlbVar = this.b;
+        String B = zlbVar.B();
+        String str = null;
+        if (TextUtils.equals(B, zlbVar.E())) {
+            B = null;
+        }
+        if (zlbVar.g0 == 0) {
+            str = B;
+        }
+        zlbVar.e0(str);
+        ued uedVar = zlbVar.W0;
+        if (uedVar != null) {
+            zlbVar.U1 = 0.0f;
+            uedVar.b(false, 0.0f);
+        }
+        zlbVar.m0(true);
+    }
+
+    @Override
+    public final rdd r1(View view, rdd rddVar) {
+        xw5 I0 = bm.I0(rddVar, false);
+        int i = I0.a;
+        zlb zlbVar = this.b;
+        zlbVar.Z = i;
+        zlbVar.a0 = I0.b;
+        zlbVar.b0 = I0.c;
+        zlbVar.c0 = I0.d;
+        zlbVar.n.requestLayout();
+        return rdd.b;
     }
 }

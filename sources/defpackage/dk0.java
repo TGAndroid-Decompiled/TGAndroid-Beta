@@ -1,5 +1,5 @@
 package defpackage;
-public final class dk0 implements jz7 {
+public final class dk0 implements lz7 {
     public final byte a;
     public final lk0 b;
 
@@ -19,12 +19,12 @@ public final class dk0 implements jz7 {
                 if (qk0Var != null) {
                     lk0Var.W(qk0Var);
                     wk0 wk0Var = lk0Var.m0;
-                    dq7 dq7Var = wk0Var.p;
-                    if (dq7Var == null) {
-                        dq7Var = new dq7();
-                        wk0Var.p = dq7Var;
+                    fq7 fq7Var = wk0Var.p;
+                    if (fq7Var == null) {
+                        fq7Var = new fq7();
+                        wk0Var.p = fq7Var;
                     }
-                    wk0.f(dq7Var, null);
+                    wk0.f(fq7Var, null);
                     return;
                 }
                 return;

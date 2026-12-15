@@ -1,51 +1,36 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class b5d implements jo3, vd {
-    public final d5d a;
+public final class b5d implements cnc {
+    public final byte a;
+    public final f5d b;
 
-    public b5d(d5d d5dVar) {
-        this.a = d5dVar;
+    public b5d(f5d f5dVar, byte b) {
+        this.a = b;
+        this.b = f5dVar;
     }
 
     @Override
-    public final void a(uo6 uo6Var, ArrayList arrayList) {
-        d5d d5dVar = this.a;
-        ArrayList arrayList2 = d5dVar.s;
-        if (!d5dVar.r) {
-            arrayList2.clear();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ko3 ko3Var = (ko3) obj;
-                TLObject tLObject = ko3Var.a;
-                if ((tLObject instanceof TLRPC.User) && d5d.f0((TLRPC.User) tLObject)) {
-                    arrayList2.add((TLRPC.User) ko3Var.a);
+    public final void a(Object obj) {
+        n7 n7Var;
+        byte b = this.a;
+        f5d f5dVar = this.b;
+        switch (b) {
+            case 0:
+                f5dVar.g0((String) obj);
+                return;
+            default:
+                TLRPC.User user = (TLRPC.User) obj;
+                if (!f5dVar.isFinished && (n7Var = f5dVar.O) != null) {
+                    if (user == null) {
+                        bm.f3(new c5d(f5dVar, (byte) 1));
+                        return;
+                    }
+                    bm.w1(n7Var);
+                    f5dVar.n0(null, user);
+                    return;
                 }
-            }
-            za zaVar = d5dVar.a;
-            if (zaVar != null) {
-                zaVar.h3.O(true);
-            }
-        }
-    }
-
-    @Override
-    public final void o(de deVar, int i) {
-        d5d d5dVar = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            d5dVar.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            cg4.g(e, true);
+                return;
         }
     }
 }

@@ -1,42 +1,46 @@
 package defpackage;
+public final class z46 implements w58 {
+    public final byte a;
+    public final awb b;
+    public final float c;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class z46 extends gw1 {
-    public final k56 Yd;
-
-    public z46(k56 k56Var) {
-        super(null);
-        this.Yd = k56Var;
+    public z46(awb awbVar, float f, byte b) {
+        this.a = b;
+        this.b = awbVar;
+        this.c = f;
     }
 
     @Override
-    public final boolean U7() {
-        return false;
+    public final void K1(float f) {
+        byte b = this.a;
+        float f2 = this.c;
+        awb awbVar = this.b;
+        switch (b) {
+            case 0:
+                awbVar.B0 = true;
+                awbVar.setBaseFontSize((int) (f2 * f));
+                return;
+            default:
+                awbVar.B0 = true;
+                awbVar.setBaseFontSize((int) (f2 * f));
+                return;
+        }
     }
 
     @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final Activity getParentActivity() {
-        return bm.X(this.Yd.getContext());
-    }
-
-    @Override
-    public final ayb getResourceProvider() {
-        return this.Yd.r1;
-    }
-
-    @Override
-    public final TLRPC.User h() {
-        return glc.h(this.currentAccount).f();
-    }
-
-    @Override
-    public final boolean isLightStatusBar() {
-        return false;
+    public final float get() {
+        float baseFontSize;
+        float f;
+        switch (this.a) {
+            case 0:
+                baseFontSize = this.b.getBaseFontSize();
+                f = this.c;
+                break;
+            default:
+                baseFontSize = this.b.getBaseFontSize();
+                f = this.c;
+                break;
+        }
+        return baseFontSize / f;
     }
 }

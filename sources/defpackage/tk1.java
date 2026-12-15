@@ -18,7 +18,7 @@ public final class tk1 extends LinearLayout {
     public final TextView e;
     public final DecimalFormat f;
 
-    public tk1(Context context, ayb aybVar) {
+    public tk1(Context context, cyb cybVar) {
         super(context);
         this.b = new LinearLayout[2];
         this.c = new an[2];
@@ -27,26 +27,26 @@ public final class tk1 extends LinearLayout {
         LinearLayout linearLayout = new LinearLayout(context);
         this.a = linearLayout;
         linearLayout.setOrientation(1);
-        addView(linearLayout, j3f.k(22.0f, 9.0f, 22.0f, 0.0f, -1, -2));
+        addView(linearLayout, l3f.k(22.0f, 9.0f, 22.0f, 0.0f, -1, -2));
         for (int i = 0; i < 2; i++) {
             this.b[i] = new LinearLayout(context);
             this.b[i].setOrientation(0);
-            this.a.addView(this.b[i], j3f.p(-1, -2, 1.0f, 119));
+            this.a.addView(this.b[i], l3f.p(-1, -2, 1.0f, 119));
             this.c[i] = new an(context);
             this.c[i].setTypeface(bm.o());
             this.c[i].setTextSize(1, 16.0f);
-            gzb.X(this.c[i], eyb.A6, aybVar);
-            this.b[i].addView(this.c[i], j3f.t(-2, -2, 80, 0, 0, 5, 0));
+            izb.X(this.c[i], gyb.A6, cybVar);
+            this.b[i].addView(this.c[i], l3f.t(-2, -2, 80, 0, 0, 5, 0));
             this.d[i] = new an(context);
             this.d[i].setTextSize(1, 11.5f);
-            gzb.X(this.d[i], eyb.s6, aybVar);
-            this.b[i].addView(this.d[i], j3f.r(-2, -2, 80));
+            izb.X(this.d[i], gyb.s6, cybVar);
+            this.b[i].addView(this.d[i], l3f.r(-2, -2, 80));
         }
         TextView textView = new TextView(context);
         this.e = textView;
         textView.setTextSize(1, 13.0f);
-        gzb.X(textView, eyb.s6, aybVar);
-        addView(textView, j3f.t(-1, -2, 55, 22, 5, 22, 9));
+        izb.X(textView, gyb.s6, cybVar);
+        addView(textView, l3f.t(-1, -2, 55, 22, 5, 22, 9));
         DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
         decimalFormatSymbols.setDecimalSeparator('.');
         DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
@@ -90,7 +90,7 @@ public final class tk1 extends LinearLayout {
                     int indexOf2 = format.indexOf(46);
                     i = i2;
                     if (indexOf2 >= 0) {
-                        spannableStringBuilder.append((CharSequence) ii6.E((long) Math.floor(sk1Var.d / 1.0E9d), ' '));
+                        spannableStringBuilder.append((CharSequence) ki6.E((long) Math.floor(sk1Var.d / 1.0E9d), ' '));
                         spannableStringBuilder.append((CharSequence) format.substring(indexOf2));
                     } else {
                         spannableStringBuilder.append((CharSequence) format);
@@ -100,11 +100,11 @@ public final class tk1 extends LinearLayout {
                     i = i2;
                     if ("XTR".equalsIgnoreCase(str)) {
                         if (i == 0) {
-                            spannableStringBuilder.append((CharSequence) ii6.E(sk1Var.d, ' '));
+                            spannableStringBuilder.append((CharSequence) ki6.E(sk1Var.d, ' '));
                         } else {
-                            spannableStringBuilder.append((CharSequence) k9b.I0(sk1Var.i, 0.8f, ' '));
+                            spannableStringBuilder.append((CharSequence) m9b.I0(sk1Var.i, 0.8f, ' '));
                         }
-                        spannableStringBuilder = k9b.c1(false, spannableStringBuilder, 0.7f, null);
+                        spannableStringBuilder = m9b.c1(false, spannableStringBuilder, 0.7f, null);
                     } else {
                         spannableStringBuilder.append((CharSequence) Long.toString(sk1Var.d));
                     }

@@ -22,10 +22,10 @@ public final class x44 {
             ArrayList arrayList = this.a;
             if (z) {
                 arrayList.add(x);
-                am7.a0(i).N(x, ek1Var);
+                cm7.a0(i).N(x, ek1Var);
                 return;
             }
-            mj7 s1 = mj7.s1(i);
+            oj7 s1 = oj7.s1(i);
             TLObject c2 = s1.c2(s1.r3);
             if (!(c2 instanceof TLRPC.User)) {
                 return;

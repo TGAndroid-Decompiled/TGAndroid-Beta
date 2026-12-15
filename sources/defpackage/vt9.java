@@ -4,135 +4,108 @@ import android.graphics.Canvas;
 import android.graphics.Rect;
 import android.text.Layout;
 import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
 import android.text.style.CharacterStyle;
 import android.view.MotionEvent;
-public abstract class vt9 extends zs9 {
-    public final cu9 Z;
-    public final cu9 a0;
-    public final cu9[] b0;
-    public final boolean c0;
+public class vt9 extends bt9 {
+    public final fu9 Z;
+    public final fu9[] a0;
+    public final boolean b0;
+    public int c0;
+    public int d0;
+    public int e0;
 
-    public vt9(du9 du9Var, Rect rect, int i, SpannableStringBuilder spannableStringBuilder, SpannableStringBuilder spannableStringBuilder2, Layout.Alignment alignment) {
-        super(du9Var, rect, i);
-        boolean z;
-        cu9 cu9Var;
-        if (alignment == Layout.Alignment.ALIGN_CENTER) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.c0 = z;
-        cu9 cu9Var2 = new cu9(du9Var, spannableStringBuilder, this.c, alignment);
-        this.Z = cu9Var2;
-        if (!TextUtils.isEmpty(spannableStringBuilder2)) {
-            cu9Var = new cu9(du9Var, spannableStringBuilder2, this.c, alignment);
-        } else {
-            cu9Var = null;
-        }
-        this.a0 = cu9Var;
-        this.b0 = cu9Var == null ? new cu9[]{cu9Var2} : new cu9[]{cu9Var2, cu9Var};
+    public vt9(gu9 gu9Var, Rect rect, int i, SpannableStringBuilder spannableStringBuilder) {
+        super(gu9Var, rect, i);
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+        this.e0 = -1;
+        Layout.Alignment alignment2 = Layout.Alignment.ALIGN_CENTER;
+        this.b0 = false;
+        fu9 fu9Var = new fu9(gu9Var, spannableStringBuilder, this.c, alignment);
+        this.Z = fu9Var;
+        this.a0 = r3;
+        fu9[] fu9VarArr = {fu9Var};
     }
 
     @Override
-    public final int J() {
-        int i;
+    public final int I() {
+        return this.c0;
+    }
+
+    @Override
+    public int J() {
         Rect rect = this.b;
-        int j0 = j0() + this.Z.b.getHeight() + rect.top;
-        cu9 cu9Var = this.a0;
-        if (cu9Var != null) {
-            i = cu9Var.b.getHeight();
-        } else {
-            i = 0;
-        }
-        return j0 + i + rect.bottom;
+        return this.Z.b.getHeight() + rect.top + this.c0 + this.d0 + rect.bottom;
     }
 
     @Override
     public final int K() {
-        cu9 cu9Var = this.a0;
-        if (cu9Var == null) {
-            cu9Var = this.Z;
-        }
         Rect rect = this.b;
-        return cu9Var.q() + rect.left + rect.right;
+        return this.Z.q() + rect.left + rect.right;
     }
 
     @Override
     public final int L() {
-        int i;
         Rect rect = this.b;
-        int i2 = rect.left;
-        int r = this.Z.r();
-        cu9 cu9Var = this.a0;
-        if (cu9Var != null) {
-            i = cu9Var.r();
-        } else {
-            i = 0;
-        }
-        return Math.max(r, i) + i2 + rect.right;
+        return this.Z.r() + rect.left + rect.right;
     }
 
     @Override
-    public final rwb[] M() {
-        return this.b0;
+    public final twb[] M() {
+        return this.a0;
     }
 
     @Override
     public final void U() {
         this.Z.k(this.Y);
-        cu9 cu9Var = this.a0;
-        if (cu9Var != null) {
-            cu9Var.k(this.Y);
-        }
     }
 
     @Override
     public final void W() {
         this.Z.h(this.Y);
-        cu9 cu9Var = this.a0;
-        if (cu9Var != null) {
-            cu9Var.h(this.Y);
-        }
     }
 
     @Override
-    public final void X(Canvas canvas) {
+    public void X(Canvas canvas) {
         canvas.save();
-        cu9 cu9Var = this.Z;
-        canvas.translate(k0(cu9Var), 0.0f);
-        cu9Var.d(canvas, cu9Var.T);
-        canvas.restore();
-        cu9 cu9Var2 = this.a0;
-        if (cu9Var2 != null) {
+        canvas.translate(0.0f, this.c0);
+        int j0 = j0();
+        fu9 fu9Var = this.Z;
+        if (j0 != 0) {
+            fu9Var.c = (this.b.left + j0) - fu9Var.f;
             canvas.save();
-            canvas.translate(k0(cu9Var2), j0() + cu9Var.b.getHeight());
-            cu9Var2.d(canvas, cu9Var2.T);
+            canvas.translate(j0, 0.0f);
+            fu9Var.d(canvas, fu9Var.T);
             canvas.restore();
+        } else {
+            fu9Var.d(canvas, fu9Var.T);
         }
+        canvas.restore();
     }
 
     @Override
-    public final boolean Z(MotionEvent motionEvent) {
-        int i;
-        cu9 cu9Var = this.Z;
-        int height = cu9Var.b.getHeight();
-        float y = motionEvent.getY();
-        int i2 = 0;
-        if (y >= 0.0f && y < height) {
-            i = k0(cu9Var);
+    public final void Y(Canvas canvas, int i, float f) {
+        canvas.save();
+        canvas.translate(0.0f, this.c0);
+        int j0 = j0();
+        fu9 fu9Var = this.Z;
+        if (j0 != 0) {
+            fu9Var.c = (this.b.left + j0) - fu9Var.f;
+            canvas.save();
+            canvas.translate(j0, 0.0f);
+            fu9Var.m(canvas, i, f);
+            canvas.restore();
         } else {
-            cu9Var = this.a0;
-            if (cu9Var == null || y < j0() + height) {
-                return false;
-            }
-            int k0 = k0(cu9Var);
-            i2 = j0() + height;
-            i = k0;
+            fu9Var.m(canvas, i, f);
         }
-        motionEvent.offsetLocation(-i, -i2);
-        boolean t = cu9Var.t(motionEvent);
-        motionEvent.offsetLocation(i, i2);
+        canvas.restore();
+    }
+
+    @Override
+    public boolean Z(MotionEvent motionEvent) {
+        int j0 = j0();
+        motionEvent.offsetLocation(-j0, -this.c0);
+        boolean t = this.Z.t(motionEvent);
+        motionEvent.offsetLocation(j0, this.c0);
         return t;
     }
 
@@ -143,63 +116,51 @@ public abstract class vt9 extends zs9 {
 
     @Override
     public final void a0(int i, int i2, int i3) {
-        cu9 cu9Var = this.Z;
-        cu9Var.c = (k0(cu9Var) + i) - cu9Var.f;
-        cu9Var.d = i2;
-        cu9Var.e = i3;
-        cu9 cu9Var2 = this.a0;
-        if (cu9Var2 != null) {
-            cu9Var2.c = (k0(cu9Var2) + i) - cu9Var2.f;
-            cu9Var2.d = j0() + cu9Var.b.getHeight() + i2;
-            cu9Var2.e = i3;
+        super.a0(i, i2 + this.c0, i3);
+        int j0 = j0();
+        if (j0 != 0) {
+            fu9 fu9Var = this.Z;
+            fu9Var.c = (i + j0) - fu9Var.f;
         }
     }
 
     public final int j0() {
-        if (this.a0 != null) {
-            return bm.M(2.0f);
-        }
-        return 0;
-    }
-
-    public final int k0(cu9 cu9Var) {
         int M;
         int r;
         Rect rect = this.b;
-        boolean z = this.c0;
-        du9 du9Var = this.a;
+        fu9 fu9Var = this.Z;
+        boolean z = this.b0;
+        gu9 gu9Var = this.a;
         if (z) {
-            M = (((du9Var.C + du9Var.T) - du9Var.S) - cu9Var.r()) / 2;
+            M = (((gu9Var.C + gu9Var.T) - gu9Var.S) - fu9Var.r()) / 2;
             r = rect.left;
-        } else if (!du9Var.H()) {
+        } else if (!gu9Var.H()) {
             return 0;
         } else {
-            M = (((du9Var.C + du9Var.T) - bm.M(14.0f)) - rect.right) - rect.left;
-            r = cu9Var.r();
+            M = (((gu9Var.C + gu9Var.T) - bm.M(14.0f)) - rect.right) - rect.left;
+            r = fu9Var.r();
         }
         return M - r;
     }
 
-    @Override
-    public final void l(SpannableStringBuilder spannableStringBuilder) {
-        zs9.n(spannableStringBuilder, null, this.b0);
+    public final void k0(int i, int i2) {
+        this.c0 = i;
+        this.d0 = i2;
+        h0();
     }
 
     @Override
-    public final boolean v(CharacterStyle characterStyle, int i, rs9 rs9Var) {
-        cu9 cu9Var = this.Z;
-        boolean o = cu9Var.o(characterStyle, rs9Var);
-        Rect rect = this.b;
-        if (o) {
-            rs9Var.e = (k0(cu9Var) + rect.left) - cu9Var.f;
-            rs9Var.f = i + rect.top;
-            return true;
-        }
-        cu9 cu9Var2 = this.a0;
-        if (cu9Var2 != null && cu9Var2.o(characterStyle, rs9Var)) {
-            rs9Var.e = (k0(cu9Var2) + rect.left) - cu9Var2.f;
-            int i2 = i + rect.top;
-            rs9Var.f = j0() + cu9Var.b.getHeight() + i2;
+    public final void l(SpannableStringBuilder spannableStringBuilder) {
+        bt9.n(spannableStringBuilder, this.Z, this.a0);
+    }
+
+    @Override
+    public final boolean v(CharacterStyle characterStyle, int i, ts9 ts9Var) {
+        fu9 fu9Var = this.Z;
+        if (fu9Var.o(characterStyle, ts9Var)) {
+            Rect rect = this.b;
+            ts9Var.e = (j0() + rect.left) - fu9Var.f;
+            ts9Var.f = i + rect.top + this.c0;
             return true;
         }
         return false;
@@ -207,6 +168,6 @@ public abstract class vt9 extends zs9 {
 
     @Override
     public final boolean w() {
-        return this.c0;
+        return this.b0;
     }
 }

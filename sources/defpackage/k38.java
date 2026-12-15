@@ -1,46 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
-public final class k38 extends TextView {
-    public final l38 a;
+import android.database.DataSetObservable;
+import android.database.DataSetObserver;
+import android.view.View;
+public abstract class k38 {
+    public final DataSetObservable a = new DataSetObservable();
+    public DataSetObserver b;
 
-    public k38(l38 l38Var, Context context, int i) {
-        super(context);
-        this.a = l38Var;
+    public void a(rsc rscVar, Object obj) {
+        rscVar.removeView(((jw) obj).b);
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        l38 l38Var = this.a;
-        if (l38Var.e.getAdapter() instanceof j44) {
-            ((j44) l38Var.e.getAdapter()).getClass();
+    public abstract int b();
+
+    public int c(Object obj) {
+        return -1;
+    }
+
+    public CharSequence d(int i) {
+        return null;
+    }
+
+    public abstract Object e(rsc rscVar, int i);
+
+    public boolean f(View view, Object obj) {
+        if (((jw) obj).b == view) {
+            return true;
         }
+        return false;
     }
 
-    @Override
-    public final void setSelected(boolean z) {
-        float f;
-        float f2;
-        super.setSelected(z);
-        Drawable background = getBackground();
-        l38 l38Var = this.a;
-        if (background != null) {
-            if (z) {
-                f2 = 0.1f;
-            } else {
-                f2 = 0.05f;
+    public void g() {
+        synchronized (this) {
+            DataSetObserver dataSetObserver = this.b;
+            if (dataSetObserver != null) {
+                dataSetObserver.onChanged();
             }
-            eyb.F1(background, l38Var.b(f2), true);
         }
-        if (z) {
-            f = 0.8f;
-        } else {
-            f = 0.6f;
+        this.a.notifyChanged();
+    }
+
+    public final void i(DataSetObserver dataSetObserver) {
+        synchronized (this) {
+            this.b = dataSetObserver;
         }
-        setTextColor(l38Var.b(f));
+    }
+
+    public void h(int i) {
     }
 }

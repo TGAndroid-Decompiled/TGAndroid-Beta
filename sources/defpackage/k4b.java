@@ -1,40 +1,36 @@
 package defpackage;
 
-import android.text.Spanned;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class k4b implements View.OnClickListener {
-    public final byte a;
-    public final p4b b;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+public final class k4b extends k61 {
+    public final cyb Q;
+    public String R;
+    public int S;
 
-    public k4b(p4b p4bVar, byte b) {
-        this.a = b;
-        this.b = p4bVar;
+    public k4b(Context context, cyb cybVar) {
+        super(context);
+        this.Q = cybVar;
+        izb.X(this, gyb.A6, cybVar);
+        setTextSize(1, 14.0f);
+        setPadding(0, bm.M(4.0f), 0, bm.M(4.0f));
     }
 
-    @Override
-    public final void onClick(View view) {
-        View.OnClickListener onClickListener;
-        byte b = this.a;
-        p4b p4bVar = this.b;
-        switch (b) {
-            case 0:
-                CharSequence text = p4bVar.w.getText();
-                if (text instanceof Spanned) {
-                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class);
-                    if (clickableSpanArr.length > 0) {
-                        clickableSpanArr[0].onClick(view);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (p4bVar.Q.getVisibility() == 0 && (onClickListener = p4bVar.b0) != null) {
-                    onClickListener.onClick(view);
-                    return;
-                }
-                return;
+    public final void e(String str, int i, j1b j1bVar) {
+        ly8 ly8Var;
+        if (str == this.R && this.S == i) {
+            return;
         }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ry3.m(str, getPaint().getFontMetricsInt(), false, null, 0));
+        SpannableStringBuilder append = spannableStringBuilder.append((CharSequence) " ");
+        String K0 = fc.K0(i);
+        if (j1bVar != null) {
+            ly8Var = new ly8(this, j1bVar, i, (byte) 17);
+        } else {
+            ly8Var = null;
+        }
+        append.append((CharSequence) l61.b(K0, ly8Var, this.Q, null));
+        setText(spannableStringBuilder);
+        this.R = str;
+        this.S = i;
     }
 }

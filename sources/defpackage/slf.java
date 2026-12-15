@@ -1,5 +1,4 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface slf extends IInterface {
+public abstract class slf extends xed implements ulf {
+    public static final int b = 0;
 }

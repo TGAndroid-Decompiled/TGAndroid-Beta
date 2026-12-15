@@ -1,16 +1,16 @@
 package defpackage;
+public final class bid {
+    public final te6 a;
+    public final yb4[] b;
+    public final boolean c;
+    public final short d;
+    public final ii9 e;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class bid extends bub {
-    public final aub d;
-
-    public bid(aub aubVar, yb4[] yb4VarArr, boolean z, int i) {
-        super(yb4VarArr, z, i);
-        this.d = aubVar;
-    }
-
-    @Override
-    public final void c(z55 z55Var, TaskCompletionSource taskCompletionSource) {
-        this.d.a.accept(z55Var, taskCompletionSource);
+    public bid(ii9 ii9Var, te6 te6Var, yb4[] yb4VarArr, boolean z, int i) {
+        this.e = ii9Var;
+        this.a = te6Var;
+        this.b = yb4VarArr;
+        this.c = z;
+        this.d = i;
     }
 }

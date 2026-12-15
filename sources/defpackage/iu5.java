@@ -1,20 +1,37 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public interface iu5 {
-    void J(float f);
+public final class iu5 extends ul8 {
+    public final ArrayList a;
+    public final lu5 b;
 
-    void P(boolean z, boolean z2);
+    public iu5(lu5 lu5Var, ArrayList arrayList) {
+        this.b = lu5Var;
+        this.a = arrayList;
+    }
 
-    void U();
+    @Override
+    public final void L(int i, bpc bpcVar, boolean z, int i2, int i3, boolean z2) {
+        this.b.s((wu6) this.a.get(0));
+    }
 
-    void V(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize);
+    @Override
+    public final bm8 M(db7 db7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        ku5 ku5Var = this.b.b;
+        if (ku5Var == null) {
+            return null;
+        }
+        return ku5Var.getCloseIntoObject();
+    }
 
-    boolean e();
+    @Override
+    public final boolean T() {
+        return false;
+    }
 
-    zl8 getCloseIntoObject();
-
-    String getInitialSearchString();
-
-    boolean y();
+    @Override
+    public final boolean y() {
+        return false;
+    }
 }

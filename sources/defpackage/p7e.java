@@ -1,20 +1,17 @@
 package defpackage;
+public final class p7e implements iz7 {
+    public static final p7e a = new Object();
 
-import android.net.Uri;
-public abstract class p7e {
-    public static Uri a(Uri uri) {
-        if (uri.isHierarchical() && uri.getQueryParameter("CMCD") != null) {
-            Uri.Builder buildUpon = uri.buildUpon();
-            buildUpon.clearQuery();
-            for (String str : uri.getQueryParameterNames()) {
-                if (!str.equals("CMCD")) {
-                    for (String str2 : uri.getQueryParameters(str)) {
-                        buildUpon.appendQueryParameter(str, str2);
-                    }
-                }
-            }
-            return buildUpon.build();
+    static {
+        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        return uri;
+        throw new ClassCastException();
     }
 }

@@ -1,22 +1,42 @@
 package defpackage;
-public final class fnb implements u36 {
-    public static final fnb a = new Object();
-    public static final mv8 b = new mv8("kotlin.String", lv8.f);
+public final class fnb {
+    public static final fnb e;
+    public boolean a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
 
-    @Override
-    public final void b(k40 k40Var, Object obj) {
-        String str = (String) obj;
-        str.getClass();
-        k40Var.k(str);
+    static {
+        ?? obj = new Object();
+        obj.a = true;
+        obj.b = true;
+        obj.c = false;
+        obj.d = false;
+        e = obj;
+        obj.a = true;
+        obj.b = true;
+        obj.c = false;
+        obj.d = false;
     }
 
-    @Override
-    public final Object c(awf awfVar) {
-        return awfVar.m();
-    }
-
-    @Override
-    public final pha d() {
-        return b;
+    public static String a(String str, Class cls, boolean z) {
+        if (cls == null) {
+            return "ANONYMOUS";
+        }
+        if (cls.isArray()) {
+            Class<?> componentType = cls.getComponentType();
+            StringBuffer stringBuffer = new StringBuffer();
+            stringBuffer.append(a(componentType.getName(), componentType, z));
+            stringBuffer.append("[]");
+            return stringBuffer.toString();
+        } else if (z) {
+            int lastIndexOf = str.lastIndexOf(46);
+            if (lastIndexOf != -1) {
+                str = str.substring(lastIndexOf + 1);
+            }
+            return str.replace('$', '.');
+        } else {
+            return str.replace('$', '.');
+        }
     }
 }

@@ -1,24 +1,27 @@
 package defpackage;
 
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
-public interface j9d {
-    void a(boolean z, f9d f9dVar, float f, boolean z2);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class j9d extends AnimatorListenerAdapter {
+    public final byte a;
+    public final k9d b;
 
-    TextureView b(View view, boolean z, float f, int i, boolean z2);
+    public j9d(k9d k9dVar, byte b) {
+        this.a = b;
+        this.b = k9dVar;
+    }
 
-    void c();
-
-    void d(float f);
-
-    void e();
-
-    TextureView f(View view, boolean z, int i, int i2, boolean z2);
-
-    void g(m9d m9dVar, boolean z);
-
-    ViewGroup h();
-
-    boolean i();
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        k9d k9dVar = this.b;
+        switch (b) {
+            case 0:
+                k9dVar.E = null;
+                return;
+            default:
+                k9dVar.E = null;
+                return;
+        }
+    }
 }

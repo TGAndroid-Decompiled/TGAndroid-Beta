@@ -4,20 +4,20 @@ import android.content.Context;
 import android.view.View;
 import j$.util.Objects;
 import java.util.ArrayList;
-public final class yc4 extends hic {
+public final class yc4 extends jic {
     public static final int b = 0;
 
     static {
-        hic.h(new hic());
+        jic.h(new jic());
     }
 
     @Override
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
         bd4 bd4Var;
         fd4 fd4Var = (fd4) view;
         fd4Var.b0 = z;
-        if (yjcVar instanceof bd4) {
-            bd4Var = (bd4) yjcVar;
+        if (akcVar instanceof bd4) {
+            bd4Var = (bd4) akcVar;
         } else {
             bd4Var = null;
         }
@@ -27,26 +27,26 @@ public final class yc4 extends hic {
             fd4Var.invalidate();
         }
         fd4Var.setScrimHidden(false);
-        fd4Var.x((bb7) iicVar.H, (ArrayList) iicVar.I);
+        fd4Var.x((db7) kicVar.H, (ArrayList) kicVar.I);
         fd4Var.invalidate();
     }
 
     @Override
-    public final boolean c(iic iicVar, iic iicVar2) {
-        if (iicVar.H == iicVar2.H && Objects.equals(iicVar.I, iicVar2.I) && iicVar.j == iicVar2.j) {
+    public final boolean c(kic kicVar, kic kicVar2) {
+        if (kicVar.H == kicVar2.H && Objects.equals(kicVar.I, kicVar2.I) && kicVar.j == kicVar2.j) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        return new fd4(i, aybVar, context);
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        return new fd4(i, cybVar, context);
     }
 
     @Override
-    public final boolean e(iic iicVar, iic iicVar2) {
-        if (iicVar.d == iicVar2.d && iicVar.C == iicVar2.C) {
+    public final boolean e(kic kicVar, kic kicVar2) {
+        if (kicVar.d == kicVar2.d && kicVar.C == kicVar2.C) {
             return true;
         }
         return false;

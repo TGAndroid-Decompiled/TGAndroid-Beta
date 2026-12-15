@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.pm.PackageManager;
 import android.content.pm.Signature;
-public final class vd3 extends wle {
+public final class vd3 extends yle {
     @Override
     public final Signature[] j(PackageManager packageManager, String str) {
         return packageManager.getPackageInfo(str, 64).signatures;

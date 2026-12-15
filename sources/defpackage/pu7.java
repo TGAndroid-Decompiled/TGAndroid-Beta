@@ -1,24 +1,18 @@
 package defpackage;
+public final class pu7 implements u56, t56 {
+    public final tv0 a;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class pu7 {
-    public final ArrayList a;
-    public final String[] b;
-    public final HashSet c = new HashSet();
-    public int d;
-    public boolean e;
+    public pu7(tv0 tv0Var) {
+        this.a = tv0Var;
+    }
 
-    public pu7(String str, ArrayList arrayList) {
-        this.a = arrayList;
-        this.b = new String[arrayList.size()];
-        for (int i = 0; i < arrayList.size(); i++) {
-            HashSet hashSet = this.c;
-            String[] strArr = this.b;
-            String a = tu7.a((TLRPC.Message) arrayList.get(i), str);
-            strArr[i] = a;
-            hashSet.add(a);
-        }
+    @Override
+    public final void a(String str) {
+        bm.f3(new il7(this.a, str, (byte) 17));
+    }
+
+    @Override
+    public final void k(Exception exc) {
+        bm.f3(new da7(this.a, (byte) 22));
     }
 }

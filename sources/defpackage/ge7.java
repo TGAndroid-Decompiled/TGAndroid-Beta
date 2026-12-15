@@ -1,62 +1,52 @@
 package defpackage;
 
+import android.util.SparseIntArray;
 import java.util.ArrayList;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.ui.NotificationsSettingsActivity;
 public final class ge7 implements Runnable {
-    public final byte a = 2;
-    public final mj7 b;
-    public final ArrayList c;
-    public final long d;
-    public final long e;
+    public final byte a;
+    public final qv7 b;
+    public final Cloneable c;
+    public final Cloneable d;
+    public final Cloneable e;
+    public final Cloneable f;
+    public final Cloneable h;
+    public final Cloneable n;
+    public final Cloneable r;
+    public final Object s;
+    public final Cloneable w;
 
-    public ge7(mj7 mj7Var, long j, long j2, ArrayList arrayList) {
-        this.b = mj7Var;
-        this.d = j;
-        this.e = j2;
+    public ge7(NotificationsSettingsActivity notificationsSettingsActivity, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5, ArrayList arrayList6, ArrayList arrayList7, ArrayList arrayList8, sx2 sx2Var) {
+        this.a = (byte) 2;
+        this.b = notificationsSettingsActivity;
         this.c = arrayList;
+        this.d = arrayList2;
+        this.w = arrayList3;
+        this.e = arrayList4;
+        this.f = arrayList5;
+        this.h = arrayList6;
+        this.n = arrayList7;
+        this.r = arrayList8;
+        this.s = sx2Var;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        mj7 mj7Var = this.b;
-        switch (b) {
-            case 0:
-                long j = this.d;
-                ArrayList arrayList = this.c;
-                mj7Var.getMessagesStorage().W1(j, -j, arrayList, mj7Var.getMessagesStorage().S0(j, arrayList, false, true, 5, (int) this.e));
-                return;
-            case 1:
-                mj7 mj7Var2 = this.b;
-                ArrayList arrayList2 = this.c;
-                long j2 = this.d;
-                bm.f3(new fe7(mj7Var2, arrayList2, j2, (byte) 1));
-                am7 messagesStorage = mj7Var2.getMessagesStorage();
-                long j3 = this.e;
-                messagesStorage.F(arrayList2, j3);
-                mj7Var2.getMessagesStorage().W1(j3, j2, arrayList2, mj7Var2.getMessagesStorage().S0(j3, arrayList2, false, true, 0, 0));
-                return;
-            default:
-                b9c b9cVar = mj7Var.getMessagesController().j4;
-                long j4 = this.d;
-                long j5 = this.e;
-                b9cVar.B(0, j4, j5, false);
-                mj7Var.getMessagesStorage().n2(0, j4, j5, false);
-                mj7Var.getNotificationCenter().k(308, Long.valueOf(j4), Long.valueOf(j5), 0, this.c);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ge7.run():void");
     }
 
-    public ge7(mj7 mj7Var, long j, ArrayList arrayList, long j2) {
-        this.b = mj7Var;
-        this.d = j;
-        this.c = arrayList;
-        this.e = j2;
-    }
-
-    public ge7(mj7 mj7Var, ArrayList arrayList, long j, long j2) {
-        this.b = mj7Var;
-        this.c = arrayList;
-        this.d = j;
-        this.e = j2;
+    public ge7(oj7 oj7Var, LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, SparseIntArray sparseIntArray, wo6 wo6Var, wo6 wo6Var2, wo6 wo6Var3, wo6 wo6Var4, wo6 wo6Var5, LongSparseIntArray longSparseIntArray3, byte b) {
+        this.a = b;
+        this.b = oj7Var;
+        this.c = longSparseIntArray;
+        this.d = longSparseIntArray2;
+        this.e = sparseIntArray;
+        this.f = wo6Var;
+        this.h = wo6Var2;
+        this.n = wo6Var3;
+        this.r = wo6Var4;
+        this.s = wo6Var5;
+        this.w = longSparseIntArray3;
     }
 }

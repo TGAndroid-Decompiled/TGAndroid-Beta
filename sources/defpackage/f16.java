@@ -1,26 +1,37 @@
 package defpackage;
-public abstract class f16 {
-    public static final Integer a;
+
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+public final class f16 implements Iterator {
+    public static final f16 a;
+    public static final f16[] b;
 
     static {
-        Integer num;
-        Object obj;
-        Integer num2 = null;
-        try {
-            obj = Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
-        } catch (Throwable unused) {
-        }
-        if (obj instanceof Integer) {
-            num = (Integer) obj;
-            if (num != null && num.intValue() > 0) {
-                num2 = num;
-            }
-            a = num2;
-        }
-        num = null;
-        if (num != null) {
-            num2 = num;
-        }
-        a = num2;
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        b = new f16[]{r0};
+    }
+
+    public static f16 valueOf(String str) {
+        return (f16) Enum.valueOf(f16.class, str);
+    }
+
+    public static f16[] values() {
+        return (f16[]) b.clone();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        throw new NoSuchElementException();
+    }
+
+    @Override
+    public final void remove() {
+        o7f.o("no calls to next() since the last call to remove()", false);
     }
 }

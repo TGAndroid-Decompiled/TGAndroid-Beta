@@ -1,4 +1,16 @@
 package defpackage;
-public abstract class lgd extends ved implements ngd {
-    public static final int b = 0;
+
+import android.os.IBinder;
+import android.os.IInterface;
+public final class lgd implements pgd, IInterface {
+    public final IBinder a;
+
+    public lgd(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

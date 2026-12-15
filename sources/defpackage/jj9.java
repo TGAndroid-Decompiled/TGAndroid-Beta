@@ -1,35 +1,65 @@
 package defpackage;
-public final class jj9 implements Runnable {
-    public final byte a;
-    public final pj9 b;
 
-    public jj9(pj9 pj9Var, byte b) {
-        this.a = b;
-        this.b = pj9Var;
+import android.graphics.PointF;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+public final class jj9 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public double g;
+    public int h;
+    public int i;
+    public ByteBuffer j;
+
+    public final boolean a(PointF pointF, float f, float f2, float f3, int i) {
+        if ((i != -1 && i >= this.i) || this.j.position() == this.j.limit()) {
+            d();
+            return false;
+        }
+        if (i != -1) {
+            this.j.position(i * 20);
+        }
+        this.j.putFloat(pointF.x);
+        this.j.putFloat(pointF.y);
+        this.j.putFloat(f);
+        this.j.putFloat(f2);
+        this.j.putFloat(f3);
+        return true;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        pj9 pj9Var = this.b;
-        switch (b) {
-            case 0:
-                oj9 oj9Var = pj9Var.a;
-                if (oj9Var != null) {
-                    oj9Var.u();
-                    return;
-                }
-                return;
-            case 1:
-                pj9Var.c.a(pj9Var.r);
-                nj9 nj9Var = pj9Var.d;
-                nj9Var.getClass();
-                nj9Var.postRunnable(new mj9(nj9Var, (byte) 1));
-                pj9Var.d = null;
-                return;
-            default:
-                pj9Var.c.q(pj9Var.y);
-                return;
+    public final void b(int i) {
+        int i2 = this.h + i;
+        if (i2 > this.i || this.j == null) {
+            d();
         }
+        this.h = i2;
+    }
+
+    public final void c() {
+        this.h = 0;
+        if (this.j != null) {
+            return;
+        }
+        this.i = 256;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect((5 << 8) << 2);
+        this.j = allocateDirect;
+        allocateDirect.order(ByteOrder.nativeOrder());
+        this.j.position(0);
+    }
+
+    public final void d() {
+        if (this.j != null) {
+            this.j = null;
+        }
+        int max = Math.max(this.i << 1, 256);
+        this.i = max;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(max * 20);
+        this.j = allocateDirect;
+        allocateDirect.order(ByteOrder.nativeOrder());
+        this.j.position(0);
     }
 }

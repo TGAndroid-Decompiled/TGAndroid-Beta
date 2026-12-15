@@ -25,7 +25,7 @@ import java.util.regex.Pattern;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
+public final class yt4 implements qj9, c69, q2c, g55, yj0, t99, b69, il0 {
     public final byte a;
     public Object b;
     public Object c;
@@ -135,24 +135,24 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
                 }
                 throw null;
             }
-            pfc.e();
+            rfc.e();
         }
     }
 
     @Override
     public final void B(boolean z, float f) {
-        hl8 hl8Var = (hl8) this.b;
-        fm8 fm8Var = (fm8) this.c;
-        vpc vpcVar = fm8Var.d;
-        if (vpcVar != null) {
-            long U = vpcVar.U();
+        il8 il8Var = (il8) this.b;
+        hm8 hm8Var = (hm8) this.c;
+        xpc xpcVar = hm8Var.d;
+        if (xpcVar != null) {
+            long U = xpcVar.U();
             float max = 2.8f / ((float) Math.max(60L, U));
             long j = (((f / (1.0f - max)) * max) + f) * ((float) U);
-            fm8Var.e = j;
-            fm8Var.d.p0(j, !z);
+            hm8Var.e = j;
+            hm8Var.d.p0(j, !z);
             if (!z) {
-                bm.r(hl8Var);
-                bm.g3(hl8Var, 120L);
+                bm.r(il8Var);
+                bm.g3(il8Var, 120L);
             }
         }
     }
@@ -170,52 +170,52 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
                 }
                 throw null;
             }
-            pfc.e();
+            rfc.e();
         }
     }
 
     @Override
     public final boolean E() {
         boolean z;
-        zk8 zk8Var = (zk8) this.c;
-        if (zk8Var.t0 == null) {
+        bl8 bl8Var = (bl8) this.c;
+        if (bl8Var.t0 == null) {
             z = true;
         } else {
             z = false;
         }
         if (!z) {
-            zk8Var.n0(null, true);
+            bl8Var.n0(null, true);
         }
         return z;
     }
 
     @Override
-    public final oe6 H(tz6 tz6Var) {
-        oe6 H = ((qd) this.b).H(tz6Var);
+    public final qe6 H(vz6 vz6Var) {
+        qe6 H = ((qd) this.b).H(vz6Var);
         if (H == null) {
             return null;
         }
-        return e4.o(H, new cv4(this, (byte) 2));
+        return e4.o(H, new ev4(this, (byte) 2));
     }
 
     @Override
     public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
         float f5;
-        w19 w19Var = (w19) this.c;
-        if (w19Var.l != null) {
-            f5 = w19Var.o;
+        y19 y19Var = (y19) this.c;
+        if (y19Var.l != null) {
+            f5 = y19Var.o;
         } else {
             f5 = 0.0f;
         }
         int i = (f5 > 1.0f ? 1 : (f5 == 1.0f ? 0 : -1));
         if (i < 0) {
-            ((u19) this.b).J(f, f2, f3, f4, canvas);
+            ((w19) this.b).J(f, f2, f3, f4, canvas);
         }
         if (f5 > 0.0f) {
             if (i < 0) {
                 canvas.saveLayerAlpha(f, f2, f3, f4, (int) (f5 * 255.0f));
             }
-            w19Var.l.J(f, f2, f3, f4, canvas);
+            y19Var.l.J(f, f2, f3, f4, canvas);
             if (i < 0) {
                 canvas.restore();
             }
@@ -232,7 +232,7 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
         return map;
     }
 
-    public final iv6 M() {
+    public final kv6 M() {
         MediaController.TransportControls transportControls = ((a) this.b).a.getTransportControls();
         int i = Build.VERSION.SDK_INT;
         if (i >= 29) {
@@ -245,15 +245,15 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
     }
 
     @Override
-    public final oe6 N(byte[] bArr) {
-        return e4.o(((qd) this.b).N(bArr), new cv4(this, (byte) 2));
+    public final qe6 N(byte[] bArr) {
+        return e4.o(((qd) this.b).N(bArr), new ev4(this, (byte) 2));
     }
 
     public final boolean O(Long l) {
         boolean z;
         synchronized (((HashMap) this.c)) {
-            rh9 rh9Var = (rh9) ((HashMap) this.c).get(l);
-            if (rh9Var != null && !rh9Var.isEmpty()) {
+            th9 th9Var = (th9) ((HashMap) this.c).get(l);
+            if (th9Var != null && !th9Var.isEmpty()) {
                 z = true;
             } else {
                 z = false;
@@ -264,26 +264,26 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
 
     public final void S(String str, String str2) {
         boolean equals = "PHONE_VERIFICATION_NEEDED".equals(str);
-        s98 s98Var = ((d98) this.c).a;
+        u98 u98Var = ((f98) this.c).a;
         if (equals) {
-            s98Var.S1(true, str2, (j38) this.b, this, s98Var.C1);
+            u98Var.S1(true, str2, (j28) this.b, this, u98Var.C1);
         } else {
-            s98Var.R1(true, false);
+            u98Var.R1(true, false);
         }
     }
 
     public final void T(boolean z, boolean z2, float f) {
         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.b;
-        af8 af8Var = (af8) this.c;
-        qmb qmbVar = af8Var.e;
-        qmb.B1 = f;
-        pmb pmbVar = qmbVar.A0;
-        if (pmbVar != null) {
-            pmbVar.setSpeed(f);
+        cf8 cf8Var = (cf8) this.c;
+        smb smbVar = cf8Var.e;
+        smb.B1 = f;
+        rmb rmbVar = smbVar.A0;
+        if (rmbVar != null) {
+            rmbVar.setSpeed(f);
         }
-        ff8 ff8Var = af8Var.x;
-        int i = ff8.F3;
-        ff8Var.a1(z);
+        hf8 hf8Var = cf8Var.x;
+        int i = hf8.F3;
+        hf8Var.a1(z);
         if (z2 && actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
             actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
         }
@@ -325,19 +325,19 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
 
     @Override
     public final void Y() {
-        zk8 zk8Var = (zk8) this.c;
-        zk8Var.g0.a.i();
-        zk8Var.M0.setViewHidden(false);
+        bl8 bl8Var = (bl8) this.c;
+        bl8Var.g0.a.i();
+        bl8Var.M0.setViewHidden(false);
     }
 
     @Override
-    public final void a(q99 q99Var, int i) {
+    public final void a(s99 s99Var, int i) {
         int[] iArr = (int[]) this.c;
         try {
-            q99Var.read((byte[]) this.b, iArr[0], i);
+            s99Var.read((byte[]) this.b, iArr[0], i);
             iArr[0] = iArr[0] + i;
         } finally {
-            q99Var.close();
+            s99Var.close();
         }
     }
 
@@ -345,20 +345,20 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
     public final xj0 b(yd3 yd3Var, long j) {
         long j2 = yd3Var.d;
         int min = (int) Math.min(20000L, yd3Var.c - j2);
-        t68 t68Var = (t68) this.c;
-        t68Var.K(min);
-        yd3Var.f(t68Var.a, 0, min, false);
+        v68 v68Var = (v68) this.c;
+        v68Var.K(min);
+        yd3Var.f(v68Var.a, 0, min, false);
         int i = -1;
         int i2 = -1;
         long j3 = -9223372036854775807L;
-        while (t68Var.a() >= 4) {
-            if (bo4.b(t68Var.b, t68Var.a) != 442) {
-                t68Var.O(1);
+        while (v68Var.a() >= 4) {
+            if (bo4.b(v68Var.b, v68Var.a) != 442) {
+                v68Var.O(1);
             } else {
-                t68Var.O(4);
-                long c = v69.c(t68Var);
+                v68Var.O(4);
+                long c = x69.c(v68Var);
                 if (c != -9223372036854775807L) {
-                    long b = ((e3c) this.b).b(c);
+                    long b = ((g3c) this.b).b(c);
                     if (b > j) {
                         if (j3 == -9223372036854775807L) {
                             return new xj0(b, -1, j2);
@@ -366,54 +366,54 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
                         return new xj0(-9223372036854775807L, 0, j2 + i2);
                     }
                     int i3 = ((b + 100000) > j ? 1 : ((b + 100000) == j ? 0 : -1));
-                    int i4 = t68Var.b;
+                    int i4 = v68Var.b;
                     if (i3 > 0) {
                         return new xj0(-9223372036854775807L, 0, j2 + i4);
                     }
                     i2 = i4;
                     j3 = b;
                 }
-                int i5 = t68Var.c;
-                if (t68Var.a() < 10) {
-                    t68Var.N(i5);
+                int i5 = v68Var.c;
+                if (v68Var.a() < 10) {
+                    v68Var.N(i5);
                 } else {
-                    t68Var.O(9);
-                    int A = t68Var.A() & 7;
-                    if (t68Var.a() < A) {
-                        t68Var.N(i5);
+                    v68Var.O(9);
+                    int A = v68Var.A() & 7;
+                    if (v68Var.a() < A) {
+                        v68Var.N(i5);
                     } else {
-                        t68Var.O(A);
-                        if (t68Var.a() < 4) {
-                            t68Var.N(i5);
+                        v68Var.O(A);
+                        if (v68Var.a() < 4) {
+                            v68Var.N(i5);
                         } else {
-                            if (bo4.b(t68Var.b, t68Var.a) == 443) {
-                                t68Var.O(4);
-                                int H = t68Var.H();
-                                if (t68Var.a() < H) {
-                                    t68Var.N(i5);
+                            if (bo4.b(v68Var.b, v68Var.a) == 443) {
+                                v68Var.O(4);
+                                int H = v68Var.H();
+                                if (v68Var.a() < H) {
+                                    v68Var.N(i5);
                                 } else {
-                                    t68Var.O(H);
+                                    v68Var.O(H);
                                 }
                             }
                             while (true) {
-                                if (t68Var.a() < 4) {
+                                if (v68Var.a() < 4) {
                                     break;
                                 }
-                                int b2 = bo4.b(t68Var.b, t68Var.a);
+                                int b2 = bo4.b(v68Var.b, v68Var.a);
                                 if (b2 == 442 || b2 == 441 || (b2 >>> 8) != 1) {
                                     break;
                                 }
-                                t68Var.O(4);
-                                if (t68Var.a() < 2) {
-                                    t68Var.N(i5);
+                                v68Var.O(4);
+                                if (v68Var.a() < 2) {
+                                    v68Var.N(i5);
                                     break;
                                 }
-                                t68Var.N(Math.min(t68Var.c, t68Var.b + t68Var.H()));
+                                v68Var.N(Math.min(v68Var.c, v68Var.b + v68Var.H()));
                             }
                         }
                     }
                 }
-                i = t68Var.b;
+                i = v68Var.b;
             }
         }
         if (j3 != -9223372036854775807L) {
@@ -447,8 +447,8 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
 
     @Override
     public final void d() {
-        byte[] bArr = pmc.b;
-        ((t68) this.c).L(bArr.length, bArr);
+        byte[] bArr = smc.b;
+        ((v68) this.c).L(bArr.length, bArr);
     }
 
     public final long d0(int i, int i2) {
@@ -476,7 +476,7 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
     public final void e(Object obj, String str) {
         int length = str.length();
         String valueOf = String.valueOf(obj);
-        ((ArrayList) this.b).add(e37.o(str, "=", valueOf, new StringBuilder(length + 1 + valueOf.length())));
+        ((ArrayList) this.b).add(g37.o(str, "=", valueOf, new StringBuilder(length + 1 + valueOf.length())));
     }
 
     public final void f(int i, int i2, int i3) {
@@ -543,16 +543,16 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
     public final Object mo22get() {
         switch (this.a) {
             case 10:
-                return new mm7((Context) ((pd3) this.b).b, (w37) ((u43) this.c).mo22get());
+                return new om7((Context) ((pd3) this.b).b, (y37) ((u43) this.c).mo22get());
             case 24:
-                return new cj9((rs) ((z59) this.b).mo22get(), (d03) ((yw5) this.c).a);
+                return new ej9((rs) ((b69) this.b).mo22get(), (d03) ((ax5) this.c).a);
             case 26:
                 ?? obj = new Object();
-                aif aifVar = new aif((byte) 28);
-                f3a f3aVar = (f3a) ((s89) this.b).mo22get();
-                return new b1a(obj, aifVar, bb0.f, f3aVar, (a69) this.c);
+                cif cifVar = new cif((byte) 28);
+                h3a h3aVar = (h3a) ((u89) this.b).mo22get();
+                return new d1a(obj, cifVar, bb0.f, h3aVar, (c69) this.c);
             default:
-                return new ika((hla) ((z59) this.b).mo22get(), (hla) ((z59) this.c).mo22get());
+                return new kka((jla) ((b69) this.b).mo22get(), (jla) ((b69) this.c).mo22get());
         }
     }
 
@@ -569,17 +569,17 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
                 }
                 throw null;
             }
-            pfc.e();
+            rfc.e();
         }
     }
 
     @Override
     public final void h0() {
-        zk8 zk8Var = (zk8) this.c;
-        if (zk8Var.t0 != null) {
-            zk8Var.n0(null, true);
+        bl8 bl8Var = (bl8) this.c;
+        if (bl8Var.t0 != null) {
+            bl8Var.n0(null, true);
         }
-        zk8Var.M0.setViewHidden(true);
+        bl8Var.M0.setViewHidden(true);
     }
 
     public final void i(et4 et4Var, boolean z) {
@@ -597,49 +597,49 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
                 }
                 throw null;
             }
-            pfc.e();
+            rfc.e();
         }
     }
 
-    public final void i0(d17 d17Var) {
-        if (d17Var != null) {
-            if (!((Set) this.c).add(d17Var)) {
+    public final void i0(f17 f17Var) {
+        if (f17Var != null) {
+            if (!((Set) this.c).add(f17Var)) {
                 Log.w("MediaControllerCompat", "the callback has already been registered");
                 return;
             }
             Handler handler = new Handler();
-            d17Var.f(handler);
+            f17Var.f(handler);
             a aVar = (a) this.b;
-            aVar.a.registerCallback(d17Var.a, handler);
+            aVar.a.registerCallback(f17Var.a, handler);
             synchronized (aVar.b) {
                 if (aVar.e.a() != null) {
-                    dv6 dv6Var = new dv6(d17Var);
-                    aVar.d.put(d17Var, dv6Var);
-                    d17Var.c = dv6Var;
+                    fv6 fv6Var = new fv6(f17Var);
+                    aVar.d.put(f17Var, fv6Var);
+                    f17Var.c = fv6Var;
                     try {
-                        aVar.e.a().F(dv6Var);
-                        d17Var.e(13, null, null);
+                        aVar.e.a().F(fv6Var);
+                        f17Var.e(13, null, null);
                     } catch (RemoteException e) {
                         Log.e("MediaControllerCompat", "Dead object in registerCallback.", e);
                     }
                 } else {
-                    d17Var.c = null;
-                    aVar.c.add(d17Var);
+                    f17Var.c = null;
+                    aVar.c.add(f17Var);
                 }
             }
             return;
         }
-        hi6.j("callback must not be null");
+        ji6.j("callback must not be null");
     }
 
     public final void j0(int i) {
         try {
-            ule uleVar = (ule) this.b;
-            Parcel R = uleVar.R();
+            wle wleVar = (wle) this.b;
+            Parcel R = wleVar.R();
             R.writeInt(i);
-            uleVar.V(R, 16);
+            wleVar.V(R, 16);
         } catch (RemoteException e) {
-            zad.g(e);
+            bbd.g(e);
         }
     }
 
@@ -656,7 +656,7 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
                 }
                 throw null;
             }
-            pfc.e();
+            rfc.e();
         }
     }
 
@@ -673,24 +673,24 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
                 }
                 throw null;
             }
-            pfc.e();
+            rfc.e();
         }
     }
 
-    public final void l0(d17 d17Var) {
-        if (d17Var != null) {
-            if (!((Set) this.c).remove(d17Var)) {
+    public final void l0(f17 f17Var) {
+        if (f17Var != null) {
+            if (!((Set) this.c).remove(f17Var)) {
                 Log.w("MediaControllerCompat", "the callback has never been registered");
                 return;
             }
             try {
-                ((a) this.b).b(d17Var);
+                ((a) this.b).b(f17Var);
                 return;
             } finally {
-                d17Var.f(null);
+                f17Var.f(null);
             }
         }
-        hi6.j("callback must not be null");
+        ji6.j("callback must not be null");
     }
 
     public final void m(et4 et4Var, boolean z) {
@@ -706,7 +706,7 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
                 }
                 throw null;
             }
-            pfc.e();
+            rfc.e();
         }
     }
 
@@ -723,7 +723,7 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
                 }
                 throw null;
             }
-            pfc.e();
+            rfc.e();
         }
     }
 
@@ -742,7 +742,7 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
                 }
                 throw null;
             }
-            pfc.e();
+            rfc.e();
         }
     }
 
@@ -759,13 +759,13 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
                 }
                 throw null;
             }
-            pfc.e();
+            rfc.e();
         }
     }
 
     @Override
     public final void s() {
-        ((pi8) this.b).run();
+        ((ri8) this.b).run();
     }
 
     public final String toString() {
@@ -791,7 +791,7 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
 
     @Override
     public final void u() {
-        wb wbVar = ((zk8) this.c).y0;
+        wb wbVar = ((bl8) this.c).y0;
         if (wbVar != null) {
             wbVar.invalidate();
         }
@@ -810,19 +810,19 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
                 }
                 throw null;
             }
-            pfc.e();
+            rfc.e();
         }
     }
 
     @Override
     public final void w() {
-        zk8 zk8Var = (zk8) this.c;
-        if (zk8Var.L0) {
-            zk8Var.L0 = false;
+        bl8 bl8Var = (bl8) this.c;
+        if (bl8Var.L0) {
+            bl8Var.L0 = false;
             return;
         }
-        zk8Var.U0.b(1);
-        zk8Var.s((e21) e21.a.get(0));
+        bl8Var.U0.b(1);
+        bl8Var.s((e21) e21.a.get(0));
     }
 
     public final void x(et4 et4Var, Bundle bundle, boolean z) {
@@ -838,7 +838,7 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
                 }
                 throw null;
             }
-            pfc.e();
+            rfc.e();
         }
     }
 
@@ -855,7 +855,7 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
                 }
                 throw null;
             }
-            pfc.e();
+            rfc.e();
         }
     }
 
@@ -957,10 +957,10 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
         this.b = new ArrayList();
     }
 
-    public yt4(ule uleVar) {
+    public yt4(wle wleVar) {
         this.a = (byte) 1;
-        l7f.h(uleVar);
-        this.b = uleVar;
+        n7f.h(wleVar);
+        this.b = wleVar;
     }
 
     public yt4(long[] jArr) {
@@ -980,25 +980,25 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
 
     public yt4(ExecutorService executorService) {
         this.a = (byte) 25;
-        this.c = new mva(0);
+        this.c = new ova(0);
         this.b = executorService;
     }
 
-    public yt4(e3c e3cVar) {
+    public yt4(g3c g3cVar) {
         this.a = (byte) 20;
-        this.b = e3cVar;
-        this.c = new t68();
+        this.b = g3cVar;
+        this.c = new v68();
     }
 
-    public yt4(i48 i48Var) {
+    public yt4(k48 k48Var) {
         this.a = (byte) 14;
-        this.b = i48Var;
+        this.b = k48Var;
     }
 
-    public yt4(fm8 fm8Var) {
+    public yt4(hm8 hm8Var) {
         this.a = (byte) 17;
-        this.c = fm8Var;
-        this.b = new hl8(this, (byte) 5);
+        this.c = hm8Var;
+        this.b = new il8(this, (byte) 6);
     }
 
     public yt4(byte b) {
@@ -1035,7 +1035,7 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
                 return;
             }
         }
-        hi6.j("sessionToken must not be null");
+        ji6.j("sessionToken must not be null");
         throw null;
     }
 
@@ -1045,9 +1045,9 @@ public final class yt4 implements oj9, a69, o2c, e55, yj0, r99, z59, il0 {
         this.c = new float[]{0.0f, 0.5f, 1.0f};
     }
 
-    public yt4(ji9 ji9Var, int[] iArr) {
+    public yt4(li9 li9Var, int[] iArr) {
         this.a = (byte) 12;
-        this.b = zu5.q(ji9Var);
+        this.b = bv5.q(li9Var);
         this.c = iArr;
     }
 }

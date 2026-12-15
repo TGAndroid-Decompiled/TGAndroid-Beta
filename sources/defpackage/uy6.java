@@ -1,10 +1,13 @@
 package defpackage;
-public final class uy6 {
-    public final byte[] a;
-    public final ch6 b;
 
-    public uy6(rq4 rq4Var) {
-        this.a = (byte[]) rq4Var.b;
-        this.b = (ch6) rq4Var.c;
+import android.media.MediaDescription;
+import android.net.Uri;
+public abstract class uy6 {
+    public static Uri a(MediaDescription mediaDescription) {
+        return mediaDescription.getMediaUri();
+    }
+
+    public static void b(MediaDescription.Builder builder, Uri uri) {
+        builder.setMediaUri(uri);
     }
 }

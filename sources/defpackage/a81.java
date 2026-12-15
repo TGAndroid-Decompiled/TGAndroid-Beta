@@ -7,7 +7,7 @@ import android.view.ViewPropertyAnimator;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import java.util.HashSet;
-public class a81 extends FrameLayout implements xxb {
+public class a81 extends FrameLayout implements zxb {
     public final kd a;
     public final io b;
     public final io c;
@@ -16,17 +16,17 @@ public class a81 extends FrameLayout implements xxb {
         super(context);
         kd kdVar = new kd((byte) 6, context, this);
         this.a = kdVar;
-        int i = eyb.xi;
-        kdVar.setBackground(wxb.f(i, 24.0f));
+        int i = gyb.xi;
+        kdVar.setBackground(yxb.f(i, 24.0f));
         kdVar.setImportantForAccessibility(1);
-        t9f.b(kdVar, 0.02f, 1.2f);
-        if (ii6.a0) {
+        v9f.b(kdVar, 0.02f, 1.2f);
+        if (ki6.a0) {
             TextView textView = new TextView(context);
-            textView.setText(ii6.M0(2131752057, null));
+            textView.setText(ki6.M0(2131752057, null));
             textView.setGravity(17);
             zu2.r(textView, 1, 14.0f);
-            gzb.X(textView, eyb.Bi, null);
-            kdVar.addView(textView, j3f.e(-2, -1, 17));
+            izb.X(textView, gyb.Bi, null);
+            kdVar.addView(textView, l3f.e(-2, -1, 17));
         }
         io ioVar = new io(true, true, true);
         this.b = ioVar;
@@ -34,21 +34,21 @@ public class a81 extends FrameLayout implements xxb {
         ioVar.n(0.25f, 300L, f73Var);
         ioVar.setCallback(kdVar);
         ioVar.w(bm.M(14.0f));
-        ioVar.t(ii6.M0(2131752057, null), true, true);
+        ioVar.t(ki6.M0(2131752057, null), true, true);
         ioVar.b = 5;
         ioVar.x(bm.o());
-        int i2 = eyb.Bi;
-        ioVar.u(eyb.v0(null, i2, false));
+        int i2 = gyb.Bi;
+        ioVar.u(gyb.v0(null, i2, false));
         io ioVar2 = new io(true, true, true);
         this.c = ioVar2;
         ioVar2.n(0.25f, 300L, f73Var);
         ioVar2.setCallback(kdVar);
         ioVar2.w(bm.M(14.0f));
         ioVar2.x(bm.o());
-        ioVar2.u(eyb.s(eyb.v0(null, i, false), eyb.p1(0.7f, eyb.v0(null, i2, false))));
+        ioVar2.u(gyb.s(gyb.v0(null, i, false), gyb.p1(0.7f, gyb.v0(null, i2, false))));
         ioVar2.t("", true, true);
         kdVar.setContentDescription(TextUtils.concat(ioVar.i, "\t", ioVar2.i));
-        addView(kdVar, j3f.d(-1, 48.0f, 119, 16.0f, 16.0f, 16.0f, 16.0f));
+        addView(kdVar, l3f.d(-1, 48.0f, 119, 16.0f, 16.0f, 16.0f, 16.0f));
     }
 
     public final void a(long j, boolean z) {
@@ -56,9 +56,9 @@ public class a81 extends FrameLayout implements xxb {
         String j0;
         boolean z2;
         if (z) {
-            M0 = ii6.M0(2131752057, null);
+            M0 = ki6.M0(2131752057, null);
         } else {
-            M0 = ii6.M0(2131752009, null);
+            M0 = ki6.M0(2131752009, null);
         }
         io ioVar = this.b;
         ioVar.t(M0, true, true);
@@ -83,7 +83,7 @@ public class a81 extends FrameLayout implements xxb {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(eyb.xi));
+        hashSet.add(Integer.valueOf(gyb.xi));
     }
 
     @Override
@@ -110,11 +110,11 @@ public class a81 extends FrameLayout implements xxb {
         try {
             io ioVar = this.b;
             if (ioVar != null) {
-                ioVar.u(eyb.v0(null, eyb.Bi, false));
+                ioVar.u(gyb.v0(null, gyb.Bi, false));
             }
             io ioVar2 = this.c;
             if (ioVar2 != null) {
-                ioVar2.u(eyb.s(eyb.v0(null, eyb.xi, false), eyb.p1(0.7f, eyb.v0(null, eyb.Bi, false))));
+                ioVar2.u(gyb.s(gyb.v0(null, gyb.xi, false), gyb.p1(0.7f, gyb.v0(null, gyb.Bi, false))));
             }
             kd kdVar = this.a;
             if (kdVar != null) {

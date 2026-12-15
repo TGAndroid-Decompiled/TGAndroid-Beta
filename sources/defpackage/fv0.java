@@ -6,10 +6,10 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public abstract class fv0 implements ov7, jh0, mz0 {
+public abstract class fv0 implements qv7, jh0, mz0 {
     public static void l(int i, long j) {
         TL_bots.BotInfo botInfo;
-        TLRPC.UserFull Y1 = mj7.s1(i).Y1(j);
+        TLRPC.UserFull Y1 = oj7.s1(i).Y1(j);
         if (Y1 != null && (botInfo = Y1.bot_info) != null) {
             String str = botInfo.privacy_policy_url;
             if (str == null && str == null) {
@@ -24,7 +24,7 @@ public abstract class fv0 implements ov7, jh0, mz0 {
                             break;
                         }
                     } else {
-                        str = ii6.M0(2131753085, null);
+                        str = ki6.M0(2131753085, null);
                         break;
                     }
                 }

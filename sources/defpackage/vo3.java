@@ -13,7 +13,7 @@ public final class vo3 {
     public vo3(int i) {
         this.a = i;
         try {
-            mj7.s1(i).Q1().b();
+            oj7.s1(i).Q1().b();
         } catch (Exception unused) {
         }
     }
@@ -53,7 +53,7 @@ public final class vo3 {
 
     public final ArrayList c() {
         ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = mj7.s1(this.a).Q1().b;
+        ArrayList arrayList2 = oj7.s1(this.a).Q1().b;
         int size = arrayList2.size();
         int i = 0;
         while (i < size) {

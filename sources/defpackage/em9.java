@@ -1,46 +1,51 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_stars;
 public final class em9 implements Runnable {
-    public final byte a = 1;
-    public final hm9 b;
-    public final TL_stars.TL_starGiftUnique c;
-    public final zmc[] d;
+    public final byte a;
+    public final im9 b;
 
-    public em9(hm9 hm9Var, TL_stars.TL_starGiftUnique tL_starGiftUnique, zmc[] zmcVarArr) {
-        this.b = hm9Var;
-        this.c = tL_starGiftUnique;
-        this.d = zmcVarArr;
+    public em9(im9 im9Var, byte b) {
+        this.a = b;
+        this.b = im9Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        zmc[] zmcVarArr = this.d;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        hm9 hm9Var = this.b;
+        im9 im9Var = this.b;
         switch (b) {
             case 0:
-                op1 op1Var = hm9Var.a2;
-                if (op1Var != null) {
-                    zmcVarArr[0] = (zmc) op1Var.a(tL_starGiftUnique);
-                }
-                hm9Var.dismiss();
-                return;
-            default:
-                hm9Var.P1.c.s(tL_starGiftUnique);
-                zmc zmcVar = zmcVarArr[0];
-                if (zmcVar != null) {
-                    zmcVar.a(Boolean.TRUE);
+                am9 am9Var = im9Var.c;
+                if (!am9Var.k.isEmpty()) {
+                    am9Var.k.clear();
+                    am9Var.r();
                     return;
                 }
                 return;
+            case 1:
+                am9 am9Var2 = im9Var.c;
+                if (!am9Var2.l.isEmpty()) {
+                    am9Var2.l.clear();
+                    am9Var2.r();
+                    return;
+                }
+                return;
+            case 2:
+                am9 am9Var3 = im9Var.c;
+                if (!am9Var3.m.isEmpty()) {
+                    am9Var3.m.clear();
+                    am9Var3.r();
+                    return;
+                }
+                return;
+            case 3:
+                im9Var.c.w(zl9.b);
+                return;
+            case 4:
+                im9Var.c.w(zl9.d);
+                return;
+            default:
+                im9Var.c.w(zl9.e);
+                return;
         }
-    }
-
-    public em9(hm9 hm9Var, zmc[] zmcVarArr, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        this.b = hm9Var;
-        this.d = zmcVarArr;
-        this.c = tL_starGiftUnique;
     }
 }

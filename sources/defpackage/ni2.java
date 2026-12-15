@@ -19,21 +19,21 @@ public final class ni2 extends wz0 {
     public final FrameLayout S1;
     public final o61 T1;
     public final o61 U1;
-    public tjc V1;
+    public vjc V1;
     public boolean W1;
     public Boolean X1;
     public int Y1;
     public int Z1;
     public int a2;
 
-    public ni2(Activity activity, TL_account.TL_connectedBot tL_connectedBot, ki7 ki7Var, ayb aybVar) {
-        super(2, aybVar, (Context) activity, false);
+    public ni2(Activity activity, TL_account.TL_connectedBot tL_connectedBot, mi7 mi7Var, cyb cybVar) {
+        super(2, cybVar, (Context) activity, false);
         this.O1 = tL_connectedBot;
-        TLRPC.User X1 = mj7.s1(this.a).X1(Long.valueOf(tL_connectedBot.bot_id));
+        TLRPC.User X1 = oj7.s1(this.a).X1(Long.valueOf(tL_connectedBot.bot_id));
         this.P1 = X1;
         this.A1 = bm.M(36.0f);
         this.q1 = 0.15f;
-        d61 d61Var = new d61(activity, this.a, new pe2(this, (byte) 4), aybVar);
+        d61 d61Var = new d61(activity, this.a, new pe2(this, (byte) 4), cybVar);
         this.Q1 = d61Var;
         TL_account.TL_businessBotRecipients tL_businessBotRecipients = tL_connectedBot.recipients;
         this.W1 = tL_businessBotRecipients.exclude_selected;
@@ -41,64 +41,64 @@ public final class ni2 extends wz0 {
         LinearLayout linearLayout = new LinearLayout(activity);
         this.R1 = linearLayout;
         linearLayout.setOrientation(1);
-        ad0 ad0Var = new ad0((ayb) null);
+        ad0 ad0Var = new ad0((cyb) null);
         mf0 mf0Var = new mf0(activity);
         mf0Var.setRoundRadius(bm.M(40.0f));
         ad0Var.q(X1);
         mf0Var.g(X1, ad0Var);
-        linearLayout.addView(mf0Var, j3f.t(80, 80, 1, 0, 0, 0, 0));
+        linearLayout.addView(mf0Var, l3f.t(80, 80, 1, 0, 0, 0, 0));
         TextView textView = new TextView(activity);
         textView.setTextSize(1, 20.0f);
-        gzb.X(textView, eyb.A6, aybVar);
+        izb.X(textView, gyb.A6, cybVar);
         textView.setGravity(17);
         textView.setTypeface(bm.o());
-        textView.setText(tlc.r(X1));
-        linearLayout.addView(textView, j3f.s(-1, -2, 1, 32.0f, 15.66f, 32.0f, 3.66f));
-        this.k1.setTitle(tlc.r(X1));
+        textView.setText(wlc.r(X1));
+        linearLayout.addView(textView, l3f.s(-1, -2, 1, 32.0f, 15.66f, 32.0f, 3.66f));
+        this.k1.setTitle(wlc.r(X1));
         TextView textView2 = new TextView(activity);
         textView2.setTextSize(1, 14.0f);
-        gzb.X(textView2, eyb.s6, aybVar);
-        qs9.p(textView2, 17, null, 2131745194);
-        linearLayout.addView(textView2, j3f.s(-1, -2, 1, 32.0f, 0.0f, 32.0f, 3.66f));
-        String p = tlc.p(X1);
+        izb.X(textView2, gyb.s6, cybVar);
+        ss9.p(textView2, 17, null, 2131745194);
+        linearLayout.addView(textView2, l3f.s(-1, -2, 1, 32.0f, 0.0f, 32.0f, 3.66f));
+        String p = wlc.p(X1);
         if (!TextUtils.isEmpty(p)) {
             TextView textView3 = new TextView(activity);
             textView3.setTextSize(1, 14.0f);
-            gzb.X(textView3, eyb.Rc, aybVar);
+            izb.X(textView3, gyb.Rc, cybVar);
             textView3.setText("@" + p);
             textView3.setGravity(17);
-            linearLayout.addView(textView3, j3f.t(-1, -2, 1, 32, 0, 32, 18));
+            linearLayout.addView(textView3, l3f.t(-1, -2, 1, 32, 0, 32, 18));
         }
-        int i = eyb.U6;
-        o0(eyb.u0(i, this.H0));
+        int i = gyb.U6;
+        o0(gyb.u0(i, this.H0));
         I(i);
         this.Y1 = this.F0;
-        eg9 eg9Var = this.j1;
+        gg9 gg9Var = this.j1;
         int i2 = this.s0;
-        eg9Var.setPadding(i2, 0, i2, bm.M(72.0f));
+        gg9Var.setPadding(i2, 0, i2, bm.M(72.0f));
         this.j1.y1();
         this.j1.setOnItemClickListener(new u(this, (byte) 13));
         FrameLayout frameLayout = new FrameLayout(activity);
         this.S1 = frameLayout;
         frameLayout.setPadding(bm.M(12.0f), bm.M(6.0f), bm.M(12.0f), bm.M(12.0f));
-        frameLayout.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{eyb.p1(0.0f, eyb.u0(i, this.H0)), eyb.u0(i, this.H0), eyb.u0(i, this.H0)}));
-        o61 o61Var = new o61(aybVar, activity, true);
+        frameLayout.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{gyb.p1(0.0f, gyb.u0(i, this.H0)), gyb.u0(i, this.H0), gyb.u0(i, this.H0)}));
+        o61 o61Var = new o61(cybVar, activity, true);
         o61Var.setRoundRadius(24);
         this.T1 = o61Var;
-        int u0 = eyb.u0(eyb.fk, this.H0);
+        int u0 = gyb.u0(gyb.fk, this.H0);
         this.a2 = u0;
         o61Var.setColor(u0);
-        o61Var.setText(ii6.M0(2131743761, null));
-        o61Var.setOnClickListener(new c0(this, tL_connectedBot, ki7Var, (byte) 23));
-        frameLayout.addView(o61Var, j3f.d(-1, 48.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
-        o61 o61Var2 = new o61(aybVar, activity, true);
+        o61Var.setText(ki6.M0(2131743761, null));
+        o61Var.setOnClickListener(new c0(this, tL_connectedBot, mi7Var, (byte) 23));
+        frameLayout.addView(o61Var, l3f.d(-1, 48.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
+        o61 o61Var2 = new o61(cybVar, activity, true);
         o61Var2.setRoundRadius(24);
         this.U1 = o61Var2;
-        o61Var2.setText(ii6.M0(2131752760, null));
+        o61Var2.setText(ki6.M0(2131752760, null));
         o61Var2.setOnClickListener(new fd1(this, tL_connectedBot, (byte) 21));
-        frameLayout.addView(o61Var2, j3f.d(-1, 48.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(o61Var2, l3f.d(-1, 48.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
         T0(false);
-        FrameLayout.LayoutParams e = j3f.e(-1, -2, 80);
+        FrameLayout.LayoutParams e = l3f.e(-1, -2, 80);
         int i3 = e.leftMargin;
         int i4 = this.s0;
         e.leftMargin = i3 + i4;
@@ -110,9 +110,9 @@ public final class ni2 extends wz0 {
         ve3Var.o(f73.h);
         ve3Var.n(350L);
         this.j1.setItemAnimator(ve3Var);
-        tjc tjcVar = this.V1;
-        if (tjcVar != null) {
-            tjcVar.O(false);
+        vjc vjcVar = this.V1;
+        if (vjcVar != null) {
+            vjcVar.O(false);
         }
     }
 
@@ -135,11 +135,11 @@ public final class ni2 extends wz0 {
     }
 
     @Override
-    public final dg9 B0(eg9 eg9Var) {
-        tjc tjcVar = new tjc(eg9Var, getContext(), this.a, 0, true, new la2(this, (byte) 4), this.H0);
-        this.V1 = tjcVar;
-        tjcVar.r = false;
-        return tjcVar;
+    public final fg9 B0(gg9 gg9Var) {
+        vjc vjcVar = new vjc(gg9Var, getContext(), this.a, 0, true, new la2(this, (byte) 4), this.H0);
+        this.V1 = vjcVar;
+        vjcVar.r = false;
+        return vjcVar;
     }
 
     @Override
@@ -149,7 +149,7 @@ public final class ni2 extends wz0 {
 
     @Override
     public final void G0(float f) {
-        wva titleTextView = this.k1.getTitleTextView();
+        yva titleTextView = this.k1.getTitleTextView();
         if (titleTextView != null) {
             titleTextView.setAlpha(f);
         }
@@ -328,23 +328,23 @@ public final class ni2 extends wz0 {
         int i;
         try {
             super.l0();
-            int i2 = eyb.U6;
-            int u0 = eyb.u0(i2, this.H0);
+            int i2 = gyb.U6;
+            int u0 = gyb.u0(i2, this.H0);
             if (u0 != this.Z1) {
                 this.Z1 = u0;
                 o0(u0);
                 FrameLayout frameLayout = this.S1;
                 if (frameLayout != null) {
-                    frameLayout.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{eyb.p1(0.0f, u0), u0, u0}));
+                    frameLayout.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{gyb.p1(0.0f, u0), u0, u0}));
                 }
             }
-            int u02 = eyb.u0(eyb.fk, this.H0);
+            int u02 = gyb.u0(gyb.fk, this.H0);
             o61 o61Var = this.T1;
             if (o61Var != null && u02 != this.a2) {
                 this.a2 = u02;
                 o61Var.setColor(u02);
             }
-            int u03 = eyb.u0(i2, this.H0);
+            int u03 = gyb.u0(i2, this.H0);
             if (this.E0 < 0 && (i = this.F0) == this.Y1 && u03 != i) {
                 this.F0 = u03;
                 this.Y1 = u03;

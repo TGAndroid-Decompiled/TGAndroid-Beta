@@ -1,17 +1,9 @@
 package defpackage;
-public final class r4e implements gz7 {
-    public static final r4e a = new Object();
 
-    static {
-        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)));
-    }
+import android.graphics.Canvas;
+public abstract class r4e {
+    public abstract void b(Canvas canvas, g55 g55Var);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public void a() {
     }
 }

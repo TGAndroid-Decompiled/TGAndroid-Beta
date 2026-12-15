@@ -18,10 +18,10 @@ public final class t6 implements TextView.OnEditorActionListener {
 
     @Override
     public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        fva fvaVar;
+        hva hvaVar;
         yd2 yd2Var;
-        fva fvaVar2;
-        yo9 yo9Var;
+        hva hvaVar2;
+        ap9 ap9Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -36,11 +36,11 @@ public final class t6 implements TextView.OnEditorActionListener {
                 }
                 return false;
             case 1:
-                cg7 cg7Var = (cg7) obj;
+                eg7 eg7Var = (eg7) obj;
                 if (i != 6) {
                     return false;
                 }
-                cg7Var.run();
+                eg7Var.run();
                 return true;
             case 2:
                 ju0 ju0Var = (ju0) obj;
@@ -60,16 +60,16 @@ public final class t6 implements TextView.OnEditorActionListener {
                 return true;
             case 4:
                 cg1 cg1Var = (cg1) obj;
-                if (i != 6 || (fvaVar = cg1Var.c.a) == null) {
+                if (i != 6 || (hvaVar = cg1Var.c.a) == null) {
                     return false;
                 }
-                fvaVar.performClick();
+                hvaVar.performClick();
                 return true;
             case 5:
                 gw1 gw1Var = (gw1) obj;
                 if (i == 6) {
-                    sp8 sp8Var = gw1Var.Nd;
-                    if (sp8Var != null && (yd2Var = sp8Var.n) != null) {
+                    up8 up8Var = gw1Var.Nd;
+                    if (up8Var != null && (yd2Var = up8Var.n) != null) {
                         gw1Var.Ha(yd2Var);
                         return true;
                     }
@@ -89,10 +89,10 @@ public final class t6 implements TextView.OnEditorActionListener {
                 return false;
             case 7:
                 fb2 fb2Var = (fb2) obj;
-                if (i != 6 || (fvaVar2 = fb2Var.a) == null) {
+                if (i != 6 || (hvaVar2 = fb2Var.a) == null) {
                     return false;
                 }
-                fvaVar2.performClick();
+                hvaVar2.performClick();
                 return true;
             case 8:
                 wi2 wi2Var = (wi2) obj;
@@ -134,42 +134,42 @@ public final class t6 implements TextView.OnEditorActionListener {
                 i33Var.run();
                 return true;
             case 12:
-                j15 j15Var = (j15) obj;
+                l15 l15Var = (l15) obj;
                 if (i != 3) {
                     return false;
                 }
-                j15Var.y = textView.getText().toString();
-                j15Var.f();
-                j15Var.i(j15Var.y);
+                l15Var.y = textView.getText().toString();
+                l15Var.f();
+                l15Var.i(l15Var.y);
                 bm.w1(textView);
-                j15Var.g();
+                l15Var.g();
                 return true;
             case 13:
-                cj5 cj5Var = (cj5) obj;
-                if (i == 6 && cj5Var.t0()) {
+                ej5 ej5Var = (ej5) obj;
+                if (i == 6 && ej5Var.t0()) {
                     return true;
                 }
                 return false;
             case 14:
-                gm6 gm6Var = (gm6) obj;
+                im6 im6Var = (im6) obj;
                 if (i != 5) {
                     return false;
                 }
-                gm6Var.h(null);
+                im6Var.h(null);
                 return true;
             case 15:
-                nm6 nm6Var = (nm6) obj;
+                pm6 pm6Var = (pm6) obj;
                 if (i != 5) {
                     return false;
                 }
-                nm6Var.h(null);
+                pm6Var.h(null);
                 return true;
             case 16:
-                bn6 bn6Var = (bn6) obj;
+                dn6 dn6Var = (dn6) obj;
                 if (i != 5) {
                     return false;
                 }
-                bn6Var.h(null);
+                dn6Var.h(null);
                 return true;
             case 17:
                 PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
@@ -184,24 +184,24 @@ public final class t6 implements TextView.OnEditorActionListener {
                     return true;
                 }
             case 18:
-                u78 u78Var = (u78) obj;
+                w78 w78Var = (w78) obj;
                 if (i != 6) {
                     return false;
                 }
-                u78Var.n(false);
+                w78Var.n(false);
                 return true;
             case 19:
-                o98 o98Var = (o98) obj;
+                q98 q98Var = (q98) obj;
                 if (i != 5) {
                     return false;
                 }
-                o98Var.h(null);
+                q98Var.h(null);
                 return true;
             case 20:
-                u69 u69Var = (u69) obj;
+                w69 w69Var = (w69) obj;
                 if (i == 5) {
                     int intValue = ((Integer) textView.getTag()).intValue() + 1;
-                    EditTextBoldCursor[] editTextBoldCursorArr = u69Var.a;
+                    EditTextBoldCursor[] editTextBoldCursorArr = w69Var.a;
                     if (intValue >= editTextBoldCursorArr.length) {
                         return true;
                     }
@@ -210,7 +210,7 @@ public final class t6 implements TextView.OnEditorActionListener {
                 } else if (i != 6) {
                     return false;
                 } else {
-                    u69Var.finishFragment();
+                    w69Var.finishFragment();
                     return true;
                 }
             case 21:
@@ -221,37 +221,37 @@ public final class t6 implements TextView.OnEditorActionListener {
                 rjVar.h1.a.callOnClick();
                 return true;
             case 22:
-                zo9 zo9Var = (zo9) obj;
-                if (i != 5 || (yo9Var = zo9Var.f2) == null || zo9Var.o2) {
+                bp9 bp9Var = (bp9) obj;
+                if (i != 5 || (ap9Var = bp9Var.f2) == null || bp9Var.o2) {
                     return false;
                 }
-                if (zo9Var.l2) {
-                    zo9Var.N();
+                if (bp9Var.l2) {
+                    bp9Var.N();
                     return true;
                 }
-                yo9Var.F1(zo9Var);
+                ap9Var.F1(bp9Var);
                 return true;
             case 23:
-                gu0 gu0Var = ((a5a) obj).d;
+                gu0 gu0Var = ((c5a) obj).d;
                 if (keyEvent != null && ((keyEvent.getAction() == 1 && keyEvent.getKeyCode() == 84) || (keyEvent.getAction() == 0 && keyEvent.getKeyCode() == 66))) {
                     gu0Var.m();
                     bm.w1(gu0Var);
                 }
                 return false;
             case 24:
-                bba bbaVar = (bba) obj;
+                dba dbaVar = (dba) obj;
                 if (keyEvent != null && ((keyEvent.getAction() == 1 && keyEvent.getKeyCode() == 84) || (keyEvent.getAction() == 0 && keyEvent.getKeyCode() == 66))) {
-                    bm.w1(bbaVar.T1);
+                    bm.w1(dbaVar.T1);
                 }
                 return false;
             case 25:
-                una unaVar = (una) obj;
+                wna wnaVar = (wna) obj;
                 if (keyEvent != null && ((keyEvent.getAction() == 1 && keyEvent.getKeyCode() == 84) || (keyEvent.getAction() == 0 && keyEvent.getKeyCode() == 66))) {
-                    bm.w1(unaVar.p2.r);
+                    bm.w1(wnaVar.p2.r);
                 }
                 return false;
             case 26:
-                ((cva) obj).Q(i, keyEvent);
+                ((eva) obj).Q(i, keyEvent);
                 return false;
             case 27:
                 h0 h0Var = (h0) obj;
@@ -267,11 +267,11 @@ public final class t6 implements TextView.OnEditorActionListener {
                 twoStepVerificationActivity.z0();
                 return true;
             default:
-                vhc vhcVar = (vhc) obj;
+                xhc xhcVar = (xhc) obj;
                 if (i != 5 && i != 6) {
                     return false;
                 }
-                vhcVar.D0();
+                xhcVar.D0();
                 return true;
         }
     }

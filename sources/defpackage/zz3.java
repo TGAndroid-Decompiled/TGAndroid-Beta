@@ -38,12 +38,12 @@ public final class zz3 extends View {
         this.c = arrayList;
         setPadding(0, 0, 0, 0);
         if (b04Var.z0(4)) {
-            wz3 wz3Var = new wz3(this, 4, 2131232210, ii6.M0(2131743999, null));
+            wz3 wz3Var = new wz3(this, 4, 2131232210, ki6.M0(2131743999, null));
             int i = b04.y1;
-            if (!glc.h(b04Var.a).p()) {
+            if (!ilc.h(b04Var.a).p()) {
                 Drawable mutate = getContext().getResources().getDrawable(2131232253).mutate();
                 wz3Var.j = mutate;
-                mutate.setColorFilter(new PorterDuffColorFilter(eyb.p1(0.6f, -1), PorterDuff.Mode.SRC_IN));
+                mutate.setColorFilter(new PorterDuffColorFilter(gyb.p1(0.6f, -1), PorterDuff.Mode.SRC_IN));
                 Paint paint2 = new Paint(1);
                 wz3Var.n = paint2;
                 paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
@@ -51,39 +51,39 @@ public final class zz3 extends View {
             arrayList.add(wz3Var);
         }
         if (b04Var.z0(0)) {
-            arrayList.add(new wz3(this, 0, 2131231655, ii6.M0(2131743998, null)));
+            arrayList.add(new wz3(this, 0, 2131231655, ki6.M0(2131743998, null)));
         }
         if (b04Var.z0(5)) {
-            w7d w7dVar = x7d.b;
+            y7d y7dVar = z7d.b;
             wz3[] wz3VarArr = {null};
             StringBuilder sb = new StringBuilder();
-            if (w7dVar == null) {
+            if (y7dVar == null) {
                 str = "🌤";
             } else {
-                str = w7dVar.c;
+                str = y7dVar.c;
             }
             sb.append(str);
             sb.append(" ");
-            if (w7dVar == null) {
-                if (x7d.a()) {
+            if (y7dVar == null) {
+                if (z7d.a()) {
                     a = "24°C";
                 } else {
                     a = "72°F";
                 }
             } else {
-                a = w7dVar.a();
+                a = y7dVar.a();
             }
             sb.append(a);
             CharSequence m = ry3.m(sb.toString(), textPaint.getFontMetricsInt(), false, null, 0);
             SpannableStringBuilder spannableStringBuilder = m;
-            if (mj7.s1(b04Var.a).n4.E2.f) {
+            if (oj7.s1(b04Var.a).n4.E2.f) {
                 spannableStringBuilder = m;
                 spannableStringBuilder = m;
-                if (z6f.d("android.permission.ACCESS_COARSE_LOCATION") && w7dVar == null) {
+                if (b7f.d("android.permission.ACCESS_COARSE_LOCATION") && y7dVar == null) {
                     SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("___");
-                    spannableStringBuilder2.setSpan(new rh6(bm.M(68.0f), this), 0, spannableStringBuilder2.length(), 33);
+                    spannableStringBuilder2.setSpan(new th6(bm.M(68.0f), this), 0, spannableStringBuilder2.length(), 33);
                     wz3VarArr[0] = new wz3(this, spannableStringBuilder2);
-                    z6f.c(2131624123, 2131746944, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, new va((byte) 11, new va((byte) 10, new ux1(this, wz3VarArr, (byte) 16), false), false));
+                    b7f.c(2131624123, 2131746944, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, new va((byte) 11, new va((byte) 10, new ux1(this, wz3VarArr, (byte) 16), false), false));
                     spannableStringBuilder = spannableStringBuilder2;
                 }
             }
@@ -91,13 +91,13 @@ public final class zz3 extends View {
             arrayList.add(wz3Var2 == null ? new wz3(this, spannableStringBuilder) : wz3Var2);
         }
         if (b04Var.z0(6)) {
-            arrayList.add(new wz3(this, 6, 2131231193, ii6.M0(2131744000, null)));
+            arrayList.add(new wz3(this, 6, 2131231193, ki6.M0(2131744000, null)));
         }
         if (b04Var.z0(1)) {
-            arrayList.add(new wz3(this, 1, 2131231194, ii6.M0(2131744001, null)));
+            arrayList.add(new wz3(this, 1, 2131231194, ki6.M0(2131744001, null)));
         }
         if (b04Var.z0(2)) {
-            arrayList.add(new wz3(this, 2, 2131231151, ii6.M0(2131743997, null)));
+            arrayList.add(new wz3(this, 2, 2131231151, ki6.M0(2131743997, null)));
         }
         if (b04Var.z0(3)) {
             arrayList.add(new yz3(this));
@@ -141,7 +141,7 @@ public final class zz3 extends View {
             Object obj2 = arrayList.get(i);
             i++;
             vz3 vz3Var2 = (vz3) obj2;
-            vz3Var2.a(canvas, ds1.y((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight(), this.d[vz3Var2.e - 1], 2.0f, getPaddingLeft()) + vz3Var2.d, qs9.x(48.0f, vz3Var2.e - 1, bm.M(12.0f)));
+            vz3Var2.a(canvas, ds1.y((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight(), this.d[vz3Var2.e - 1], 2.0f, getPaddingLeft()) + vz3Var2.d, ss9.x(48.0f, vz3Var2.e - 1, bm.M(12.0f)));
         }
     }
 
@@ -216,7 +216,7 @@ public final class zz3 extends View {
             float[] fArr3 = this.d;
             fArr3[i6] = fArr3[i6] + vz3Var2.b;
         }
-        setMeasuredDimension(size, qs9.x(12.0f, i4 - 1, qs9.x(36.0f, i4, bm.M(24.0f))));
+        setMeasuredDimension(size, ss9.x(12.0f, i4 - 1, ss9.x(36.0f, i4, bm.M(24.0f))));
     }
 
     @Override

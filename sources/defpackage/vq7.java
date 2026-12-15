@@ -1,37 +1,44 @@
 package defpackage;
-
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 public final class vq7 {
-    public static final Pattern c = Pattern.compile("[ |\t]*([^/^ ^;^,]+/[^ ^;^,]+)", 2);
-    public static final Pattern d = Pattern.compile("[ |\t]*(charset)[ |\t]*=[ |\t]*['|\"]?([^\"^'^;^,]*)['|\"]?", 2);
-    public static final Pattern e = Pattern.compile("[ |\t]*(boundary)[ |\t]*=[ |\t]*['|\"]?([^\"^'^;^,]*)['|\"]?", 2);
-    public final String a;
-    public final String b;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final float g;
+    public final int h;
+    public final int i;
+    public final boolean j;
+    public final boolean k;
+    public final int l;
+    public final int m;
+    public final int n;
+    public final boolean o;
+    public final int p;
+    public final int q;
+    public final int r;
+    public final int s;
 
-    public vq7(String str) {
-        String str2;
-        String str3;
-        this.a = str;
-        str2 = "";
-        if (str != null) {
-            Matcher matcher = c.matcher(str);
-            str2 = matcher.find() ? matcher.group(1) : "";
-            Matcher matcher2 = d.matcher(str);
-            if (matcher2.find()) {
-                str3 = matcher2.group(2);
-            } else {
-                str3 = null;
-            }
-            this.b = str3;
-        } else {
-            this.b = "UTF-8";
-        }
-        if ("multipart/form-data".equalsIgnoreCase(str2)) {
-            Matcher matcher3 = e.matcher(str);
-            if (matcher3.find()) {
-                matcher3.group(2);
-            }
-        }
+    public vq7(int i, int i2, int i3, int i4, int i5, int i6, float f, int i7, int i8, boolean z, boolean z2, int i9, int i10, int i11, boolean z3, int i12, int i13, int i14, int i15) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
+        this.g = f;
+        this.h = i7;
+        this.i = i8;
+        this.j = z;
+        this.k = z2;
+        this.l = i9;
+        this.m = i10;
+        this.n = i11;
+        this.o = z3;
+        this.p = i12;
+        this.q = i13;
+        this.r = i14;
+        this.s = i15;
     }
 }

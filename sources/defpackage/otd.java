@@ -1,48 +1,18 @@
 package defpackage;
-public final class otd extends wpd {
-    public static final otd r = new otd(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+public abstract class otd {
+    public static final Object a = new Object();
+    public static int b;
+    public static boolean c;
 
-    public otd(int i, Object[] objArr) {
-        super((byte) 0);
-        this.h = objArr;
-        this.n = i;
-    }
-
-    @Override
-    public final Object get(int i) {
-        xif.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int i() {
-        return this.n;
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public static void a() {
+        synchronized (a) {
+            if (c) {
+                return;
+            }
+            c = true;
+            Thread thread = new Thread(new jxa((byte) 24), "widget-engine-memory");
+            thread.setDaemon(true);
+            thread.start();
+        }
     }
 }

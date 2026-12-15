@@ -1,14 +1,45 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
 import android.os.IBinder;
-public final class tff implements ServiceConnection {
+import android.os.IInterface;
+public final class tff extends b65 {
     @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
+    public final IInterface b(IBinder iBinder) {
+        iBinder.getClass();
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
+        if (queryLocalInterface instanceof kee) {
+            return (kee) queryLocalInterface;
+        }
+        return new kee(iBinder);
     }
 
     @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+    public final yb4[] f() {
+        return sud.c;
+    }
+
+    @Override
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.recaptchabase.service.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
+        return false;
     }
 }

@@ -26,7 +26,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 public abstract class iu4 {
     public final cu4 A;
-    public final in7 B;
+    public final kn7 B;
     public y9 C;
     public y9 D;
     public y9 E;
@@ -43,7 +43,7 @@ public abstract class iu4 {
     public final ex3 P;
     public boolean b;
     public ArrayList e;
-    public e08 g;
+    public g08 g;
     public final ArrayList n;
     public final yt4 o;
     public final CopyOnWriteArrayList p;
@@ -54,11 +54,11 @@ public abstract class iu4 {
     public final bu4 u;
     public int v;
     public gt4 w;
-    public oye x;
+    public qye x;
     public et4 y;
     public et4 z;
     public final ArrayList a = new ArrayList();
-    public final aia c = new aia((byte) 6);
+    public final cia c = new cia((byte) 6);
     public ArrayList d = new ArrayList();
     public final xt4 f = new xt4(this);
     public te0 h = null;
@@ -100,17 +100,17 @@ public abstract class iu4 {
                         }
                         return;
                     case 2:
-                        op7 op7Var = (op7) obj;
+                        qp7 qp7Var = (qp7) obj;
                         if (iu4Var.M()) {
-                            boolean z = op7Var.a;
+                            boolean z = qp7Var.a;
                             iu4Var.n(false);
                             return;
                         }
                         return;
                     default:
-                        mm8 mm8Var = (mm8) obj;
+                        om8 om8Var = (om8) obj;
                         if (iu4Var.M()) {
-                            boolean z2 = mm8Var.a;
+                            boolean z2 = om8Var.a;
                             iu4Var.s(false);
                             return;
                         }
@@ -145,17 +145,17 @@ public abstract class iu4 {
                         }
                         return;
                     case 2:
-                        op7 op7Var = (op7) obj;
+                        qp7 qp7Var = (qp7) obj;
                         if (iu4Var.M()) {
-                            boolean z = op7Var.a;
+                            boolean z = qp7Var.a;
                             iu4Var.n(false);
                             return;
                         }
                         return;
                     default:
-                        mm8 mm8Var = (mm8) obj;
+                        om8 om8Var = (om8) obj;
                         if (iu4Var.M()) {
-                            boolean z2 = mm8Var.a;
+                            boolean z2 = om8Var.a;
                             iu4Var.s(false);
                             return;
                         }
@@ -190,17 +190,17 @@ public abstract class iu4 {
                         }
                         return;
                     case 2:
-                        op7 op7Var = (op7) obj;
+                        qp7 qp7Var = (qp7) obj;
                         if (iu4Var.M()) {
-                            boolean z = op7Var.a;
+                            boolean z = qp7Var.a;
                             iu4Var.n(false);
                             return;
                         }
                         return;
                     default:
-                        mm8 mm8Var = (mm8) obj;
+                        om8 om8Var = (om8) obj;
                         if (iu4Var.M()) {
-                            boolean z2 = mm8Var.a;
+                            boolean z2 = om8Var.a;
                             iu4Var.s(false);
                             return;
                         }
@@ -235,17 +235,17 @@ public abstract class iu4 {
                         }
                         return;
                     case 2:
-                        op7 op7Var = (op7) obj;
+                        qp7 qp7Var = (qp7) obj;
                         if (iu4Var.M()) {
-                            boolean z = op7Var.a;
+                            boolean z = qp7Var.a;
                             iu4Var.n(false);
                             return;
                         }
                         return;
                     default:
-                        mm8 mm8Var = (mm8) obj;
+                        om8 om8Var = (om8) obj;
                         if (iu4Var.M()) {
-                            boolean z2 = mm8Var.a;
+                            boolean z2 = om8Var.a;
                             iu4Var.s(false);
                             return;
                         }
@@ -256,7 +256,7 @@ public abstract class iu4 {
         this.u = new bu4(this);
         this.v = -1;
         this.A = new cu4(this);
-        this.B = new in7((byte) 20);
+        this.B = new kn7((byte) 20);
         this.F = new ArrayDeque();
         this.P = new ex3(this, (byte) 10);
     }
@@ -400,7 +400,7 @@ public abstract class iu4 {
         boolean z3;
         int i4;
         int i5;
-        aia aiaVar = this.c;
+        cia ciaVar = this.c;
         ArrayList arrayList3 = this.n;
         boolean z4 = ((te0) arrayList.get(i)).o;
         ArrayList arrayList4 = this.N;
@@ -409,7 +409,7 @@ public abstract class iu4 {
         } else {
             arrayList4.clear();
         }
-        this.N.addAll(aiaVar.D());
+        this.N.addAll(ciaVar.D());
         et4 et4Var = this.z;
         int i6 = i;
         boolean z5 = false;
@@ -571,7 +571,7 @@ public abstract class iu4 {
                     i16++;
                     et4 et4Var5 = ((yu4) obj).b;
                     if (et4Var5 != null && et4Var5.K != null) {
-                        aiaVar.P(g(et4Var5));
+                        ciaVar.P(g(et4Var5));
                     }
                 }
             }
@@ -777,7 +777,7 @@ public abstract class iu4 {
                             throw null;
                         }
                     } else {
-                        pfc.e();
+                        rfc.e();
                         return;
                     }
                 }
@@ -793,7 +793,7 @@ public abstract class iu4 {
                             throw null;
                         }
                     } else {
-                        pfc.e();
+                        rfc.e();
                         return;
                     }
                 }
@@ -833,7 +833,7 @@ public abstract class iu4 {
                 ArrayList arrayList12 = of3Var.b;
                 ListIterator listIterator = arrayList12.listIterator(arrayList12.size());
                 if (listIterator.hasPrevious()) {
-                    gya gyaVar = (gya) listIterator.previous();
+                    iya iyaVar = (iya) listIterator.previous();
                     throw null;
                 }
             }
@@ -854,20 +854,20 @@ public abstract class iu4 {
         }
         if (z9 && arrayList3.size() > 0) {
             arrayList3.get(0).getClass();
-            pfc.e();
+            rfc.e();
         }
     }
 
     public final et4 C(int i) {
-        aia aiaVar = this.c;
-        ArrayList arrayList = (ArrayList) aiaVar.b;
+        cia ciaVar = this.c;
+        ArrayList arrayList = (ArrayList) ciaVar.b;
         for (int size = arrayList.size() - 1; size >= 0; size--) {
             et4 et4Var = (et4) arrayList.get(size);
             if (et4Var != null && et4Var.O == i) {
                 return et4Var;
             }
         }
-        for (vu4 vu4Var : ((HashMap) aiaVar.c).values()) {
+        for (vu4 vu4Var : ((HashMap) ciaVar.c).values()) {
             if (vu4Var != null) {
                 et4 et4Var2 = vu4Var.c;
                 if (et4Var2.O == i) {
@@ -879,15 +879,15 @@ public abstract class iu4 {
     }
 
     public final et4 D(String str) {
-        aia aiaVar = this.c;
-        ArrayList arrayList = (ArrayList) aiaVar.b;
+        cia ciaVar = this.c;
+        ArrayList arrayList = (ArrayList) ciaVar.b;
         for (int size = arrayList.size() - 1; size >= 0; size--) {
             et4 et4Var = (et4) arrayList.get(size);
             if (et4Var != null && str.equals(et4Var.Q)) {
                 return et4Var;
             }
         }
-        for (vu4 vu4Var : ((HashMap) aiaVar.c).values()) {
+        for (vu4 vu4Var : ((HashMap) ciaVar.c).values()) {
             if (vu4Var != null) {
                 et4 et4Var2 = vu4Var.c;
                 if (str.equals(et4Var2.Q)) {
@@ -928,7 +928,7 @@ public abstract class iu4 {
         return this.A;
     }
 
-    public final in7 I() {
+    public final kn7 I() {
         et4 et4Var = this.y;
         if (et4Var != null) {
             return et4Var.K.I();
@@ -968,12 +968,12 @@ public abstract class iu4 {
     public final void Q(int i, boolean z) {
         gt4 gt4Var;
         if (this.w == null && i != -1) {
-            trb.b("No activity");
+            vrb.b("No activity");
         } else if (z || i != this.v) {
             this.v = i;
-            aia aiaVar = this.c;
-            HashMap hashMap = (HashMap) aiaVar.c;
-            ArrayList arrayList = (ArrayList) aiaVar.b;
+            cia ciaVar = this.c;
+            HashMap hashMap = (HashMap) ciaVar.c;
+            ArrayList arrayList = (ArrayList) ciaVar.b;
             int size = arrayList.size();
             int i2 = 0;
             while (i2 < size) {
@@ -989,7 +989,7 @@ public abstract class iu4 {
                     vu4Var2.j();
                     et4 et4Var = vu4Var2.c;
                     if (et4Var.x && !et4Var.v()) {
-                        aiaVar.Q(vu4Var2);
+                        ciaVar.Q(vu4Var2);
                     }
                 }
             }
@@ -1095,9 +1095,9 @@ public abstract class iu4 {
         if (et4Var.S && v) {
             return;
         }
-        aia aiaVar = this.c;
-        synchronized (((ArrayList) aiaVar.b)) {
-            ((ArrayList) aiaVar.b).remove(et4Var);
+        cia ciaVar = this.c;
+        synchronized (((ArrayList) ciaVar.b)) {
+            ((ArrayList) ciaVar.b).remove(et4Var);
         }
         et4Var.w = false;
         if (L(et4Var)) {
@@ -1135,7 +1135,7 @@ public abstract class iu4 {
                 }
                 return;
             }
-            trb.b("Internal error with the back stack records");
+            vrb.b("Internal error with the back stack records");
         }
     }
 
@@ -1161,9 +1161,9 @@ public abstract class iu4 {
                 hashMap.put(str2.substring(9), bundle3);
             }
         }
-        aia aiaVar = this.c;
-        HashMap hashMap2 = (HashMap) aiaVar.d;
-        HashMap hashMap3 = (HashMap) aiaVar.c;
+        cia ciaVar = this.c;
+        HashMap hashMap2 = (HashMap) ciaVar.d;
+        HashMap hashMap3 = (HashMap) ciaVar.c;
         hashMap2.clear();
         hashMap2.putAll(hashMap);
         ku4 ku4Var = (ku4) bundle.getParcelable("state");
@@ -1181,7 +1181,7 @@ public abstract class iu4 {
             }
             Object obj = arrayList.get(i3);
             i3++;
-            Bundle c0 = aiaVar.c0((String) obj, null);
+            Bundle c0 = ciaVar.c0((String) obj, null);
             if (c0 != null) {
                 et4 et4Var = (et4) this.O.b.get(((uu4) c0.getParcelable("state")).b);
                 if (et4Var != null) {
@@ -1191,7 +1191,7 @@ public abstract class iu4 {
                     } else {
                         i2 = 2;
                     }
-                    vu4Var = new vu4(yt4Var, aiaVar, et4Var, c0);
+                    vu4Var = new vu4(yt4Var, ciaVar, et4Var, c0);
                     bundle2 = c0;
                 } else {
                     i2 = 2;
@@ -1205,7 +1205,7 @@ public abstract class iu4 {
                     Log.v("FragmentManager", "restoreSaveState: active (" + et4Var2.e + "): " + et4Var2);
                 }
                 vu4Var.l(this.w.b.getClassLoader());
-                aiaVar.P(vu4Var);
+                ciaVar.P(vu4Var);
                 vu4Var.e = this.v;
             }
         }
@@ -1224,7 +1224,7 @@ public abstract class iu4 {
                 }
                 this.O.f(et4Var3);
                 et4Var3.K = this;
-                vu4 vu4Var2 = new vu4(yt4Var, aiaVar, et4Var3);
+                vu4 vu4Var2 = new vu4(yt4Var, ciaVar, et4Var3);
                 vu4Var2.e = 1;
                 vu4Var2.j();
                 et4Var3.x = true;
@@ -1232,7 +1232,7 @@ public abstract class iu4 {
             }
         }
         ArrayList arrayList3 = ku4Var.b;
-        ((ArrayList) aiaVar.b).clear();
+        ((ArrayList) ciaVar.b).clear();
         if (arrayList3 != null) {
             int size3 = arrayList3.size();
             int i5 = 0;
@@ -1240,14 +1240,14 @@ public abstract class iu4 {
                 Object obj3 = arrayList3.get(i5);
                 i5++;
                 String str3 = (String) obj3;
-                et4 w = aiaVar.w(str3);
+                et4 w = ciaVar.w(str3);
                 if (w != null) {
                     if (K(2)) {
                         Log.v("FragmentManager", "restoreSaveState: added (" + str3 + "): " + w);
                     }
-                    aiaVar.b(w);
+                    ciaVar.b(w);
                 } else {
-                    trb.b(jo4.x("No instantiated fragment for (", str3, ")"));
+                    vrb.b(jo4.x("No instantiated fragment for (", str3, ")"));
                     return;
                 }
             }
@@ -1273,8 +1273,8 @@ public abstract class iu4 {
                     if (K(2)) {
                         Log.v("FragmentManager", "Instantiate " + te0Var + " op #" + i8 + " base fragment #" + iArr[i9]);
                     }
-                    obj4.h = p96.values()[ue0Var.c[i8]];
-                    obj4.i = p96.values()[ue0Var.d[i8]];
+                    obj4.h = r96.values()[ue0Var.c[i8]];
+                    obj4.i = r96.values()[ue0Var.d[i8]];
                     int i10 = i7 + 2;
                     if (iArr[i9] != 0) {
                         z = true;
@@ -1315,17 +1315,17 @@ public abstract class iu4 {
                 for (int i16 = 0; i16 < arrayList4.size(); i16++) {
                     String str4 = (String) arrayList4.get(i16);
                     if (str4 != null) {
-                        ((yu4) te0Var.a.get(i16)).b = aiaVar.w(str4);
+                        ((yu4) te0Var.a.get(i16)).b = ciaVar.w(str4);
                     }
                 }
                 te0Var.c(1);
                 if (K(2)) {
-                    StringBuilder l = qs9.l(i6, "restoreAllState: back stack #", " (index ");
+                    StringBuilder l = ss9.l(i6, "restoreAllState: back stack #", " (index ");
                     l.append(te0Var.s);
                     l.append("): ");
                     l.append(te0Var);
                     Log.v("FragmentManager", l.toString());
-                    PrintWriter printWriter = new PrintWriter(new al6());
+                    PrintWriter printWriter = new PrintWriter(new cl6());
                     te0Var.g("  ", printWriter, false);
                     printWriter.close();
                 }
@@ -1340,7 +1340,7 @@ public abstract class iu4 {
         this.k.set(ku4Var.d);
         String str5 = ku4Var.e;
         if (str5 != null) {
-            et4 w2 = aiaVar.w(str5);
+            et4 w2 = ciaVar.w(str5);
             this.z = w2;
             r(w2);
         }
@@ -1364,9 +1364,9 @@ public abstract class iu4 {
         A(true);
         this.H = true;
         this.O.g = true;
-        aia aiaVar = this.c;
-        aiaVar.getClass();
-        HashMap hashMap = (HashMap) aiaVar.c;
+        cia ciaVar = this.c;
+        ciaVar.getClass();
+        HashMap hashMap = (HashMap) ciaVar.c;
         ArrayList arrayList2 = new ArrayList(hashMap.size());
         Iterator it = hashMap.values().iterator();
         while (true) {
@@ -1412,7 +1412,7 @@ public abstract class iu4 {
                 if (bundle7 != null) {
                     bundle3.putBundle("arguments", bundle7);
                 }
-                aiaVar.c0(str, bundle3);
+                ciaVar.c0(str, bundle3);
                 arrayList2.add(et4Var.e);
                 if (K(2)) {
                     Log.v("FragmentManager", "Saved state of " + et4Var + ": " + et4Var.b);
@@ -1426,13 +1426,13 @@ public abstract class iu4 {
                 return bundle2;
             }
         } else {
-            aia aiaVar2 = this.c;
-            synchronized (((ArrayList) aiaVar2.b)) {
-                if (((ArrayList) aiaVar2.b).isEmpty()) {
+            cia ciaVar2 = this.c;
+            synchronized (((ArrayList) ciaVar2.b)) {
+                if (((ArrayList) ciaVar2.b).isEmpty()) {
                     arrayList = null;
                 } else {
-                    arrayList = new ArrayList(((ArrayList) aiaVar2.b).size());
-                    ArrayList arrayList3 = (ArrayList) aiaVar2.b;
+                    arrayList = new ArrayList(((ArrayList) ciaVar2.b).size());
+                    ArrayList arrayList3 = (ArrayList) ciaVar2.b;
                     int size = arrayList3.size();
                     int i2 = 0;
                     while (i2 < size) {
@@ -1452,7 +1452,7 @@ public abstract class iu4 {
                 for (i = 0; i < size2; i++) {
                     ue0VarArr[i] = new ue0((te0) this.d.get(i));
                     if (K(2)) {
-                        StringBuilder l = qs9.l(i, "saveAllState: adding back stack #", ": ");
+                        StringBuilder l = ss9.l(i, "saveAllState: adding back stack #", ": ");
                         l.append(this.d.get(i));
                         Log.v("FragmentManager", l.toString());
                     }
@@ -1508,10 +1508,10 @@ public abstract class iu4 {
         }
         vu4 g = g(et4Var);
         et4Var.K = this;
-        aia aiaVar = this.c;
-        aiaVar.P(g);
+        cia ciaVar = this.c;
+        ciaVar.P(g);
         if (!et4Var.S) {
-            aiaVar.b(et4Var);
+            ciaVar.b(et4Var);
             et4Var.x = false;
             et4Var.a0 = false;
             if (L(et4Var)) {
@@ -1528,13 +1528,13 @@ public abstract class iu4 {
         }
     }
 
-    public final void b(gt4 gt4Var, oye oyeVar, et4 et4Var) {
+    public final void b(gt4 gt4Var, qye qyeVar, et4 et4Var) {
         lu4 lu4Var;
         String str;
         gt4 gt4Var2;
         if (this.w == null) {
             this.w = gt4Var;
-            this.x = oyeVar;
+            this.x = qyeVar;
             this.y = et4Var;
             CopyOnWriteArrayList copyOnWriteArrayList = this.p;
             if (et4Var != 0) {
@@ -1546,7 +1546,7 @@ public abstract class iu4 {
                 h0();
             }
             if (gt4Var != null) {
-                e08 p = gt4Var.e.p();
+                g08 p = gt4Var.e.p();
                 this.g = p;
                 if (et4Var != 0) {
                     gt4Var2 = et4Var;
@@ -1556,11 +1556,11 @@ public abstract class iu4 {
                 p.getClass();
                 au4 au4Var = this.j;
                 au4Var.getClass();
-                aa6 m = gt4Var2.m();
-                if (m.b != p96.a) {
-                    au4Var.b.add(new c08(p, m, au4Var));
+                ca6 m = gt4Var2.m();
+                if (m.b != r96.a) {
+                    au4Var.b.add(new e08(p, m, au4Var));
                     p.c();
-                    au4Var.c = new z23(0, p, e08.class, "updateEnabledCallbacks", "updateEnabledCallbacks()V", 0, (byte) 3);
+                    au4Var.c = new z23(0, p, g08.class, "updateEnabledCallbacks", "updateEnabledCallbacks()V", 0, (byte) 3);
                 }
             }
             if (et4Var != 0) {
@@ -1573,7 +1573,7 @@ public abstract class iu4 {
                 }
                 this.O = lu4Var;
             } else if (gt4Var != null) {
-                lu4Var = (lu4) new lx8(gt4Var.e.f(), lu4.h).g(lu4.class);
+                lu4Var = (lu4) new nx8(gt4Var.e.f(), lu4.h).g(lu4.class);
                 this.O = lu4Var;
             } else {
                 lu4Var = new lu4(false);
@@ -1628,12 +1628,12 @@ public abstract class iu4 {
             }
             return;
         }
-        trb.b("Already attached");
+        vrb.b("Already attached");
     }
 
-    public final void b0(et4 et4Var, p96 p96Var) {
+    public final void b0(et4 et4Var, r96 r96Var) {
         if (et4Var == this.c.w(et4Var.e) && (et4Var.L == null || et4Var.K == this)) {
-            et4Var.d0 = p96Var;
+            et4Var.d0 = r96Var;
         } else {
             p32.g("Fragment ", et4Var, " is not an active fragment of FragmentManager ", this);
         }
@@ -1799,12 +1799,12 @@ public abstract class iu4 {
 
     public final vu4 g(et4 et4Var) {
         String str = et4Var.e;
-        aia aiaVar = this.c;
-        vu4 vu4Var = (vu4) ((HashMap) aiaVar.c).get(str);
+        cia ciaVar = this.c;
+        vu4 vu4Var = (vu4) ((HashMap) ciaVar.c).get(str);
         if (vu4Var != null) {
             return vu4Var;
         }
-        vu4 vu4Var2 = new vu4(this.o, aiaVar, et4Var);
+        vu4 vu4Var2 = new vu4(this.o, ciaVar, et4Var);
         vu4Var2.l(this.w.b.getClassLoader());
         vu4Var2.e = this.v;
         return vu4Var2;
@@ -1813,7 +1813,7 @@ public abstract class iu4 {
     public final void g0(IllegalStateException illegalStateException) {
         Log.e("FragmentManager", illegalStateException.getMessage());
         Log.e("FragmentManager", "Activity state:");
-        PrintWriter printWriter = new PrintWriter(new al6());
+        PrintWriter printWriter = new PrintWriter(new cl6());
         gt4 gt4Var = this.w;
         if (gt4Var != null) {
             try {
@@ -1841,9 +1841,9 @@ public abstract class iu4 {
                 if (K(2)) {
                     Log.v("FragmentManager", "remove from detach: " + et4Var);
                 }
-                aia aiaVar = this.c;
-                synchronized (((ArrayList) aiaVar.b)) {
-                    ((ArrayList) aiaVar.b).remove(et4Var);
+                cia ciaVar = this.c;
+                synchronized (((ArrayList) ciaVar.b)) {
+                    ((ArrayList) ciaVar.b).remove(et4Var);
                 }
                 et4Var.w = false;
                 if (L(et4Var)) {
@@ -1861,9 +1861,9 @@ public abstract class iu4 {
             if (!this.a.isEmpty()) {
                 au4 au4Var = this.j;
                 au4Var.a = true;
-                rv4 rv4Var = au4Var.c;
-                if (rv4Var != null) {
-                    rv4Var.invoke();
+                tv4 tv4Var = au4Var.c;
+                if (tv4Var != null) {
+                    tv4Var.invoke();
                 }
                 if (K(3)) {
                     Log.d("FragmentManager", "FragmentManager " + this + " enabling OnBackPressedCallback, caused by non-empty pending actions");
@@ -1884,9 +1884,9 @@ public abstract class iu4 {
             }
             au4 au4Var2 = this.j;
             au4Var2.a = z;
-            rv4 rv4Var2 = au4Var2.c;
-            if (rv4Var2 != null) {
-                rv4Var2.invoke();
+            tv4 tv4Var2 = au4Var2.c;
+            if (tv4Var2 != null) {
+                tv4Var2.invoke();
             }
         }
     }
@@ -1966,9 +1966,9 @@ public abstract class iu4 {
         A(true);
         x();
         gt4 gt4Var = this.w;
-        aia aiaVar = this.c;
+        cia ciaVar = this.c;
         if (gt4Var != null) {
-            z = ((lu4) aiaVar.e).f;
+            z = ((lu4) ciaVar.e).f;
         } else {
             Context context = gt4Var.b;
             if (context instanceof Activity) {
@@ -1983,7 +1983,7 @@ public abstract class iu4 {
                 while (i < size) {
                     Object obj = arrayList.get(i);
                     i++;
-                    ((lu4) aiaVar.e).d((String) obj, false);
+                    ((lu4) ciaVar.e).d((String) obj, false);
                 }
             }
         }
@@ -2012,7 +2012,7 @@ public abstract class iu4 {
             if (((HashMap) lp3Var.d).remove(bu4Var) == null) {
                 ((Runnable) lp3Var.b).run();
             } else {
-                pfc.e();
+                rfc.e();
             }
         }
         this.w = null;
@@ -2212,10 +2212,10 @@ public abstract class iu4 {
     public final void w(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
         int size;
         String o = jo4.o(str, "    ");
-        aia aiaVar = this.c;
-        ArrayList arrayList = (ArrayList) aiaVar.b;
+        cia ciaVar = this.c;
+        ArrayList arrayList = (ArrayList) ciaVar.b;
         String o2 = jo4.o(str, "    ");
-        HashMap hashMap = (HashMap) aiaVar.c;
+        HashMap hashMap = (HashMap) ciaVar.c;
         if (!hashMap.isEmpty()) {
             printWriter.print(str);
             printWriter.println("Active Fragments:");
@@ -2324,14 +2324,14 @@ public abstract class iu4 {
         if (!z) {
             if (this.w == null) {
                 if (this.J) {
-                    trb.b("FragmentManager has been destroyed");
+                    vrb.b("FragmentManager has been destroyed");
                     return;
                 } else {
-                    trb.b("FragmentManager has not been attached to a host.");
+                    vrb.b("FragmentManager has not been attached to a host.");
                     return;
                 }
             } else if (P()) {
-                trb.b("Can not perform this action after onSaveInstanceState");
+                vrb.b("Can not perform this action after onSaveInstanceState");
                 return;
             }
         }
@@ -2351,15 +2351,15 @@ public abstract class iu4 {
         if (!this.b) {
             if (this.w == null) {
                 if (this.J) {
-                    trb.b("FragmentManager has been destroyed");
+                    vrb.b("FragmentManager has been destroyed");
                     return;
                 } else {
-                    trb.b("FragmentManager has not been attached to a host.");
+                    vrb.b("FragmentManager has not been attached to a host.");
                     return;
                 }
             } else if (Looper.myLooper() == this.w.c.getLooper()) {
                 if (!z && P()) {
-                    trb.b("Can not perform this action after onSaveInstanceState");
+                    vrb.b("Can not perform this action after onSaveInstanceState");
                     return;
                 } else if (this.L == null) {
                     this.L = new ArrayList();
@@ -2369,10 +2369,10 @@ public abstract class iu4 {
                     return;
                 }
             } else {
-                trb.b("Must be called from main thread of fragment host");
+                vrb.b("Must be called from main thread of fragment host");
                 return;
             }
         }
-        trb.b("FragmentManager is already executing transactions");
+        vrb.b("FragmentManager is already executing transactions");
     }
 }

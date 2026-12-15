@@ -30,7 +30,7 @@ public abstract class DictationLid {
         long j2;
         Context applicationContext = context.getApplicationContext();
         File file = new File(applicationContext.getFilesDir(), "tinylid.bin");
-        if (System.currentTimeMillis() - mj7.e1().getLong("tinylid_checked", 0L) > 3600000) {
+        if (System.currentTimeMillis() - oj7.e1().getLong("tinylid_checked", 0L) > 3600000) {
             z3 = true;
         } else {
             z3 = false;
@@ -73,7 +73,7 @@ public abstract class DictationLid {
     }
 
     public static void b() {
-        mj7.e1().edit().remove("tinylid_lang").apply();
+        oj7.e1().edit().remove("tinylid_lang").apply();
     }
 
     public static void c() {
@@ -201,7 +201,7 @@ public abstract class DictationLid {
         if (c == 0) {
             return;
         }
-        a.execute(new nv6(bArr, i2, jq3Var, str, (byte) 22));
+        a.execute(new pv6(bArr, i2, jq3Var, str, (byte) 22));
     }
 
     public static byte[] k(long j2, byte[] bArr, boolean z) {

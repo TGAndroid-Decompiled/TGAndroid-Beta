@@ -1,17 +1,19 @@
 package defpackage;
-public final class caf implements gz7 {
-    public static final caf a = new Object();
 
-    static {
-        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+import android.os.Parcel;
+import android.os.RemoteException;
+public abstract class caf {
+    public static void a(sq5 sq5Var) {
+        if (sq5Var != null) {
+            try {
+                rq5 rq5Var = (rq5) sq5Var;
+                Parcel obtain = Parcel.obtain();
+                obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+                obtain.writeInt(0);
+                rq5Var.a.transact(3006, obtain, null, 1);
+                obtain.recycle();
+            } catch (RemoteException unused) {
+            }
         }
-        throw new ClassCastException();
     }
 }

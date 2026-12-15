@@ -1,82 +1,76 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-public final class qh8 extends View {
-    public boolean E;
-    public long F;
-    public float G;
-    public float H;
-    public float I;
-    public j38 J;
-    public TextPaint a;
-    public TextPaint b;
-    public StaticLayout c;
-    public float d;
-    public float e;
-    public StaticLayout f;
-    public float h;
-    public float n;
-    public boolean r;
-    public gn s;
-    public boolean w;
-    public sh8 x;
-    public gkb y;
+import android.graphics.Matrix;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+public final class qh8 implements TextureView.SurfaceTextureListener {
+    public final boolean a;
+    public final cn0 b;
+    public final uh8 c;
+
+    public qh8(uh8 uh8Var, boolean z, cn0 cn0Var) {
+        this.c = uh8Var;
+        this.a = z;
+        this.b = cn0Var;
+    }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float d = this.s.d(this.r);
-        if (d > 0.0f && this.c != null && this.f != null) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (d * 255.0f), 31);
-            canvas.save();
-            canvas.translate(((getWidth() - this.d) / 2.0f) - this.e, getHeight() * 0.22f);
-            this.c.draw(canvas);
-            canvas.restore();
-            canvas.save();
-            canvas.translate(((getWidth() - this.h) / 2.0f) - this.n, (getHeight() * 0.22f) + bm.M(60.0f));
-            this.f.draw(canvas);
-            canvas.restore();
-            canvas.restore();
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        uh8 uh8Var = this.c;
+        TextureView textureView = uh8Var.j0;
+        if (uh8Var.m0 == null && surfaceTexture != null) {
+            sj4 sj4Var = new sj4(surfaceTexture, uh8Var.D0, uh8Var.I0, uh8Var.x0, this.a, this.b, i, i2);
+            uh8Var.m0 = sj4Var;
+            if (!this.a) {
+                sj4Var.f(uh8Var.K0, uh8Var.L0);
+                sj4 sj4Var2 = uh8Var.m0;
+                Matrix transform = textureView.getTransform(null);
+                int width = textureView.getWidth();
+                int height = textureView.getHeight();
+                hn0 hn0Var = sj4Var2.J;
+                if (hn0Var != null) {
+                    Matrix matrix = hn0Var.v;
+                    transform.invert(matrix);
+                    float f = width;
+                    float f2 = height;
+                    matrix.preScale(f, f2);
+                    matrix.postScale(1.0f / f, 1.0f / f2);
+                    hn0Var.c(matrix);
+                    sj4Var2.b(false, false, false);
+                }
+            }
+            uh8Var.m0.c(uh8Var);
+            sj4 sj4Var3 = uh8Var.m0;
+            sj4Var3.getClass();
+            sj4Var3.postRunnable(new oj4(sj4Var3, i, i2, (byte) 1));
+            uh8Var.m0.b(true, true, false);
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        TextPaint textPaint = this.a;
-        textPaint.setColor(-1);
-        float f2 = 0.0f;
-        textPaint.setShadowLayer(bm.M(8.0f), 0.0f, 0.0f, 805306368);
-        textPaint.setTextSize(bm.M(34.0f));
-        TextPaint textPaint2 = this.b;
-        textPaint2.setColor(-1);
-        textPaint2.setShadowLayer(bm.M(12.0f), 0.0f, 0.0f, 805306368);
-        textPaint2.setTextSize(bm.M(58.0f));
-        if (this.c == null) {
-            StaticLayout staticLayout = new StaticLayout(ii6.M0(2131751085, null), textPaint, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.c = staticLayout;
-            if (staticLayout.getLineCount() > 0) {
-                f = this.c.getLineWidth(0);
-            } else {
-                f = 0.0f;
-            }
-            this.d = f;
-            if (this.c.getLineCount() > 0) {
-                f2 = this.c.getLineLeft(0);
-            }
-            this.e = f2;
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        uh8 uh8Var = this.c;
+        sj4 sj4Var = uh8Var.m0;
+        if (sj4Var != null) {
+            sj4Var.postRunnable(new qj4(sj4Var, (byte) 0));
+            uh8Var.m0 = null;
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        uh8 uh8Var = this.c;
+        sj4 sj4Var = uh8Var.m0;
+        if (sj4Var != null) {
+            sj4Var.postRunnable(new oj4(sj4Var, i, i2, (byte) 1));
+            uh8Var.m0.b(false, true, false);
+            uh8Var.m0.postRunnable(new j28(this, (byte) 20));
         }
     }
 
-    public void setAllowTouch(boolean z) {
-        this.w = z;
-    }
-
-    public void setFilterView(sh8 sh8Var) {
-        this.x = sh8Var;
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

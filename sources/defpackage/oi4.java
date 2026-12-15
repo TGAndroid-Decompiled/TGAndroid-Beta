@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_chatlists;
-public final class oi4 implements zmc {
+public final class oi4 implements cnc {
     public final byte a;
     public final nj4 b;
 

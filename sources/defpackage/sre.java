@@ -1,30 +1,17 @@
 package defpackage;
-public enum sre implements t3f {
-    UNRECOGNIZED(0),
-    CODE_128(1),
-    CODE_39(2),
-    CODE_93(3),
-    CODABAR(4),
-    DATA_MATRIX(5),
-    EAN_13(6),
-    EAN_8(7),
-    ITF(8),
-    QR_CODE(9),
-    UPC_A(10),
-    UPC_E(11),
-    PDF417(12),
-    AZTEC(13),
-    DATABAR(14),
-    TEZ_CODE(16);
-    
-    public final byte a;
+public final class sre implements iz7 {
+    public static final sre a = new Object();
 
-    sre(int i) {
-        this.a = i;
+    static {
+        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)));
     }
 
     @Override
-    public final String toString() {
-        return "<" + sre.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

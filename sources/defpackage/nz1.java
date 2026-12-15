@@ -36,9 +36,9 @@ public final class nz1 implements ValueAnimator.AnimatorUpdateListener {
                 return;
             case 1:
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xw4 xw4Var = ((ro3) obj).a;
-                xw4Var.d = f2 * floatValue2;
-                xw4Var.i = f * floatValue2;
+                zw4 zw4Var = ((ro3) obj).a;
+                zw4Var.d = f2 * floatValue2;
+                zw4Var.i = f * floatValue2;
                 return;
             case 2:
                 y14 y14Var = (y14) obj;
@@ -57,12 +57,12 @@ public final class nz1 implements ValueAnimator.AnimatorUpdateListener {
                 }
                 return;
             case 4:
-                ((j15) obj).w.a(bm.U1(f2, f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                ((l15) obj).w.a(bm.U1(f2, f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
                 return;
             case 5:
-                gc5 gc5Var = (gc5) obj;
-                if (gc5Var.e == 2) {
-                    gc5Var.k(true, (float) Math.exp((((Float) valueAnimator.getAnimatedValue()).floatValue() * (f - f2)) + f2));
+                ic5 ic5Var = (ic5) obj;
+                if (ic5Var.e == 2) {
+                    ic5Var.k(true, (float) Math.exp((((Float) valueAnimator.getAnimatedValue()).floatValue() * (f - f2)) + f2));
                     return;
                 }
                 return;
@@ -80,37 +80,37 @@ public final class nz1 implements ValueAnimator.AnimatorUpdateListener {
                 photoViewer.D1.c.b(bm.U1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
                 return;
             case 7:
-                suc sucVar = (suc) obj;
-                sucVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                uuc uucVar = (uuc) obj;
+                uucVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 float M = f2 + bm.M(28.0f);
                 float M2 = f + bm.M(52.0f);
-                float f4 = sucVar.E;
-                sucVar.H = M - (M * f4);
-                sucVar.I = M2 - (f4 * M2);
-                sucVar.invalidate();
+                float f4 = uucVar.E;
+                uucVar.H = M - (M * f4);
+                uucVar.I = M2 - (f4 * M2);
+                uucVar.invalidate();
                 return;
             case 8:
-                xlb xlbVar = (xlb) obj;
+                zlb zlbVar = (zlb) obj;
                 float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xlbVar.r.setTranslationY(f2 * floatValue5);
-                xlbVar.r.b(f * floatValue5);
+                zlbVar.r.setTranslationY(f2 * floatValue5);
+                zlbVar.r.b(f * floatValue5);
                 return;
             case 9:
-                ozc ozcVar = (ozc) obj;
+                qzc qzcVar = (qzc) obj;
                 float floatValue6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ozcVar.A = (f2 * floatValue6) + ozcVar.p();
-                ozcVar.B = (f * floatValue6) + (ozcVar.k.F * 0.14f);
+                qzcVar.A = (f2 * floatValue6) + qzcVar.p();
+                qzcVar.B = (f * floatValue6) + (qzcVar.k.F * 0.14f);
                 if (floatValue6 <= 0.0f) {
                     z = false;
                 }
-                ozcVar.D = z;
-                ozcVar.a.invalidate();
+                qzcVar.D = z;
+                qzcVar.a.invalidate();
                 return;
             default:
-                q1d q1dVar = (q1d) obj;
+                s1d s1dVar = (s1d) obj;
                 float floatValue7 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                q1dVar.O = f2 * floatValue7;
-                q1dVar.P = f * floatValue7;
+                s1dVar.O = f2 * floatValue7;
+                s1dVar.P = f * floatValue7;
                 return;
         }
     }

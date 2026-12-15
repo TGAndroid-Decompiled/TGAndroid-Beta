@@ -1,17 +1,43 @@
 package defpackage;
-public final class rye implements gz7 {
-    public static final rye a = new Object();
 
-    static {
-        l4c.y(l4c.p(zxd.class, new uvd(1)));
+import java.util.concurrent.Future;
+public abstract class rye {
+    public static Object a(Future future) {
+        Object obj;
+        boolean z = false;
+        if (future.isDone()) {
+            while (true) {
+                try {
+                    obj = future.get();
+                    break;
+                } catch (InterruptedException unused) {
+                    z = true;
+                } catch (Throwable th) {
+                    if (z) {
+                        Thread.currentThread().interrupt();
+                    }
+                    throw th;
+                }
+            }
+            if (z) {
+                Thread.currentThread().interrupt();
+            }
+            return obj;
+        }
+        vrb.b(uaf.a("Future was expected to be done: %s", future));
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
+    public static ou5 b(RuntimeException runtimeException) {
+        ?? obj = new Object();
+        obj.m(runtimeException);
+        return obj;
+    }
+
+    public static pu5 c(Object obj) {
         if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+            return pu5.b;
         }
-        throw new ClassCastException();
+        return new pu5(obj);
     }
 }

@@ -18,13 +18,13 @@ public final class xm4 implements OnSuccessListener {
         FirebaseMessaging firebaseMessaging = this.b;
         switch (b) {
             case 0:
-                xac xacVar = (xac) obj;
-                if (firebaseMessaging.f.z() && xacVar.g.a() != null) {
-                    synchronized (xacVar) {
-                        z = xacVar.f;
+                zac zacVar = (zac) obj;
+                if (firebaseMessaging.f.z() && zacVar.g.a() != null) {
+                    synchronized (zacVar) {
+                        z = zacVar.f;
                     }
                     if (!z) {
-                        xacVar.e(0L);
+                        zacVar.e(0L);
                         return;
                     }
                     return;
@@ -33,7 +33,7 @@ public final class xm4 implements OnSuccessListener {
             default:
                 gm2 gm2Var = (gm2) obj;
                 if (gm2Var != null) {
-                    d5f.b(gm2Var.a);
+                    f5f.b(gm2Var.a);
                     firebaseMessaging.e();
                     return;
                 }

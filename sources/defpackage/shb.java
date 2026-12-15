@@ -1,8 +1,10 @@
 package defpackage;
-public final class shb {
-    public long a;
-    public long b;
-    public CharSequence c;
-    public int[] d;
-    public boolean e;
+
+import java.util.ArrayList;
+public interface shb {
+    void a(ArrayList arrayList);
+
+    void c(long j, long j2, boolean z);
+
+    void f();
 }

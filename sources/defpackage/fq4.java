@@ -21,12 +21,12 @@ public final class fq4 extends ListView {
     public fq4(hq4 hq4Var) {
         super(hq4Var.a);
         int[] iArr = new int[8];
-        PathInterpolator pathInterpolator = j75.i;
-        j75.a(pathInterpolator, -16777216, iArr);
+        PathInterpolator pathInterpolator = l75.i;
+        l75.a(pathInterpolator, -16777216, iArr);
         Shader.TileMode tileMode = Shader.TileMode.CLAMP;
         LinearGradient linearGradient = new LinearGradient(0.0f, bm.M(16.0f), 0.0f, 0.0f, iArr, (float[]) null, tileMode);
         int[] iArr2 = new int[8];
-        j75.a(pathInterpolator, -16777216, iArr2);
+        l75.a(pathInterpolator, -16777216, iArr2);
         LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(16.0f), iArr2, (float[]) null, tileMode);
         this.b = linearGradient2;
         Paint paint = new Paint(1);

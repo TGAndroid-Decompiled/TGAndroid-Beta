@@ -112,7 +112,7 @@ public class NativeInstance {
         nativeInstance.audioLevelsCallback = audioLevelsCallback;
         nativeInstance.unknownParticipantsCallback = videoSourcesCallback;
         nativeInstance.isGroup = true;
-        nativeInstance.nativePtr = makeGroupNativeInstance(nativeInstance, str, hoa.U, j, z, z2, z3, i, z4, groupSettings.weightsPath, groupSettings.fixedPacketLossPercent, groupSettings.receiveEnabled);
+        nativeInstance.nativePtr = makeGroupNativeInstance(nativeInstance, str, joa.U, j, z, z2, z3, i, z4, groupSettings.weightsPath, groupSettings.fixedPacketLossPercent, groupSettings.receiveEnabled);
         return nativeInstance;
     }
 
@@ -151,7 +151,7 @@ public class NativeInstance {
         if (this.isGroup && iArr != null && iArr.length == 0) {
             return;
         }
-        bm.f3(new y37(this, iArr, fArr, zArr, (byte) 13));
+        bm.f3(new a47(this, iArr, fArr, zArr, (byte) 13));
     }
 
     private void onBroadcastStateChanged(boolean z, boolean z2) {
@@ -163,7 +163,7 @@ public class NativeInstance {
 
     private void onEmitJoinPayload(String str, int i) {
         try {
-            bm.f3(new wc5(this, i, str, (byte) 17));
+            bm.f3(new yc5(this, i, str, (byte) 17));
         } catch (Exception e) {
             cg4.g(e, true);
         }
@@ -179,7 +179,7 @@ public class NativeInstance {
         if (this.unknownParticipantsCallback == null) {
             return;
         }
-        bm.f3(new iw6(this, j, iArr, (byte) 21));
+        bm.f3(new kw6(this, j, iArr, (byte) 21));
     }
 
     public static void onRecordedSamples(byte[] bArr, int i, int i2) {
@@ -260,14 +260,14 @@ public class NativeInstance {
     public static native void switchCameraCapturer(long j, boolean z);
 
     private static synchronized void updateRecordedSamplesCallback() {
-        j57 j57Var;
+        l57 l57Var;
         synchronized (NativeInstance.class) {
             if (!ownAudioCapture && !ownAudioLevelMeter) {
-                j57Var = null;
+                l57Var = null;
             } else {
-                j57Var = new j57((byte) 28);
+                l57Var = new l57((byte) 28);
             }
-            CallAudioDevice.setOnRecordedSamples(j57Var);
+            CallAudioDevice.setOnRecordedSamples(l57Var);
         }
     }
 

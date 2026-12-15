@@ -53,7 +53,7 @@ public final class u31 extends FrameLayout {
             vb4Var.getInterpolation((currentTimeMillis - (i2 * 1350)) / 667.0f);
             max += vb4Var.getInterpolation((currentTimeMillis - (i + 667)) / 667.0f) * 250.0f;
         }
-        int p1 = eyb.p1((1.0f - d) * 1.0f, -1);
+        int p1 = gyb.p1((1.0f - d) * 1.0f, -1);
         Paint paint = this.c;
         paint.setColor(p1);
         canvas.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, e) * (-360.0f), false, paint);

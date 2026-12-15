@@ -35,7 +35,7 @@ public abstract class zx {
     }
 
     public static File c(TLObject tLObject) {
-        xf4.H(glc.t0);
+        xf4.H(ilc.t0);
         File L = xf4.L(tLObject, null, false, true);
         if (L != null && L.exists()) {
             return L;
@@ -102,7 +102,7 @@ public abstract class zx {
     public static boolean g(TLRPC.WebPage webPage, TL_iv.PageBlock pageBlock) {
         TLRPC.Document a;
         if ((pageBlock instanceof TL_iv.pageBlockVideo) && (a = a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
-            return bb7.M4(a);
+            return db7.M4(a);
         }
         return false;
     }

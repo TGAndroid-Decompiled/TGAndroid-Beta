@@ -1,8 +1,12 @@
 package defpackage;
-public interface u36 {
-    void b(k40 k40Var, Object obj);
+public interface u36 extends s36, kw4 {
+    boolean isExternal();
 
-    Object c(awf awfVar);
+    boolean isInfix();
 
-    pha d();
+    boolean isInline();
+
+    boolean isOperator();
+
+    boolean isSuspend();
 }

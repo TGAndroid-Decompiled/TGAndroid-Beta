@@ -1,266 +1,51 @@
 package defpackage;
-public final class hwe implements gz7 {
-    public static final hwe a = new Object();
-    public static final se4 b = new se4("systemInfo", o40.o(l4c.p(zxd.class, new uvd(1))));
-    public static final se4 c = new se4("eventName", o40.o(l4c.p(zxd.class, new uvd(2))));
-    public static final se4 d = new se4("isThickClient", o40.o(l4c.p(zxd.class, new uvd(37))));
-    public static final se4 e = new se4("clientType", o40.o(l4c.p(zxd.class, new uvd(61))));
-    public static final se4 f = new se4("modelDownloadLogEvent", o40.o(l4c.p(zxd.class, new uvd(3))));
-    public static final se4 g = new se4("customModelLoadLogEvent", o40.o(l4c.p(zxd.class, new uvd(20))));
-    public static final se4 h = new se4("customModelInferenceLogEvent", o40.o(l4c.p(zxd.class, new uvd(4))));
-    public static final se4 i = new se4("customModelCreateLogEvent", o40.o(l4c.p(zxd.class, new uvd(29))));
-    public static final se4 j = new se4("onDeviceFaceDetectionLogEvent", o40.o(l4c.p(zxd.class, new uvd(5))));
-    public static final se4 k = new se4("onDeviceFaceLoadLogEvent", o40.o(l4c.p(zxd.class, new uvd(59))));
-    public static final se4 l = new se4("onDeviceTextDetectionLogEvent", o40.o(l4c.p(zxd.class, new uvd(6))));
-    public static final se4 m = new se4("onDeviceTextDetectionLoadLogEvent", o40.o(l4c.p(zxd.class, new uvd(79))));
-    public static final se4 n = new se4("onDeviceBarcodeDetectionLogEvent", o40.o(l4c.p(zxd.class, new uvd(7))));
-    public static final se4 o = new se4("onDeviceBarcodeLoadLogEvent", o40.o(l4c.p(zxd.class, new uvd(58))));
-    public static final se4 p = new se4("onDeviceImageLabelCreateLogEvent", o40.o(l4c.p(zxd.class, new uvd(48))));
-    public static final se4 q = new se4("onDeviceImageLabelLoadLogEvent", o40.o(l4c.p(zxd.class, new uvd(49))));
-    public static final se4 r = new se4("onDeviceImageLabelDetectionLogEvent", o40.o(l4c.p(zxd.class, new uvd(18))));
-    public static final se4 s = new se4("onDeviceObjectCreateLogEvent", o40.o(l4c.p(zxd.class, new uvd(26))));
-    public static final se4 t = new se4("onDeviceObjectLoadLogEvent", o40.o(l4c.p(zxd.class, new uvd(27))));
-    public static final se4 u = new se4("onDeviceObjectInferenceLogEvent", o40.o(l4c.p(zxd.class, new uvd(28))));
-    public static final se4 v = new se4("onDevicePoseDetectionLogEvent", o40.o(l4c.p(zxd.class, new uvd(44))));
-    public static final se4 w = new se4("onDeviceSegmentationLogEvent", o40.o(l4c.p(zxd.class, new uvd(45))));
-    public static final se4 x = new se4("onDeviceSmartReplyLogEvent", o40.o(l4c.p(zxd.class, new uvd(19))));
-    public static final se4 y = new se4("onDeviceLanguageIdentificationLogEvent", o40.o(l4c.p(zxd.class, new uvd(21))));
-    public static final se4 z = new se4("onDeviceTranslationLogEvent", o40.o(l4c.p(zxd.class, new uvd(22))));
-    public static final se4 A = new se4("cloudFaceDetectionLogEvent", o40.o(l4c.p(zxd.class, new uvd(8))));
-    public static final se4 B = new se4("cloudCropHintDetectionLogEvent", o40.o(l4c.p(zxd.class, new uvd(9))));
-    public static final se4 C = new se4("cloudDocumentTextDetectionLogEvent", o40.o(l4c.p(zxd.class, new uvd(10))));
-    public static final se4 D = new se4("cloudImagePropertiesDetectionLogEvent", o40.o(l4c.p(zxd.class, new uvd(11))));
-    public static final se4 E = new se4("cloudImageLabelDetectionLogEvent", o40.o(l4c.p(zxd.class, new uvd(12))));
-    public static final se4 F = new se4("cloudLandmarkDetectionLogEvent", o40.o(l4c.p(zxd.class, new uvd(13))));
-    public static final se4 G = new se4("cloudLogoDetectionLogEvent", o40.o(l4c.p(zxd.class, new uvd(14))));
-    public static final se4 H = new se4("cloudSafeSearchDetectionLogEvent", o40.o(l4c.p(zxd.class, new uvd(15))));
-    public static final se4 I = new se4("cloudTextDetectionLogEvent", o40.o(l4c.p(zxd.class, new uvd(16))));
-    public static final se4 J = new se4("cloudWebSearchDetectionLogEvent", o40.o(l4c.p(zxd.class, new uvd(17))));
-    public static final se4 K = new se4("automlImageLabelingCreateLogEvent", o40.o(l4c.p(zxd.class, new uvd(23))));
-    public static final se4 L = new se4("automlImageLabelingLoadLogEvent", o40.o(l4c.p(zxd.class, new uvd(24))));
-    public static final se4 M = new se4("automlImageLabelingInferenceLogEvent", o40.o(l4c.p(zxd.class, new uvd(25))));
-    public static final se4 N = new se4("isModelDownloadedLogEvent", o40.o(l4c.p(zxd.class, new uvd(39))));
-    public static final se4 O = new se4("deleteModelLogEvent", o40.o(l4c.p(zxd.class, new uvd(40))));
-    public static final se4 P = new se4("aggregatedAutomlImageLabelingInferenceLogEvent", o40.o(l4c.p(zxd.class, new uvd(30))));
-    public static final se4 Q = new se4("aggregatedCustomModelInferenceLogEvent", o40.o(l4c.p(zxd.class, new uvd(31))));
-    public static final se4 R = new se4("aggregatedOnDeviceFaceDetectionLogEvent", o40.o(l4c.p(zxd.class, new uvd(32))));
-    public static final se4 S = new se4("aggregatedOnDeviceBarcodeDetectionLogEvent", o40.o(l4c.p(zxd.class, new uvd(33))));
-    public static final se4 T = new se4("aggregatedOnDeviceImageLabelDetectionLogEvent", o40.o(l4c.p(zxd.class, new uvd(34))));
-    public static final se4 U = new se4("aggregatedOnDeviceObjectInferenceLogEvent", o40.o(l4c.p(zxd.class, new uvd(35))));
-    public static final se4 V = new se4("aggregatedOnDeviceTextDetectionLogEvent", o40.o(l4c.p(zxd.class, new uvd(36))));
-    public static final se4 W = new se4("aggregatedOnDevicePoseDetectionLogEvent", o40.o(l4c.p(zxd.class, new uvd(46))));
-    public static final se4 X = new se4("aggregatedOnDeviceSegmentationLogEvent", o40.o(l4c.p(zxd.class, new uvd(47))));
-    public static final se4 Y = new se4("pipelineAccelerationInferenceEvents", o40.o(l4c.p(zxd.class, new uvd(69))));
-    public static final se4 Z = new se4("remoteConfigLogEvent", o40.o(l4c.p(zxd.class, new uvd(42))));
-    public static final se4 a0 = new se4("inputImageConstructionLogEvent", o40.o(l4c.p(zxd.class, new uvd(50))));
-    public static final se4 b0 = new se4("leakedHandleEvent", o40.o(l4c.p(zxd.class, new uvd(51))));
-    public static final se4 c0 = new se4("cameraSourceLogEvent", o40.o(l4c.p(zxd.class, new uvd(52))));
-    public static final se4 d0 = new se4("imageLabelOptionalModuleLogEvent", o40.o(l4c.p(zxd.class, new uvd(53))));
-    public static final se4 e0 = new se4("languageIdentificationOptionalModuleLogEvent", o40.o(l4c.p(zxd.class, new uvd(54))));
-    public static final se4 f0 = new se4("faceDetectionOptionalModuleLogEvent", o40.o(l4c.p(zxd.class, new uvd(60))));
-    public static final se4 g0 = new se4("documentDetectionOptionalModuleLogEvent", o40.o(l4c.p(zxd.class, new uvd(85))));
-    public static final se4 h0 = new se4("documentCroppingOptionalModuleLogEvent", o40.o(l4c.p(zxd.class, new uvd(86))));
-    public static final se4 i0 = new se4("documentEnhancementOptionalModuleLogEvent", o40.o(l4c.p(zxd.class, new uvd(87))));
-    public static final se4 j0 = new se4("nlClassifierOptionalModuleLogEvent", o40.o(l4c.p(zxd.class, new uvd(55))));
-    public static final se4 k0 = new se4("nlClassifierClientLibraryLogEvent", o40.o(l4c.p(zxd.class, new uvd(56))));
-    public static final se4 l0 = new se4("accelerationAllowlistLogEvent", o40.o(l4c.p(zxd.class, new uvd(57))));
-    public static final se4 m0 = new se4("toxicityDetectionCreateEvent", o40.o(l4c.p(zxd.class, new uvd(62))));
-    public static final se4 n0 = new se4("toxicityDetectionLoadEvent", o40.o(l4c.p(zxd.class, new uvd(63))));
-    public static final se4 o0 = new se4("toxicityDetectionInferenceEvent", o40.o(l4c.p(zxd.class, new uvd(64))));
-    public static final se4 p0 = new se4("barcodeDetectionOptionalModuleLogEvent", o40.o(l4c.p(zxd.class, new uvd(65))));
-    public static final se4 q0 = new se4("customImageLabelOptionalModuleLogEvent", o40.o(l4c.p(zxd.class, new uvd(66))));
-    public static final se4 r0 = new se4("codeScannerScanApiEvent", o40.o(l4c.p(zxd.class, new uvd(67))));
-    public static final se4 s0 = new se4("codeScannerOptionalModuleEvent", o40.o(l4c.p(zxd.class, new uvd(68))));
-    public static final se4 t0 = new se4("onDeviceExplicitContentCreateLogEvent", o40.o(l4c.p(zxd.class, new uvd(70))));
-    public static final se4 u0 = new se4("onDeviceExplicitContentLoadLogEvent", o40.o(l4c.p(zxd.class, new uvd(71))));
-    public static final se4 v0 = new se4("onDeviceExplicitContentInferenceLogEvent", o40.o(l4c.p(zxd.class, new uvd(72))));
-    public static final se4 w0 = new se4("aggregatedOnDeviceExplicitContentLogEvent", o40.o(l4c.p(zxd.class, new uvd(73))));
-    public static final se4 x0 = new se4("onDeviceFaceMeshCreateLogEvent", o40.o(l4c.p(zxd.class, new uvd(74))));
-    public static final se4 y0 = new se4("onDeviceFaceMeshLoadLogEvent", o40.o(l4c.p(zxd.class, new uvd(75))));
-    public static final se4 z0 = new se4("onDeviceFaceMeshLogEvent", o40.o(l4c.p(zxd.class, new uvd(76))));
-    public static final se4 A0 = new se4("aggregatedOnDeviceFaceMeshLogEvent", o40.o(l4c.p(zxd.class, new uvd(77))));
-    public static final se4 B0 = new se4("smartReplyOptionalModuleLogEvent", o40.o(l4c.p(zxd.class, new uvd(78))));
-    public static final se4 C0 = new se4("textDetectionOptionalModuleLogEvent", o40.o(l4c.p(zxd.class, new uvd(80))));
-    public static final se4 D0 = new se4("onDeviceImageQualityAnalysisCreateLogEvent", o40.o(l4c.p(zxd.class, new uvd(81))));
-    public static final se4 E0 = new se4("onDeviceImageQualityAnalysisLoadLogEvent", o40.o(l4c.p(zxd.class, new uvd(82))));
-    public static final se4 F0 = new se4("onDeviceImageQualityAnalysisLogEvent", o40.o(l4c.p(zxd.class, new uvd(83))));
-    public static final se4 G0 = new se4("aggregatedOnDeviceImageQualityAnalysisLogEvent", o40.o(l4c.p(zxd.class, new uvd(84))));
-    public static final se4 H0 = new se4("imageQualityAnalysisOptionalModuleLogEvent", o40.o(l4c.p(zxd.class, new uvd(88))));
-    public static final se4 I0 = new se4("imageCaptioningOptionalModuleLogEvent", o40.o(l4c.p(zxd.class, new uvd(89))));
-    public static final se4 J0 = new se4("onDeviceImageCaptioningCreateLogEvent", o40.o(l4c.p(zxd.class, new uvd(90))));
-    public static final se4 K0 = new se4("onDeviceImageCaptioningLoadLogEvent", o40.o(l4c.p(zxd.class, new uvd(91))));
-    public static final se4 L0 = new se4("onDeviceImageCaptioningInferenceLogEvent", o40.o(l4c.p(zxd.class, new uvd(92))));
-    public static final se4 M0 = new se4("aggregatedOnDeviceImageCaptioningInferenceLogEvent", o40.o(l4c.p(zxd.class, new uvd(93))));
-    public static final se4 N0 = new se4("onDeviceDocumentDetectionCreateLogEvent", o40.o(l4c.p(zxd.class, new uvd(94))));
-    public static final se4 O0 = new se4("onDeviceDocumentDetectionLoadLogEvent", o40.o(l4c.p(zxd.class, new uvd(95))));
-    public static final se4 P0 = new se4("onDeviceDocumentDetectionLogEvent", o40.o(l4c.p(zxd.class, new uvd(96))));
-    public static final se4 Q0 = new se4("aggregatedOnDeviceDocumentDetectionLogEvent", o40.o(l4c.p(zxd.class, new uvd(97))));
-    public static final se4 R0 = new se4("onDeviceDocumentCroppingCreateLogEvent", o40.o(l4c.p(zxd.class, new uvd(98))));
-    public static final se4 S0 = new se4("onDeviceDocumentCroppingLoadLogEvent", o40.o(l4c.p(zxd.class, new uvd(99))));
-    public static final se4 T0 = new se4("onDeviceDocumentCroppingLogEvent", o40.o(l4c.p(zxd.class, new uvd(100))));
-    public static final se4 U0 = new se4("aggregatedOnDeviceDocumentCroppingLogEvent", o40.o(l4c.p(zxd.class, new uvd(101))));
-    public static final se4 V0 = new se4("onDeviceDocumentEnhancementCreateLogEvent", o40.o(l4c.p(zxd.class, new uvd(102))));
-    public static final se4 W0 = new se4("onDeviceDocumentEnhancementLoadLogEvent", o40.o(l4c.p(zxd.class, new uvd(103))));
-    public static final se4 X0 = new se4("onDeviceDocumentEnhancementLogEvent", o40.o(l4c.p(zxd.class, new uvd(104))));
-    public static final se4 Y0 = new se4("aggregatedOnDeviceDocumentEnhancementLogEvent", o40.o(l4c.p(zxd.class, new uvd(105))));
-    public static final se4 Z0 = new se4("scannerAutoZoomEvent", o40.o(l4c.p(zxd.class, new uvd(106))));
-    public static final se4 a1 = new se4("lowLightAutoExposureComputationEvent", o40.o(l4c.p(zxd.class, new uvd(107))));
-    public static final se4 b1 = new se4("lowLightFrameProcessEvent", o40.o(l4c.p(zxd.class, new uvd(108))));
-    public static final se4 c1 = new se4("lowLightSceneDetectionEvent", o40.o(l4c.p(zxd.class, new uvd(109))));
-    public static final se4 d1 = new se4("onDeviceStainRemovalLogEvent", o40.o(l4c.p(zxd.class, new uvd(110))));
-    public static final se4 e1 = new se4("aggregatedOnDeviceStainRemovalLogEvent", o40.o(l4c.p(zxd.class, new uvd(111))));
-    public static final se4 f1 = l4c.j(112, se4.a("stainRemovalOptionalModuleLogEvent"));
-    public static final se4 g1 = l4c.j(113, se4.a("onDeviceShadowRemovalLogEvent"));
-    public static final se4 h1 = l4c.j(114, se4.a("aggregatedOnDeviceShadowRemovalLogEvent"));
-    public static final se4 i1 = l4c.j(115, se4.a("shadowRemovalOptionalModuleLogEvent"));
-    public static final se4 j1 = l4c.j(116, se4.a("onDeviceDigitalInkSegmentationLogEvent"));
-    public static final se4 k1 = l4c.j(117, se4.a("onDeviceDocumentScannerStartLogEvent"));
-    public static final se4 l1 = l4c.j(118, se4.a("onDeviceDocumentScannerFinishLogEvent"));
-    public static final se4 m1 = l4c.j(119, se4.a("onDeviceDocumentScannerUiStartLogEvent"));
-    public static final se4 n1 = l4c.j(120, se4.a("onDeviceDocumentScannerUiFinishLogEvent"));
-    public static final se4 o1 = l4c.j(121, se4.a("documentScannerUiOptionalModuleSessionStartLogEvent"));
-    public static final se4 p1 = l4c.j(122, se4.a("documentScannerUiOptionalModuleSessionFinishLogEvent"));
-    public static final se4 q1 = l4c.j(123, se4.a("onDeviceDocumentScannerUiCreateLogEvent"));
-    public static final se4 r1 = l4c.j(124, se4.a("onDeviceSubjectSegmentationCreateLogEvent"));
-    public static final se4 s1 = l4c.j(125, se4.a("onDeviceSubjectSegmentationLoadLogEvent"));
-    public static final se4 t1 = l4c.j(126, se4.a("onDeviceSubjectSegmentationInferenceLogEvent"));
-    public static final se4 u1 = l4c.j(127, se4.a("aggregatedOnDeviceSubjectSegmentationLogEvent"));
-    public static final se4 v1 = l4c.j(128, se4.a("subjectSegmentationOptionalModuleLogEvent"));
-    public static final se4 w1 = l4c.j(129, se4.a("documentScannerUiModuleScreenViewEvent"));
-    public static final se4 x1 = l4c.j(130, se4.a("documentScannerUiModuleScreenClickEvent"));
-    public static final se4 y1 = l4c.j(131, se4.a("documentScannerUiModuleScreenErrorEvent"));
+public abstract class hwe {
+    public static void a(String str, boolean z) {
+        if (z) {
+            return;
+        }
+        throw y68.a(str, null);
+    }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        jlf jlfVar = (jlf) obj;
-        hz7 hz7Var = (hz7) obj2;
-        hz7Var.a(b, jlfVar.a);
-        hz7Var.a(c, jlfVar.b);
-        hz7Var.a(d, null);
-        hz7Var.a(e, jlfVar.c);
-        hz7Var.a(f, null);
-        hz7Var.a(g, null);
-        hz7Var.a(h, null);
-        hz7Var.a(i, null);
-        hz7Var.a(j, null);
-        hz7Var.a(k, null);
-        hz7Var.a(l, null);
-        hz7Var.a(m, null);
-        hz7Var.a(n, null);
-        hz7Var.a(o, null);
-        hz7Var.a(p, null);
-        hz7Var.a(q, null);
-        hz7Var.a(r, null);
-        hz7Var.a(s, null);
-        hz7Var.a(t, null);
-        hz7Var.a(u, null);
-        hz7Var.a(v, null);
-        hz7Var.a(w, null);
-        hz7Var.a(x, null);
-        hz7Var.a(y, null);
-        hz7Var.a(z, null);
-        hz7Var.a(A, null);
-        hz7Var.a(B, null);
-        hz7Var.a(C, null);
-        hz7Var.a(D, null);
-        hz7Var.a(E, null);
-        hz7Var.a(F, null);
-        hz7Var.a(G, null);
-        hz7Var.a(H, null);
-        hz7Var.a(I, null);
-        hz7Var.a(J, null);
-        hz7Var.a(K, null);
-        hz7Var.a(L, null);
-        hz7Var.a(M, null);
-        hz7Var.a(N, null);
-        hz7Var.a(O, null);
-        hz7Var.a(P, null);
-        hz7Var.a(Q, null);
-        hz7Var.a(R, null);
-        hz7Var.a(S, null);
-        hz7Var.a(T, null);
-        hz7Var.a(U, null);
-        hz7Var.a(V, null);
-        hz7Var.a(W, null);
-        hz7Var.a(X, null);
-        hz7Var.a(Y, null);
-        hz7Var.a(Z, null);
-        hz7Var.a(a0, null);
-        hz7Var.a(b0, null);
-        hz7Var.a(c0, null);
-        hz7Var.a(d0, null);
-        hz7Var.a(e0, null);
-        hz7Var.a(f0, null);
-        hz7Var.a(g0, null);
-        hz7Var.a(h0, null);
-        hz7Var.a(i0, null);
-        hz7Var.a(j0, null);
-        hz7Var.a(k0, null);
-        hz7Var.a(l0, null);
-        hz7Var.a(m0, null);
-        hz7Var.a(n0, null);
-        hz7Var.a(o0, null);
-        hz7Var.a(p0, null);
-        hz7Var.a(q0, null);
-        hz7Var.a(r0, null);
-        hz7Var.a(s0, null);
-        hz7Var.a(t0, null);
-        hz7Var.a(u0, null);
-        hz7Var.a(v0, null);
-        hz7Var.a(w0, null);
-        hz7Var.a(x0, null);
-        hz7Var.a(y0, null);
-        hz7Var.a(z0, null);
-        hz7Var.a(A0, null);
-        hz7Var.a(B0, null);
-        hz7Var.a(C0, null);
-        hz7Var.a(D0, null);
-        hz7Var.a(E0, null);
-        hz7Var.a(F0, null);
-        hz7Var.a(G0, null);
-        hz7Var.a(H0, null);
-        hz7Var.a(I0, null);
-        hz7Var.a(J0, null);
-        hz7Var.a(K0, null);
-        hz7Var.a(L0, null);
-        hz7Var.a(M0, null);
-        hz7Var.a(N0, null);
-        hz7Var.a(O0, null);
-        hz7Var.a(P0, null);
-        hz7Var.a(Q0, null);
-        hz7Var.a(R0, null);
-        hz7Var.a(S0, null);
-        hz7Var.a(T0, null);
-        hz7Var.a(U0, null);
-        hz7Var.a(V0, null);
-        hz7Var.a(W0, null);
-        hz7Var.a(X0, null);
-        hz7Var.a(Y0, null);
-        hz7Var.a(Z0, null);
-        hz7Var.a(a1, null);
-        hz7Var.a(b1, null);
-        hz7Var.a(c1, null);
-        hz7Var.a(d1, null);
-        hz7Var.a(e1, null);
-        hz7Var.a(f1, null);
-        hz7Var.a(g1, null);
-        hz7Var.a(h1, null);
-        hz7Var.a(i1, null);
-        hz7Var.a(j1, null);
-        hz7Var.a(k1, null);
-        hz7Var.a(l1, null);
-        hz7Var.a(m1, null);
-        hz7Var.a(n1, null);
-        hz7Var.a(o1, null);
-        hz7Var.a(p1, null);
-        hz7Var.a(q1, null);
-        hz7Var.a(r1, jlfVar.d);
-        hz7Var.a(s1, jlfVar.e);
-        hz7Var.a(t1, jlfVar.f);
-        hz7Var.a(u1, jlfVar.g);
-        hz7Var.a(v1, null);
-        hz7Var.a(w1, null);
-        hz7Var.a(x1, null);
-        hz7Var.a(y1, null);
+    public static int b(int i) {
+        if (i != 20) {
+            if (i != 30) {
+                switch (i) {
+                    case 5:
+                        return 80000;
+                    case 6:
+                        return 768000;
+                    case 7:
+                        return 192000;
+                    case 8:
+                        return 2250000;
+                    case 9:
+                        return 40000;
+                    case 10:
+                        return 100000;
+                    case 11:
+                        return 16000;
+                    case 12:
+                        return 7000;
+                    default:
+                        switch (i) {
+                            case 14:
+                                return 3062500;
+                            case 15:
+                                return 8000;
+                            case 16:
+                                return 256000;
+                            case 17:
+                                return 336000;
+                            case 18:
+                                return 768000;
+                            default:
+                                return -2147483647;
+                        }
+                }
+            }
+            return 2250000;
+        }
+        return 63750;
     }
 }

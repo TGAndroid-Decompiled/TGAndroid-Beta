@@ -7,7 +7,7 @@ public final class yg3 extends b4 implements ScheduledFuture {
     public final ScheduledFuture n;
 
     public yg3(xg3 xg3Var) {
-        this.n = xg3Var.a(new yi9(this));
+        this.n = xg3Var.a(new aj9(this));
     }
 
     @Override

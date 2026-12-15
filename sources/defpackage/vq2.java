@@ -10,9 +10,9 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.HashSet;
-public final class vq2 extends LinearLayout implements xxb {
-    public final ayb a;
-    public final yb7 b;
+public final class vq2 extends LinearLayout implements zxb {
+    public final cyb a;
+    public final ac7 b;
     public final FrameLayout c;
     public final ImageView d;
     public final TextView e;
@@ -20,62 +20,62 @@ public final class vq2 extends LinearLayout implements xxb {
     public final boolean h;
     public boolean n;
 
-    public vq2(ayb aybVar, Context context, boolean z) {
+    public vq2(cyb cybVar, Context context, boolean z) {
         super(context);
         int i;
         int i2;
         int i3;
         int i4;
-        this.a = aybVar;
+        this.a = cybVar;
         this.h = z;
         setOrientation(0);
         FrameLayout frameLayout = new FrameLayout(context);
         this.c = frameLayout;
-        yb7 yb7Var = new yb7((byte) 1);
-        this.b = yb7Var;
-        frameLayout.setBackground(yb7Var);
+        ac7 ac7Var = new ac7((byte) 1);
+        this.b = ac7Var;
+        frameLayout.setBackground(ac7Var);
         ImageView imageView = new ImageView(context);
         this.d = imageView;
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        frameLayout.addView(imageView, j3f.e(24, 24, 17));
-        LinearLayout i5 = qs9.i(context, 1);
+        frameLayout.addView(imageView, l3f.e(24, 24, 17));
+        LinearLayout i5 = ss9.i(context, 1);
         TextView textView = new TextView(context);
         this.e = textView;
         textView.setTextSize(1, 16.0f);
-        TextView m = dt8.m(i5, textView, j3f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
+        TextView m = ft8.m(i5, textView, l3f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
         this.f = m;
         m.setGravity(17);
         m.setMinWidth(bm.M(20.66f));
         m.setPadding(bm.M(6.33f), 0, bm.M(6.33f), 0);
         m.setTextSize(1, 16.0f);
-        if (ii6.a0) {
-            addView(m, j3f.j(13.33f, 0.0f));
+        if (ki6.a0) {
+            addView(m, l3f.j(13.33f, 0.0f));
             if (z) {
                 i3 = 12;
             } else {
                 i3 = 16;
             }
-            addView(i5, j3f.q(0, -2, 1.0f, 23, 20, 0, i3, 0));
+            addView(i5, l3f.q(0, -2, 1.0f, 23, 20, 0, i3, 0));
             if (z) {
                 i4 = 9;
             } else {
                 i4 = 14;
             }
-            addView(frameLayout, j3f.t(28, 28, 21, 0, 0, i4, 0));
+            addView(frameLayout, l3f.t(28, 28, 21, 0, 0, i4, 0));
         } else {
             if (z) {
                 i = 9;
             } else {
                 i = 14;
             }
-            addView(frameLayout, j3f.t(28, 28, 19, i, 0, 0, 0));
+            addView(frameLayout, l3f.t(28, 28, 19, i, 0, 0, 0));
             if (z) {
                 i2 = 12;
             } else {
                 i2 = 16;
             }
-            addView(i5, j3f.q(0, -2, 1.0f, 23, i2, 0, 20, 0));
-            addView(m, j3f.j(0.0f, 13.33f));
+            addView(i5, l3f.q(0, -2, 1.0f, 23, i2, 0, 20, 0));
+            addView(m, l3f.j(0.0f, 13.33f));
         }
         updateColors();
         setUnreadMode(true);
@@ -105,8 +105,8 @@ public final class vq2 extends LinearLayout implements xxb {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(eyb.A6));
-        hashSet.add(Integer.valueOf(eyb.O8));
+        hashSet.add(Integer.valueOf(gyb.A6));
+        hashSet.add(Integer.valueOf(gyb.O8));
     }
 
     @Override
@@ -146,14 +146,14 @@ public final class vq2 extends LinearLayout implements xxb {
             }
             textView.setTypeface(typeface);
             if (z) {
-                i = eyb.Q8;
+                i = gyb.Q8;
             } else {
-                i = eyb.h6;
+                i = gyb.h6;
             }
-            ayb aybVar = this.a;
-            gzb.X(textView, i, aybVar);
+            cyb cybVar = this.a;
+            izb.X(textView, i, cybVar);
             if (z) {
-                shapeDrawable = eyb.Y(bm.M(10.33f), eyb.u0(eyb.O8, aybVar));
+                shapeDrawable = gyb.Y(bm.M(10.33f), gyb.u0(gyb.O8, cybVar));
             }
             textView.setBackground(shapeDrawable);
         }
@@ -176,27 +176,27 @@ public final class vq2 extends LinearLayout implements xxb {
         int i;
         ShapeDrawable shapeDrawable;
         boolean o;
-        int i2 = eyb.A6;
-        ayb aybVar = this.a;
-        this.e.setTextColor(eyb.u0(i2, aybVar));
+        int i2 = gyb.A6;
+        cyb cybVar = this.a;
+        this.e.setTextColor(gyb.u0(i2, cybVar));
         if (this.n) {
-            i = eyb.Q8;
+            i = gyb.Q8;
         } else {
-            i = eyb.h6;
+            i = gyb.h6;
         }
-        int u0 = eyb.u0(i, aybVar);
+        int u0 = gyb.u0(i, cybVar);
         TextView textView = this.f;
         textView.setTextColor(u0);
         if (this.n) {
-            shapeDrawable = eyb.Y(bm.M(10.33f), eyb.u0(eyb.O8, aybVar));
+            shapeDrawable = gyb.Y(bm.M(10.33f), gyb.u0(gyb.O8, cybVar));
         } else {
             shapeDrawable = null;
         }
         textView.setBackground(shapeDrawable);
-        if (aybVar != null) {
-            o = aybVar.a();
+        if (cybVar != null) {
+            o = cybVar.a();
         } else {
-            o = eyb.I.o();
+            o = gyb.I.o();
         }
         this.b.b = o;
     }

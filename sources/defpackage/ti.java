@@ -1,7 +1,7 @@
 package defpackage;
-public final class ti extends py7 {
+public final class ti extends ry7 {
     @Override
     public final CharSequence d(int i) {
-        return ii6.G(i, "Hours", new Object[0]);
+        return ki6.G(i, "Hours", new Object[0]);
     }
 }

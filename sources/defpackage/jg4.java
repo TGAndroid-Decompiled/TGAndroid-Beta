@@ -86,9 +86,9 @@ public final class jg4 {
 
     public final void c() {
         if (!this.h) {
-            if (!dr7.a) {
+            if (!fr7.a) {
                 int i2 = 0;
-                while (!dr7.a) {
+                while (!fr7.a) {
                     try {
                         Thread.sleep(1000L);
                     } catch (InterruptedException e) {

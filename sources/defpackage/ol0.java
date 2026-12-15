@@ -83,14 +83,14 @@ public final class ol0 {
         }
         sb.append(str);
         if (i3 != 0) {
-            str2 = qs9.j(i3, "_fitz");
+            str2 = ss9.j(i3, "_fitz");
         } else {
             str2 = "";
         }
         File file3 = new File(file2, o40.l(sb, str2, ".pcache2"));
         this.m = file3;
         this.f = (i >= bm.M(60.0f) || i2 >= bm.M(60.0f)) ? false : z3;
-        if (hoa.o() >= 2) {
+        if (joa.o() >= 2) {
             this.k = file3.exists();
             if (this.k) {
                 try {
@@ -174,7 +174,7 @@ public final class ol0 {
         A = i;
         if (i <= 0) {
             A = 0;
-            eb9.U0.postRunnable(new vc((byte) 9));
+            gb9.U0.postRunnable(new vc((byte) 9));
         }
     }
 

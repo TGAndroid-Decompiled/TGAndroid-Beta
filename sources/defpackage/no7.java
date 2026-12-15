@@ -1,52 +1,36 @@
 package defpackage;
-public final class no7 implements jm7 {
-    public final float a;
-    public final float b;
 
-    public no7(float f, float f2) {
+import j$.util.Objects;
+public final class no7 {
+    public final zbc a;
+    public final icc b;
+    public final hcc c;
+    public final rgc d;
+    public final boolean e;
+    public final boolean f;
+    public int g;
+    public is4 h;
+
+    public no7(zbc zbcVar, icc iccVar, hcc hccVar) {
         boolean z;
-        if (f >= -90.0f && f <= 90.0f && f2 >= -180.0f && f2 <= 180.0f) {
+        rgc rgcVar;
+        this.a = zbcVar;
+        this.b = iccVar;
+        this.c = hccVar;
+        int i = zbcVar.b;
+        is4 is4Var = zbcVar.g;
+        if (i == 2) {
             z = true;
         } else {
             z = false;
         }
-        m7f.e("Invalid latitude or longitude", z);
-        this.a = f;
-        this.b = f2;
-    }
-
-    @Override
-    public final is4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        this.e = z;
+        this.f = Objects.equals(is4Var.t, "application/x-itut-t35");
+        if ("audio/true-hd".equals(is4Var.t)) {
+            rgcVar = new rgc();
+        } else {
+            rgcVar = null;
         }
-        if (obj != null && no7.class == obj.getClass()) {
-            no7 no7Var = (no7) obj;
-            if (this.a == no7Var.a && this.b == no7Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Float.valueOf(this.b).hashCode() + ((Float.valueOf(this.a).hashCode() + 527) * 31);
-    }
-
-    public final String toString() {
-        return "xyz: latitude=" + this.a + ", longitude=" + this.b;
-    }
-
-    @Override
-    public final void b(rz6 rz6Var) {
+        this.d = rgcVar;
     }
 }

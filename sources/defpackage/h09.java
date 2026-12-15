@@ -1,40 +1,28 @@
 package defpackage;
 
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
-public final class h09 implements Runnable {
-    public final byte a;
+public final class h09 implements uf2 {
+    public final om3 a;
     public final i09 b;
 
-    public h09(i09 i09Var, byte b) {
-        this.a = b;
+    public h09(i09 i09Var, om3 om3Var) {
         this.b = i09Var;
+        this.a = om3Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        i09 i09Var = this.b;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = i09Var.e0;
-                tz8 tz8Var = profileActivity.k6;
-                if (tz8Var != null) {
-                    tz8Var.dismiss();
-                    profileActivity.k6 = null;
-                    return;
-                }
-                return;
-            default:
-                try {
-                    eg9 currentListView = i09Var.V.O.getCurrentListView();
-                    if (currentListView != null && currentListView.getAdapter() != null) {
-                        currentListView.getAdapter().f();
-                        return;
-                    }
-                    return;
-                } catch (Throwable unused) {
-                    return;
-                }
-        }
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        ProfileActivity profileActivity = this.b.b;
+        profileActivity.N1 = true;
+        this.a.removeSelfFromStack();
+        uv7 notificationCenter = profileActivity.getNotificationCenter();
+        int i2 = uv7.s;
+        notificationCenter.n(profileActivity, i2);
+        profileActivity.getNotificationCenter().k(i2, new Object[0]);
+    }
+
+    @Override
+    public final void a(TLRPC.User user) {
     }
 }

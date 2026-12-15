@@ -31,13 +31,13 @@ public final class ht3 implements Runnable {
                         if (byteBufferValue != null) {
                             TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
                             if (TLdeserialize != null) {
-                                TLdeserialize.readAttachPath(byteBufferValue, glc.h(lt3Var.currentAccount).n);
-                                bb7 bb7Var = new bb7(lt3Var.currentAccount, TLdeserialize, false, false);
-                                arrayList3.add(bb7Var);
+                                TLdeserialize.readAttachPath(byteBufferValue, ilc.h(lt3Var.currentAccount).n);
+                                db7 db7Var = new db7(lt3Var.currentAccount, TLdeserialize, false, false);
+                                arrayList3.add(db7Var);
                                 if (intValue == 0) {
-                                    arrayList.add(bb7Var);
+                                    arrayList.add(db7Var);
                                 } else {
-                                    arrayList2.add(bb7Var);
+                                    arrayList2.add(db7Var);
                                 }
                             }
                             byteBufferValue.reuse();

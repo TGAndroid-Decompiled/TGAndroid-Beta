@@ -77,7 +77,7 @@ public final class vj4 {
     public final boolean g1;
     public boolean h;
     public int h0;
-    public fib h1;
+    public hib h1;
     public int i;
     public int i0;
     public int j;
@@ -90,7 +90,7 @@ public final class vj4 {
     public int m0;
     public int n;
     public int n0;
-    public yi9 o;
+    public aj9 o;
     public int o0;
     public int p;
     public int p0;
@@ -127,9 +127,9 @@ public final class vj4 {
     public final int[] V0 = new int[1];
     public boolean i1 = true;
 
-    public vj4(boolean z, fib fibVar) {
+    public vj4(boolean z, hib hibVar) {
         this.g1 = z;
-        this.h1 = fibVar;
+        this.h1 = hibVar;
         ByteBuffer allocateDirect = ByteBuffer.allocateDirect(32);
         allocateDirect.order(ByteOrder.nativeOrder());
         FloatBuffer asFloatBuffer = allocateDirect.asFloatBuffer();
@@ -379,8 +379,8 @@ public final class vj4 {
                                         arrayList2.add(new PointF(0.0f, 0.0f));
                                         arrayList2.add(new PointF(0.47f, 0.57f));
                                         arrayList2.add(new PointF(1.0f, 1.0f));
-                                        float[] P = yi9.P(arrayList2);
-                                        float[] P2 = yi9.P(arrayList);
+                                        float[] P = aj9.P(arrayList2);
+                                        float[] P2 = aj9.P(arrayList);
                                         GLES20.glGenTextures(1, iArr4, 0);
                                         GLES20.glBindTexture(3553, iArr4[0]);
                                         GLES20.glTexParameteri(3553, 10241, 9729);
@@ -933,9 +933,9 @@ public final class vj4 {
         String str4;
         int h5;
         int h6;
-        fib fibVar = this.h1;
-        if (fibVar != null) {
-            i = fibVar.a();
+        hib hibVar = this.h1;
+        if (hibVar != null) {
+            i = hibVar.a();
         } else {
             i = 0;
         }

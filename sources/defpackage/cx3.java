@@ -35,7 +35,7 @@ public abstract class cx3 extends EditText {
     public Integer O;
     public float P;
     public final boolean Q;
-    public vu7 R;
+    public xu7 R;
     public int S;
     public int T;
     public boolean[] U;
@@ -86,7 +86,7 @@ public abstract class cx3 extends EditText {
 
     public final void d() {
         CharSequence charSequence;
-        ywb[] ywbVarArr;
+        axb[] axbVarArr;
         int i;
         int i2;
         if (getLayout() != null) {
@@ -99,10 +99,10 @@ public abstract class cx3 extends EditText {
         boolean z2 = false;
         if (z) {
             Spannable spannable = (Spannable) charSequence;
-            for (ywb ywbVar : (ywb[]) spannable.getSpans(0, spannable.length(), ywb.class)) {
-                int spanStart = spannable.getSpanStart(ywbVar);
-                int spanEnd = spannable.getSpanEnd(ywbVar);
-                if (ywbVar.b() && ((spanStart > (i = this.r) && spanEnd < this.s) || ((i > spanStart && i < spanEnd) || ((i2 = this.s) > spanStart && i2 < spanEnd)))) {
+            for (axb axbVar : (axb[]) spannable.getSpans(0, spannable.length(), axb.class)) {
+                int spanStart = spannable.getSpanStart(axbVar);
+                int spanEnd = spannable.getSpanEnd(axbVar);
+                if (axbVar.b() && ((spanStart > (i = this.r) && spanEnd < this.s) || ((i > spanStart && i < spanEnd) || ((i2 = this.s) > spanStart && i2 < spanEnd)))) {
                     removeCallbacks(bx3Var);
                     this.y = false;
                     z2 = true;
@@ -120,7 +120,7 @@ public abstract class cx3 extends EditText {
     public boolean dispatchTouchEvent(MotionEvent motionEvent) {
         boolean z;
         boolean z2;
-        ua9 ua9Var;
+        wa9 wa9Var;
         boolean z3;
         xl0 xl0Var;
         int paddingTop = getPaddingTop() - getScrollY();
@@ -134,9 +134,9 @@ public abstract class cx3 extends EditText {
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                qa9 qa9Var = (qa9) obj;
-                zf4 zf4Var = qa9Var.e.K;
-                if (qa9Var.b() && qa9Var.g.contains(motionEvent.getX(), motionEvent.getY() - paddingTop)) {
+                sa9 sa9Var = (sa9) obj;
+                zf4 zf4Var = sa9Var.e.K;
+                if (sa9Var.b() && sa9Var.g.contains(motionEvent.getX(), motionEvent.getY() - paddingTop)) {
                     z2 = true;
                 } else {
                     z2 = false;
@@ -147,7 +147,7 @@ public abstract class cx3 extends EditText {
                     }
                 } else if (motionEvent.getAction() == 1) {
                     if (zf4Var != null && zf4Var.c && z2) {
-                        qa9Var.e.e = !ua9Var.e;
+                        sa9Var.e.e = !wa9Var.e;
                         g(true);
                         z = true;
                     }
@@ -187,17 +187,17 @@ public abstract class cx3 extends EditText {
     }
 
     public final void f() {
-        ywb[] ywbVarArr;
+        axb[] axbVarArr;
         Editable text = getText();
         if (text != null) {
-            for (ywb ywbVar : (ywb[]) text.getSpans(0, text.length(), ywb.class)) {
-                if (ywbVar.b()) {
+            for (axb axbVar : (axb[]) text.getSpans(0, text.length(), axb.class)) {
+                if (axbVar.b()) {
                     boolean z = this.d;
-                    xwb xwbVar = ywbVar.b;
+                    zwb zwbVar = axbVar.b;
                     if (z) {
-                        xwbVar.a |= 512;
+                        zwbVar.a |= 512;
                     } else {
-                        xwbVar.a &= -513;
+                        zwbVar.a &= -513;
                     }
                 }
             }
@@ -230,9 +230,9 @@ public abstract class cx3 extends EditText {
             zArr[0] = false;
             this.W = false;
             this.V = true;
-            this.c = ua9.f(this, getLayout(), this.c, this.U);
+            this.c = wa9.f(this, getLayout(), this.c, this.U);
             if (this.W) {
-                this.c = ua9.f(this, getLayout(), this.c, this.U);
+                this.c = wa9.f(this, getLayout(), this.c, this.U);
             }
             this.V = false;
             this.W = false;
@@ -259,12 +259,12 @@ public abstract class cx3 extends EditText {
             return null;
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(text);
-        sa9[] sa9VarArr = (sa9[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), sa9.class);
-        for (int length = sa9VarArr.length - 1; length >= 0; length--) {
-            sa9 sa9Var = sa9VarArr[length];
-            int spanStart = spannableStringBuilder.getSpanStart(sa9Var);
-            int spanEnd = spannableStringBuilder.getSpanEnd(sa9Var);
-            spannableStringBuilder.removeSpan(sa9Var);
+        ua9[] ua9VarArr = (ua9[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), ua9.class);
+        for (int length = ua9VarArr.length - 1; length >= 0; length--) {
+            ua9 ua9Var = ua9VarArr[length];
+            int spanStart = spannableStringBuilder.getSpanStart(ua9Var);
+            int spanEnd = spannableStringBuilder.getSpanEnd(ua9Var);
+            spannableStringBuilder.removeSpan(ua9Var);
             spannableStringBuilder.delete(spanStart, spanEnd);
         }
         return spannableStringBuilder;
@@ -294,7 +294,7 @@ public abstract class cx3 extends EditText {
                 }
             }
             ArrayList arrayList3 = this.c;
-            short s = dza.A;
+            short s = fza.A;
             int measuredWidth = getMeasuredWidth();
             Layout layout2 = getLayout();
             if (measuredWidth <= 0) {
@@ -302,7 +302,7 @@ public abstract class cx3 extends EditText {
             }
             int i2 = measuredWidth;
             cx3Var = this;
-            dza.a(cx3Var, layout2, 0, i2, (Spanned) getText(), stack, arrayList, arrayList3);
+            fza.a(cx3Var, layout2, 0, i2, (Spanned) getText(), stack, arrayList, arrayList3);
             if (cx3Var.H && (xmVar = cx3Var.F) != null) {
                 ArrayList arrayList4 = xmVar.a;
                 for (int i3 = 0; i3 < arrayList4.size(); i3++) {
@@ -315,14 +315,14 @@ public abstract class cx3 extends EditText {
         cx3Var.invalidate();
     }
 
-    public final void i(dza dzaVar, float f, float f2) {
+    public final void i(fza fzaVar, float f, float f2) {
         if (!this.d) {
             this.w = f;
             this.x = f2;
             this.y = false;
             removeCallbacks(this.K);
             j(true, false);
-            dzaVar.q = new bx3(this, (byte) 0);
+            fzaVar.q = new bx3(this, (byte) 0);
             float sqrt = (float) Math.sqrt(Math.pow(getHeight(), 2.0d) + Math.pow(getWidth(), 2.0d));
             ArrayList arrayList = this.a;
             int size = arrayList.size();
@@ -330,23 +330,23 @@ public abstract class cx3 extends EditText {
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                ((dza) obj).j(f, f2, sqrt, false);
+                ((fza) obj).j(f, f2, sqrt, false);
             }
         }
     }
 
     public final void j(boolean z, boolean z2) {
-        ywb[] ywbVarArr;
+        axb[] axbVarArr;
         this.d = z;
         Editable text = getText();
         if (text != null) {
-            for (ywb ywbVar : (ywb[]) text.getSpans(0, text.length(), ywb.class)) {
-                if (ywbVar.b()) {
-                    xwb xwbVar = ywbVar.b;
+            for (axb axbVar : (axb[]) text.getSpans(0, text.length(), axb.class)) {
+                if (axbVar.b()) {
+                    zwb zwbVar = axbVar.b;
                     if (z) {
-                        xwbVar.a |= 512;
+                        zwbVar.a |= 512;
                     } else {
-                        xwbVar.a &= -513;
+                        zwbVar.a &= -513;
                     }
                 }
             }
@@ -408,7 +408,7 @@ public abstract class cx3 extends EditText {
             while (i2 < size) {
                 Object obj = arrayList.get(i2);
                 i2++;
-                Rect bounds = ((dza) obj).getBounds();
+                Rect bounds = ((fza) obj).getBounds();
                 this.n.addRect(bounds.left + paddingLeft, bounds.top, bounds.right + paddingLeft, bounds.bottom, Path.Direction.CW);
             }
             canvas.clipPath(this.n, Region.Op.DIFFERENCE);
@@ -418,20 +418,20 @@ public abstract class cx3 extends EditText {
             int width = getWidth();
             int i4 = this.E;
             getPaint();
-            ((qa9) this.c.get(i3)).a(canvas, width, i4);
+            ((sa9) this.c.get(i3)).a(canvas, width, i4);
         }
         k(false);
         boolean z = this.Q;
         if (z) {
-            vu7 vu7Var = this.R;
-            vu7 vu7Var2 = vu7Var;
-            if (vu7Var == null) {
+            xu7 xu7Var = this.R;
+            xu7 xu7Var2 = xu7Var;
+            if (xu7Var == null) {
                 ?? canvas2 = new Canvas();
                 this.R = canvas2;
-                vu7Var2 = canvas2;
+                xu7Var2 = canvas2;
             }
-            vu7Var2.a = canvas;
-            super.onDraw(vu7Var2);
+            xu7Var2.a = canvas;
+            super.onDraw(xu7Var2);
         } else {
             super.onDraw(canvas);
         }
@@ -443,23 +443,23 @@ public abstract class cx3 extends EditText {
         }
         canvas.restore();
         if (!arrayList.isEmpty()) {
-            if (((dza) arrayList.get(0)).f()) {
+            if (((fza) arrayList.get(0)).f()) {
                 canvas.save();
                 canvas.clipPath(this.n);
                 this.n.rewind();
-                ((dza) arrayList.get(0)).e(this.n);
+                ((fza) arrayList.get(0)).e(this.n);
                 canvas.clipPath(this.n);
                 canvas.translate(0.0f, -getPaddingTop());
                 if (z) {
-                    vu7 vu7Var3 = this.R;
-                    vu7 vu7Var4 = vu7Var3;
-                    if (vu7Var3 == null) {
+                    xu7 xu7Var3 = this.R;
+                    xu7 xu7Var4 = xu7Var3;
+                    if (xu7Var3 == null) {
                         ?? canvas3 = new Canvas();
                         this.R = canvas3;
-                        vu7Var4 = canvas3;
+                        xu7Var4 = canvas3;
                     }
-                    vu7Var4.a = canvas;
-                    super.onDraw(vu7Var4);
+                    xu7Var4.a = canvas;
+                    super.onDraw(xu7Var4);
                 } else {
                     super.onDraw(canvas);
                 }
@@ -476,18 +476,18 @@ public abstract class cx3 extends EditText {
             while (i < size2) {
                 Object obj2 = arrayList.get(i);
                 i++;
-                dza dzaVar = (dza) obj2;
-                Rect bounds2 = dzaVar.getBounds();
+                fza fzaVar = (fza) obj2;
+                Rect bounds2 = fzaVar.getBounds();
                 int i5 = rect.top;
                 int i6 = bounds2.bottom;
                 if ((i5 <= i6 && rect.bottom >= bounds2.top) || (bounds2.top <= rect.bottom && i6 >= i5)) {
-                    if (dzaVar.y) {
+                    if (fzaVar.y) {
                         color = this.E;
                     } else {
                         color = getPaint().getColor();
                     }
-                    dzaVar.h(color);
-                    dzaVar.draw(canvas);
+                    fzaVar.h(color);
+                    fzaVar.draw(canvas);
                 }
             }
             canvas.restore();

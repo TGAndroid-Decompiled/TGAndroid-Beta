@@ -1,44 +1,55 @@
 package defpackage;
 
-import android.content.pm.PackageInfo;
-import android.net.Uri;
-import android.webkit.WebView;
-import java.util.Set;
-import java.util.WeakHashMap;
-public abstract class dad {
-    public static final boolean a;
-    public static final WeakHashMap b;
+import java.util.ArrayList;
+public abstract class dad extends Thread {
+    public final x9d a;
 
-    static {
-        Uri.parse("*");
-        Uri.parse("");
-        a = true;
-        b = new WeakHashMap();
+    public dad(String str, x9d x9dVar, int i) {
+        super(str);
+        this.a = x9dVar;
     }
 
-    public static void a(WebView webView, String str, Set set, cad cadVar) {
-        if (gad.c.b()) {
-            c(webView).a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new xz0(new a09(cadVar, (byte) 23)));
-            return;
-        }
-        pfc.g("This method is not supported by the current version of the framework and the current WebView APK");
-    }
+    public abstract void a();
 
-    public static PackageInfo b() {
-        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
-    }
-
-    public static iad c(WebView webView) {
-        if (gad.e.b() && a) {
-            WeakHashMap weakHashMap = b;
-            iad iadVar = (iad) weakHashMap.get(webView);
-            if (iadVar == null) {
-                iad iadVar2 = new iad(had.a.createWebView(webView));
-                weakHashMap.put(webView, iadVar2);
-                return iadVar2;
+    @Override
+    public final void run() {
+        wl4 wl4Var = this.a.d;
+        int i = 0;
+        if (wl4Var != null) {
+            ArrayList arrayList = (ArrayList) wl4Var.u();
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                aa5 aa5Var = (aa5) obj;
+                try {
+                    try {
+                        aa5Var.getClass();
+                    } catch (Throwable unused) {
+                        aa5Var.getClass();
+                    }
+                } catch (Throwable unused2) {
+                }
             }
-            return iadVar;
         }
-        return new iad(had.a.createWebView(webView));
+        a();
+        if (wl4Var != null) {
+            ArrayList arrayList2 = (ArrayList) wl4Var.u();
+            int size2 = arrayList2.size();
+            while (i < size2) {
+                Object obj2 = arrayList2.get(i);
+                i++;
+                aa5 aa5Var2 = (aa5) obj2;
+                try {
+                    try {
+                        aa5Var2.getClass();
+                    } catch (Throwable unused3) {
+                        aa5Var2.getClass();
+                    }
+                } catch (Throwable unused4) {
+                }
+            }
+        }
     }
 }

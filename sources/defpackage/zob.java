@@ -1,155 +1,124 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import org.telegram.tgnet.tl.TL_account;
-public final class zob implements q8 {
-    public final int a;
-    public final da2 b;
-    public final ayb c;
-    public final eb9 d;
-    public TL_account.TL_birthday e;
-    public vub f;
-    public vub[] g;
-    public vub[] h;
+import java.io.EOFException;
+public final class zob implements hcc {
+    public final hcc a;
+    public final wob b;
+    public yob g;
+    public is4 h;
     public boolean i;
-    public vub j;
-    public final RectF k = new RectF();
-    public final Paint l = new Paint(1);
-    public final e61 m;
+    public int d = 0;
+    public int e = 0;
+    public byte[] f = smc.b;
+    public final v68 c = new v68();
 
-    public zob(int i, da2 da2Var, ayb aybVar) {
-        this.a = i;
-        this.b = da2Var;
-        this.c = aybVar;
-        eb9 eb9Var = new eb9(2131623955, bm.M(66.0f), bm.M(66.0f), true, null);
-        this.d = eb9Var;
-        eb9Var.D(false);
-        this.m = new e61(da2Var);
+    public zob(hcc hccVar, wob wobVar) {
+        this.a = hccVar;
+        this.b = wobVar;
     }
 
     @Override
-    public final void b(Canvas canvas) {
-        int M = bm.M(66.0f);
-        int width = (int) getWidth();
-        int i = (width - M) / 2;
-        eb9 eb9Var = this.d;
-        eb9Var.setBounds(i, bm.M(9.0f), i + M, bm.M(9.0f) + M);
-        eb9Var.draw(canvas);
-        vub vubVar = this.f;
-        float f = width;
-        vubVar.c((f - vubVar.j()) / 2.0f, bm.M(15.0f) + M, 1.0f, -1, canvas);
-        int h = (int) (this.f.h() + bm.M(15.0f) + M + bm.M(17.0f));
-        int i2 = 0;
-        for (int i3 = 0; i3 < this.g.length; i3++) {
-            i2 = (int) (Math.max(this.g[i3].j(), this.h[i3].j()) + bm.M(9.0f) + bm.M(9.0f) + i2);
+    public final void a(long r6, int r8, int r9, int r10, defpackage.gcc r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zob.a(long, int, int, int, gcc):void");
+    }
+
+    @Override
+    public final void b(v68 v68Var, int i, int i2) {
+        if (this.g == null) {
+            this.a.b(v68Var, i, i2);
+            return;
         }
-        int i4 = (width - i2) / 2;
-        int i5 = 0;
-        int i6 = i4;
-        while (i5 < this.g.length) {
-            float max = Math.max(this.g[i5].j(), this.h[i5].j()) + bm.M(9.0f) + bm.M(9.0f);
-            float f2 = i6;
-            float f3 = (max / 2.0f) + f2;
-            int i7 = (int) (f2 + max);
-            vub vubVar2 = this.g[i5];
-            vubVar2.c(f3 - (vubVar2.j() / 2.0f), h, 0.75f, -1, canvas);
-            vub vubVar3 = this.h[i5];
-            vubVar3.c(f3 - (vubVar3.j() / 2.0f), bm.M(16.0f) + h, 1.0f, -1, canvas);
-            i5++;
-            i6 = i7;
+        h(i);
+        v68Var.k(this.e, i, this.f);
+        this.e += i;
+    }
+
+    @Override
+    public final int c(u93 u93Var, int i, boolean z) {
+        if (this.g == null) {
+            return this.a.c(u93Var, i, z);
         }
-        if (this.i) {
-            canvas.save();
-            float j = this.j.j() + bm.M(26.0f);
-            float M2 = bm.M(30.0f);
-            float M3 = bm.M(38.0f) + h;
-            RectF rectF = this.k;
-            rectF.set((f - j) / 2.0f, M3, (f + j) / 2.0f, M3 + M2);
-            float a = this.m.a(0.1f);
-            canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-            float f4 = M2 / 2.0f;
-            canvas.drawRoundRect(rectF, f4, f4, this.l);
-            this.j.c(bm.M(13.0f) + rectF.left, rectF.centerY(), 1.0f, -1, canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final void c() {
-        this.d.N(null);
-    }
-
-    @Override
-    public final void d(RectF rectF) {
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-    }
-
-    @Override
-    public final float f(int i) {
-        return bm.M(4.0f);
-    }
-
-    @Override
-    public final boolean g(float f, float f2, MotionEvent motionEvent) {
-        boolean contains = this.k.contains(motionEvent.getX() - f, motionEvent.getY() - f2);
-        int action = motionEvent.getAction();
-        e61 e61Var = this.m;
-        if (action == 0) {
-            e61Var.c(contains);
-        } else if (motionEvent.getAction() != 2) {
-            if (motionEvent.getAction() == 1) {
-                if (e61Var.i) {
-                    dk.l(this.b.getContext(), ii6.M0(2131751631, null), ii6.M0(2131751630, null), this.e, new ip9(this, (byte) 21), null, true, false, this.c).O2();
-                }
-                e61Var.c(false);
-            } else if (motionEvent.getAction() == 3) {
-                e61Var.c(false);
+        h(i);
+        int read = u93Var.read(this.f, this.e, i);
+        if (read == -1) {
+            if (z) {
+                return -1;
             }
+            throw new EOFException();
         }
-        return e61Var.i;
+        this.e += read;
+        return read;
     }
 
     @Override
-    public final float getHeight() {
-        int i;
-        int M = bm.M(140.0f) + ((int) this.f.h());
-        if (this.i) {
-            i = bm.M(40.0f);
+    public final void e(int i, v68 v68Var) {
+        n4c.b(this, v68Var, i);
+    }
+
+    @Override
+    public final int f(u93 u93Var, int i, boolean z) {
+        return c(u93Var, i, z);
+    }
+
+    @Override
+    public final void g(is4 is4Var) {
+        boolean z;
+        yob yobVar;
+        is4Var.t.getClass();
+        String str = is4Var.t;
+        if (wm7.h(str) == 3) {
+            z = true;
         } else {
-            i = 0;
+            z = false;
         }
-        return M + i;
+        o7f.f(z);
+        boolean equals = is4Var.equals(this.h);
+        wob wobVar = this.b;
+        if (!equals) {
+            this.h = is4Var;
+            if (wobVar.g(is4Var)) {
+                yobVar = wobVar.p(is4Var);
+            } else {
+                yobVar = null;
+            }
+            this.g = yobVar;
+        }
+        yob yobVar2 = this.g;
+        hcc hccVar = this.a;
+        if (yobVar2 == null) {
+            hccVar.g(is4Var);
+            return;
+        }
+        hs4 a = is4Var.a();
+        a.s = wm7.n("application/x-media3-cues");
+        a.k = str;
+        a.x = Long.MAX_VALUE;
+        a.T = wobVar.y(is4Var);
+        n4c.v(a, hccVar);
+    }
+
+    public final void h(int i) {
+        byte[] bArr;
+        int length = this.f.length;
+        int i2 = this.e;
+        if (length - i2 >= i) {
+            return;
+        }
+        int i3 = i2 - this.d;
+        int max = Math.max(i3 << 1, i + i3);
+        byte[] bArr2 = this.f;
+        if (max <= bArr2.length) {
+            bArr = bArr2;
+        } else {
+            bArr = new byte[max];
+        }
+        System.arraycopy(bArr2, this.d, bArr, 0, i3);
+        this.d = 0;
+        this.e = i3;
+        this.f = bArr;
     }
 
     @Override
-    public final float getWidth() {
-        return bm.M(174.0f);
-    }
-
-    @Override
-    public final void h() {
-        this.d.N(this.b);
-    }
-
-    @Override
-    public final boolean i() {
-        return true;
-    }
-
-    @Override
-    public final int j() {
-        return bm.M(8.0f);
-    }
-
-    @Override
-    public final void k(Canvas canvas, RectF rectF, Paint paint, Paint paint2) {
-        canvas.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), paint);
-    }
-
-    @Override
-    public final void e(Canvas canvas) {
+    public final void d(long j) {
     }
 }

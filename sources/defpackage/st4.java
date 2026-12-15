@@ -6,7 +6,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.Button;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.ui.Components.FragmentContextView;
-public final class st4 extends hb9 {
+public final class st4 extends jb9 {
     public boolean r;
     public boolean s;
     public final rt4 w;
@@ -33,23 +33,23 @@ public final class st4 extends hb9 {
                         FragmentContextView fragmentContextView2 = st4Var.y;
                         if (VoIPService.getSharedInstance() != null) {
                             VoIPService.getSharedInstance().setMicMute(false, true, false);
-                            eb9 eb9Var = fragmentContextView2.E;
+                            gb9 gb9Var = fragmentContextView2.E;
                             if (fragmentContextView2.P) {
                                 i = 15;
                             } else {
                                 i = 29;
                             }
-                            if (eb9Var.L(i)) {
+                            if (gb9Var.L(i)) {
                                 boolean z = fragmentContextView2.P;
-                                eb9 eb9Var2 = fragmentContextView2.E;
+                                gb9 gb9Var2 = fragmentContextView2.E;
                                 if (z) {
-                                    eb9Var2.I(0);
+                                    gb9Var2.I(0);
                                 } else {
-                                    eb9Var2.I(14);
+                                    gb9Var2.I(14);
                                 }
                             }
                             fragmentContextView2.y.d();
-                            eyb.D0().c(true);
+                            gyb.D0().c(true);
                             fragmentContextView2.a.h(true);
                             return;
                         }
@@ -89,23 +89,23 @@ public final class st4 extends hb9 {
                         FragmentContextView fragmentContextView2 = st4Var.y;
                         if (VoIPService.getSharedInstance() != null) {
                             VoIPService.getSharedInstance().setMicMute(false, true, false);
-                            eb9 eb9Var = fragmentContextView2.E;
+                            gb9 gb9Var = fragmentContextView2.E;
                             if (fragmentContextView2.P) {
                                 i = 15;
                             } else {
                                 i = 29;
                             }
-                            if (eb9Var.L(i)) {
+                            if (gb9Var.L(i)) {
                                 boolean z = fragmentContextView2.P;
-                                eb9 eb9Var2 = fragmentContextView2.E;
+                                gb9 gb9Var2 = fragmentContextView2.E;
                                 if (z) {
-                                    eb9Var2.I(0);
+                                    gb9Var2.I(0);
                                 } else {
-                                    eb9Var2.I(14);
+                                    gb9Var2.I(14);
                                 }
                             }
                             fragmentContextView2.y.d();
-                            eyb.D0().c(true);
+                            gyb.D0().c(true);
                             fragmentContextView2.a.h(true);
                             return;
                         }
@@ -140,7 +140,7 @@ public final class st4 extends hb9 {
         } else {
             i = 2131742847;
         }
-        accessibilityNodeInfo.setText(ii6.M0(i, null));
+        accessibilityNodeInfo.setText(ki6.M0(i, null));
     }
 
     @Override
@@ -172,11 +172,11 @@ public final class st4 extends hb9 {
                 fragmentContextView.P = true;
                 if (fragmentContextView.E.L(15)) {
                     boolean z = fragmentContextView.P;
-                    eb9 eb9Var = fragmentContextView.E;
+                    gb9 gb9Var = fragmentContextView.E;
                     if (z) {
-                        eb9Var.I(0);
+                        gb9Var.I(0);
                     } else {
-                        eb9Var.I(14);
+                        gb9Var.I(14);
                     }
                 }
                 fragmentContextView.y.d();
@@ -188,7 +188,7 @@ public final class st4 extends hb9 {
                     }
                 }
                 this.s = false;
-                eyb.D0().c(true);
+                gyb.D0().c(true);
                 fragmentContextView.a.h(true);
                 MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
                 super.onTouchEvent(obtain);

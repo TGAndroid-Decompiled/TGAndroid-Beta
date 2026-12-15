@@ -8,24 +8,24 @@ public class GcmPushListenerService extends FirebaseMessagingService {
     public static final int n = 0;
 
     @Override
-    public final void c(wi9 wi9Var) {
+    public final void c(yi9 yi9Var) {
         long parseLong;
-        Bundle bundle = wi9Var.a;
+        Bundle bundle = yi9Var.a;
         String string = bundle.getString("from");
-        if (wi9Var.b == null) {
-            ?? mvaVar = new mva(0);
+        if (yi9Var.b == null) {
+            ?? ovaVar = new ova(0);
             for (String str : bundle.keySet()) {
                 Object obj = bundle.get(str);
                 if (obj instanceof String) {
                     String str2 = (String) obj;
                     if (!str.startsWith("google.") && !str.startsWith("gcm.") && !str.equals("from") && !str.equals("message_type") && !str.equals("collapse_key")) {
-                        mvaVar.put(str, str2);
+                        ovaVar.put(str, str2);
                     }
                 }
             }
-            wi9Var.b = mvaVar;
+            yi9Var.b = ovaVar;
         }
-        HashMap hashMap = new HashMap(wi9Var.b);
+        HashMap hashMap = new HashMap(yi9Var.b);
         Object obj2 = bundle.get("google.sent_time");
         if (obj2 instanceof Long) {
             parseLong = ((Long) obj2).longValue();

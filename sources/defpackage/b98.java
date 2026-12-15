@@ -1,49 +1,71 @@
 package defpackage;
 
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
-public final class b98 implements Comparator {
-    public final int a(TLRPC.SecureValueError secureValueError) {
-        if (secureValueError instanceof TLRPC.TL_secureValueError) {
-            return 0;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorFrontSide) {
-            return 1;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorReverseSide) {
-            return 2;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorSelfie) {
-            return 3;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorTranslationFile) {
-            return 4;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorTranslationFiles) {
-            return 5;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorFile) {
-            return 6;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorFiles) {
-            return 7;
-        }
-        if (secureValueError instanceof TLRPC.TL_secureValueErrorData) {
-            return s98.i1(((TLRPC.TL_secureValueErrorData) secureValueError).field);
-        }
-        return 100;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+public final class b98 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final u98 c;
+
+    public b98(u98 u98Var, boolean z, byte b) {
+        this.a = b;
+        this.c = u98Var;
+        this.b = z;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        int a = a((TLRPC.SecureValueError) obj);
-        int a2 = a((TLRPC.SecureValueError) obj2);
-        if (a < a2) {
-            return -1;
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        u98 u98Var = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = u98Var.N;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    u98Var.N = null;
+                    return;
+                }
+                return;
+            default:
+                AnimatorSet animatorSet2 = u98Var.N;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    u98Var.N = null;
+                    return;
+                }
+                return;
         }
-        if (a > a2) {
-            return 1;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        u98 u98Var = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = u98Var.N;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        u98Var.O.setVisibility(4);
+                        return;
+                    } else {
+                        u98Var.M.getContentView().setVisibility(4);
+                        return;
+                    }
+                }
+                return;
+            default:
+                AnimatorSet animatorSet2 = u98Var.N;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    if (!z) {
+                        u98Var.Q.setVisibility(4);
+                        return;
+                    } else {
+                        u98Var.P.setVisibility(4);
+                        return;
+                    }
+                }
+                return;
         }
-        return 0;
     }
 }

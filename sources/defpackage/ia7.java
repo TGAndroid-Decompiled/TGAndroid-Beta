@@ -1,170 +1,123 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import java.util.ArrayList;
-public final class ia7 extends cc5 {
-    public final byte S;
-    public final KeyEvent.Callback T;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.TextureView;
+import org.telegram.messenger.ImageReceiver;
+public final class ia7 extends yd2 {
+    public final gn0 je;
+    public final float[] ke;
+    private final Path le;
+    public final Paint me;
+    public final Rect ne;
+    public final RectF oe;
+    public final ja7 pe;
 
-    public ia7(KeyEvent.Callback callback, byte b) {
-        super(true);
-        this.S = b;
-        this.T = callback;
+    public ia7(ja7 ja7Var, Context context, int i, la7 la7Var) {
+        super(context, i, false, null, la7Var);
+        this.pe = ja7Var;
+        this.je = new gn0(ja7Var.d, this, 10, false);
+        this.ke = new float[8];
+        this.le = new Path();
+        Paint paint = new Paint();
+        this.me = paint;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        this.ne = new Rect();
+        this.oe = new RectF();
     }
 
     @Override
-    public final boolean A1(View view) {
-        switch (this.S) {
-            case 0:
-                if (!(view instanceof yd2)) {
-                    return false;
+    public final Paint Z1(float f, int i) {
+        if (i == 1) {
+            this.pe.h.x0 = true;
+            Paint c = this.je.c(f);
+            if (c != null) {
+                return c;
+            }
+        }
+        return this.N.b(f, i);
+    }
+
+    @Override
+    public final boolean k1(Canvas canvas) {
+        v10 v10Var;
+        float[] fArr;
+        ImageReceiver photoImage = getPhotoImage();
+        ja7 ja7Var = this.pe;
+        l58 l58Var = ja7Var.h;
+        if (ja7Var.f && photoImage != null && (((v10Var = ja7Var.e) != null && v10Var.g && v10Var.d && l58Var.z0) || l58Var.w0 || (l58Var.y0 != null && l58Var.O0.j0))) {
+            int i = 0;
+            while (true) {
+                int[] iArr = photoImage.X0;
+                int length = iArr.length;
+                fArr = this.ke;
+                if (i >= length) {
+                    break;
                 }
-                return !((yd2) view).getMessageObject().Q3();
-            case 1:
-                return false;
-            default:
-                if (!(view instanceof yd2)) {
-                    return false;
+                int i2 = i << 1;
+                float f = iArr[i];
+                fArr[i2] = f;
+                fArr[i2 + 1] = f;
+                i++;
+            }
+            RectF rectF = bm.P;
+            rectF.set(photoImage.L0, photoImage.M0, photoImage.w(), photoImage.x());
+            this.le.rewind();
+            this.le.addRoundRect(rectF, fArr, Path.Direction.CW);
+            TextureView textureView = l58Var.y0;
+            if (textureView != null && l58Var.O0.j0) {
+                Bitmap bitmap = textureView.getBitmap();
+                if (bitmap != null) {
+                    canvas.save();
+                    canvas.clipPath(this.le);
+                    canvas.translate(-getX(), -getY());
+                    float max = Math.max(photoImage.N0 / l58Var.A0, photoImage.O0 / l58Var.B0);
+                    canvas.translate(photoImage.r() - ((l58Var.A0 * max) / 2.0f), photoImage.s() - ((l58Var.B0 * max) / 2.0f));
+                    canvas.scale((l58Var.A0 / l58Var.y0.getWidth()) * max, (l58Var.B0 / l58Var.y0.getHeight()) * max);
+                    int width = bitmap.getWidth();
+                    int height = bitmap.getHeight();
+                    Rect rect = this.ne;
+                    rect.set(0, 0, width, height);
+                    RectF rectF2 = this.oe;
+                    rectF2.set(0.0f, 0.0f, l58Var.y0.getWidth(), l58Var.y0.getHeight());
+                    canvas.drawBitmap(bitmap, rect, rectF2, (Paint) null);
+                    canvas.restore();
+                    return true;
                 }
-                return !((yd2) view).getMessageObject().Q3();
+                return super.k1(canvas);
+            }
+            canvas.drawPath(this.le, this.me);
+            return true;
         }
+        return super.k1(canvas);
     }
 
     @Override
-    public final void a0(yj2 yj2Var, ch9 ch9Var) {
-        switch (this.S) {
-            case 1:
-                boolean z = o21.a;
-                try {
-                    super.a0(yj2Var, ch9Var);
-                    return;
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                    bm.f3(new da7(this, (byte) 1));
-                    return;
-                }
-            default:
-                super.a0(yj2Var, ch9Var);
-                return;
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        ja7 ja7Var = this.pe;
+        v10 v10Var = ja7Var.e;
+        if ((v10Var != null && v10Var.g && v10Var.d) || ja7Var.h.w0) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        } else {
+            canvas2 = canvas;
+            canvas2.save();
         }
+        c1(canvas2);
+        canvas2.restore();
     }
 
     @Override
-    public final int j(ch9 ch9Var) {
-        switch (this.S) {
-            case 2:
-                return A0(ch9Var);
-            default:
-                return super.j(ch9Var);
-        }
-    }
-
-    @Override
-    public final int k(ch9 ch9Var) {
-        switch (this.S) {
-            case 2:
-                return B0(ch9Var);
-            default:
-                return super.k(ch9Var);
-        }
-    }
-
-    @Override
-    public final int l(ch9 ch9Var) {
-        switch (this.S) {
-            case 2:
-                return C0(ch9Var);
-            default:
-                return super.l(ch9Var);
-        }
-    }
-
-    @Override
-    public final boolean x0() {
-        switch (this.S) {
-            case 0:
-                return false;
-            case 1:
-            default:
-                return super.x0();
-            case 2:
-                return true;
-        }
-    }
-
-    @Override
-    public final boolean z1(int i) {
-        ta7 d;
-        byte b;
-        byte b2;
-        byte b3;
-        byte b4 = this.S;
-        KeyEvent.Callback callback = this.T;
-        switch (b4) {
-            case 0:
-                j58 j58Var = (j58) callback;
-                ArrayList arrayList = j58Var.u0;
-                int size = (arrayList.size() - 1) - i;
-                wa7 wa7Var = j58Var.v0;
-                if (wa7Var != null && size >= 0 && size < arrayList.size() && (d = wa7Var.d((bb7) arrayList.get(size))) != null && d.a != d.b && (b = d.c) == d.d && b != 0) {
-                    int size2 = wa7Var.e.size();
-                    for (int i2 = 0; i2 < size2; i2++) {
-                        ta7 ta7Var = (ta7) wa7Var.e.get(i2);
-                        if (ta7Var != d) {
-                            byte b5 = ta7Var.c;
-                            byte b6 = d.c;
-                            if (b5 <= b6 && ta7Var.d >= b6) {
-                                return true;
-                            }
-                        }
-                    }
-                }
-                return false;
-            case 1:
-                xb7 xb7Var = (xb7) callback;
-                bb7 bb7Var = (bb7) xb7Var.r.f.get(i);
-                wa7 c = xb7Var.c(bb7Var);
-                if (c != null) {
-                    ArrayList arrayList2 = c.e;
-                    ta7 d2 = c.d(bb7Var);
-                    if (d2.a != d2.b && (b2 = d2.c) == d2.d && b2 != 0) {
-                        int size3 = arrayList2.size();
-                        for (int i3 = 0; i3 < size3; i3++) {
-                            ta7 ta7Var2 = (ta7) arrayList2.get(i3);
-                            if (ta7Var2 != d2) {
-                                byte b7 = ta7Var2.c;
-                                byte b8 = d2.c;
-                                if (b7 <= b8 && ta7Var2.d >= b8) {
-                                    return true;
-                                }
-                            }
-                        }
-                    }
-                }
-                return false;
-            default:
-                cd7 cd7Var = (cd7) callback;
-                bb7 bb7Var2 = (bb7) cd7Var.N.get((A() - 1) - i);
-                wa7 j = cd7Var.j(bb7Var2);
-                if (j != null) {
-                    ArrayList arrayList3 = j.e;
-                    ta7 d3 = j.d(bb7Var2);
-                    if (d3.a != d3.b && (b3 = d3.c) == d3.d && b3 != 0) {
-                        int size4 = arrayList3.size();
-                        for (int i4 = 0; i4 < size4; i4++) {
-                            ta7 ta7Var3 = (ta7) arrayList3.get(i4);
-                            if (ta7Var3 != d3) {
-                                byte b9 = ta7Var3.c;
-                                byte b10 = d3.c;
-                                if (b9 <= b10 && ta7Var3.d >= b10) {
-                                    return true;
-                                }
-                            }
-                        }
-                    }
-                }
-                return false;
-        }
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 }

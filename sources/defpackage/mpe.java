@@ -1,17 +1,26 @@
 package defpackage;
-public final class mpe implements gz7 {
-    public static final mpe a = new Object();
-
-    static {
-        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+public abstract class mpe {
+    public static final void a(d03 d03Var, Throwable th) {
+        Throwable runtimeException;
+        for (yk ykVar : h03.a) {
+            try {
+                ykVar.c(th);
+            } catch (Throwable th2) {
+                if (th == th2) {
+                    runtimeException = th;
+                } else {
+                    runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
+                    yve.a(runtimeException, th);
+                }
+                Thread currentThread = Thread.currentThread();
+                currentThread.getUncaughtExceptionHandler().uncaughtException(currentThread, runtimeException);
+            }
         }
-        throw new ClassCastException();
+        try {
+            yve.a(th, new uh3(d03Var));
+        } catch (Throwable unused) {
+        }
+        Thread currentThread2 = Thread.currentThread();
+        currentThread2.getUncaughtExceptionHandler().uncaughtException(currentThread2, th);
     }
 }

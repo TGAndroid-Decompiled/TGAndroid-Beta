@@ -37,7 +37,7 @@ public final class xf implements DialogInterface.OnDismissListener {
                 }
                 return;
             case 1:
-                ((zmc) obj3).a(Integer.valueOf(((vi) obj).getValue() + (((ti) obj2).getValue() * 60)));
+                ((cnc) obj3).a(Integer.valueOf(((vi) obj).getValue() + (((ti) obj2).getValue() * 60)));
                 return;
             case 2:
                 e eVar2 = (e) obj2;
@@ -81,22 +81,22 @@ public final class xf implements DialogInterface.OnDismissListener {
                 ((ChatActivityEnterView) obj3).M0 = null;
                 return;
             case 6:
-                ko6 ko6Var = (ko6) obj3;
+                mo6 mo6Var = (mo6) obj3;
                 boolean[] zArr2 = (boolean[]) obj;
-                if (ko6Var.d0 == ((de) obj2)) {
-                    ko6Var.d0 = null;
+                if (mo6Var.d0 == ((de) obj2)) {
+                    mo6Var.d0 = null;
                 }
-                if (!zArr2[0] && ko6Var.o()) {
-                    ko6Var.t(false);
+                if (!zArr2[0] && mo6Var.o()) {
+                    mo6Var.t(false);
                     return;
                 }
                 return;
             default:
                 boolean[] zArr3 = (boolean[]) obj2;
-                zmc zmcVar = (zmc) obj;
+                cnc cncVar = (cnc) obj;
                 if (!((boolean[]) obj3)[0] && !zArr3[0]) {
                     zArr3[0] = true;
-                    zmcVar.a("USER_DECLINED");
+                    cncVar.a("USER_DECLINED");
                     return;
                 }
                 return;

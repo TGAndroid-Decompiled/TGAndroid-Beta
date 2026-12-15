@@ -6,8 +6,8 @@ import org.telegram.ui.ActionBar.e;
 public final class uq1 extends m14 {
     public final gw1 M1;
 
-    public uq1(gw1 gw1Var, e eVar, Activity activity, ayb aybVar, ArrayList arrayList) {
-        super(eVar, activity, aybVar, arrayList);
+    public uq1(gw1 gw1Var, e eVar, Activity activity, cyb cybVar, ArrayList arrayList) {
+        super(eVar, activity, cybVar, arrayList);
         this.M1 = gw1Var;
     }
 

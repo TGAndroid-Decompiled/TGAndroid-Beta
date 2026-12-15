@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_communities;
 import org.telegram.ui.ActionBar.e;
 public abstract class rr2 {
-    public static SpannableStringBuilder a(bb7 bb7Var, String str, String str2, boolean z, boolean z2) {
+    public static SpannableStringBuilder a(db7 db7Var, String str, String str2, boolean z, boolean z2) {
         boolean z3;
         boolean z4;
         int i;
@@ -16,7 +16,7 @@ public abstract class rr2 {
         int i4;
         int i5;
         int i6;
-        TLRPC.Message message = bb7Var.k;
+        TLRPC.Message message = db7Var.k;
         TLRPC.TL_messageActionChangeCommunity tL_messageActionChangeCommunity = (TLRPC.TL_messageActionChangeCommunity) message.action;
         if (si3.n(message.peer_id) == si3.n(message.from_id)) {
             z3 = true;
@@ -37,7 +37,7 @@ public abstract class rr2 {
                 } else {
                     i6 = 2131751815;
                 }
-                return bm.V2(ii6.M0(i6, null));
+                return bm.V2(ki6.M0(i6, null));
             }
             if (z2) {
                 i5 = 2131751829;
@@ -46,8 +46,8 @@ public abstract class rr2 {
             } else {
                 i5 = 2131751817;
             }
-            return bm.V2(ii6.a0(null, null, i5, str));
-        } else if (bb7Var.P3()) {
+            return bm.V2(ki6.a0(null, null, i5, str));
+        } else if (db7Var.P3()) {
             if (z4) {
                 if (z2) {
                     i4 = 2131751825;
@@ -56,7 +56,7 @@ public abstract class rr2 {
                 } else {
                     i4 = 2131751813;
                 }
-                return bm.V2(ii6.M0(i4, null));
+                return bm.V2(ki6.M0(i4, null));
             }
             if (z2) {
                 i3 = 2131751826;
@@ -65,7 +65,7 @@ public abstract class rr2 {
             } else {
                 i3 = 2131751814;
             }
-            return bm.V2(ii6.a0(null, null, i3, str));
+            return bm.V2(ki6.a0(null, null, i3, str));
         } else if (z4) {
             if (z2) {
                 i2 = 2131751828;
@@ -74,7 +74,7 @@ public abstract class rr2 {
             } else {
                 i2 = 2131751816;
             }
-            return bm.V2(ii6.a0(null, null, i2, str2));
+            return bm.V2(ki6.a0(null, null, i2, str2));
         } else {
             if (z2) {
                 i = 2131751830;
@@ -83,7 +83,7 @@ public abstract class rr2 {
             } else {
                 i = 2131751818;
             }
-            return bm.V2(ii6.a0(null, null, i, str2, str));
+            return bm.V2(ki6.a0(null, null, i, str2, str));
         }
     }
 
@@ -95,7 +95,7 @@ public abstract class rr2 {
         ArrayList<TL_communities.CommunityPeer> arrayList;
         TLRPC.Dialog dialog = null;
         if (j > 0) {
-            TLRPC.User X1 = mj7.s1(i).X1(Long.valueOf(j));
+            TLRPC.User X1 = oj7.s1(i).X1(Long.valueOf(j));
             if (X1 == null) {
                 return 0;
             }
@@ -103,14 +103,14 @@ public abstract class rr2 {
             user = X1;
             M0 = null;
         } else {
-            M0 = mj7.s1(i).M0(Long.valueOf(-j));
+            M0 = oj7.s1(i).M0(Long.valueOf(-j));
             if (M0 == null) {
                 return 0;
             }
             j2 = M0.linked_community_id;
             user = null;
         }
-        if (j2 != 0 && (N0 = mj7.s1(i).N0(j2)) != null && (arrayList = N0.linked_peers) != null) {
+        if (j2 != 0 && (N0 = oj7.s1(i).N0(j2)) != null && (arrayList = N0.linked_peers) != null) {
             int size = arrayList.size();
             int i2 = 0;
             while (i2 < size) {
@@ -119,7 +119,7 @@ public abstract class rr2 {
                 TL_communities.CommunityPeer communityPeer2 = communityPeer;
                 if (si3.n(communityPeer2.peer) == j) {
                     if (user != null) {
-                        dialog = mj7.s1(i).S0(user.id);
+                        dialog = oj7.s1(i).S0(user.id);
                     }
                     return c(M0, dialog, user, communityPeer2);
                 }
@@ -136,7 +136,7 @@ public abstract class rr2 {
         } else if (chat != null) {
             if (!bf2.j0(chat)) {
                 if (!bf2.t0(chat) && !communityPeer.can_view_history) {
-                    if (l4e.a(communityPeer.flags, 1) && !communityPeer.visible) {
+                    if (n4e.a(communityPeer.flags, 1) && !communityPeer.visible) {
                         return 4;
                     }
                     return 3;
@@ -157,7 +157,7 @@ public abstract class rr2 {
         if (deVarArr[0] != null) {
             return;
         }
-        mj7 s1 = mj7.s1(i);
+        oj7 s1 = oj7.s1(i);
         f fVar = new f(deVarArr, eVar, i, chat, (byte) 5);
         TLRPC.TL_channels_getAdminedPublicChannels tL_channels_getAdminedPublicChannels = new TLRPC.TL_channels_getAdminedPublicChannels();
         tL_channels_getAdminedPublicChannels.for_community_peer = true;
@@ -182,16 +182,16 @@ public abstract class rr2 {
             i3 = 36;
         }
         if (i == 0) {
-            M0 = ii6.M0(2131751902, null);
+            M0 = ki6.M0(2131751902, null);
         } else if (i == 1) {
             if (z) {
                 i4 = 2131751901;
             } else {
                 i4 = 2131751900;
             }
-            M0 = ii6.M0(i4, null);
+            M0 = ki6.M0(i4, null);
         } else {
-            M0 = ii6.M0(2131751899, null);
+            M0 = ki6.M0(2131751899, null);
         }
         m41Var.G(i2, i3, M0).j();
     }

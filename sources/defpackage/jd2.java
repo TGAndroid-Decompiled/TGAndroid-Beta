@@ -20,15 +20,15 @@ public final class jd2 implements ym {
                 ((yd2) obj).s2();
                 return;
             case 1:
-                Iterator it = ((kf5) obj).i.iterator();
+                Iterator it = ((mf5) obj).i.iterator();
                 while (it.hasNext()) {
                     ((View) it.next()).invalidate();
                 }
                 return;
             default:
-                v9a v9aVar = (v9a) obj;
-                if (!bp5.b && v9aVar.getParent() != null) {
-                    ((View) v9aVar.getParent()).invalidate();
+                x9a x9aVar = (x9a) obj;
+                if (!dp5.b && x9aVar.getParent() != null) {
+                    ((View) x9aVar.getParent()).invalidate();
                     return;
                 }
                 return;

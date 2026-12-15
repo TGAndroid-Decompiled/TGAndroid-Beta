@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.telegram.tgnet.TLRPC;
 public final class v44 extends pa4 {
-    public final iwa X;
+    public final kwa X;
     public final p54 Y;
 
     public v44(p54 p54Var) {
@@ -15,12 +15,12 @@ public final class v44 extends pa4 {
     }
 
     @Override
-    public final iwa B1(int i) {
+    public final kwa B1(int i) {
         ArrayList<TLRPC.DocumentAttribute> arrayList;
         TLRPC.Document document;
         p54 p54Var = this.Y;
         u44 u44Var = p54Var.k0;
-        jg9 adapter = p54Var.i0.getAdapter();
+        lg9 adapter = p54Var.i0.getAdapter();
         u44 u44Var2 = p54Var.o0;
         TLRPC.Document document2 = null;
         r4 = null;
@@ -78,34 +78,34 @@ public final class v44 extends pa4 {
         }
     }
 
-    public final iwa D1(TLRPC.Document document, List list) {
+    public final kwa D1(TLRPC.Document document, List list) {
         TLRPC.PhotoSize x;
         int i;
         int i2;
-        iwa iwaVar = this.X;
-        iwaVar.b = 100.0f;
-        iwaVar.a = 100.0f;
+        kwa kwaVar = this.X;
+        kwaVar.b = 100.0f;
+        kwaVar.a = 100.0f;
         if (document != null && (x = xf4.x(document.thumbs, 90, false, null, false)) != null && (i = x.w) != 0 && (i2 = x.h) != 0) {
-            iwaVar.a = i;
-            iwaVar.b = i2;
+            kwaVar.a = i;
+            kwaVar.b = i2;
         }
         if (list != null) {
             for (int i3 = 0; i3 < list.size(); i3++) {
                 TLRPC.DocumentAttribute documentAttribute = (TLRPC.DocumentAttribute) list.get(i3);
                 if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                    iwaVar.a = documentAttribute.w;
-                    iwaVar.b = documentAttribute.h;
+                    kwaVar.a = documentAttribute.w;
+                    kwaVar.b = documentAttribute.h;
                     break;
                 }
             }
         }
-        return iwaVar;
+        return kwaVar;
     }
 
     @Override
     public final int z() {
         p54 p54Var = this.Y;
-        jg9 adapter = p54Var.i0.getAdapter();
+        lg9 adapter = p54Var.i0.getAdapter();
         u44 u44Var = p54Var.k0;
         if (adapter == u44Var && u44Var.y.isEmpty()) {
             return 0;

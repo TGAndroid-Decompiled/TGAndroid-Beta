@@ -1,20 +1,25 @@
 package defpackage;
-public final class xxc {
-    public String a;
-    public boolean b;
-    public boolean c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public float l;
-    public boolean m;
-    public float n;
-    public float o;
-    public int p;
-    public boolean q;
+
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class xxc extends CharacterStyle implements UpdateAppearance {
+    public final byte a;
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(ayc.P3);
+                textPaint.setAlpha((int) (alpha * 1.0f));
+                return;
+            default:
+                int alpha2 = textPaint.getAlpha();
+                textPaint.setColor(myc.b2);
+                textPaint.setAlpha(alpha2 / 2);
+                textPaint.clearShadowLayer();
+                return;
+        }
+    }
 }

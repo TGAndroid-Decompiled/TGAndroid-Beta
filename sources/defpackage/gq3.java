@@ -26,7 +26,7 @@ public final class gq3 implements Runnable {
         switch (b) {
             case 0:
                 ExecutorService executorService = DictationLid.a;
-                SharedPreferences e1 = mj7.e1();
+                SharedPreferences e1 = oj7.e1();
                 boolean z = true;
                 long[] jArr = {0};
                 try {

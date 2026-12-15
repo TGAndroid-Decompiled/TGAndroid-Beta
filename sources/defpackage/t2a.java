@@ -1,4 +1,3 @@
 package defpackage;
-public interface t2a extends y96 {
-    op g();
+public interface t2a {
 }

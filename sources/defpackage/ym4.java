@@ -15,13 +15,13 @@ public final class ym4 {
 
     public ym4(String str, String str2, String str3, String str4, String str5, String str6, String str7, String str8) {
         boolean z;
-        int i = hnb.a;
+        int i = jnb.a;
         if (str != null && !str.trim().isEmpty()) {
             z = false;
         } else {
             z = true;
         }
-        l7f.j("ApplicationId must be set.", !z);
+        n7f.j("ApplicationId must be set.", !z);
         this.b = str;
         this.a = str2;
         this.c = str3;
@@ -33,12 +33,12 @@ public final class ym4 {
     }
 
     public static ym4 a(Context context) {
-        fza fzaVar = new fza(context);
-        String e = fzaVar.e("google_app_id");
+        hza hzaVar = new hza(context);
+        String e = hzaVar.e("google_app_id");
         if (TextUtils.isEmpty(e)) {
             return null;
         }
-        return new ym4(e, fzaVar.e("google_api_key"), fzaVar.e("firebase_database_url"), fzaVar.e("ga_trackingId"), fzaVar.e("gcm_defaultSenderId"), fzaVar.e("google_storage_bucket"), fzaVar.e("recaptcha_site_key"), fzaVar.e("project_id"));
+        return new ym4(e, hzaVar.e("google_api_key"), hzaVar.e("firebase_database_url"), hzaVar.e("ga_trackingId"), hzaVar.e("gcm_defaultSenderId"), hzaVar.e("google_storage_bucket"), hzaVar.e("recaptcha_site_key"), hzaVar.e("project_id"));
     }
 
     public final boolean equals(Object obj) {

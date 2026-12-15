@@ -1,50 +1,55 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
 import java.util.ArrayList;
 public final class ce7 implements Runnable {
     public final byte a;
-    public final mj7 b;
-    public final m74 c;
-    public final ConcurrentHashMap d;
-    public final ConcurrentHashMap e;
+    public final oj7 b;
+    public final ArrayList c;
 
-    public ce7(mj7 mj7Var, m74 m74Var, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, byte b) {
+    public ce7(oj7 oj7Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = mj7Var;
-        this.c = m74Var;
-        this.d = concurrentHashMap;
-        this.e = concurrentHashMap2;
+        this.b = oj7Var;
+        this.c = arrayList;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ConcurrentHashMap concurrentHashMap = this.e;
-        ConcurrentHashMap concurrentHashMap2 = this.d;
-        m74 m74Var = this.c;
-        mj7 mj7Var = this.b;
+        ArrayList arrayList = this.c;
+        oj7 oj7Var = this.b;
         switch (b) {
             case 0:
-                m74Var.b(mj7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
-                bm.f3(new mf7(mj7Var, m74Var, (byte) 0));
+                bm.f3(new ce7(oj7Var, arrayList, (byte) 2));
                 return;
             case 1:
-                m74Var.b(mj7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
-                bm.f3(new mf7(mj7Var, m74Var, (byte) 2));
+                bm.f3(new ce7(oj7Var, arrayList, (byte) 4));
                 return;
-            default:
-                mj7 mj7Var2 = this.b;
-                am7 messagesStorage = mj7Var2.getMessagesStorage();
-                m74 m74Var2 = this.c;
-                ArrayList arrayList = m74Var2.a;
-                ce7 ce7Var = new ce7(mj7Var2, m74Var2, this.d, this.e, (byte) 1);
-                messagesStorage.getClass();
-                if (!arrayList.isEmpty()) {
-                    messagesStorage.J(new jy6(messagesStorage, arrayList, ce7Var, (byte) 3));
-                    return;
+            case 2:
+                oj7Var.getNotificationsController().K(arrayList, true, false, null);
+                return;
+            case 3:
+                int size = arrayList.size();
+                for (int i = 0; i < size; i++) {
+                    oj7Var.getNotificationCenter().k(82, arrayList.get(i));
                 }
                 return;
+            case 4:
+                oj7Var.getNotificationsController().K(arrayList, true, false, null);
+                return;
+            case 5:
+                break;
+            case 6:
+                oj7Var.getNotificationsController().K(arrayList, true, false, null);
+                return;
+            case 7:
+                bm.f3(new ce7(oj7Var, arrayList, (byte) 8));
+                return;
+            default:
+                oj7Var.getNotificationsController().K(arrayList, true, false, null);
+                return;
+        }
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            oj7Var.o4(oj7Var.j1(-((Long) arrayList.get(i2)).longValue()), 0L);
         }
     }
 }

@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class nl4 extends due {
+public final class nl4 extends fue {
     public final sl4 a;
 
     public nl4(sl4 sl4Var) {

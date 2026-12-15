@@ -1,133 +1,118 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.PhotoViewer;
-public final class am8 extends View {
-    public final Paint a;
-    public final TextPaint b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public final String h;
-    public final String n;
-    public int r;
-    public final PhotoViewer s;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public interface am8 {
+    void A(int i);
 
-    public am8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.s = photoViewer;
-        this.a = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        textPaint.setTextSize(bm.M(14.0f));
-        textPaint.setColor(-3289651);
-        this.h = ii6.M0(2131754732, "AccDescrVideoCompressLow");
-        this.n = ii6.M0(2131754733, "AccDescrVideoCompressHigh");
-        setImportantForAccessibility(1);
-        setFocusable(true);
-        setAccessibilityDelegate(new df6(this, (byte) 1));
-    }
+    CharSequence B(int i);
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        float f;
-        if (this.s.g8 != 1) {
-            this.f = (((getMeasuredWidth() - (this.c * this.s.g8)) - (((this.s.g8 << 1) - 2) * this.d)) - (this.e << 1)) / (this.s.g8 - 1);
-        } else {
-            this.f = ((getMeasuredWidth() - (this.c * this.s.g8)) - (this.d << 1)) - (this.e << 1);
-        }
-        int M = bm.M(6.0f) + (getMeasuredHeight() / 2);
-        for (int i2 = 0; i2 < this.s.g8; i2++) {
-            int i3 = this.e;
-            int i4 = this.f + (this.d << 1);
-            int i5 = this.c;
-            int i6 = (i5 / 2) + ((i4 + i5) * i2) + i3;
-            int i7 = this.s.f8;
-            Paint paint = this.a;
-            if (i2 <= i7) {
-                paint.setColor(-11292945);
-            } else {
-                paint.setColor(1728053247);
-            }
-            float f2 = i6;
-            float f3 = M;
-            if (i2 == this.s.f8) {
-                i = bm.M(6.0f);
-            } else {
-                i = this.c / 2;
-            }
-            canvas.drawCircle(f2, f3, i, this.a);
-            if (i2 != 0) {
-                int i8 = ((i6 - (this.c / 2)) - this.d) - this.f;
-                float f4 = 0.0f;
-                if (i2 == this.s.f8 + 1) {
-                    f = bm.O(2.0f);
-                } else {
-                    f = 0.0f;
-                }
-                if (i2 == this.s.f8) {
-                    f4 = bm.O(2.0f);
-                }
-                canvas.drawRect(f + i8, M - bm.M(1.0f), (i8 + this.f) - f4, bm.M(2.0f) + M, this.a);
-            }
-        }
-        canvas.drawText(this.h, this.e, M - bm.M(16.0f), this.b);
-        canvas.drawText(this.n, (getMeasuredWidth() - this.e) - this.b.measureText(this.n), M - bm.M(16.0f), this.b);
-    }
+    void C();
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.c = bm.M(8.0f);
-        this.d = bm.M(2.0f);
-        this.e = bm.M(18.0f);
-    }
+    int D(int i, bpc bpcVar);
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float x = motionEvent.getX();
-        if (motionEvent.getAction() == 0) {
-            this.r = this.s.f8;
-            getParent().requestDisallowInterceptTouchEvent(true);
-        }
-        int i = 0;
-        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
-            while (true) {
-                if (i >= this.s.g8) {
-                    break;
-                }
-                int i2 = this.e;
-                int i3 = this.f;
-                int i4 = this.d;
-                int i5 = this.c;
-                int i6 = i5 / 2;
-                int i7 = (((i4 << 1) + i3 + i5) * i) + i2 + i6;
-                int i8 = (i3 / 2) + i6 + i4;
-                if (x > i7 - i8 && x < i7 + i8) {
-                    if (this.s.f8 != i) {
-                        this.s.f8 = i;
-                        this.s.O();
-                        invalidate();
-                        return true;
-                    }
-                } else {
-                    i++;
-                }
-            }
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (this.s.f8 != this.r) {
-                this.s.x1(1);
-            }
-            this.s.K6 = false;
-            return true;
-        }
-        return true;
-    }
+    void E(boolean z);
+
+    void F();
+
+    int G();
+
+    boolean H();
+
+    void I();
+
+    boolean J();
+
+    boolean K();
+
+    void L(int i, bpc bpcVar, boolean z, int i2, int i3, boolean z2);
+
+    bm8 M(db7 db7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2);
+
+    boolean N();
+
+    boolean O();
+
+    boolean P();
+
+    boolean Q();
+
+    int R(Object obj);
+
+    int S(int i);
+
+    boolean T();
+
+    boolean U();
+
+    db7 V();
+
+    void W();
+
+    void X(int i);
+
+    void Y(gw1 gw1Var);
+
+    void Z(int i);
+
+    long a();
+
+    boolean a0();
+
+    boolean b();
+
+    void b0(int i);
+
+    void c(bpc bpcVar);
+
+    String c0();
+
+    ArrayList d();
+
+    CharSequence d0(int i);
+
+    void e();
+
+    void f(CharSequence charSequence);
+
+    void g(String str, String str2, boolean z);
+
+    boolean h();
+
+    boolean i();
+
+    void j();
+
+    yt5 k(int i);
+
+    boolean l();
+
+    void m();
+
+    void n();
+
+    boolean o();
+
+    boolean p();
+
+    boolean q();
+
+    void r();
+
+    boolean s();
+
+    boolean t();
+
+    HashMap u();
+
+    boolean v();
+
+    boolean w(int i);
+
+    int x();
+
+    boolean y();
+
+    boolean z();
 }

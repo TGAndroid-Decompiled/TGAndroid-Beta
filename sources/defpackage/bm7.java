@@ -1,17 +1,35 @@
 package defpackage;
-public enum bm7 implements r59 {
-    UNKNOWN_EVENT(0),
-    MESSAGE_DELIVERED(1),
-    MESSAGE_OPEN(2);
-    
-    public final byte a;
 
-    bm7(int i) {
-        this.a = i;
+import j$.util.Objects;
+public final class bm7 {
+    public long a;
+    public long b;
+
+    public static bm7 a(long j, long j2) {
+        ?? obj = new Object();
+        obj.a = j;
+        obj.b = j2;
+        return obj;
     }
 
-    @Override
-    public final int a() {
-        return this.a;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && bm7.class == obj.getClass()) {
+            bm7 bm7Var = (bm7) obj;
+            if (this.a == bm7Var.a && this.b == bm7Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b));
+    }
+
+    public final String toString() {
+        return "TopicKey{dialogId=" + this.a + ", topicId=" + this.b + '}';
     }
 }

@@ -1,91 +1,140 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-public final class hha implements Iterator, qz2 {
-    public byte a;
-    public Object b;
-    public qz2 c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+public final class hha extends ccb {
+    public boolean a = false;
+    public long b = 0;
+    public boolean c = false;
+    public float d;
+    public final Paint e;
 
-    public final RuntimeException a() {
-        byte b = this.a;
-        if (b != 4) {
-            if (b != 5) {
-                return new IllegalStateException("Unexpected state of the iterator: " + ((int) this.a));
-            }
-            return new IllegalStateException("Iterator has failed.");
+    public hha(boolean z) {
+        if (z) {
+            Paint paint = new Paint(1);
+            this.e = paint;
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeWidth(bm.M(2.0f));
         }
-        return new NoSuchElementException();
-    }
-
-    public final void c(Object obj, an9 an9Var) {
-        this.b = obj;
-        this.a = (byte) 3;
-        this.c = an9Var;
     }
 
     @Override
-    public final d03 getContext() {
-        return v54.a;
+    public final void b(int i) {
+        Paint paint = this.e;
+        if (paint != null) {
+            paint.setColor(i);
+        }
     }
 
     @Override
-    public final boolean hasNext() {
-        byte b;
-        while (true) {
-            b = this.a;
-            if (b != 0) {
-                break;
-            }
-            this.a = (byte) 5;
-            qz2 qz2Var = this.c;
-            qz2Var.getClass();
-            this.c = null;
-            qz2Var.resumeWith(ojc.a);
-        }
-        if (b != 1) {
-            if (b == 2 || b == 3) {
-                return true;
-            }
-            if (b == 4) {
-                return false;
-            }
-            throw a();
-        }
-        throw null;
+    public final void c(boolean z) {
+        this.a = z;
     }
 
     @Override
-    public final Object next() {
-        byte b = this.a;
-        if (b != 0 && b != 1) {
-            if (b != 2) {
-                if (b == 3) {
-                    this.a = (byte) 0;
-                    Object obj = this.b;
-                    this.b = null;
-                    return obj;
+    public final void d() {
+        this.b = System.currentTimeMillis();
+        this.c = true;
+        invalidateSelf();
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        Paint paint = this.e;
+        if (paint == null) {
+            paint = gyb.b2;
+        }
+        Paint paint2 = paint;
+        int i = 0;
+        while (i < 3) {
+            if (i == 0) {
+                paint2.setAlpha((int) (this.d * 255.0f));
+            } else if (i == 2) {
+                paint2.setAlpha((int) ((1.0f - this.d) * 255.0f));
+            } else {
+                paint2.setAlpha(255);
+            }
+            float M = (bm.M(5.0f) * i) + (bm.M(5.0f) * this.d);
+            if (this.a) {
+                f = 3.0f;
+            } else {
+                f = 4.0f;
+            }
+            float M2 = bm.M(f);
+            float M3 = M + bm.M(4.0f);
+            float f4 = 8.0f;
+            if (this.a) {
+                f2 = 7.0f;
+            } else {
+                f2 = 8.0f;
+            }
+            float M4 = bm.M(f2);
+            Canvas canvas2 = canvas;
+            canvas2.drawLine(M, M2, M3, M4, paint2);
+            if (this.a) {
+                f3 = 11.0f;
+            } else {
+                f3 = 12.0f;
+            }
+            float M5 = bm.M(f3);
+            float M6 = M + bm.M(4.0f);
+            if (this.a) {
+                f4 = 7.0f;
+            }
+            canvas2.drawLine(M, M5, M6, bm.M(f4), paint2);
+            i++;
+            canvas = canvas2;
+        }
+        if (this.c) {
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.b;
+            this.b = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
+            }
+            this.d = (((float) j) / 500.0f) + this.d;
+            while (true) {
+                float f5 = this.d;
+                if (f5 > 1.0f) {
+                    this.d = f5 - 1.0f;
+                } else {
+                    a();
+                    return;
                 }
-                throw a();
             }
-            this.a = (byte) 1;
-            throw null;
-        } else if (hasNext()) {
-            return next();
-        } else {
-            h95.p();
-            return null;
         }
     }
 
     @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public final void e() {
+        this.c = false;
     }
 
     @Override
-    public final void resumeWith(Object obj) {
-        c9f.b(obj);
-        this.a = (byte) 4;
+    public final int getIntrinsicHeight() {
+        return bm.M(14.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return bm.M(18.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

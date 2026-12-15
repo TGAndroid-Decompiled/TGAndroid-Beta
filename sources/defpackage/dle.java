@@ -1,17 +1,48 @@
 package defpackage;
-public final class dle implements gz7 {
-    public static final dle a = new Object();
+public final class dle extends pje {
+    public static final dle w = new dle(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    static {
-        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
+    public dle(int i, Object[] objArr) {
+        super((byte) 5);
+        this.r = objArr;
+        this.s = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        shf.a(i, this.s);
+        Object obj = this.r[i];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int q() {
+        return this.s;
+    }
+
+    @Override
+    public final int s() {
+        return 0;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] x() {
+        return this.r;
     }
 }

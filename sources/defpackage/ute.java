@@ -1,55 +1,17 @@
 package defpackage;
+public final class ute implements iz7 {
+    public static final ute a = new Object();
 
-import java.util.Arrays;
-public final class ute extends kve {
-    public final boolean a;
-
-    public ute(boolean z) {
-        this.a = z;
+    static {
+        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)));
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        int i;
-        kve kveVar = (kve) obj;
-        int zza = kveVar.zza();
-        int c = kve.c((byte) -32);
-        if (c != zza) {
-            return c - kveVar.zza();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        ute uteVar = (ute) kveVar;
-        int i2 = 21;
-        if (true != this.a) {
-            i = 20;
-        } else {
-            i = 21;
-        }
-        if (true != uteVar.a) {
-            i2 = 20;
-        }
-        return i - i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && ute.class == obj.getClass() && this.a == ((ute) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(kve.c((byte) -32)), Boolean.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Boolean.toString(this.a);
-    }
-
-    @Override
-    public final int zza() {
-        return kve.c((byte) -32);
+        throw new ClassCastException();
     }
 }

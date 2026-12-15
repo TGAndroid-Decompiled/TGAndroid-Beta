@@ -1,40 +1,53 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import org.telegram.messenger.ImageReceiver;
+import android.text.TextUtils;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class eq8 extends up8 {
-    public final TLRPC.Document b;
-    public final Object c;
+import org.telegram.ui.Components.RadialProgress2;
+public final class eq8 extends wp8 {
+    public final db7 b;
+    public final RadialProgress2 c;
 
-    public eq8(Object obj, TLRPC.Document document) {
-        boolean z;
-        String str;
-        this.b = document;
-        this.c = obj;
-        bb7.J2(document);
-        ImageReceiver imageReceiver = this.a;
-        if (!bb7.v4(document) && !bb7.P4(document)) {
-            z = false;
+    public eq8(db7 db7Var) {
+        this.b = db7Var;
+        RadialProgress2 radialProgress2 = new RadialProgress2(null, null);
+        this.c = radialProgress2;
+        TLRPC.Document F0 = db7Var.F0();
+        if (db7.Y2(F0)) {
+            TLRPC.PhotoSize x = xf4.x(F0.thumbs, bm.M(22.0f), true, null, false);
+            radialProgress2.i(xf4.x(F0.thumbs, bm.M(44.0f), true, x, true), x, F0, db7Var);
         } else {
-            z = true;
+            String t0 = db7.t0(F0, true);
+            if (!TextUtils.isEmpty(t0)) {
+                radialProgress2.g(t0);
+            } else {
+                radialProgress2.h(null, null, null);
+            }
         }
-        bb7.M2(document, true);
-        lqb f = ls3.f(document, eyb.Wc, 1.0f, null);
-        tt5 b = tt5.b(document);
-        long j = document.size;
-        if (z) {
-            str = "webp";
-        } else {
-            str = null;
-        }
-        imageReceiver.c0(b, "38_38", f, j, str, obj, 0);
+        radialProgress2.f(gyb.Te, gyb.Ue, gyb.fd, gyb.gd);
+    }
+
+    @Override
+    public final void a(View view) {
+        super.a(view);
+        RadialProgress2 radialProgress2 = this.c;
+        radialProgress2.l(view);
+        radialProgress2.d();
+        radialProgress2.setIcon(0, false, false);
+    }
+
+    @Override
+    public final void b() {
+        super.b();
+        this.c.e();
     }
 
     @Override
     public final void c(Canvas canvas, int i, int i2) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(0.0f, 0.0f, i, i2);
-        imageReceiver.h(canvas, null);
+        RadialProgress2 radialProgress2 = this.c;
+        radialProgress2.setCircleRadius(i / 2);
+        radialProgress2.o(0, 0, i, i2);
+        radialProgress2.draw(canvas);
     }
 }

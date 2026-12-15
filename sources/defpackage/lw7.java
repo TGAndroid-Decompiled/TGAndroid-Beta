@@ -2,13 +2,12 @@ package defpackage;
 
 import android.app.Notification;
 import android.app.Person;
-import android.os.Parcelable;
 public abstract class lw7 {
-    public static Parcelable a(Person person) {
-        return person;
+    public static Notification.MessagingStyle a(Person person) {
+        return new Notification.MessagingStyle(person);
     }
 
-    public static Notification.MessagingStyle.Message b(CharSequence charSequence, long j, Person person) {
-        return new Notification.MessagingStyle.Message(charSequence, j, person);
+    public static Notification.MessagingStyle b(Notification.MessagingStyle messagingStyle, boolean z) {
+        return messagingStyle.setGroupConversation(z);
     }
 }

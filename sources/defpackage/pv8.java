@@ -1,28 +1,25 @@
 package defpackage;
-public final class pv8 implements Runnable {
-    public final byte a;
-    public final uv8 b;
+public final class pv8 {
+    public static final pv8 a;
+    public static final pv8 b;
+    public static final pv8 c;
+    public static final pv8[] d;
 
-    public pv8(uv8 uv8Var, byte b) {
-        this.a = b;
-        this.b = uv8Var;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        ?? r1 = new Enum("VERY_LOW", 1);
+        b = r1;
+        ?? r3 = new Enum("HIGHEST", 2);
+        c = r3;
+        d = new pv8[]{r0, r1, r3};
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        uv8 uv8Var = this.b;
-        switch (b) {
-            case 0:
-                om2 om2Var = uv8Var.h;
-                if (om2Var != null) {
-                    om2Var.close();
-                    return;
-                }
-                return;
-            default:
-                uv8Var.a();
-                return;
-        }
+    public static pv8 valueOf(String str) {
+        return (pv8) Enum.valueOf(pv8.class, str);
+    }
+
+    public static pv8[] values() {
+        return (pv8[]) d.clone();
     }
 }

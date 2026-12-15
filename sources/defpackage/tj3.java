@@ -8,7 +8,7 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.messenger.a;
 import org.telegram.ui.Components.UndoView;
-public final class tj3 implements tf9, uf9, pk4, vd, i45, wz7, j45, boa, hf9 {
+public final class tj3 implements vf9, wf9, pk4, vd, k45, yz7, l45, doa, jf9 {
     public final byte a;
     public final om3 b;
 
@@ -49,7 +49,7 @@ public final class tj3 implements tf9, uf9, pk4, vd, i45, wz7, j45, boa, hf9 {
 
     @Override
     public final int h() {
-        return this.b.getThemedColor(eyb.X5);
+        return this.b.getThemedColor(gyb.X5);
     }
 
     public final void i(boolean z, ArrayList arrayList, ArrayList arrayList2, boolean z2) {
@@ -113,14 +113,14 @@ public final class tj3 implements tf9, uf9, pk4, vd, i45, wz7, j45, boa, hf9 {
     }
 
     @Override
-    public final pdd r1(View view, pdd pddVar) {
+    public final rdd r1(View view, rdd rddVar) {
         UndoView[] undoViewArr;
         om3 om3Var = this.b;
-        om3Var.w.j(pddVar);
-        vw5 I0 = bm.I0(pddVar, false);
+        om3Var.w.j(rddVar);
+        xw5 I0 = bm.I0(rddVar, false);
         om3Var.l4 = I0.b;
         om3Var.m4 = I0.d;
-        int i = pddVar.a.f(8).d;
+        int i = rddVar.a.f(8).d;
         if (om3Var.n4 != i) {
             om3Var.n4 = i;
             om3Var.fragmentView.requestLayout();
@@ -139,9 +139,9 @@ public final class tj3 implements tf9, uf9, pk4, vd, i45, wz7, j45, boa, hf9 {
         }
         gl3 gl3Var = om3Var.H3;
         if (gl3Var != null) {
-            trc.b(gl3Var, pddVar);
+            vrc.b(gl3Var, rddVar);
         }
-        return pdd.b;
+        return rdd.b;
     }
 
     @Override

@@ -11,19 +11,19 @@ import android.os.Trace;
 import android.view.Surface;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
-public final class py implements ct6 {
+public final class py implements et6 {
     public final MediaCodec a;
     public final sy b;
-    public final et6 c;
-    public final ap6 d;
+    public final gt6 c;
+    public final cp6 d;
     public boolean e;
     public byte f = 0;
 
-    public py(MediaCodec mediaCodec, HandlerThread handlerThread, et6 et6Var, ap6 ap6Var) {
+    public py(MediaCodec mediaCodec, HandlerThread handlerThread, gt6 gt6Var, cp6 cp6Var) {
         this.a = mediaCodec;
         this.b = new sy(handlerThread);
-        this.c = et6Var;
-        this.d = ap6Var;
+        this.c = gt6Var;
+        this.d = cp6Var;
     }
 
     public static String a(int i, String str) {
@@ -42,7 +42,7 @@ public final class py implements ct6 {
 
     public final void b(MediaFormat mediaFormat, Surface surface, MediaCrypto mediaCrypto, int i) {
         boolean z;
-        ap6 ap6Var;
+        cp6 cp6Var;
         sy syVar = this.b;
         HandlerThread handlerThread = syVar.b;
         if (syVar.c == null) {
@@ -50,7 +50,7 @@ public final class py implements ct6 {
         } else {
             z = false;
         }
-        m7f.p(z);
+        o7f.p(z);
         handlerThread.start();
         Handler handler = new Handler(handlerThread.getLooper());
         MediaCodec mediaCodec = this.a;
@@ -63,8 +63,8 @@ public final class py implements ct6 {
         Trace.beginSection("startCodec");
         mediaCodec.start();
         Trace.endSection();
-        if (Build.VERSION.SDK_INT >= 35 && (ap6Var = this.d) != null) {
-            ap6Var.a(mediaCodec);
+        if (Build.VERSION.SDK_INT >= 35 && (cp6Var = this.d) != null) {
+            cp6Var.a(mediaCodec);
         }
         this.f = (byte) 1;
     }
@@ -82,7 +82,7 @@ public final class py implements ct6 {
         synchronized (syVar.a) {
             syVar.l++;
             Handler handler = syVar.c;
-            String str = pmc.a;
+            String str = smc.a;
             handler.post(new c1(syVar, (byte) 27));
         }
         this.a.start();
@@ -217,12 +217,12 @@ public final class py implements ct6 {
     }
 
     @Override
-    public final void q(s1c s1cVar) {
+    public final void q(u1c u1cVar) {
         sy syVar = this.b;
         synchronized (syVar.a) {
             syVar.b();
             this.c.W0();
-            s1cVar.run();
+            u1cVar.run();
         }
     }
 
@@ -252,8 +252,8 @@ public final class py implements ct6 {
     }
 
     @Override
-    public final void u(tt6 tt6Var, Handler handler) {
-        this.a.setOnFrameRenderedListener(new my(this, tt6Var, (byte) 0), handler);
+    public final void u(vt6 vt6Var, Handler handler) {
+        this.a.setOnFrameRenderedListener(new my(this, vt6Var, (byte) 0), handler);
     }
 
     @Override

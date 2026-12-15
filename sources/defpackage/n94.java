@@ -1,8 +1,8 @@
 package defpackage;
 
 import android.media.MediaFormat;
-public final class n94 implements dpc, gp8 {
-    public dpc a;
+public final class n94 implements fpc, ip8 {
+    public fpc a;
     public n94 b;
 
     public final void a() {
@@ -14,9 +14,9 @@ public final class n94 implements dpc, gp8 {
 
     @Override
     public final void b(long j, long j2, is4 is4Var, MediaFormat mediaFormat) {
-        dpc dpcVar = this.a;
-        if (dpcVar != null) {
-            dpcVar.b(j, j2, is4Var, mediaFormat);
+        fpc fpcVar = this.a;
+        if (fpcVar != null) {
+            fpcVar.b(j, j2, is4Var, mediaFormat);
         }
     }
 
@@ -34,12 +34,12 @@ public final class n94 implements dpc, gp8 {
                 if (i != 10000 || obj == null) {
                     return;
                 }
-                pfc.e();
+                rfc.e();
                 return;
             }
             this.b = (n94) obj;
             return;
         }
-        this.a = (dpc) obj;
+        this.a = (fpc) obj;
     }
 }

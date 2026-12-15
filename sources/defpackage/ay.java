@@ -13,7 +13,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.j;
 import org.telegram.ui.o;
-public final class ay extends dg9 {
+public final class ay extends fg9 {
     public TLRPC.WebPage F;
     public TL_iv.pageBlockChannel G;
     public boolean H;
@@ -140,8 +140,8 @@ public final class ay extends dg9 {
     }
 
     @Override
-    public final boolean D(fh9 fh9Var) {
-        int i = fh9Var.f;
+    public final boolean D(hh9 hh9Var) {
+        int i = hh9Var.f;
         if (i != 23 && i != 24) {
             return false;
         }
@@ -212,8 +212,8 @@ public final class ay extends dg9 {
         }
     }
 
-    public final void H(int r28, defpackage.fh9 r29, org.telegram.tgnet.tl.TL_iv.PageBlock r30, int r31, int r32, boolean r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ay.H(int, fh9, org.telegram.tgnet.tl.TL_iv$PageBlock, int, int, boolean):void");
+    public final void H(int r28, defpackage.hh9 r29, org.telegram.tgnet.tl.TL_iv.PageBlock r30, int r31, int r32, boolean r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ay.H(int, hh9, org.telegram.tgnet.tl.TL_iv$PageBlock, int, int, boolean):void");
     }
 
     public final boolean J(qx qxVar) {
@@ -553,7 +553,7 @@ public final class ay extends dg9 {
     }
 
     @Override
-    public final void t(fh9 fh9Var, int i) {
+    public final void t(hh9 hh9Var, int i) {
         if (this.J) {
             i--;
         }
@@ -561,13 +561,13 @@ public final class ay extends dg9 {
         if (i2 >= 0) {
             ArrayList arrayList = this.d;
             if (i2 < arrayList.size()) {
-                H(fh9Var.f, fh9Var, (TL_iv.PageBlock) arrayList.get(i2), i2, arrayList.size(), false);
+                H(hh9Var.f, hh9Var, (TL_iv.PageBlock) arrayList.get(i2), i2, arrayList.size(), false);
             }
         }
     }
 
     @Override
-    public final fh9 x(ViewGroup viewGroup, int i) {
+    public final hh9 x(ViewGroup viewGroup, int i) {
         TextView textView;
         View yvVar;
         View uwVar;
@@ -715,19 +715,19 @@ public final class ay extends dg9 {
             n82Var.setImportantForAccessibility(2);
             textView = n82Var;
         }
-        textView.setLayoutParams(new rg9(-1, -2));
+        textView.setLayoutParams(new tg9(-1, -2));
         textView.setFocusable(true);
-        return new fh9(textView);
+        return new hh9(textView);
     }
 
     @Override
-    public final void y(fh9 fh9Var) {
+    public final void y(hh9 hh9Var) {
         int i;
-        int i2 = fh9Var.f;
+        int i2 = hh9Var.f;
         if (i2 != 90 && i2 != 91) {
             return;
         }
-        jx jxVar = (jx) fh9Var.a;
+        jx jxVar = (jx) hh9Var.a;
         TL_iv.Page page = this.F.cached_page;
         if (page != null) {
             i = page.views;
@@ -744,16 +744,16 @@ public final class ay extends dg9 {
             jxVar.c = true;
             textView.setVisibility(0);
             textView2.setGravity(21);
-            textView.setText(ii6.H(',', "Views", i));
+            textView.setText(ki6.H(',', "Views", i));
         }
-        int i3 = eyb.G6;
-        int v0 = eyb.v0(null, i3, false);
-        int i4 = eyb.s6;
-        textView2.setTextColor(eyb.v0(null, i4, false));
-        textView.setTextColor(eyb.v0(null, i4, false));
+        int i3 = gyb.G6;
+        int v0 = gyb.v0(null, i3, false);
+        int i4 = gyb.s6;
+        textView2.setTextColor(gyb.v0(null, i4, false));
+        textView.setTextColor(gyb.v0(null, i4, false));
         textView2.setBackgroundColor(Color.argb(34, Color.red(v0), Color.green(v0), Color.blue(v0)));
-        gzb.X(textView2, i4, null);
-        gzb.X(textView, i4, null);
-        gzb.i(textView2, gzb.g(i3, 34), null);
+        izb.X(textView2, i4, null);
+        izb.X(textView, i4, null);
+        izb.i(textView2, izb.g(i3, 34), null);
     }
 }

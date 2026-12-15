@@ -1,17 +1,28 @@
 package defpackage;
-public final class qke implements gz7 {
-    public static final qke a = new Object();
+public final class qke extends fkc {
+    public boolean b;
+    public final Object c;
 
-    static {
-        l4c.y(l4c.n(bnd.class, new yld(1)));
+    public qke(Object obj) {
+        super((byte) 12);
+        this.c = obj;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+    public final boolean hasNext() {
+        if (!this.b) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (!this.b) {
+            this.b = true;
+            return this.c;
+        }
+        j95.p();
+        return null;
     }
 }

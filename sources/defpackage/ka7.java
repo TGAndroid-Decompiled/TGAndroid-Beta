@@ -1,109 +1,170 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-public final class ka7 extends g74 {
-    public final Paint n;
-    private Path r;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
+public final class ka7 extends ec5 {
+    public final byte S;
+    public final KeyEvent.Callback T;
 
-    public ka7(la7 la7Var, Context context) {
-        super(la7Var, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public ka7(KeyEvent.Callback callback, byte b) {
+        super(true);
+        this.S = b;
+        this.T = callback;
     }
 
     @Override
-    public final int a(float f, float f2) {
-        float M = bm.M(19.5f);
-        float M2 = bm.M(1.0f) + M;
-        float f3 = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f3;
-        float measuredHeight = getMeasuredHeight() - f3;
-        float f4 = (measuredHeight / 2.0f) + M2;
-        if (f > M2 - M && f2 > f4 - M && f < M2 + M && f2 < f4 + M) {
-            return 1;
+    public final boolean A1(View view) {
+        switch (this.S) {
+            case 0:
+                if (!(view instanceof yd2)) {
+                    return false;
+                }
+                return !((yd2) view).getMessageObject().Q3();
+            case 1:
+                return false;
+            default:
+                if (!(view instanceof yd2)) {
+                    return false;
+                }
+                return !((yd2) view).getMessageObject().Q3();
         }
-        float f5 = M2 + measuredWidth;
-        if (f > f5 - M && f2 > f4 - M && f < f5 + M && f2 < f4 + M) {
-            return 2;
-        }
-        if (f > M2 && f < measuredWidth && f2 > M2 && f2 < measuredHeight) {
-            return 3;
-        }
-        return 0;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
-            return;
+    public final void a0(yj2 yj2Var, eh9 eh9Var) {
+        switch (this.S) {
+            case 1:
+                boolean z = o21.a;
+                try {
+                    super.a0(yj2Var, eh9Var);
+                    return;
+                } catch (Exception e) {
+                    cg4.g(e, true);
+                    bm.f3(new da7(this, (byte) 2));
+                    return;
+                }
+            default:
+                super.a0(yj2Var, eh9Var);
+                return;
         }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
-        } else {
-            canvas2 = canvas;
+    }
+
+    @Override
+    public final int j(eh9 eh9Var) {
+        switch (this.S) {
+            case 2:
+                return A0(eh9Var);
+            default:
+                return super.j(eh9Var);
         }
-        float O = bm.O(5.66f);
-        float M = bm.M(2.0f) + O + bm.M(15.0f);
-        float f = M * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = bm.P;
-        float f2 = M + measuredWidth;
-        float f3 = M + measuredHeight;
-        rectF.set(M, M, f2, f3);
-        float M2 = bm.M(12.0f);
-        float min = Math.min(M2, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M2, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M + f7;
-        rectF.set(M, M, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M, f11, (O - bm.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - bm.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-        float f12 = M + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M, f12, M, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (bm.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M, f11, (O + bm.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
+    }
+
+    @Override
+    public final int k(eh9 eh9Var) {
+        switch (this.S) {
+            case 2:
+                return B0(eh9Var);
+            default:
+                return super.k(eh9Var);
+        }
+    }
+
+    @Override
+    public final int l(eh9 eh9Var) {
+        switch (this.S) {
+            case 2:
+                return C0(eh9Var);
+            default:
+                return super.l(eh9Var);
+        }
+    }
+
+    @Override
+    public final boolean x0() {
+        switch (this.S) {
+            case 0:
+                return false;
+            case 1:
+            default:
+                return super.x0();
+            case 2:
+                return true;
+        }
+    }
+
+    @Override
+    public final boolean z1(int i) {
+        va7 d;
+        byte b;
+        byte b2;
+        byte b3;
+        byte b4 = this.S;
+        KeyEvent.Callback callback = this.T;
+        switch (b4) {
+            case 0:
+                l58 l58Var = (l58) callback;
+                ArrayList arrayList = l58Var.u0;
+                int size = (arrayList.size() - 1) - i;
+                ya7 ya7Var = l58Var.v0;
+                if (ya7Var != null && size >= 0 && size < arrayList.size() && (d = ya7Var.d((db7) arrayList.get(size))) != null && d.a != d.b && (b = d.c) == d.d && b != 0) {
+                    int size2 = ya7Var.e.size();
+                    for (int i2 = 0; i2 < size2; i2++) {
+                        va7 va7Var = (va7) ya7Var.e.get(i2);
+                        if (va7Var != d) {
+                            byte b5 = va7Var.c;
+                            byte b6 = d.c;
+                            if (b5 <= b6 && va7Var.d >= b6) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+                return false;
+            case 1:
+                zb7 zb7Var = (zb7) callback;
+                db7 db7Var = (db7) zb7Var.r.f.get(i);
+                ya7 c = zb7Var.c(db7Var);
+                if (c != null) {
+                    ArrayList arrayList2 = c.e;
+                    va7 d2 = c.d(db7Var);
+                    if (d2.a != d2.b && (b2 = d2.c) == d2.d && b2 != 0) {
+                        int size3 = arrayList2.size();
+                        for (int i3 = 0; i3 < size3; i3++) {
+                            va7 va7Var2 = (va7) arrayList2.get(i3);
+                            if (va7Var2 != d2) {
+                                byte b7 = va7Var2.c;
+                                byte b8 = d2.c;
+                                if (b7 <= b8 && va7Var2.d >= b8) {
+                                    return true;
+                                }
+                            }
+                        }
+                    }
+                }
+                return false;
+            default:
+                ed7 ed7Var = (ed7) callback;
+                db7 db7Var2 = (db7) ed7Var.N.get((A() - 1) - i);
+                ya7 j = ed7Var.j(db7Var2);
+                if (j != null) {
+                    ArrayList arrayList3 = j.e;
+                    va7 d3 = j.d(db7Var2);
+                    if (d3.a != d3.b && (b3 = d3.c) == d3.d && b3 != 0) {
+                        int size4 = arrayList3.size();
+                        for (int i4 = 0; i4 < size4; i4++) {
+                            va7 va7Var3 = (va7) arrayList3.get(i4);
+                            if (va7Var3 != d3) {
+                                byte b9 = va7Var3.c;
+                                byte b10 = d3.c;
+                                if (b9 <= b10 && va7Var3.d >= b10) {
+                                    return true;
+                                }
+                            }
+                        }
+                    }
+                }
+                return false;
+        }
     }
 }

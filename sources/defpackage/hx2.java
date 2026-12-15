@@ -32,7 +32,7 @@ public final class hx2 implements Runnable {
         synchronized (by2Var.c) {
             by2Var.b = false;
         }
-        by2Var.getNotificationCenter().k(sv7.N, new Object[0]);
+        by2Var.getNotificationCenter().k(uv7.N, new Object[0]);
     }
 
     @Override
@@ -49,7 +49,7 @@ public final class hx2 implements Runnable {
                         int i2 = 0;
                         while (true) {
                             if (i2 < 4) {
-                                if (glc.h(i2).f() != null) {
+                                if (ilc.h(i2).f() != null) {
                                     if (account.name.equals("" + f.id)) {
                                         if (i2 == by2Var.currentAccount) {
                                             by2Var.a = account;
@@ -130,8 +130,8 @@ public final class hx2 implements Runnable {
                 b();
                 return;
             case 8:
-                am7 messagesStorage = this.b.getMessagesStorage();
-                messagesStorage.a.b(new al7(messagesStorage, true, (byte) 0));
+                cm7 messagesStorage = this.b.getMessagesStorage();
+                messagesStorage.a.b(new cl7(messagesStorage, true, (byte) 0));
                 return;
             default:
                 by2 by2Var6 = this.b;

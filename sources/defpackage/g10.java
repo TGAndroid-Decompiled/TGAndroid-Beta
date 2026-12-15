@@ -3,7 +3,7 @@ package defpackage;
 import android.media.AudioDescriptor;
 import android.os.SystemClock;
 import android.view.View;
-public final class g10 implements se6, vd, dzb, ezb, wm0, ly7 {
+public final class g10 implements ue6, vd, fzb, gzb, wm0, ny7 {
     public final byte a;
 
     public g10(byte b) {
@@ -48,18 +48,18 @@ public final class g10 implements se6, vd, dzb, ezb, wm0, ly7 {
                         long j2 = ((z10) yj2Var.e).f / i;
                         t50 t50Var = ed3Var.t;
                         t50Var.getClass();
-                        j = pmc.Z(t50Var.a.getSampleRate(), j2);
+                        j = smc.Z(t50Var.a.getSampleRate(), j2);
                     } else {
                         j = -9223372036854775807L;
                     }
-                    ed3Var.n.x2(pmc.i0(j), ((z10) ed3Var.p.e).f, SystemClock.elapsedRealtime() - ed3Var.Z);
+                    ed3Var.n.x2(smc.i0(j), ((z10) ed3Var.p.e).f, SystemClock.elapsedRealtime() - ed3Var.Z);
                     return;
                 }
                 return;
             case 3:
                 d50 d50Var2 = ((cd3) obj).a.n;
                 if (d50Var2 != null) {
-                    d50Var2.C(new am5((byte) 14));
+                    d50Var2.C(new cm5((byte) 14));
                     return;
                 }
                 return;
@@ -90,7 +90,7 @@ public final class g10 implements se6, vd, dzb, ezb, wm0, ly7 {
     }
 
     @Override
-    public final int m(ayb aybVar, boolean z) {
+    public final int m(cyb cybVar, boolean z) {
         float f;
         float f2;
         float f3;
@@ -105,114 +105,114 @@ public final class g10 implements se6, vd, dzb, ezb, wm0, ly7 {
         float f12;
         switch (this.a) {
             case 10:
-                if (ze6.e(262144)) {
+                if (bf6.e(262144)) {
                     f = 0.85f;
                 } else {
                     f = 0.8f;
                 }
-                return s4e.m(f, eyb.u0(eyb.U6, aybVar), eyb.u0(eyb.X5, aybVar));
+                return u4e.m(f, gyb.u0(gyb.U6, cybVar), gyb.u0(gyb.X5, cybVar));
             case 11:
-                ze6.e(262144);
+                bf6.e(262144);
                 return 0;
             case 12:
-                if (ze6.e(262144)) {
+                if (bf6.e(262144)) {
                     f2 = 0.85f;
                 } else {
                     f2 = 0.76f;
                 }
-                return eyb.p1(f2, eyb.u0(eyb.X5, aybVar));
+                return gyb.p1(f2, gyb.u0(gyb.X5, cybVar));
             case 13:
-                if (!ze6.e(256)) {
-                    return eyb.v0(null, eyb.A8, false);
+                if (!bf6.e(256)) {
+                    return gyb.v0(null, gyb.A8, false);
                 }
-                int v0 = eyb.v0(null, eyb.A8, false);
+                int v0 = gyb.v0(null, gyb.A8, false);
                 if (z) {
                     f3 = 0.85f;
                 } else {
                     f3 = 0.825f;
                 }
-                return eyb.p1(f3, v0);
+                return gyb.p1(f3, v0);
             case 14:
-                if (ze6.e(262144)) {
+                if (bf6.e(262144)) {
                     f4 = 0.85f;
                 } else {
                     f4 = 0.76f;
                 }
-                return s4e.m(f4, eyb.u0(eyb.X5, aybVar), eyb.u0(eyb.De, aybVar));
+                return u4e.m(f4, gyb.u0(gyb.X5, cybVar), gyb.u0(gyb.De, cybVar));
             case 15:
-                if (ze6.e(262144)) {
+                if (bf6.e(262144)) {
                     f5 = 0.85f;
                 } else {
                     f5 = 0.76f;
                 }
-                return s4e.m(f5, eyb.u0(eyb.X5, aybVar), eyb.u0(eyb.Il, aybVar));
+                return u4e.m(f5, gyb.u0(gyb.X5, cybVar), gyb.u0(gyb.Il, cybVar));
             case 16:
-                if (ze6.e(262144)) {
+                if (bf6.e(262144)) {
                     f6 = 0.85f;
                 } else {
                     f6 = 0.76f;
                 }
-                return s4e.m(f6, eyb.u0(eyb.X5, aybVar), eyb.u0(eyb.Il, aybVar));
+                return u4e.m(f6, gyb.u0(gyb.X5, cybVar), gyb.u0(gyb.Il, cybVar));
             case 17:
                 return 855638016;
             case 18:
                 return 1073741824;
             case 19:
-                return eyb.p1(0.88f, eyb.u0(eyb.X5, aybVar));
+                return gyb.p1(0.88f, gyb.u0(gyb.X5, cybVar));
             case 20:
-                if (ze6.e(262144)) {
+                if (bf6.e(262144)) {
                     f7 = 0.82f;
                 } else {
                     f7 = 0.76f;
                 }
-                int u0 = eyb.u0(eyb.X5, aybVar);
+                int u0 = gyb.u0(gyb.X5, cybVar);
                 if (z) {
-                    return eyb.p1(0.9f, -15658735);
+                    return gyb.p1(0.9f, -15658735);
                 }
-                return s4e.m(f7, u0, -14145496);
+                return u4e.m(f7, u0, -14145496);
             case 21:
-                int u02 = eyb.u0(eyb.b5, aybVar);
+                int u02 = gyb.u0(gyb.b5, cybVar);
                 if (z) {
                     f8 = 0.82f;
                 } else {
                     f8 = 0.78f;
                 }
-                return eyb.p1(f8, u02);
+                return gyb.p1(f8, u02);
             case 22:
-                return eyb.p1(0.075f, -16777216);
+                return gyb.p1(0.075f, -16777216);
             case 23:
-                if (ze6.e(262144)) {
+                if (bf6.e(262144)) {
                     f9 = 0.85f;
                 } else {
                     f9 = 0.76f;
                 }
-                return eyb.p1(f9, eyb.u0(eyb.oj, aybVar));
+                return gyb.p1(f9, gyb.u0(gyb.oj, cybVar));
             case 24:
-                int u03 = eyb.u0(eyb.A8, aybVar);
+                int u03 = gyb.u0(gyb.A8, cybVar);
                 if (z) {
                     f10 = 0.85f;
                 } else {
                     f10 = 0.825f;
                 }
-                return eyb.p1(f10, u03);
+                return gyb.p1(f10, u03);
             case 25:
-                if (ze6.e(262144)) {
+                if (bf6.e(262144)) {
                     f11 = 0.85f;
                 } else {
                     f11 = 0.76f;
                 }
-                return s4e.m(f11, eyb.u0(eyb.X5, aybVar), eyb.u0(eyb.Hl, aybVar));
+                return u4e.m(f11, gyb.u0(gyb.X5, cybVar), gyb.u0(gyb.Hl, cybVar));
             case 26:
-                if (ze6.e(262144)) {
+                if (bf6.e(262144)) {
                     f12 = 0.85f;
                 } else {
                     f12 = 0.76f;
                 }
-                return eyb.p1(f12, eyb.u0(eyb.X5, aybVar));
+                return gyb.p1(f12, gyb.u0(gyb.X5, cybVar));
             case 27:
-                return eyb.p1(0.78f, eyb.u0(eyb.b5, aybVar));
+                return gyb.p1(0.78f, gyb.u0(gyb.b5, cybVar));
             default:
-                return eyb.p1(0.7f, eyb.u0(eyb.X5, aybVar));
+                return gyb.p1(0.7f, gyb.u0(gyb.X5, cybVar));
         }
     }
 

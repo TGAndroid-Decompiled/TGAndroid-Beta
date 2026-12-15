@@ -1,29 +1,14 @@
 package defpackage;
+public final class rxf {
+    public final Integer a;
+    public final long b = System.currentTimeMillis();
+    public final Boolean c;
+    public long d;
+    public final byte e;
 
-import java.util.AbstractMap;
-public final class rxf extends bvf {
-    public final xkd h;
-
-    public rxf(xkd xkdVar) {
-        super((byte) 3);
-        this.h = xkdVar;
-    }
-
-    @Override
-    public final Object get(int i) {
-        xkd xkdVar = this.h;
-        ljf.a(i, xkdVar.r ? 1 : 0);
-        int i2 = i << 1;
-        Object[] objArr = xkdVar.n;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    public rxf(mn8 mn8Var) {
+        this.e = mn8Var.a;
+        this.a = (Integer) mn8Var.b;
+        this.c = (Boolean) mn8Var.c;
     }
 }

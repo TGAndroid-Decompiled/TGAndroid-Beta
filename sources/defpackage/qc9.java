@@ -1,6 +1,6 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 public interface qc9 {
-    void j(long j, TLRPC.MessagePeerReaction messagePeerReaction);
+    void b(ArrayList arrayList);
 }

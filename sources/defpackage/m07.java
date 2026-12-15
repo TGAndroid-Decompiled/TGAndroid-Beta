@@ -1,180 +1,220 @@
 package defpackage;
 
-import android.media.MediaRoute2Info;
-import android.media.MediaRouter2;
-import android.os.Bundle;
-import android.os.DeadObjectException;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseArray;
-import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class m07 extends e27 {
-    public final String f;
-    public final MediaRouter2.RoutingController g;
-    public final Messenger h;
-    public final Messenger i;
-    public final Handler k;
-    public j17 o;
-    public final q07 p;
-    public final SparseArray j = new SparseArray();
-    public final AtomicInteger l = new AtomicInteger(1);
-    public final g86 m = new g86(this, (byte) 26);
-    public int n = -1;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.cast.MediaInfo;
+import java.util.Arrays;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class m07 extends c4 {
+    public static final Parcelable.Creator<m07> CREATOR = new dwd((byte) 15);
+    public MediaInfo a;
+    public int b;
+    public boolean c;
+    public double d;
+    public double e;
+    public double f;
+    public long[] h;
+    public String n;
+    public JSONObject r;
 
-    public m07(q07 q07Var, MediaRouter2.RoutingController routingController, String str) {
-        Messenger messenger;
-        this.p = q07Var;
-        this.g = routingController;
-        this.f = str;
-        Messenger n = q07.n(routingController);
-        this.h = n;
-        if (n == null) {
-            messenger = null;
+    public m07(MediaInfo mediaInfo, int i, boolean z, double d, double d2, double d3, long[] jArr, String str) {
+        this.a = mediaInfo;
+        this.b = i;
+        this.c = z;
+        this.d = d;
+        this.e = d2;
+        this.f = d3;
+        this.h = jArr;
+        this.n = str;
+        if (str != null) {
+            try {
+                this.r = new JSONObject(this.n);
+                return;
+            } catch (JSONException unused) {
+                this.r = null;
+                this.n = null;
+                return;
+            }
+        }
+        this.r = null;
+    }
+
+    public final boolean b(JSONObject jSONObject) {
+        boolean z;
+        long[] jArr;
+        boolean z2;
+        int i;
+        boolean z3 = false;
+        if (jSONObject.has("media")) {
+            this.a = new MediaInfo(jSONObject.getJSONObject("media"));
+            z = true;
         } else {
-            messenger = new Messenger(new d1(this));
+            z = false;
         }
-        this.i = messenger;
-        this.k = new Handler(Looper.getMainLooper());
-    }
-
-    @Override
-    public final void d() {
-        this.g.release();
-    }
-
-    @Override
-    public final void f(int i) {
-        MediaRouter2.RoutingController routingController = this.g;
-        if (routingController == null) {
-            return;
+        if (jSONObject.has("itemId") && this.b != (i = jSONObject.getInt("itemId"))) {
+            this.b = i;
+            z = true;
         }
-        routingController.setVolume(i);
-        this.n = i;
-        Handler handler = this.k;
-        g86 g86Var = this.m;
-        handler.removeCallbacks(g86Var);
-        handler.postDelayed(g86Var, 1000L);
-    }
-
-    @Override
-    public final void i(int i) {
-        MediaRouter2.RoutingController routingController = this.g;
-        if (routingController == null) {
-            return;
+        if (jSONObject.has("autoplay") && this.c != (z2 = jSONObject.getBoolean("autoplay"))) {
+            this.c = z2;
+            z = true;
         }
-        int i2 = this.n;
-        if (i2 < 0) {
-            i2 = routingController.getVolume();
+        double optDouble = jSONObject.optDouble("startTime");
+        if (Double.isNaN(optDouble) != Double.isNaN(this.d) || (!Double.isNaN(optDouble) && Math.abs(optDouble - this.d) > 1.0E-7d)) {
+            this.d = optDouble;
+            z = true;
         }
-        int max = Math.max(0, Math.min(i2 + i, this.g.getVolumeMax()));
-        this.n = max;
-        this.g.setVolume(max);
-        Handler handler = this.k;
-        g86 g86Var = this.m;
-        handler.removeCallbacks(g86Var);
-        handler.postDelayed(g86Var, 1000L);
-    }
-
-    @Override
-    public final void m(String str) {
-        if (str != null && !str.isEmpty()) {
-            MediaRoute2Info o = this.p.o(str);
-            if (o == null) {
-                Log.w("MR2Provider", "onAddMemberRoute: Specified route not found. routeId=".concat(str));
-                return;
-            } else {
-                this.g.selectRoute(o);
-                return;
+        if (jSONObject.has("playbackDuration")) {
+            double d = jSONObject.getDouble("playbackDuration");
+            if (Math.abs(d - this.e) > 1.0E-7d) {
+                this.e = d;
+                z = true;
             }
         }
-        Log.w("MR2Provider", "onAddMemberRoute: Ignoring null or empty routeId.");
+        if (jSONObject.has("preloadTime")) {
+            double d2 = jSONObject.getDouble("preloadTime");
+            if (Math.abs(d2 - this.f) > 1.0E-7d) {
+                this.f = d2;
+                z = true;
+            }
+        }
+        if (jSONObject.has("activeTrackIds")) {
+            JSONArray jSONArray = jSONObject.getJSONArray("activeTrackIds");
+            int length = jSONArray.length();
+            jArr = new long[length];
+            for (int i2 = 0; i2 < length; i2++) {
+                jArr[i2] = jSONArray.getLong(i2);
+            }
+            long[] jArr2 = this.h;
+            if (jArr2 != null && jArr2.length == length) {
+                for (int i3 = 0; i3 < length; i3++) {
+                    if (this.h[i3] == jArr[i3]) {
+                    }
+                }
+            }
+            z3 = true;
+            break;
+        } else {
+            jArr = null;
+        }
+        if (z3) {
+            this.h = jArr;
+            z = true;
+        }
+        if (jSONObject.has("customData")) {
+            this.r = jSONObject.getJSONObject("customData");
+            return true;
+        }
+        return z;
+    }
+
+    public final JSONObject c() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            MediaInfo mediaInfo = this.a;
+            if (mediaInfo != null) {
+                jSONObject.put("media", mediaInfo.b());
+            }
+            int i = this.b;
+            if (i != 0) {
+                jSONObject.put("itemId", i);
+            }
+            jSONObject.put("autoplay", this.c);
+            if (!Double.isNaN(this.d)) {
+                jSONObject.put("startTime", this.d);
+            }
+            double d = this.e;
+            if (d != Double.POSITIVE_INFINITY) {
+                jSONObject.put("playbackDuration", d);
+            }
+            jSONObject.put("preloadTime", this.f);
+            if (this.h != null) {
+                JSONArray jSONArray = new JSONArray();
+                for (long j : this.h) {
+                    jSONArray.put(j);
+                }
+                jSONObject.put("activeTrackIds", jSONArray);
+            }
+            JSONObject jSONObject2 = this.r;
+            if (jSONObject2 != null) {
+                jSONObject.put("customData", jSONObject2);
+            }
+        } catch (JSONException unused) {
+        }
+        return jSONObject;
+    }
+
+    public final boolean equals(Object obj) {
+        boolean z;
+        boolean z2;
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof m07)) {
+            return false;
+        }
+        m07 m07Var = (m07) obj;
+        JSONObject jSONObject = this.r;
+        if (jSONObject != null) {
+            z = false;
+        } else {
+            z = true;
+        }
+        JSONObject jSONObject2 = m07Var.r;
+        if (jSONObject2 != null) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        if (z != z2) {
+            return false;
+        }
+        if ((jSONObject == null || jSONObject2 == null || p36.a(jSONObject, jSONObject2)) && ef1.d(this.a, m07Var.a) && this.b == m07Var.b && this.c == m07Var.c && (((Double.isNaN(this.d) && Double.isNaN(m07Var.d)) || this.d == m07Var.d) && this.e == m07Var.e && this.f == m07Var.f && Arrays.equals(this.h, m07Var.h))) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Boolean.valueOf(this.c), Double.valueOf(this.d), Double.valueOf(this.e), Double.valueOf(this.f), Integer.valueOf(Arrays.hashCode(this.h)), String.valueOf(this.r)});
     }
 
     @Override
-    public final void n(String str) {
-        if (str != null && !str.isEmpty()) {
-            MediaRoute2Info o = this.p.o(str);
-            if (o == null) {
-                Log.w("MR2Provider", "onRemoveMemberRoute: Specified route not found. routeId=".concat(str));
-                return;
-            } else {
-                this.g.deselectRoute(o);
-                return;
-            }
+    public final void writeToParcel(Parcel parcel, int i) {
+        String jSONObject;
+        JSONObject jSONObject2 = this.r;
+        if (jSONObject2 == null) {
+            jSONObject = null;
+        } else {
+            jSONObject = jSONObject2.toString();
         }
-        Log.w("MR2Provider", "onRemoveMemberRoute: Ignoring null or empty routeId.");
+        this.n = jSONObject;
+        int r = q9f.r(parcel, 20293);
+        q9f.k(parcel, 2, this.a, i);
+        int i2 = this.b;
+        q9f.q(parcel, 3, 4);
+        parcel.writeInt(i2);
+        boolean z = this.c;
+        q9f.q(parcel, 4, 4);
+        parcel.writeInt(z ? 1 : 0);
+        double d = this.d;
+        q9f.q(parcel, 5, 8);
+        parcel.writeDouble(d);
+        double d2 = this.e;
+        q9f.q(parcel, 6, 8);
+        parcel.writeDouble(d2);
+        double d3 = this.f;
+        q9f.q(parcel, 7, 8);
+        parcel.writeDouble(d3);
+        q9f.j(parcel, 8, this.h);
+        q9f.l(parcel, 9, this.n);
+        q9f.s(parcel, r);
     }
 
-    @Override
-    public final void o(List list) {
-        if (list != null && !list.isEmpty()) {
-            String str = (String) list.get(0);
-            q07 q07Var = this.p;
-            MediaRoute2Info o = q07Var.o(str);
-            if (o == null) {
-                Log.w("MR2Provider", "onUpdateMemberRoutes: Specified route not found. routeId=" + str);
-                return;
-            }
-            q07Var.r.transferTo(o);
-            return;
-        }
-        Log.w("MR2Provider", "onUpdateMemberRoutes: Ignoring null or empty routeIds.");
-    }
-
-    public final String p() {
-        j17 j17Var = this.o;
-        if (j17Var != null) {
-            return j17Var.d();
-        }
-        return this.g.getId();
-    }
-
-    public final void q(int i, String str) {
-        Messenger messenger;
-        MediaRouter2.RoutingController routingController = this.g;
-        if (routingController != null && !routingController.isReleased() && (messenger = this.h) != null) {
-            int andIncrement = this.l.getAndIncrement();
-            Message obtain = Message.obtain();
-            obtain.what = 7;
-            obtain.arg1 = andIncrement;
-            Bundle bundle = new Bundle();
-            bundle.putInt("volume", i);
-            bundle.putString("routeId", str);
-            obtain.setData(bundle);
-            obtain.replyTo = this.i;
-            try {
-                messenger.send(obtain);
-            } catch (DeadObjectException unused) {
-            } catch (RemoteException e) {
-                Log.e("MR2Provider", "Could not send control request to service.", e);
-            }
-        }
-    }
-
-    public final void r(int i, String str) {
-        Messenger messenger;
-        MediaRouter2.RoutingController routingController = this.g;
-        if (routingController != null && !routingController.isReleased() && (messenger = this.h) != null) {
-            int andIncrement = this.l.getAndIncrement();
-            Message obtain = Message.obtain();
-            obtain.what = 8;
-            obtain.arg1 = andIncrement;
-            Bundle bundle = new Bundle();
-            bundle.putInt("volume", i);
-            bundle.putString("routeId", str);
-            obtain.setData(bundle);
-            obtain.replyTo = this.i;
-            try {
-                messenger.send(obtain);
-            } catch (DeadObjectException unused) {
-            } catch (RemoteException e) {
-                Log.e("MR2Provider", "Could not send control request to service.", e);
-            }
-        }
+    public m07(JSONObject jSONObject) {
+        this(null, 0, true, Double.NaN, Double.POSITIVE_INFINITY, 0.0d, null, null);
+        b(jSONObject);
     }
 }

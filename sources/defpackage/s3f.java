@@ -1,17 +1,24 @@
 package defpackage;
-public final class s3f implements gz7 {
-    public static final s3f a = new Object();
 
-    static {
-        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)));
+import java.util.List;
+public abstract class s3f {
+    public static void a(oob oobVar, int i, ew2 ew2Var) {
+        long d = oobVar.d(i);
+        List g = oobVar.g(d);
+        if (!g.isEmpty()) {
+            if (i != oobVar.h() - 1) {
+                long d2 = oobVar.d(i + 1) - oobVar.d(i);
+                if (d2 > 0) {
+                    ew2Var.accept(new k73(d, d2, g));
+                    return;
+                }
+                return;
+            }
+            vrb.a();
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static void b(defpackage.oob r12, defpackage.xob r13, defpackage.ew2 r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s3f.b(oob, xob, ew2):void");
     }
 }

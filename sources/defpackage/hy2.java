@@ -18,16 +18,16 @@ public final class hy2 extends zh0 {
     public final void a() {
         boolean z;
         boolean z2;
-        w1a[] w1aVarArr;
+        y1a[] y1aVarArr;
         long j;
         vj2 vj2Var = this.y;
         vj2Var.getClass();
         if (this.I == 0) {
             long j2 = this.G;
-            for (w1a w1aVar : (w1a[]) vj2Var.c) {
-                if (w1aVar.I != j2) {
-                    w1aVar.I = j2;
-                    w1aVar.C = true;
+            for (y1a y1aVar : (y1a[]) vj2Var.c) {
+                if (y1aVar.I != j2) {
+                    y1aVar.I = j2;
+                    y1aVar.C = true;
                 }
             }
             x41 x41Var = this.H;
@@ -46,8 +46,8 @@ public final class hy2 extends zh0 {
         }
         try {
             ia3 b = this.b.b(this.I);
-            ybb ybbVar = this.r;
-            yd3 yd3Var = new yd3(ybbVar, b.e, ybbVar.open(b));
+            acb acbVar = this.r;
+            yd3 yd3Var = new yd3(acbVar, b.e, acbVar.open(b));
             while (!this.J) {
                 int b2 = this.H.a.b(yd3Var, x41.s);
                 if (b2 != 1) {
@@ -55,7 +55,7 @@ public final class hy2 extends zh0 {
                 } else {
                     z = false;
                 }
-                m7f.p(z);
+                o7f.p(z);
                 if (b2 == 0) {
                     z2 = true;
                     continue;
@@ -71,20 +71,20 @@ public final class hy2 extends zh0 {
             String str = is4Var.s;
             int i = is4Var.V;
             int i2 = is4Var.W;
-            if (um7.k(str) && ((i > 1 || i2 > 1) && i != -1 && i2 != -1)) {
-                fcc P = vj2Var.P(4);
+            if (wm7.k(str) && ((i > 1 || i2 > 1) && i != -1 && i2 != -1)) {
+                hcc P = vj2Var.P(4);
                 int i3 = i * i2;
                 long j6 = (this.n - this.h) / i3;
                 for (int i4 = 1; i4 < i3; i4++) {
-                    P.e(0, new t68());
+                    P.e(0, new v68());
                     P.a(i4 * j6, 0, 0, 0, null);
                 }
             }
             this.I = yd3Var.d - this.b.e;
-            sse.a(this.r);
+            use.a(this.r);
             this.K = !this.J;
         } catch (Throwable th) {
-            sse.a(this.r);
+            use.a(this.r);
             throw th;
         }
     }

@@ -38,10 +38,10 @@ public final class ld0 implements fw2 {
                 }
                 return;
             case 1:
-                zmc zmcVar = (zmc) obj2;
+                cnc cncVar = (cnc) obj2;
                 qj0 qj0Var = (qj0) obj;
                 if (((qj0) obj3).a == 0) {
-                    bm.f3(new so0(zmcVar, (byte) 0));
+                    bm.f3(new so0(cncVar, (byte) 0));
                     return;
                 }
                 return;
@@ -54,10 +54,10 @@ public final class ld0 implements fw2 {
                 }
                 return;
             case 3:
-                ((blb) obj3).p0((rf8) obj2, (Integer) obj);
+                ((dlb) obj3).p0((tf8) obj2, (Integer) obj);
                 return;
             case 4:
-                zz4 zz4Var = (zz4) obj2;
+                b05 b05Var = (b05) obj2;
                 qj0 qj0Var3 = (qj0) obj;
                 int i = ((qj0) obj3).a;
                 if (i != 0) {
@@ -66,7 +66,7 @@ public final class ld0 implements fw2 {
                 if (!z) {
                     str = mj0.i(i);
                 }
-                bm.f3(new iy6(zz4Var, z, str, (byte) 26));
+                bm.f3(new ky6(b05Var, z, str, (byte) 26));
                 return;
             default:
                 xg2 xg2Var = (xg2) obj2;
@@ -78,7 +78,7 @@ public final class ld0 implements fw2 {
                 if (!z) {
                     str = mj0.i(i2);
                 }
-                bm.f3(new iy6(xg2Var, z, str, (byte) 27));
+                bm.f3(new ky6(xg2Var, z, str, (byte) 27));
                 return;
         }
     }

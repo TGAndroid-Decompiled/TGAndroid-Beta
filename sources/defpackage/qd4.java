@@ -11,7 +11,7 @@ import android.view.MotionEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.TextView;
 import java.util.HashSet;
-public final class qd4 extends TextView implements xxb {
+public final class qd4 extends TextView implements zxb {
     public om a;
     public final Paint b;
     private final Path c;
@@ -32,8 +32,8 @@ public final class qd4 extends TextView implements xxb {
         this.d = new RectF();
         this.h = -1.0f;
         int M = bm.M(14.0f);
-        int p1 = eyb.p1(0.25f, eyb.u0(eyb.h6, vd4Var.a));
-        setForeground(eyb.g0(M, M, M, M, 0, p1, p1));
+        int p1 = gyb.p1(0.25f, gyb.u0(gyb.h6, vd4Var.a));
+        setForeground(gyb.g0(M, M, M, M, 0, p1, p1));
     }
 
     public final void a(boolean z, boolean z2) {
@@ -69,9 +69,9 @@ public final class qd4 extends TextView implements xxb {
 
     public final void b() {
         this.r = true;
-        int i = eyb.h6;
-        ayb aybVar = this.w.a;
-        int f = hp2.f(this.f, eyb.u0(i, aybVar), eyb.u0(eyb.Bi, aybVar));
+        int i = gyb.h6;
+        cyb cybVar = this.w.a;
+        int f = hp2.f(this.f, gyb.u0(i, cybVar), gyb.u0(gyb.Bi, cybVar));
         if (getCurrentTextColor() != f) {
             setTextColor(f);
         }
@@ -110,9 +110,9 @@ public final class qd4 extends TextView implements xxb {
     @Override
     public final void onDraw(Canvas canvas) {
         float f;
-        int i = eyb.h6;
-        ayb aybVar = this.w.a;
-        int u0 = eyb.u0(i, aybVar);
+        int i = gyb.h6;
+        cyb cybVar = this.w.a;
+        int u0 = gyb.u0(i, cybVar);
         RectF rectF = this.d;
         rectF.set(0.0f, 0.0f, getWidth(), getHeight());
         this.c.rewind();
@@ -120,7 +120,7 @@ public final class qd4 extends TextView implements xxb {
         this.c.addRoundRect(rectF, bm.M(14.0f), bm.M(14.0f), direction);
         canvas.save();
         canvas.clipPath(this.c);
-        int p1 = eyb.p1(0.1f, u0);
+        int p1 = gyb.p1(0.1f, u0);
         Paint paint = this.b;
         paint.setColor(p1);
         canvas.drawRect(rectF, paint);
@@ -137,7 +137,7 @@ public final class qd4 extends TextView implements xxb {
             this.c.rewind();
             this.c.addCircle(f2, f, ((float) Math.hypot(Math.max(f2, getWidth() - f2), Math.max(f, getHeight() - f))) * this.f, direction);
             canvas.clipPath(this.c);
-            paint.setColor(eyb.u0(eyb.xi, aybVar));
+            paint.setColor(gyb.u0(gyb.xi, cybVar));
             canvas.drawRect(rectF, paint);
         }
         canvas.restore();
@@ -167,10 +167,10 @@ public final class qd4 extends TextView implements xxb {
             if (this.r) {
                 b();
             }
-            int p1 = eyb.p1(0.25f, eyb.u0(eyb.h6, this.w.a));
+            int p1 = gyb.p1(0.25f, gyb.u0(gyb.h6, this.w.a));
             if (p1 != this.s) {
                 this.s = p1;
-                eyb.F1(getForeground(), p1, true);
+                gyb.F1(getForeground(), p1, true);
             }
             invalidate();
         } catch (Exception e) {

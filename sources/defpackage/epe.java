@@ -1,23 +1,17 @@
 package defpackage;
+public final class epe implements iz7 {
+    public static final epe a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class epe extends c4 {
-    public static final Parcelable.Creator<epe> CREATOR = new jee((byte) 14);
-    public final int a;
-    public final iud b;
-
-    public epe(int i, iud iudVar) {
-        this.a = i;
-        this.b = iudVar;
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        o9f.k(parcel, 3, this.b, i);
-        o9f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

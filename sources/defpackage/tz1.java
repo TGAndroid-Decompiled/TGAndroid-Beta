@@ -8,8 +8,8 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 public final class tz1 extends p54 {
     public final ChatActivityEnterView V2;
 
-    public tz1(ChatActivityEnterView chatActivityEnterView, e eVar, boolean z, Context context, TLRPC.ChatFull chatFull, ViewGroup viewGroup, boolean z2, ayb aybVar, boolean z3, boolean z4) {
-        super(eVar, z, true, true, context, true, chatFull, viewGroup, z2, aybVar, z3, z4);
+    public tz1(ChatActivityEnterView chatActivityEnterView, e eVar, boolean z, Context context, TLRPC.ChatFull chatFull, ViewGroup viewGroup, boolean z2, cyb cybVar, boolean z3, boolean z4) {
+        super(eVar, z, true, true, context, true, chatFull, viewGroup, z2, cybVar, z3, z4);
         this.V2 = chatActivityEnterView;
     }
 

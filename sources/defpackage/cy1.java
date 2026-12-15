@@ -31,14 +31,14 @@ public final class cy1 implements View.OnClickListener {
         chatActivityEnterView.V2 = !chatActivityEnterView.V2;
         x63 x63Var = chatActivityEnterView.f0;
         if (x63Var == null) {
-            x63Var = new x63(this.b, 2131231516, eyb.Fl);
+            x63Var = new x63(this.b, 2131231516, gyb.Fl);
             chatActivityEnterView.f0 = x63Var;
         }
         x63Var.a(chatActivityEnterView.V2, true);
         imageView.setImageDrawable(chatActivityEnterView.f0);
-        SharedPreferences.Editor edit = mj7.s1(chatActivityEnterView.R).Z3.edit();
+        SharedPreferences.Editor edit = oj7.s1(chatActivityEnterView.R).Z3.edit();
         edit.putBoolean("silent_" + chatActivityEnterView.F3, chatActivityEnterView.V2).commit();
-        qx7.n(chatActivityEnterView.R).c0(chatActivityEnterView.F3, gw1Var.c(), true);
+        sx7.n(chatActivityEnterView.R).c0(chatActivityEnterView.F3, gw1Var.c(), true);
         gw1Var.h6();
         UndoView undoView = gw1Var.N3;
         if (undoView != null) {
@@ -56,7 +56,7 @@ public final class cy1 implements View.OnClickListener {
             str = "AccDescrChanSilentOff";
             i = 2131754903;
         }
-        imageView.setContentDescription(ii6.M0(i, str));
+        imageView.setContentDescription(ki6.M0(i, str));
         chatActivityEnterView.w2(true);
     }
 }

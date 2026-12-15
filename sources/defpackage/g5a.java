@@ -2,70 +2,54 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class g5a extends EditTextBoldCursor {
-    public final fm N1;
-    public int O1;
-    public final io P1;
-    public final ayb Q1;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.TextView;
+public final class g5a extends TextView {
+    private final Path a;
+    public final RectF b;
+    public final Paint c;
+    public final o5a d;
 
-    public g5a(Context context, ayb aybVar) {
+    public g5a(o5a o5aVar, Context context) {
         super(context);
-        this.Q1 = aybVar;
-        this.N1 = new fm(this);
-        io ioVar = new io(false, true, true);
-        this.P1 = ioVar;
-        ioVar.n(0.2f, 160L, f73.h);
-        ioVar.w(bm.M(15.33f));
-        ioVar.setCallback(this);
-        ioVar.b = 5;
+        this.d = o5aVar;
+        this.a = new Path();
+        this.b = new RectF();
+        this.c = new Paint();
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        int i;
+        int p1 = gyb.p1(0.15f, gyb.u0(gyb.i6, this.d.c));
+        Paint paint = this.c;
+        paint.setColor(p1);
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        Path path = this.a;
+        Paint paint2 = be9.T;
+        be9.h(rectF, bm.P, path);
+        canvas.drawPath(this.a, paint);
         super.dispatchDraw(canvas);
-        if (this.O1 < 0) {
-            i = eyb.j7;
-        } else {
-            i = eyb.J5;
-        }
-        int a = this.N1.a(eyb.u0(i, this.Q1), false);
-        io ioVar = this.P1;
-        ioVar.u(a);
-        ioVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        ioVar.draw(canvas);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(36.0f), 1073741824));
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        String valueOf;
-        super.onTextChanged(charSequence, i, i2, i3);
-        io ioVar = this.P1;
-        if (ioVar != null) {
-            this.O1 = 12 - charSequence.length();
-            ioVar.a();
-            if (this.O1 > 4) {
-                valueOf = "";
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int width = getWidth();
+        int i5 = 0;
+        int i6 = 0;
+        while (true) {
+            o5a o5aVar = this.d;
+            if (i5 < o5aVar.getChildCount()) {
+                width = Math.min(width, o5aVar.getChildAt(i5).getLeft());
+                i6 = Math.max(i6, o5aVar.getChildAt(i5).getRight());
+                i5++;
             } else {
-                valueOf = String.valueOf(this.O1);
+                setPivotX((width + i6) / 2.0f);
+                return;
             }
-            ioVar.t(valueOf, true, true);
         }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.P1 && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
     }
 }

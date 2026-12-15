@@ -1,53 +1,33 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.ViewConfiguration;
-import android.widget.FrameLayout;
-public final class ovc extends FrameLayout {
-    public static final int h = 0;
-    public final float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public final pvc f;
+import android.animation.ValueAnimator;
+import android.view.WindowManager;
+public final class ovc implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final rvc b;
 
-    public ovc(pvc pvcVar, Context context) {
-        super(context);
-        this.f = pvcVar;
-        this.a = ViewConfiguration.get(context).getScaledTouchSlop();
-        setOutlineProvider(new sj((byte) 22));
-        setClipToOutline(true);
+    public ovc(rvc rvcVar, byte b) {
+        this.a = b;
+        this.b = rvcVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        pvc pvcVar = this.f;
-        twc twcVar = pvcVar.r;
-        twc twcVar2 = pvcVar.s;
-        twcVar.setPivotX(twcVar2.getMeasuredWidth());
-        twcVar.setPivotY(twcVar2.getMeasuredHeight());
-        twcVar.setTranslationX((1.0f / getScaleX()) * (-bm.M(4.0f)) * pvcVar.w);
-        twcVar.setTranslationY((1.0f / getScaleY()) * (-bm.M(4.0f)) * pvcVar.w);
-        twcVar.setRoundCorners((1.0f / getScaleY()) * bm.M(8.0f) * pvcVar.w);
-        twcVar.setScaleX(((1.0f - pvcVar.w) * 0.6f) + 0.4f);
-        twcVar.setScaleY(((1.0f - pvcVar.w) * 0.6f) + 0.4f);
-        twcVar.setAlpha(Math.min(1.0f, 1.0f - pvcVar.w));
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.b = bm.M(16.0f);
-        this.c = bm.M(16.0f);
-        this.d = bm.M(60.0f);
-        this.e = bm.M(16.0f);
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ovc.onTouchEvent(android.view.MotionEvent):boolean");
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        rvc rvcVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams = rvcVar.d;
+                layoutParams.x = (int) floatValue;
+                bm.Q3(rvcVar.c, rvcVar.a, layoutParams);
+                return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams2 = rvcVar.d;
+                layoutParams2.y = (int) floatValue2;
+                bm.Q3(rvcVar.c, rvcVar.a, layoutParams2);
+                return;
+        }
     }
 }

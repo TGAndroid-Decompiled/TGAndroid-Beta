@@ -1,78 +1,28 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import java.util.Arrays;
-public final class xnb extends Drawable {
-    public km0 a;
-    public int b;
-    public int c;
-    public int f;
-    public z45 j;
-    public boolean l;
-    public float m;
-    public float d = 1.0f;
-    public final RectF e = new RectF();
-    public final Paint g = new Paint(1);
-    public final c55 h = new c55();
-    public final float[] i = new float[8];
-    public int k = gzb.b;
+import java.io.IOException;
+public abstract class xnb extends Exception {
+    public final String a;
 
-    public final void a() {
-        this.k = gzb.b;
-        km0 km0Var = this.a;
-        if (km0Var == null) {
-            return;
-        }
-        this.b = eyb.p1(this.d, km0Var.M());
-        this.c = eyb.p1(this.d, this.a.A0());
-        this.j = new z45(bm.O(1.0f), this.b, bm.O(0.6666667f), this.c, 0.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f);
+    public xnb(String str, String str2) {
+        super(str, null);
+        this.a = str2;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        if (this.k != gzb.b) {
-            try {
-                a();
-            } catch (Exception e) {
-                cg4.g(e, true);
-            }
+    public final String toString() {
+        String str;
+        String str2 = this.a;
+        if (str2 != null) {
+            str = o40.j("; request-id: ", str2);
+        } else {
+            str = "";
         }
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float min = (Math.min(getBounds().width(), getBounds().height()) / 2.0f) - this.f;
-        RectF rectF = this.e;
-        rectF.set(centerX - min, centerY - min, centerX + min, centerY + min);
-        if (this.l) {
-            rectF.set(getBounds());
-            min = this.m;
-        }
-        Paint paint = this.g;
-        if (Color.alpha(paint.getColor()) > 0) {
-            canvas.drawCircle(centerX, centerY, min, paint);
-        }
-        if (this.j != null) {
-            Arrays.fill(this.i, min);
-            this.h.a(canvas, rectF.left, rectF.top, rectF.right, rectF.bottom, this.i, this.j, 1.0f);
-        }
+        return o40.l(new StringBuilder(), super.toString(), str);
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-        a();
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public xnb(String str, String str2, IOException iOException) {
+        super(str, iOException);
+        this.a = str2;
     }
 }

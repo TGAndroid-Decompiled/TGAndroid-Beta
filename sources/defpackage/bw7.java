@@ -1,34 +1,46 @@
 package defpackage;
 
 import android.app.Notification;
-import android.app.PendingIntent;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.os.Build;
 import androidx.core.graphics.drawable.IconCompat;
-public abstract class bw7 {
-    public static Notification.BubbleMetadata a(dw7 dw7Var) {
-        PendingIntent pendingIntent;
-        boolean z;
-        if (dw7Var == null || (pendingIntent = dw7Var.a) == null) {
-            return null;
+public final class bw7 extends qw7 {
+    public IconCompat e;
+    public IconCompat f;
+    public boolean g;
+
+    @Override
+    public final void b(z41 z41Var) {
+        Context context = (Context) z41Var.b;
+        Notification.BigPictureStyle bigContentTitle = new Notification.BigPictureStyle((Notification.Builder) z41Var.c).setBigContentTitle(this.b);
+        IconCompat iconCompat = this.e;
+        if (iconCompat != null) {
+            if (Build.VERSION.SDK_INT >= 31) {
+                aw7.a(bigContentTitle, x0f.a(iconCompat, context));
+            } else if (iconCompat.i() == 1) {
+                bigContentTitle = bigContentTitle.bigPicture(this.e.f());
+            }
         }
-        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder();
-        IconCompat iconCompat = dw7Var.b;
-        iconCompat.getClass();
-        Notification.BubbleMetadata.Builder deleteIntent = builder.setIcon(v0f.a(iconCompat, null)).setIntent(pendingIntent).setDeleteIntent(null);
-        boolean z2 = true;
-        if ((dw7Var.d & 1) != 0) {
-            z = true;
-        } else {
-            z = false;
+        if (this.g) {
+            IconCompat iconCompat2 = this.f;
+            if (iconCompat2 == null) {
+                bigContentTitle.bigLargeIcon((Bitmap) null);
+            } else {
+                zv7.a(bigContentTitle, x0f.a(iconCompat2, context));
+            }
         }
-        Notification.BubbleMetadata.Builder autoExpandBubble = deleteIntent.setAutoExpandBubble(z);
-        if ((dw7Var.d & 2) == 0) {
-            z2 = false;
+        if (this.d) {
+            bigContentTitle.setSummaryText(this.c);
         }
-        Notification.BubbleMetadata.Builder suppressNotification = autoExpandBubble.setSuppressNotification(z2);
-        int i = dw7Var.c;
-        if (i != 0) {
-            suppressNotification.setDesiredHeight(i);
+        if (Build.VERSION.SDK_INT >= 31) {
+            aw7.c(bigContentTitle, false);
+            aw7.b(bigContentTitle, null);
         }
-        return suppressNotification.build();
+    }
+
+    @Override
+    public final String c() {
+        return "androidx.core.app.NotificationCompat$BigPictureStyle";
     }
 }

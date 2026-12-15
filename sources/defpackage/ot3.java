@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import org.telegram.messenger.ImageReceiver;
-public final class ot3 extends View implements ov7, xxb {
+public final class ot3 extends View implements qv7, zxb {
     public boolean E;
     public int F;
     public final Paint a;
@@ -23,8 +23,8 @@ public final class ot3 extends View implements ov7, xxb {
     public float h;
     public final ImageReceiver n;
     public final ImageReceiver r;
-    public final eb9 s;
-    public final eb9 w;
+    public final gb9 s;
+    public final gb9 w;
     public boolean x;
     public int y;
 
@@ -40,15 +40,15 @@ public final class ot3 extends View implements ov7, xxb {
         this.c = i;
         imageReceiver.y = true;
         imageReceiver2.y = true;
-        eb9 eb9Var = new eb9(2131624005, bm.M(28.0f), bm.M(28.0f), true, null);
-        this.s = eb9Var;
-        eb9 eb9Var2 = new eb9(2131624004, bm.M(28.0f), bm.M(28.0f), true, null);
-        this.w = eb9Var2;
-        imageReceiver.g0(eb9Var);
-        imageReceiver2.g0(eb9Var2);
+        gb9 gb9Var = new gb9(2131624005, bm.M(28.0f), bm.M(28.0f), true, null);
+        this.s = gb9Var;
+        gb9 gb9Var2 = new gb9(2131624004, bm.M(28.0f), bm.M(28.0f), true, null);
+        this.w = gb9Var2;
+        imageReceiver.g0(gb9Var);
+        imageReceiver2.g0(gb9Var2);
         imageReceiver.M(1);
-        eb9Var.G(1);
-        eb9Var.start();
+        gb9Var.G(1);
+        gb9Var.start();
     }
 
     public final void a() {
@@ -68,7 +68,7 @@ public final class ot3 extends View implements ov7, xxb {
         }
         arrayList.clear();
         for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-            String T0 = ((bb7) arrayList2.get(i3)).T0();
+            String T0 = ((db7) arrayList2.get(i3)).T0();
             if (xf4.H(i).U(T0)) {
                 nt3 nt3Var = (nt3) hashMap.get(T0);
                 if (nt3Var == null) {
@@ -93,7 +93,7 @@ public final class ot3 extends View implements ov7, xxb {
 
     public final void b() {
         float f;
-        am7.a0(this.c);
+        cm7.a0(this.c);
         int i = 0;
         long j = 0;
         long j2 = 0;
@@ -130,7 +130,7 @@ public final class ot3 extends View implements ov7, xxb {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == sv7.g5) {
+        if (i == uv7.g5) {
             a();
             b();
         }
@@ -140,7 +140,7 @@ public final class ot3 extends View implements ov7, xxb {
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         a();
-        sv7.f(this.c).b(this, sv7.g5);
+        uv7.f(this.c).b(this, uv7.g5);
         this.n.I();
         this.r.I();
     }
@@ -158,7 +158,7 @@ public final class ot3 extends View implements ov7, xxb {
                 i++;
             } else {
                 arrayList.clear();
-                sv7.f(i2).n(this, sv7.g5);
+                uv7.f(i2).n(this, uv7.g5);
                 this.n.K();
                 this.r.K();
                 return;
@@ -171,20 +171,20 @@ public final class ot3 extends View implements ov7, xxb {
         super.onDraw(canvas);
         if (getAlpha() != 0.0f) {
             int i = this.y;
-            int i2 = eyb.p8;
-            int v0 = eyb.v0(null, i2, false);
+            int i2 = gyb.p8;
+            int v0 = gyb.v0(null, i2, false);
             ImageReceiver imageReceiver = this.r;
             ImageReceiver imageReceiver2 = this.n;
             Paint paint = this.a;
             Paint paint2 = this.b;
             if (i != v0) {
-                this.y = eyb.v0(null, i2, false);
-                paint.setColor(eyb.v0(null, i2, false));
-                paint2.setColor(eyb.v0(null, i2, false));
-                int v02 = eyb.v0(null, i2, false);
+                this.y = gyb.v0(null, i2, false);
+                paint.setColor(gyb.v0(null, i2, false));
+                paint2.setColor(gyb.v0(null, i2, false));
+                int v02 = gyb.v0(null, i2, false);
                 PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
                 imageReceiver2.p1 = new PorterDuffColorFilter(v02, mode);
-                imageReceiver.p1 = new PorterDuffColorFilter(eyb.v0(null, i2, false), mode);
+                imageReceiver.p1 = new PorterDuffColorFilter(gyb.v0(null, i2, false), mode);
                 paint2.setAlpha(100);
             }
             float f = this.f;
@@ -223,9 +223,9 @@ public final class ot3 extends View implements ov7, xxb {
                 imageReceiver2.h(canvas, null);
             }
             if (this.e == 1.0f && !this.x && this.s.b0 == 0) {
-                eb9 eb9Var = this.w;
-                eb9Var.J(0, false, false);
-                eb9Var.start();
+                gb9 gb9Var = this.w;
+                gb9Var.J(0, false, false);
+                gb9Var.start();
                 this.x = true;
             }
             canvas.restore();
@@ -263,14 +263,14 @@ public final class ot3 extends View implements ov7, xxb {
 
     @Override
     public final void updateColors() {
-        eb9 eb9Var;
-        eb9 eb9Var2 = this.s;
-        if (eb9Var2 != null && (eb9Var = this.w) != null) {
-            int v0 = eyb.v0(null, eyb.p8, false);
-            if (v0 != this.F || eb9Var2.getColorFilter() == null) {
+        gb9 gb9Var;
+        gb9 gb9Var2 = this.s;
+        if (gb9Var2 != null && (gb9Var = this.w) != null) {
+            int v0 = gyb.v0(null, gyb.p8, false);
+            if (v0 != this.F || gb9Var2.getColorFilter() == null) {
                 this.F = v0;
-                eb9Var2.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-                eb9Var.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC));
+                gb9Var2.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+                gb9Var.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC));
                 invalidate();
             }
         }

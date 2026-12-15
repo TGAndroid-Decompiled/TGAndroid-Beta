@@ -1,6 +1,6 @@
 package defpackage;
-public final class mz4 extends pz4 {
-    public mz4(CharSequence charSequence) {
-        super(charSequence, "android.credentials.GetCredentialException.TYPE_USER_CANCELED");
-    }
+
+import android.view.GestureDetector;
+public abstract class mz4 extends GestureDetector.SimpleOnGestureListener {
+    public abstract boolean a();
 }

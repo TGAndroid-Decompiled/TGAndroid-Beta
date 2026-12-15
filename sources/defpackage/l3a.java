@@ -1,84 +1,95 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashMap;
-public final class l3a extends x43 {
-    public long b;
-    public long[] c;
-    public long[] d;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.StaticLayout;
+public final class l3a extends Drawable {
+    public int a = 255;
+    public final yc6 b;
+    public final int[] c;
+    public final yd2 d;
+    public final int[] e;
+    public final Bitmap f;
+    public final RectF g;
+    public final Paint h;
+    public final Paint i;
+    public final StaticLayout j;
 
-    public static Serializable h(int i, t68 t68Var) {
-        if (i != 0) {
-            boolean z = false;
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        if (i != 8) {
-                            if (i != 10) {
-                                if (i != 11) {
-                                    return null;
-                                }
-                                Date date = new Date((long) Double.longBitsToDouble(t68Var.u()));
-                                t68Var.O(2);
-                                return date;
-                            }
-                            int E = t68Var.E();
-                            ArrayList arrayList = new ArrayList(E);
-                            for (int i2 = 0; i2 < E; i2++) {
-                                Serializable h = h(t68Var.A(), t68Var);
-                                if (h != null) {
-                                    arrayList.add(h);
-                                }
-                            }
-                            return arrayList;
-                        }
-                        return i(t68Var);
-                    }
-                    HashMap hashMap = new HashMap();
-                    while (true) {
-                        String j = j(t68Var);
-                        int A = t68Var.A();
-                        if (A == 9) {
-                            return hashMap;
-                        }
-                        Serializable h2 = h(A, t68Var);
-                        if (h2 != null) {
-                            hashMap.put(j, h2);
-                        }
-                    }
-                } else {
-                    return j(t68Var);
-                }
+    public l3a(yc6 yc6Var, int[] iArr, yd2 yd2Var, int[] iArr2, Bitmap bitmap, RectF rectF, Paint paint, Paint paint2, StaticLayout staticLayout) {
+        this.b = yc6Var;
+        this.c = iArr;
+        this.d = yd2Var;
+        this.e = iArr2;
+        this.f = bitmap;
+        this.g = rectF;
+        this.h = paint;
+        this.i = paint2;
+        this.j = staticLayout;
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        if (this.a <= 0) {
+            return;
+        }
+        RectF rectF = bm.P;
+        rectF.set(getBounds());
+        float f = rectF.left;
+        CornerPathEffect cornerPathEffect = yc6.w;
+        rectF.left = f - (bm.M(5.0f) / 2.0f);
+        canvas.save();
+        canvas.saveLayerAlpha(rectF, this.a, 31);
+        int[] iArr = this.c;
+        canvas.translate(iArr[0], iArr[1]);
+        yc6 yc6Var = this.b;
+        yd2 yd2Var = this.d;
+        if (yd2Var != null && yd2Var.K0()) {
+            ca7 ca7Var = yd2Var.Q6;
+            if (ca7Var != null && ca7Var.c != null) {
+                canvas.save();
+                yd2Var.setBackgroundTopY(true);
+                canvas.translate(0.0f, -yd2Var.Q6.r);
+                canvas.drawPaint(yd2Var.Q6.c);
+                canvas.restore();
             } else {
-                if (t68Var.A() == 1) {
-                    z = true;
-                }
-                return Boolean.valueOf(z);
+                canvas.translate(-iArr[0], -iArr[1]);
+                int[] iArr2 = this.e;
+                canvas.translate(iArr2[0], yd2Var.getPaddingTop() + iArr2[1]);
+                yd2Var.L0(canvas, true, false);
+                canvas.translate(-iArr2[0], (-iArr2[1]) - yd2Var.getPaddingTop());
+                canvas.translate(iArr[0], iArr[1]);
+            }
+            Bitmap bitmap = this.f;
+            if (bitmap != null) {
+                canvas.save();
+                RectF rectF2 = this.g;
+                canvas.drawBitmap(bitmap, rectF2.left, rectF2.top, this.h);
+                canvas.restore();
             }
         } else {
-            return Double.valueOf(Double.longBitsToDouble(t68Var.u()));
+            canvas.drawPath(yc6Var, this.i);
         }
+        canvas.clipPath(yc6Var);
+        this.j.draw(canvas);
+        canvas.restore();
     }
 
-    public static HashMap i(t68 t68Var) {
-        int E = t68Var.E();
-        HashMap hashMap = new HashMap(E);
-        for (int i = 0; i < E; i++) {
-            String j = j(t68Var);
-            Serializable h = h(t68Var.A(), t68Var);
-            if (h != null) {
-                hashMap.put(j, h);
-            }
-        }
-        return hashMap;
+    @Override
+    public final int getOpacity() {
+        return -2;
     }
 
-    public static String j(t68 t68Var) {
-        int H = t68Var.H();
-        int i = t68Var.b;
-        t68Var.O(H);
-        return new String(t68Var.a, i, H);
+    @Override
+    public final void setAlpha(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,57 +1,59 @@
 package defpackage;
 
-import java.math.RoundingMode;
-public final class k7d implements y7a {
-    public final fx9 a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final long e;
+import java.util.List;
+public final class k7d implements cb4 {
+    public eb4 a;
+    public hcc b;
+    public byte c;
+    public long d;
+    public i7d e;
+    public int f;
+    public long g;
 
-    public k7d(fx9 fx9Var, int i, long j, long j2) {
-        this.a = fx9Var;
-        this.b = i;
-        this.c = j;
-        long j3 = (j2 - j) / fx9Var.c;
-        this.d = j3;
-        this.e = i(j3);
+    @Override
+    public final int b(defpackage.db4 r26, defpackage.e31 r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k7d.b(db4, e31):int");
     }
 
     @Override
-    public final boolean d() {
-        return true;
+    public final boolean c(db4 db4Var) {
+        return mtd.a((yd3) db4Var);
     }
 
     @Override
-    public final boolean e() {
-        return false;
-    }
-
-    @Override
-    public final x7a f(long j) {
-        fx9 fx9Var = this.a;
-        long j2 = (fx9Var.b * j) / (this.b * 1000000);
-        long j3 = this.d - 1;
-        long j4 = pmc.j(j2, 0L, j3);
-        int i = fx9Var.c;
-        long j5 = this.c;
-        long i2 = i(j4);
-        a8a a8aVar = new a8a(i2, (i * j4) + j5);
-        if (i2 < j && j4 != j3) {
-            long j6 = j4 + 1;
-            return new x7a(a8aVar, new a8a(i(j6), (i * j6) + j5));
+    public final void d(long j, long j2) {
+        byte b;
+        if (j == 0) {
+            b = 0;
+        } else {
+            b = 4;
         }
-        return new x7a(a8aVar, a8aVar);
+        this.c = b;
+        i7d i7dVar = this.e;
+        if (i7dVar != null) {
+            i7dVar.b(j2);
+        }
     }
 
     @Override
-    public final long h() {
-        return this.e;
+    public final List e() {
+        zu5 zu5Var = bv5.b;
+        return li9.e;
     }
 
-    public final long i(long j) {
-        long j2 = this.a.b;
-        String str = pmc.a;
-        return pmc.b0(j * this.b, 1000000L, j2, RoundingMode.DOWN);
+    @Override
+    public final void f(eb4 eb4Var) {
+        this.a = eb4Var;
+        this.b = eb4Var.m0(0, 1);
+        eb4Var.C();
+    }
+
+    @Override
+    public final cb4 a() {
+        return this;
+    }
+
+    @Override
+    public final void release() {
     }
 }

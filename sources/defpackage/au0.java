@@ -37,32 +37,32 @@ public final class au0 implements RequestDelegate {
                 bm.f3(new yg2((hh2) obj3, tLObject, this.b, this.c, (String) obj2, (vc) obj));
                 return;
             case 2:
-                a77 a77Var = (a77) obj3;
-                a77Var.getClass();
-                bm.f3(new bu0(a77Var, tL_error, tLObject, (TLRPC.TL_chatInviteImporter) obj2, this.c, this.b, (c77) obj));
+                c77 c77Var = (c77) obj3;
+                c77Var.getClass();
+                bm.f3(new bu0(c77Var, tL_error, tLObject, (TLRPC.TL_chatInviteImporter) obj2, this.c, this.b, (e77) obj));
                 return;
             case 3:
-                mj7 mj7Var = (mj7) obj3;
-                uo6 uo6Var = (uo6) obj2;
-                ij7 ij7Var = (ij7) obj;
+                oj7 oj7Var = (oj7) obj3;
+                wo6 wo6Var = (wo6) obj2;
+                kj7 kj7Var = (kj7) obj;
                 TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers = null;
                 if (tLObject != null) {
                     TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers2 = (TLRPC.TL_channels_sendAsPeers) tLObject;
                     if (!tL_channels_sendAsPeers2.peers.isEmpty()) {
-                        bm.f3(new bf7(mj7Var, tL_channels_sendAsPeers2, (byte) 6));
+                        bm.f3(new df7(oj7Var, tL_channels_sendAsPeers2, (byte) 6));
                         tL_channels_sendAsPeers = tL_channels_sendAsPeers2;
                     }
                 }
-                bm.f3(new du0(mj7Var, tL_channels_sendAsPeers, uo6Var, this.b, ij7Var, this.c, (byte) 4));
+                bm.f3(new du0(oj7Var, tL_channels_sendAsPeers, wo6Var, this.b, kj7Var, this.c, (byte) 4));
                 return;
             case 4:
-                bm.f3(new du0((cgb) obj3, tL_error, this.c, this.b, (zmc) obj2, (ayb) obj));
+                bm.f3(new du0((egb) obj3, tL_error, this.c, this.b, (cnc) obj2, (cyb) obj));
                 return;
             case 5:
-                bm.f3(new du0((b9c) obj3, tLObject, this.c, this.b, (HashSet) obj2, (w40) obj));
+                bm.f3(new du0((d9c) obj3, tLObject, this.c, this.b, (HashSet) obj2, (w40) obj));
                 return;
             default:
-                bm.f3(new bu0((jfc) obj3, (ffc) obj2, tLObject, this.c, tL_error, this.b, (HashSet) obj));
+                bm.f3(new bu0((lfc) obj3, (hfc) obj2, tLObject, this.c, tL_error, this.b, (HashSet) obj));
                 return;
         }
     }
@@ -85,12 +85,12 @@ public final class au0 implements RequestDelegate {
         this.f = vcVar;
     }
 
-    public au0(mj7 mj7Var, uo6 uo6Var, long j, ij7 ij7Var, boolean z) {
+    public au0(oj7 oj7Var, wo6 wo6Var, long j, kj7 kj7Var, boolean z) {
         this.a = (byte) 3;
-        this.d = mj7Var;
-        this.e = uo6Var;
+        this.d = oj7Var;
+        this.e = wo6Var;
         this.b = j;
-        this.f = ij7Var;
+        this.f = kj7Var;
         this.c = z;
     }
 

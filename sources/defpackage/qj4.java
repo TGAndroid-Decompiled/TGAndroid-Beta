@@ -112,11 +112,11 @@ public final class qj4 implements Runnable {
                 }
                 return;
             default:
-                f3c f3cVar = sj4Var.c0;
+                h3c h3cVar = sj4Var.c0;
                 SurfaceTexture surfaceTexture = sj4Var.x;
-                voc vocVar = (voc) f3cVar.b;
-                if (vocVar.a != null) {
-                    vocVar.a.x0(new Surface(surfaceTexture));
+                xoc xocVar = (xoc) h3cVar.b;
+                if (xocVar.a != null) {
+                    xocVar.a.x0(new Surface(surfaceTexture));
                     return;
                 }
                 return;

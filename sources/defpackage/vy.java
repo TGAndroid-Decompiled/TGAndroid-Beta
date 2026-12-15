@@ -64,9 +64,9 @@ public final class vy extends View {
     }
 
     public void setAttachBot(TLRPC.TL_attachMenuBot tL_attachMenuBot) {
-        TLRPC.TL_attachMenuBotIcon l0 = qy6.l0(tL_attachMenuBot);
+        TLRPC.TL_attachMenuBotIcon l0 = sy6.l0(tL_attachMenuBot);
         if (l0 != null) {
-            this.a.d0(tt5.b(l0.icon), "42_42", ls3.f(l0.icon, eyb.k5, 1.0f, null), "svg", tL_attachMenuBot, 0);
+            this.a.d0(vt5.b(l0.icon), "42_42", ls3.f(l0.icon, gyb.k5, 1.0f, null), "svg", tL_attachMenuBot, 0);
         }
     }
 

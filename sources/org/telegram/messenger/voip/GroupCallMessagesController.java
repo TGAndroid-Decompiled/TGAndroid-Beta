@@ -118,7 +118,7 @@ public class GroupCallMessagesController extends zg0 {
             }
             getMessagesController().Z3(updates, false);
         }
-        bm.f3(new kg5(groupCallMessage, (byte) 0));
+        bm.f3(new mg5(groupCallMessage, (byte) 0));
     }
 
     public void lambda$pushMessageToList$7(long j) {
@@ -184,7 +184,7 @@ public class GroupCallMessagesController extends zg0 {
             if (this.sentMessageIds.contains(j + "_" + j2)) {
                 return;
             }
-            bm.f3(new jg5(this, j, new GroupCallMessage(this.currentAccount, n, j2, tL_updateGroupCallMessage.message.message), (byte) 0));
+            bm.f3(new lg5(this, j, new GroupCallMessage(this.currentAccount, n, j2, tL_updateGroupCallMessage.message.message), (byte) 0));
         }
     }
 
@@ -195,7 +195,7 @@ public class GroupCallMessagesController extends zg0 {
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         if (sharedInstance != null && sharedInstance.getAccount() == this.currentAccount) {
             getSendMessagesHelper().getClass();
-            long D = rga.D();
+            long D = tga.D();
             if (sharedInstance.isConference()) {
                 ConferenceCall conferenceCall = sharedInstance.conference;
                 if (conferenceCall != null && (groupCall = conferenceCall.groupCall) != null && groupCall.id == j2) {
@@ -230,9 +230,9 @@ public class GroupCallMessagesController extends zg0 {
             GroupCallMessage groupCallMessage = new GroupCallMessage(this.currentAccount, j, D, tL_textWithEntities);
             groupCallMessage.setIsOut(true);
             lambda$processUpdate$2(j2, groupCallMessage);
-            kg5 kg5Var = new kg5(groupCallMessage, (byte) 1);
-            bm.g3(kg5Var, 1000L);
-            getConnectionsManager().sendRequest(sendgroupcallmessage3, new lg5(this, kg5Var, groupCallMessage, j2, j));
+            mg5 mg5Var = new mg5(groupCallMessage, (byte) 1);
+            bm.g3(mg5Var, 1000L);
+            getConnectionsManager().sendRequest(sendgroupcallmessage3, new ng5(this, mg5Var, groupCallMessage, j2, j));
             return true;
         }
         return false;

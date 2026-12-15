@@ -1,11 +1,10 @@
 package defpackage;
 
-import android.text.StaticLayout;
-public final class bhb {
-    public xm a;
-    public StaticLayout b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class bhb extends CharacterStyle {
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setAlpha((int) (textPaint.getAlpha() * 0.66f));
+    }
 }

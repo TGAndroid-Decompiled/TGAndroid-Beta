@@ -2,7 +2,7 @@ package defpackage;
 
 import java.io.Serializable;
 public final class ph9 implements Serializable {
-    public Object a;
+    public int a;
 
     public final String toString() {
         return String.valueOf(this.a);

@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.ArrayList;
 public final class w91 {
-    public bb7 a;
+    public db7 a;
     public ArrayList b;
     public int c;
     public boolean f;

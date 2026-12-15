@@ -17,10 +17,10 @@ public final class mg implements vd, ew2 {
     public final Object e;
     public final Object f;
 
-    public mg(kq kqVar, ch6 ch6Var, pz6 pz6Var, IOException iOException, boolean z) {
+    public mg(kq kqVar, eh6 eh6Var, rz6 rz6Var, IOException iOException, boolean z) {
         this.c = kqVar;
-        this.d = ch6Var;
-        this.e = pz6Var;
+        this.d = eh6Var;
+        this.e = rz6Var;
         this.f = iOException;
         this.b = z;
     }
@@ -28,7 +28,7 @@ public final class mg implements vd, ew2 {
     @Override
     public final void accept(Object obj) {
         kq kqVar = (kq) this.c;
-        ((e67) obj).w(kqVar.b, (a67) kqVar.c, (ch6) this.d, (pz6) this.e, (IOException) this.f, this.b);
+        ((g67) obj).w(kqVar.b, (c67) kqVar.c, (eh6) this.d, (rz6) this.e, (IOException) this.f, this.b);
     }
 
     @Override
@@ -42,21 +42,21 @@ public final class mg implements vd, ew2 {
         Object obj4 = this.c;
         switch (b) {
             case 0:
-                py7 py7Var = (py7) obj4;
-                py7 py7Var2 = (py7) obj3;
-                py7 py7Var3 = (py7) obj2;
+                ry7 ry7Var = (ry7) obj4;
+                ry7 ry7Var2 = (ry7) obj3;
+                ry7 ry7Var3 = (ry7) obj2;
                 wf wfVar = (wf) obj;
                 if (z) {
-                    dk.d(py7Var, py7Var2, py7Var3);
+                    dk.d(ry7Var, ry7Var2, ry7Var3);
                 }
-                int value = py7Var3.getValue();
-                int value2 = py7Var2.getValue();
-                int value3 = py7Var.getValue();
-                s98 s98Var = (s98) wfVar.c;
+                int value = ry7Var3.getValue();
+                int value2 = ry7Var2.getValue();
+                int value3 = ry7Var.getValue();
+                u98 u98Var = (u98) wfVar.c;
                 int i3 = wfVar.b;
                 EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) wfVar.d;
                 if (i3 == 8) {
-                    int[] iArr = s98Var.y;
+                    int[] iArr = u98Var.y;
                     iArr[0] = value;
                     iArr[1] = value2 + 1;
                     iArr[2] = value3;
@@ -83,7 +83,7 @@ public final class mg implements vd, ew2 {
             default:
                 gw1 gw1Var2 = (gw1) obj;
                 TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                vx1 vx1Var = new vx1(gw1Var2, (bb7) obj3, (rga) obj4, (TL_keyboard.KeyboardButtonProto) obj2, twoStepVerificationActivity, this.b);
+                vx1 vx1Var = new vx1(gw1Var2, (db7) obj3, (tga) obj4, (TL_keyboard.KeyboardButtonProto) obj2, twoStepVerificationActivity, this.b);
                 twoStepVerificationActivity.Z = (byte) 0;
                 twoStepVerificationActivity.b0 = vx1Var;
                 gw1Var2.presentFragment(twoStepVerificationActivity);
@@ -99,19 +99,19 @@ public final class mg implements vd, ew2 {
         this.f = contentsettings;
     }
 
-    public mg(rga rgaVar, boolean z, bb7 bb7Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto, gw1 gw1Var) {
-        this.c = rgaVar;
+    public mg(tga tgaVar, boolean z, db7 db7Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto, gw1 gw1Var) {
+        this.c = tgaVar;
         this.b = z;
-        this.d = bb7Var;
+        this.d = db7Var;
         this.e = keyboardButtonProto;
         this.f = gw1Var;
     }
 
-    public mg(boolean z, py7 py7Var, py7 py7Var2, py7 py7Var3, wf wfVar) {
+    public mg(boolean z, ry7 ry7Var, ry7 ry7Var2, ry7 ry7Var3, wf wfVar) {
         this.b = z;
-        this.c = py7Var;
-        this.d = py7Var2;
-        this.e = py7Var3;
+        this.c = ry7Var;
+        this.d = ry7Var2;
+        this.e = ry7Var3;
         this.f = wfVar;
     }
 }

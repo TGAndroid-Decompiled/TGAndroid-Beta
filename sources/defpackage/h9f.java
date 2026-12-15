@@ -1,18 +1,20 @@
 package defpackage;
-public final class h9f {
-    public final vgf a;
-    public final w8f b;
-    public final l8f c;
-    public final tcf d;
-    public final icf e;
-    public final h5e f;
 
-    public h9f(eq eqVar) {
-        this.a = (vgf) eqVar.a;
-        this.b = (w8f) eqVar.b;
-        this.c = (l8f) eqVar.c;
-        this.d = (tcf) eqVar.d;
-        this.e = (icf) eqVar.e;
-        this.f = (h5e) eqVar.f;
+import android.graphics.Rect;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+public abstract class h9f {
+    public static StaticLayout a;
+
+    public static yn9 a(int i, int i2, int i3, int i4) {
+        Rect rect = new Rect(i, i2, i3, i4);
+        StaticLayout staticLayout = a;
+        if (staticLayout == null) {
+            StaticLayout staticLayout2 = new StaticLayout(" ", new TextPaint(), 1, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            a = staticLayout2;
+            staticLayout = staticLayout2;
+        }
+        return new yn9(staticLayout, rect);
     }
 }

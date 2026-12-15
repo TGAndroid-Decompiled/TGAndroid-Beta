@@ -1,97 +1,180 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class ec8 extends FrameLayout {
-    public long a;
-    public TL_stars.starGiftAttributeBackdrop b;
-    public TL_stars.starGiftAttributePattern c;
-    public final FrameLayout d;
-    public final h35 e;
-    public final mf0 f;
-    public final l35 h;
-    public TLRPC.Document n;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
+import android.graphics.Typeface;
+import android.view.View;
+public class ec8 extends View {
+    public final Paint E;
+    public boolean F;
+    public boolean G;
+    public int a;
+    public final cyb b;
+    public float c;
+    public boolean d;
+    public int e;
+    public int f;
+    public final fm h;
+    public final fm n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public RadialGradient y;
 
-    public ec8(ayb aybVar, Context context, boolean z) {
+    public ec8(Context context, cyb cybVar) {
         super(context);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.d = frameLayout;
-        h35 h35Var = new h35(aybVar, frameLayout, false);
-        this.e = h35Var;
-        frameLayout.setBackground(h35Var);
-        addView(frameLayout, j3f.e(-1, -1, 119));
-        t9f.b(frameLayout, 0.025f, 1.25f);
-        mf0 mf0Var = new mf0(context);
-        this.f = mf0Var;
-        frameLayout.addView(mf0Var, j3f.d(80, 80.0f, 17, 0.0f, 12.0f, 0.0f, 12.0f));
-        if (z) {
-            l35 l35Var = new l35(context);
-            this.h = l35Var;
-            addView(l35Var, j3f.d(-2, -2.0f, 53, 0.0f, 2.0f, 1.0f, 0.0f));
-            return;
-        }
-        this.h = null;
+        this.c = 0.0f;
+        f73 f73Var = f73.h;
+        this.h = new fm(this, 350L, f73Var);
+        this.n = new fm(this, 350L, f73Var);
+        this.E = new Paint(1);
+        this.b = cybVar;
+        this.a = gyb.u0(gyb.m8, cybVar);
+        b(-1, -1, false);
     }
 
-    public final void a(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        int i2;
-        int i3;
-        this.a = tL_starGiftUnique.id;
-        boolean z = true;
-        if (i % 3 != 1) {
-            z = false;
+    public final void b(int i, int i2, boolean z) {
+        ej7 ej7Var;
+        dj7 dj7Var = null;
+        if (i2 >= 0 && i >= 0 && (ej7Var = oj7.s1(i).I3) != null) {
+            dj7Var = ej7Var.d(i2);
         }
-        if (z) {
-            i3 = bm.M(4.0f);
-            i2 = bm.M(4.0f);
+        c(dj7Var, z);
+    }
+
+    public final void c(dj7 dj7Var, boolean z) {
+        boolean o;
+        this.d = false;
+        cyb cybVar = this.b;
+        if (dj7Var == null) {
+            this.d = true;
+            int u0 = gyb.u0(gyb.m8, cybVar);
+            this.f = u0;
+            this.e = u0;
         } else {
-            i2 = 0;
-            i3 = 0;
+            if (cybVar != null) {
+                o = cybVar.a();
+            } else {
+                o = gyb.I.o();
+            }
+            this.e = dj7Var.c(o);
+            this.f = dj7Var.d(o);
         }
-        setPadding(i3, 0, i2, 0);
-        c(tL_starGiftUnique.getDocument(), tL_starGiftUnique);
-        this.b = (TL_stars.starGiftAttributeBackdrop) e7b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class);
-        this.c = (TL_stars.starGiftAttributePattern) e7b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class);
-        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = this.b;
-        h35 h35Var = this.e;
-        h35Var.e(stargiftattributebackdrop);
-        h35Var.f(this.c);
+        if (!z) {
+            this.h.a(this.e, true);
+            this.n.a(this.f, true);
+        }
+        invalidate();
     }
 
-    public final void b(boolean z, boolean z2) {
-        float f;
-        this.e.g(z, z2);
-        if (z) {
-            f = 0.9f;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        int u0;
+        boolean z = this.d;
+        fm fmVar = this.n;
+        fm fmVar2 = this.h;
+        if (z && (this.e != (u0 = gyb.u0(gyb.m8, this.b)) || this.f != u0)) {
+            this.f = u0;
+            this.e = u0;
+            fmVar2.a(u0, true);
+            fmVar.a(u0, true);
+        }
+        int a = fmVar2.a(this.e, false);
+        int a2 = fmVar.a(this.f, false);
+        RadialGradient radialGradient = this.y;
+        Paint paint = this.E;
+        if (radialGradient == null || this.r != a || this.s != a2 || this.w != getWidth() || this.x != getHeight()) {
+            this.w = getWidth();
+            this.x = getHeight();
+            float f = this.w;
+            float f2 = f / 2.0f;
+            float f3 = this.x;
+            float f4 = f3 * 0.4f;
+            Typeface typeface = bm.a;
+            float f5 = f - 0.0f;
+            float f6 = f3 - 0.0f;
+            this.s = a2;
+            this.r = a;
+            RadialGradient radialGradient2 = new RadialGradient(f2, f4, ((float) Math.sqrt((f6 * f6) + (f5 * f5))) * 0.75f, new int[]{a2, a}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+            this.y = radialGradient2;
+            paint.setShader(radialGradient2);
+            a();
+        }
+        if (this.c < 1.0f && !this.F) {
+            canvas2 = canvas;
+            canvas2.drawColor(this.a);
         } else {
-            f = 1.0f;
+            canvas2 = canvas;
         }
-        mf0 mf0Var = this.f;
-        if (z2) {
-            mf0Var.animate().scaleX(f).scaleY(f).start();
-            return;
-        }
-        mf0Var.animate().cancel();
-        mf0Var.setScaleX(f);
-        mf0Var.setScaleY(f);
-    }
-
-    public final void c(TLRPC.Document document, TL_stars.StarGift starGift) {
-        mf0 mf0Var = this.f;
-        if (document == null) {
-            mf0Var.c();
-            this.n = null;
-        } else if (this.n == document) {
+        if (this.F) {
+            i = 255;
         } else {
-            this.n = document;
-            TLRPC.PhotoSize x = xf4.x(document.thumbs, bm.M(100.0f), false, null, false);
-            mf0Var.k(tt5.b(document), "100_100", tt5.c(x, document), "100_100", ls3.f(document, eyb.U6, 0.3f, null), starGift);
+            i = (int) (this.c * 255.0f);
+        }
+        paint.setAlpha(i);
+        canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+    }
+
+    public int getActionBarButtonColor() {
+        int i;
+        int i2 = gyb.p8;
+        cyb cybVar = this.b;
+        int u0 = gyb.u0(i2, cybVar);
+        if (this.d) {
+            i = gyb.u0(i2, cybVar);
+        } else {
+            i = -1;
+        }
+        return hp2.f(this.c, u0, i);
+    }
+
+    public int getColor() {
+        return hp2.f(this.c, gyb.u0(gyb.m8, this.b), hp2.f(0.75f, this.h.c, this.n.c));
+    }
+
+    public int getTabsViewBackgroundColor() {
+        int a;
+        int a2;
+        int i = gyb.m8;
+        cyb cybVar = this.b;
+        if (bm.B(gyb.u0(i, cybVar)) > 0.721f) {
+            a = gyb.u0(gyb.p8, cybVar);
+        } else {
+            a = gyb.a(0.08f, -0.08f, gyb.u0(i, cybVar));
+        }
+        fm fmVar = this.h;
+        int i2 = fmVar.c;
+        fm fmVar2 = this.n;
+        if (bm.B(hp2.f(0.75f, i2, fmVar2.c)) > 0.721f) {
+            a2 = gyb.u0(gyb.p6, cybVar);
+        } else {
+            a2 = gyb.a(0.08f, -0.08f, hp2.f(0.75f, fmVar.c, fmVar2.c));
+        }
+        return hp2.f(this.c, a, a2);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        if (!this.G) {
+            i2 = View.MeasureSpec.makeMeasureSpec(bm.M(230.0f) + bm.m, 1073741824);
+        }
+        super.onMeasure(i, i2);
+    }
+
+    public void setProgressToGradient(float f) {
+        if (Math.abs(this.c - f) > 0.001f) {
+            this.c = f;
+            a();
+            invalidate();
         }
     }
 
-    public long getGiftId() {
-        return this.a;
+    public void a() {
     }
 }

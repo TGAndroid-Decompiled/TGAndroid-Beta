@@ -17,7 +17,7 @@ public final class f84 {
         if (this != obj) {
             if (obj instanceof f84) {
                 f84 f84Var = (f84) obj;
-                if (!this.a.equals(f84Var.a) || this.b != f84Var.b || !ey5.a(this.c, f84Var.c)) {
+                if (!this.a.equals(f84Var.a) || this.b != f84Var.b || !gy5.a(this.c, f84Var.c)) {
                     return false;
                 }
                 return true;

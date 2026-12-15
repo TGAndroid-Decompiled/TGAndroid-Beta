@@ -1,21 +1,12 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.SharedPreferences;
 public abstract class yze {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
+    public static void a() {
+        SharedPreferences.Editor edit = oj7.e1().edit();
+        for (zm5 zm5Var : zm5.values()) {
+            edit.remove(zm5Var.a);
         }
-        return null;
-    }
-
-    public static void b(Parcel parcel, Parcelable parcelable) {
-        if (parcelable != null) {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
-            return;
-        }
-        parcel.writeInt(0);
+        edit.apply();
     }
 }

@@ -1,31 +1,51 @@
 package defpackage;
 
-import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
-import com.google.android.gms.identity.intents.model.UserAddress;
-public final class la8 extends c4 {
-    public static final Parcelable.Creator<la8> CREATOR = new okd((byte) 4);
-    public String a;
-    public pe1 b;
-    public UserAddress c;
-    public tb8 d;
-    public String e;
-    public Bundle f;
-    public String h;
-    public Bundle n;
+import java.util.Arrays;
+public class la8 extends c4 {
+    public static final Parcelable.Creator<la8> CREATOR = new lxe((byte) 7);
+    public final int a;
+    public final Float b;
+
+    public la8(int i, Float f) {
+        boolean z = true;
+        if (i != 1 && (f == null || f.floatValue() < 0.0f)) {
+            z = false;
+        }
+        n7f.a("Invalid PatternItem: type=" + i + " length=" + f, z);
+        this.a = i;
+        this.b = f;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof la8)) {
+            return false;
+        }
+        la8 la8Var = (la8) obj;
+        if (this.a == la8Var.a && l6f.a(this.b, la8Var.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b});
+    }
+
+    public String toString() {
+        return "[PatternItem: type=" + this.a + " length=" + this.b + "]";
+    }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.l(parcel, 1, this.a);
-        o9f.k(parcel, 2, this.b, i);
-        o9f.k(parcel, 3, this.c, i);
-        o9f.k(parcel, 4, this.d, i);
-        o9f.l(parcel, 5, this.e);
-        o9f.b(parcel, 6, this.f);
-        o9f.l(parcel, 7, this.h);
-        o9f.b(parcel, 8, this.n);
-        o9f.s(parcel, r);
+        int r = q9f.r(parcel, 20293);
+        q9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        q9f.e(parcel, 3, this.b);
+        q9f.s(parcel, r);
     }
 }

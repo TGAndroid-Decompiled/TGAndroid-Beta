@@ -1,38 +1,29 @@
 package defpackage;
 
+import org.telegram.messenger.voip.Instance;
+import org.telegram.messenger.voip.NativeInstance;
 import org.telegram.messenger.voip.VoIPService;
-public final class owc implements Runnable {
-    public final byte a;
-    public final VoIPService b;
+public final class owc implements NativeInstance.AudioLevelsCallback, NativeInstance.VideoSourcesCallback, Instance.OnStateUpdatedListener {
+    public final VoIPService a;
+    public final int b;
 
-    public owc(VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = voIPService;
+    public owc(VoIPService voIPService, int i) {
+        this.a = voIPService;
+        this.b = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.destroyConverting();
-                return;
-            case 1:
-                voIPService.lambda$updateConnectionState$79();
-                return;
-            case 2:
-                voIPService.lambda$updateConnectionState$80();
-                return;
-            case 3:
-                voIPService.lambda$playConnectedSound$85();
-                return;
-            case 4:
-                voIPService.lambda$onConnectionStateChanged$114();
-                return;
-            default:
-                voIPService.lambda$onConnectionStateChanged$115();
-                return;
-        }
+    public final void onStateUpdated(int i, boolean z) {
+        this.a.lambda$createGroupInstance$75(this.b, i, z);
+    }
+
+    @Override
+    public final void run(long j, int[] iArr) {
+        this.a.lambda$createGroupInstance$74(this.b, j, iArr);
+    }
+
+    @Override
+    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
+        this.a.lambda$createGroupInstance$72(this.b, iArr, fArr, zArr);
     }
 }

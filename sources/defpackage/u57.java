@@ -1,4 +1,6 @@
 package defpackage;
+
+import java.util.List;
 public interface u57 {
-    Object k(e47 e47Var, b37 b37Var, int i);
+    void b(lp8 lp8Var, d37 d37Var, List list);
 }

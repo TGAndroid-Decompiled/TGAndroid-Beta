@@ -17,7 +17,7 @@ import org.telegram.ui.TwoStepVerificationActivity;
 import org.webrtc.AudioTrack;
 import org.webrtc.MediaStream;
 import org.webrtc.NativeLifecycleLock;
-public final class yt0 implements lhc, mg3, vd, NativeLifecycleLock.NativePointerCallable, tf9, zi7, z0a, xqb {
+public final class yt0 implements nhc, mg3, vd, NativeLifecycleLock.NativePointerCallable, vf9, bj7, b1a, zqb {
     public final byte a;
     public final long b;
     public final Object c;
@@ -32,7 +32,7 @@ public final class yt0 implements lhc, mg3, vd, NativeLifecycleLock.NativePointe
 
     @Override
     public final void a(boolean z, TLRPC.TL_chatAdminRights tL_chatAdminRights, String str) {
-        bm.f3(new du0((g09) this.c, this.b, tL_chatAdminRights, str, z, (om3) this.d));
+        bm.f3(new du0((i09) this.c, this.b, tL_chatAdminRights, str, z, (om3) this.d));
     }
 
     @Override
@@ -40,7 +40,7 @@ public final class yt0 implements lhc, mg3, vd, NativeLifecycleLock.NativePointe
         boolean z;
         String str = (String) this.c;
         SQLiteDatabase sQLiteDatabase = (SQLiteDatabase) obj;
-        byte b = ((wk6) this.d).a;
+        byte b = ((yk6) this.d).a;
         Cursor rawQuery = sQLiteDatabase.rawQuery("SELECT 1 FROM log_event_dropped WHERE log_source = ? AND reason = ?", new String[]{str, Integer.toString(b)});
         try {
             if (rawQuery.getCount() > 0) {
@@ -58,7 +58,7 @@ public final class yt0 implements lhc, mg3, vd, NativeLifecycleLock.NativePointe
                 sQLiteDatabase.insert("log_event_dropped", null, contentValues);
                 return null;
             }
-            sQLiteDatabase.execSQL(dt8.n(j, "UPDATE log_event_dropped SET events_dropped_count = events_dropped_count + ", " WHERE log_source = ? AND reason = ?"), new String[]{str, Integer.toString(b)});
+            sQLiteDatabase.execSQL(ft8.n(j, "UPDATE log_event_dropped SET events_dropped_count = events_dropped_count + ", " WHERE log_source = ? AND reason = ?"), new String[]{str, Integer.toString(b)});
             return null;
         } catch (Throwable th) {
             rawQuery.close();
@@ -74,8 +74,8 @@ public final class yt0 implements lhc, mg3, vd, NativeLifecycleLock.NativePointe
     }
 
     @Override
-    public final void d(b69 b69Var) {
-        ((q13) b69Var.get()).d((String) this.c, this.b, (xb0) this.d);
+    public final void d(d69 d69Var) {
+        ((q13) d69Var.get()).d((String) this.c, this.b, (xb0) this.d);
     }
 
     @Override
@@ -94,10 +94,10 @@ public final class yt0 implements lhc, mg3, vd, NativeLifecycleLock.NativePointe
     @Override
     public final Object m() {
         kb0 kb0Var = (kb0) this.c;
-        b1a b1aVar = (b1a) kb0Var.c;
+        d1a d1aVar = (d1a) kb0Var.c;
         long c = ((zl2) kb0Var.g).c() + this.b;
-        b1aVar.getClass();
-        b1aVar.c(new m12(c, (cc0) this.d));
+        d1aVar.getClass();
+        d1aVar.c(new m12(c, (cc0) this.d));
         return null;
     }
 
@@ -115,7 +115,7 @@ public final class yt0 implements lhc, mg3, vd, NativeLifecycleLock.NativePointe
                 if (!o61Var.R) {
                     o61Var.setLoading(true);
                     TL_phone.getGroupCallStreamRtmpUrl getgroupcallstreamrtmpurl = new TL_phone.getGroupCallStreamRtmpUrl();
-                    getgroupcallstreamrtmpurl.peer = mj7.s1(r43Var.a).j1(j);
+                    getgroupcallstreamrtmpurl.peer = oj7.s1(r43Var.a).j1(j);
                     getgroupcallstreamrtmpurl.revoke = true;
                     ConnectionsManager.getInstance(r43Var.a).sendRequest(getgroupcallstreamrtmpurl, new p43(r43Var, o61Var, (byte) 0));
                     return;
@@ -127,36 +127,36 @@ public final class yt0 implements lhc, mg3, vd, NativeLifecycleLock.NativePointe
                 fp1 fp1Var = new fp1(eVar, this.b, twoStepVerificationActivity, (zt0) obj, (byte) 3);
                 twoStepVerificationActivity.Z = (byte) 1;
                 twoStepVerificationActivity.b0 = fp1Var;
-                twoStepVerificationActivity.y0(new l75(eVar, twoStepVerificationActivity, (byte) 0));
+                twoStepVerificationActivity.y0(new n75(eVar, twoStepVerificationActivity, (byte) 0));
                 return;
             case 4:
-                vf5 vf5Var = (vf5) obj2;
-                e eVar2 = (e) vf5Var.X1.N().getFragmentStack().get(vf5Var.X1.N().getFragmentStack().size() - 1);
-                mj7.s1(vf5Var.j1.a).k(vf5Var.U0(), (TLRPC.User) obj, null, eVar2, false, new hu(vf5Var, j, (byte) 16), null);
+                xf5 xf5Var = (xf5) obj2;
+                e eVar2 = (e) xf5Var.X1.N().getFragmentStack().get(xf5Var.X1.N().getFragmentStack().size() - 1);
+                oj7.s1(xf5Var.j1.a).k(xf5Var.U0(), (TLRPC.User) obj, null, eVar2, false, new hu(xf5Var, j, (byte) 16), null);
                 return;
             case 9:
-                t4b t4bVar = (t4b) obj2;
+                v4b v4bVar = (v4b) obj2;
                 u11 h = deVar.h(-1, true, true);
                 h.d();
                 TL_stars.deleteStarGift deletestargift = new TL_stars.deleteStarGift();
                 deletestargift.stargift = (TL_stars.InputSavedStarGift) obj;
-                ConnectionsManager.getInstance(t4bVar.a).sendRequest(deletestargift, new ef7(t4bVar, h, this.b, (byte) 16));
+                ConnectionsManager.getInstance(v4bVar.a).sendRequest(deletestargift, new gf7(v4bVar, h, this.b, (byte) 16));
                 return;
             default:
-                vjb vjbVar = (vjb) obj2;
+                xjb xjbVar = (xjb) obj2;
                 ArrayList arrayList = (ArrayList) obj;
-                vjbVar.d.put(Long.valueOf(j), arrayList);
+                xjbVar.d.put(Long.valueOf(j), arrayList);
                 int size = arrayList.size();
                 while (i2 < size) {
                     Object obj3 = arrayList.get(i2);
                     i2++;
-                    vjbVar.b.k(((Long) obj3).longValue(), Boolean.TRUE);
+                    xjbVar.b.k(((Long) obj3).longValue(), Boolean.TRUE);
                 }
-                vjbVar.j(true);
-                vjbVar.f(true);
-                vjbVar.g(true);
+                xjbVar.j(true);
+                xjbVar.f(true);
+                xjbVar.g(true);
                 deVar.dismiss();
-                vjbVar.y.M = true;
+                xjbVar.y.M = true;
                 return;
         }
     }

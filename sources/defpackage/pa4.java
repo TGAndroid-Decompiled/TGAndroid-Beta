@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.util.SparseIntArray;
-public class pa4 extends bc5 {
+public class pa4 extends dc5 {
     public final boolean Q;
     public final SparseIntArray R;
     public final SparseIntArray S;
@@ -17,34 +17,34 @@ public class pa4 extends bc5 {
         this.Q = z;
     }
 
-    public static iwa A1(iwa iwaVar) {
-        if (iwaVar == null) {
+    public static kwa A1(kwa kwaVar) {
+        if (kwaVar == null) {
             return null;
         }
-        float f = iwaVar.a;
+        float f = kwaVar.a;
         float f2 = 100.0f;
         if (f == 0.0f) {
-            iwaVar.a = 100.0f;
+            kwaVar.a = 100.0f;
             f = 100.0f;
         }
-        float f3 = iwaVar.b;
+        float f3 = kwaVar.b;
         if (f3 == 0.0f) {
-            iwaVar.b = 100.0f;
+            kwaVar.b = 100.0f;
         } else {
             f2 = f3;
         }
         float f4 = f / f2;
         if (f4 <= 4.0f && f4 >= 0.2f) {
-            return iwaVar;
+            return kwaVar;
         }
         float max = Math.max(f, f2);
-        iwaVar.a = max;
-        iwaVar.b = max;
-        return iwaVar;
+        kwaVar.a = max;
+        kwaVar.b = max;
+        return kwaVar;
     }
 
-    public iwa B1(int i) {
-        return new iwa(100.0f, 100.0f);
+    public kwa B1(int i) {
+        return new kwa(100.0f, 100.0f);
     }
 
     public final boolean C1(int i) {
@@ -56,12 +56,12 @@ public class pa4 extends bc5 {
     }
 
     @Override
-    public final int H(yj2 yj2Var, ch9 ch9Var) {
-        return ch9Var.b();
+    public final int H(yj2 yj2Var, eh9 eh9Var) {
+        return eh9Var.b();
     }
 
     @Override
-    public final int u(yj2 yj2Var, ch9 ch9Var) {
+    public final int u(yj2 yj2Var, eh9 eh9Var) {
         return 1;
     }
 
@@ -71,7 +71,7 @@ public class pa4 extends bc5 {
     }
 
     public final void z1() {
-        iwa iwaVar;
+        kwa kwaVar;
         int i;
         int min;
         boolean z;
@@ -105,11 +105,11 @@ public class pa4 extends bc5 {
             int i7 = i3;
             while (i5 < i4) {
                 if (i5 < z4) {
-                    iwaVar = A1(B1(i5));
+                    kwaVar = A1(B1(i5));
                 } else {
-                    iwaVar = null;
+                    kwaVar = null;
                 }
-                if (iwaVar == null) {
+                if (kwaVar == null) {
                     if (i6 != 0) {
                         z2 = true;
                     } else {
@@ -119,13 +119,13 @@ public class pa4 extends bc5 {
                     min = i3;
                 } else {
                     i = M;
-                    min = Math.min(i3, (int) Math.floor((((iwaVar.a / iwaVar.b) * M) / f2) * i3));
+                    min = Math.min(i3, (int) Math.floor((((kwaVar.a / kwaVar.b) * M) / f2) * i3));
                     if (i7 >= min && (min <= 33 || i7 >= min - 15)) {
                         z = false;
                     } else {
                         z = true;
                     }
-                    if (iwaVar.c) {
+                    if (kwaVar.c) {
                         sparseIntArray.put(i5, i7);
                         this.V++;
                         f = f2;

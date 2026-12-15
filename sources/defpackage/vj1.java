@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.ArrayList;
-public final class vj1 implements uw4 {
+public final class vj1 implements ww4 {
     public final d03 a;
     public final int b;
     public final g21 c;
@@ -17,11 +17,11 @@ public final class vj1 implements uw4 {
     }
 
     public final Object a(lq4 lq4Var, qz2 qz2Var) {
-        Object b = xpe.b(new tj1(lq4Var, this, null, (byte) 0), qz2Var);
+        Object b = zpe.b(new tj1(lq4Var, this, null, (byte) 0), qz2Var);
         if (b == m03.a) {
             return b;
         }
-        return ojc.a;
+        return qjc.a;
     }
 
     public final String b() {
@@ -51,7 +51,7 @@ public final class vj1 implements uw4 {
             case 1:
                 int i = this.b;
                 m03 m03Var = m03.a;
-                ojc ojcVar = ojc.a;
+                qjc qjcVar = qjc.a;
                 if (i == -3) {
                     d03 context = qz2Var.getContext();
                     Boolean bool = Boolean.FALSE;
@@ -60,26 +60,26 @@ public final class vj1 implements uw4 {
                     if (!((Boolean) d03Var.fold(bool, jp2Var)).booleanValue()) {
                         a2 = context.plus(d03Var);
                     } else {
-                        a2 = fpe.a(context, d03Var, false);
+                        a2 = hpe.a(context, d03Var, false);
                     }
-                    if (ey5.a(a2, context)) {
+                    if (gy5.a(a2, context)) {
                         a = ((kq4) this.e).g(lq4Var, qz2Var);
                         if (a != m03Var) {
-                            a = ojcVar;
+                            a = qjcVar;
                         }
                         if (a != m03Var) {
-                            return ojcVar;
+                            return qjcVar;
                         }
                     } else {
                         bm2 bm2Var = bm2.b;
-                        if (ey5.a(a2.get(bm2Var), context.get(bm2Var))) {
+                        if (gy5.a(a2.get(bm2Var), context.get(bm2Var))) {
                             d03 context2 = qz2Var.getContext();
-                            if (!(lq4Var instanceof eha)) {
+                            if (!(lq4Var instanceof gha)) {
                                 lq4Var = new xq4(lq4Var, context2);
                             }
-                            a = w6e.a(a2, lq4Var, gtd.b(a2), new uj1(this, null, (byte) 1), qz2Var);
+                            a = y6e.a(a2, lq4Var, itd.b(a2), new uj1(this, null, (byte) 1), qz2Var);
                             if (a != m03Var) {
-                                return ojcVar;
+                                return qjcVar;
                             }
                         }
                     }
@@ -87,7 +87,7 @@ public final class vj1 implements uw4 {
                 }
                 a = a(lq4Var, qz2Var);
                 if (a != m03Var) {
-                    return ojcVar;
+                    return qjcVar;
                 }
                 return a;
             default:

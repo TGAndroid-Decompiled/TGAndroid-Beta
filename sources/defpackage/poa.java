@@ -1,139 +1,103 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.regex.Pattern;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class poa implements Runnable {
-    public final byte a;
-    public final rsa b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
+import java.util.Random;
+public final class poa extends View implements zxb {
+    public Random a;
+    public Paint b;
+    public Paint c;
+    public Paint d;
+    public Paint e;
+    public float f;
+    public float h;
+    public float n;
 
-    public poa(rsa rsaVar, byte b) {
-        this.a = b;
-        this.b = rsaVar;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        Paint paint = this.c;
+        Paint paint2 = this.b;
+        super.onDraw(canvas);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), 255, 31);
+        float f3 = 3.0f;
+        int measuredWidth = (getMeasuredWidth() / 2) - bm.M(3.0f);
+        int M = bm.M(1.0f) + ((bm.M(1.0f) + measuredWidth) * 7);
+        f73 f73Var = f73.g;
+        float f4 = this.f;
+        if (f4 > 0.4f) {
+            f = (f4 - 0.4f) / 0.6f;
+        } else {
+            f = 0.0f;
+        }
+        float interpolation = f73Var.getInterpolation(f);
+        float f5 = (this.n * interpolation) + ((1.0f - interpolation) * this.h);
+        canvas.save();
+        canvas.translate(0.0f, (-ss9.f(4.0f, getMeasuredHeight(), M)) * f5);
+        int i = 0;
+        for (int i2 = 7; i < i2; i2 = 7) {
+            int M2 = ((bm.M(1.0f) + measuredWidth) * i) + bm.M(f3);
+            RectF rectF = bm.P;
+            float f6 = M2;
+            float f7 = M2 + measuredWidth;
+            rectF.set(0.0f, f6, measuredWidth, f7);
+            canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), paint2);
+            rectF.set(bm.M(1.0f) + measuredWidth, f6, ss9.v(1.0f, measuredWidth, measuredWidth), f7);
+            canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), paint2);
+            i++;
+            f3 = f3;
+        }
+        float f8 = f3;
+        canvas.restore();
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), bm.M(4.0f), this.d);
+        canvas.translate(0.0f, getMeasuredHeight() - bm.M(4.0f));
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), bm.M(4.0f), this.e);
+        canvas.restore();
+        float measuredHeight = ((getMeasuredHeight() - bm.M(21.0f)) * f5) + bm.M(f8);
+        RectF rectF2 = bm.P;
+        rectF2.set(getMeasuredWidth() - bm.M(f8), measuredHeight, getMeasuredWidth(), bm.M(15.0f) + measuredHeight);
+        canvas.drawRoundRect(rectF2, bm.M(1.5f), bm.M(1.5f), paint);
+        float centerY = rectF2.centerY();
+        float M3 = bm.M(0.5f) + measuredWidth;
+        rectF2.set(M3 - bm.M(8.0f), centerY - bm.M(f8), M3 + bm.M(8.0f), centerY + bm.M(f8));
+        canvas.drawRoundRect(rectF2, bm.M(f8), bm.M(f8), paint);
+        float f9 = this.f + 0.016f;
+        this.f = f9;
+        if (f9 > 1.0f) {
+            this.h = this.n;
+            float abs = Math.abs(this.a.nextInt() % 1001) / 1000.0f;
+            this.n = abs;
+            if (abs > this.h) {
+                f2 = abs + 0.3f;
+                this.n = f2;
+            } else {
+                f2 = abs - 0.3f;
+                this.n = f2;
+            }
+            this.n = Math.max(0.0f, Math.min(1.0f, f2));
+            this.f = 0.0f;
+        }
+        invalidate();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        rsa rsaVar = this.b;
-        switch (b) {
-            case 0:
-                rsaVar.j0();
-                return;
-            case 1:
-                rsaVar.u2 = (int) rsaVar.S0.c(rsa.A2);
-                rsaVar.p();
-                if (rsaVar.b0 != null) {
-                    rsaVar.K1();
-                }
-                lra[] lraVarArr = rsaVar.n0;
-                if (lraVarArr != null) {
-                    for (lra lraVar : lraVarArr) {
-                        if (lraVar != null) {
-                            int paddingTop = lraVar.h.getPaddingTop();
-                            upa upaVar = lraVar.h;
-                            int paddingLeft = upaVar.getPaddingLeft();
-                            int V = rsaVar.V(lraVar.F);
-                            int paddingRight = lraVar.h.getPaddingRight();
-                            upa upaVar2 = lraVar.h;
-                            int U = rsaVar.U(rsaVar.w0());
-                            upaVar2.j3 = U;
-                            upaVar.setPadding(paddingLeft, V, paddingRight, U);
-                            bm.K(lraVar.h, new toa(lraVar, paddingTop - lraVar.h.getPaddingTop(), (byte) 0));
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 2:
-                rsaVar.setVisibleHeight(rsaVar.S1);
-                return;
-            case 3:
-                dk.P(rsaVar.getContext(), rsaVar.y1, rsaVar.I1, new roa(rsaVar));
-                return;
-            case 4:
-                Bundle j = e37.j(2, "type");
-                j.putLong("dialog_id", -rsaVar.g1.id);
-                xs6 xs6Var = new xs6(j, null);
-                xs6Var.c = rsaVar.g1;
-                rsaVar.y1.presentFragment(xs6Var);
-                return;
-            case 5:
-                e eVar = rsaVar.y1;
-                xlb D = xlb.D(eVar.getParentActivity(), eVar.getCurrentAccount());
-                long j2 = rsaVar.m1;
-                String currentLang = rsaVar.a0.getCurrentLang();
-                D.w0 = j2;
-                D.x0 = currentLang;
-                D.R(null);
-                D.w0 = j2;
-                D.x0 = currentLang;
-                return;
-            case 6:
-                rsaVar.a0.f();
-                return;
-            case 7:
-                lpa lpaVar = rsaVar.a0;
-                if (lpaVar.d()) {
-                    lpaVar.h();
-                    return;
-                } else {
-                    lpaVar.f();
-                    return;
-                }
-            case 8:
-                lpa lpaVar2 = rsaVar.a0;
-                lpaVar2.b(lpaVar2.getCurrentLang());
-                return;
-            case 9:
-                e eVar2 = rsaVar.y1;
-                eVar2.getMessagesController().c5(false);
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", eVar2.getUserConfig().e());
-                eVar2.presentFragment(new gw1(bundle), true);
-                return;
-            case 10:
-                e eVar3 = rsaVar.y1;
-                try {
-                    qy6 mediaDataController = eVar3.getMediaDataController();
-                    long e = eVar3.getUserConfig().e();
-                    Pattern pattern = qy6.U1;
-                    mediaDataController.z0(e, 0, null);
-                    return;
-                } catch (Exception e2) {
-                    cg4.g(e2, true);
-                    return;
-                }
-            case 11:
-                e eVar4 = rsaVar.y1;
-                TLRPC.User f = eVar4.getUserConfig().f();
-                dk.r(eVar4, false, null, f, false, true, false, true, new y0a(rsaVar, f, (byte) 7));
-                return;
-            case 12:
-                mpa mpaVar = rsaVar.b0;
-                mpaVar.getClass();
-                mpaVar.i(new p29(mpaVar, (byte) 1), null);
-                return;
-            case 13:
-                rsaVar.b0.setReordering(true);
-                return;
-            case 14:
-                if (!rsaVar.q0()) {
-                    rsaVar.H1();
-                    return;
-                }
-                return;
-            default:
-                rsaVar.p1(false);
-                cva cvaVar = rsaVar.I;
-                if (cvaVar != null) {
-                    cvaVar.x(true);
-                } else {
-                    rsaVar.H.r(true);
-                }
-                rsaVar.d1 = 0;
-                return;
+    public final void updateColors() {
+        try {
+            Paint paint = this.b;
+            int i = gyb.ag;
+            paint.setColor(hp2.o(gyb.v0(null, i, false), 76));
+            this.c.setColor(gyb.v0(null, i, false));
+            invalidate();
+        } catch (Exception e) {
+            cg4.g(e, true);
         }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

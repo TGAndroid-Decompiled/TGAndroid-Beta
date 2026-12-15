@@ -1,44 +1,54 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.ViewGroup;
+import android.animation.ValueAnimator;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class reb extends dg9 {
-    public final Activity c;
-    public final seb d;
+public final class reb implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final eq b;
+    public final int c;
 
-    public reb(seb sebVar, Activity activity) {
-        this.d = sebVar;
-        this.c = activity;
+    public reb(eq eqVar, int i, byte b) {
+        this.a = b;
+        this.b = eqVar;
+        this.c = i;
     }
 
     @Override
-    public final boolean D(fh9 fh9Var) {
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        return this.d.c.size();
-    }
-
-    @Override
-    public final void t(fh9 fh9Var, int i) {
-        dt dtVar = (dt) fh9Var.a;
-        ArrayList arrayList = this.d.c;
-        TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(i);
-        boolean z = true;
-        if (i == arrayList.size() - 1) {
-            z = false;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = this.c;
+        eq eqVar = this.b;
+        switch (b) {
+            case 0:
+                Float f = (Float) valueAnimator.getAnimatedValue();
+                f.getClass();
+                ((ArrayList) eqVar.d).set(i, f);
+                return;
+            case 1:
+                Float f2 = (Float) valueAnimator.getAnimatedValue();
+                f2.getClass();
+                ((ArrayList) eqVar.e).set(i, f2);
+                return;
+            case 2:
+                Float f3 = (Float) valueAnimator.getAnimatedValue();
+                f3.getClass();
+                ((ArrayList) eqVar.f).set(i, f3);
+                return;
+            case 3:
+                Float f4 = (Float) valueAnimator.getAnimatedValue();
+                f4.getClass();
+                ((ArrayList) eqVar.d).set(i, f4);
+                return;
+            case 4:
+                Float f5 = (Float) valueAnimator.getAnimatedValue();
+                f5.getClass();
+                ((ArrayList) eqVar.e).set(i, f5);
+                return;
+            default:
+                Float f6 = (Float) valueAnimator.getAnimatedValue();
+                f6.getClass();
+                ((ArrayList) eqVar.f).set(i, f6);
+                return;
         }
-        dtVar.b(stickerSetCovered, z);
-    }
-
-    @Override
-    public final fh9 x(ViewGroup viewGroup, int i) {
-        dt dtVar = new dt(this.c, false);
-        dtVar.setLayoutParams(new rg9(-1, bm.M(82.0f)));
-        return new fh9(dtVar);
     }
 }

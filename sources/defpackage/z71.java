@@ -10,13 +10,13 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import java.util.HashSet;
-public final class z71 extends FrameLayout implements xxb {
+public final class z71 extends FrameLayout implements zxb {
     public float[] E;
     public final l81 F;
     public final jo a;
     public final TextView[] b;
     public final RectF c;
-    public final oh6 d;
+    public final qh6 d;
     public Float e;
     public Float f;
     public final gn h;
@@ -33,7 +33,7 @@ public final class z71 extends FrameLayout implements xxb {
         this.F = l81Var;
         this.b = new TextView[3];
         this.c = new RectF();
-        this.d = new oh6();
+        this.d = new qh6();
         f73 f73Var = f73.h;
         this.h = new gn(450L, this, f73Var);
         this.n = new gn(450L, this, f73Var);
@@ -46,36 +46,36 @@ public final class z71 extends FrameLayout implements xxb {
         joVar.b(0.35f, 350L, f73Var);
         joVar.setTypeface(bm.o());
         joVar.setTextSize(bm.M(20.0f));
-        joVar.setText(ii6.M0(2131744376, null));
+        joVar.setText(ki6.M0(2131744376, null));
         joVar.setGravity(17);
-        gzb.U(joVar, eyb.A6, null);
-        addView(joVar, j3f.e(-2, 26, 49));
+        izb.U(joVar, gyb.A6, null);
+        addView(joVar, l3f.e(-2, 26, 49));
         for (int i = 0; i < 3; i++) {
             this.b[i] = new TextView(context);
             this.b[i].setTextSize(1, 13.0f);
             this.b[i].setGravity(17);
             this.b[i].setPadding(bm.M(24.0f), 0, bm.M(24.0f), 0);
             if (i == 0) {
-                this.b[i].setText(ii6.M0(2131744375, null));
+                this.b[i].setText(ki6.M0(2131744375, null));
             } else if (i == 1) {
                 this.b[i].setAlpha(0.0f);
-                this.b[i].setText(ii6.M0(2131744373, null));
+                this.b[i].setText(ki6.M0(2131744373, null));
                 this.b[i].setVisibility(4);
             } else if (i == 2) {
-                this.b[i].setText(ii6.M0(2131744381, null));
+                this.b[i].setText(ki6.M0(2131744381, null));
                 this.b[i].setAlpha(0.0f);
                 this.b[i].setVisibility(4);
             }
-            gzb.X(this.b[i], eyb.v6, null);
+            izb.X(this.b[i], gyb.v6, null);
             View view = this.b[i];
             if (i == 2) {
                 f = 12.0f;
             } else {
                 f = -6.0f;
             }
-            addView(view, j3f.d(-2, -2.0f, 17, 0.0f, f, 0.0f, 0.0f));
+            addView(view, l3f.d(-2, -2.0f, 17, 0.0f, f, 0.0f, 0.0f));
         }
-        this.d.g(eyb.v0(null, eyb.t8, false), eyb.p1(0.2f, eyb.v0(null, eyb.v6, false)));
+        this.d.g(gyb.v0(null, gyb.t8, false), gyb.p1(0.2f, gyb.v0(null, gyb.v6, false)));
         this.d.k(4.0f);
         this.d.setCallback(this);
     }
@@ -106,24 +106,24 @@ public final class z71 extends FrameLayout implements xxb {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(eyb.t8));
+        hashSet.add(Integer.valueOf(gyb.t8));
     }
 
     public final void b(float f, float f2, boolean z) {
         String M0;
         if (z) {
-            M0 = ii6.M0(2131744376, null);
+            M0 = ki6.M0(2131744376, null);
         } else {
-            M0 = ii6.M0(2131744382, null);
+            M0 = ki6.M0(2131744382, null);
         }
         this.a.setText(M0);
         if (z) {
             int i = (f > 0.01f ? 1 : (f == 0.01f ? 0 : -1));
             TextView[] textViewArr = this.b;
             if (i < 0) {
-                textViewArr[1].setText(ii6.a0(null, null, 2131744372, l81.m0(f)));
+                textViewArr[1].setText(ki6.a0(null, null, 2131744372, l81.m0(f)));
             } else {
-                textViewArr[1].setText(ii6.a0(null, null, 2131744373, l81.m0(f)));
+                textViewArr[1].setText(ki6.a0(null, null, 2131744373, l81.m0(f)));
             }
             c(1);
         } else {
@@ -279,8 +279,8 @@ public final class z71 extends FrameLayout implements xxb {
             floatValue2 = f5.floatValue();
         }
         float e3 = this.n.e(false, floatValue2);
-        int i2 = eyb.t8;
-        int v0 = eyb.v0(null, i2, false);
+        int i2 = gyb.t8;
+        int v0 = gyb.v0(null, i2, false);
         Paint paint = this.s;
         paint.setColor(v0);
         paint.setAlpha((int) (paint.getAlpha() * alpha));
@@ -294,12 +294,12 @@ public final class z71 extends FrameLayout implements xxb {
         } else {
             rectF = rectF3;
         }
-        oh6 oh6Var = this.d;
-        oh6Var.f(rectF);
-        oh6Var.setAlpha((int) (255.0f * alpha * e));
-        oh6Var.draw(canvas);
-        int i3 = eyb.b7;
-        int f7 = hp2.f(0.75f, eyb.v0(null, i3, false), eyb.v0(null, i2, false));
+        qh6 qh6Var = this.d;
+        qh6Var.f(rectF);
+        qh6Var.setAlpha((int) (255.0f * alpha * e));
+        qh6Var.draw(canvas);
+        int i3 = gyb.b7;
+        int f7 = hp2.f(0.75f, gyb.v0(null, i3, false), gyb.v0(null, i2, false));
         Paint paint2 = this.x;
         paint2.setColor(f7);
         paint2.setAlpha((int) (paint2.getAlpha() * alpha));
@@ -317,7 +317,7 @@ public final class z71 extends FrameLayout implements xxb {
         } else {
             i = i3;
         }
-        int v02 = eyb.v0(null, i, false);
+        int v02 = gyb.v0(null, i, false);
         Paint paint3 = this.w;
         paint3.setColor(v02);
         paint3.setAlpha((int) (paint3.getAlpha() * alpha));
@@ -368,9 +368,9 @@ public final class z71 extends FrameLayout implements xxb {
     @Override
     public final void updateColors() {
         try {
-            oh6 oh6Var = this.d;
-            if (oh6Var != null) {
-                oh6Var.g(eyb.v0(null, eyb.t8, false), eyb.p1(0.2f, eyb.v0(null, eyb.v6, false)));
+            qh6 qh6Var = this.d;
+            if (qh6Var != null) {
+                qh6Var.g(gyb.v0(null, gyb.t8, false), gyb.p1(0.2f, gyb.v0(null, gyb.v6, false)));
                 invalidate();
             }
         } catch (Exception e) {

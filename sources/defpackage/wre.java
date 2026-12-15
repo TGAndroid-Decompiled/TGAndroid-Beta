@@ -1,10 +1,4 @@
 package defpackage;
-
-import java.util.logging.Logger;
-public abstract class wre {
-    public static final int a = 0;
-
-    static {
-        Logger.getLogger(wre.class.getName());
-    }
+public abstract class wre extends xed implements jxe {
+    public static final int b = 0;
 }

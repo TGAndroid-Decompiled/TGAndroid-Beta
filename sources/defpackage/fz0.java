@@ -112,9 +112,9 @@ public final class fz0 extends la4 {
             rect.set((int) (rectF.left + bounds.left), (int) (rectF.centerY() + bounds.top), (int) (rectF.left + bounds.right), (int) (rectF.centerY() + bounds.bottom));
             v4Var.h(rect);
             if (TextUtils.isEmpty(str)) {
-                l2 = ii6.M0(2131752000, null);
+                l2 = ki6.M0(2131752000, null);
             } else {
-                l2 = o40.l(new StringBuilder(ii6.M0(2131752000, null)), ", ", str);
+                l2 = o40.l(new StringBuilder(ki6.M0(2131752000, null)), ", ", str);
             }
             v4Var.j(l2);
             return;
@@ -122,9 +122,9 @@ public final class fz0 extends la4 {
         rect.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
         v4Var.h(rect);
         if (TextUtils.isEmpty(str)) {
-            l = ii6.M0(2131747459, null);
+            l = ki6.M0(2131747459, null);
         } else {
-            l = o40.l(new StringBuilder(ii6.M0(2131747459, null)), ", ", str);
+            l = o40.l(new StringBuilder(ki6.M0(2131747459, null)), ", ", str);
         }
         v4Var.j(l);
     }

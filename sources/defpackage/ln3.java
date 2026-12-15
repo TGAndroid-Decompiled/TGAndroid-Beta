@@ -15,9 +15,9 @@ public final class ln3 extends LinearLayout {
     public fw2 c;
     public boolean d;
     public ValueAnimator e;
-    public final hb9 f;
+    public final jb9 f;
     public final TextView h;
-    public final cxb n;
+    public final exb n;
     public int r;
     public int s;
     public final int w;
@@ -25,26 +25,26 @@ public final class ln3 extends LinearLayout {
     public ln3(Context context) {
         super(context);
         this.r = -1;
-        this.w = glc.t0;
+        this.w = ilc.t0;
         setGravity(17);
         setOrientation(1);
         setOnTouchListener(new y52((byte) 4));
         ?? imageView = new ImageView(context);
         this.f = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView((View) imageView, j3f.d(100, 100.0f, 17, 52.0f, 4.0f, 52.0f, 0.0f));
+        addView((View) imageView, l3f.d(100, 100.0f, 17, 52.0f, 4.0f, 52.0f, 0.0f));
         imageView.setOnClickListener(new vh3(this, (byte) 3));
         TextView textView = new TextView(context);
         this.h = textView;
-        zu2.s(textView, eyb.g9, null, 1, 20.0f);
+        zu2.s(textView, gyb.g9, null, 1, 20.0f);
         textView.setGravity(17);
-        addView(textView, j3f.d(-1, -2.0f, 51, 52.0f, 10.0f, 52.0f, 0.0f));
+        addView(textView, l3f.d(-1, -2.0f, 51, 52.0f, 10.0f, 52.0f, 0.0f));
         ?? viewSwitcher = new ViewSwitcher(context);
         this.n = viewSwitcher;
         viewSwitcher.setFactory(new in3(context, (byte) 0));
         viewSwitcher.setInAnimation(context, 2130771980);
         viewSwitcher.setOutAnimation(context, 2130771981);
-        addView((View) viewSwitcher, j3f.d(-1, -2.0f, 51, 52.0f, 7.0f, 52.0f, 0.0f));
+        addView((View) viewSwitcher, l3f.d(-1, -2.0f, 51, 52.0f, 7.0f, 52.0f, 0.0f));
     }
 
     public final void a(boolean z) {
@@ -54,7 +54,7 @@ public final class ln3 extends LinearLayout {
         }
         this.d = true;
         if (z) {
-            String M0 = ii6.M0(2131747875, null);
+            String M0 = ki6.M0(2131747875, null);
             if (bm.R1() && !bm.Q1()) {
                 M0 = M0.replace('\n', ' ');
             }
@@ -121,10 +121,10 @@ public final class ln3 extends LinearLayout {
             if (getParent() instanceof bn0) {
                 size2 -= ((bn0) getParent()).g3;
             }
-            ArrayList arrayList = mj7.s1(this.w).s;
+            ArrayList arrayList = oj7.s1(this.w).s;
             if (!arrayList.isEmpty()) {
                 int M = bm.M(72.0f);
-                size2 = dt8.C(50.0f, (arrayList.size() + (arrayList.size() * M)) - 1, size2);
+                size2 = ft8.C(50.0f, (arrayList.size() + (arrayList.size() * M)) - 1, size2);
             }
             super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
             return;

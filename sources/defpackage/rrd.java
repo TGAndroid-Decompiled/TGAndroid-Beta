@@ -1,14 +1,28 @@
 package defpackage;
 
-import android.os.Looper;
-public final class rrd {
-    public static final cl6 c = new cl6("MediaRouterOPTListener", null);
-    public final std a;
-    public final bi9 b;
+import java.io.Serializable;
+public final class rrd extends n3 implements Serializable {
+    public final Object b;
+    public final m3 c;
 
-    public rrd(std stdVar) {
-        l7f.h(stdVar);
-        this.a = stdVar;
-        this.b = new bi9(Looper.getMainLooper(), (byte) 3);
+    public rrd(Object obj, m3 m3Var) {
+        super((byte) 1, false);
+        this.b = obj;
+        this.c = m3Var;
+    }
+
+    @Override
+    public final Object getKey() {
+        return this.b;
+    }
+
+    @Override
+    public final Object getValue() {
+        return this.c;
+    }
+
+    @Override
+    public final Object setValue(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

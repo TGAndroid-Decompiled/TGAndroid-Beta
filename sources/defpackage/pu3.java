@@ -2,7 +2,7 @@ package defpackage;
 
 import android.os.Looper;
 public interface pu3 {
-    public static final wtf u = new wtf((byte) 18);
+    public static final ytf u = new ytf((byte) 18);
 
     void a();
 
@@ -10,7 +10,7 @@ public interface pu3 {
 
     ou3 e(mu3 mu3Var, is4 is4Var);
 
-    void n(Looper looper, dp8 dp8Var);
+    void n(Looper looper, fp8 fp8Var);
 
     int o(is4 is4Var);
 

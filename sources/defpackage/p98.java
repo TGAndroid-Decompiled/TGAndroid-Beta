@@ -1,33 +1,22 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
-public final class p98 extends View implements xxb {
-    public Paint a;
-    public Paint b;
-    public float c;
+import java.util.TimerTask;
+public final class p98 extends TimerTask {
+    public final q98 a;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = (int) (getMeasuredWidth() * this.c);
-        canvas.drawRect(0.0f, 0.0f, measuredWidth, getMeasuredHeight(), this.b);
-        canvas.drawRect(measuredWidth, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.a);
+    public p98(q98 q98Var) {
+        this.a = q98Var;
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            this.a.setColor(eyb.v0(null, eyb.Pi, false));
-            this.b.setColor(eyb.v0(null, eyb.Qi, false));
-            invalidate();
-        } catch (Exception e) {
-            cg4.g(e, true);
+    public final void run() {
+        q98 q98Var = this.a;
+        if (q98Var.w == null) {
+            return;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        double currentTimeMillis = System.currentTimeMillis();
+        q98Var.E = (int) (q98Var.E - (currentTimeMillis - q98Var.G));
+        q98Var.G = currentTimeMillis;
+        bm.f3(new j28(this, (byte) 10));
     }
 }

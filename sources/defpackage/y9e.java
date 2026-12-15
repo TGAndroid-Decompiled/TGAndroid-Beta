@@ -1,10 +1,8 @@
 package defpackage;
-public final class y9e {
-    public final pyd a;
-    public final z9e b;
-
-    public y9e(pyd pydVar, String str, Object[] objArr) {
-        this.a = pydVar;
-        this.b = new z9e(pydVar.getClass(), str, objArr);
+public abstract class y9e {
+    public static gs2 a() {
+        ?? i26Var = new i26(true);
+        i26Var.y(null);
+        return i26Var;
     }
 }

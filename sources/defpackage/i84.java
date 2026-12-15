@@ -1,5 +1,5 @@
 package defpackage;
-public enum i84 implements ry7 {
+public enum i84 implements ty7 {
     EVENT_TYPE_UNKNOWN(0),
     SESSION_START(1);
     

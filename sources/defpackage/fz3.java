@@ -14,15 +14,15 @@ public final class fz3 extends View {
     public final gz3 e;
     public ImageReceiver f;
     public long h;
-    public final vt5[] n;
+    public final xt5[] n;
     public ImageReceiver r;
     public final e61 s;
     public boolean w;
 
     public fz3(Context context, gz3 gz3Var) {
         super(context);
-        this.c = glc.t0;
-        this.n = new vt5[2];
+        this.c = ilc.t0;
+        this.n = new xt5[2];
         this.s = new e61(this);
         setPadding(bm.M(2.0f), bm.M(2.0f), bm.M(2.0f), bm.M(2.0f));
         this.e = gz3Var;
@@ -50,7 +50,7 @@ public final class fz3 extends View {
                 if (!z) {
                     i2 = 16388;
                 }
-                if (ze6.e(i2)) {
+                if (bf6.e(i2)) {
                     i = 3;
                 } else {
                     i = 13;
@@ -186,10 +186,10 @@ public final class fz3 extends View {
                 } else {
                     str = "80_80";
                 }
-                if (!ze6.e(1)) {
+                if (!bf6.e(1)) {
                     str = str.concat("_firstframe");
                 }
-                this.f.Z(tt5.b(document), str, tt5.c(x, document), "80_80", null, 0L, null, document, 0);
+                this.f.Z(vt5.b(document), str, vt5.c(x, document), "80_80", null, 0L, null, document, 0);
                 return;
             }
             return;

@@ -1,123 +1,135 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.graphics.Matrix;
 import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.MotionEvent;
 import android.view.TextureView;
+import android.view.View;
+import android.widget.FrameLayout;
 import org.telegram.messenger.ImageReceiver;
-public final class ga7 extends yd2 {
-    public final gn0 je;
-    public final float[] ke;
-    private final Path le;
-    public final Paint me;
-    public final Rect ne;
-    public final RectF oe;
-    public final ha7 pe;
+public final class ga7 extends FrameLayout {
+    public final Matrix a;
+    public final float[] b;
+    private final Path c;
+    public final l58 d;
 
-    public ga7(ha7 ha7Var, Context context, int i, ja7 ja7Var) {
-        super(context, i, false, null, ja7Var);
-        this.pe = ha7Var;
-        this.je = new gn0(ha7Var.d, this, 10, false);
-        this.ke = new float[8];
-        this.le = new Path();
-        Paint paint = new Paint();
-        this.me = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        this.ne = new Rect();
-        this.oe = new RectF();
+    public ga7(l58 l58Var, Context context) {
+        super(context);
+        this.d = l58Var;
+        this.a = new Matrix();
+        this.b = new float[8];
+        this.c = new Path();
     }
 
     @Override
-    public final Paint Z1(float f, int i) {
-        if (i == 1) {
-            this.pe.h.x0 = true;
-            Paint c = this.je.c(f);
-            if (c != null) {
-                return c;
-            }
-        }
-        return this.N.b(f, i);
-    }
-
-    @Override
-    public final boolean k1(Canvas canvas) {
-        v10 v10Var;
-        float[] fArr;
-        ImageReceiver photoImage = getPhotoImage();
-        ha7 ha7Var = this.pe;
-        j58 j58Var = ha7Var.h;
-        if (ha7Var.f && photoImage != null && (((v10Var = ha7Var.e) != null && v10Var.g && v10Var.d && j58Var.z0) || j58Var.w0 || (j58Var.y0 != null && j58Var.O0.j0))) {
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        yd2 cell;
+        ImageReceiver photoImage;
+        l58 l58Var = this.d;
+        ha7 ha7Var = l58Var.t0;
+        if (view == l58Var.y0) {
+            cell = l58Var.getCell();
             int i = 0;
+            if (cell == null || (photoImage = cell.getPhotoImage()) == null) {
+                return false;
+            }
+            Matrix matrix = this.a;
+            matrix.reset();
+            float max = Math.max(photoImage.N0 / l58Var.A0, photoImage.O0 / l58Var.B0);
+            matrix.postScale((l58Var.A0 / l58Var.y0.getWidth()) * max, (l58Var.B0 / l58Var.y0.getHeight()) * max);
+            matrix.postTranslate((photoImage.r() + (cell.getX() + ha7Var.getX())) - ((l58Var.A0 * max) / 2.0f), (photoImage.s() + (cell.getY() + ha7Var.getY())) - ((l58Var.B0 * max) / 2.0f));
+            l58Var.y0.setTransform(matrix);
+            canvas.save();
+            this.c.rewind();
+            bm.P.set(cell.getX() + ha7Var.getX() + photoImage.L0, cell.getY() + ha7Var.getY() + photoImage.M0, photoImage.w() + cell.getX() + ha7Var.getX(), photoImage.x() + cell.getY() + ha7Var.getY());
             while (true) {
                 int[] iArr = photoImage.X0;
                 int length = iArr.length;
-                fArr = this.ke;
-                if (i >= length) {
-                    break;
-                }
-                int i2 = i << 1;
-                float f = iArr[i];
-                fArr[i2] = f;
-                fArr[i2 + 1] = f;
-                i++;
-            }
-            RectF rectF = bm.P;
-            rectF.set(photoImage.L0, photoImage.M0, photoImage.w(), photoImage.x());
-            this.le.rewind();
-            this.le.addRoundRect(rectF, fArr, Path.Direction.CW);
-            TextureView textureView = j58Var.y0;
-            if (textureView != null && j58Var.O0.j0) {
-                Bitmap bitmap = textureView.getBitmap();
-                if (bitmap != null) {
-                    canvas.save();
-                    canvas.clipPath(this.le);
-                    canvas.translate(-getX(), -getY());
-                    float max = Math.max(photoImage.N0 / j58Var.A0, photoImage.O0 / j58Var.B0);
-                    canvas.translate(photoImage.r() - ((j58Var.A0 * max) / 2.0f), photoImage.s() - ((j58Var.B0 * max) / 2.0f));
-                    canvas.scale((j58Var.A0 / j58Var.y0.getWidth()) * max, (j58Var.B0 / j58Var.y0.getHeight()) * max);
-                    int width = bitmap.getWidth();
-                    int height = bitmap.getHeight();
-                    Rect rect = this.ne;
-                    rect.set(0, 0, width, height);
-                    RectF rectF2 = this.oe;
-                    rectF2.set(0.0f, 0.0f, j58Var.y0.getWidth(), j58Var.y0.getHeight());
-                    canvas.drawBitmap(bitmap, rect, rectF2, (Paint) null);
+                float[] fArr = this.b;
+                if (i < length) {
+                    int i2 = i << 1;
+                    float f = iArr[i];
+                    fArr[i2] = f;
+                    fArr[i2 + 1] = f;
+                    i++;
+                } else {
+                    this.c.addRoundRect(bm.P, fArr, Path.Direction.CW);
+                    canvas.clipPath(this.c);
+                    boolean drawChild = super.drawChild(canvas, view, j);
                     canvas.restore();
-                    return true;
+                    return drawChild;
                 }
-                return super.k1(canvas);
             }
-            canvas.drawPath(this.le, this.me);
-            return true;
-        }
-        return super.k1(canvas);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        ha7 ha7Var = this.pe;
-        v10 v10Var = ha7Var.e;
-        if ((v10Var != null && v10Var.g && v10Var.d) || ha7Var.h.w0) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
         } else {
-            canvas2 = canvas;
-            canvas2.save();
+            return super.drawChild(canvas, view, j);
         }
-        c1(canvas2);
-        canvas2.restore();
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        l58 l58Var = this.d;
+        ha7 ha7Var = l58Var.t0;
+        int measuredWidth = ha7Var.getMeasuredWidth();
+        for (int i5 = 0; i5 < ha7Var.getChildCount(); i5++) {
+            View childAt = ha7Var.getChildAt(i5);
+            int left = childAt.getLeft();
+            childAt.getRight();
+            if (childAt instanceof yd2) {
+                yd2 yd2Var = (yd2) childAt;
+                left = childAt.getLeft() + yd2Var.getBoundsLeft();
+                childAt.getLeft();
+                yd2Var.getBoundsRight();
+            } else if (childAt instanceof lm1) {
+                lm1 lm1Var = (lm1) childAt;
+                left = childAt.getLeft() + lm1Var.getBoundsLeft();
+                childAt.getLeft();
+                lm1Var.getBoundsRight();
+            }
+            measuredWidth = Math.min(left, measuredWidth);
+        }
+        ha7Var.layout(-measuredWidth, 0, ha7Var.getMeasuredWidth() - measuredWidth, ha7Var.getMeasuredHeight());
+        TextureView textureView = l58Var.y0;
+        if (textureView != null) {
+            textureView.layout(0, 0, getMeasuredWidth(), ha7Var.getMeasuredHeight());
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int left;
+        int boundsRight;
+        l58 l58Var = this.d;
+        ha7 ha7Var = l58Var.t0;
+        ha7Var.measure(i, 0);
+        TextureView textureView = l58Var.y0;
+        if (textureView != null) {
+            textureView.measure(View.MeasureSpec.makeMeasureSpec(ha7Var.getMeasuredWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(ha7Var.getMeasuredHeight(), 1073741824));
+        }
+        int measuredWidth = ha7Var.getMeasuredWidth();
+        int i3 = 0;
+        for (int i4 = 0; i4 < ha7Var.getChildCount(); i4++) {
+            View childAt = ha7Var.getChildAt(i4);
+            int left2 = childAt.getLeft();
+            int right = childAt.getRight();
+            if (childAt instanceof yd2) {
+                yd2 yd2Var = (yd2) childAt;
+                left2 = childAt.getLeft() + yd2Var.getBoundsLeft();
+                left = childAt.getLeft();
+                boundsRight = yd2Var.getBoundsRight();
+            } else if (childAt instanceof lm1) {
+                lm1 lm1Var = (lm1) childAt;
+                left2 = childAt.getLeft() + lm1Var.getBoundsLeft();
+                left = childAt.getLeft();
+                boundsRight = lm1Var.getBoundsRight();
+            } else {
+                measuredWidth = Math.min(left2, measuredWidth);
+                i3 = Math.max(right, i3);
+            }
+            right = boundsRight + left;
+            measuredWidth = Math.min(left2, measuredWidth);
+            i3 = Math.max(right, i3);
+        }
+        setMeasuredDimension(i3 - measuredWidth, ha7Var.getMeasuredHeight());
     }
 }

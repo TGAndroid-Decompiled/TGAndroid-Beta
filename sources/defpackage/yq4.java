@@ -2,12 +2,12 @@ package defpackage;
 public final class yq4 extends rz2 {
     public Object a;
     public int b;
-    public final v37 c;
+    public final x37 c;
     public vq4 d;
 
-    public yq4(v37 v37Var, qz2 qz2Var) {
+    public yq4(x37 x37Var, qz2 qz2Var) {
         super(qz2Var);
-        this.c = v37Var;
+        this.c = x37Var;
     }
 
     @Override

@@ -1,64 +1,112 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-public final class rh8 extends eg9 {
-    public final Paint g3;
-    public final Paint h3;
-    public boolean i3;
-    public boolean j3;
-    public final gn k3;
-    public final gn l3;
+import java.util.ArrayList;
+import org.telegram.tgnet.NativeByteBuffer;
+public final class rh8 {
+    public float a = 0.0f;
+    public float b = 25.0f;
+    public float c = 50.0f;
+    public float d = 75.0f;
+    public float e = 100.0f;
+    public float[] f;
 
-    public rh8(Context context) {
-        super(context, null);
-        Paint paint = new Paint(1);
-        this.g3 = paint;
-        Paint paint2 = new Paint(1);
-        this.h3 = paint2;
-        this.k3 = new gn(this);
-        this.l3 = new gn(this);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(8.0f), new int[]{-16777216, 0}, new float[]{0.0f, 1.0f}, tileMode));
-        paint2.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(8.0f), new int[]{0, -16777216}, new float[]{0.0f, 1.0f}, tileMode));
+    public final float[] a() {
+        float f = this.a;
+        float f2 = this.e;
+        char c = 2;
+        int i = 5;
+        char c2 = '\f';
+        char c3 = '\r';
+        float[] fArr = {-0.001f, f / 100.0f, 0.0f, f / 100.0f, 0.25f, this.b / 100.0f, 0.5f, this.c / 100.0f, 0.75f, this.d / 100.0f, 1.0f, f2 / 100.0f, 1.001f, f2 / 100.0f};
+        int i2 = 100;
+        ArrayList arrayList = new ArrayList(100);
+        ArrayList arrayList2 = new ArrayList(100);
+        arrayList2.add(Float.valueOf(fArr[0]));
+        arrayList2.add(Float.valueOf(fArr[1]));
+        int i3 = 1;
+        while (i3 < i) {
+            int i4 = (i3 - 1) << 1;
+            float f3 = fArr[i4];
+            float f4 = fArr[i4 + 1];
+            int i5 = i3 << 1;
+            float f5 = fArr[i5];
+            float f6 = fArr[i5 + 1];
+            int i6 = i3 + 1;
+            int i7 = i6 << 1;
+            char c4 = c;
+            float f7 = fArr[i7];
+            char c5 = c2;
+            float f8 = fArr[i7 + 1];
+            int i8 = (i3 + 2) << 1;
+            float f9 = fArr[i8];
+            float f10 = fArr[i8 + 1];
+            char c6 = c3;
+            int i9 = 1;
+            while (i9 < i2) {
+                float f11 = i9 * 0.01f;
+                float f12 = f11 * f11;
+                float f13 = f12 * f11;
+                float z = ((((((f5 * 3.0f) - f3) - (f7 * 3.0f)) + f9) * f13) + ((((f7 * 4.0f) + ((f3 * 2.0f) - (f5 * 5.0f))) - f9) * f12) + jo4.z(f7, f3, f11, f5 * 2.0f)) * 0.5f;
+                float max = Math.max(0.0f, Math.min(1.0f, ((((((f6 * 3.0f) - f4) - (f8 * 3.0f)) + f10) * f13) + ((((4.0f * f8) + ((2.0f * f4) - (5.0f * f6))) - f10) * f12) + jo4.z(f8, f4, f11, f6 * 2.0f)) * 0.5f));
+                if (z > f3) {
+                    arrayList2.add(Float.valueOf(z));
+                    arrayList2.add(Float.valueOf(max));
+                }
+                if ((i9 - 1) % 2 == 0) {
+                    arrayList.add(Float.valueOf(max));
+                }
+                i9++;
+                i2 = 100;
+            }
+            arrayList2.add(Float.valueOf(f7));
+            arrayList2.add(Float.valueOf(f8));
+            i3 = i6;
+            c = c4;
+            c2 = c5;
+            c3 = c6;
+            i = 5;
+            i2 = 100;
+        }
+        arrayList2.add(Float.valueOf(fArr[c2]));
+        arrayList2.add(Float.valueOf(fArr[c3]));
+        this.f = new float[arrayList.size()];
+        int i10 = 0;
+        while (true) {
+            float[] fArr2 = this.f;
+            if (i10 >= fArr2.length) {
+                break;
+            }
+            fArr2[i10] = ((Float) arrayList.get(i10)).floatValue();
+            i10++;
+        }
+        int size = arrayList2.size();
+        float[] fArr3 = new float[size];
+        for (int i11 = 0; i11 < size; i11++) {
+            fArr3[i11] = ((Float) arrayList2.get(i11)).floatValue();
+        }
+        return fArr3;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        super.dispatchDraw(canvas);
-        float f2 = 1.0f;
-        if (this.i3) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
+    public final boolean b() {
+        if (Math.abs(this.a - 0.0f) < 1.0E-5d && Math.abs(this.b - 25.0f) < 1.0E-5d && Math.abs(this.c - 50.0f) < 1.0E-5d && Math.abs(this.d - 75.0f) < 1.0E-5d && Math.abs(this.e - 100.0f) < 1.0E-5d) {
+            return true;
         }
-        Paint paint = this.g3;
-        paint.setAlpha((int) (this.k3.e(false, f) * 255.0f));
-        canvas.drawRect(0.0f, 0.0f, getWidth(), bm.M(8.0f), paint);
-        if (!this.j3) {
-            f2 = 0.0f;
-        }
-        Paint paint2 = this.h3;
-        paint2.setAlpha((int) (this.l3.e(false, f2) * 255.0f));
-        canvas.save();
-        canvas.translate(0.0f, getHeight() - bm.M(8.0f));
-        canvas.drawRect(0.0f, 0.0f, getWidth(), bm.M(8.0f), paint2);
-        canvas.restore();
+        return false;
     }
 
-    @Override
-    public final void p0(int i) {
-        boolean canScrollVertically = canScrollVertically(-1);
-        boolean canScrollVertically2 = canScrollVertically(1);
-        if (canScrollVertically == this.i3 && canScrollVertically2 == this.j3) {
-            return;
-        }
-        this.i3 = canScrollVertically;
-        this.j3 = canScrollVertically2;
-        invalidate();
+    public final void c(NativeByteBuffer nativeByteBuffer) {
+        this.a = nativeByteBuffer.readFloat(true);
+        this.b = nativeByteBuffer.readFloat(true);
+        this.c = nativeByteBuffer.readFloat(true);
+        this.d = nativeByteBuffer.readFloat(true);
+        this.e = nativeByteBuffer.readFloat(true);
+    }
+
+    public final void d(NativeByteBuffer nativeByteBuffer) {
+        nativeByteBuffer.writeFloat(this.a);
+        nativeByteBuffer.writeFloat(this.b);
+        nativeByteBuffer.writeFloat(this.c);
+        nativeByteBuffer.writeFloat(this.d);
+        nativeByteBuffer.writeFloat(this.e);
     }
 }

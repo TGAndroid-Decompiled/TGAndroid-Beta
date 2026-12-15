@@ -1,113 +1,53 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class spc {
-    public final boolean a;
-    public final int b;
-    public final int c;
-    public final ArrayList d;
+import android.content.Context;
+import java.nio.ByteBuffer;
+public final class spc extends kf3 {
+    public final xpc d;
 
-    public spc(upc upcVar) {
-        ArrayList arrayList = new ArrayList();
-        this.d = arrayList;
-        this.a = upcVar.b;
-        this.b = upcVar.i;
-        this.c = upcVar.j;
-        arrayList.add(upcVar);
+    public spc(xpc xpcVar, Context context) {
+        super(context);
+        this.d = xpcVar;
     }
 
-    public final upc a() {
-        ArrayList arrayList = this.d;
-        upc upcVar = null;
-        if (arrayList.isEmpty()) {
-            return null;
-        }
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            upc upcVar2 = (upc) obj;
-            if (upcVar2.b()) {
-                return upcVar2;
+    @Override
+    public final ed3 b(Context context) {
+        k40 k40Var = new k40(context, (byte) 2);
+        ?? obj = new Object();
+        obj.f = this.d;
+        ?? obj2 = new Object();
+        obj2.d = new float[0];
+        obj2.e = (byte) 3;
+        obj2.c = new float[513];
+        obj2.a = new float[1024];
+        obj2.b = new float[1024];
+        int[] iArr = new int[1024];
+        obj2.f = iArr;
+        iArr[0] = 0;
+        int i = 512;
+        int i2 = 1;
+        while (i2 < 1024) {
+            for (int i3 = 0; i3 < i2; i3++) {
+                int[] iArr2 = obj2.f;
+                iArr2[i3 + i2] = iArr2[i3] + i;
             }
+            i2 <<= 1;
+            i >>= 1;
         }
-        long j = Long.MAX_VALUE;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            upc upcVar3 = (upc) arrayList.get(i2);
-            if (upcVar3.k < j && vpc.C0(upcVar3.m)) {
-                j = upcVar3.k;
-                upcVar = upcVar3;
-            }
+        obj2.g = new float[1024];
+        obj2.h = new float[1024];
+        for (int i4 = 0; i4 < 1024; i4++) {
+            double d = (-3.1415927f) / i4;
+            obj2.g[i4] = (float) Math.sin(d);
+            obj2.h[i4] = (float) Math.cos(d);
         }
-        if (upcVar != null) {
-            return upcVar;
-        }
-        return (upc) arrayList.get(0);
-    }
-
-    public final int b() {
-        int min = Math.min(this.b, this.c);
-        if (Math.abs(min - 2160) < 55) {
-            return 2160;
-        }
-        if (Math.abs(min - 1440) < 55) {
-            return 1440;
-        }
-        if (Math.abs(min - 1080) < 55) {
-            return 1080;
-        }
-        if (Math.abs(min - 720) < 55) {
-            return 720;
-        }
-        if (Math.abs(min - 480) < 55) {
-            return 480;
-        }
-        if (Math.abs(min - 360) < 55) {
-            return 360;
-        }
-        if (Math.abs(min - 240) < 55) {
-            return 240;
-        }
-        if (Math.abs(min - 144) < 55) {
-            return 144;
-        }
-        return min;
-    }
-
-    public final String toString() {
-        String str;
-        boolean z = hoa.N0;
-        boolean z2 = this.a;
-        String str2 = "";
-        if (z) {
-            StringBuilder sb = new StringBuilder();
-            sb.append(this.b);
-            sb.append("x");
-            sb.append(this.c);
-            if (!z2) {
-                str = "";
-            } else {
-                str = " (" + ii6.M0(2131746092, null) + ")";
-            }
-            sb.append(str);
-            sb.append("\n");
-            ArrayList arrayList = this.d;
-            sb.append(bm.j0((long) ((upc) arrayList.get(0)).l, false, false).replace(" ", ""));
-            sb.append("/s");
-            if (((upc) arrayList.get(0)).m != null) {
-                str2 = ", " + ((upc) arrayList.get(0)).m;
-            }
-            sb.append(str2);
-            return sb.toString();
-        }
-        StringBuilder sb2 = new StringBuilder();
-        sb2.append(b());
-        sb2.append("p");
-        if (z2) {
-            str2 = " (" + ii6.M0(2131746092, null) + ")";
-        }
-        sb2.append(str2);
-        return sb2.toString();
+        obj.c = obj2;
+        obj.d = new float[1024];
+        obj.a = 0;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(8192);
+        obj.e = allocateDirect;
+        allocateDirect.position(0);
+        k40Var.d = new y37(new w30[]{new hub(obj)});
+        return k40Var.b();
     }
 }

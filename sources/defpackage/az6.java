@@ -1,62 +1,57 @@
 package defpackage;
-public class az6 {
-    public static final az6 i = new az6(new zy6());
-    public static final String j = "0";
-    public static final String k = "1";
-    public static final String l = "2";
-    public static final String m = "3";
-    public static final String n = "4";
-    public static final String o = "5";
-    public static final String p = "6";
-    public static final String q = "7";
-    public final long a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
 
-    public az6(zy6 zy6Var) {
-        this.a = pmc.i0(zy6Var.a);
-        this.c = pmc.i0(zy6Var.b);
-        this.b = zy6Var.a;
-        this.d = zy6Var.b;
-        this.e = zy6Var.c;
-        this.f = zy6Var.d;
-        this.g = zy6Var.e;
-        this.h = zy6Var.f;
+import android.net.Uri;
+import java.util.Collections;
+import java.util.List;
+public final class az6 {
+    public String a;
+    public Uri b;
+    public final bz6 c = new bz6();
+    public final ez6 d = new ez6();
+    public final List e = Collections.EMPTY_LIST;
+    public final bv5 f;
+    public final long g;
+    public final gz6 h;
+    public jz6 i;
+
+    public az6() {
+        zu5 zu5Var = bv5.b;
+        this.f = li9.e;
+        this.h = new gz6();
+        this.i = jz6.d;
+        this.g = -9223372036854775807L;
     }
 
-    public final zy6 a() {
-        ?? obj = new Object();
-        obj.a = this.b;
-        obj.b = this.d;
-        obj.c = this.e;
-        obj.d = this.f;
-        obj.e = this.g;
-        obj.f = this.h;
-        return obj;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final nz6 a() {
+        boolean z;
+        iz6 iz6Var;
+        ez6 ez6Var = this.d;
+        if (ez6Var.b != null && ez6Var.a == null) {
+            z = false;
+        } else {
+            z = true;
         }
-        if (!(obj instanceof az6)) {
-            return false;
+        o7f.p(z);
+        Uri uri = this.b;
+        fz6 fz6Var = null;
+        if (uri != null) {
+            if (ez6Var.a != null) {
+                fz6Var = new fz6(ez6Var);
+            }
+            iz6Var = new iz6(uri, null, fz6Var, null, this.e, null, this.f, this.g);
+        } else {
+            iz6Var = null;
         }
-        az6 az6Var = (az6) obj;
-        if (this.b == az6Var.b && this.d == az6Var.d && this.e == az6Var.e && this.f == az6Var.f && this.g == az6Var.g && this.h == az6Var.h) {
-            return true;
+        String str = this.a;
+        if (str == null) {
+            str = "";
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        long j2 = this.b;
-        long j3 = this.d;
-        return (((((((((((int) (j2 ^ (j2 >>> 32))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.e ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0);
+        String str2 = str;
+        bz6 bz6Var = this.c;
+        bz6Var.getClass();
+        ?? cz6Var = new cz6(bz6Var);
+        gz6 gz6Var = this.h;
+        gz6Var.getClass();
+        return new nz6(str2, cz6Var, iz6Var, new hz6(gz6Var), vz6.M, this.i);
     }
 }

@@ -1,9 +1,9 @@
 package defpackage;
-public final class p21 extends td6 {
+public final class p21 extends vd6 {
     public char g;
 
     @Override
-    public final void a(l1e l1eVar) {
-        l1eVar.b(this);
+    public final void a(n1e n1eVar) {
+        n1eVar.b(this);
     }
 }

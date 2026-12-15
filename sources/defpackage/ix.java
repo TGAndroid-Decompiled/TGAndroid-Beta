@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class ix implements vl8 {
+public final class ix implements xl8 {
     public final TLRPC.WebPage a;
     public final List b;
     public final o c;

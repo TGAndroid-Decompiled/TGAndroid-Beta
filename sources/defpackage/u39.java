@@ -1,9 +1,8 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-public abstract class u39 {
-    public static Handler a(Looper looper) {
-        return Handler.createAsync(looper);
-    }
+import java.io.Serializable;
+public interface u39 {
+    void C();
+
+    void i(int i, Serializable serializable);
 }

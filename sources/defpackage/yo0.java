@@ -5,8 +5,8 @@ public class yo0 extends qg0 {
     public static final int w = 0;
     public byte s;
 
-    public yo0(Context context, ayb aybVar) {
-        super(context, aybVar);
+    public yo0(Context context, cyb cybVar) {
+        super(context, cybVar);
         this.d.setTypeface(bm.o());
     }
 
@@ -25,13 +25,13 @@ public class yo0 extends qg0 {
         float f3;
         float f4;
         int i4 = 3;
-        if (ii6.a0) {
+        if (ki6.a0) {
             i = 5;
         } else {
             i = 3;
         }
-        this.c.setLayoutParams(j3f.d(40, 40.0f, i | 16, 57.0f, 0.0f, 57.0f, 0.0f));
-        boolean z = ii6.a0;
+        this.c.setLayoutParams(l3f.d(40, 40.0f, i | 16, 57.0f, 0.0f, 57.0f, 0.0f));
+        boolean z = ki6.a0;
         if (z) {
             i2 = 5;
         } else {
@@ -48,8 +48,8 @@ public class yo0 extends qg0 {
         } else {
             f2 = 20.0f;
         }
-        this.d.setLayoutParams(j3f.d(-1, -2.0f, i5, f, 0.0f, f2, 0.0f));
-        boolean z2 = ii6.a0;
+        this.d.setLayoutParams(l3f.d(-1, -2.0f, i5, f, 0.0f, f2, 0.0f));
+        boolean z2 = ki6.a0;
         if (z2) {
             i3 = 5;
         } else {
@@ -66,11 +66,11 @@ public class yo0 extends qg0 {
         } else {
             f4 = 20.0f;
         }
-        this.e.setLayoutParams(j3f.d(-1, -2.0f, i6, f3, 0.0f, f4, 0.0f));
-        if (ii6.a0) {
+        this.e.setLayoutParams(l3f.d(-1, -2.0f, i6, f3, 0.0f, f4, 0.0f));
+        if (ki6.a0) {
             i4 = 5;
         }
-        this.f.setLayoutParams(j3f.d(22, 22.0f, i4 | 16, 16.0f, 0.0f, 15.0f, 0.0f));
+        this.f.setLayoutParams(l3f.d(22, 22.0f, i4 | 16, 16.0f, 0.0f, 15.0f, 0.0f));
     }
 
     public int getSelectedType() {

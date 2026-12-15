@@ -30,23 +30,23 @@ public final class br implements PopupWindow.OnDismissListener {
                 }
                 return;
             default:
-                t06 t06Var = (t06) obj2;
-                t06Var.m = null;
-                t06Var.w((ViewGroup) obj);
-                View view2 = t06Var.I0;
+                v06 v06Var = (v06) obj2;
+                v06Var.m = null;
+                v06Var.w((ViewGroup) obj);
+                View view2 = v06Var.I0;
                 if (view2 != null) {
                     view2.setPressed(false);
-                    t06Var.I0 = null;
+                    v06Var.I0 = null;
                 }
-                if (t06Var.H0 != null && (view = t06Var.f) != null) {
+                if (v06Var.H0 != null && (view = v06Var.f) != null) {
                     view.setOnTouchListener(null);
                 }
-                t06Var.H0 = null;
-                t06Var.Q();
-                Runnable runnable = t06Var.p;
+                v06Var.H0 = null;
+                v06Var.Q();
+                Runnable runnable = v06Var.p;
                 if (runnable != null) {
                     runnable.run();
-                    t06Var.p = null;
+                    v06Var.p = null;
                     return;
                 }
                 return;

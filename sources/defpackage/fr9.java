@@ -1,8 +1,8 @@
 package defpackage;
 public final class fr9 {
-    public final kr9 a;
+    public final mr9 a;
 
-    public fr9(kr9 kr9Var) {
-        this.a = kr9Var;
+    public fr9(mr9 mr9Var) {
+        this.a = mr9Var;
     }
 }

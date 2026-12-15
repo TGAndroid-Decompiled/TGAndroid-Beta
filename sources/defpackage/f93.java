@@ -1,5 +1,5 @@
 package defpackage;
-public final class f93 extends fab {
+public final class f93 extends hab {
     public final Object b;
     public final int c;
 

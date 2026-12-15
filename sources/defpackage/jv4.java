@@ -1,39 +1,10 @@
 package defpackage;
 
-import android.os.Trace;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import java.util.Iterator;
-public final class jv4 implements ViewTreeObserver.OnDrawListener {
-    public final byte a;
-    public final View b;
-
-    public jv4(View view, byte b) {
-        this.a = b;
-        this.b = view;
-    }
-
+import android.view.FrameMetrics;
+import android.view.Window;
+public final class jv4 implements Window.OnFrameMetricsAvailableListener {
     @Override
-    public final void onDraw() {
-        byte b = this.a;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                ((lv4) view).e.incrementAndGet();
-                return;
-            default:
-                ls1 ls1Var = (ls1) view;
-                Trace.beginSection("OnDraw");
-                try {
-                    Iterator it = ((rh9) ls1Var.b).iterator();
-                    while (it.hasNext()) {
-                        ((e45) it.next()).a();
-                    }
-                    return;
-                } finally {
-                    Trace.endSection();
-                    ls1Var.forceLayout();
-                }
-        }
+    public final void onFrameMetricsAvailable(Window window, FrameMetrics frameMetrics, int i) {
+        nv4.c(frameMetrics);
     }
 }

@@ -1,17 +1,21 @@
 package defpackage;
-public final class zze implements gz7 {
-    public static final zze a = new Object();
 
-    static {
-        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class zze {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
+        }
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+    public static void b(Parcel parcel, Parcelable parcelable, int i) {
+        if (parcelable != null) {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, i);
+            return;
         }
-        throw new ClassCastException();
+        parcel.writeInt(0);
     }
 }

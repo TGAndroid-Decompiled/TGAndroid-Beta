@@ -1,4 +1,12 @@
 package defpackage;
-public interface v96 extends x96 {
-    void b(y96 y96Var, o96 o96Var);
+
+import android.app.Activity;
+import android.os.Bundle;
+public final class v96 extends s54 {
+    @Override
+    public void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+        int i = uk9.b;
+        sk9.b(activity);
+    }
 }

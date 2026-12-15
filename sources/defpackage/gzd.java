@@ -1,19 +1,15 @@
 package defpackage;
+public final class gzd extends Throwable {
+    public final byte a;
 
-import java.util.concurrent.Executor;
-public final class gzd {
-    public static final gzd d = new gzd();
-    public final Runnable a;
-    public final Executor b;
-    public gzd c;
-
-    public gzd() {
-        this.a = null;
-        this.b = null;
+    public gzd(String str, byte b) {
+        super(str);
+        this.a = b;
     }
 
-    public gzd(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    @Override
+    public final Throwable fillInStackTrace() {
+        byte b = this.a;
+        return this;
     }
 }

@@ -9,8 +9,8 @@ public final class gx3 extends p54 {
     public boolean X2;
     public final mx3 Y2;
 
-    public gx3(mx3 mx3Var, e eVar, boolean z, Context context, boolean z2, boolean z3, ayb aybVar, boolean z4) {
-        super(eVar, z, false, false, context, z2, null, null, z3, aybVar, false, z4);
+    public gx3(mx3 mx3Var, e eVar, boolean z, Context context, boolean z2, boolean z3, cyb cybVar, boolean z4) {
+        super(eVar, z, false, false, context, z2, null, null, z3, cybVar, false, z4);
         this.Y2 = mx3Var;
     }
 
@@ -36,7 +36,7 @@ public final class gx3 extends p54 {
             }
             if (this.X2 && (i5 = this.V2) > 0 && i6 > 0 && i6 != i5) {
                 setTranslationY(i6 - i5);
-                dt8.u(animate().translationY(0.0f), kb.w, 250L);
+                ft8.u(animate().translationY(0.0f), kb.w, 250L);
                 this.X2 = false;
             }
             this.W2 = mx3Var.y;

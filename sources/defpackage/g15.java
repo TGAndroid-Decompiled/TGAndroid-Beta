@@ -1,97 +1,61 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class g15 extends Drawable {
-    public final Paint a;
-    private final Path b;
-    public float c;
-    public ValueAnimator d;
-    public boolean e;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.PasscodeActivity;
+public final class g15 implements View.OnFocusChangeListener {
+    public final byte a;
+    public final Object b;
+    public final EditTextBoldCursor c;
 
-    public g15() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Path();
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(bm.M(1.33f));
+    public g15(Object obj, EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = editTextBoldCursor;
     }
 
-    public final void a(float f, float f2, float f3, float f4, Canvas canvas) {
-        this.b.rewind();
-        float f5 = f3 * 4.0f;
-        float f6 = (f2 - f5) * f;
-        this.b.moveTo((27.0f - f4) * f, f6);
-        this.b.lineTo(27.0f * f, (f2 + f5) * f);
-        this.b.lineTo((27.0f + f4) * f, f6);
-        canvas.drawPath(this.b, this.a);
-    }
-
-    public final void b(boolean z) {
-        float f;
-        if (this.e == z) {
-            return;
+    @Override
+    public final void onFocusChange(View view, boolean z) {
+        int i;
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                l15 l15Var = (l15) obj;
+                if (!z) {
+                    l15Var.i(editTextBoldCursor.getText().toString());
+                }
+                l15Var.m();
+                if (l15Var.B != z) {
+                    l15Var.B = z;
+                    EditTextBoldCursor editTextBoldCursor2 = l15Var.m;
+                    if (z) {
+                        i = bm.M(28.0f);
+                    } else {
+                        i = 0;
+                    }
+                    editTextBoldCursor2.setPadding(0, 0, i, 0);
+                    l15Var.o.animate().cancel();
+                    ImageView imageView = l15Var.o;
+                    if (z) {
+                        imageView.setVisibility(0);
+                        l15Var.o.setAlpha(0.0f);
+                        l15Var.o.setScaleX(0.6f);
+                        l15Var.o.setScaleY(0.6f);
+                        l15Var.o.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(200L).setInterpolator(f73.h).withEndAction(null).start();
+                    } else {
+                        imageView.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setDuration(160L).setInterpolator(f73.h).withEndAction(new c15(l15Var, (byte) 1)).start();
+                    }
+                }
+                l15Var.l();
+                return;
+            default:
+                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
+                passcodeActivity.w.setEditText((zm2) editTextBoldCursor);
+                passcodeActivity.w.setDispatchBackWhenEmpty(true);
+                return;
         }
-        this.e = z;
-        ValueAnimator valueAnimator = this.d;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        float f2 = this.c;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-        this.d = ofFloat;
-        ofFloat.addUpdateListener(new nd4(this, (byte) 12));
-        this.d.setDuration(200L);
-        this.d.setInterpolator(f73.g);
-        this.d.start();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        canvas.save();
-        canvas.translate(bounds.left, bounds.top);
-        float width = bounds.width() / 54.0f;
-        float f = this.c;
-        float U1 = bm.U1(8.75f, 7.75f, f);
-        a(width, bm.U1(15.5f, 18.5f, f), bm.U1(-1.0f, 1.0f, f), U1, canvas);
-        a(width, bm.U1(38.5f, 35.5f, f), bm.U1(1.0f, -1.0f, f), U1, canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(18.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(18.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

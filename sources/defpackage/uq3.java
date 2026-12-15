@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.ui.PrivacyControlActivity;
-public final class uq3 implements jq3, xi5 {
+public final class uq3 implements jq3, zi5 {
     public final int a;
     public final boolean b;
     public final Object c;

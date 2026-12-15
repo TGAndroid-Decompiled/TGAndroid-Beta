@@ -2,7 +2,7 @@ package defpackage;
 public interface yb1 {
     void I(String str);
 
-    void P1(so7 so7Var);
+    void P1(uo7 uo7Var);
 
     String c1();
 

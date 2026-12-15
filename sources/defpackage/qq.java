@@ -25,7 +25,7 @@ public abstract class qq {
                 oy2Var.c = (byte) 3;
                 ny2Var = oy2Var;
             }
-            trc.j(textView, ny2Var.build());
+            vrc.j(textView, ny2Var.build());
             textView.endBatchEdit();
             return true;
         } catch (Throwable th) {
@@ -46,7 +46,7 @@ public abstract class qq {
             oy2Var.c = (byte) 3;
             ny2Var = oy2Var;
         }
-        trc.j(view, ny2Var.build());
+        vrc.j(view, ny2Var.build());
         return true;
     }
 }

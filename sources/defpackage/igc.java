@@ -1,23 +1,25 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class igc implements ValueAnimator.AnimatorUpdateListener {
-    public int a = 0;
-    public final int b;
-    public final mgc c;
+import org.telegram.tgnet.TLRPC;
+public final class igc implements peb {
+    public final ogc a;
 
-    public igc(mgc mgcVar, int i) {
-        this.c = mgcVar;
-        this.b = i;
+    public igc(ogc ogcVar) {
+        this.a = ogcVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int floatValue = (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * this.b);
-        mgc mgcVar = this.c;
-        mgcVar.O = true;
-        mgcVar.n.scrollBy(0, floatValue - this.a);
-        mgcVar.O = false;
-        this.a = floatValue;
+    public final boolean b() {
+        return this.a.b.a();
+    }
+
+    @Override
+    public final boolean c() {
+        return this.a.b.c();
+    }
+
+    @Override
+    public final void e(TLRPC.Document document, String str, Object obj, za7 za7Var, boolean z, boolean z2, int i, int i2) {
+        this.a.b.f(i, obj, document, z2);
     }
 }

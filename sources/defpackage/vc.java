@@ -76,10 +76,10 @@ public final class vc implements Runnable {
                 }
             case 3:
                 int i5 = AppStartReceiver.a;
-                hoa.s();
-                if (hoa.r.length() > 0) {
-                    hoa.w = true;
-                    hoa.x();
+                joa.s();
+                if (joa.r.length() > 0) {
+                    joa.w = true;
+                    joa.x();
                 }
                 a.w();
                 return;
@@ -131,7 +131,7 @@ public final class vc implements Runnable {
                     a.k();
                     cg4.b("No valid Google Play Services APK found.");
                 }
-                hoa.g = "__NO_GOOGLE_PLAY_SERVICES__";
+                joa.g = "__NO_GOOGLE_PLAY_SERVICES__";
                 a.k();
                 PushListenerController.sendRegistrationToServer(2, null);
                 return;
@@ -147,7 +147,7 @@ public final class vc implements Runnable {
                             arrayList.add(((Bitmap[]) kqVar.d)[i]);
                         }
                         ((Bitmap[]) kqVar.d)[i] = null;
-                        ((qu5[]) kqVar.c)[i] = null;
+                        ((su5[]) kqVar.c)[i] = null;
                         i++;
                     }
                     if (arrayList != null) {
@@ -188,10 +188,10 @@ public final class vc implements Runnable {
                     if (!file2.exists()) {
                         file2.createNewFile();
                     }
-                    long size = i5e.c.size();
+                    long size = k5e.c.size();
                     SerializedData serializedData2 = new SerializedData(true);
                     serializedData2.writeInt64(size);
-                    ArrayList arrayList3 = i5e.c;
+                    ArrayList arrayList3 = k5e.c;
                     int size2 = arrayList3.size();
                     int i6 = 0;
                     while (i6 < size2) {
@@ -201,7 +201,7 @@ public final class vc implements Runnable {
                     }
                     SerializedData serializedData3 = new SerializedData(serializedData2.length());
                     serializedData3.writeInt64(size);
-                    ArrayList arrayList4 = i5e.c;
+                    ArrayList arrayList4 = k5e.c;
                     int size3 = arrayList4.size();
                     while (i < size3) {
                         Object obj3 = arrayList4.get(i);
@@ -234,7 +234,7 @@ public final class vc implements Runnable {
                 e Q = LaunchActivity.Q();
                 if (Q != null) {
                     Bundle bundle = new Bundle();
-                    bundle.putLong("user_id", glc.h(Q.getCurrentAccount()).e());
+                    bundle.putLong("user_id", ilc.h(Q.getCurrentAccount()).e());
                     Q.presentFragment(new gw1(bundle));
                     return;
                 }
@@ -243,17 +243,17 @@ public final class vc implements Runnable {
                 e Q2 = LaunchActivity.Q();
                 if (Q2 != null) {
                     Bundle bundle2 = new Bundle();
-                    bundle2.putLong("user_id", glc.h(Q2.getCurrentAccount()).e());
+                    bundle2.putLong("user_id", ilc.h(Q2.getCurrentAccount()).e());
                     bundle2.putInt("chatMode", 1);
                     Q2.presentFragment(new gw1(bundle2));
                     return;
                 }
                 return;
             case 17:
-                ud9.b(true);
+                wd9.b(true);
                 return;
             case 18:
-                sv7 e4 = sv7.e();
+                uv7 e4 = uv7.e();
                 Boolean bool = Boolean.TRUE;
                 e4.k(270, Boolean.FALSE, bool, bool);
                 return;
@@ -267,7 +267,7 @@ public final class vc implements Runnable {
                 MediaController.y().A0(0, 0, false, false);
                 return;
             case 22:
-                sv7.e().k(102, 512);
+                uv7.e().k(102, 512);
                 return;
             case 23:
                 PhotoViewer.r0().A(false, false);
@@ -283,13 +283,13 @@ public final class vc implements Runnable {
             case 27:
                 return;
             case 28:
-                ccb.y0();
+                ecb.y0();
                 return;
             default:
                 return;
         }
         while (i < 4) {
-            if (glc.h(i).o()) {
+            if (ilc.h(i).o()) {
                 ConnectionsManager.getInstance(i).resumeNetworkMaybe();
                 Utilities.e.b(new hx2(by2.r(i), (byte) 3));
             }

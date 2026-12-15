@@ -13,7 +13,7 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 public class ShareActivity extends Activity {
     public static final int b = 0;
-    public una a;
+    public wna a;
 
     @Override
     public final void onCreate(Bundle bundle) {
@@ -46,13 +46,13 @@ public class ShareActivity extends Activity {
                 TLdeserialize.readAttachPath(serializedData, 0L);
                 serializedData.cleanup();
                 String string2 = sharedPreferences.getString(queryParameter + "_link", null);
-                bb7 bb7Var = new bb7(glc.t0, TLdeserialize, false, true);
-                bb7Var.k.with_my_score = true;
+                db7 db7Var = new db7(ilc.t0, TLdeserialize, false, true);
+                db7Var.k.with_my_score = true;
                 try {
-                    una B0 = una.B0(this, bb7Var, null, false, string2);
+                    wna B0 = wna.B0(this, db7Var, null, false, string2);
                     this.a = B0;
                     B0.setCanceledOnTouchOutside(true);
-                    this.a.setOnDismissListener(new zi8(this, (byte) 8));
+                    this.a.setOnDismissListener(new bj8(this, (byte) 8));
                     this.a.show();
                     return;
                 } catch (Exception e) {
@@ -71,8 +71,8 @@ public class ShareActivity extends Activity {
     public final void onPause() {
         super.onPause();
         try {
-            una unaVar = this.a;
-            if (unaVar != null && unaVar.isShowing()) {
+            wna wnaVar = this.a;
+            if (wnaVar != null && wnaVar.isShowing()) {
                 this.a.dismiss();
                 this.a = null;
             }

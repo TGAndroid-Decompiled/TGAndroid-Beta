@@ -1,17 +1,36 @@
 package defpackage;
-public final class goe implements gz7 {
-    public static final goe a = new Object();
+
+import java.util.Comparator;
+public final class goe implements Comparator {
+    public static final goe a;
+    public static final goe[] b;
 
     static {
-        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(3)), 4)), 5)));
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        b = new goe[]{r0};
+    }
+
+    public static goe[] values() {
+        return (goe[]) b.clone();
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+    public final int compare(Object obj, Object obj2) {
+        byte[] bArr = (byte[]) obj;
+        byte[] bArr2 = (byte[]) obj2;
+        int min = Math.min(bArr.length, bArr2.length);
+        for (int i = 0; i < min; i++) {
+            int i2 = (bArr[i] & 255) - (bArr2[i] & 255);
+            if (i2 != 0) {
+                return i2;
+            }
         }
-        throw new ClassCastException();
+        return bArr.length - bArr2.length;
+    }
+
+    @Override
+    public final String toString() {
+        return "UnsignedBytes.lexicographicalComparator() (pure Java version)";
     }
 }

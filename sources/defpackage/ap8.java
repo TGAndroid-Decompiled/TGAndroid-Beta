@@ -1,92 +1,198 @@
 package defpackage;
 
-import android.os.Handler;
-public final class ap8 implements fcc {
-    public final w1a a;
-    public final rq4 b = new rq4((byte) 2);
-    public final nm7 c = new nm7();
-    public long d = -9223372036854775807L;
-    public final bp8 e;
+import android.os.Looper;
+import android.view.SurfaceHolder;
+import java.util.List;
+public interface ap8 {
+    int A();
 
-    public ap8(bp8 bp8Var, w37 w37Var) {
-        this.e = bp8Var;
-        this.a = new w1a(w37Var, null, null);
-    }
+    void A0(int i, nz6 nz6Var);
 
-    @Override
-    public final void a(long j, int i, int i2, int i3, ecc eccVar) {
-        long j2;
-        long j3;
-        this.a.a(j, i, i2, i3, eccVar);
-        while (this.a.A(false)) {
-            nm7 nm7Var = this.c;
-            nm7Var.clear();
-            if (this.a.F(this.b, nm7Var, 0, false) == -4) {
-                nm7Var.e();
-            } else {
-                nm7Var = null;
-            }
-            if (nm7Var != null) {
-                long j4 = nm7Var.e;
-                lm7 a = this.e.c.a(nm7Var);
-                if (a != null) {
-                    e84 e84Var = (e84) a.a[0];
-                    String str = e84Var.a;
-                    String str2 = e84Var.b;
-                    if ("urn:mpeg:dash:event:2012".equals(str) && ("1".equals(str2) || "2".equals(str2) || "3".equals(str2))) {
-                        try {
-                            j3 = pmc.W(pmc.r(e84Var.e));
-                        } catch (w68 unused) {
-                            j3 = -9223372036854775807L;
-                        }
-                        if (j3 != -9223372036854775807L) {
-                            zo8 zo8Var = new zo8(j4, j3);
-                            Handler handler = this.e.d;
-                            handler.sendMessage(handler.obtainMessage(1, zo8Var));
-                        }
-                    }
-                }
-            }
-        }
-        w1a w1aVar = this.a;
-        s1a s1aVar = w1aVar.a;
-        synchronized (w1aVar) {
-            int i4 = w1aVar.s;
-            if (i4 == 0) {
-                j2 = -1;
-            } else {
-                j2 = w1aVar.j(i4);
-            }
-        }
-        s1aVar.b(j2);
-    }
+    uqc B();
 
-    @Override
-    public final void b(t68 t68Var, int i, int i2) {
-        this.a.b(t68Var, i, 0);
-    }
+    Looper B0();
 
-    @Override
-    public final int c(u93 u93Var, int i, boolean z) {
-        return this.a.c(u93Var, i, z);
-    }
+    void C();
 
-    @Override
-    public final void e(int i, t68 t68Var) {
-        b(t68Var, i, 0);
-    }
+    void C0();
 
-    @Override
-    public final int f(u93 u93Var, int i, boolean z) {
-        return c(u93Var, i, z);
-    }
+    float D();
 
-    @Override
-    public final void g(is4 is4Var) {
-        this.a.g(is4Var);
-    }
+    void D0(nz6 nz6Var);
 
-    @Override
-    public final void d(long j) {
-    }
+    void E();
+
+    void E0();
+
+    y00 F();
+
+    boolean F0();
+
+    void G(int i, boolean z);
+
+    mcc G0();
+
+    rh3 H();
+
+    long H0();
+
+    void I();
+
+    void I0(int i);
+
+    void J(int i, int i2);
+
+    void J0();
+
+    void K(int i);
+
+    void K0();
+
+    int L();
+
+    void L0();
+
+    void M(mcc mccVar);
+
+    vz6 M0();
+
+    boolean N();
+
+    void N0(List list);
+
+    void O(int i);
+
+    long O0();
+
+    void P(int i, int i2);
+
+    boolean P0();
+
+    void Q(SurfaceHolder surfaceHolder);
+
+    void R(float f);
+
+    void S();
+
+    void T(List list, int i, long j);
+
+    d94 U();
+
+    void V(boolean z);
+
+    void W(int i);
+
+    long X();
+
+    long Y();
+
+    void Z(int i, List list);
+
+    void a();
+
+    void a0();
+
+    void b(lo8 lo8Var);
+
+    long b0();
+
+    void c(float f);
+
+    boolean c0();
+
+    boolean d();
+
+    void d0();
+
+    lo8 e();
+
+    void e0(int i);
+
+    void f();
+
+    pcc f0();
+
+    void g(long j);
+
+    vz6 g0();
+
+    long getDuration();
+
+    int h();
+
+    i73 h0();
+
+    int i();
+
+    void i0(y00 y00Var, boolean z);
+
+    boolean j();
+
+    void j0(vz6 vz6Var);
+
+    boolean k();
+
+    int k0();
+
+    void l();
+
+    int l0();
+
+    long m();
+
+    boolean m0(int i);
+
+    long n();
+
+    void n0(int i);
+
+    long o();
+
+    void o0(boolean z);
+
+    void p(int i, long j);
+
+    void p0(yo8 yo8Var);
+
+    wo8 q();
+
+    void q0(nz6 nz6Var);
+
+    void r(nz6 nz6Var, long j);
+
+    void r0(List list, int i, int i2);
+
+    boolean s();
+
+    void s0(int i, int i2);
+
+    void stop();
+
+    void t();
+
+    void t0(int i, int i2, int i3);
+
+    nz6 u();
+
+    boolean u0();
+
+    void v(boolean z);
+
+    int v0();
+
+    int w();
+
+    void w0(List list);
+
+    long x();
+
+    int x0();
+
+    void y(yo8 yo8Var);
+
+    l2c y0();
+
+    long z();
+
+    boolean z0();
 }

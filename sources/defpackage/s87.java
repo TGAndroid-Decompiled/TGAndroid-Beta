@@ -1,22 +1,21 @@
 package defpackage;
 
-import android.view.MenuItem;
-public final class s87 implements MenuItem.OnActionExpandListener {
-    public final MenuItem.OnActionExpandListener a;
-    public final t87 b;
+import android.view.ActionProvider;
+public final class s87 implements ActionProvider.VisibilityListener {
+    public final ActionProvider a;
+    public yl4 b;
 
-    public s87(t87 t87Var, MenuItem.OnActionExpandListener onActionExpandListener) {
-        this.b = t87Var;
-        this.a = onActionExpandListener;
+    public s87(v87 v87Var, ActionProvider actionProvider) {
+        this.a = actionProvider;
     }
 
     @Override
-    public final boolean onMenuItemActionCollapse(MenuItem menuItem) {
-        return this.a.onMenuItemActionCollapse(this.b.f(menuItem));
-    }
-
-    @Override
-    public final boolean onMenuItemActionExpand(MenuItem menuItem) {
-        return this.a.onMenuItemActionExpand(this.b.f(menuItem));
+    public final void onActionProviderVisibilityChanged(boolean z) {
+        yl4 yl4Var = this.b;
+        if (yl4Var != null) {
+            n87 n87Var = ((r87) yl4Var.b).n;
+            n87Var.h = true;
+            n87Var.p(true);
+        }
     }
 }

@@ -13,8 +13,8 @@ public final class xl3 {
     public final long a() {
         om3 om3Var = this.a;
         gl3 gl3Var = om3Var.H3;
-        if (gl3Var != null && (gl3Var.getFragment() instanceof bac)) {
-            return -((bac) om3Var.H3.getFragment()).a;
+        if (gl3Var != null && (gl3Var.getFragment() instanceof dac)) {
+            return -((dac) om3Var.H3.getFragment()).a;
         }
         return 0L;
     }
@@ -24,24 +24,24 @@ public final class xl3 {
         int i;
         om3 om3Var = this.a;
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(om3Var.getParentActivity());
-        d6a d6aVar = om3Var.D0.e0;
-        boolean z = d6aVar.O;
+        f6a f6aVar = om3Var.D0.e0;
+        boolean z = f6aVar.O;
         de deVar = alertDialog$Builder.a;
-        if (z && d6aVar.O()) {
-            deVar.S = ii6.M0(2131752018, null);
-            d6a d6aVar2 = om3Var.D0.e0;
-            if (d6aVar2.O) {
-                arrayList = d6aVar2.w0;
+        if (z && f6aVar.O()) {
+            deVar.S = ki6.M0(2131752018, null);
+            f6a f6aVar2 = om3Var.D0.e0;
+            if (f6aVar2.O) {
+                arrayList = f6aVar2.w0;
             } else {
-                arrayList = d6aVar2.v0;
+                arrayList = f6aVar2.v0;
             }
             if (arrayList != null) {
                 i = arrayList.size();
             } else {
                 i = 0;
             }
-            deVar.U = ii6.G(i, "ClearSearchAlertPartial", new Object[0]);
-            alertDialog$Builder.j(ii6.M0(2131752060, null), new vd(this) {
+            deVar.U = ki6.G(i, "ClearSearchAlertPartial", new Object[0]);
+            alertDialog$Builder.j(ki6.M0(2131752060, null), new vd(this) {
                 public final xl3 b;
 
                 {
@@ -64,18 +64,18 @@ public final class xl3 {
                                 vl3Var.e0.E();
                                 return;
                             }
-                            d6a d6aVar3 = vl3Var.e0;
-                            d6aVar3.k0.c();
-                            d6aVar3.K.clear();
-                            d6aVar3.f();
+                            f6a f6aVar3 = vl3Var.e0;
+                            f6aVar3.k0.c();
+                            f6aVar3.K.clear();
+                            f6aVar3.f();
                             return;
                     }
                 }
             });
         } else {
-            deVar.S = ii6.M0(2131752015, null);
-            deVar.U = ii6.M0(2131752020, null);
-            alertDialog$Builder.j(ii6.M0(2131752058, null), new vd(this) {
+            deVar.S = ki6.M0(2131752015, null);
+            deVar.U = ki6.M0(2131752020, null);
+            alertDialog$Builder.j(ki6.M0(2131752058, null), new vd(this) {
                 public final xl3 b;
 
                 {
@@ -98,20 +98,20 @@ public final class xl3 {
                                 vl3Var.e0.E();
                                 return;
                             }
-                            d6a d6aVar3 = vl3Var.e0;
-                            d6aVar3.k0.c();
-                            d6aVar3.K.clear();
-                            d6aVar3.f();
+                            f6a f6aVar3 = vl3Var.e0;
+                            f6aVar3.k0.c();
+                            f6aVar3.K.clear();
+                            f6aVar3.f();
                             return;
                     }
                 }
             });
         }
-        alertDialog$Builder.g(ii6.M0(2131752564, null), null);
+        alertDialog$Builder.g(ki6.M0(2131752564, null), null);
         om3Var.showDialog(deVar);
         TextView textView = (TextView) deVar.d(-1);
         if (textView != null) {
-            gzb.X(textView, eyb.k7, om3Var.getResourceProvider());
+            izb.X(textView, gyb.k7, om3Var.getResourceProvider());
         }
     }
 
@@ -119,14 +119,14 @@ public final class xl3 {
         int i;
         vl3 vl3Var = this.a.D0;
         if (vl3Var != null) {
-            if9 if9Var = vl3Var.g0;
+            kf9 kf9Var = vl3Var.g0;
             int i2 = vl3Var.U0;
             if (i2 > 0) {
                 i = i2 + 1;
             } else {
                 i = 0;
             }
-            if9Var.b(i);
+            kf9Var.b(i);
             vl3Var.U0 = vl3Var.e0.b();
         }
     }

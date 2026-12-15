@@ -51,13 +51,13 @@ public final class jl implements PixelCopy.OnPixelCopyFinishedListener {
                 }
                 return;
             default:
-                dr6 dr6Var = (dr6) this.b;
+                fr6 fr6Var = (fr6) this.b;
                 Bitmap bitmap2 = (Bitmap) this.c;
-                dr6Var.h = false;
-                if (!dr6Var.i && i == 0) {
-                    dr6Var.f = dr6Var.e;
-                    dr6Var.e = bitmap2;
-                    dr6Var.a.run();
+                fr6Var.h = false;
+                if (!fr6Var.i && i == 0) {
+                    fr6Var.f = fr6Var.e;
+                    fr6Var.e = bitmap2;
+                    fr6Var.a.run();
                     return;
                 }
                 return;

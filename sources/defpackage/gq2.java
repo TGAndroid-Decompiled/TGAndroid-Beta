@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public final class gq2 extends sl8 {
+public final class gq2 extends ul8 {
     public final iq2 a;
 
     public gq2(iq2 iq2Var) {
@@ -15,7 +15,7 @@ public final class gq2 extends sl8 {
     }
 
     @Override
-    public final zl8 M(bb7 bb7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+    public final bm8 M(db7 db7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
         TLRPC.FileLocation fileLocation2;
         TLRPC.ChatPhoto chatPhoto;
         if (fileLocation != null) {
@@ -27,20 +27,20 @@ public final class gq2 extends sl8 {
             if (fileLocation2 != null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id) {
                 int[] iArr = new int[2];
                 iq2Var.x.getLocationInWindow(iArr);
-                zl8 zl8Var = new zl8();
-                zl8Var.b = iArr[0];
-                zl8Var.c = iArr[1];
+                bm8 bm8Var = new bm8();
+                bm8Var.b = iArr[0];
+                bm8Var.c = iArr[1];
                 mf0 mf0Var = iq2Var.x;
-                zl8Var.d = mf0Var;
+                bm8Var.d = mf0Var;
                 ImageReceiver imageReceiver = mf0Var.getImageReceiver();
-                zl8Var.a = imageReceiver;
-                zl8Var.f = -iq2Var.c;
-                zl8Var.e = imageReceiver.p();
-                zl8Var.g = -1L;
-                zl8Var.h = iq2Var.x.getImageReceiver().z();
-                zl8Var.k = 1.0f;
-                zl8Var.p = true;
-                return zl8Var;
+                bm8Var.a = imageReceiver;
+                bm8Var.f = -iq2Var.c;
+                bm8Var.e = imageReceiver.p();
+                bm8Var.g = -1L;
+                bm8Var.h = iq2Var.x.getImageReceiver().z();
+                bm8Var.k = 1.0f;
+                bm8Var.p = true;
+                return bm8Var;
             }
         }
         return null;

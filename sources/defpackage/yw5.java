@@ -1,21 +1,19 @@
 package defpackage;
-public final class yw5 implements z59, dba {
-    public final Object a;
+public final class yw5 extends rz2 {
+    public Object a;
+    public Object b;
+    public final wuf c;
+    public int d;
 
-    public yw5(Object obj) {
-        this.a = obj;
-    }
-
-    public static yw5 a(Object obj) {
-        if (obj != null) {
-            return new yw5(obj);
-        }
-        zad.f("instance cannot be null");
-        return null;
+    public yw5(wuf wufVar, rz2 rz2Var) {
+        super(rz2Var);
+        this.c = wufVar;
     }
 
     @Override
-    public final Object mo22get() {
-        return this.a;
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= Integer.MIN_VALUE;
+        return this.c.B(null, this);
     }
 }

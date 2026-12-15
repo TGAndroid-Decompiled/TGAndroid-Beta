@@ -24,9 +24,9 @@ public final class b54 extends EditTextBoldCursor {
         int i2;
         d54 d54Var;
         View view;
-        ob6 ob6Var;
+        qb6 qb6Var;
         ?? r16;
-        eg9 eg9Var;
+        gg9 gg9Var;
         d54 d54Var2;
         int i3;
         boolean z;
@@ -42,10 +42,10 @@ public final class b54 extends EditTextBoldCursor {
         if (motionEvent.getAction() == 0) {
             int i4 = 2;
             if (!p54Var.u1.z()) {
-                eg9 eg9Var2 = p54Var.E0;
-                eg9 eg9Var3 = p54Var.Q;
+                gg9 gg9Var2 = p54Var.E0;
+                gg9 gg9Var3 = p54Var.Q;
                 u44 u44Var = p54Var.k0;
-                eg9 eg9Var4 = p54Var.i0;
+                gg9 gg9Var4 = p54Var.i0;
                 AnimatorSet animatorSet = p54Var.N0;
                 if (animatorSet != null) {
                     animatorSet.cancel();
@@ -60,21 +60,21 @@ public final class b54 extends EditTextBoldCursor {
                     if (i5 == 0) {
                         d54Var = p54Var.W;
                         view = p54Var.J;
-                        ob6Var = p54Var.R;
+                        qb6Var = p54Var.R;
                         r16 = z3;
-                        eg9Var = eg9Var3;
+                        gg9Var = gg9Var3;
                     } else if (i5 == 1) {
                         d54Var = p54Var.p0;
                         view = p54Var.q0;
-                        ob6Var = p54Var.j0;
+                        qb6Var = p54Var.j0;
                         r16 = z3;
-                        eg9Var = eg9Var4;
+                        gg9Var = gg9Var4;
                     } else {
                         d54Var = p54Var.H0;
                         view = p54Var.C0;
-                        ob6Var = p54Var.F0;
+                        qb6Var = p54Var.F0;
                         r16 = z3;
-                        eg9Var = eg9Var2;
+                        gg9Var = gg9Var2;
                     }
                     if (d54Var == null) {
                         d54Var2 = d54Var3;
@@ -92,7 +92,7 @@ public final class b54 extends EditTextBoldCursor {
                             ObjectAnimator ofFloat = ObjectAnimator.ofFloat(view, property, fArr);
                             float[] fArr2 = new float[1];
                             fArr2[r16] = -bm.M(36.0f);
-                            ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(eg9Var, property, fArr2);
+                            ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(gg9Var, property, fArr2);
                             float[] fArr3 = new float[1];
                             fArr3[r16] = bm.M(0.0f);
                             ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(d54Var, property, fArr3);
@@ -110,7 +110,7 @@ public final class b54 extends EditTextBoldCursor {
                             }
                             float[] fArr4 = new float[1];
                             fArr4[r16] = f;
-                            ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(eg9Var, property, fArr4);
+                            ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(gg9Var, property, fArr4);
                             float[] fArr5 = new float[1];
                             fArr5[r16] = bm.M(0.0f);
                             ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(d54Var, property, fArr5);
@@ -121,7 +121,7 @@ public final class b54 extends EditTextBoldCursor {
                         }
                         p54Var.N0.setDuration(220L);
                         p54Var.N0.setInterpolator(f73.f);
-                        p54Var.N0.addListener(new v5(p54Var, eg9Var, (byte) 22));
+                        p54Var.N0.addListener(new v5(p54Var, gg9Var, (byte) 22));
                         p54Var.N0.start();
                         z = r16;
                         i3 = 2;
@@ -132,18 +132,18 @@ public final class b54 extends EditTextBoldCursor {
                         if (view != null && i5 != 2) {
                             view.setTranslationY(-bm.M(40.0f));
                         }
-                        if (eg9Var == eg9Var2) {
+                        if (gg9Var == gg9Var2) {
                             int i7 = r16;
-                            eg9Var.setPadding(i7, i7, i7, p54Var.q2);
+                            gg9Var.setPadding(i7, i7, i7, p54Var.q2);
                         } else {
                             int i8 = r16;
-                            if (eg9Var == eg9Var3) {
-                                eg9Var.setPadding(bm.M(5.0f), i8, bm.M(5.0f), p54Var.q2);
-                            } else if (eg9Var == eg9Var4) {
-                                eg9Var.setPadding(i8, p54Var.c1, i8, p54Var.q2);
+                            if (gg9Var == gg9Var3) {
+                                gg9Var.setPadding(bm.M(5.0f), i8, bm.M(5.0f), p54Var.q2);
+                            } else if (gg9Var == gg9Var4) {
+                                gg9Var.setPadding(i8, p54Var.c1, i8, p54Var.q2);
                             }
                         }
-                        if (eg9Var == eg9Var4) {
+                        if (gg9Var == gg9Var4) {
                             if (p54Var.o0.y.size() > 0) {
                                 z2 = true;
                             } else {
@@ -152,13 +152,13 @@ public final class b54 extends EditTextBoldCursor {
                             u44Var.L = z2;
                             if (z2) {
                                 u44Var.G("", true);
-                                if (eg9Var4.getAdapter() != u44Var) {
-                                    eg9Var4.setAdapter(u44Var);
+                                if (gg9Var4.getAdapter() != u44Var) {
+                                    gg9Var4.setAdapter(u44Var);
                                 }
                             }
                         }
                         z = false;
-                        ob6Var.g1(0, 0);
+                        qb6Var.g1(0, 0);
                     }
                     i5++;
                     i4 = i3;

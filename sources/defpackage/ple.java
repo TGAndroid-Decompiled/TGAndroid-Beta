@@ -1,25 +1,58 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-public final class ple extends c4 implements en9 {
-    public static final Parcelable.Creator<ple> CREATOR = new jee((byte) 20);
-    public final Status a;
+import java.util.Iterator;
+import java.util.Map;
+public final class ple extends lke {
+    public final transient cnd s;
+    public final transient Object[] w;
+    public final transient int x;
 
-    public ple(Status status) {
-        this.a = status;
+    public ple(cnd cndVar, Object[] objArr, int i) {
+        super((byte) 5);
+        this.s = cndVar;
+        this.w = objArr;
+        this.x = i;
+    }
+
+    public final pje A() {
+        return new jle(this);
     }
 
     @Override
-    public final Status a() {
-        return this.a;
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.s.get(key))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.k(parcel, 1, this.a, i);
-        o9f.s(parcel, r);
+    public final Iterator iterator() {
+        pje pjeVar = this.n;
+        if (pjeVar == null) {
+            pjeVar = A();
+            this.n = pjeVar;
+        }
+        return pjeVar.listIterator(0);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        pje pjeVar = this.n;
+        if (pjeVar == null) {
+            pjeVar = A();
+            this.n = pjeVar;
+        }
+        return pjeVar.p(objArr);
+    }
+
+    @Override
+    public final int size() {
+        return this.x;
     }
 }

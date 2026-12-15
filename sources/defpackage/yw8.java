@@ -1,39 +1,44 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-public final class yw8 extends GestureDetector.SimpleOnGestureListener {
-    public boolean a;
-    public boolean b;
-    public final suc c;
+public final class yw8 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final dx8 b;
 
-    public yw8(suc sucVar) {
-        this.c = sucVar;
+    public yw8(dx8 dx8Var, byte b) {
+        this.a = b;
+        this.b = dx8Var;
     }
 
     @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        this.a = true;
-        return super.onDown(motionEvent);
-    }
-
-    @Override
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        float x = motionEvent.getX() - motionEvent2.getX();
-        float y = motionEvent.getY() - motionEvent2.getY();
-        if (Math.abs(x) > bm.c1(true, 0.4f) && Math.abs(x) / 3.0f > y && this.a && !this.b) {
-            this.a = false;
-            gu guVar = new gu(this, x, (byte) 3);
-            suc sucVar = this.c;
-            ValueAnimator valueAnimator = sucVar.V;
-            if (valueAnimator != null) {
-                this.b = true;
-                bm.g3(guVar, (valueAnimator.getDuration() - sucVar.V.getCurrentPlayTime()) + 50);
-            } else {
-                guVar.run();
-            }
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        dx8 dx8Var = this.b;
+        switch (b) {
+            case 0:
+                dx8Var.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dx8Var.invalidate();
+                return;
+            case 1:
+                dx8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float M = dx8Var.J + bm.M(28.0f);
+                float M2 = dx8Var.K + bm.M(52.0f);
+                float f = dx8Var.E;
+                dx8Var.H = M - (M * f);
+                dx8Var.I = M2 - (f * M2);
+                dx8Var.invalidate();
+                return;
+            case 2:
+                dx8Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int M3 = (bm.q.x - bm.M(36.0f)) - bm.M(52.0f);
+                bx8 bx8Var = dx8Var.c;
+                bx8Var.getLayoutParams().width = bm.M(52.0f) + ((int) (M3 * dx8Var.F));
+                bx8Var.requestLayout();
+                return;
+            default:
+                dx8Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dx8Var.e();
+                return;
         }
-        return super.onScroll(motionEvent, motionEvent2, f, f2);
     }
 }

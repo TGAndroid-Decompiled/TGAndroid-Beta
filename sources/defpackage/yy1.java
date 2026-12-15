@@ -14,7 +14,7 @@ public final class yy1 extends jq0 {
         Paint paint = new Paint(1);
         this.d = paint;
         this.f = true;
-        this.b = new p99((byte) 3);
+        this.b = new r99((byte) 3);
         cv cvVar = new cv((byte) 1, context, this);
         this.c = cvVar;
         cvVar.setOverScrollMode(2);
@@ -22,7 +22,7 @@ public final class yy1 extends jq0 {
         cvVar.setClipToOutline(true);
         cvVar.k(new y(this, (byte) 7));
         addView(cvVar);
-        paint.setColor(eyb.v0(null, eyb.rj, false));
+        paint.setColor(gyb.v0(null, gyb.rj, false));
         rm0 rm0Var = this.r;
         if (rm0Var != null) {
             rm0Var.updateColors();

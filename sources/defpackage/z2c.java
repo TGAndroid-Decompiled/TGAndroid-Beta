@@ -1,27 +1,20 @@
 package defpackage;
-public class z2c {
-    public final String c;
-    public int d;
-    public final a3c e;
-    public long b = -1;
-    public final long a = System.currentTimeMillis();
+public final class z2c extends j3a implements Runnable {
+    public final long f;
 
-    public z2c(a3c a3cVar, String str) {
-        this.e = a3cVar;
-        this.c = str;
-        a3cVar.a++;
+    public z2c(long j, qz2 qz2Var) {
+        super(qz2Var, qz2Var.getContext());
+        this.f = j;
     }
 
-    public String toString() {
-        String p;
-        StringBuilder sb = new StringBuilder(this.c);
-        sb.append(": ");
-        if (this.b < 0) {
-            p = "not done";
-        } else {
-            p = e37.p(new StringBuilder(), this.b - this.a, "ms");
-        }
-        sb.append(p);
-        return sb.toString();
+    @Override
+    public final String D() {
+        return super.D() + "(timeMillis=" + this.f + ')';
+    }
+
+    @Override
+    public final void run() {
+        mte.b(this.d);
+        i(new y2c("Timed out waiting for " + this.f + " ms", this));
     }
 }

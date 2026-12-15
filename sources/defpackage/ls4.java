@@ -11,7 +11,7 @@ public final class ls4 extends URLSpan {
     public static final int e = 0;
     public final String a;
     public final TLRPC.TL_messageEntityFormattedDate b;
-    public final xwb c;
+    public final zwb c;
     public final boolean d;
 
     public ls4(ls4 ls4Var, boolean z) {
@@ -42,7 +42,7 @@ public final class ls4 extends URLSpan {
                     int spanEnd = r4.getSpanEnd(ls4Var);
                     if (spanStart >= 0 && spanEnd >= spanStart) {
                         if (z) {
-                            str = ii6.A(ls4Var.b, System.currentTimeMillis(), Locale.getDefault(), false);
+                            str = ki6.A(ls4Var.b, System.currentTimeMillis(), Locale.getDefault(), false);
                         } else {
                             str = ls4Var.a;
                         }
@@ -68,9 +68,9 @@ public final class ls4 extends URLSpan {
         int i = textPaint.linkColor;
         int color = textPaint.getColor();
         super.updateDrawState(textPaint);
-        xwb xwbVar = this.c;
-        if (xwbVar != null) {
-            xwbVar.a(textPaint);
+        zwb zwbVar = this.c;
+        if (zwbVar != null) {
+            zwbVar.a(textPaint);
         }
         if (i == color) {
             z = true;
@@ -80,11 +80,11 @@ public final class ls4 extends URLSpan {
         textPaint.setUnderlineText(z);
     }
 
-    public ls4(String str, xwb xwbVar, TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate) {
+    public ls4(String str, zwb zwbVar, TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate) {
         super(str);
         this.a = str;
         this.b = tL_messageEntityFormattedDate;
-        this.c = xwbVar;
+        this.c = zwbVar;
         this.d = false;
     }
 

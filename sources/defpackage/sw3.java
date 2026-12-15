@@ -91,25 +91,25 @@ public final class sw3 extends ActionMode.Callback2 {
                     return;
                 }
             default:
-                twb twbVar = (twb) this.c;
-                if (twbVar.w()) {
-                    twbVar.N();
-                    int[] k = twbVar.k();
+                vwb vwbVar = (vwb) this.c;
+                if (vwbVar.w()) {
+                    vwbVar.N();
+                    int[] k = vwbVar.k();
                     int i2 = 1;
-                    if (twbVar.W != null) {
-                        int[] A = twbVar.A(twbVar.u);
-                        i = A[0] + twbVar.a;
-                        int M = (((-twbVar.l()) / 2) + ((A[1] + twbVar.b) + k[1])) - bm.M(4.0f);
+                    if (vwbVar.W != null) {
+                        int[] A = vwbVar.A(vwbVar.u);
+                        i = A[0] + vwbVar.a;
+                        int M = (((-vwbVar.l()) / 2) + ((A[1] + vwbVar.b) + k[1])) - bm.M(4.0f);
                         if (M >= 1) {
                             i2 = M;
                         }
                     } else {
                         i = 0;
                     }
-                    int width = twbVar.F.getWidth();
-                    twbVar.M();
-                    if (twbVar.W != null) {
-                        width = twbVar.A(twbVar.v)[0] + twbVar.a;
+                    int width = vwbVar.F.getWidth();
+                    vwbVar.M();
+                    if (vwbVar.W != null) {
+                        width = vwbVar.A(vwbVar.v)[0] + vwbVar.a;
                     }
                     rect.set(Math.min(i, width), i2, Math.max(i, width), i2 + 1);
                     return;

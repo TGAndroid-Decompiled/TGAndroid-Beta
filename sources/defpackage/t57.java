@@ -1,4 +1,4 @@
 package defpackage;
 public interface t57 {
-    void a(b37 b37Var, int i);
+    void f(lp8 lp8Var, d37 d37Var);
 }

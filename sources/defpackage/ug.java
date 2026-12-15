@@ -18,17 +18,17 @@ import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.ProfileActivity;
-public final class ug implements vd, ul7, eg3, to3, xi7, sfc {
+public final class ug implements vd, wl7, eg3, to3, zi7, ufc {
     public final byte a;
     public final boolean b;
     public final Object c;
     public final Object d;
     public final Object e;
 
-    public ug(ueb uebVar, smc smcVar, Context context, boolean z) {
+    public ug(web webVar, vmc vmcVar, Context context, boolean z) {
         this.a = (byte) 8;
-        this.d = uebVar;
-        this.e = smcVar;
+        this.d = webVar;
+        this.e = vmcVar;
         this.c = context;
         this.b = z;
     }
@@ -73,7 +73,7 @@ public final class ug implements vd, ul7, eg3, to3, xi7, sfc {
 
     @Override
     public final void d(Exception exc) {
-        tk9 tk9Var = (tk9) this.c;
+        vk9 vk9Var = (vk9) this.c;
         TaskCompletionSource taskCompletionSource = (TaskCompletionSource) this.d;
         m90 m90Var = (m90) this.e;
         if (exc != null) {
@@ -83,8 +83,8 @@ public final class ug implements vd, ul7, eg3, to3, xi7, sfc {
         if (this.b) {
             boolean z = true;
             CountDownLatch countDownLatch = new CountDownLatch(1);
-            new Thread(new ek9(tk9Var, countDownLatch, (byte) 4)).start();
-            ExecutorService executorService = enc.a;
+            new Thread(new gk9(vk9Var, countDownLatch, (byte) 4)).start();
+            ExecutorService executorService = hnc.a;
             boolean z2 = false;
             try {
                 long j = 2000000000;
@@ -149,24 +149,24 @@ public final class ug implements vd, ul7, eg3, to3, xi7, sfc {
                 gw1 gw1Var = (gw1) this.c;
                 boolean z2 = this.b;
                 gw1Var.getClass();
-                ((mj7) this.d).B2 = 1;
-                mj7.e1().edit().putInt("secretWebpage2", gw1Var.getMessagesController().B2).commit();
+                ((oj7) this.d).B2 = 1;
+                oj7.e1().edit().putInt("secretWebpage2", gw1Var.getMessagesController().B2).commit();
                 gw1Var.Z5 = null;
                 gw1Var.rb((CharSequence) this.e, z2);
                 return;
             case 7:
                 boolean z3 = this.b;
-                oi7 oi7Var = (oi7) this.c;
+                qi7 qi7Var = (qi7) this.c;
                 EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) this.d;
-                hr9 hr9Var = (hr9) this.e;
-                int i2 = hr9Var.b;
+                jr9 jr9Var = (jr9) this.e;
+                int i2 = jr9Var.b;
                 if (!z3) {
-                    oi7Var.run();
+                    qi7Var.run();
                     return;
                 }
                 String trim = editTextBoldCursor.getText().toString().trim();
                 if (!TextUtils.isEmpty(trim)) {
-                    TL_iv.pageBlockButtonRow d = hr9Var.d();
+                    TL_iv.pageBlockButtonRow d = jr9Var.d();
                     if (d != null && i2 >= 0 && i2 < d.buttons.size()) {
                         pageButton = d.buttons.get(i2);
                     } else {
@@ -185,7 +185,7 @@ public final class ug implements vd, ul7, eg3, to3, xi7, sfc {
                     }
                     if (j > 0) {
                         TL_keyboard.TL_inlineButtonTypeUserProfile tL_inlineButtonTypeUserProfile = new TL_keyboard.TL_inlineButtonTypeUserProfile();
-                        TL_iv.pageBlockButtonRow d2 = hr9Var.d();
+                        TL_iv.pageBlockButtonRow d2 = jr9Var.d();
                         if (d2 != null && i2 >= 0 && i2 < d2.buttons.size()) {
                             pageButton2 = d2.buttons.get(i2);
                         } else {
@@ -198,46 +198,46 @@ public final class ug implements vd, ul7, eg3, to3, xi7, sfc {
                             j2 = ((TL_keyboard.TL_inlineButtonTypeUserProfile) inlineButtonType2).user_id;
                         }
                         tL_inlineButtonTypeUserProfile.user_id = j2;
-                        hr9Var.a(trim, tL_inlineButtonTypeUserProfile);
+                        jr9Var.a(trim, tL_inlineButtonTypeUserProfile);
                         return;
                     }
                     return;
                 }
                 return;
             default:
-                ueb uebVar = (ueb) this.d;
-                smc smcVar = (smc) this.e;
+                web webVar = (web) this.d;
+                vmc vmcVar = (vmc) this.e;
                 Context context2 = (Context) this.c;
                 boolean z4 = this.b;
-                String trim2 = uebVar.getText().toString().trim();
+                String trim2 = webVar.getText().toString().trim();
                 if (!TextUtils.isEmpty(trim2) && !TextUtils.isEmpty(bm.L3(trim2.toString()))) {
-                    bm.w1(uebVar);
+                    bm.w1(webVar);
                     if (!z4) {
                         s83Var = new s83();
                     }
                     de deVar2 = new de(3, s83Var, context2);
                     deVar2.r(250L);
-                    smcVar.a(trim2, new yt7(deVar2, deVar, uebVar, (byte) 12));
+                    vmcVar.a(trim2, new au7(deVar2, deVar, webVar, (byte) 12));
                     return;
                 }
-                uebVar.setErrorText(".");
-                bm.D3(-6.0f, uebVar, null);
+                webVar.setErrorText(".");
+                bm.D3(-6.0f, webVar, null);
                 gy0.APP_ERROR.a();
-                bm.H3(uebVar);
+                bm.H3(webVar);
                 return;
         }
     }
 
     @Override
-    public final ji9 q(int i, bcc bccVar, int[] iArr) {
+    public final li9 q(int i, dcc dccVar, int[] iArr) {
         hg3 hg3Var = (hg3) this.c;
         cg3 cg3Var = (cg3) this.d;
         hg3Var.getClass();
         wf3 wf3Var = new wf3(hg3Var, cg3Var);
         int i2 = ((int[]) this.e)[i];
-        wu5 p = zu5.p();
-        for (int i3 = 0; i3 < bccVar.a; i3++) {
-            p.c(new yf3(i, bccVar, i3, cg3Var, iArr[i3], this.b, wf3Var, i2));
+        yu5 p = bv5.p();
+        for (int i3 = 0; i3 < dccVar.a; i3++) {
+            p.c(new yf3(i, dccVar, i3, cg3Var, iArr[i3], this.b, wf3Var, i2));
         }
         return p.f();
     }
@@ -263,10 +263,10 @@ public final class ug implements vd, ul7, eg3, to3, xi7, sfc {
         this.e = obj3;
     }
 
-    public ug(e eVar, ov7 ov7Var, CharSequence charSequence, boolean z, byte b) {
+    public ug(e eVar, qv7 qv7Var, CharSequence charSequence, boolean z, byte b) {
         this.a = b;
         this.c = eVar;
-        this.d = ov7Var;
+        this.d = qv7Var;
         this.e = charSequence;
         this.b = z;
     }

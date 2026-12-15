@@ -62,7 +62,7 @@ public final class h0 extends AnimatorListenerAdapter {
                 return;
             case 1:
                 t1 t1Var = (t1) obj;
-                ((t09) t1Var).l0.f.c.r = false;
+                ((v09) t1Var).l0.f.c.r = false;
                 FrameLayout frameLayout = t1Var.K;
                 if (frameLayout.getBackground() == null) {
                     frameLayout.setBackground(t1Var.L);
@@ -151,12 +151,12 @@ public final class h0 extends AnimatorListenerAdapter {
             case 10:
                 dt dtVar = (dt) obj;
                 Button button = dtVar.n;
-                a59 a59Var = dtVar.f;
-                if (button == a59Var) {
+                c59 c59Var = dtVar.f;
+                if (button == c59Var) {
                     dtVar.e.setVisibility(4);
                     return;
                 } else {
-                    a59Var.setVisibility(4);
+                    c59Var.setVisibility(4);
                     return;
                 }
             case 11:
@@ -192,7 +192,7 @@ public final class h0 extends AnimatorListenerAdapter {
                     hzVar.E = (byte) 0;
                     bm.f3(new c1(this, (byte) 28));
                 }
-                sv7.e().k(102, 512);
+                uv7.e().k(102, 512);
                 return;
             case 15:
                 ez ezVar = (ez) obj;
@@ -200,7 +200,7 @@ public final class h0 extends AnimatorListenerAdapter {
                 if (animatorSet2 != null && animatorSet2.equals(animator)) {
                     ezVar.c = null;
                 }
-                sv7.e().k(102, 512);
+                uv7.e().k(102, 512);
                 return;
             case 16:
                 mf0 mf0Var = (mf0) obj;
@@ -307,7 +307,7 @@ public final class h0 extends AnimatorListenerAdapter {
         Object obj = this.b;
         switch (b) {
             case 1:
-                ((t09) ((t1) obj)).l0.f.c.r = true;
+                ((v09) ((t1) obj)).l0.f.c.r = true;
                 return;
             case 18:
                 ((bd0) obj).setVisibility(0);

@@ -5,15 +5,15 @@ import android.graphics.Point;
 import android.widget.LinearLayout;
 public final class cj extends LinearLayout {
     public boolean a;
-    public final py7 b;
-    public final py7 c;
-    public final py7 d;
+    public final ry7 b;
+    public final ry7 c;
+    public final ry7 d;
 
-    public cj(Context context, py7 py7Var, py7 py7Var2, py7 py7Var3) {
+    public cj(Context context, ry7 ry7Var, ry7 ry7Var2, ry7 ry7Var3) {
         super(context);
-        this.b = py7Var;
-        this.c = py7Var2;
-        this.d = py7Var3;
+        this.b = ry7Var;
+        this.c = ry7Var2;
+        this.d = ry7Var3;
         this.a = false;
     }
 
@@ -27,15 +27,15 @@ public final class cj extends LinearLayout {
         } else {
             i3 = 5;
         }
-        py7 py7Var = this.b;
-        py7Var.setItemCount(i3);
-        py7 py7Var2 = this.c;
-        py7Var2.setItemCount(i3);
-        py7 py7Var3 = this.d;
-        py7Var3.setItemCount(i3);
-        py7Var.getLayoutParams().height = bm.M(42.0f) * i3;
-        py7Var2.getLayoutParams().height = bm.M(42.0f) * i3;
-        py7Var3.getLayoutParams().height = bm.M(42.0f) * i3;
+        ry7 ry7Var = this.b;
+        ry7Var.setItemCount(i3);
+        ry7 ry7Var2 = this.c;
+        ry7Var2.setItemCount(i3);
+        ry7 ry7Var3 = this.d;
+        ry7Var3.setItemCount(i3);
+        ry7Var.getLayoutParams().height = bm.M(42.0f) * i3;
+        ry7Var2.getLayoutParams().height = bm.M(42.0f) * i3;
+        ry7Var3.getLayoutParams().height = bm.M(42.0f) * i3;
         this.a = false;
         super.onMeasure(i, i2);
     }

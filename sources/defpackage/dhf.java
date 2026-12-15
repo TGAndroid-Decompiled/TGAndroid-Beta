@@ -1,10 +1,10 @@
 package defpackage;
 
-import sun.misc.Unsafe;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 public abstract class dhf {
-    public static boolean a(Unsafe unsafe, uzd uzdVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(uzdVar, j, obj, obj2)) {
-            if (unsafe.getObject(uzdVar, j) != obj && unsafe.getObject(uzdVar, j) != obj) {
+    public static boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, wzd wzdVar, Object obj, Object obj2) {
+        while (!atomicReferenceFieldUpdater.compareAndSet(wzdVar, obj, obj2)) {
+            if (atomicReferenceFieldUpdater.get(wzdVar) != obj && atomicReferenceFieldUpdater.get(wzdVar) != obj) {
                 return false;
             }
         }

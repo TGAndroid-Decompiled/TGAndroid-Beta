@@ -1,144 +1,568 @@
 package defpackage;
-public abstract class fv7 {
-    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', ' ', '$', '%', '*', '+', '-', '.', '/', ':'};
 
-    public static void a(cl0 cl0Var, StringBuilder sb, int i, boolean z) {
-        while (i > 1) {
-            if (cl0Var.d() >= 11) {
-                int f = cl0Var.f(11);
-                sb.append(f(f / 45));
-                sb.append(f(f % 45));
-                i -= 2;
-            } else {
-                throw js4.a();
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.Spannable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.RadialProgress2;
+import org.telegram.ui.LaunchActivity;
+public final class fv7 extends h61 {
+    public final RadialProgress2 g0;
+    public TextPaint h0;
+    public StaticLayout i0;
+    public float j0;
+    public StaticLayout k0;
+    public Drawable l0;
+    private Path m0;
+
+    public fv7(je2 je2Var, int i, cyb cybVar) {
+        super(je2Var, i, cybVar);
+        this.g0 = new RadialProgress2(je2Var, null);
+    }
+
+    @Override
+    public final boolean A() {
+        return X(37);
+    }
+
+    @Override
+    public final boolean B() {
+        return Y();
+    }
+
+    @Override
+    public final boolean E(float f, float f2) {
+        if (this.g0.i.q == 4) {
+            if ((X(21) || X(22)) && this.s.contains(f, f2)) {
+                return true;
             }
+            return false;
         }
-        if (i == 1) {
-            if (cl0Var.d() >= 6) {
-                sb.append(f(cl0Var.f(6)));
-            } else {
-                throw js4.a();
+        return false;
+    }
+
+    @Override
+    public final boolean F(db7 db7Var) {
+        return true;
+    }
+
+    @Override
+    public final boolean G() {
+        return X(22);
+    }
+
+    @Override
+    public final void I(db7 db7Var, im1 im1Var) {
+        sd7 sd7Var;
+        ik ikVar;
+        if (im1Var != null) {
+            int i = db7Var.D;
+            ea2 ea2Var = this.a;
+            if (i == 37) {
+                ea2Var.playSoundEffect(0);
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    new ir2(S, ((TLRPC.TL_messageActionChangeCommunity) db7Var.k.action).community_id, null, null).show();
+                    return;
+                }
+                return;
             }
-        }
-        if (z) {
-            for (int length = sb.length(); length < sb.length(); length++) {
-                if (sb.charAt(length) == '%') {
-                    if (length < sb.length() - 1) {
-                        int i2 = length + 1;
-                        if (sb.charAt(i2) == '%') {
-                            sb.deleteCharAt(i2);
+            boolean Y = Y();
+            int i2 = this.c;
+            if (Y && ((TLRPC.TL_messageActionSuggestedPostApproval) db7Var.k.action).balance_too_low) {
+                ea2Var.playSoundEffect(0);
+                TLRPC.Message message = this.i.k;
+                if (message != null) {
+                    TLRPC.SuggestedPost suggestedPost = message.suggested_post;
+                    if (suggestedPost != null) {
+                        sd7Var = sd7.b(suggestedPost);
+                    } else {
+                        TLRPC.MessageAction messageAction = message.action;
+                        if (messageAction instanceof TLRPC.TL_messageActionSuggestedPostApproval) {
+                            TLRPC.TL_messageActionSuggestedPostApproval tL_messageActionSuggestedPostApproval = (TLRPC.TL_messageActionSuggestedPostApproval) messageAction;
+                            sd7Var = new sd7(ik.m(tL_messageActionSuggestedPostApproval.price), tL_messageActionSuggestedPostApproval.schedule_date);
                         }
                     }
-                    sb.setCharAt(length, (char) 29);
-                }
-            }
-        }
-    }
-
-    public static void b(defpackage.cl0 r24, java.lang.StringBuilder r25, int r26, defpackage.vl1 r27, java.util.ArrayList r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fv7.b(cl0, java.lang.StringBuilder, int, vl1, java.util.ArrayList):void");
-    }
-
-    public static void c(cl0 cl0Var, StringBuilder sb, int i) {
-        int i2;
-        if (gnb.c != null) {
-            if (i * 13 <= cl0Var.d()) {
-                byte[] bArr = new byte[i << 1];
-                int i3 = 0;
-                while (i > 0) {
-                    int f = cl0Var.f(13);
-                    int i4 = ((f / 96) << 8) | (f % 96);
-                    if (i4 < 2560) {
-                        i2 = 41377;
-                    } else {
-                        i2 = 42657;
+                    ikVar = sd7Var.a;
+                    if (ikVar == null && ikVar.a == jk.a) {
+                        new b9b(ea2Var.getContext(), this.d, sd7Var.a.a(), 13, ps4.h(i2, db7.B0(this.i.k)), null, db7.B0(this.i.k)).show();
+                        return;
                     }
-                    int i5 = i4 + i2;
-                    bArr[i3] = (byte) ((i5 >> 8) & 255);
-                    bArr[i3 + 1] = (byte) (i5 & 255);
-                    i3 += 2;
-                    i--;
                 }
-                sb.append(new String(bArr, gnb.c));
-                return;
-            }
-            throw js4.a();
-        }
-        throw js4.a();
-    }
-
-    public static void d(cl0 cl0Var, StringBuilder sb, int i) {
-        int i2;
-        if (gnb.b != null) {
-            if (i * 13 <= cl0Var.d()) {
-                byte[] bArr = new byte[i << 1];
-                int i3 = 0;
-                while (i > 0) {
-                    int f = cl0Var.f(13);
-                    int i4 = ((f / 192) << 8) | (f % 192);
-                    if (i4 < 7936) {
-                        i2 = 33088;
-                    } else {
-                        i2 = 49472;
-                    }
-                    int i5 = i4 + i2;
-                    bArr[i3] = (byte) (i5 >> 8);
-                    bArr[i3 + 1] = (byte) i5;
-                    i3 += 2;
-                    i--;
+                sd7Var = null;
+                ikVar = sd7Var.a;
+                if (ikVar == null) {
                 }
-                sb.append(new String(bArr, gnb.b));
-                return;
-            }
-            throw js4.a();
-        }
-        throw js4.a();
-    }
-
-    public static void e(cl0 cl0Var, StringBuilder sb, int i) {
-        while (i >= 3) {
-            if (cl0Var.d() >= 10) {
-                int f = cl0Var.f(10);
-                if (f < 1000) {
-                    sb.append(f(f / 100));
-                    sb.append(f((f / 10) % 10));
-                    sb.append(f(f % 10));
-                    i -= 3;
+            } else if (oj7.s1(i2).p4.get(db7Var.k.local_id) == null) {
+                if (this.O) {
+                    im1Var.s(ea2Var);
                 } else {
-                    throw js4.a();
+                    im1Var.F(ea2Var);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final boolean L() {
+        return !Y();
+    }
+
+    @Override
+    public final void P(defpackage.db7 r29, boolean r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fv7.P(db7, boolean):void");
+    }
+
+    @Override
+    public final boolean S() {
+        if (this.g0.i.q == 3) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void T(db7 db7Var) {
+        if (db7Var.D == 37) {
+            this.o = bm.M(52.0f);
+        }
+    }
+
+    @Override
+    public final boolean U(Drawable drawable) {
+        if (drawable != this.l0 && !super.U(drawable)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final void V(Canvas canvas, float f, float f2) {
+        canvas.save();
+        canvas.translate((this.n - this.H.d.getWidth()) / 2.0f, 0.0f);
+        g61 g61Var = this.H;
+        g61Var.a = ((this.n - g61Var.d.getWidth()) / 2.0f) + f;
+        this.H.b = f2;
+        TextPaint textPaint = this.g;
+        int color = textPaint.getColor();
+        g61 g61Var2 = this.H;
+        AtomicReference atomicReference = g61Var2.g;
+        StaticLayout staticLayout = g61Var2.d;
+        ArrayList arrayList = g61Var2.f;
+        ea2 ea2Var = this.a;
+        fza.g(ea2Var, false, color, 0, atomicReference, 1, staticLayout, arrayList, canvas, false);
+        g61 g61Var3 = this.H;
+        bn.drawAnimatedEmojis(canvas, g61Var3.d, g61Var3.h, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, ea2Var.P(textPaint.getColor()));
+        canvas.restore();
+    }
+
+    public final float W(db7 db7Var) {
+        oj7 s1;
+        String str;
+        if (db7Var != null) {
+            try {
+                if (db7Var.D == 22 && (str = (s1 = oj7.s1(this.c)).L2) != null && TextUtils.equals(db7Var.k.action.wallpaper.uploadingImage, str)) {
+                    return s1.M2.r;
+                }
+                return 1.0f;
+            } catch (Exception e) {
+                cg4.g(e, true);
+                return 1.0f;
+            }
+        }
+        return 1.0f;
+    }
+
+    public final boolean X(int i) {
+        db7 db7Var = this.i;
+        if (db7Var != null && db7Var.D == i) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean Y() {
+        TLRPC.Message message;
+        db7 db7Var = this.i;
+        if (db7Var != null && (message = db7Var.k) != null && (message.action instanceof TLRPC.TL_messageActionSuggestedPostApproval)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int a(int i, CharSequence charSequence) {
+        int a;
+        db7 db7Var = this.i;
+        if (charSequence != null && db7Var != null && db7Var.D == 22 && db7.B0(db7Var.k) >= 0 && (a = xm5.a(charSequence, this.g)) < i && a > i / 5.0f) {
+            return a;
+        }
+        return i;
+    }
+
+    @Override
+    public final void l(CharSequence charSequence) {
+        CharSequence V2;
+        long B0;
+        CharSequence charSequence2;
+        CharSequence charSequence3;
+        boolean z;
+        boolean z2;
+        CharSequence a0;
+        CharSequence M0;
+        ArrayList<TLRPC.VideoSize> arrayList;
+        TLRPC.Photo photo;
+        ArrayList<TLRPC.VideoSize> arrayList2;
+        CharSequence charSequence4;
+        db7 db7Var = this.i;
+        boolean Y = Y();
+        int i = this.c;
+        CharSequence charSequence5 = null;
+        if (Y) {
+            TLRPC.Message message = db7Var.k;
+            if (((TLRPC.TL_messageActionSuggestedPostApproval) message.action).balance_too_low && !bf2.z(i, 24, db7.B0(message))) {
+                charSequence5 = ki6.M0(2131744711, null);
+            }
+            if (charSequence instanceof Spannable) {
+                charSequence4 = ef2.j0(charSequence, (TextPaint) this.a.U("paintChatActionText3"));
+            } else {
+                charSequence4 = charSequence;
+            }
+            n(null, null, charSequence4, false, charSequence5, 11, null, this.n, false);
+            return;
+        }
+        int i2 = db7Var.D;
+        boolean z3 = false;
+        long j = 0;
+        if (i2 == 37) {
+            TLRPC.Message message2 = db7Var.k;
+            TLRPC.TL_messageActionChangeCommunity tL_messageActionChangeCommunity = (TLRPC.TL_messageActionChangeCommunity) message2.action;
+            long n = si3.n(message2.peer_id);
+            boolean U = bf2.U(i, -n);
+            if (n > 0) {
+                z3 = true;
+            }
+            String r = si3.r(i, si3.n(db7Var.k.from_id));
+            String r2 = si3.r(i, -tL_messageActionChangeCommunity.community_id);
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            spannableStringBuilder.append((CharSequence) rr2.a(db7Var, r2, r, U, z3));
+            n(null, null, spannableStringBuilder, false, ki6.M0(2131749337, null), 11, null, this.n, true);
+        } else if (i2 == 21) {
+            TLRPC.TL_messageActionSuggestProfilePhoto tL_messageActionSuggestProfilePhoto = (TLRPC.TL_messageActionSuggestProfilePhoto) db7Var.k.action;
+            oj7 s1 = oj7.s1(i);
+            if (!db7Var.Q3()) {
+                j = db7.B0(db7Var.k);
+            }
+            TLRPC.User X1 = s1.X1(Long.valueOf(j));
+            if (!tL_messageActionSuggestProfilePhoto.video && ((photo = tL_messageActionSuggestProfilePhoto.photo) == null || (arrayList2 = photo.video_sizes) == null || arrayList2.isEmpty())) {
+                z2 = false;
+            } else {
+                z2 = true;
+            }
+            if (X1.id == ilc.h(i).n) {
+                TLRPC.User X12 = oj7.s1(i).X1(Long.valueOf(db7.B0(db7Var.k)));
+                if (z2) {
+                    a0 = ki6.a0(null, null, 2131754537, X12.first_name);
+                } else {
+                    a0 = ki6.a0(null, null, 2131754541, X12.first_name);
                 }
             } else {
-                throw js4.a();
-            }
-        }
-        if (i == 2) {
-            if (cl0Var.d() >= 7) {
-                int f2 = cl0Var.f(7);
-                if (f2 < 100) {
-                    sb.append(f(f2 / 10));
-                    sb.append(f(f2 % 10));
-                    return;
+                String str = X1.first_name;
+                if (z2) {
+                    a0 = ki6.a0(null, null, 2131754535, str);
+                } else {
+                    a0 = ki6.a0(null, null, 2131754539, str);
                 }
-                throw js4.a();
             }
-            throw js4.a();
-        } else if (i == 1) {
-            if (cl0Var.d() >= 4) {
-                int f3 = cl0Var.f(4);
-                if (f3 < 10) {
-                    sb.append(f(f3));
-                    return;
-                }
-                throw js4.a();
+            CharSequence charSequence6 = a0;
+            if (!tL_messageActionSuggestProfilePhoto.video && ((arrayList = tL_messageActionSuggestProfilePhoto.photo.video_sizes) == null || arrayList.isEmpty())) {
+                M0 = ki6.M0(2131743102, null);
+            } else {
+                M0 = ki6.M0(2131743094, null);
             }
-            throw js4.a();
+            n(null, null, charSequence6, false, M0, 11, null, this.n, true);
+        } else if (i2 == 22) {
+            oj7 s12 = oj7.s1(i);
+            if (db7Var.Q3()) {
+                B0 = 0;
+            } else {
+                B0 = db7.B0(db7Var.k);
+            }
+            TLRPC.User X13 = s12.X1(Long.valueOf(B0));
+            if (db7.B0(db7Var.k) < 0) {
+                charSequence2 = db7Var.v;
+            } else if (!db7Var.Q3() && db7Var.a5() && db7Var.U2()) {
+                CharSequence charSequence7 = db7Var.v;
+                charSequence5 = ki6.M0(2131745928, null);
+                charSequence3 = charSequence7;
+                z = false;
+                n(null, null, charSequence3, false, charSequence5, 11, null, this.n, z);
+            } else if (X13 != null && X13.id == ilc.h(i).n) {
+                charSequence2 = db7Var.v;
+            } else {
+                charSequence2 = db7Var.v;
+                charSequence5 = ki6.M0(2131743093, null);
+            }
+            charSequence3 = charSequence2;
+            z = true;
+            n(null, null, charSequence3, false, charSequence5, 11, null, this.n, z);
+        } else if (db7Var.A4()) {
+            TLRPC.User X14 = oj7.s1(i).X1(Long.valueOf(db7Var.k.media.user_id));
+            if (X14.self) {
+                V2 = bm.V2(ki6.a0(null, null, 2131743995, oj7.s1(i).X1(Long.valueOf(db7.B0(db7Var.k))).first_name));
+            } else {
+                V2 = bm.V2(ki6.a0(null, null, 2131744171, X14.first_name));
+            }
+            n(null, null, V2, false, ki6.M0(2131744172, null), 11, null, this.n, true);
         }
     }
 
-    public static char f(int i) {
-        if (i < 45) {
-            return a[i];
+    @Override
+    public final boolean m() {
+        return Y();
+    }
+
+    @Override
+    public final boolean p(Canvas canvas, db7 db7Var, float f, float f2) {
+        float b;
+        float f3;
+        boolean z;
+        int i;
+        float b2;
+        int i2;
+        int i3;
+        RadialProgress2 radialProgress2 = this.g0;
+        ts6 ts6Var = radialProgress2.j;
+        ts6 ts6Var2 = radialProgress2.i;
+        if (db7Var.D != 22) {
+            return false;
         }
-        throw js4.a();
+        if (radialProgress2.c) {
+            b = ts6Var.b();
+        } else {
+            b = ts6Var2.b();
+        }
+        if (b == 1.0f && ts6Var2.q == 4) {
+            if (this.H != null) {
+                V(canvas, f, f2);
+            }
+            return true;
+        }
+        if (this.i0 == null) {
+            TextPaint textPaint = new TextPaint();
+            this.h0 = textPaint;
+            textPaint.setTextSize(bm.M(13.0f));
+            ?? spannableStringBuilder = new SpannableStringBuilder(ki6.M0(2131754551, null));
+            int indexOf = spannableStringBuilder.toString().indexOf("...");
+            if (indexOf < 0) {
+                indexOf = spannableStringBuilder.toString().indexOf("…");
+                i2 = 1;
+            } else {
+                i2 = 3;
+            }
+            f3 = 1.0f;
+            if (indexOf >= 0) {
+                SpannableString spannableString = new SpannableString("…");
+                zkc zkcVar = new zkc();
+                zkcVar.r = true;
+                z = true;
+                zkcVar.a = this.a;
+                zkcVar.n = false;
+                spannableString.setSpan(zkcVar, 0, spannableString.length(), 33);
+                spannableStringBuilder.replace(indexOf, i2 + indexOf, spannableString);
+            } else {
+                z = true;
+            }
+            TextPaint textPaint2 = this.h0;
+            g61 g61Var = this.H;
+            if (g61Var == null) {
+                i3 = z;
+            } else {
+                i3 = g61Var.c;
+            }
+            this.i0 = new StaticLayout(spannableStringBuilder, textPaint2, i3, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        } else {
+            f3 = 1.0f;
+            z = true;
+        }
+        float W = W(db7Var);
+        StaticLayout staticLayout = this.k0;
+        TextPaint textPaint3 = this.g;
+        if (staticLayout == null || this.j0 != W) {
+            this.j0 = W;
+            String k = ss9.k(new StringBuilder(), (int) (W * 100.0f), "%");
+            g61 g61Var2 = this.H;
+            if (g61Var2 == null) {
+                i = z;
+            } else {
+                i = g61Var2.c;
+            }
+            this.k0 = new StaticLayout(k, textPaint3, i, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        }
+        this.h0.setColor(textPaint3.getColor());
+        if (ts6Var2.q == 4) {
+            if (radialProgress2.c) {
+                b2 = ts6Var.b();
+            } else {
+                b2 = ts6Var2.b();
+            }
+            int color = textPaint3.getColor();
+            float f4 = f3 - b2;
+            this.h0.setAlpha((int) (Color.alpha(color) * f4));
+            textPaint3.setAlpha((int) (Color.alpha(color) * b2));
+            textPaint3.linkColor = textPaint3.getColor();
+            if (this.H != null) {
+                float f5 = (b2 * 0.2f) + 0.8f;
+                canvas.save();
+                canvas.scale(f5, f5, this.n / 2.0f, this.H.d.getHeight() / 2.0f);
+                V(canvas, f, f2);
+                canvas.restore();
+            }
+            textPaint3.setAlpha((int) (Color.alpha(color) * f4));
+            textPaint3.linkColor = textPaint3.getColor();
+            float f6 = (f4 * 0.2f) + 0.8f;
+            canvas.save();
+            canvas.scale(f6, f6, this.n / 2.0f, this.i0.getHeight() / 2.0f);
+            canvas.translate((this.n - this.i0.getWidth()) / 2.0f, 0.0f);
+            this.i0.draw(canvas);
+            canvas.restore();
+            canvas.save();
+            canvas.translate(0.0f, bm.M(4.0f) + this.i0.getHeight());
+            canvas.scale(f6, f6, this.n / 2.0f, this.k0.getHeight() / 2.0f);
+            canvas.translate((this.n - this.k0.getWidth()) / 2.0f, 0.0f);
+            this.k0.draw(canvas);
+            canvas.restore();
+            textPaint3.setColor(color);
+            textPaint3.linkColor = color;
+            return z;
+        }
+        canvas.save();
+        canvas.translate((this.n - this.i0.getWidth()) / 2.0f, 0.0f);
+        this.i0.draw(canvas);
+        canvas.restore();
+        canvas.save();
+        canvas.translate((this.n - this.k0.getWidth()) / 2.0f, bm.M(4.0f) + this.i0.getHeight());
+        this.k0.draw(canvas);
+        canvas.restore();
+        return z;
+    }
+
+    @Override
+    public final void q(Canvas canvas, db7 db7Var) {
+        if (this.l0 != null) {
+            canvas.save();
+            canvas.translate(this.u, this.v);
+            Path path = this.m0;
+            if (path == null) {
+                this.m0 = new Path();
+            } else {
+                path.rewind();
+            }
+            Path path2 = this.m0;
+            float f = this.w / 2.0f;
+            path2.addCircle(f, this.x / 2.0f, f, Path.Direction.CW);
+            canvas.clipPath(this.m0);
+            this.l0.setBounds(0, 0, (int) this.w, (int) this.x);
+            this.l0.draw(canvas);
+            canvas.restore();
+        } else if (db7Var.A4()) {
+            canvas.save();
+            canvas.translate(-this.k, -this.l);
+            rgb rgbVar = this.a.I0;
+            TLRPC.MessageMedia messageMedia = db7Var.k.media;
+            rgbVar.d = messageMedia.storyItem;
+            rgbVar.c = messageMedia.id;
+            ugb.h(messageMedia.user_id, canvas, this.e, rgbVar);
+            canvas.restore();
+        } else {
+            super.q(canvas, db7Var);
+        }
+    }
+
+    @Override
+    public final void r(Canvas canvas, db7 db7Var) {
+        if (db7Var.D == 37) {
+            bu3.a(canvas, gyb.P0, this.u + bm.M(26.0f), this.v + bm.M(26.0f), bm.M(52.0f));
+        }
+        float f = this.u;
+        float f2 = this.v;
+        RadialProgress2 radialProgress2 = this.g0;
+        radialProgress2.a.set(f, f2, this.w + f, this.x + f2);
+        int i = db7Var.D;
+        if (i == 21) {
+            lu5 lu5Var = (lu5) oj7.s1(this.c).p4.get(db7Var.k.local_id);
+            if (lu5Var != null) {
+                radialProgress2.n(true, lu5Var.X);
+                radialProgress2.setCircleRadius(((int) (this.w * 0.5f)) + 1);
+                radialProgress2.G = bm.M(24.0f);
+                radialProgress2.f(gyb.We, gyb.Xe, gyb.Ye, gyb.Ze);
+                if (lu5Var.X == 1.0f) {
+                    radialProgress2.setIcon(4, true, true);
+                } else {
+                    radialProgress2.setIcon(3, true, true);
+                }
+            }
+            radialProgress2.draw(canvas);
+        } else if (i == 22) {
+            float W = W(db7Var);
+            radialProgress2.n(true, W);
+            radialProgress2.setCircleRadius(bm.M(26.0f));
+            radialProgress2.G = bm.M(24.0f);
+            radialProgress2.f(gyb.We, gyb.Xe, gyb.Ye, gyb.Ze);
+            if (W == 1.0f) {
+                radialProgress2.setIcon(4, true, true);
+            } else {
+                radialProgress2.setIcon(3, true, true);
+            }
+            radialProgress2.draw(canvas);
+        }
+    }
+
+    @Override
+    public final int t(db7 db7Var) {
+        float f;
+        if (Y()) {
+            return 0;
+        }
+        if (db7Var.D == 37) {
+            f = 52.0f;
+        } else {
+            f = 78.0f;
+        }
+        return bm.M(f);
+    }
+
+    @Override
+    public final int u() {
+        if (X(37)) {
+            return bm.M(14.0f);
+        }
+        return super.u();
+    }
+
+    @Override
+    public final float v() {
+        if (X(37)) {
+            return bm.M(2.0f);
+        }
+        return 0.0f;
+    }
+
+    @Override
+    public final float w(db7 db7Var) {
+        if (!bm.R1() && Y()) {
+            return 1.2f;
+        }
+        return 1.0f;
     }
 }

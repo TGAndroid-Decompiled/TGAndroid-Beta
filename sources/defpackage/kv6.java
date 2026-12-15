@@ -1,3 +1,5 @@
 package defpackage;
-public final class kv6 extends jv6 {
+
+import android.support.v4.media.session.c;
+public class kv6 extends c {
 }

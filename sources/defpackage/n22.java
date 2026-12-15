@@ -4,7 +4,7 @@ import android.text.Editable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-public final class n22 implements yh8 {
+public final class n22 implements ai8 {
     public boolean a;
     public final HashMap b;
     public final ArrayList c;
@@ -36,29 +36,29 @@ public final class n22 implements yh8 {
                         Object obj = hashMap.get(arrayList2.get(i2));
                         ?? obj2 = new Object();
                         arrayList.add(obj2);
-                        yu6 yu6Var = (yu6) obj;
-                        String str2 = yu6Var.h;
+                        av6 av6Var = (av6) obj;
+                        String str2 = av6Var.h;
                         if (str2 != null) {
                             obj2.c = str2;
                         } else {
-                            obj2.l = yu6Var;
+                            obj2.l = av6Var;
                         }
-                        obj2.e = yu6Var.c;
-                        obj2.k = yu6Var.s;
-                        CharSequence charSequence = yu6Var.I;
+                        obj2.e = av6Var.c;
+                        obj2.k = av6Var.s;
+                        CharSequence charSequence = av6Var.I;
                         if (charSequence != null) {
                             str = charSequence.toString();
                         } else {
                             str = null;
                         }
                         obj2.d = str;
-                        obj2.i = yu6Var.n;
-                        obj2.j = yu6Var.r;
-                        obj2.h = yu6Var.x;
-                        TLRPC.BotInlineResult botInlineResult = yu6Var.N;
-                        if (botInlineResult != null && yu6Var.H) {
+                        obj2.i = av6Var.n;
+                        obj2.j = av6Var.r;
+                        obj2.h = av6Var.x;
+                        TLRPC.BotInlineResult botInlineResult = av6Var.N;
+                        if (botInlineResult != null && av6Var.H) {
                             obj2.m = botInlineResult;
-                            obj2.n = yu6Var.O;
+                            obj2.n = av6Var.O;
                         }
                         System.currentTimeMillis();
                         i2++;

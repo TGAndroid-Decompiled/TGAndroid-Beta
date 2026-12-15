@@ -1,61 +1,41 @@
 package defpackage;
+public final class lq7 implements hc1, ezc {
+    public final jc1 a;
+    public final mq7 b;
 
-import java.util.Arrays;
-public final class lq7 {
-    public final short a;
-    public boolean b;
-    public boolean c;
-    public byte[] d;
-    public int e;
-
-    public lq7(int i) {
-        this.a = i;
-        byte[] bArr = new byte[131];
-        this.d = bArr;
-        bArr[2] = 1;
+    public lq7(mq7 mq7Var, jc1 jc1Var) {
+        this.b = mq7Var;
+        this.a = jc1Var;
     }
 
-    public final void a(int i, int i2, byte[] bArr) {
-        if (!this.b) {
-            return;
-        }
-        int i3 = i2 - i;
-        byte[] bArr2 = this.d;
-        int length = bArr2.length;
-        int i4 = this.e + i3;
-        if (length < i4) {
-            bArr2 = Arrays.copyOf(bArr2, i4 << 1);
-            this.d = bArr2;
-        }
-        System.arraycopy(bArr, i, bArr2, this.e, i3);
-        this.e += i3;
+    @Override
+    public final void a(i8a i8aVar, int i) {
+        this.a.a(i8aVar, i);
     }
 
-    public final boolean b(int i) {
-        if (!this.b) {
-            return false;
+    @Override
+    public final bl9 b(Object obj, lw4 lw4Var) {
+        mq7 mq7Var = this.b;
+        ic1 ic1Var = new ic1(mq7Var, this);
+        bl9 E = this.a.E((qjc) obj, ic1Var);
+        if (E != null) {
+            mq7.h.set(mq7Var, null);
         }
-        this.e -= i;
-        this.b = false;
-        this.c = true;
-        return true;
+        return E;
     }
 
-    public final void c() {
-        this.b = false;
-        this.c = false;
+    @Override
+    public final void e(Object obj) {
+        this.a.e(obj);
     }
 
-    public final void d(int i) {
-        boolean z = true;
-        m7f.p(!this.b);
-        if (i != this.a) {
-            z = false;
-        }
-        this.b = z;
-        if (z) {
-            this.e = 3;
-            this.c = false;
-        }
+    @Override
+    public final d03 getContext() {
+        return this.a.e;
+    }
+
+    @Override
+    public final void resumeWith(Object obj) {
+        this.a.resumeWith(obj);
     }
 }

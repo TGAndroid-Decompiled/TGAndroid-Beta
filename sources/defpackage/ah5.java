@@ -1,28 +1,29 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-public final class ah5 implements Runnable {
-    public final bh5 a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ah5 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final fh5 b;
 
-    public ah5(bh5 bh5Var) {
-        this.a = bh5Var;
+    public ah5(fh5 fh5Var, byte b) {
+        this.a = b;
+        this.b = fh5Var;
     }
 
     @Override
-    public final void run() {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null && sharedInstance.isMicMute()) {
-            TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
-            if (groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || bf2.w(14, sharedInstance.getChat())) {
-                bh5 bh5Var = this.a;
-                bm.g3(bh5Var.f, 90L);
-                try {
-                    bh5Var.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
-                }
-                bh5Var.c = true;
-            }
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        fh5 fh5Var = this.b;
+        switch (b) {
+            case 0:
+                fh5Var.b.setVisibility(8);
+                fh5Var.F = false;
+                fh5Var.G = 0.0f;
+                return;
+            default:
+                fh5Var.e.setVisibility(8);
+                return;
         }
     }
 }

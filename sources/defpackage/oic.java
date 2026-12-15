@@ -4,38 +4,53 @@ import android.net.Uri;
 import android.text.TextPaint;
 import android.text.style.URLSpan;
 import android.view.View;
-import org.telegram.ui.LaunchActivity;
-public final class oic extends URLSpan {
-    public final xwb a;
-    public boolean b;
+import org.telegram.tgnet.TLObject;
+public class oic extends URLSpan {
+    public final boolean a;
+    public final zwb b;
+    public TLObject c;
+    public String d;
 
-    public oic(String str, xwb xwbVar) {
+    public oic(String str, zwb zwbVar) {
         super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = xwbVar;
+        this.a = false;
+        this.b = zwbVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        if (this.b && (view.getContext() instanceof LaunchActivity)) {
-            ((LaunchActivity) view.getContext()).X0 = true;
+    public void onClick(View view) {
+        String url = getURL();
+        if (url.startsWith("@")) {
+            v11.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
+            return;
         }
-        v11.r(view.getContext(), Uri.parse(getURL()), true, true);
+        v11.u(view.getContext(), url);
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
+    public void updateDrawState(TextPaint textPaint) {
         boolean z;
+        int i = textPaint.linkColor;
         int color = textPaint.getColor();
         super.updateDrawState(textPaint);
-        xwb xwbVar = this.a;
-        if (xwbVar != null) {
-            xwbVar.a(textPaint);
-            if (textPaint.linkColor == color) {
-                z = true;
-            } else {
-                z = false;
-            }
-            textPaint.setUnderlineText(z);
+        zwb zwbVar = this.b;
+        if (zwbVar != null) {
+            zwbVar.a(textPaint);
         }
+        if (i == color && !this.a) {
+            z = true;
+        } else {
+            z = false;
+        }
+        textPaint.setUnderlineText(z);
+    }
+
+    public oic(String str, int i) {
+        this(str, (zwb) null);
+        this.a = true;
+    }
+
+    public oic(String str) {
+        this(str, (zwb) null);
     }
 }

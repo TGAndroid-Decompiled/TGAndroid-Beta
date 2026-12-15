@@ -1,14 +1,28 @@
 package defpackage;
+public final class pp6 {
+    public short a;
 
-import java.util.logging.Logger;
-public final class pp6 extends o10 {
-    public static final Logger r = Logger.getLogger(pp6.class.getName());
-
-    public pp6(java.io.BufferedInputStream r28, long r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pp6.<init>(java.io.BufferedInputStream, long):void");
-    }
-
-    public static long b(defpackage.qp6 r28, long r29, defpackage.e31 r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pp6.b(qp6, long, e31):long");
+    public final void a(byte b) {
+        boolean z;
+        int i = 128;
+        do {
+            short s = this.a;
+            boolean z2 = false;
+            if ((32768 & s) == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if ((b & i) == 0) {
+                z2 = true;
+            }
+            short s2 = (short) (s << 1);
+            if (z ^ z2) {
+                this.a = (short) (s2 ^ 32773);
+            } else {
+                this.a = s2;
+            }
+            i >>>= 1;
+        } while (i != 0);
     }
 }

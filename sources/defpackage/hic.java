@@ -1,57 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.LongSparseArray;
-import android.view.View;
-import java.util.HashMap;
-public abstract class hic {
-    public final int a;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public final class hic extends MetricAffectingSpan {
+    public Typeface a;
+    public int b;
+    public int c;
 
     public hic() {
-        int i = iic.K;
-        iic.K = i + 1;
-        this.a = i;
+        Typeface typeface = Typeface.DEFAULT;
+        this.c = -1;
+        this.a = typeface;
     }
 
-    public static void h(hic hicVar) {
-        if (iic.M == null) {
-            iic.M = new HashMap();
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        int i = this.c;
+        if (i >= 0) {
+            this.b = gyb.v0(null, i, false);
         }
-        if (iic.L == null) {
-            iic.L = new LongSparseArray();
+        Typeface typeface = this.a;
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
         }
-        Class<?> cls = hicVar.getClass();
-        if (!iic.M.containsKey(cls)) {
-            iic.M.put(cls, hicVar);
-            iic.L.put(hicVar.a, hicVar);
+        int i2 = this.b;
+        if (i2 != 0) {
+            textPaint.setColor(i2);
         }
+        textPaint.setFlags(textPaint.getFlags() | 128);
     }
 
-    public boolean c(iic iicVar, iic iicVar2) {
-        return iicVar.K(iicVar2);
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        Typeface typeface = this.a;
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
+        }
+        textPaint.setFlags(textPaint.getFlags() | 128);
     }
 
-    public View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        o5 o5Var = new o5(i, aybVar, context);
-        o5Var.setLayoutParams(j3f.c(-2.0f, -1));
-        return o5Var;
+    public hic(Typeface typeface) {
+        this.c = -1;
+        this.a = typeface;
     }
 
-    public boolean e(iic iicVar, iic iicVar2) {
-        return iicVar.L(iicVar2);
-    }
-
-    public boolean f() {
-        return !(this instanceof us9);
-    }
-
-    public boolean g() {
-        return this instanceof j32;
-    }
-
-    public void a(eg9 eg9Var, View view, iic iicVar) {
-    }
-
-    public void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+    public hic(Typeface typeface, int i) {
+        this.c = -1;
+        this.a = typeface;
+        this.b = i;
     }
 }

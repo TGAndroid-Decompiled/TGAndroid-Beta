@@ -1,17 +1,31 @@
 package defpackage;
-public final class o2e implements gz7 {
-    public static final o2e a = new Object();
-
-    static {
-        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+public abstract class o2e {
+    public static final int a(rt rtVar, Object obj, int i) {
+        int i2 = rtVar.c;
+        if (i2 == 0) {
+            return -1;
         }
-        throw new ClassCastException();
+        try {
+            int a = pt3.a(i2, i, rtVar.a);
+            if (a < 0 || gy5.a(obj, rtVar.b[a])) {
+                return a;
+            }
+            int i3 = a + 1;
+            while (i3 < i2 && rtVar.a[i3] == i) {
+                if (gy5.a(obj, rtVar.b[i3])) {
+                    return i3;
+                }
+                i3++;
+            }
+            for (int i4 = a - 1; i4 >= 0 && rtVar.a[i4] == i; i4--) {
+                if (gy5.a(obj, rtVar.b[i4])) {
+                    return i4;
+                }
+            }
+            return ~i3;
+        } catch (IndexOutOfBoundsException unused) {
+            vg.b();
+            return 0;
+        }
     }
 }

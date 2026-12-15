@@ -1,80 +1,90 @@
 package defpackage;
-public final class v69 {
+
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class v69 implements TextWatcher {
     public final byte a;
-    public final e3c b;
-    public final t68 c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public long g;
-    public long h;
-    public long i;
+    public final w69 b;
 
-    public v69(byte b) {
+    public v69(w69 w69Var, byte b) {
         this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new e3c(0L);
-                this.g = -9223372036854775807L;
-                this.h = -9223372036854775807L;
-                this.i = -9223372036854775807L;
-                this.c = new t68();
-                return;
-            default:
-                this.b = new e3c(0L);
-                this.g = -9223372036854775807L;
-                this.h = -9223372036854775807L;
-                this.i = -9223372036854775807L;
-                this.c = new t68();
-                return;
-        }
+        this.b = w69Var;
     }
 
-    public static int b(int i, byte[] bArr) {
-        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
-    }
-
-    public static long c(t68 t68Var) {
-        int i = t68Var.b;
-        if (t68Var.a() >= 9) {
-            byte[] bArr = new byte[9];
-            t68Var.k(0, 9, bArr);
-            t68Var.N(i);
-            byte b = bArr[0];
-            if ((b & 196) == 68) {
-                byte b2 = bArr[2];
-                if ((b2 & 4) == 4) {
-                    byte b3 = bArr[4];
-                    if ((b3 & 4) == 4 && (bArr[5] & 1) == 1 && (bArr[8] & 3) == 3) {
-                        long j = b;
-                        long j2 = b2;
-                        return (((56 & j) >> 3) << 30) | ((j & 3) << 28) | ((bArr[1] & 255) << 20) | (((j2 & 248) >> 3) << 15) | ((j2 & 3) << 13) | ((bArr[3] & 255) << 5) | ((b3 & 248) >> 3);
-                    }
-                    return -9223372036854775807L;
-                }
-                return -9223372036854775807L;
-            }
-            return -9223372036854775807L;
-        }
-        return -9223372036854775807L;
-    }
-
-    public final void a(yd3 yd3Var) {
+    @Override
+    public final void afterTextChanged(Editable editable) {
         byte b = this.a;
-        t68 t68Var = this.c;
+        w69 w69Var = this.b;
         switch (b) {
             case 0:
-                byte[] bArr = pmc.b;
-                t68Var.L(bArr.length, bArr);
-                this.d = true;
-                yd3Var.f = 0;
+                w69Var.a0(true);
+                return;
+            case 1:
+                if (!w69Var.L) {
+                    EditTextBoldCursor editTextBoldCursor = w69Var.a[1];
+                    int selectionStart = editTextBoldCursor.getSelectionStart();
+                    String obj = editTextBoldCursor.getText().toString();
+                    StringBuilder sb = new StringBuilder(obj.length());
+                    int i = 0;
+                    while (i < obj.length()) {
+                        int i2 = i + 1;
+                        String substring = obj.substring(i, i2);
+                        if ("0123456789".contains(substring)) {
+                            sb.append(substring);
+                        }
+                        i = i2;
+                    }
+                    w69Var.L = true;
+                    int intValue = Utilities.z(sb.toString()).intValue();
+                    if (intValue >= 0 && intValue <= 65535 && obj.equals(sb.toString())) {
+                        if (selectionStart >= 0) {
+                            editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
+                        }
+                    } else if (intValue < 0) {
+                        editTextBoldCursor.setText("0");
+                    } else if (intValue > 65535) {
+                        editTextBoldCursor.setText("65535");
+                    } else {
+                        editTextBoldCursor.setText(sb.toString());
+                    }
+                    w69Var.L = false;
+                    w69Var.a0(true);
+                    return;
+                }
                 return;
             default:
-                byte[] bArr2 = pmc.b;
-                t68Var.L(bArr2.length, bArr2);
-                this.d = true;
-                yd3Var.f = 0;
+                w69Var.a0(true);
                 return;
         }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

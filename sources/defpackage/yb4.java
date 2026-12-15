@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 public final class yb4 extends c4 {
-    public static final Parcelable.Creator<yb4> CREATOR = new fpd((byte) 18);
+    public static final Parcelable.Creator<yb4> CREATOR = new hpd((byte) 18);
     public final String a;
     public final int b;
     public final long c;
@@ -28,7 +28,7 @@ public final class yb4 extends c4 {
     public final boolean equals(Object obj) {
         if (obj instanceof yb4) {
             yb4 yb4Var = (yb4) obj;
-            if (j6f.a(this.a, yb4Var.a) && b() == yb4Var.b() && this.d == yb4Var.d) {
+            if (l6f.a(this.a, yb4Var.a) && b() == yb4Var.b() && this.d == yb4Var.d) {
                 return true;
             }
         }
@@ -49,16 +49,16 @@ public final class yb4 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.l(parcel, 1, this.a);
-        o9f.q(parcel, 2, 4);
+        int r = q9f.r(parcel, 20293);
+        q9f.l(parcel, 1, this.a);
+        q9f.q(parcel, 2, 4);
         parcel.writeInt(this.b);
         long b = b();
-        o9f.q(parcel, 3, 8);
+        q9f.q(parcel, 3, 8);
         parcel.writeLong(b);
-        o9f.q(parcel, 4, 4);
+        q9f.q(parcel, 4, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        o9f.s(parcel, r);
+        q9f.s(parcel, r);
     }
 
     public yb4(String str, long j) {

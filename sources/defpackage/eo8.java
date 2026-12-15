@@ -1,12 +1,20 @@
 package defpackage;
 
 import android.media.MediaRouter;
-public final class eo8 {
-    public final n27 a;
-    public final MediaRouter.UserRouteInfo b;
+public final class eo8 extends h27 {
+    public final MediaRouter.RouteInfo a;
 
-    public eo8(n27 n27Var, MediaRouter.UserRouteInfo userRouteInfo) {
-        this.a = n27Var;
-        this.b = userRouteInfo;
+    public eo8(MediaRouter.RouteInfo routeInfo) {
+        this.a = routeInfo;
+    }
+
+    @Override
+    public final void f(int i) {
+        this.a.requestSetVolume(i);
+    }
+
+    @Override
+    public final void i(int i) {
+        this.a.requestUpdateVolume(i);
     }
 }

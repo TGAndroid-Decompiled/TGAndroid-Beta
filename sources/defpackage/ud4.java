@@ -4,7 +4,7 @@ import android.content.Context;
 import android.text.TextUtils;
 import android.widget.TextView;
 import java.util.HashSet;
-public final class ud4 extends TextView implements xxb {
+public final class ud4 extends TextView implements zxb {
     public final boolean a;
     public final vd4 b;
 
@@ -20,7 +20,7 @@ public final class ud4 extends TextView implements xxb {
         setEllipsize(TextUtils.TruncateAt.END);
         setPadding(bm.M(14.0f), 0, bm.M(14.0f), 0);
         setMinWidth(bm.M(72.0f));
-        t9f.b(this, 0.04f, 1.2f);
+        v9f.b(this, 0.04f, 1.2f);
         updateColors();
     }
 
@@ -37,33 +37,33 @@ public final class ud4 extends TextView implements xxb {
         int p1;
         int p12;
         float f;
-        ayb aybVar = this.b.a;
+        cyb cybVar = this.b.a;
         boolean z = this.a;
         if (z) {
-            i = eyb.xi;
+            i = gyb.xi;
         } else {
-            i = eyb.h6;
+            i = gyb.h6;
         }
-        int u0 = eyb.u0(i, aybVar);
+        int u0 = gyb.u0(i, cybVar);
         if (z) {
-            i2 = eyb.Bi;
+            i2 = gyb.Bi;
         } else {
-            i2 = eyb.h6;
+            i2 = gyb.h6;
         }
-        int u02 = eyb.u0(i2, aybVar);
+        int u02 = gyb.u0(i2, cybVar);
         if (isEnabled()) {
             p1 = u02;
         } else {
-            p1 = eyb.p1(0.6f, u02);
+            p1 = gyb.p1(0.6f, u02);
         }
         setTextColor(p1);
         int M = bm.M(15.0f);
         if (z) {
             p12 = u0;
         } else {
-            p12 = eyb.p1(0.1f, u0);
+            p12 = gyb.p1(0.1f, u0);
         }
-        setBackground(eyb.Y(M, p12));
+        setBackground(gyb.Y(M, p12));
         int M2 = bm.M(15.0f);
         if (z) {
             f = 0.18f;
@@ -71,8 +71,8 @@ public final class ud4 extends TextView implements xxb {
         } else {
             f = 0.25f;
         }
-        int p13 = eyb.p1(f, u0);
-        setForeground(eyb.g0(M2, M2, M2, M2, 0, p13, p13));
+        int p13 = gyb.p1(f, u0);
+        setForeground(gyb.g0(M2, M2, M2, M2, 0, p13, p13));
         invalidate();
     }
 

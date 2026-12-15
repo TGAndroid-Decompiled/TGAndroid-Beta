@@ -1,127 +1,103 @@
 package defpackage;
 
-import android.graphics.Bitmap;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import java.util.ArrayList;
-public class z4b {
-    public boolean B;
-    public Matrix[] C;
-    public float[][] D;
-    public int[] E;
-    public float[] F;
-    public boolean G;
-    public boolean M;
-    public ayb O;
-    public long Q;
-    public long R;
-    public boolean g;
-    public boolean h;
-    public anc l;
-    public boolean m;
-    public final short p;
-    public boolean q;
-    public int z;
-    public final RectF a = new RectF();
-    public final RectF b = new RectF();
-    public final RectF c = new RectF();
-    public Bitmap[] d = new Bitmap[3];
-    public boolean[] e = new boolean[3];
-    public boolean[] f = new boolean[3];
-    public final Paint i = new Paint();
-    public float j = 0.0f;
-    public float k = 0.0f;
-    public final ArrayList n = new ArrayList();
-    public float o = 1.0f;
-    public byte r = 14;
-    public byte s = 12;
-    public byte t = 10;
-    public float u = 0.85f;
-    public float v = 0.85f;
-    public float w = 0.9f;
-    public short x = 2000;
-    public short y = 1000;
-    public final float A = 1000.0f / bm.r;
-    public boolean H = false;
-    public boolean I = true;
-    public boolean J = false;
-    public boolean K = false;
-    public boolean L = true;
-    public int N = -1;
-    public int P = eyb.Dk;
-    public int S = 0;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Components.RadioButton;
+public final class z4b extends FrameLayout {
+    public final RadioButton a;
+    public final Drawable b;
+    public final Drawable c;
+    public final jo d;
+    public final jo e;
+    public final TextView f;
+    public final SpannableString h;
+    public final SpannableString n;
+    public TL_stars.TL_starsGiveawayOption r;
+    public int s;
+    public final gn w;
 
-    public z4b(int i) {
-        this.p = i;
-        this.B = i < 50;
+    public z4b(Context context, cyb cybVar) {
+        super(context);
+        this.w = new gn(this, 0L, 500L, f73.h);
+        Drawable e = o40.e(context, 2131232787);
+        this.b = e;
+        izb.x(this, e, gyb.b5, cybVar, PorterDuff.Mode.SRC_IN);
+        this.c = o40.e(context, 2131232786);
+        setWillNotDraw(false);
+        jo joVar = new jo(context, false, false, false);
+        this.d = joVar;
+        izb.U(joVar, gyb.A6, cybVar);
+        joVar.setTypeface(bm.o());
+        joVar.setTextSize(bm.M(16.0f));
+        addView(joVar, l3f.d(-1, 20.0f, 51, 64.0f, 8.0f, 80.0f, 0.0f));
+        SpannableString spannableString = new SpannableString("x");
+        this.h = spannableString;
+        spannableString.setSpan(new th6(bm.M(90.0f), joVar), 0, 1, 33);
+        jo joVar2 = new jo(context, false, true, true);
+        this.e = joVar2;
+        int i = gyb.t6;
+        izb.U(joVar2, i, cybVar);
+        joVar2.setTextSize(bm.M(13.0f));
+        addView(joVar2, l3f.d(-1, 14.0f, 51, 64.0f, 31.0f, 80.0f, 0.0f));
+        SpannableString spannableString2 = new SpannableString("x");
+        this.n = spannableString2;
+        spannableString2.setSpan(new th6(bm.M(70.0f), joVar2), 0, 1, 33);
+        TextView textView = new TextView(context);
+        this.f = textView;
+        izb.X(textView, i, cybVar);
+        textView.setTextSize(1, 16.0f);
+        textView.setGravity(5);
+        addView(textView, l3f.d(-2, -2.0f, 21, 0.0f, 0.0f, 19.0f, 0.0f));
+        RadioButton radioButton = new RadioButton(context);
+        this.a = radioButton;
+        radioButton.setSize(bm.M(20.0f));
+        izb.O(radioButton, gyb.d7, gyb.y5, cybVar);
+        addView(radioButton, l3f.d(20, 20.0f, 19, 22.0f, 0.0f, 0.0f, 0.0f));
     }
 
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.z4b.a():void");
+    public TL_stars.TL_starsGiveawayOption getOption() {
+        return this.r;
     }
 
-    public int b() {
-        int i = this.N;
-        int i2 = this.P;
-        ayb aybVar = this.O;
-        if (i == 100) {
-            return hp2.o(eyb.u0(i2, aybVar), 200);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float e = this.w.e(false, this.s);
+        float M = bm.M(24.0f);
+        float M2 = bm.M(24.0f);
+        float M3 = bm.M(2.5f);
+        float M4 = bm.M(64.0f);
+        float M5 = bm.M(8.0f);
+        for (int ceil = ((int) Math.ceil(e)) - 1; ceil >= 0; ceil--) {
+            float i = Utilities.i(e - ceil, 1.0f, 0.0f);
+            float f = (((ceil - 1) - (1.0f - i)) * M3 * 1.0f) + M4;
+            int i2 = (int) f;
+            int i3 = (int) M5;
+            int i4 = (int) (f + M);
+            int i5 = (int) (M5 + M2);
+            Drawable drawable = this.b;
+            drawable.setBounds(i2, i3, i4, i5);
+            int i6 = (int) (i * 255.0f);
+            drawable.setAlpha(i6);
+            drawable.draw(canvas);
+            Drawable drawable2 = this.c;
+            drawable2.setBounds(i2, i3, i4, i5);
+            drawable2.setAlpha(i6);
+            drawable2.draw(canvas);
         }
-        return eyb.u0(i2, aybVar);
+        this.d.setTranslationX((M3 * e) + bm.M(22.0f));
     }
 
-    public final void c() {
-        a();
-        boolean z = this.G;
-        short s = this.p;
-        if (z) {
-            int length = this.d.length;
-            this.C = new Matrix[length];
-            this.D = new float[length];
-            this.E = new int[length];
-            this.F = new float[length];
-            for (int i = 0; i < length; i++) {
-                this.C[i] = new Matrix();
-                this.D[i] = new float[s << 1];
-            }
-        }
-        ArrayList arrayList = this.n;
-        if (arrayList.isEmpty()) {
-            for (int i2 = 0; i2 < s; i2++) {
-                arrayList.add(new y4b(this));
-            }
-        }
-    }
-
-    public final void d(Canvas canvas) {
-        e(canvas, 1.0f);
-    }
-
-    public final void e(android.graphics.Canvas r19, float r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.z4b.e(android.graphics.Canvas, float):void");
-    }
-
-    public final void f() {
-        long currentTimeMillis = System.currentTimeMillis();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                ((y4b) arrayList.get(i)).b(currentTimeMillis);
-                i++;
-            } else {
-                return;
-            }
-        }
-    }
-
-    public final void g() {
-        int u0 = eyb.u0(this.P, this.O);
-        if (this.z != u0) {
-            this.z = u0;
-            a();
-        }
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(56.0f), 1073741824));
     }
 }

@@ -13,7 +13,7 @@ public final class vb2 extends ea2 {
     }
 
     @Override
-    public ta7 getCurrentPosition() {
+    public va7 getCurrentPosition() {
         return null;
     }
 
@@ -34,6 +34,6 @@ public final class vb2 extends ea2 {
 
     @Override
     public final h61 l0() {
-        return new h05(this, getCurrentAccount(), getResourcesProvider());
+        return new j05(this, getCurrentAccount(), getResourcesProvider());
     }
 }

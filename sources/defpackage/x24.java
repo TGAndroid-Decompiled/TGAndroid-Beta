@@ -4,7 +4,7 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.view.MotionEvent;
 import j$.util.Objects;
-public final class x24 extends gg9 {
+public final class x24 extends ig9 {
     public boolean h3;
     public final p54 i3;
 

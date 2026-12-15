@@ -7,7 +7,7 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.widget.FrameLayout;
 import java.util.HashSet;
-public final class bi4 extends FrameLayout implements xxb {
+public final class bi4 extends FrameLayout implements zxb {
     public final Paint a;
     public final float[] b;
     private Path c;
@@ -20,7 +20,7 @@ public final class bi4 extends FrameLayout implements xxb {
         this.b = new float[8];
         this.c = new Path();
         setWillNotDraw(false);
-        paint.setColor(eyb.v0(null, eyb.xi, false));
+        paint.setColor(gyb.v0(null, gyb.xi, false));
     }
 
     public final void a(float f, float f2) {
@@ -60,7 +60,7 @@ public final class bi4 extends FrameLayout implements xxb {
     @Override
     public final void updateColors() {
         try {
-            this.a.setColor(eyb.v0(null, eyb.xi, false));
+            this.a.setColor(gyb.v0(null, gyb.xi, false));
             invalidate();
         } catch (Exception e) {
             cg4.g(e, true);

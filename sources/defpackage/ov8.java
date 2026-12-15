@@ -1,37 +1,86 @@
 package defpackage;
 
-import android.util.SparseArray;
-import java.util.HashMap;
-public abstract class ov8 {
-    public static final SparseArray a = new SparseArray();
-    public static final HashMap b;
+import java.util.List;
+public final class ov8 implements rha {
+    public final String a;
+    public final nv8 b;
 
-    static {
-        HashMap hashMap = new HashMap();
-        b = hashMap;
-        hashMap.put(nv8.a, 0);
-        hashMap.put(nv8.b, 1);
-        hashMap.put(nv8.c, 2);
-        for (nv8 nv8Var : hashMap.keySet()) {
-            a.append(((Integer) b.get(nv8Var)).intValue(), nv8Var);
-        }
+    public ov8(String str, nv8 nv8Var) {
+        nv8Var.getClass();
+        this.a = str;
+        this.b = nv8Var;
     }
 
-    public static int a(nv8 nv8Var) {
-        Integer num = (Integer) b.get(nv8Var);
-        if (num != null) {
-            return num.intValue();
+    @Override
+    public final String a() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean c() {
+        return false;
+    }
+
+    @Override
+    public final int d(String str) {
+        str.getClass();
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    @Override
+    public final baf e() {
+        return this.b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof ov8) {
+                ov8 ov8Var = (ov8) obj;
+                if (this.a.equals(ov8Var.a) && gy5.a(this.b, ov8Var.b)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        lm4.i(nv8Var, "PriorityMapping is missing known Priority value ");
+        return true;
+    }
+
+    @Override
+    public final int f() {
         return 0;
     }
 
-    public static nv8 b(int i) {
-        nv8 nv8Var = (nv8) a.get(i);
-        if (nv8Var != null) {
-            return nv8Var;
-        }
-        hi6.j(qs9.j(i, "Unknown Priority for value "));
-        return null;
+    @Override
+    public final String g(int i) {
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    @Override
+    public final List getAnnotations() {
+        return y54.a;
+    }
+
+    @Override
+    public final List h(int i) {
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    public final int hashCode() {
+        return (this.b.hashCode() * 31) + this.a.hashCode();
+    }
+
+    @Override
+    public final rha i(int i) {
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    @Override
+    public final boolean isInline() {
+        return false;
+    }
+
+    public final String toString() {
+        return "PrimitiveDescriptor(" + this.a + ')';
     }
 }

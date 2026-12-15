@@ -1,5 +1,6 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_wallet;
-public final class l95 extends TL_wallet.walletTransactionPeerStaking {
+public interface l95 {
+    long a(TL_wallet.walletStakingPrepared walletstakingprepared);
 }

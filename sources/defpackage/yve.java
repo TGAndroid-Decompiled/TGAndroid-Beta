@@ -1,17 +1,21 @@
 package defpackage;
-public final class yve implements gz7 {
-    public static final yve a = new Object();
 
-    static {
-        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+import java.lang.reflect.Method;
+public abstract class yve {
+    public static void a(Throwable th, Throwable th2) {
+        th.getClass();
+        th2.getClass();
+        if (th != th2) {
+            Integer num = h16.a;
+            if (num != null && num.intValue() < 19) {
+                Method method = co8.a;
+                if (method != null) {
+                    method.invoke(th, th2);
+                    return;
+                }
+                return;
+            }
+            th.addSuppressed(th2);
         }
-        throw new ClassCastException();
     }
 }

@@ -16,7 +16,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.messenger.camera.CameraView;
-public abstract class ty0 extends FrameLayout implements xxb {
+public abstract class ty0 extends FrameLayout implements zxb {
     public float E;
     public boolean F;
     public final Paint G;
@@ -28,7 +28,7 @@ public abstract class ty0 extends FrameLayout implements xxb {
     public boolean e;
     public boolean f;
     public AnimatorSet h;
-    public final p99 n;
+    public final r99 n;
     public final Rect r;
     public final Paint s;
     public boolean w;
@@ -48,7 +48,7 @@ public abstract class ty0 extends FrameLayout implements xxb {
         this.y = 0.0f;
         this.E = 0.0f;
         this.G = new Paint(1);
-        this.n = new p99((byte) 3);
+        this.n = new r99((byte) 3);
         setWillNotDraw(false);
     }
 
@@ -78,7 +78,7 @@ public abstract class ty0 extends FrameLayout implements xxb {
             this.h.setDuration((int) ((Math.max(0.0f, translationY) / bm.c1(false, 0.8f)) * 250.0f));
             this.h.setInterpolator(f73.f);
             this.h.addListener(new sy0(this, (byte) 0));
-            sv7.e().k(sv7.l1, 512);
+            uv7.e().k(uv7.l1, 512);
             this.h.start();
             return;
         }
@@ -95,7 +95,7 @@ public abstract class ty0 extends FrameLayout implements xxb {
         if (i2 >= 26) {
             int i3 = vy0Var.E0;
             if (i3 >= 0) {
-                paint.setColor(eyb.u0(i3, vy0Var.H0));
+                paint.setColor(gyb.u0(i3, vy0Var.H0));
             } else {
                 paint.setColor(vy0Var.F0);
             }
@@ -346,7 +346,7 @@ public abstract class ty0 extends FrameLayout implements xxb {
         if (vy0Var.h && vy0Var.f != null && vy0Var.e != 0) {
             int i5 = vy0Var.a0;
             if (i5 >= 0) {
-                i = eyb.u0(i5, vy0Var.H0);
+                i = gyb.u0(i5, vy0Var.H0);
             } else {
                 i = 0;
             }

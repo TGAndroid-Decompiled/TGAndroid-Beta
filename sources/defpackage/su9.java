@@ -1,37 +1,55 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-public final class su9 extends ViewGroup {
-    public final int a;
-    public final tu9 b;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
+public final class su9 implements twb {
+    public final Layout a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final TL_iv.pageTableCell e;
 
-    public su9(tu9 tu9Var, Context context) {
-        super(context);
-        this.b = tu9Var;
-        this.a = bm.M(16.0f);
-        setClipChildren(false);
-        setClipToPadding(false);
+    public su9(Layout layout, int i, int i2, int i3, TL_iv.pageTableCell pagetablecell) {
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = pagetablecell;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        vu9 vu9Var = this.b.w;
-        int measuredWidth = vu9Var.getMeasuredWidth();
-        int measuredHeight = vu9Var.getMeasuredHeight();
-        int i5 = this.a;
-        vu9Var.layout(-i5, 0, measuredWidth - i5, measuredHeight);
+    public final Layout a() {
+        return this.a;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int i3 = this.a;
-        int max = Math.max(0, size + i3);
-        vu9 vu9Var = this.b.w;
-        vu9Var.measure(View.MeasureSpec.makeMeasureSpec(max, Integer.MIN_VALUE), i2);
-        int measuredWidth = vu9Var.getMeasuredWidth();
-        setMeasuredDimension(Math.max(0, measuredWidth - i3), vu9Var.getMeasuredHeight());
+    public final Rect c() {
+        return null;
+    }
+
+    @Override
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override
+    public final int getRow() {
+        return this.d;
+    }
+
+    @Override
+    public final CharSequence getText() {
+        return jtb.h(this.e);
+    }
+
+    @Override
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override
+    public final int getY() {
+        return this.c;
     }
 }

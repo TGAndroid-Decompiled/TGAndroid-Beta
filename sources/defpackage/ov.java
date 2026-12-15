@@ -76,7 +76,7 @@ public final class ov extends WebChromeClient {
                     ky3Var.j1 = view;
                     ky3Var.b.setVisibility(4);
                     frameLayout.setVisibility(0);
-                    frameLayout.addView(view, j3f.c(-1.0f, -1));
+                    frameLayout.addView(view, l3f.c(-1.0f, -1));
                     ky3Var.l1 = customViewCallback;
                     return;
                 }

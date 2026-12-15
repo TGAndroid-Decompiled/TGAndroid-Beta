@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-public final class pz3 extends jg9 {
+public final class pz3 extends lg9 {
     public final TLRPC.TL_inputStickerSetShortName F;
     public TLRPC.TL_messages_stickerSet G;
     public TLRPC.TL_messages_stickerSet H;
@@ -75,7 +75,7 @@ public final class pz3 extends jg9 {
     }
 
     @Override
-    public final void t(fh9 fh9Var, int i) {
+    public final void t(hh9 hh9Var, int i) {
         TLRPC.Document document;
         long longValue;
         boolean z;
@@ -83,11 +83,11 @@ public final class pz3 extends jg9 {
         TLRPC.StickerSet stickerSet;
         qz3 qz3Var = this.O;
         b04 b04Var = qz3Var.s;
-        int i2 = fh9Var.f;
-        View view = fh9Var.a;
+        int i2 = hh9Var.f;
+        View view = hh9Var.a;
         if (i2 == 0) {
             view.setTag(34);
-            view.setLayoutParams(new rg9(-1, (int) b04Var.n1));
+            view.setLayoutParams(new tg9(-1, (int) b04Var.n1));
             return;
         }
         boolean z2 = false;
@@ -104,17 +104,17 @@ public final class pz3 extends jg9 {
                         str = "";
                     }
                     String str2 = str;
-                    sdb sdbVar = (sdb) view;
+                    udb udbVar = (udb) view;
                     if (this.J == null) {
-                        sdbVar.a(0, str2);
+                        udbVar.a(0, str2);
                         return;
                     }
                     int indexOf = str2.toLowerCase().indexOf(this.J.toLowerCase());
                     if (indexOf < 0) {
-                        sdbVar.a(0, str2);
+                        udbVar.a(0, str2);
                         return;
                     } else {
-                        sdbVar.b(str2, 0, null, indexOf, this.J.length());
+                        udbVar.b(str2, 0, null, indexOf, this.J.length());
                         return;
                     }
                 }
@@ -135,12 +135,12 @@ public final class pz3 extends jg9 {
                 fz3Var.setSticker(null);
                 lp2 lp2Var = fz3Var.a;
                 if (lp2Var == null) {
-                    ShapeDrawable Y = eyb.Y(bm.M(28.0f), -1);
-                    int i6 = eyb.yf;
-                    czb K = gzb.K(0.12f, i6);
-                    gzb.k(fz3Var, Y, K.a, -1, 2, K.d, b04Var.H0, PorterDuff.Mode.SRC_IN);
+                    ShapeDrawable Y = gyb.Y(bm.M(28.0f), -1);
+                    int i6 = gyb.yf;
+                    ezb K = izb.K(0.12f, i6);
+                    izb.k(fz3Var, Y, K.a, -1, 2, K.d, b04Var.H0, PorterDuff.Mode.SRC_IN);
                     Drawable mutate = qz3Var.getResources().getDrawable(2131231085).mutate();
-                    gzb.x(fz3Var, mutate, i6, b04Var.H0, PorterDuff.Mode.MULTIPLY);
+                    izb.x(fz3Var, mutate, i6, b04Var.H0, PorterDuff.Mode.MULTIPLY);
                     lp2Var = new lp2(Y, mutate);
                     int M = bm.M(56.0f);
                     int M2 = bm.M(56.0f);
@@ -191,7 +191,7 @@ public final class pz3 extends jg9 {
                             if (!z) {
                                 i3 = 16388;
                             }
-                            if (!ze6.e(i3)) {
+                            if (!bf6.e(i3)) {
                                 i5 = 13;
                             }
                             qm m = qm.m(i8, longValue, null, i5);
@@ -220,13 +220,13 @@ public final class pz3 extends jg9 {
             int i9 = this.L;
             if (mz3Var.b != i9) {
                 mz3Var.b = i9;
-                naa.D(glc.t0, mz3Var.a);
+                paa.D(ilc.t0, mz3Var.a);
             }
         }
     }
 
     @Override
-    public final fh9 x(ViewGroup viewGroup, int i) {
+    public final hh9 x(ViewGroup viewGroup, int i) {
         zz3 zz3Var;
         boolean z;
         int i2;
@@ -237,7 +237,7 @@ public final class pz3 extends jg9 {
         } else if (i == 1) {
             Context context = qz3Var.getContext();
             int i3 = b04.y1;
-            zz3Var = new sdb(context, true, false, b04Var.H0, false);
+            zz3Var = new udb(context, true, false, b04Var.H0, false);
         } else if (i == 3) {
             Context context2 = qz3Var.getContext();
             if (qz3Var.a == 0) {
@@ -249,7 +249,7 @@ public final class pz3 extends jg9 {
             frameLayout.b = -1;
             mf0 mf0Var = new mf0(context2);
             frameLayout.a = mf0Var;
-            frameLayout.addView(mf0Var, j3f.e(36, 36, 17));
+            frameLayout.addView(mf0Var, l3f.e(36, 36, 17));
             TextView textView = new TextView(context2);
             textView.setTextSize(1, 14.0f);
             textView.setTextColor(-8553090);
@@ -258,8 +258,8 @@ public final class pz3 extends jg9 {
             } else {
                 i2 = 2131747795;
             }
-            textView.setText(ii6.M0(i2, null));
-            frameLayout.addView(textView, j3f.d(-2, -2.0f, 17, 0.0f, 34.0f, 0.0f, 0.0f));
+            textView.setText(ki6.M0(i2, null));
+            frameLayout.addView(textView, l3f.d(-2, -2.0f, 17, 0.0f, 34.0f, 0.0f, 0.0f));
             zz3Var = frameLayout;
         } else if (i == 4) {
             zz3 zz3Var2 = new zz3(b04Var, qz3Var.getContext());
@@ -269,6 +269,6 @@ public final class pz3 extends jg9 {
         } else {
             zz3Var = new fz3(qz3Var.getContext(), qz3Var.b);
         }
-        return new fh9(zz3Var);
+        return new hh9(zz3Var);
     }
 }

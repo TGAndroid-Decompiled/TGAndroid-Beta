@@ -1,74 +1,46 @@
 package defpackage;
 
-import android.content.Context;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stats;
-import org.telegram.ui.ActionBar.e;
-public abstract class ebb extends dbb {
-    public final int w;
-    public final tbb x;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.view.View;
+public final class ebb {
+    public final qo4 a;
+    public hb6 b;
+    public final int c;
+    public final fbb d;
 
-    public ebb(tbb tbbVar, Context context, int i, int i2, wg0 wg0Var) {
-        super(context, i2, wg0Var, null);
-        this.x = tbbVar;
-        this.w = i;
-    }
-
-    @Override
-    public final void b(fbb fbbVar) {
-        int i;
-        tbb tbbVar = this.x;
-        i = ((e) tbbVar).classGuid;
-        fbbVar.a(this.w, i, tbbVar.a.stats_dc, new eq1(tbbVar, this.r, (byte) 1));
-    }
-
-    @Override
-    public final void c() {
-        int i;
-        if (this.r.c <= 0) {
-            performClick();
-            xg0 xg0Var = this.b;
-            if (xg0Var.u0.H) {
-                long selectedDate = xg0Var.getSelectedDate();
-                fbb fbbVar = this.r;
-                if (this.s == 4) {
-                    fbbVar.e = new a0b(fbbVar.d, selectedDate);
-                    g(false);
-                } else if (fbbVar.g == null) {
-                } else {
-                    tbb tbbVar = this.x;
-                    tbbVar.d0();
-                    String str = this.r.g + "_" + selectedDate;
-                    am1 am1Var = (am1) tbbVar.V.i(str);
-                    if (am1Var != null) {
-                        this.r.e = am1Var;
-                        g(false);
-                        return;
-                    }
-                    TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
-                    tL_loadAsyncGraph.token = this.r.g;
-                    if (selectedDate != 0) {
-                        tL_loadAsyncGraph.x = selectedDate;
-                        tL_loadAsyncGraph.flags |= 1;
-                    }
-                    ?? obj = new Object();
-                    tbbVar.Z = obj;
-                    tbbVar.T.getClass();
-                    obj.a = RecyclerView.T(this);
-                    xg0Var.u0.d(true, false);
-                    int i2 = this.w;
-                    int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(tL_loadAsyncGraph, new iw8(this, str, obj, (byte) 23), null, null, 0, tbbVar.a.stats_dc, 1, true);
-                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
-                    i = ((e) tbbVar).classGuid;
-                    connectionsManager.bindRequestToGuid(sendRequest, i);
-                }
-            }
-        }
-    }
-
-    @Override
-    public final void f() {
-        this.x.d0();
+    public ebb(fbb fbbVar, int i) {
+        this.d = fbbVar;
+        this.c = i;
+        ?? view = new View(fbbVar.getContext());
+        view.c = true;
+        TextPaint textPaint = new TextPaint(1);
+        view.e = textPaint;
+        view.f = new Paint(1);
+        Paint paint = new Paint(1);
+        view.h = paint;
+        Paint paint2 = new Paint(1);
+        view.n = paint2;
+        view.x = bm.M(35.0f);
+        view.y = bm.M(22.0f);
+        view.E = bm.M(8.0f);
+        view.F = bm.M(3.5f);
+        view.G = new RectF();
+        view.H = 0.0f;
+        textPaint.setTextSize(bm.M(14.0f));
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        textPaint.setTypeface(Typeface.create("sans-serif-medium", 0));
+        paint.setStrokeWidth(bm.O(1.5f));
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint2.setStyle(style);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setStrokeWidth(bm.M(2.0f));
+        this.a = view;
+        view.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
+        fbbVar.h.addView(view);
+        fbbVar.n.add(this);
     }
 }

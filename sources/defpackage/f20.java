@@ -48,7 +48,7 @@ public final class f20 implements View.OnClickListener {
                 }
                 return;
             case 3:
-                u25.a1(false, null);
+                w25.a1(false, null);
                 return;
             case 4:
                 ArrayList arrayList = ExternalActionActivity.y;
@@ -59,18 +59,18 @@ public final class f20 implements View.OnClickListener {
             case 7:
                 float[] fArr = FragmentContextView.W0;
                 MediaController y = MediaController.y();
-                vpc vpcVar = y.F0;
-                if (vpcVar != null) {
-                    vpcVar.r0(false);
+                xpc xpcVar = y.F0;
+                if (xpcVar != null) {
+                    xpcVar.r0(false);
                 }
                 y.l0();
                 y.h();
-                bb7 bb7Var = y.v0;
-                if (bb7Var != null) {
-                    sv7 f = sv7.f(bb7Var.K1);
-                    bb7 bb7Var2 = y.v0;
-                    if (bb7Var2 != null) {
-                        i = bb7Var2.f1();
+                db7 db7Var = y.v0;
+                if (db7Var != null) {
+                    uv7 f = uv7.f(db7Var.K1);
+                    db7 db7Var2 = y.v0;
+                    if (db7Var2 != null) {
+                        i = db7Var2.f1();
                     } else {
                         i = 0;
                     }
@@ -87,14 +87,14 @@ public final class f20 implements View.OnClickListener {
             case 10:
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    S.presentFragment(new k1d());
+                    S.presentFragment(new m1d());
                     return;
                 }
                 return;
             case 11:
                 e S2 = LaunchActivity.S();
                 if (S2 != null) {
-                    S2.presentFragment(new k1d());
+                    S2.presentFragment(new m1d());
                     return;
                 }
                 return;
@@ -122,7 +122,7 @@ public final class f20 implements View.OnClickListener {
                     sharedInstance.hangUp();
                     return;
                 } else {
-                    pvc.b();
+                    rvc.b();
                     return;
                 }
         }

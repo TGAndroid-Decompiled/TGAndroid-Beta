@@ -1,55 +1,48 @@
 package defpackage;
 
-import android.content.Context;
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TextView;
-public final class e5a extends TextView {
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class e5a extends FrameLayout implements zxb {
     private final Path a;
-    public final RectF b;
-    public final Paint c;
-    public final m5a d;
+    public rm0 b;
 
-    public e5a(m5a m5aVar, Context context) {
-        super(context);
-        this.d = m5aVar;
+    public e5a(Activity activity) {
+        super(activity);
         this.a = new Path();
-        this.b = new RectF();
-        this.c = new Paint();
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        int p1 = eyb.p1(0.15f, eyb.u0(eyb.i6, this.d.c));
-        Paint paint = this.c;
-        paint.setColor(p1);
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        Path path = this.a;
-        Paint paint2 = zd9.T;
-        zd9.h(rectF, bm.P, path);
-        canvas.drawPath(this.a, paint);
+        canvas.save();
+        canvas.clipPath(this.a);
         super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int width = getWidth();
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            m5a m5aVar = this.d;
-            if (i5 < m5aVar.getChildCount()) {
-                width = Math.min(width, m5aVar.getChildAt(i5).getLeft());
-                i6 = Math.max(i6, m5aVar.getChildAt(i5).getRight());
-                i5++;
-            } else {
-                setPivotX((width + i6) / 2.0f);
-                return;
-            }
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.a.rewind();
+        this.a.addRoundRect(bm.M(9.0f), bm.M(9.0f), i - bm.M(9.0f), i2 - bm.M(9.0f), bm.M(16.0f), bm.M(16.0f), Path.Direction.CW);
+    }
+
+    public void setBlurredBackground(rm0 rm0Var) {
+        this.b = rm0Var;
+        setBackground(rm0Var);
+    }
+
+    @Override
+    public final void updateColors() {
+        rm0 rm0Var = this.b;
+        if (rm0Var != null) {
+            rm0Var.updateColors();
         }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

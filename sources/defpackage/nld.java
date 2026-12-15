@@ -1,26 +1,37 @@
 package defpackage;
-public final class nld extends bvf {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
 
-    public nld(int i, Object[] objArr) {
+import java.util.Iterator;
+public final class nld extends dxf {
+    public final transient zld h;
+    public final transient pld n;
+
+    public nld(zld zldVar, pld pldVar) {
         super((byte) 3);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+        this.h = zldVar;
+        this.n = pldVar;
     }
 
     @Override
-    public final Object get(int i) {
-        ljf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
     }
 
     @Override
     public final int size() {
-        return this.r ? 1 : 0;
+        this.h.getClass();
+        return 1;
     }
 }

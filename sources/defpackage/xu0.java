@@ -178,7 +178,7 @@ public final class xu0 {
                 ?? obj = new Object();
                 obj.a = uuid;
                 obj.b = j;
-                obj.c = si3.l(glc.h(this.a).f());
+                obj.c = si3.l(ilc.h(this.a).f());
                 long currentTimeMillis = System.currentTimeMillis();
                 obj.e = currentTimeMillis;
                 obj.d = currentTimeMillis;
@@ -252,7 +252,7 @@ public final class xu0 {
         if (this.d && optString == null && !e.keys().hasNext()) {
             HashSet hashSet = new HashSet();
             for (int i = 0; i < 4; i++) {
-                glc h = glc.h(i);
+                ilc h = ilc.h(i);
                 if (h.o()) {
                     hashSet.add(Long.valueOf(h.e()));
                 }
@@ -281,7 +281,7 @@ public final class xu0 {
             ArrayList arrayList = new ArrayList();
             HashSet hashSet = new HashSet();
             for (int i = 0; i < 4; i++) {
-                glc h = glc.h(i);
+                ilc h = ilc.h(i);
                 if (h.o()) {
                     hashSet.add(Long.valueOf(h.e()));
                 }
@@ -306,7 +306,7 @@ public final class xu0 {
         if (!e(c()).keys().hasNext()) {
             HashSet hashSet = new HashSet();
             for (int i = 0; i < 4; i++) {
-                glc h = glc.h(i);
+                ilc h = ilc.h(i);
                 if (h.o()) {
                     hashSet.add(Long.valueOf(h.e()));
                 }
@@ -315,7 +315,7 @@ public final class xu0 {
             wu0 wu0Var = (wu0) i2.get(str);
             if (wu0Var != null) {
                 wu0Var.b = this.c;
-                wu0Var.c = si3.l(glc.h(this.a).f());
+                wu0Var.c = si3.l(ilc.h(this.a).f());
                 wu0Var.e = System.currentTimeMillis();
                 k(i2);
                 this.e = wu0Var.a;

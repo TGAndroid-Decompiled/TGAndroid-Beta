@@ -1,28 +1,15 @@
 package defpackage;
-public final class n07 extends f27 {
-    public final String a;
-    public final m07 b;
 
-    public n07(String str, m07 m07Var) {
-        this.a = str;
-        this.b = m07Var;
+import android.media.MediaRouter2;
+import android.media.MediaRouter2$ControllerCallback;
+public final class n07 extends MediaRouter2$ControllerCallback {
+    public final s07 a;
+
+    public n07(s07 s07Var) {
+        this.a = s07Var;
     }
 
-    @Override
-    public final void f(int i) {
-        m07 m07Var;
-        String str = this.a;
-        if (str != null && (m07Var = this.b) != null) {
-            m07Var.q(i, str);
-        }
-    }
-
-    @Override
-    public final void i(int i) {
-        m07 m07Var;
-        String str = this.a;
-        if (str != null && (m07Var = this.b) != null) {
-            m07Var.r(i, str);
-        }
+    public final void onControllerUpdated(MediaRouter2.RoutingController routingController) {
+        this.a.r(routingController);
     }
 }

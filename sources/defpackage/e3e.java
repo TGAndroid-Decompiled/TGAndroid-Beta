@@ -1,7 +1,15 @@
 package defpackage;
-public final class e3e extends fn7 implements hob {
-    @Override
-    public final yb4[] a() {
-        return new yb4[]{n28.c};
+
+import java.lang.ref.PhantomReference;
+import java.lang.ref.ReferenceQueue;
+import java.util.Set;
+public final class e3e extends PhantomReference {
+    public final Set a;
+    public final pw b;
+
+    public e3e(zk2 zk2Var, ReferenceQueue referenceQueue, Set set, pw pwVar) {
+        super(zk2Var, referenceQueue);
+        this.a = set;
+        this.b = pwVar;
     }
 }

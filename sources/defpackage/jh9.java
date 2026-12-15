@@ -1,134 +1,67 @@
 package defpackage;
 
-import android.view.MotionEvent;
 import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
 import androidx.recyclerview.widget.RecyclerView;
-public final class jh9 implements ug9 {
-    public RecyclerView a;
-    public boolean c;
-    public int d;
-    public int e;
-    public int f;
-    public boolean g;
-    public boolean h;
-    public int i;
-    public final ih9 k;
-    public int b = -1;
-    public final int j = bm.M(80.0f);
-    public final hd7 l = new hd7(this, (byte) 15);
+public final class jh9 extends r4 {
+    public final RecyclerView d;
+    public final ih9 e = new ih9(this);
 
-    public jh9(ih9 ih9Var) {
-        this.k = ih9Var;
+    public jh9(RecyclerView recyclerView) {
+        this.d = recyclerView;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
-        int i;
-        int i2;
-        View G = recyclerView.G(motionEvent.getX(), motionEvent.getY());
-        if (G != null) {
-            i = RecyclerView.T(G);
-        } else {
-            i = -1;
-        }
-        float y = motionEvent.getY();
-        int action = motionEvent.getAction();
-        ih9 ih9Var = this.k;
-        hd7 hd7Var = this.l;
-        if (action != 1) {
-            if (action == 2) {
-                if (this.j > -1) {
-                    if (y >= 0.0f && y <= this.d) {
-                        this.h = false;
-                        if (!this.g) {
-                            this.g = true;
-                            bm.r(hd7Var);
-                            bm.f3(hd7Var);
-                        }
-                        this.i = ((int) (this.d - (y - 0.0f))) / 2;
-                    } else if (y >= this.e && y <= this.f) {
-                        this.g = false;
-                        if (!this.h) {
-                            this.h = true;
-                            bm.r(hd7Var);
-                            bm.f3(hd7Var);
-                        }
-                        this.i = ((int) ((y + this.f) - (this.e + i2))) / 2;
-                    } else if (this.g || this.h) {
-                        bm.r(hd7Var);
-                        this.g = false;
-                        this.h = false;
+    public final void b(View view, AccessibilityEvent accessibilityEvent) {
+        super.b(view, accessibilityEvent);
+        if ((view instanceof RecyclerView) && !e()) {
+            RecyclerView recyclerView = (RecyclerView) view;
+            if (recyclerView.getLayoutManager() != null) {
+                qb6 qb6Var = (qb6) recyclerView.getLayoutManager();
+                RecyclerView recyclerView2 = qb6Var.b;
+                yj2 yj2Var = recyclerView2.b;
+                if (accessibilityEvent != null) {
+                    boolean z = true;
+                    if (!recyclerView2.canScrollVertically(1) && !qb6Var.b.canScrollVertically(-1) && !qb6Var.b.canScrollHorizontally(-1) && !qb6Var.b.canScrollHorizontally(1)) {
+                        z = false;
+                    }
+                    accessibilityEvent.setScrollable(z);
+                    lg9 lg9Var = qb6Var.b.x;
+                    if (lg9Var != null) {
+                        accessibilityEvent.setItemCount(lg9Var.b());
                     }
                 }
-                if (i != -1 && this.b != i) {
-                    this.b = i;
-                    ih9Var.S(G, !ih9Var.c0(i));
-                    return;
+                if (qb6Var.r() > 0) {
+                    accessibilityEvent.setFromIndex(qb6Var.K0());
+                    accessibilityEvent.setToIndex(qb6Var.M0());
                 }
-                return;
             }
-            return;
         }
-        this.c = false;
-        this.g = false;
-        this.h = false;
-        bm.r(hd7Var);
-        ih9Var.m(false);
     }
 
     @Override
-    public final boolean b(RecyclerView recyclerView, MotionEvent motionEvent) {
-        boolean z;
-        boolean z2;
-        if (recyclerView.getAdapter() != null && recyclerView.getAdapter().b() != 0) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (this.c && !z) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (z2) {
-            this.a = recyclerView;
-            int i = this.j;
-            if (i > -1) {
-                this.d = i;
-                this.e = recyclerView.getMeasuredHeight() - i;
-                this.f = recyclerView.getMeasuredHeight();
+    public final void c(View view, v4 v4Var) {
+        this.a.onInitializeAccessibilityNodeInfo(view, v4Var.a);
+        if (!e()) {
+            RecyclerView recyclerView = this.d;
+            if (recyclerView.getLayoutManager() != null) {
+                sg9 layoutManager = recyclerView.getLayoutManager();
+                RecyclerView recyclerView2 = layoutManager.b;
+                layoutManager.R(recyclerView2.b, recyclerView2.v0, v4Var);
             }
         }
-        if (z2 && motionEvent.getAction() == 1) {
-            this.c = false;
-            this.g = false;
-            this.h = false;
-            bm.r(this.l);
-            this.k.m(false);
-        }
-        return z2;
-    }
-
-    public final void d(int i, View view, boolean z) {
-        if (this.c) {
-            return;
-        }
-        this.b = -1;
-        bm.r(this.l);
-        this.g = false;
-        this.h = false;
-        ih9 ih9Var = this.k;
-        if (!ih9Var.t(i)) {
-            this.c = false;
-            return;
-        }
-        ih9Var.m(true);
-        ih9Var.S(view, z);
-        this.c = true;
-        this.b = i;
     }
 
     @Override
-    public final void c(boolean z) {
+    public final boolean d(android.view.View r3, int r4, android.os.Bundle r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jh9.d(android.view.View, int, android.os.Bundle):boolean");
+    }
+
+    public final boolean e() {
+        RecyclerView recyclerView = this.d;
+        if (!recyclerView.c0() && !recyclerView.v0.g) {
+            return false;
+        }
+        return true;
     }
 }

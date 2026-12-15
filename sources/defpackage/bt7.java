@@ -1,32 +1,18 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import android.view.View;
-public final class bt7 extends gk4 {
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        getParent().requestDisallowInterceptTouchEvent(true);
-        return super.onInterceptTouchEvent(motionEvent);
+import android.content.Context;
+public final class bt7 implements dnc {
+    public final pt7 a;
+    public final boolean b;
+
+    public bt7(pt7 pt7Var, boolean z) {
+        this.a = pt7Var;
+        this.b = z;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        ck4 ck4Var;
-        int paddingRight = getPaddingRight() + getPaddingLeft() + (bm.M(11.5f) << 1);
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < getTabsCount(); i5++) {
-            if (i5 >= 0 && i5 < getTabsCount()) {
-                ck4Var = (ck4) this.h.get(i5);
-            } else {
-                ck4Var = null;
-            }
-            i4 = qs9.v(24.0f, ck4Var.a(false), i4);
-        }
-        if (getTabsCount() > 0) {
-            i3 = Math.round((i4 * 0.25f) / getTabsCount());
-        }
-        setExtraTabWidth(i3);
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * i3) + i4 + paddingRight, 1073741824), i2);
+    public final Object a(Object obj) {
+        boolean z = this.b;
+        return this.a.k1((Context) obj, z);
     }
 }

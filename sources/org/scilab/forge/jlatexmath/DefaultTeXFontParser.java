@@ -326,7 +326,7 @@ public class DefaultTeXFontParser {
             }
             throw new FontAlreadyLoadedException(jo4.x("Font ", attrValueAndCheckIfNotNull2, " is already loaded !"));
         } catch (Exception e) {
-            StringBuilder p = dt8.p("Cannot find the file ", str, "!");
+            StringBuilder p = ft8.p("Cannot find the file ", str, "!");
             p.append(e.toString());
             throw new XMLResourceParseException(p.toString());
         }

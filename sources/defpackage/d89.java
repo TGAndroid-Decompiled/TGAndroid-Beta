@@ -1,40 +1,128 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class d89 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final u89 c;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class d89 extends View {
+    public final int a;
+    public qm b;
+    public final Paint c;
+    public long d;
+    public TLRPC.Document e;
+    public String f;
+    public float h;
+    public float n;
+    public float r;
 
-    public d89(u89 u89Var, Context context) {
+    public d89(Context context, int i) {
         super(context);
-        this.c = u89Var;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextColor(u89Var.y);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(bm.o());
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(16);
-        addView(textView, j3f.d(-1, -1.0f, 51, 15.0f, 8.0f, 15.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextColor(-1);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setTypeface(bm.o());
-        textView2.setGravity(17);
-        textView2.setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
-        textView2.setText(ii6.M0(2131743434, null));
-        GradientDrawable gradientDrawable = new GradientDrawable();
-        gradientDrawable.setColor(620756991);
-        gradientDrawable.setCornerRadius(bm.M(13.0f));
-        textView2.setBackground(gradientDrawable);
-        textView2.setOnClickListener(new qu8(this, (byte) 9));
-        addView(textView2, j3f.d(-2, 26.0f, 21, 0.0f, 4.0f, 12.0f, 0.0f));
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.n = 1.0f;
+        this.r = 1.0f;
+        this.a = i;
+        paint.setColor(738197503);
+    }
+
+    public String getKey() {
+        return this.f;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        qm qmVar = this.b;
+        if (qmVar != null) {
+            qmVar.b(this);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        qm qmVar = this.b;
+        if (qmVar != null) {
+            qmVar.o(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        hm hmVar;
+        if (isPressed()) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        float f2 = this.h;
+        if (f2 != f) {
+            if (Math.abs(f2 - f) >= 0.02f) {
+                float f3 = this.h;
+                f = jo4.z(f, f3, 0.35f, f3);
+            }
+            this.h = f;
+            invalidate();
+        }
+        float f4 = (1.0f - (this.h * 0.2f)) * this.n * this.r;
+        if (f4 > 0.01f) {
+            float width = getWidth() * 0.78f * f4;
+            float width2 = getWidth() / 2.0f;
+            float height = getHeight() / 2.0f;
+            qm qmVar = this.b;
+            if (qmVar == null || (hmVar = qmVar.k) == null || !hmVar.B()) {
+                canvas.drawCircle(width2, height, 0.42f * width, this.c);
+            }
+            qm qmVar2 = this.b;
+            if (qmVar2 != null) {
+                float f5 = width / 2.0f;
+                qmVar2.setBounds((int) (width2 - f5), (int) (height - f5), (int) (width2 + f5), (int) (height + f5));
+                j89.b(canvas, this.b);
+            }
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        setMeasuredDimension(size, size);
+    }
+
+    public void set(TLRPC.Document document) {
+        long j = document.id;
+        if (j == 0) {
+            if (this.b != null && isAttachedToWindow()) {
+                this.b.o(this);
+            }
+            this.b = null;
+            this.d = 0L;
+            this.e = document;
+            this.f = null;
+            invalidate();
+        } else if (j == this.d && this.b != null) {
+        } else {
+            if (this.b != null && isAttachedToWindow()) {
+                this.b.o(this);
+            }
+            this.d = document.id;
+            this.e = document;
+            this.f = "c:" + document.id;
+            this.b = qm.l(this.a, 2, document);
+            if (isAttachedToWindow()) {
+                this.b.b(this);
+            }
+            setContentDescription(document.id + "");
+            invalidate();
+        }
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        if (z != isPressed()) {
+            super.setPressed(z);
+            invalidate();
+        }
     }
 }

@@ -1,111 +1,56 @@
 package defpackage;
-
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.charset.Charset;
-public final class m9e {
-    public static final m9e c = new m9e();
-    public final c4e a;
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-
-    public m9e() {
-        String[] strArr = {"com.google.protobuf.AndroidProto3SchemaFactory"};
-        c4e c4eVar = null;
-        for (int i = 0; i <= 0; i++) {
-            try {
-                c4eVar = (c4e) Class.forName(strArr[0]).getConstructor(null).newInstance(null);
-            } catch (Throwable unused) {
-                c4eVar = null;
-            }
-            if (c4eVar != null) {
-                break;
-            }
+public abstract class m9e {
+    public static String a(int i) {
+        switch (i) {
+            case -1:
+                return "SUCCESS_CACHE";
+            case 0:
+                return "SUCCESS";
+            case 1:
+            case 9:
+            case 11:
+            case 12:
+            default:
+                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 21);
+                sb.append("unknown status code: ");
+                sb.append(i);
+                return sb.toString();
+            case 2:
+                return "SERVICE_VERSION_UPDATE_REQUIRED";
+            case 3:
+                return "SERVICE_DISABLED";
+            case 4:
+                return "SIGN_IN_REQUIRED";
+            case 5:
+                return "INVALID_ACCOUNT";
+            case 6:
+                return "RESOLUTION_REQUIRED";
+            case 7:
+                return "NETWORK_ERROR";
+            case 8:
+                return "INTERNAL_ERROR";
+            case 10:
+                return "DEVELOPER_ERROR";
+            case 13:
+                return "ERROR";
+            case 14:
+                return "INTERRUPTED";
+            case 15:
+                return "TIMEOUT";
+            case 16:
+                return "CANCELED";
+            case 17:
+                return "API_NOT_CONNECTED";
+            case 18:
+                return "DEAD_CLIENT";
+            case 19:
+                return "REMOTE_EXCEPTION";
+            case 20:
+                return "CONNECTION_SUSPENDED_DURING_CALL";
+            case 21:
+                return "RECONNECTION_TIMED_OUT_DURING_UPDATE";
+            case 22:
+                return "RECONNECTION_TIMED_OUT";
         }
-        this.a = c4eVar == null ? new c4e() : c4eVar;
-    }
-
-    public final oae a(Class cls) {
-        boolean z;
-        h8e h8eVar;
-        n2e n2eVar;
-        cee ceeVar;
-        dvd dvdVar;
-        r5e r5eVar;
-        oae n;
-        Class cls2;
-        Charset charset = yyd.a;
-        if (cls != null) {
-            ConcurrentHashMap concurrentHashMap = this.b;
-            oae oaeVar = (oae) concurrentHashMap.get(cls);
-            if (oaeVar == null) {
-                c4e c4eVar = this.a;
-                c4eVar.getClass();
-                Class cls3 = zae.a;
-                if (!pyd.class.isAssignableFrom(cls) && (cls2 = zae.a) != null && !cls2.isAssignableFrom(cls)) {
-                    hi6.j("Message classes must extend GeneratedMessage or GeneratedMessageLite");
-                    return null;
-                }
-                y9e zzb = c4eVar.a.zzb(cls);
-                if ((zzb.b.d & 2) == 2) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (z) {
-                    if (pyd.class.isAssignableFrom(cls)) {
-                        n = new r7e(zae.d, mvd.a, zzb.a);
-                    } else {
-                        cee ceeVar2 = zae.b;
-                        dvd dvdVar2 = mvd.b;
-                        if (dvdVar2 != null) {
-                            n = new r7e(ceeVar2, dvdVar2, zzb.a);
-                        } else {
-                            trb.b("Protobuf runtime is not correctly loaded.");
-                            return null;
-                        }
-                    }
-                } else {
-                    if (pyd.class.isAssignableFrom(cls)) {
-                        int i = zzb.b.d & 1;
-                        h8eVar = o8e.b;
-                        if (i == 1) {
-                            n2eVar = n2e.b;
-                            ceeVar = zae.d;
-                            dvdVar = mvd.a;
-                        } else {
-                            n2eVar = n2e.b;
-                            ceeVar = zae.d;
-                            dvdVar = null;
-                        }
-                        r5eVar = x5e.b;
-                    } else {
-                        if ((zzb.b.d & 1) == 1) {
-                            h8eVar = o8e.a;
-                            n2eVar = n2e.a;
-                            ceeVar = zae.b;
-                            dvdVar = mvd.b;
-                            if (dvdVar == null) {
-                                trb.b("Protobuf runtime is not correctly loaded.");
-                                return null;
-                            }
-                        } else {
-                            h8eVar = o8e.a;
-                            n2eVar = n2e.a;
-                            ceeVar = zae.c;
-                            dvdVar = null;
-                        }
-                        r5eVar = x5e.a;
-                    }
-                    n = f7e.n(zzb, h8eVar, n2eVar, ceeVar, dvdVar, r5eVar);
-                }
-                oae oaeVar2 = (oae) concurrentHashMap.putIfAbsent(cls, n);
-                if (oaeVar2 != null) {
-                    return oaeVar2;
-                }
-                return n;
-            }
-            return oaeVar;
-        }
-        zad.f("messageType");
-        return null;
     }
 }

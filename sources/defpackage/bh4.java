@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.io.File;
-public final class bh4 extends o56 implements rv4 {
+public final class bh4 extends q56 implements tv4 {
     public final byte b;
     public final Object c;
 
@@ -20,12 +20,12 @@ public final class bh4 extends o56 implements rv4 {
                 synchronized (obj) {
                     ch4.d.remove(file.getAbsolutePath());
                 }
-                return ojc.a;
+                return qjc.a;
             case 1:
-                ((uk5) this.c).dispose();
-                return ojc.a;
+                ((wk5) this.c).dispose();
+                return qjc.a;
             case 2:
-                File file2 = (File) ((ts8) this.c).invoke();
+                File file2 = (File) ((vs8) this.c).invoke();
                 String name = file2.getName();
                 name.getClass();
                 String str = "";
@@ -40,7 +40,7 @@ public final class bh4 extends o56 implements rv4 {
                 }
                 throw new IllegalStateException(("File extension for file: " + file2 + " does not match required extension for Preferences file: preferences_pb").toString());
             default:
-                return osd.c((dsc) this.c);
+                return qsd.c((fsc) this.c);
         }
     }
 }

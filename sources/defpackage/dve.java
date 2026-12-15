@@ -1,17 +1,12 @@
 package defpackage;
-public final class dve implements gz7 {
-    public static final dve a = new Object();
+public final class dve {
+    public final Long a;
+    public final vwe b;
+    public final Boolean c;
 
-    static {
-        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public dve(dyd dydVar) {
+        this.a = (Long) dydVar.b;
+        this.b = (vwe) dydVar.c;
+        this.c = (Boolean) dydVar.d;
     }
 }

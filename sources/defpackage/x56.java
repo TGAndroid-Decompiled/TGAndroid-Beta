@@ -1,29 +1,17 @@
 package defpackage;
+public final class x56 {
+    public final ndf a;
+    public final zle b;
+    public final p84 c;
 
-import org.telegram.ui.LanguageSelectActivity;
-public final class x56 implements Runnable {
-    public final byte a;
-    public final LanguageSelectActivity b;
-
-    public x56(LanguageSelectActivity languageSelectActivity, byte b) {
-        this.a = b;
-        this.b = languageSelectActivity;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        LanguageSelectActivity languageSelectActivity = this.b;
-        switch (b) {
-            case 0:
-                languageSelectActivity.m0();
-                return;
-            case 1:
-                languageSelectActivity.a.f();
-                return;
-            default:
-                languageSelectActivity.i0();
-                return;
+    public x56(zle zleVar, p84 p84Var) {
+        ndf d;
+        this.b = zleVar;
+        this.c = p84Var;
+        zleVar.getClass();
+        synchronized (yef.class) {
+            d = yef.d(new bcf("language-id"));
         }
+        this.a = d;
     }
 }

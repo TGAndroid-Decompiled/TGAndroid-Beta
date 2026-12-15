@@ -1,123 +1,158 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import java.io.File;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class e98 implements TextWatcher {
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.p;
+public final class e98 implements Runnable {
     public final byte a;
-    public final s98 b;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public e98(s98 s98Var, byte b) {
-        this.a = b;
-        this.b = s98Var;
+    public e98(bea beaVar, TLObject tLObject, TLRPC.TL_inputStorePaymentGiftPremium tL_inputStorePaymentGiftPremium, TLRPC.TL_error tL_error, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore) {
+        this.a = (byte) 21;
+        this.c = beaVar;
+        this.d = tLObject;
+        this.e = tL_inputStorePaymentGiftPremium;
+        this.b = tL_error;
+        this.f = tL_payments_canPurchaseStore;
     }
 
-    @Override
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        String str;
-        int indexOf;
-        byte b = this.a;
-        s98 s98Var = this.b;
-        switch (b) {
-            case 0:
-                if (!s98Var.a1 && s98Var.U0 != 0 && s98Var.Z[0].length() == s98Var.U0) {
-                    s98Var.M.callOnClick();
-                    return;
-                }
-                return;
-            default:
-                ArrayList arrayList = s98Var.V0;
-                HashMap hashMap = s98Var.X0;
-                if (!s98Var.a1) {
-                    s98Var.a1 = true;
-                    String i = wf8.i(s98Var.Z[1].getText().toString(), false);
-                    s98Var.Z[1].setText(i);
-                    qm5 qm5Var = (qm5) s98Var.Z[2];
-                    if (i.length() == 0) {
-                        qm5Var.setHintText((String) null);
-                        qm5Var.setHint(ii6.M0(2131747014, null));
-                        s98Var.Z[0].setText(ii6.M0(2131752093, null));
-                    } else {
-                        int i2 = 4;
-                        if (i.length() > 4) {
-                            while (true) {
-                                if (i2 >= 1) {
-                                    String substring = i.substring(0, i2);
-                                    if (((String) hashMap.get(substring)) != null) {
-                                        s98Var.Z[1].setText(substring);
-                                        str = i.substring(i2) + s98Var.Z[2].getText().toString();
-                                        i = substring;
-                                        z = true;
-                                    } else {
-                                        i2--;
-                                    }
-                                } else {
-                                    z = false;
-                                    str = null;
-                                }
-                            }
-                            if (!z) {
-                                str = i.substring(1) + s98Var.Z[2].getText().toString();
-                                EditTextBoldCursor editTextBoldCursor = s98Var.Z[1];
-                                i = i.substring(0, 1);
-                                editTextBoldCursor.setText(i);
-                            }
-                        } else {
-                            z = false;
-                            str = null;
-                        }
-                        String str2 = (String) hashMap.get(i);
-                        if (str2 != null && (indexOf = arrayList.indexOf(str2)) != -1) {
-                            s98Var.Z[0].setText((CharSequence) arrayList.get(indexOf));
-                            String str3 = (String) s98Var.Y0.get(i);
-                            if (str3 != null) {
-                                qm5Var.setHintText(str3.replace('X', (char) 8211));
-                                qm5Var.setHint((CharSequence) null);
-                            }
-                        } else {
-                            qm5Var.setHintText((String) null);
-                            qm5Var.setHint(ii6.M0(2131747014, null));
-                            s98Var.Z[0].setText(ii6.M0(2131742316, null));
-                        }
-                        if (!z) {
-                            EditTextBoldCursor editTextBoldCursor2 = s98Var.Z[1];
-                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                        }
-                        if (str != null) {
-                            qm5Var.requestFocus();
-                            qm5Var.setText(str);
-                            qm5Var.setSelection(qm5Var.length());
-                        }
-                    }
-                    s98Var.a1 = false;
-                    return;
-                }
-                return;
+    private final void a() {
+        tga tgaVar = (tga) this.c;
+        fga fgaVar = (fga) this.b;
+        TLRPC.Document document = (TLRPC.Document) this.e;
+        db7 db7Var = (db7) this.f;
+        fgaVar.l = null;
+        fgaVar.m.k.attachPath = ((File) this.d).toString();
+        if (!document.thumbs.isEmpty()) {
+            TLRPC.PhotoSize photoSize = document.thumbs.get(0);
+            if (!(photoSize instanceof TLRPC.TL_photoStrippedSize)) {
+                fgaVar.g = photoSize;
+                fgaVar.h = document;
+            }
         }
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(db7Var.k);
+        tgaVar.getMessagesStorage().n1(arrayList, false, true, false, 0, false, db7Var.r1 ? 1 : 0, 0L);
+        fgaVar.p = true;
+        tgaVar.L(fgaVar, -1);
+        tgaVar.getNotificationCenter().k(uv7.n0, fgaVar.m.k);
+    }
+
+    private final void b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e98.b():void");
+    }
+
+    private final void c() {
+        g7b g7bVar = (g7b) this.c;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.b;
+        xg2 xg2Var = (xg2) this.d;
+        TLObject tLObject = (TLObject) this.e;
+        TLRPC.TL_inputInvoiceStars tL_inputInvoiceStars = (TLRPC.TL_inputInvoiceStars) this.f;
+        if (tL_error != null) {
+            xg2Var.a(Boolean.FALSE, tL_error.text);
+            return;
+        }
+        p pVar = null;
+        if (tLObject instanceof TLRPC.PaymentForm) {
+            TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject;
+            paymentForm.invoice.recurring = true;
+            oj7.s1(g7bVar.a).k4(paymentForm.users, false);
+            pVar = new p(paymentForm, tL_inputInvoiceStars, null);
+        } else if (tLObject instanceof TLRPC.PaymentReceipt) {
+            pVar = new p((TLRPC.PaymentReceipt) tLObject);
+        }
+        if (pVar != null) {
+            pVar.a1 = new ppa(xg2Var, (byte) 10);
+            e Q = LaunchActivity.Q();
+            if (Q == 0) {
+                return;
+            }
+            if (bm.v1(Q)) {
+                ?? obj = new Object();
+                obj.a = true;
+                Q.showAsSheet(pVar, obj);
+                return;
+            }
+            Q.presentFragment(pVar);
+            return;
+        }
+        xg2Var.a(Boolean.FALSE, "UNKNOWN_RESPONSE");
+    }
+
+    private final void d() {
+        g7b g7bVar = (g7b) this.c;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.b;
+        b05 b05Var = (b05) this.d;
+        TLObject tLObject = (TLObject) this.e;
+        TLRPC.TL_inputInvoiceStars tL_inputInvoiceStars = (TLRPC.TL_inputInvoiceStars) this.f;
+        if (tL_error != null) {
+            b05Var.a(Boolean.FALSE, tL_error.text);
+            return;
+        }
+        p pVar = null;
+        if (tLObject instanceof TLRPC.PaymentForm) {
+            TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject;
+            paymentForm.invoice.recurring = true;
+            oj7.s1(g7bVar.a).k4(paymentForm.users, false);
+            pVar = new p(paymentForm, tL_inputInvoiceStars, null);
+        } else if (tLObject instanceof TLRPC.PaymentReceipt) {
+            pVar = new p((TLRPC.PaymentReceipt) tLObject);
+        }
+        if (pVar != null) {
+            pVar.a1 = new ppa(b05Var, (byte) 9);
+            e Q = LaunchActivity.Q();
+            if (Q == 0) {
+                return;
+            }
+            if (bm.v1(Q)) {
+                ?? obj = new Object();
+                obj.a = true;
+                Q.showAsSheet(pVar, obj);
+                return;
+            }
+            Q.presentFragment(pVar);
+            return;
+        }
+        b05Var.a(Boolean.FALSE, "UNKNOWN_RESPONSE");
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e98.run():void");
     }
 
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public e98(byte b, Object obj, Object obj2, Object obj3, Object obj4, TLRPC.TL_error tL_error) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = tL_error;
+        this.e = obj3;
+        this.f = obj4;
     }
 
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    public e98(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+        this.d = obj3;
+        this.e = obj4;
+        this.f = obj5;
     }
 
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    public e98(Object obj, TLObject tLObject, Object obj2, Object obj3, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = tLObject;
+        this.e = obj2;
+        this.f = obj3;
+        this.b = tL_error;
     }
 }

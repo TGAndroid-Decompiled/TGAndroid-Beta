@@ -26,11 +26,11 @@ public final class bz0 extends Dialog {
         nz0 mo23d = mz0Var.mo23d();
         zy0 zy0Var = new zy0(this, getContext());
         this.c = zy0Var;
-        paint.setColor(eyb.v0(null, eyb.U6, false));
+        paint.setColor(gyb.v0(null, gyb.U6, false));
         az0 az0Var = new az0(mo23d);
         this.b = az0Var;
         setContentView(az0Var, new ViewGroup.LayoutParams(-1, -1));
-        az0Var.addView(zy0Var, j3f.e(-1, -2, 80));
+        az0Var.addView(zy0Var, l3f.e(-1, -2, 80));
         az0Var.setClipToPadding(false);
     }
 
@@ -43,7 +43,7 @@ public final class bz0 extends Dialog {
                     az0 az0Var = bz0Var.b;
                     View view = (View) az0Var.a;
                     bm.E2(view);
-                    az0Var.addView(view, j3f.e(-1, -1, 119));
+                    az0Var.addView(view, l3f.e(-1, -1, 119));
                 }
             }
         }

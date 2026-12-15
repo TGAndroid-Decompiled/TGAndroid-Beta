@@ -1,7 +1,7 @@
 package defpackage;
-public final class vs3 implements u36 {
+public final class vs3 implements w36 {
     public static final vs3 a = new Object();
-    public static final mv8 b = new mv8("kotlin.Double", lv8.c);
+    public static final ov8 b = new ov8("kotlin.Double", nv8.c);
 
     @Override
     public final void b(k40 k40Var, Object obj) {
@@ -17,29 +17,29 @@ public final class vs3 implements u36 {
         }
         Double valueOf = Double.valueOf(doubleValue);
         String il1Var2 = il1Var.toString();
-        throw new IllegalArgumentException("Unexpected special floating-point value " + valueOf + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification. It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'\nCurrent output: " + ((Object) y1f.b(-1, il1Var2)));
+        throw new IllegalArgumentException("Unexpected special floating-point value " + valueOf + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification. It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'\nCurrent output: " + ((Object) a2f.b(-1, il1Var2)));
     }
 
     @Override
-    public final Object c(awf awfVar) {
-        lcc lccVar = (lcc) awfVar.d;
-        String k = lccVar.k();
+    public final Object c(cwf cwfVar) {
+        ncc nccVar = (ncc) cwfVar.d;
+        String k = nccVar.k();
         try {
             double parseDouble = Double.parseDouble(k);
             if (!Double.isInfinite(parseDouble) && !Double.isNaN(parseDouble)) {
                 return Double.valueOf(parseDouble);
             }
             Double valueOf = Double.valueOf(parseDouble);
-            lcc.m(lccVar, "Unexpected special floating-point value " + valueOf + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification", 0, 2);
+            ncc.m(nccVar, "Unexpected special floating-point value " + valueOf + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification", 0, 2);
             throw null;
         } catch (IllegalArgumentException unused) {
-            lcc.m(lccVar, "Failed to parse type 'double' for input '" + k + '\'', 0, 6);
+            ncc.m(nccVar, "Failed to parse type 'double' for input '" + k + '\'', 0, 6);
             throw null;
         }
     }
 
     @Override
-    public final pha d() {
+    public final rha d() {
         return b;
     }
 }

@@ -7,17 +7,17 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
-public final class u71 implements zmc {
+public final class u71 implements cnc {
     public final byte a;
     public final int b;
     public final Object c;
     public final Object d;
 
-    public u71(int i, c1 c1Var, oi7 oi7Var) {
+    public u71(int i, c1 c1Var, qi7 qi7Var) {
         this.a = (byte) 6;
         this.b = i;
         this.c = c1Var;
-        this.d = oi7Var;
+        this.d = qi7Var;
     }
 
     @Override
@@ -25,7 +25,7 @@ public final class u71 implements zmc {
         switch (this.a) {
             case 0:
                 float f = this.b;
-                ((p) this.c).a(Float.valueOf((o4f.a(((Float) obj).floatValue(), 0.0f, 1.0f) * (1.0f / f)) + (((int[]) this.d)[0] / f)), Boolean.FALSE);
+                ((p) this.c).a(Float.valueOf((q4f.a(((Float) obj).floatValue(), 0.0f, 1.0f) * (1.0f / f)) + (((int[]) this.d)[0] / f)), Boolean.FALSE);
                 return;
             case 1:
                 e eVar = (e) this.c;
@@ -38,28 +38,28 @@ public final class u71 implements zmc {
                 int i = this.b;
                 nr4Var.r2 = ((Boolean) obj).booleanValue();
                 nr4Var.dismiss();
-                ((zmc) this.d).a(Integer.valueOf(i));
+                ((cnc) this.d).a(Integer.valueOf(i));
                 return;
             case 3:
-                k39 k39Var = (k39) this.c;
+                m39 m39Var = (m39) this.c;
                 int i2 = this.b;
                 ArrayList arrayList = (ArrayList) obj;
-                e eVar2 = k39Var.a;
-                u6b u6bVar = k39Var.e;
-                u6bVar.a(i2, arrayList);
-                ((g39) this.d).g(true);
-                k39Var.f(true);
-                k39Var.r();
-                TL_stars.TL_starGiftCollection c = u6bVar.c(i2);
+                e eVar2 = m39Var.a;
+                w6b w6bVar = m39Var.e;
+                w6bVar.a(i2, arrayList);
+                ((i39) this.d).g(true);
+                m39Var.f(true);
+                m39Var.r();
+                TL_stars.TL_starGiftCollection c = w6bVar.c(i2);
                 if (c != null) {
                     if (arrayList.size() > 1) {
-                        e41 R = m41.b0(eVar2).R(((TL_stars.SavedStarGift) arrayList.get(0)).gift.getDocument(), bm.V2(ii6.K("Gift2AddedToCollectionMany", arrayList.size(), ',', c.title)));
+                        e41 R = m41.b0(eVar2).R(((TL_stars.SavedStarGift) arrayList.get(0)).gift.getDocument(), bm.V2(ki6.K("Gift2AddedToCollectionMany", arrayList.size(), ',', c.title)));
                         R.s = false;
                         R.j();
                         return;
                     } else if (arrayList.size() == 1) {
                         TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) arrayList.get(0);
-                        e41 R2 = m41.b0(eVar2).R(savedStarGift.gift.getDocument(), bm.V2(ii6.a0(null, null, 2131750344, t4b.p1(savedStarGift.gift), c.title)));
+                        e41 R2 = m41.b0(eVar2).R(savedStarGift.gift.getDocument(), bm.V2(ki6.a0(null, null, 2131750344, v4b.p1(savedStarGift.gift), c.title)));
                         R2.s = false;
                         R2.j();
                         return;
@@ -69,13 +69,13 @@ public final class u71 implements zmc {
                 }
                 return;
             case 4:
-                bm.f3(new qla((TLRPC.UserFull) obj, (hv0) this.c, this.b, (TLRPC.User) this.d, (byte) 0));
+                bm.f3(new sla((TLRPC.UserFull) obj, (hv0) this.c, this.b, (TLRPC.User) this.d, (byte) 0));
                 return;
             case 5:
-                Utilities.i.b(new be7((jdb) this.c, this.b, (List) obj, new ArrayList(), (vi8) this.d, (byte) 29));
+                Utilities.i.b(new de7((ldb) this.c, this.b, (List) obj, new ArrayList(), (xi8) this.d, (byte) 29));
                 return;
             case 6:
-                bm.f3(new qla(this.b, (c1) this.c, (SparseIntArray) obj, (oi7) this.d, (byte) 13));
+                bm.f3(new sla(this.b, (c1) this.c, (SparseIntArray) obj, (qi7) this.d, (byte) 13));
                 return;
             default:
                 ((boolean[]) this.c)[this.b] = ((Boolean) obj).booleanValue();

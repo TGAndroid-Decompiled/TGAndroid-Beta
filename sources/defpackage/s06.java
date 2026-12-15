@@ -1,11 +1,4 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.graphics.RectF;
 public interface s06 {
-    void d(RectF rectF);
-
-    void e(Canvas canvas, float f);
-
-    void setScrimHidden(boolean z);
+    void d(q06 q06Var);
 }

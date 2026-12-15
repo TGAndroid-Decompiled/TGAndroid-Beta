@@ -33,7 +33,7 @@ public final class e91 extends v81 {
                 } else {
                     z = false;
                 }
-                arrayList.add(new uu6(0, path, 0, z, 0, 0));
+                arrayList.add(new wu6(0, path, 0, z, 0, 0));
                 i++;
             } else {
                 return;
@@ -42,43 +42,43 @@ public final class e91 extends v81 {
     }
 
     @Override
-    public final void t(fh9 fh9Var, int i) {
+    public final void t(hh9 hh9Var, int i) {
         boolean z;
         if (this.s == null) {
-            lp2 lp2Var = new lp2(new ColorDrawable(eyb.v0(null, eyb.R9, false)), eyb.L4);
+            lp2 lp2Var = new lp2(new ColorDrawable(gyb.v0(null, gyb.R9, false)), gyb.L4);
             this.s = lp2Var;
             lp2Var.x = true;
         }
-        usa usaVar = (usa) fh9Var.a;
+        wsa wsaVar = (wsa) hh9Var.a;
         o81 o81Var = ((c91) this.e.get(i)).d;
-        Object tag = usaVar.getTag();
-        ImageReceiver imageReceiver = usaVar.c;
+        Object tag = wsaVar.getTag();
+        ImageReceiver imageReceiver = wsaVar.c;
         if (o81Var == tag) {
             z = true;
         } else {
             z = false;
         }
-        usaVar.setTag(o81Var);
+        wsaVar.setTag(o81Var);
         int max = (int) Math.max(100.0f, bm.e1().x / bm.p);
         byte b = o81Var.d;
         File file = o81Var.a;
         if (b == 1) {
-            imageReceiver.d0(tt5.g("vthumb://0:" + file.getAbsolutePath()), jo4.m(max, max, "_"), this.s, null, null, 0);
-            usaVar.m(bm.j0(o81Var.c, false, false), true);
+            imageReceiver.d0(vt5.g("vthumb://0:" + file.getAbsolutePath()), jo4.m(max, max, "_"), this.s, null, null, 0);
+            wsaVar.m(bm.j0(o81Var.c, false, false), true);
         } else {
-            imageReceiver.d0(tt5.g("thumb://0:" + file.getAbsolutePath()), jo4.m(max, max, "_"), this.s, null, null, 0);
-            usaVar.m(bm.j0(o81Var.c, false, false), false);
+            imageReceiver.d0(vt5.g("thumb://0:" + file.getAbsolutePath()), jo4.m(max, max, "_"), this.s, null, null, 0);
+            wsaVar.m(bm.j0(o81Var.c, false, false), false);
         }
-        usaVar.i(this.w.h.j.contains(o81Var), z);
+        wsaVar.i(this.w.h.j.contains(o81Var), z);
     }
 
     @Override
-    public final fh9 x(ViewGroup viewGroup, int i) {
+    public final hh9 x(ViewGroup viewGroup, int i) {
         if (this.n == null) {
             this.n = new it2(viewGroup.getContext(), null);
         }
         d91 d91Var = new d91(this, viewGroup.getContext(), this.n, this.w.e.getCurrentAccount());
         d91Var.setStyle(1);
-        return new fh9(d91Var);
+        return new hh9(d91Var);
     }
 }

@@ -27,16 +27,16 @@ public final class c53 extends c4 {
         this.e = str3;
         this.f = str4;
         boolean z2 = true;
-        if (!inb.h(str3) && !inb.h(str4)) {
+        if (!knb.h(str3) && !knb.h(str4)) {
             z = true;
         } else {
             z = false;
         }
-        z2 = (!inb.h(str) && str3.length() == 0 && str4.length() == 0) ? z2 : false;
+        z2 = (!knb.h(str) && str3.length() == 0 && str4.length() == 0) ? z2 : false;
         if (!z && !z2) {
             StringBuilder sb = new StringBuilder(String.valueOf(str4).length() + String.valueOf(str).length() + 31 + String.valueOf(str3).length() + 19 + 69);
-            e37.u(sb, "Either type: ", str, ", or requestType: ", str3);
-            hi6.j(e37.o(" and protocolType: ", str4, " must be specified, but at least one contains an invalid blank value.", sb));
+            g37.u(sb, "Either type: ", str, ", or requestType: ", str3);
+            ji6.j(g37.o(" and protocolType: ", str4, " must be specified, but at least one contains an invalid blank value.", sb));
             throw null;
         }
     }
@@ -44,13 +44,13 @@ public final class c53 extends c4 {
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
         parcel.getClass();
-        int r = o9f.r(parcel, 20293);
-        o9f.l(parcel, 1, this.a);
-        o9f.b(parcel, 2, this.b);
-        o9f.b(parcel, 3, this.c);
-        o9f.l(parcel, 4, this.d);
-        o9f.l(parcel, 5, this.e);
-        o9f.l(parcel, 6, this.f);
-        o9f.s(parcel, r);
+        int r = q9f.r(parcel, 20293);
+        q9f.l(parcel, 1, this.a);
+        q9f.b(parcel, 2, this.b);
+        q9f.b(parcel, 3, this.c);
+        q9f.l(parcel, 4, this.d);
+        q9f.l(parcel, 5, this.e);
+        q9f.l(parcel, 6, this.f);
+        q9f.s(parcel, r);
     }
 }

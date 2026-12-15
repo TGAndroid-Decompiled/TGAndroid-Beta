@@ -1,106 +1,117 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Color;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.AlphaAnimation;
-import android.widget.ArrayAdapter;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import androidx.mediarouter.app.MediaRouteVolumeSlider;
-import androidx.mediarouter.app.OverlayListView;
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class f17 extends ArrayAdapter {
-    public final float a;
-    public final g17 b;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Message;
+import android.support.v4.media.MediaDescriptionCompat;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.PlaybackStateCompat;
+public final class f17 implements IBinder.DeathRecipient {
+    public final ev6 a = new ev6(this);
+    public md3 b;
+    public fv6 c;
+    public final byte d;
+    public final dq e;
 
-    public f17(g17 g17Var, Context context, ArrayList arrayList) {
-        super(context, 0, arrayList);
-        this.b = g17Var;
-        this.a = v4f.c(context);
+    public f17(dq dqVar, byte b) {
+        this.d = b;
+        this.e = dqVar;
     }
 
-    @Override
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        int i2;
-        int i3 = 0;
-        g17 g17Var = this.b;
-        if (view == null) {
-            view = LayoutInflater.from(viewGroup.getContext()).inflate(2131492931, viewGroup, false);
-        } else {
-            g17.o(g17Var.f0, (LinearLayout) view.findViewById(2131296736));
-            View findViewById = view.findViewById(2131296577);
-            ViewGroup.LayoutParams layoutParams = findViewById.getLayoutParams();
-            int i4 = g17Var.e0;
-            layoutParams.width = i4;
-            layoutParams.height = i4;
-            findViewById.setLayoutParams(layoutParams);
-        }
-        n27 n27Var = (n27) getItem(i);
-        if (n27Var != null) {
-            boolean z = n27Var.g;
-            TextView textView = (TextView) view.findViewById(2131296566);
-            textView.setEnabled(z);
-            textView.setText(n27Var.d);
-            MediaRouteVolumeSlider mediaRouteVolumeSlider = (MediaRouteVolumeSlider) view.findViewById(2131296578);
-            Context context = viewGroup.getContext();
-            OverlayListView overlayListView = g17Var.V;
-            int b = v4f.b(context);
-            int i5 = 255;
-            if (Color.alpha(b) != 255) {
-                b = hp2.k(b, ((Integer) overlayListView.getTag()).intValue());
-            }
-            mediaRouteVolumeSlider.a(b, b);
-            mediaRouteVolumeSlider.setTag(n27Var);
-            g17Var.i0.put(n27Var, mediaRouteVolumeSlider);
-            mediaRouteVolumeSlider.b(!z);
-            mediaRouteVolumeSlider.setEnabled(z);
-            if (z) {
-                if (g17Var.P) {
-                    if (n27Var.e() && !p27.g()) {
-                        i2 = 0;
-                    } else {
-                        i2 = n27Var.o;
-                    }
-                    if (i2 == 1) {
-                        mediaRouteVolumeSlider.setMax(n27Var.q);
-                        mediaRouteVolumeSlider.setProgress(n27Var.p);
-                        mediaRouteVolumeSlider.setOnSeekBarChangeListener(g17Var.c0);
-                    }
+    public final void a(MediaMetadataCompat mediaMetadataCompat) {
+        byte b = this.d;
+        MediaDescriptionCompat mediaDescriptionCompat = null;
+        dq dqVar = this.e;
+        switch (b) {
+            case 0:
+                i17 i17Var = (i17) dqVar;
+                if (mediaMetadataCompat != null) {
+                    mediaDescriptionCompat = mediaMetadataCompat.a();
                 }
-                mediaRouteVolumeSlider.setMax(100);
-                mediaRouteVolumeSlider.setProgress(100);
-                mediaRouteVolumeSlider.setEnabled(false);
-            }
-            ImageView imageView = (ImageView) view.findViewById(2131296577);
-            if (!z) {
-                i5 = (int) (this.a * 255.0f);
-            }
-            imageView.setAlpha(i5);
-            LinearLayout linearLayout = (LinearLayout) view.findViewById(2131296736);
-            if (g17Var.a0.contains(n27Var)) {
-                i3 = 4;
-            }
-            linearLayout.setVisibility(i3);
-            HashSet hashSet = g17Var.Y;
-            if (hashSet != null && hashSet.contains(n27Var)) {
-                AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 0.0f);
-                alphaAnimation.setDuration(0L);
-                alphaAnimation.setFillEnabled(true);
-                alphaAnimation.setFillAfter(true);
-                view.clearAnimation();
-                view.startAnimation(alphaAnimation);
-            }
+                i17Var.m0 = mediaDescriptionCompat;
+                i17Var.r();
+                i17Var.q(false);
+                return;
+            default:
+                d27 d27Var = (d27) dqVar;
+                if (mediaMetadataCompat != null) {
+                    mediaDescriptionCompat = mediaMetadataCompat.a();
+                }
+                d27Var.c0 = mediaDescriptionCompat;
+                d27Var.f();
+                d27Var.k();
+                return;
         }
-        return view;
+    }
+
+    public final void b(PlaybackStateCompat playbackStateCompat) {
+        switch (this.d) {
+            case 0:
+                i17 i17Var = (i17) this.e;
+                i17Var.l0 = playbackStateCompat;
+                i17Var.q(false);
+                return;
+            default:
+                return;
+        }
     }
 
     @Override
-    public final boolean isEnabled(int i) {
-        return false;
+    public final void binderDied() {
+        e(8, null, null);
+    }
+
+    public final void d() {
+        byte b = this.d;
+        dq dqVar = this.e;
+        switch (b) {
+            case 0:
+                i17 i17Var = (i17) dqVar;
+                yt4 yt4Var = i17Var.j0;
+                if (yt4Var != null) {
+                    yt4Var.l0(i17Var.k0);
+                    i17Var.j0 = null;
+                    return;
+                }
+                return;
+            default:
+                d27 d27Var = (d27) dqVar;
+                yt4 yt4Var2 = d27Var.a0;
+                if (yt4Var2 != null) {
+                    yt4Var2.l0(d27Var.b0);
+                    d27Var.a0 = null;
+                    return;
+                }
+                return;
+        }
+    }
+
+    public final void e(int i, Object obj, Bundle bundle) {
+        md3 md3Var = this.b;
+        if (md3Var != null) {
+            Message obtainMessage = md3Var.obtainMessage(i, obj);
+            obtainMessage.setData(bundle);
+            obtainMessage.sendToTarget();
+        }
+    }
+
+    public final void f(Handler handler) {
+        if (handler == null) {
+            md3 md3Var = this.b;
+            if (md3Var != null) {
+                md3Var.b = false;
+                md3Var.removeCallbacksAndMessages(null);
+                this.b = null;
+                return;
+            }
+            return;
+        }
+        md3 md3Var2 = new md3(this, handler.getLooper());
+        this.b = md3Var2;
+        md3Var2.b = true;
+    }
+
+    public final void c(PlaybackStateCompat playbackStateCompat) {
     }
 }

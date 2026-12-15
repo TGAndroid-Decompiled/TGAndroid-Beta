@@ -11,7 +11,7 @@ import android.view.animation.OvershootInterpolator;
 import org.telegram.tgnet.TLRPC;
 public class om extends Drawable implements ym {
     public boolean E;
-    public v9b F;
+    public x9b F;
     public Integer G;
     public int H;
     public PorterDuffColorFilter I;
@@ -26,7 +26,7 @@ public class om extends Drawable implements ym {
     public final gn e;
     public final Drawable[] f;
     public View h;
-    public naa n;
+    public paa n;
     public final boolean r;
     public final int s;
     public int w;
@@ -109,18 +109,18 @@ public class om extends Drawable implements ym {
         int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
         c1 c1Var = this.M;
         if (i > 0) {
-            v9b v9bVar = this.F;
-            v9bVar.c.set(rect);
-            v9bVar.e();
+            x9b x9bVar = this.F;
+            x9bVar.c.set(rect);
+            x9bVar.e();
             this.F.d();
-            v9b v9bVar2 = this.F;
+            x9b x9bVar2 = this.F;
             Integer num = this.G;
             if (num == null) {
                 intValue = -1;
             } else {
                 intValue = num.intValue();
             }
-            v9bVar2.a(canvas, eyb.p1(d, intValue));
+            x9bVar2.a(canvas, gyb.p1(d, intValue));
             tj2.d().a(15, c1Var);
         } else {
             tj2.d().g(c1Var);
@@ -306,7 +306,7 @@ public class om extends Drawable implements ym {
                 if (num != null) {
                     i3 = num.intValue();
                 } else {
-                    i3 = glc.t0;
+                    i3 = ilc.t0;
                 }
                 qm l = qm.l(i3, i, document);
                 drawableArr[0] = l;
@@ -327,7 +327,7 @@ public class om extends Drawable implements ym {
                 if (num2 != null) {
                     i2 = num2.intValue();
                 } else {
-                    i2 = glc.t0;
+                    i2 = ilc.t0;
                 }
                 drawableArr[0] = qm.l(i2, i, document);
             } else {
@@ -357,9 +357,9 @@ public class om extends Drawable implements ym {
                 this.h.invalidate();
             }
         }
-        naa naaVar = this.n;
-        if (naaVar != null) {
-            naaVar.invalidate();
+        paa paaVar = this.n;
+        if (paaVar != null) {
+            paaVar.invalidate();
         }
         invalidateSelf();
     }
@@ -388,7 +388,7 @@ public class om extends Drawable implements ym {
             if (num != null) {
                 i2 = num.intValue();
             } else {
-                i2 = glc.t0;
+                i2 = ilc.t0;
             }
             qm m = qm.m(i2, j, null, b);
             drawableArr[0] = m;
@@ -405,7 +405,7 @@ public class om extends Drawable implements ym {
             if (num2 != null) {
                 i = num2.intValue();
             } else {
-                i = glc.t0;
+                i = ilc.t0;
             }
             drawableArr[0] = qm.m(i, j, null, b);
             if (z2) {
@@ -457,19 +457,19 @@ public class om extends Drawable implements ym {
         }
         if (z2) {
             if (this.F == null) {
-                this.F = new v9b(1, 8);
+                this.F = new x9b(1, 8);
             }
             this.E = z;
             invalidate();
             return;
         }
         this.E = z;
-        v9b v9bVar = this.F;
+        x9b x9bVar = this.F;
         if (z) {
-            if (v9bVar == null) {
-                this.F = new v9b(1, 8);
+            if (x9bVar == null) {
+                this.F = new x9b(1, 8);
             }
-        } else if (v9bVar != null) {
+        } else if (x9bVar != null) {
             this.F = null;
         }
         this.e.f(z, true);

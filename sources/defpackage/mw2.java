@@ -36,7 +36,7 @@ public final class mw2 implements Runnable {
                 ((tw2) obj5).h0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
                 return;
             default:
-                qy6 qy6Var = (qy6) obj5;
+                sy6 sy6Var = (sy6) obj5;
                 boolean[] zArr = (boolean[]) obj4;
                 ArrayList arrayList = (ArrayList) obj3;
                 Context context = (Context) obj2;
@@ -44,7 +44,7 @@ public final class mw2 implements Runnable {
                 if (!zArr[0]) {
                     zArr[0] = true;
                     for (int i = 0; i < arrayList.size(); i++) {
-                        qy6Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
+                        sy6Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
                     }
                     return;
                 }
@@ -52,8 +52,8 @@ public final class mw2 implements Runnable {
         }
     }
 
-    public mw2(qy6 qy6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
-        this.c = qy6Var;
+    public mw2(sy6 sy6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
+        this.c = sy6Var;
         this.d = zArr;
         this.e = arrayList;
         this.f = context;

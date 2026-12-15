@@ -1,25 +1,17 @@
 package defpackage;
 
-import android.view.ViewTreeObserver;
-public final class f35 extends im9 {
-    public final ViewTreeObserver R;
-    public final x25 S;
+import android.content.Context;
+public final class f35 extends bea {
+    public final s35 q2;
 
-    public f35(long j, String str, long j2, ayb aybVar, ViewTreeObserver viewTreeObserver, x25 x25Var) {
-        super(j, str, j2, aybVar);
-        this.R = viewTreeObserver;
-        this.S = x25Var;
+    public f35(s35 s35Var, Context context, int i, k25 k25Var, long j, y25 y25Var) {
+        super(context, i, null, k25Var, j, y25Var, false, false);
+        this.q2 = s35Var;
     }
 
     @Override
-    public final void onPause() {
-        super.onPause();
-        this.R.removeOnPreDrawListener(this.S);
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        this.R.addOnPreDrawListener(this.S);
+    public final m41 U0() {
+        s35 s35Var = this.q2;
+        return new m41(s35Var.c, s35Var.H0);
     }
 }

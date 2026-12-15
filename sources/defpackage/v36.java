@@ -1,3 +1,3 @@
 package defpackage;
-public interface v36 extends p36 {
+public interface v36 extends s36 {
 }

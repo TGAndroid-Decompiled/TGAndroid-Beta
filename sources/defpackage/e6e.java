@@ -1,24 +1,17 @@
 package defpackage;
+public final class e6e implements iz7 {
+    public static final e6e a = new Object();
 
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-public abstract class e6e {
-    public static void a(InputStream inputStream, ByteArrayOutputStream byteArrayOutputStream) {
-        inputStream.getClass();
-        byte[] bArr = new byte[8192];
-        int read = inputStream.read(bArr);
-        while (read >= 0) {
-            byteArrayOutputStream.write(bArr, 0, read);
-            read = inputStream.read(bArr);
-        }
+    static {
+        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static final byte[] b(InputStream inputStream) {
-        inputStream.getClass();
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream(Math.max(8192, inputStream.available()));
-        a(inputStream, byteArrayOutputStream);
-        byte[] byteArray = byteArrayOutputStream.toByteArray();
-        byteArray.getClass();
-        return byteArray;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

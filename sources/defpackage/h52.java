@@ -35,8 +35,8 @@ public final class h52 extends p22 {
     public final th4 O;
     public final g52 P;
     public final d42 Q;
-    public final jva R;
-    public final jva S;
+    public final lva R;
+    public final lva S;
     public final sl4 T;
     public AnimatorSet U;
     public final ro4 V;
@@ -63,8 +63,8 @@ public final class h52 extends p22 {
     public ValueAnimator t0;
     public boolean u0;
 
-    public h52(int i, b32 b32Var, ayb aybVar, Context context) {
-        super(b32Var, aybVar, context);
+    public h52(int i, b32 b32Var, cyb cybVar, Context context) {
+        super(b32Var, cybVar, context);
         boolean z;
         boolean z2;
         int i2;
@@ -92,7 +92,7 @@ public final class h52 extends p22 {
             z2 = false;
         }
         this.r0 = z2;
-        this.q0 = hoa.I0;
+        this.q0 = joa.I0;
         try {
             if (z2) {
                 try {
@@ -104,9 +104,9 @@ public final class h52 extends p22 {
                             long j2 = query.getLong(i3);
                             String string = query.getString(4);
                             cursor = query;
-                            if (j <= mj7.s1(glc.t0).n4.b1.f() * 1000) {
+                            if (j <= oj7.s1(ilc.t0).n4.b1.f() * 1000) {
                                 try {
-                                    if (j2 <= mj7.s1(glc.t0).n4.a1.f() && (TextUtils.isEmpty(string) || "audio/mpeg".equals(string) || !"audio/mpeg4".equals(string))) {
+                                    if (j2 <= oj7.s1(ilc.t0).n4.a1.f() && (TextUtils.isEmpty(string) || "audio/mpeg".equals(string) || !"audio/mpeg4".equals(string))) {
                                         a52 a52Var = new a52();
                                         a52Var.b = file.getName();
                                         a52Var.f = file;
@@ -172,37 +172,37 @@ public final class h52 extends p22 {
                 a.b.registerReceiver(this.s0, intentFilter);
             }
         }
-        iva D = this.d.h2.D();
-        jva a = D.a(0, 2131232512);
+        kva D = this.d.h2.D();
+        lva a = D.a(0, 2131232512);
         a.N();
         a.E0 = new y20(this, (byte) 2);
         this.R = a;
-        a.setSearchFieldHint(ii6.M0(2131745476, null));
-        a.setContentDescription(ii6.M0(2131745476, null));
+        a.setSearchFieldHint(ki6.M0(2131745476, null));
+        a.setContentDescription(ki6.M0(2131745476, null));
         EditTextBoldCursor searchField = a.getSearchField();
-        int i4 = eyb.d5;
-        gzb.X(searchField, i4, aybVar);
-        gzb.v(searchField, i4, aybVar);
-        gzb.D(searchField, eyb.Ge, aybVar);
+        int i4 = gyb.d5;
+        izb.X(searchField, i4, cybVar);
+        izb.v(searchField, i4, cybVar);
+        izb.D(searchField, gyb.Ge, cybVar);
         if (this.q0) {
             i2 = 2131232112;
         } else {
             i2 = 2131232111;
         }
-        jva a2 = D.a(6, i2);
+        lva a2 = D.a(6, i2);
         this.S = a2;
-        a2.setContentDescription(ii6.M0(2131754887, null));
+        a2.setContentDescription(ki6.M0(2131754887, null));
         a2.setVisibility(8);
         a.setVisibility(8);
-        ro4 ro4Var = new ro4(context, aybVar);
+        ro4 ro4Var = new ro4(context, cybVar);
         this.V = ro4Var;
         addView(ro4Var);
-        u42 u42Var = new u42(this, context, ro4Var, aybVar);
+        u42 u42Var = new u42(this, context, ro4Var, cybVar);
         this.a0 = u42Var;
-        addView(u42Var, j3f.c(-1.0f, -1));
+        addView(u42Var, l3f.c(-1.0f, -1));
         u42Var.setVisibility(8);
-        u42Var.setOnTouchListener(new kjc((byte) 1));
-        v42 v42Var = new v42(this, context, aybVar, (byte) 0);
+        u42Var.setOnTouchListener(new mjc((byte) 1));
+        v42 v42Var = new v42(this, context, cybVar, (byte) 0);
         this.L = v42Var;
         v42Var.setSectionsType(2);
         v42Var.setVerticalScrollBarEnabled(false);
@@ -213,9 +213,9 @@ public final class h52 extends p22 {
         z42 z42Var2 = new z42(this, context);
         this.N = z42Var2;
         v42Var.setAdapter(z42Var2);
-        addView(v42Var, j3f.c(-1.0f, -1));
+        addView(v42Var, l3f.c(-1.0f, -1));
         v42Var.setVisibility(8);
-        v42 v42Var2 = new v42(this, context, aybVar, (byte) 1);
+        v42 v42Var2 = new v42(this, context, cybVar, (byte) 1);
         this.K = v42Var2;
         v42Var2.y1();
         setBlur3Capture(v42Var2);
@@ -228,10 +228,10 @@ public final class h52 extends p22 {
         v42Var2.setLayoutManager(d42Var);
         v42Var2.setClipToPadding(false);
         v42Var2.setAdapter(this.M);
-        addView(v42Var2, j3f.c(-1.0f, -1));
+        addView(v42Var2, l3f.c(-1.0f, -1));
         this.P = new g52(this, context);
         v42Var2.setOnScrollListener(new y(this, (byte) 20));
-        v42Var2.setOnItemClickListener(new sf9(this) {
+        v42Var2.setOnItemClickListener(new uf9(this) {
             public final h52 b;
 
             {
@@ -275,9 +275,9 @@ public final class h52 extends p22 {
             }
         });
         v42Var2.setOnItemLongClickListener(new ff1(this, (byte) 15));
-        sl4 sl4Var = new sl4(context, aybVar);
+        sl4 sl4Var = new sl4(context, cybVar);
         this.T = sl4Var;
-        sl4Var.setOnItemClickListener(new sf9(this) {
+        sl4Var.setOnItemClickListener(new uf9(this) {
             public final h52 b;
 
             {
@@ -320,8 +320,8 @@ public final class h52 extends p22 {
                 }
             }
         });
-        gzb.h(eyb.b5, aybVar, sl4Var);
-        addView(sl4Var, j3f.e(-1, 44, 48));
+        izb.h(gyb.b5, cybVar, sl4Var);
+        addView(sl4Var, l3f.e(-1, 44, 48));
         sl4Var.setTranslationY(-bm.M(44.0f));
         sl4Var.setVisibility(4);
         h0();
@@ -332,7 +332,7 @@ public final class h52 extends p22 {
     private int getTopForScroll() {
         v42 v42Var = this.K;
         View childAt = v42Var.getChildAt(0);
-        fh9 I = v42Var.I(childAt);
+        hh9 I = v42Var.I(childAt);
         int i = -v42Var.getPaddingTop();
         if (I != null && I.b() == 0) {
             return childAt.getTop() + i;
@@ -361,11 +361,11 @@ public final class h52 extends p22 {
     public final void K(int i) {
         int i2;
         if (i == 6) {
-            hoa.I0 = !hoa.I0;
-            SharedPreferences.Editor edit = mj7.e1().edit();
-            edit.putBoolean("sortFilesByName", hoa.I0);
+            joa.I0 = !joa.I0;
+            SharedPreferences.Editor edit = oj7.e1().edit();
+            edit.putBoolean("sortFilesByName", joa.I0);
             edit.apply();
-            this.q0 = hoa.I0;
+            this.q0 = joa.I0;
             z42 z42Var = this.M;
             Collections.sort((ArrayList) z42Var.h, new r42(this, (byte) 1));
             if (this.d0 != null) {
@@ -387,9 +387,9 @@ public final class h52 extends p22 {
         int M;
         int i3;
         b32 b32Var = this.d;
-        cva cvaVar = b32Var.h2;
+        eva evaVar = b32Var.h2;
         k22 k22Var = b32Var.y2;
-        if (!cvaVar.N && k22Var.J() <= bm.M(20.0f)) {
+        if (!evaVar.N && k22Var.J() <= bm.M(20.0f)) {
             z = false;
         } else {
             z = true;
@@ -434,7 +434,7 @@ public final class h52 extends p22 {
         h0();
         o0();
         m0();
-        setHeaderTitle(ii6.M0(2131745291, null));
+        setHeaderTitle(ki6.M0(2131745291, null));
         this.Q.g1(0, 0);
     }
 
@@ -452,14 +452,14 @@ public final class h52 extends p22 {
         }
         final ArrayList arrayList = new ArrayList();
         for (rk4 rk4Var : hashMap.keySet()) {
-            arrayList.add((bb7) hashMap.get(rk4Var));
+            arrayList.add((db7) hashMap.get(rk4Var));
         }
         final ArrayList arrayList2 = new ArrayList(this.h0);
         b32 b32Var = this.d;
         CharSequence[] charSequenceArr = {b32Var.j0().getText()};
-        final ArrayList Y = qy6.d0(b32Var.N2).Y(charSequenceArr, true, true);
+        final ArrayList Y = sy6.d0(b32Var.N2).Y(charSequenceArr, true, true);
         final String charSequence = charSequenceArr[0].toString();
-        return dk.Y(b32Var.N2, b32Var.k0(), b32Var.f0() + arrayList2.size() + (!TextUtils.isEmpty(charSequence) ? 1 : 0), new zmc() {
+        return dk.Y(b32Var.N2, b32Var.k0(), b32Var.f0() + arrayList2.size() + (!TextUtils.isEmpty(charSequence) ? 1 : 0), new cnc() {
             @Override
             public final void a(Object obj) {
                 h52 h52Var = h52.this;
@@ -509,9 +509,9 @@ public final class h52 extends p22 {
     public final boolean e0(File file) {
         int i;
         String mimeTypeFromExtension = MimeTypeMap.getSingleton().getMimeTypeFromExtension(xf4.E(file));
-        if (file.length() != 0 && mimeTypeFromExtension != null && uv9.i.contains(mimeTypeFromExtension)) {
-            if (file.length() > mj7.s1(glc.t0).n4.a1.f()) {
-                new m41(this.d.b, null).u(ii6.a0("TooLargeError", null, 2131743599, new Object[0]), ii6.a0("ErrorRingtoneSizeTooBig", null, 2131751061, Integer.valueOf(mj7.s1(glc.t0).n4.a1.f() / 1024)), null).j();
+        if (file.length() != 0 && mimeTypeFromExtension != null && wv9.i.contains(mimeTypeFromExtension)) {
+            if (file.length() > oj7.s1(ilc.t0).n4.a1.f()) {
+                new m41(this.d.b, null).u(ki6.a0("TooLargeError", null, 2131743599, new Object[0]), ki6.a0("ErrorRingtoneSizeTooBig", null, 2131751061, Integer.valueOf(oj7.s1(ilc.t0).n4.a1.f() / 1024)), null).j();
                 return false;
             }
             try {
@@ -521,13 +521,13 @@ public final class h52 extends p22 {
             } catch (Exception unused) {
                 i = Integer.MAX_VALUE;
             }
-            if (i <= mj7.s1(glc.t0).n4.b1.f() * 1000) {
+            if (i <= oj7.s1(ilc.t0).n4.b1.f() * 1000) {
                 return true;
             }
-            new m41(this.d.b, null).u(ii6.a0("TooLongError", null, 2131743598, new Object[0]), ii6.a0("ErrorRingtoneDurationTooLong", null, 2131751063, Integer.valueOf(mj7.s1(glc.t0).n4.b1.f())), null).j();
+            new m41(this.d.b, null).u(ki6.a0("TooLongError", null, 2131743598, new Object[0]), ki6.a0("ErrorRingtoneDurationTooLong", null, 2131751063, Integer.valueOf(oj7.s1(ilc.t0).n4.b1.f())), null).j();
             return false;
         }
-        new m41(this.d.b, null).u(ii6.a0("InvalidFormatError", null, 2131748902, new Object[0]), ii6.M0(2131751062, null), null).j();
+        new m41(this.d.b, null).u(ki6.a0("InvalidFormatError", null, 2131748902, new Object[0]), ki6.M0(2131751062, null), null).j();
         return false;
     }
 
@@ -537,7 +537,7 @@ public final class h52 extends p22 {
         gw1 gw1Var;
         boolean z2;
         int i2;
-        jg9 adapter = this.K.getAdapter();
+        lg9 adapter = this.K.getAdapter();
         z42 z42Var = this.M;
         if (adapter == z42Var) {
             O = z42Var.E(i);
@@ -554,18 +554,18 @@ public final class h52 extends p22 {
                 z = false;
             }
             String str = null;
-            my4 my4Var = null;
+            oy4 oy4Var = null;
             if (!o21.b && (((i2 = a52Var.a) == 2131231079 || i2 == 2131231077) && !z)) {
                 b32 b32Var = this.d;
                 k22 k22Var = b32Var.y2;
-                ayb aybVar = b32Var.a;
+                cyb cybVar = b32Var.a;
                 int i3 = b32Var.N2;
                 if (b32Var.L2 != null && b32Var.L0 - b32Var.M0 < 0) {
-                    if (!mj7.s1(i3).N3() && mj7.s1(i3).n4.q1.f() > b32Var.M0) {
-                        new m41(k22Var, aybVar).f(mj7.s1(i3).n4.q1.f(), new es0(b32Var, (byte) 8)).j();
+                    if (!oj7.s1(i3).N3() && oj7.s1(i3).n4.q1.f() > b32Var.M0) {
+                        new m41(k22Var, cybVar).f(oj7.s1(i3).n4.q1.f(), new es0(b32Var, (byte) 8)).j();
                         return;
                     } else {
-                        l4c.x(null, 2131743598, new m41(k22Var, aybVar), aybVar);
+                        n4c.x(null, 2131743598, new m41(k22Var, cybVar), cybVar);
                         return;
                     }
                 }
@@ -583,27 +583,27 @@ public final class h52 extends p22 {
                         gw1Var = null;
                     }
                     eq eqVar = new eq((byte) 4);
-                    if (qy4.n != null) {
-                        my4Var = qy4.n.d;
+                    if (sy4.n != null) {
+                        oy4Var = sy4.n.d;
                     }
-                    eqVar.q(my4Var, new p32((byte) 5));
-                    ju6 ju6Var = (ju6) eqVar.f;
+                    eqVar.q(oy4Var, new p32((byte) 5));
+                    lu6 lu6Var = (lu6) eqVar.f;
                     if (gw1Var != null) {
                         z2 = true;
                     } else {
                         z2 = false;
                     }
-                    ai8 ai8Var = new ai8(0, ju6Var, hashMap, arrayList, 0, z2, gw1Var, false);
-                    ai8Var.m0 = true;
-                    ai8Var.t0 = new w37(this, hashMap, arrayList);
-                    ai8Var.l0(this.k0, false);
+                    ci8 ci8Var = new ci8(0, lu6Var, hashMap, arrayList, 0, z2, gw1Var, false);
+                    ci8Var.m0 = true;
+                    ci8Var.t0 = new y37(this, hashMap, arrayList);
+                    ci8Var.l0(this.k0, false);
                     e eVar2 = this.d.k1;
                     if (eVar2 != null) {
-                        eVar2.presentFragment(ai8Var);
+                        eVar2.presentFragment(ci8Var);
                     } else {
                         e Q = LaunchActivity.Q();
                         if (Q != null) {
-                            Q.presentFragment(ai8Var);
+                            Q.presentFragment(ci8Var);
                         }
                     }
                     this.d.W(true);
@@ -634,7 +634,7 @@ public final class h52 extends p22 {
             } else if (file.isDirectory()) {
                 ?? obj = new Object();
                 View childAt = this.K.getChildAt(0);
-                fh9 I = this.K.I(childAt);
+                hh9 I = this.K.I(childAt);
                 if (I != null) {
                     I.b();
                     childAt.getTop();
@@ -681,13 +681,13 @@ public final class h52 extends p22 {
                 z42Var2.f();
                 return true;
             }
-            l0(ii6.M0(2131754706, null));
+            l0(ki6.M0(2131754706, null));
             return false;
         }
         try {
             File[] listFiles = file.listFiles();
             if (listFiles == null) {
-                l0(ii6.M0(2131743437, null));
+                l0(ki6.M0(2131743437, null));
                 return false;
             }
             this.d0 = file;
@@ -707,7 +707,7 @@ public final class h52 extends p22 {
                     a52Var.f = file3;
                     if (file3.isDirectory()) {
                         a52Var.a = 2131231075;
-                        a52Var.c = ii6.M0(2131750639, str2);
+                        a52Var.c = ki6.M0(2131750639, str2);
                         z42Var = z42Var2;
                     } else {
                         this.c0 = true;
@@ -739,13 +739,13 @@ public final class h52 extends p22 {
                 File file4 = ((y42) o40.h(1, arrayList2)).a;
                 file2 = null;
                 if (file4 == null) {
-                    a52Var2.c = ii6.M0(2131750639, null);
+                    a52Var2.c = ki6.M0(2131750639, null);
                 } else {
                     a52Var2.c = file4.toString();
                 }
             } else {
                 file2 = null;
-                a52Var2.c = ii6.M0(2131750639, null);
+                a52Var2.c = ki6.M0(2131750639, null);
             }
             a52Var2.a = 2131231075;
             a52Var2.f = file2;
@@ -779,12 +779,12 @@ public final class h52 extends p22 {
         }
         int i = 0;
         View childAt = v42Var.getChildAt(0);
-        of9 of9Var = (of9) v42Var.I(childAt);
+        qf9 qf9Var = (qf9) v42Var.I(childAt);
         int y = ((((int) childAt.getY()) - this.d.T.c) - bm.M(4.0f)) - bm.M(8.0f);
-        if (y > 0 && of9Var != null && of9Var.b() == 0) {
+        if (y > 0 && qf9Var != null && qf9Var.b() == 0) {
             i = y;
         }
-        if (y < 0 || of9Var == null || of9Var.b() != 0) {
+        if (y < 0 || qf9Var == null || qf9Var.b() != 0) {
             y = i;
         }
         return bm.M(13.0f) + y;
@@ -806,23 +806,23 @@ public final class h52 extends p22 {
     }
 
     @Override
-    public ArrayList<izb> getThemeDescriptions() {
-        ArrayList<izb> arrayList = new ArrayList<>();
-        arrayList.add(new izb(this.R.getSearchField(), 16777216, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.d5));
-        int i = eyb.u5;
+    public ArrayList<kzb> getThemeDescriptions() {
+        ArrayList<kzb> arrayList = new ArrayList<>();
+        arrayList.add(new kzb(this.R.getSearchField(), 16777216, (Class[]) null, (Paint) null, (Drawable[]) null, (jzb) null, gyb.d5));
+        int i = gyb.u5;
         v42 v42Var = this.K;
-        arrayList.add(new izb(v42Var, 32768, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, i));
-        arrayList.add(new izb(v42Var, 32, new Class[]{ama.class}, (Paint) null, (Drawable[]) null, (hzb) null, eyb.V6));
-        arrayList.add(new izb(v42Var, 48, new Class[]{ama.class}, (Paint) null, (Drawable[]) null, (hzb) null, eyb.U6));
-        arrayList.add(new izb(v42Var, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.c6));
-        arrayList.add(new izb(v42Var, 0, new Class[]{View.class}, eyb.h0, (Drawable[]) null, (hzb) null, eyb.X6));
-        arrayList.add(new izb(v42Var, 4, new Class[]{joa.class}, new String[]{"nameTextView"}, (Drawable[]) null, (hzb) null, eyb.A6));
-        arrayList.add(new izb(v42Var, 4, new Class[]{joa.class}, new String[]{"dateTextView"}, (Drawable[]) null, (hzb) null, eyb.u6));
-        arrayList.add(new izb(v42Var, 8192, new Class[]{joa.class}, new String[]{"checkBox"}, (Drawable[]) null, (hzb) null, eyb.c7));
-        arrayList.add(new izb(v42Var, 16384, new Class[]{joa.class}, new String[]{"checkBox"}, (Drawable[]) null, (hzb) null, eyb.e7));
-        arrayList.add(new izb(v42Var, 8, new Class[]{joa.class}, new String[]{"thumbImageView"}, (Drawable[]) null, (hzb) null, eyb.ij));
-        arrayList.add(new izb(v42Var, 40, new Class[]{joa.class}, new String[]{"thumbImageView"}, (Drawable[]) null, (hzb) null, eyb.jj));
-        arrayList.add(new izb(v42Var, 4, new Class[]{joa.class}, new String[]{"extTextView"}, (Drawable[]) null, (hzb) null, eyb.kj));
+        arrayList.add(new kzb(v42Var, 32768, (Class[]) null, (Paint) null, (Drawable[]) null, (jzb) null, i));
+        arrayList.add(new kzb(v42Var, 32, new Class[]{cma.class}, (Paint) null, (Drawable[]) null, (jzb) null, gyb.V6));
+        arrayList.add(new kzb(v42Var, 48, new Class[]{cma.class}, (Paint) null, (Drawable[]) null, (jzb) null, gyb.U6));
+        arrayList.add(new kzb(v42Var, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (jzb) null, gyb.c6));
+        arrayList.add(new kzb(v42Var, 0, new Class[]{View.class}, gyb.h0, (Drawable[]) null, (jzb) null, gyb.X6));
+        arrayList.add(new kzb(v42Var, 4, new Class[]{loa.class}, new String[]{"nameTextView"}, (Drawable[]) null, (jzb) null, gyb.A6));
+        arrayList.add(new kzb(v42Var, 4, new Class[]{loa.class}, new String[]{"dateTextView"}, (Drawable[]) null, (jzb) null, gyb.u6));
+        arrayList.add(new kzb(v42Var, 8192, new Class[]{loa.class}, new String[]{"checkBox"}, (Drawable[]) null, (jzb) null, gyb.c7));
+        arrayList.add(new kzb(v42Var, 16384, new Class[]{loa.class}, new String[]{"checkBox"}, (Drawable[]) null, (jzb) null, gyb.e7));
+        arrayList.add(new kzb(v42Var, 8, new Class[]{loa.class}, new String[]{"thumbImageView"}, (Drawable[]) null, (jzb) null, gyb.ij));
+        arrayList.add(new kzb(v42Var, 40, new Class[]{loa.class}, new String[]{"thumbImageView"}, (Drawable[]) null, (jzb) null, gyb.jj));
+        arrayList.add(new kzb(v42Var, 4, new Class[]{loa.class}, new String[]{"extTextView"}, (Drawable[]) null, (jzb) null, gyb.kj));
         return arrayList;
     }
 
@@ -832,11 +832,11 @@ public final class h52 extends p22 {
 
     @Override
     public final void i() {
-        jva jvaVar = this.R;
-        if (jvaVar != null) {
+        lva lvaVar = this.R;
+        if (lvaVar != null) {
             try {
-                if (jvaVar.getSearchField() != null) {
-                    jvaVar.getSearchField().setCursorColor(eyb.u0(eyb.d5, this.c));
+                if (lvaVar.getSearchField() != null) {
+                    lvaVar.getSearchField().setCursorColor(gyb.u0(gyb.d5, this.c));
                 }
             } catch (Exception e) {
                 cg4.g(e, true);
@@ -982,7 +982,7 @@ public final class h52 extends p22 {
 
     public final void l0(String str) {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.c, getContext());
-        String M0 = ii6.M0(2131689472, null);
+        String M0 = ki6.M0(2131689472, null);
         de deVar = alertDialog$Builder.a;
         deVar.S = M0;
         deVar.U = str;
@@ -990,7 +990,7 @@ public final class h52 extends p22 {
     }
 
     public final void m0() {
-        jg9 adapter = this.K.getAdapter();
+        lg9 adapter = this.K.getAdapter();
         int i = 0;
         boolean z = true;
         g52 g52Var = this.P;
@@ -1017,14 +1017,14 @@ public final class h52 extends p22 {
 
     public final void o0() {
         int i;
-        jva jvaVar = this.R;
-        if (jvaVar != null && !jvaVar.w()) {
+        lva lvaVar = this.R;
+        if (lvaVar != null && !lvaVar.w()) {
             if (this.u0 && (this.c0 || this.M.f.isEmpty())) {
                 i = 0;
             } else {
                 i = 8;
             }
-            jvaVar.setVisibility(i);
+            lvaVar.setVisibility(i);
         }
     }
 
@@ -1090,7 +1090,7 @@ public final class h52 extends p22 {
             cg4.g(e, true);
         }
         this.d.h2.x(true);
-        iva D = this.d.h2.D();
+        kva D = this.d.h2.D();
         D.removeView(this.S);
         D.removeView(this.R);
     }

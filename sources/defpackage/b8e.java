@@ -1,32 +1,17 @@
 package defpackage;
+public final class b8e implements iz7 {
+    public static final b8e a = new Object();
 
-import java.util.Arrays;
-public final class b8e {
-    public final elf a;
-    public final Boolean b;
-    public final gsf c;
-
-    public b8e(byd bydVar) {
-        this.a = (elf) bydVar.b;
-        this.b = (Boolean) bydVar.c;
-        this.c = (gsf) bydVar.d;
+    static {
+        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)), 4)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        if (!(obj instanceof b8e)) {
-            return false;
-        }
-        b8e b8eVar = (b8e) obj;
-        if (j6f.a(this.a, b8eVar.a) && j6f.a(this.b, b8eVar.b) && j6f.a(null, null) && j6f.a(this.c, b8eVar.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        throw new ClassCastException();
     }
 }

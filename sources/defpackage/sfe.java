@@ -1,16 +1,17 @@
 package defpackage;
-public final class sfe extends uhf {
-    public final byte a;
+public final class sfe implements iz7 {
+    public static final sfe a = new Object();
+
+    static {
+        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)));
+    }
 
     @Override
-    public final void a(Exception exc) {
-        switch (this.a) {
-            case 0:
-                exc.printStackTrace();
-                return;
-            default:
-                exc.printStackTrace();
-                return;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

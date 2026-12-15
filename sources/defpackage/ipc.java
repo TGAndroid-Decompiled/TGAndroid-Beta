@@ -1,53 +1,65 @@
 package defpackage;
 
-import android.view.Choreographer;
-import android.view.Display;
-public final class ipc extends hpc implements Choreographer.FrameCallback {
-    @Override
-    public final void a() {
-        long j;
-        this.b.registerDisplayListener(this, pmc.q(null));
-        this.a.removeFrameCallback(this);
-        this.a.postFrameCallback(this);
-        Display display = this.b.getDisplay(0);
-        if (display != null) {
-            j = (long) (1.0E9d / display.getRefreshRate());
+import android.util.Range;
+public final class ipc {
+    public long a;
+    public long b;
+    public double c;
+    public Range d;
+
+    public ipc() {
+        Range range = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d));
+        this.d = range;
+        this.c = ((Double) range.getUpper()).doubleValue();
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
+    }
+
+    public final void a(long j, long j2) {
+        boolean z;
+        double doubleValue;
+        long j3;
+        boolean z2 = false;
+        if (j != -9223372036854775807L) {
+            z = true;
         } else {
-            lqd.f("VideoFrameReleaseHelper", "Unable to query display refresh rate");
-            j = -9223372036854775807L;
+            z = false;
         }
-        this.d = j;
-    }
-
-    @Override
-    public final void b() {
-        this.b.unregisterDisplayListener(this);
-        this.a.removeFrameCallback(this);
-        this.c = -9223372036854775807L;
-        this.d = -9223372036854775807L;
-    }
-
-    @Override
-    public final void doFrame(long j) {
-        this.c = j;
-        this.a.removeFrameCallback(this);
-        this.a.postFrameCallbackDelayed(this, 500L);
-    }
-
-    @Override
-    public final void onDisplayChanged(int i) {
-        long j;
-        if (i == 0) {
-            this.a.removeFrameCallback(this);
-            this.a.postFrameCallback(this);
-            Display display = this.b.getDisplay(0);
-            if (display != null) {
-                j = (long) (1.0E9d / display.getRefreshRate());
-            } else {
-                lqd.f("VideoFrameReleaseHelper", "Unable to query display refresh rate");
-                j = -9223372036854775807L;
+        o7f.f(z);
+        if (j2 != -9223372036854775807L) {
+            z2 = true;
+        }
+        o7f.f(z2);
+        long j4 = this.a;
+        if (j4 != -9223372036854775807L) {
+            if (this.b != -9223372036854775807L && j != j4) {
+                doubleValue = (j2 - j3) / (j - j4);
+                this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
+                this.a = j;
+                this.b = j2;
             }
-            this.d = j;
         }
+        doubleValue = ((Double) this.d.getUpper()).doubleValue();
+        this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
+        this.a = j;
+        this.b = j2;
+    }
+
+    public final void b() {
+        this.c = ((Double) this.d.getUpper()).doubleValue();
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
+    }
+
+    public final void c(float f) {
+        boolean z;
+        if (f > 0.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        o7f.f(z);
+        this.d = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d / f));
+        b();
     }
 }

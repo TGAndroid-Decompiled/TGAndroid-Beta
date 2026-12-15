@@ -18,7 +18,7 @@ public final class xh2 extends ve3 {
     }
 
     @Override
-    public final void P(fh9 fh9Var) {
+    public final void P(hh9 hh9Var) {
         this.G.c.invalidate();
     }
 

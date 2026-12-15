@@ -1,150 +1,90 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
-public final class pu8 {
-    public final TLRPC.TL_premiumSubscriptionOption a;
-    public int b;
-    public long c;
-    public long d;
-    public long e;
-    public sx8 f;
-    public rx8 g;
-    public int h;
+import android.content.Context;
+import android.graphics.Path;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class pu8 extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
+    public final FrameLayout c;
+    public final gc4 d;
+    public final mu8 e;
+    public boolean f;
+    public boolean h;
+    public final PremiumPreviewFragment n;
 
-    public pu8(TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption) {
-        this.a = tL_premiumSubscriptionOption;
+    public pu8(PremiumPreviewFragment premiumPreviewFragment, Context context) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        this.n = premiumPreviewFragment;
+        setOrientation(1);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        boolean z = premiumPreviewFragment.h0;
+        if (z) {
+            i = 175;
+        } else {
+            i = 190;
+        }
+        addView(frameLayout, l3f.r(i, i, 1));
+        boolean z2 = premiumPreviewFragment.i0;
+        if (z) {
+            i2 = 1;
+        } else {
+            i2 = 0;
+        }
+        gc4 gc4Var = new gc4(this, context, z2 ? 1 : 0, i2, context);
+        this.d = gc4Var;
+        frameLayout.addView(gc4Var, l3f.c(-1.0f, -1));
+        frameLayout.setClipChildren(false);
+        setClipChildren(false);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextSize(1, 22.0f);
+        textView.setTypeface(bm.o());
+        textView.setGravity(1);
+        if (z) {
+            i3 = 8;
+        } else {
+            i3 = 20;
+        }
+        addView(textView, l3f.q(-2, -2, 0.0f, 1, 16, i3, 16, 0));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextSize(1, 14.0f);
+        textView2.setLineSpacing(bm.M(2.0f), 1.0f);
+        textView2.setGravity(1);
+        addView(textView2, l3f.q(-1, -2, 0.0f, 1, 16, 7, 16, 0));
+        mu8 mu8Var = new mu8(this, context);
+        this.e = mu8Var;
+        mu8Var.setOverScrollMode(2);
+        mu8Var.setLayoutManager(new qb6());
+        mu8Var.setAdapter(new ou8(this, context));
+        mu8Var.setOnItemClickListener(new al4(this, (byte) 23));
+        mu8Var.setSelectorTransformer(new kw0(this, new Path(), new float[8], (byte) 2));
+        setClipChildren(false);
+        setClipToPadding(false);
+        addView(mu8Var, l3f.k(12.0f, 16.0f, 12.0f, 4.0f, -1, -2));
+        a();
+        b();
     }
 
     public final void a() {
-        sx8 sx8Var = this.f;
-        if (sx8Var != null && this.g == null) {
-            ArrayList arrayList = sx8Var.h;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                rx8 rx8Var = (rx8) obj;
-                String str = ((qx8) rx8Var.b.b.get(0)).d;
-                int i2 = this.a.months;
-                if (i2 == 12) {
-                    if (str.equals("P1Y")) {
-                        this.g = rx8Var;
-                        return;
-                    }
-                } else {
-                    Locale locale = Locale.ROOT;
-                    if (str.equals("P" + i2 + "M")) {
-                        this.g = rx8Var;
-                        return;
-                    }
-                }
-            }
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pu8.a():void");
     }
 
-    public final String b() {
-        boolean b = o21.b();
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
-        if (!b && tL_premiumSubscriptionOption.store_product != null) {
-            if (this.f != null) {
-                a();
-                rx8 rx8Var = this.g;
-                if (rx8Var == null) {
-                    return "";
-                }
-                return ((qx8) rx8Var.b.b.get(0)).c;
-            }
-            return "";
-        }
-        return tL_premiumSubscriptionOption.currency;
+    public final void b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pu8.b():void");
     }
 
-    public final int c() {
-        if (this.b == 0) {
-            if (h() == 0) {
-                return 0;
-            }
-            if (this.e != 0) {
-                int i = (int) ((1.0d - (i() / this.e)) * 100.0d);
-                this.b = i;
-                if (i == 0) {
-                    this.b = -1;
-                }
-            }
-        }
-        return this.b;
-    }
-
-    public final String d() {
-        if (!o21.b() && this.a.store_product != null) {
-            if (this.f == null) {
-                return "";
-            }
-            mj0.h();
-            return mj0.f(b(), 6, g(), false);
-        }
-        return mj0.h().e(g(), b());
-    }
-
-    public final String e() {
-        if (!o21.b() && this.a.store_product != null) {
-            if (this.f == null) {
-                return "";
-            }
-            mj0.h();
-            return mj0.f(b(), 6, h(), false);
-        }
-        return mj0.h().e(h(), b());
-    }
-
-    public final String f() {
-        if (!o21.b() && this.a.store_product != null) {
-            if (this.f == null) {
-                return "";
-            }
-            mj0.h();
-            return mj0.f(b(), 6, i(), false);
-        }
-        return mj0.h().e(i(), b());
-    }
-
-    public final long g() {
-        boolean b = o21.b();
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
-        if (!b && tL_premiumSubscriptionOption.store_product != null) {
-            if (this.f != null) {
-                a();
-                rx8 rx8Var = this.g;
-                if (rx8Var == null) {
-                    return 0L;
-                }
-                return ((qx8) rx8Var.b.b.get(0)).b;
-            }
-            return 0L;
-        }
-        return tL_premiumSubscriptionOption.amount;
-    }
-
-    public final long h() {
-        if (this.c == 0) {
-            long g = g();
-            if (g != 0) {
-                this.c = g / this.a.months;
-            }
-        }
-        return this.c;
-    }
-
-    public final long i() {
-        if (this.d == 0) {
-            long g = g();
-            if (g != 0) {
-                this.d = (long) ((g / this.a.months) * 12.0d);
-            }
-        }
-        return this.d;
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return true;
     }
 }

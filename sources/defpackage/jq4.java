@@ -23,7 +23,7 @@ public final class jq4 {
     public final int i;
     public Runnable j;
     public gh0 k;
-    public final ayb n;
+    public final cyb n;
     public final tm0 o;
     public final Rect c = new Rect();
     public final Rect d = new Rect();
@@ -33,11 +33,11 @@ public final class jq4 {
     public final wp4 l = new wp4(this);
     public final v23 m = new v23((byte) 18);
 
-    public jq4(Context context, View view, int i, ayb aybVar, tm0 tm0Var) {
+    public jq4(Context context, View view, int i, cyb cybVar, tm0 tm0Var) {
         this.a = view;
         this.i = i;
         this.o = tm0Var;
-        this.n = aybVar;
+        this.n = cybVar;
         this.b = new hq4(this, context, view);
     }
 

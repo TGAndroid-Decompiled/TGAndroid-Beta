@@ -15,10 +15,10 @@ public final class dq4 extends AnimatorListenerAdapter {
     public final void onAnimationEnd(Animator animator) {
         switch (this.a) {
             case 0:
-                sv7.f(glc.t0).d(new ll4(this, (byte) 7));
+                uv7.f(ilc.t0).d(new ll4(this, (byte) 7));
                 return;
             default:
-                sv7.f(glc.t0).d(new ll4(this, (byte) 8));
+                uv7.f(ilc.t0).d(new ll4(this, (byte) 8));
                 return;
         }
     }

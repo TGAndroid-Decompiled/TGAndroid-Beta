@@ -1,123 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
 import androidx.appcompat.widget.Toolbar;
-import java.util.ArrayList;
-public final class p7c implements f97 {
-    public l87 a;
-    public p87 b;
-    public final Toolbar c;
+public final class p7c implements Runnable {
+    public final byte a;
+    public final Toolbar b;
 
-    public p7c(Toolbar toolbar) {
-        this.c = toolbar;
+    public p7c(Toolbar toolbar, byte b) {
+        this.a = b;
+        this.b = toolbar;
     }
 
     @Override
-    public final boolean b(eob eobVar) {
-        return false;
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final boolean g(p87 p87Var) {
-        Toolbar toolbar = this.c;
-        View view = toolbar.r;
-        if (view instanceof yn2) {
-            ((yn2) view).onActionViewCollapsed();
-        }
-        toolbar.removeView(toolbar.r);
-        toolbar.removeView(toolbar.n);
-        toolbar.r = null;
-        ArrayList arrayList = toolbar.V;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            toolbar.addView((View) arrayList.get(size));
-        }
-        arrayList.clear();
-        this.b = null;
-        toolbar.requestLayout();
-        p87Var.C = false;
-        p87Var.n.p(false);
-        toolbar.t();
-        return true;
-    }
-
-    @Override
-    public final boolean i(p87 p87Var) {
-        Toolbar toolbar = this.c;
-        toolbar.c();
-        ViewParent parent = toolbar.n.getParent();
-        if (parent != toolbar) {
-            if (parent instanceof ViewGroup) {
-                ((ViewGroup) parent).removeView(toolbar.n);
-            }
-            toolbar.addView(toolbar.n);
-        }
-        View actionView = p87Var.getActionView();
-        toolbar.r = actionView;
-        this.b = p87Var;
-        ViewParent parent2 = actionView.getParent();
-        if (parent2 != toolbar) {
-            if (parent2 instanceof ViewGroup) {
-                ((ViewGroup) parent2).removeView(toolbar.r);
-            }
-            q7c h = Toolbar.h();
-            h.a = (toolbar.E & 112) | 8388611;
-            h.b = (byte) 2;
-            toolbar.r.setLayoutParams(h);
-            toolbar.addView(toolbar.r);
-        }
-        for (int childCount = toolbar.getChildCount() - 1; childCount >= 0; childCount--) {
-            View childAt = toolbar.getChildAt(childCount);
-            if (((q7c) childAt.getLayoutParams()).b != 2 && childAt != toolbar.a) {
-                toolbar.removeViewAt(childCount);
-                toolbar.V.add(childAt);
-            }
-        }
-        toolbar.requestLayout();
-        p87Var.C = true;
-        p87Var.n.p(false);
-        View view = toolbar.r;
-        if (view instanceof yn2) {
-            ((yn2) view).onActionViewExpanded();
-        }
-        toolbar.t();
-        return true;
-    }
-
-    @Override
-    public final void j() {
-        if (this.b != null) {
-            l87 l87Var = this.a;
-            if (l87Var != null) {
-                int size = l87Var.f.size();
-                for (int i = 0; i < size; i++) {
-                    if (this.a.getItem(i) == this.b) {
-                        return;
-                    }
+    public final void run() {
+        r87 r87Var;
+        byte b = this.a;
+        Toolbar toolbar = this.b;
+        switch (b) {
+            case 0:
+                r7c r7cVar = toolbar.f0;
+                if (r7cVar == null) {
+                    r87Var = null;
+                } else {
+                    r87Var = r7cVar.b;
                 }
-            }
-            g(this.b);
+                if (r87Var != null) {
+                    r87Var.collapseActionView();
+                    return;
+                }
+                return;
+            default:
+                toolbar.m();
+                return;
         }
-    }
-
-    @Override
-    public final void k(Context context, l87 l87Var) {
-        p87 p87Var;
-        l87 l87Var2 = this.a;
-        if (l87Var2 != null && (p87Var = this.b) != null) {
-            l87Var2.d(p87Var);
-        }
-        this.a = l87Var;
-    }
-
-    @Override
-    public final void e(l87 l87Var, boolean z) {
     }
 }

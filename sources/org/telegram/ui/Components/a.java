@@ -9,13 +9,13 @@ import android.widget.FrameLayout;
 public final class a extends FrameLayout {
     public final Paint a;
     public final RectF b;
-    public final ayb c;
+    public final cyb c;
     public final ChatActivityEnterView d;
 
-    public a(ChatActivityEnterView chatActivityEnterView, Activity activity, ayb aybVar) {
+    public a(ChatActivityEnterView chatActivityEnterView, Activity activity, cyb cybVar) {
         super(activity);
         this.d = chatActivityEnterView;
-        this.c = aybVar;
+        this.c = cybVar;
         this.a = new Paint(1);
         this.b = new RectF();
     }
@@ -30,7 +30,7 @@ public final class a extends FrameLayout {
                 f = 1.0f - chatActivityEnterView.T0.getAlpha();
             }
             float O = bm.O(19.0f);
-            int I0 = chatActivityEnterView.I0(eyb.Je);
+            int I0 = chatActivityEnterView.I0(gyb.Je);
             Paint paint = this.a;
             paint.setColor(I0);
             float O2 = bm.O(3.0f);

@@ -19,8 +19,8 @@ public abstract class d84 extends y74 implements rg3 {
     }
 
     @Override
-    public es3 a(long j, x2c x2cVar, d03 d03Var) {
-        return xd3.a.a(j, x2cVar, d03Var);
+    public es3 a(long j, z2c z2cVar, d03 d03Var) {
+        return xd3.a.a(j, z2cVar, d03Var);
     }
 
     @Override
@@ -54,7 +54,7 @@ public abstract class d84 extends y74 implements rg3 {
         Unsafe unsafe2;
         Runnable runnable;
         long j;
-        zk9 zk9Var = vod.b;
+        bl9 bl9Var = xod.b;
         long j2 = r;
         if (!i()) {
             k();
@@ -65,17 +65,17 @@ public abstract class d84 extends y74 implements rg3 {
                 if (objectVolatile == null) {
                     d84Var = this;
                     break;
-                } else if (objectVolatile instanceof sk6) {
-                    sk6 sk6Var = (sk6) objectVolatile;
-                    Object d = sk6Var.d();
-                    if (d != sk6.e) {
+                } else if (objectVolatile instanceof uk6) {
+                    uk6 uk6Var = (uk6) objectVolatile;
+                    Object d = uk6Var.d();
+                    if (d != uk6.e) {
                         Runnable runnable2 = (Runnable) d;
                         d84Var = this;
                         runnable = runnable2;
                         unsafe2 = unsafe;
                         break;
                     }
-                    sk6 c = sk6Var.c();
+                    uk6 c = uk6Var.c();
                     while (true) {
                         Unsafe unsafe3 = cy.a;
                         d84Var = this;
@@ -86,7 +86,7 @@ public abstract class d84 extends y74 implements rg3 {
                     this = d84Var;
                 } else {
                     d84Var = this;
-                    if (objectVolatile == zk9Var) {
+                    if (objectVolatile == bl9Var) {
                         break;
                     }
                     do {
@@ -115,12 +115,12 @@ public abstract class d84 extends y74 implements rg3 {
             if (j != 0) {
                 Object objectVolatile2 = unsafe.getObjectVolatile(d84Var, j2);
                 if (objectVolatile2 != null) {
-                    if (objectVolatile2 instanceof sk6) {
-                        long longVolatile = unsafe2.getLongVolatile((sk6) objectVolatile2, sk6.g);
+                    if (objectVolatile2 instanceof uk6) {
+                        long longVolatile = unsafe2.getLongVolatile((uk6) objectVolatile2, uk6.g);
                         if (((int) (1073741823 & longVolatile)) != ((int) ((longVolatile & 1152921503533105152L) >> 30))) {
                             return 0L;
                         }
-                    } else if (objectVolatile2 == zk9Var) {
+                    } else if (objectVolatile2 == bl9Var) {
                         return Long.MAX_VALUE;
                     }
                 }
@@ -215,13 +215,13 @@ public abstract class d84 extends y74 implements rg3 {
             }
             Object objectVolatile = unsafe.getObjectVolatile(this, r);
             if (objectVolatile != null) {
-                if (objectVolatile instanceof sk6) {
-                    long longVolatile = unsafe.getLongVolatile((sk6) objectVolatile, sk6.g);
+                if (objectVolatile instanceof uk6) {
+                    long longVolatile = unsafe.getLongVolatile((uk6) objectVolatile, uk6.g);
                     if (((int) (1073741823 & longVolatile)) == ((int) ((longVolatile & 1152921503533105152L) >> 30))) {
                         return true;
                     }
                     return false;
-                } else if (objectVolatile == vod.b) {
+                } else if (objectVolatile == xod.b) {
                 }
             }
             return true;
@@ -268,7 +268,7 @@ public abstract class d84 extends y74 implements rg3 {
         if (c != 0) {
             if (c != 1) {
                 if (c != 2) {
-                    trb.b("unexpected result");
+                    vrb.b("unexpected result");
                     return;
                 }
                 return;
@@ -293,44 +293,44 @@ public abstract class d84 extends y74 implements rg3 {
 
     @Override
     public void shutdown() {
-        zk9 zk9Var;
+        bl9 bl9Var;
         Unsafe unsafe;
         b84 b84Var;
-        m1c.a.set(null);
+        o1c.a.set(null);
         cy.a.putIntVolatile(this, n, 1);
-        zk9 zk9Var2 = vod.b;
+        bl9 bl9Var2 = xod.b;
         long j = r;
         loop0: while (true) {
             Object objectVolatile = cy.a.getObjectVolatile(this, j);
             if (objectVolatile != null) {
-                zk9Var = zk9Var2;
-                if (objectVolatile instanceof sk6) {
-                    ((sk6) objectVolatile).b();
+                bl9Var = bl9Var2;
+                if (objectVolatile instanceof uk6) {
+                    ((uk6) objectVolatile).b();
                     break;
-                } else if (objectVolatile == zk9Var) {
+                } else if (objectVolatile == bl9Var) {
                     break;
                 } else {
-                    sk6 sk6Var = new sk6(8, true);
-                    sk6Var.a((Runnable) objectVolatile);
+                    uk6 uk6Var = new uk6(8, true);
+                    uk6Var.a((Runnable) objectVolatile);
                     do {
                         unsafe = cy.a;
-                        if (unsafe.compareAndSwapObject(this, r, objectVolatile, sk6Var)) {
+                        if (unsafe.compareAndSwapObject(this, r, objectVolatile, uk6Var)) {
                             break loop0;
                         }
                     } while (unsafe.getObjectVolatile(this, j) == objectVolatile);
-                    zk9Var2 = zk9Var;
+                    bl9Var2 = bl9Var;
                 }
             } else {
                 while (true) {
                     Unsafe unsafe2 = cy.a;
-                    zk9Var = zk9Var2;
-                    if (unsafe2.compareAndSwapObject(this, r, (Object) null, zk9Var2)) {
+                    bl9Var = bl9Var2;
+                    if (unsafe2.compareAndSwapObject(this, r, (Object) null, bl9Var2)) {
                         break loop0;
                     } else if (unsafe2.getObjectVolatile(this, j) == null) {
-                        zk9Var2 = zk9Var;
+                        bl9Var2 = bl9Var;
                     }
                 }
-                zk9Var2 = zk9Var;
+                bl9Var2 = bl9Var;
             }
         }
         do {

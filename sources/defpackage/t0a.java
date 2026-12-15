@@ -1,18 +1,21 @@
 package defpackage;
-public final class t0a {
-    public static final String c;
-    public static final String d;
-    public final String a;
-    public final int b;
 
-    static {
-        String str = pmc.a;
-        c = "0";
-        d = "1";
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpReceiver;
+public final class t0a implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeDisposer {
+    public final RtpReceiver a;
+
+    public t0a(RtpReceiver rtpReceiver) {
+        this.a = rtpReceiver;
     }
 
-    public t0a(String str, int i) {
-        this.a = str;
-        this.b = i;
+    @Override
+    public final void dispose(long j) {
+        RtpReceiver.f(this.a, j);
+    }
+
+    @Override
+    public final void run(long j) {
+        RtpReceiver.e(this.a, j);
     }
 }

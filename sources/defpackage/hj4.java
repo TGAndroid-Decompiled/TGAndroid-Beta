@@ -16,7 +16,7 @@ import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_chatlists;
 import org.telegram.ui.ActionBar.e;
-public abstract class hj4 extends FrameLayout implements xxb {
+public abstract class hj4 extends FrameLayout implements zxb {
     public TL_chatlists.TL_exportedChatlistInvite E;
     public final e a;
     public final int b;
@@ -49,15 +49,15 @@ public abstract class hj4 extends FrameLayout implements xxb {
         jo joVar = new jo(context, true, true, false);
         this.f = joVar;
         joVar.setTextSize(bm.M(15.66f));
-        gzb.U(joVar, eyb.A6, null);
-        if (ii6.a0) {
+        izb.U(joVar, gyb.A6, null);
+        if (ki6.a0) {
             i3 = 5;
         } else {
             i3 = 3;
         }
         joVar.setGravity(i3);
         joVar.setEllipsizeByGradient(true);
-        boolean z = ii6.a0;
+        boolean z = ki6.a0;
         if (z) {
             f = 56.0f;
         } else {
@@ -68,18 +68,18 @@ public abstract class hj4 extends FrameLayout implements xxb {
         } else {
             f2 = 56.0f;
         }
-        addView(joVar, j3f.d(-1, 20.0f, 55, f, 10.33f, f2, 0.0f));
+        addView(joVar, l3f.d(-1, 20.0f, 55, f, 10.33f, f2, 0.0f));
         jo joVar2 = new jo(context, false, false, false);
         this.h = joVar2;
         joVar2.setTextSize(bm.M(13.0f));
-        gzb.U(joVar2, eyb.t6, null);
-        if (ii6.a0) {
+        izb.U(joVar2, gyb.t6, null);
+        if (ki6.a0) {
             i4 = 5;
         } else {
             i4 = 3;
         }
         joVar2.setGravity(i4);
-        boolean z2 = ii6.a0;
+        boolean z2 = ki6.a0;
         if (z2) {
             f3 = 56.0f;
         } else {
@@ -90,21 +90,21 @@ public abstract class hj4 extends FrameLayout implements xxb {
         } else {
             f4 = 56.0f;
         }
-        addView(joVar2, j3f.d(-1, 16.0f, 55, f3, 33.33f, f4, 0.0f));
+        addView(joVar2, l3f.d(-1, 16.0f, 55, f3, 33.33f, f4, 0.0f));
         ImageView imageView = new ImageView(context);
         imageView.setImageDrawable(getContext().getResources().getDrawable(2131231250));
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int i5 = eyb.c6;
-        xv9 c0 = eyb.c0(eyb.v0(null, i5, false), 1, -1);
-        czb M = gzb.M(i5);
+        int i5 = gyb.c6;
+        zv9 c0 = gyb.c0(gyb.v0(null, i5, false), 1, -1);
+        ezb M = izb.M(i5);
         imageView.setBackground(c0);
-        gzb.j(imageView, c0, null, M, null);
-        int i6 = eyb.Di;
+        izb.j(imageView, c0, null, M, null);
+        int i6 = gyb.Di;
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        gzb.s(imageView, i6, null, mode);
+        izb.s(imageView, i6, null, mode);
         imageView.setOnClickListener(new vh3(this, (byte) 15));
-        imageView.setContentDescription(ii6.M0(2131754834, null));
-        boolean z3 = ii6.a0;
+        imageView.setContentDescription(ki6.M0(2131754834, null));
+        boolean z3 = ki6.a0;
         int i7 = (z3 ? 3 : 5) | 16;
         if (z3) {
             f5 = 8.0f;
@@ -116,13 +116,13 @@ public abstract class hj4 extends FrameLayout implements xxb {
         } else {
             f6 = 8.0f;
         }
-        addView(imageView, j3f.d(40, 40.0f, i7, f5, 4.0f, f6, 4.0f));
+        addView(imageView, l3f.d(40, 40.0f, i7, f5, 4.0f, f6, 4.0f));
         Paint paint = new Paint();
         this.n = paint;
-        paint.setColor(eyb.v0(null, eyb.xi, false));
+        paint.setColor(gyb.v0(null, gyb.xi, false));
         Paint paint2 = new Paint();
         this.r = paint2;
-        paint2.setColor(eyb.v0(null, eyb.fk, false));
+        paint2.setColor(gyb.v0(null, gyb.fk, false));
         Drawable mutate = getContext().getResources().getDrawable(2131232215).mutate();
         this.d = mutate;
         mutate.setColorFilter(new PorterDuffColorFilter(-1, mode));
@@ -161,11 +161,11 @@ public abstract class hj4 extends FrameLayout implements xxb {
             return;
         }
         cv cvVar = ((nj4) eVar).a;
-        t06 K = t06.K(eVar, this);
+        v06 K = v06.K(eVar, this);
         K.Z(cvVar.b1(this, false));
-        K.b(2131232330, ii6.M0(2131750423, null), new fj4(this, (byte) 0), false);
-        K.b(2131232118, ii6.M0(2131751493, null), new fj4(this, (byte) 1), true);
-        if (ii6.a0) {
+        K.b(2131232330, ki6.M0(2131750423, null), new fj4(this, (byte) 0), false);
+        K.b(2131232118, ki6.M0(2131751493, null), new fj4(this, (byte) 1), true);
+        if (ki6.a0) {
             K.i = (byte) 3;
         }
         K.c0();
@@ -175,9 +175,9 @@ public abstract class hj4 extends FrameLayout implements xxb {
         if (this.y == null) {
             return;
         }
-        p79 p79Var = new p79(getContext(), ii6.M0(2131748891, null), this.y, ii6.M0(2131746148, null), false);
-        p79Var.y0();
-        p79Var.show();
+        r79 r79Var = new r79(getContext(), ki6.M0(2131748891, null), this.y, ki6.M0(2131746148, null), false);
+        r79Var.y0();
+        r79Var.show();
     }
 
     public final void e(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite, boolean z) {
@@ -203,7 +203,7 @@ public abstract class hj4 extends FrameLayout implements xxb {
         } else {
             joVar.c(tL_exportedChatlistInvite.title, z2, true);
         }
-        this.h.c(ii6.G(tL_exportedChatlistInvite.peers.size(), "FilterInviteChats", new Object[0]), z2, true);
+        this.h.c(ki6.G(tL_exportedChatlistInvite.peers.size(), "FilterInviteChats", new Object[0]), z2, true);
         if (this.w != z) {
             this.w = z;
             invalidate();
@@ -243,7 +243,7 @@ public abstract class hj4 extends FrameLayout implements xxb {
         int M;
         int i;
         super.onDraw(canvas);
-        if (ii6.a0) {
+        if (ki6.a0) {
             M = getMeasuredWidth() - bm.M(32.0f);
         } else {
             M = bm.M(32.0f);
@@ -269,18 +269,18 @@ public abstract class hj4 extends FrameLayout implements xxb {
             drawable2.draw(canvas);
         }
         if (this.w) {
-            if (!ii6.a0) {
+            if (!ki6.a0) {
                 f2 = bm.M(64.0f);
             }
             float f5 = f2;
             float measuredHeight = getMeasuredHeight() - 1;
             int measuredWidth = getMeasuredWidth();
-            if (ii6.a0) {
+            if (ki6.a0) {
                 i = bm.M(64.0f);
             } else {
                 i = 0;
             }
-            canvas.drawRect(f5, measuredHeight, measuredWidth - i, getMeasuredHeight(), eyb.h0);
+            canvas.drawRect(f5, measuredHeight, measuredWidth - i, getMeasuredHeight(), gyb.h0);
         }
     }
 
@@ -296,7 +296,7 @@ public abstract class hj4 extends FrameLayout implements xxb {
             str = o40.l(new StringBuilder(), this.E.title, "\n ");
         }
         StringBuilder sb = new StringBuilder(str);
-        sb.append(ii6.M0(2131748870, null));
+        sb.append(ki6.M0(2131748870, null));
         sb.append(", ");
         sb.append((Object) this.h.getText());
         TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite2 = this.E;
@@ -315,8 +315,8 @@ public abstract class hj4 extends FrameLayout implements xxb {
     @Override
     public final void updateColors() {
         try {
-            this.n.setColor(eyb.v0(null, eyb.xi, false));
-            this.r.setColor(eyb.v0(null, eyb.fk, false));
+            this.n.setColor(gyb.v0(null, gyb.xi, false));
+            this.r.setColor(gyb.v0(null, gyb.fk, false));
             invalidate();
         } catch (Exception e) {
             cg4.g(e, true);

@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class of5 extends dg5 {
+public final class of5 extends gi5 {
     @Override
     public final void onMeasure(int i, int i2) {
         if (bm.R1()) {

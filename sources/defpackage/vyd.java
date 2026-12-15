@@ -1,17 +1,22 @@
 package defpackage;
-public final class vyd implements gz7 {
-    public static final vyd a = new Object();
 
-    static {
-        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)));
+import java.util.AbstractMap;
+public final class vyd extends sxd {
+    public final bzd r;
+
+    public vyd(bzd bzdVar) {
+        super((byte) 4);
+        this.r = bzdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        jzd jzdVar = this.r.s;
+        return new AbstractMap.SimpleImmutableEntry(jzdVar.c.x.get(i), jzdVar.d.get(i));
+    }
+
+    @Override
+    public final int size() {
+        return this.r.s.d.size();
     }
 }

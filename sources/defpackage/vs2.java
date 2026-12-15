@@ -6,7 +6,7 @@ import android.view.Window;
 import android.view.inputmethod.InputMethodManager;
 import android.window.OnBackInvokedDispatcher;
 import java.lang.reflect.Field;
-public final class vs2 implements v96 {
+public final class vs2 implements x96 {
     public static byte c = 0;
     public static Field d;
     public static Field e;
@@ -20,11 +20,11 @@ public final class vs2 implements v96 {
     }
 
     @Override
-    public final void b(y96 y96Var, o96 o96Var) {
+    public final void b(aa6 aa6Var, q96 q96Var) {
         View view = null;
         switch (this.a) {
             case 0:
-                if (o96Var == o96.ON_STOP) {
+                if (q96Var == q96.ON_STOP) {
                     Window window = this.b.getWindow();
                     if (window != null) {
                         view = window.peekDecorView();
@@ -37,7 +37,7 @@ public final class vs2 implements v96 {
                 }
                 return;
             case 1:
-                if (o96Var == o96.ON_DESTROY) {
+                if (q96Var == q96.ON_DESTROY) {
                     this.b.b.c = null;
                     if (!this.b.isChangingConfigurations()) {
                         this.b.f().a();
@@ -57,24 +57,24 @@ public final class vs2 implements v96 {
                         at2Var2.f = xs2Var.a;
                     }
                     if (at2Var2.f == null) {
-                        at2Var2.f = new csc();
+                        at2Var2.f = new esc();
                     }
                 }
                 at2Var2.d.b(this);
                 return;
             case 3:
-                if (o96Var == o96.ON_CREATE && Build.VERSION.SDK_INT >= 33) {
-                    e08 e08Var = this.b.n;
-                    OnBackInvokedDispatcher a = ws2.a((at2) y96Var);
-                    e08Var.getClass();
+                if (q96Var == q96.ON_CREATE && Build.VERSION.SDK_INT >= 33) {
+                    g08 g08Var = this.b.n;
+                    OnBackInvokedDispatcher a = ws2.a((at2) aa6Var);
+                    g08Var.getClass();
                     a.getClass();
-                    e08Var.e = a;
-                    e08Var.b(e08Var.g);
+                    g08Var.e = a;
+                    g08Var.b(g08Var.g);
                     return;
                 }
                 return;
             default:
-                if (o96Var == o96.ON_DESTROY) {
+                if (q96Var == q96.ON_DESTROY) {
                     if (c == 0) {
                         try {
                             c = (byte) 2;

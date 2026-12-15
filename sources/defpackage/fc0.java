@@ -18,9 +18,9 @@ public final class fc0 {
 
     public static String a(int i, int i2, int i3, boolean z) {
         String str;
-        StringBuilder l = qs9.l(i, "av01.", ".");
+        StringBuilder l = ss9.l(i, "av01.", ".");
         Object[] objArr = {Integer.valueOf(i2)};
-        String str2 = pmc.a;
+        String str2 = smc.a;
         Locale locale = Locale.US;
         l.append(String.format(locale, "%02d", objArr));
         if (z) {
@@ -45,7 +45,7 @@ public final class fc0 {
             nf1Var.m();
             int f3 = nf1Var.f(7);
             if (f3 != 1) {
-                lqd.f("Av1Config", "Unsupported av1C version: " + f3);
+                nqd.f("Av1Config", "Unsupported av1C version: " + f3);
                 return null;
             }
             int f4 = nf1Var.f(3);
@@ -71,28 +71,28 @@ public final class fc0 {
             nf1Var.m();
             int f6 = nf1Var.f(4);
             if (f6 != 1) {
-                lqd.e("Av1Config", "Unsupported obu_type: " + f6);
+                nqd.e("Av1Config", "Unsupported obu_type: " + f6);
                 return new fc0(i, a);
             } else if (nf1Var.e()) {
-                lqd.e("Av1Config", "Unsupported obu_extension_flag");
+                nqd.e("Av1Config", "Unsupported obu_extension_flag");
                 return new fc0(i, a);
             } else {
                 boolean e4 = nf1Var.e();
                 nf1Var.m();
                 if (e4 && nf1Var.f(8) > 127) {
-                    lqd.e("Av1Config", "Excessive obu_size");
+                    nqd.e("Av1Config", "Excessive obu_size");
                     return new fc0(i, a);
                 }
                 int f7 = nf1Var.f(3);
                 nf1Var.m();
                 if (nf1Var.e()) {
-                    lqd.e("Av1Config", "Unsupported reduced_still_picture_header");
+                    nqd.e("Av1Config", "Unsupported reduced_still_picture_header");
                     return new fc0(i, a);
                 } else if (nf1Var.e()) {
-                    lqd.e("Av1Config", "Unsupported timing_info_present_flag");
+                    nqd.e("Av1Config", "Unsupported timing_info_present_flag");
                     return new fc0(i, a);
                 } else if (nf1Var.e()) {
-                    lqd.e("Av1Config", "Unsupported initial_display_delay_present_flag");
+                    nqd.e("Av1Config", "Unsupported initial_display_delay_present_flag");
                     return new fc0(i, a);
                 } else {
                     int f8 = nf1Var.f(5);
@@ -155,7 +155,7 @@ public final class fc0 {
                 }
             }
         } catch (RuntimeException e7) {
-            throw w68.a("Error parsing AV1 config", e7);
+            throw y68.a("Error parsing AV1 config", e7);
         }
     }
 

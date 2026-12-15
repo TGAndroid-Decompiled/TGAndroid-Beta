@@ -74,7 +74,7 @@ public final class we4 extends ah0 {
             String path2 = uri.getPath();
             String query = uri.getQuery();
             String fragment = uri.getFragment();
-            StringBuilder l = l4c.l("uri has query and/or fragment, which are not supported. Did you call Uri.parse() on a string containing '?' or '#'? Use Uri.fromFile(new File(path)) to avoid this. path=", path2, ",query=", query, ",fragment=");
+            StringBuilder l = n4c.l("uri has query and/or fragment, which are not supported. Did you call Uri.parse() on a string containing '?' or '#'? Use Uri.fromFile(new File(path)) to avoid this. path=", path2, ",query=", query, ",fragment=");
             l.append(fragment);
             throw new fa3(l.toString(), e2, 1004);
         } catch (SecurityException e3) {
@@ -95,7 +95,7 @@ public final class we4 extends ah0 {
         }
         try {
             RandomAccessFile randomAccessFile = this.a;
-            String str = pmc.a;
+            String str = smc.a;
             int read = randomAccessFile.read(bArr, i, (int) Math.min(j, i2));
             if (read > 0) {
                 this.c -= read;

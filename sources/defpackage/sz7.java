@@ -1,91 +1,100 @@
 package defpackage;
 
-import java.io.EOFException;
-public final class sz7 {
-    public final tz7 a = new tz7();
-    public final t68 b = new t68(0, new byte[65025]);
-    public int c = -1;
-    public int d;
-    public boolean e;
+import java.util.List;
+public final class sz7 implements cb4 {
+    public eb4 a;
+    public bnb b;
+    public boolean c;
 
-    public final int a(int i) {
-        int i2;
-        int i3 = 0;
-        this.d = 0;
-        do {
-            int i4 = this.d;
-            int i5 = i + i4;
-            tz7 tz7Var = this.a;
-            if (i5 >= tz7Var.c) {
-                break;
-            }
-            int[] iArr = tz7Var.f;
-            this.d = i4 + 1;
-            i2 = iArr[i5];
-            i3 += i2;
-        } while (i2 == 255);
-        return i3;
+    @Override
+    public final int b(defpackage.db4 r25, defpackage.e31 r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sz7.b(db4, e31):int");
     }
 
-    public final boolean b(yd3 yd3Var) {
+    @Override
+    public final boolean c(db4 db4Var) {
+        try {
+            return g((yd3) db4Var);
+        } catch (y68 unused) {
+            return false;
+        }
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        bnb bnbVar = this.b;
+        if (bnbVar != null) {
+            uz7 uz7Var = bnbVar.a;
+            vz7 vz7Var = uz7Var.a;
+            vz7Var.a = (short) 0;
+            vz7Var.b = 0L;
+            vz7Var.c = (short) 0;
+            vz7Var.d = 0;
+            vz7Var.e = 0;
+            uz7Var.b.K(0);
+            uz7Var.c = -1;
+            uz7Var.e = false;
+            if (j == 0) {
+                bnbVar.d(!bnbVar.l);
+            } else if (bnbVar.h != 0) {
+                long j3 = (bnbVar.i * j2) / 1000000;
+                bnbVar.e = j3;
+                wz7 wz7Var = bnbVar.d;
+                String str = smc.a;
+                wz7Var.T(j3);
+                bnbVar.h = (byte) 2;
+            }
+        }
+    }
+
+    @Override
+    public final List e() {
+        zu5 zu5Var = bv5.b;
+        return li9.e;
+    }
+
+    @Override
+    public final void f(eb4 eb4Var) {
+        this.a = eb4Var;
+    }
+
+    public final boolean g(yd3 yd3Var) {
         boolean z;
-        boolean z2;
-        int i;
-        if (yd3Var != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        m7f.p(z);
-        boolean z3 = this.e;
-        t68 t68Var = this.b;
-        if (z3) {
-            this.e = false;
-            t68Var.K(0);
-        }
-        while (!this.e) {
-            int i2 = this.c;
-            tz7 tz7Var = this.a;
-            if (i2 < 0) {
-                if (tz7Var.b(yd3Var, -1L) && tz7Var.a(yd3Var, true)) {
-                    int i3 = tz7Var.d;
-                    if ((tz7Var.a & 1) == 1 && t68Var.c == 0) {
-                        i3 += a(0);
-                        i = this.d;
-                    } else {
-                        i = 0;
-                    }
-                    try {
-                        yd3Var.l(i3, false);
-                        this.c = i;
-                        i2 = i;
-                    } catch (EOFException unused) {
-                        return false;
-                    }
-                }
-                return false;
+        vz7 vz7Var = new vz7();
+        if (vz7Var.a(yd3Var, true) && (vz7Var.a & 2) == 2) {
+            int min = Math.min(vz7Var.e, 8);
+            v68 v68Var = new v68(min);
+            yd3Var.f(v68Var.a, 0, min, false);
+            v68Var.N(0);
+            if (v68Var.a() >= 5 && v68Var.A() == 127 && v68Var.C() == 1179402563) {
+                this.b = new bnb();
+                return true;
             }
-            int a = a(i2);
-            int i4 = this.c + this.d;
-            if (a > 0) {
-                t68Var.c(t68Var.c + a);
-                try {
-                    yd3Var.d(t68Var.a, t68Var.c, a, false);
-                    t68Var.M(t68Var.c + a);
-                    if (tz7Var.f[i4 - 1] != 255) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    this.e = z2;
-                } catch (EOFException unused2) {
+            v68Var.N(0);
+            try {
+                z = hef.c(1, v68Var, true);
+            } catch (y68 unused) {
+                z = false;
+            }
+            if (z) {
+                this.b = new bnb();
+            } else {
+                v68Var.N(0);
+                if (t28.e(v68Var, t28.o)) {
+                    this.b = new bnb();
                 }
             }
-            if (i4 == tz7Var.c) {
-                i4 = -1;
-            }
-            this.c = i4;
+            return true;
         }
-        return true;
+        return false;
+    }
+
+    @Override
+    public final cb4 a() {
+        return this;
+    }
+
+    @Override
+    public final void release() {
     }
 }

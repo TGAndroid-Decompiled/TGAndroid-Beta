@@ -17,18 +17,18 @@ public final class s92 implements Runnable {
         switch (b) {
             case 0:
                 AtomicReference atomicReference = aa2Var.n;
-                wva wvaVar = (wva) atomicReference.get();
-                if (wvaVar != null) {
-                    aa2Var.removeView(wvaVar);
+                yva yvaVar = (yva) atomicReference.get();
+                if (yvaVar != null) {
+                    aa2Var.removeView(yvaVar);
                     atomicReference.set(null);
                     return;
                 }
                 return;
             case 1:
                 AtomicReference atomicReference2 = aa2Var.w;
-                wva wvaVar2 = (wva) atomicReference2.get();
-                if (wvaVar2 != null) {
-                    aa2Var.removeView(wvaVar2);
+                yva yvaVar2 = (yva) atomicReference2.get();
+                if (yvaVar2 != null) {
+                    aa2Var.removeView(yvaVar2);
                     atomicReference2.set(null);
                     if (!aa2Var.b) {
                         aa2Var.setClipChildren(true);

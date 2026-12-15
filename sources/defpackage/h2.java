@@ -33,8 +33,8 @@ public abstract class h2 extends z1 {
     }
 
     public final void f(ByteBuffer byteBuffer) {
-        this.a = i1f.i(byteBuffer);
-        this.b = i1f.a(byteBuffer.get()) + (i1f.f(byteBuffer) << 8);
+        this.a = k1f.i(byteBuffer);
+        this.b = k1f.a(byteBuffer.get()) + (k1f.f(byteBuffer) << 8);
     }
 
     public final void g(int i) {
@@ -53,7 +53,7 @@ public abstract class h2 extends z1 {
     }
 
     public final void i(ByteBuffer byteBuffer) {
-        j1f.f(this.a, byteBuffer);
-        j1f.e(this.b, byteBuffer);
+        l1f.f(this.a, byteBuffer);
+        l1f.e(this.b, byteBuffer);
     }
 }

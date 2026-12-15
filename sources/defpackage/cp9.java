@@ -1,59 +1,70 @@
 package defpackage;
+
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 public final class cp9 implements Runnable {
     public final byte a;
-    public final up9 b;
+    public final wp9 b;
+    public final wl0 c;
 
-    public cp9(up9 up9Var, byte b) {
+    public cp9(wp9 wp9Var, wl0 wl0Var, byte b) {
         this.a = b;
-        this.b = up9Var;
+        this.b = wp9Var;
+        this.c = wl0Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        up9 up9Var = this.b;
+        wl0 wl0Var = this.c;
+        wp9 wp9Var = this.b;
         switch (b) {
             case 0:
-                up9Var.H0();
-                return;
-            case 1:
-                if (up9Var.L0 != 0) {
-                    up9Var.b0.setVisibility(8);
+                View J1 = wp9Var.Q.J1(wl0Var);
+                boolean z = J1 instanceof ds9;
+                mr9 mr9Var = wp9Var.Q;
+                if (z) {
+                    ((ds9) J1).g(wl0Var, mr9Var.getMapDelegate());
+                    return;
+                } else {
+                    mr9Var.h3.O(false);
                     return;
                 }
+            case 1:
+                mr9 mr9Var2 = wp9Var.Q;
+                ArrayList arrayList = mr9.B4;
+                TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
+                pageblockpullquote.caption = new TL_iv.textEmpty();
+                mr9Var2.e5(this.c, pageblockpullquote, 0, 0, false, false);
                 return;
             case 2:
-                if (up9Var.L0 != 1) {
-                    up9Var.i0.setVisibility(8);
-                    return;
-                }
+                wp9Var.Q.f5(wl0Var, new TL_iv.pageBlockPreformatted());
                 return;
             case 3:
-                if (up9Var.L0 != 2) {
-                    up9Var.w0.setVisibility(8);
-                    return;
-                }
+                wp9Var.Q.f5(wl0Var, new TL_iv.pageBlockFooter());
                 return;
             case 4:
-                up9Var.o0();
+                wp9Var.Q.f5(wl0Var, new TL_iv.pageBlockParagraph());
                 return;
             case 5:
-                up9Var.x0(2147483646, 0, true);
-                cd7 cd7Var = up9Var.P0;
-                if (cd7Var != null) {
-                    cd7Var.f(false);
-                    up9Var.P0 = null;
-                    return;
-                }
+                mr9 mr9Var3 = wp9Var.Q;
+                ArrayList arrayList2 = mr9.B4;
+                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
+                pageblockblockquote.caption = new TL_iv.textEmpty();
+                mr9Var3.e5(this.c, pageblockblockquote, 0, 0, false, false);
+                return;
+            case 6:
+                wp9Var.Q.g5(wl0Var, 0);
+                return;
+            case 7:
+                wp9Var.Q.g5(wl0Var, 1);
+                return;
+            case 8:
+                wp9Var.Q.g5(wl0Var, 2);
                 return;
             default:
-                up9Var.x0(0, 0, false);
-                cd7 cd7Var2 = up9Var.P0;
-                if (cd7Var2 != null) {
-                    cd7Var2.f(true);
-                    up9Var.P0 = null;
-                    return;
-                }
+                wp9Var.Q.g5(wl0Var, 3);
                 return;
         }
     }

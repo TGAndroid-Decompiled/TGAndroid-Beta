@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class f91 extends foa {
+public final class f91 extends hoa {
     public final a91 m0;
     public final g91 n0;
 

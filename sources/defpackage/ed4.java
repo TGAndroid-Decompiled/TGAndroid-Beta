@@ -10,8 +10,8 @@ import android.graphics.PorterDuffXfermode;
 import android.graphics.Shader;
 import android.os.SystemClock;
 import android.view.MotionEvent;
-public final class ed4 extends gd6 {
-    public final ayb M;
+public final class ed4 extends id6 {
+    public final cyb M;
     public final int N;
     public boolean O;
     public LinearGradient P;
@@ -20,12 +20,12 @@ public final class ed4 extends gd6 {
     public final Matrix S;
     public float T;
 
-    public ed4(int i, ayb aybVar, Context context) {
-        super(context, aybVar);
+    public ed4(int i, cyb cybVar, Context context) {
+        super(context, cybVar);
         this.S = new Matrix();
-        this.M = aybVar;
+        this.M = cybVar;
         this.N = i;
-        gzb.X(this, i, aybVar);
+        izb.X(this, i, cybVar);
         setIncludeFontPadding(false);
         setGravity(8388627);
         setDisablePaddingsOffset(true);
@@ -34,12 +34,12 @@ public final class ed4 extends gd6 {
     public final void e() {
         int f;
         int i = (this.T > 0.0f ? 1 : (this.T == 0.0f ? 0 : -1));
-        ayb aybVar = this.M;
+        cyb cybVar = this.M;
         int i2 = this.N;
         if (i <= 0) {
-            f = eyb.u0(i2, aybVar);
+            f = gyb.u0(i2, cybVar);
         } else {
-            f = hp2.f(this.T, eyb.u0(i2, aybVar), eyb.u0(eyb.D6, aybVar));
+            f = hp2.f(this.T, gyb.u0(i2, cybVar), gyb.u0(gyb.D6, cybVar));
         }
         if (getCurrentTextColor() == f) {
             return;
@@ -55,17 +55,17 @@ public final class ed4 extends gd6 {
         }
         if (this.O) {
             int i = this.N;
-            ayb aybVar = this.M;
-            int u0 = eyb.u0(i, aybVar);
+            cyb cybVar = this.M;
+            int u0 = gyb.u0(i, cybVar);
             if (this.P == null || this.Q != u0) {
                 this.Q = u0;
-                this.P = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, new int[]{u0, hp2.f(0.75f, u0, eyb.u0(eyb.X5, aybVar)), u0}, (float[]) null, Shader.TileMode.CLAMP);
+                this.P = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, new int[]{u0, hp2.f(0.75f, u0, gyb.u0(gyb.X5, cybVar)), u0}, (float[]) null, Shader.TileMode.CLAMP);
             }
             float M = bm.M(48.0f);
             float min = Math.min(1.0f, ((float) (SystemClock.uptimeMillis() % 1700)) / 1100.0f);
             Matrix matrix = this.S;
             matrix.setScale(M, 1.0f);
-            matrix.postTranslate(qs9.u(Math.max(1, getWidth()), M, min, -M), 0.0f);
+            matrix.postTranslate(ss9.u(Math.max(1, getWidth()), M, min, -M), 0.0f);
             this.P.setLocalMatrix(matrix);
             if (this.R == null) {
                 Paint paint = new Paint(1);

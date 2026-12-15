@@ -32,34 +32,34 @@ public final class he1 implements zv3 {
             return;
         }
         int length = str.length();
-        vm7[][] vm7VarArr = (vm7[][]) Array.newInstance(vm7.class, length + 1, charsetEncoderArr.length);
-        c(str, yv3Var, vm7VarArr, 0, null);
+        xm7[][] xm7VarArr = (xm7[][]) Array.newInstance(xm7.class, length + 1, charsetEncoderArr.length);
+        c(str, yv3Var, xm7VarArr, 0, null);
         for (int i5 = 1; i5 <= length; i5++) {
             for (int i6 = 0; i6 < charsetEncoderArr.length; i6++) {
-                vm7 vm7Var = vm7VarArr[i5][i6];
-                if (vm7Var != null && i5 < length) {
-                    c(str, yv3Var, vm7VarArr, i5, vm7Var);
+                xm7 xm7Var = xm7VarArr[i5][i6];
+                if (xm7Var != null && i5 < length) {
+                    c(str, yv3Var, xm7VarArr, i5, xm7Var);
                 }
             }
             for (int i7 = 0; i7 < charsetEncoderArr.length; i7++) {
-                vm7VarArr[i5 - 1][i7] = null;
+                xm7VarArr[i5 - 1][i7] = null;
             }
         }
         int i8 = Integer.MAX_VALUE;
         for (int i9 = 0; i9 < charsetEncoderArr.length; i9++) {
-            vm7 vm7Var2 = vm7VarArr[length][i9];
-            if (vm7Var2 != null && (i2 = vm7Var2.d) < i8) {
+            xm7 xm7Var2 = xm7VarArr[length][i9];
+            if (xm7Var2 != null && (i2 = xm7Var2.d) < i8) {
                 i4 = i9;
                 i8 = i2;
             }
         }
         if (i4 >= 0) {
             ArrayList arrayList = new ArrayList();
-            vm7 vm7Var3 = vm7VarArr[length][i4];
-            while (vm7Var3 != null) {
-                vm7 vm7Var4 = vm7Var3.c;
-                int i10 = vm7Var3.b;
-                char c2 = vm7Var3.a;
+            xm7 xm7Var3 = xm7VarArr[length][i4];
+            while (xm7Var3 != null) {
+                xm7 xm7Var4 = xm7Var3.c;
+                int i10 = xm7Var3.b;
+                char c2 = xm7Var3.a;
                 if (c2 == 1000) {
                     arrayList.add(0, 1000);
                 } else {
@@ -68,15 +68,15 @@ public final class he1 implements zv3 {
                         arrayList.add(0, Integer.valueOf(bytes[length2] & 255));
                     }
                 }
-                if (vm7Var4 == null) {
+                if (xm7Var4 == null) {
                     i = 0;
                 } else {
-                    i = vm7Var4.b;
+                    i = xm7Var4.b;
                 }
                 if (i != i10) {
                     arrayList.add(0, Integer.valueOf(vl1.a(charsetEncoderArr[i10].charset()).a[0] + 256));
                 }
-                vm7Var3 = vm7Var4;
+                xm7Var3 = xm7Var4;
             }
             int size = arrayList.size();
             int[] iArr2 = new int[size];
@@ -87,11 +87,11 @@ public final class he1 implements zv3 {
             this.b = iArr2;
             return;
         }
-        trb.b(jo4.x("Failed to encode \"", str, "\""));
+        vrb.b(jo4.x("Failed to encode \"", str, "\""));
         throw null;
     }
 
-    public static void c(String str, yv3 yv3Var, vm7[][] vm7VarArr, int i, vm7 vm7Var) {
+    public static void c(String str, yv3 yv3Var, xm7[][] xm7VarArr, int i, xm7 xm7Var) {
         char charAt = str.charAt(i);
         CharsetEncoder[] charsetEncoderArr = yv3Var.a;
         int length = charsetEncoderArr.length;
@@ -103,11 +103,11 @@ public final class he1 implements zv3 {
         }
         while (i2 < length) {
             if (charAt == 65535 || charsetEncoderArr[i2].canEncode(String.valueOf(charAt))) {
-                vm7 vm7Var2 = new vm7(charAt, yv3Var, i2, vm7Var);
-                vm7[] vm7VarArr2 = vm7VarArr[i + 1];
-                vm7 vm7Var3 = vm7VarArr2[i2];
-                if (vm7Var3 == null || vm7Var3.d > vm7Var2.d) {
-                    vm7VarArr2[i2] = vm7Var2;
+                xm7 xm7Var2 = new xm7(charAt, yv3Var, i2, xm7Var);
+                xm7[] xm7VarArr2 = xm7VarArr[i + 1];
+                xm7 xm7Var3 = xm7VarArr2[i2];
+                if (xm7Var3 == null || xm7Var3.d > xm7Var2.d) {
+                    xm7VarArr2[i2] = xm7Var2;
                 }
             }
             i2++;
@@ -122,7 +122,7 @@ public final class he1 implements zv3 {
                 if (b(i)) {
                     return iArr[i] - 256;
                 }
-                hi6.j(jo4.n(i, "value at ", " is not an ECI but a character"));
+                ji6.j(jo4.n(i, "value at ", " is not an ECI but a character"));
                 return 0;
             }
         }
@@ -162,7 +162,7 @@ public final class he1 implements zv3 {
                     wu3.g(String.valueOf(i));
                     return (char) 0;
                 }
-                hi6.j(jo4.n(i, "value at ", " is not a character but an ECI"));
+                ji6.j(jo4.n(i, "value at ", " is not a character but an ECI"));
                 return (char) 0;
             }
         }
@@ -178,16 +178,16 @@ public final class he1 implements zv3 {
                 for (int i2 : this.b) {
                     if (i == i2) {
                         if (i == 4 && !"content".equalsIgnoreCase(icon.j().getScheme())) {
-                            hi6.i(icon, "Unsupported URI scheme for: ");
+                            ji6.i(icon, "Unsupported URI scheme for: ");
                             return;
                         }
                         return;
                     }
                 }
-                hi6.j(qs9.j(i, "Custom icon type is not allowed: "));
+                ji6.j(ss9.j(i, "Custom icon type is not allowed: "));
                 return;
             }
-            trb.b("Custom icon does not have a backing IconCompat");
+            vrb.b("Custom icon does not have a backing IconCompat");
         }
     }
 
@@ -205,7 +205,7 @@ public final class he1 implements zv3 {
                     sb.append(charAt(i));
                     i++;
                 } else {
-                    hi6.j(jo4.n(i, "value at ", " is not a character but an ECI"));
+                    ji6.j(jo4.n(i, "value at ", " is not a character but an ECI"));
                     return null;
                 }
             }

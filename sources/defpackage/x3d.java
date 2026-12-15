@@ -1,63 +1,79 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
+import java.util.ArrayList;
 import org.telegram.ui.Wallet.c;
-public final class x3d extends hic {
-    public static final int b = 0;
+public final class x3d implements vmc {
+    public final byte a;
+    public final b4d b;
+    public final u11 c;
+    public final c d;
 
-    static {
-        hic.h(new hic());
+    public x3d(b4d b4dVar, u11 u11Var, c cVar, byte b) {
+        this.a = b;
+        this.b = b4dVar;
+        this.c = u11Var;
+        this.d = cVar;
     }
 
     @Override
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
-        float f;
-        float f2;
-        y3d y3dVar = (y3d) view;
-        String charSequence = iicVar.m.toString();
-        long j = iicVar.C;
-        int i = iicVar.A;
-        boolean z2 = iicVar.r;
-        TextView textView = y3dVar.c;
-        TextView textView2 = y3dVar.b;
-        textView2.setText(t3d.b0(charSequence));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        if (j < 0) {
-            spannableStringBuilder.append((CharSequence) ii6.M0(2131748497, null));
-            spannableStringBuilder.setSpan(new rh6(bm.M(35.0f), textView), 0, spannableStringBuilder.length(), 33);
-        } else {
-            spannableStringBuilder.append((CharSequence) c.w(j, false));
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        String str = "NULL_ERROR";
+        c cVar = this.d;
+        u11 u11Var = this.c;
+        b4d b4dVar = this.b;
+        switch (b) {
+            case 0:
+                b95 b95Var = (b95) obj;
+                String str2 = (String) obj2;
+                u11Var.c(false);
+                if (b95Var == null) {
+                    m41 b0 = m41.b0(b4dVar);
+                    if (str2 != null) {
+                        str = str2;
+                    }
+                    b0.f0(str, false);
+                    return;
+                }
+                i4d i4dVar = new i4d();
+                i4dVar.h = true;
+                ArrayList arrayList = i4dVar.a;
+                arrayList.clear();
+                if (!b95Var.d()) {
+                    arrayList.addAll(b95Var.f());
+                }
+                i4dVar.b0();
+                i4dVar.f = new kwc(b4dVar, cVar, (byte) 21);
+                b4dVar.presentFragment(i4dVar);
+                return;
+            default:
+                y85 y85Var = (y85) obj;
+                String str3 = (String) obj2;
+                u11Var.c(false);
+                if (y85Var == null) {
+                    m41 b02 = m41.b0(b4dVar);
+                    if (str3 != null) {
+                        str = str3;
+                    }
+                    b02.f0(str, false);
+                    return;
+                } else if (b4dVar.f) {
+                    y85Var.close();
+                    return;
+                } else {
+                    b4dVar.e.add(y85Var);
+                    i4d i4dVar2 = new i4d();
+                    b95 b95Var2 = y85Var.b;
+                    ArrayList arrayList2 = i4dVar2.a;
+                    arrayList2.clear();
+                    if (!b95Var2.d()) {
+                        arrayList2.addAll(b95Var2.f());
+                    }
+                    i4dVar2.b0();
+                    i4dVar2.f = new f0d(b4dVar, cVar, y85Var, (byte) 9);
+                    b4dVar.presentFragment(i4dVar2);
+                    return;
+                }
         }
-        if (i > 0) {
-            spannableStringBuilder = new SpannableStringBuilder(ii6.V(null, null, 2131742583, spannableStringBuilder, ii6.Q(i)));
-        }
-        textView.setText(spannableStringBuilder);
-        float f3 = 1.0f;
-        if (z2) {
-            f = 0.5f;
-        } else {
-            f = 1.0f;
-        }
-        textView2.setAlpha(f);
-        if (z2) {
-            f2 = 0.5f;
-        } else {
-            f2 = 1.0f;
-        }
-        textView.setAlpha(f2);
-        ImageView imageView = y3dVar.d;
-        if (z2) {
-            f3 = 0.5f;
-        }
-        imageView.setAlpha(f3);
-    }
-
-    @Override
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        return new y3d(context, aybVar);
     }
 }

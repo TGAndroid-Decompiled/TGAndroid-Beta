@@ -20,12 +20,12 @@ public final class bj4 extends jo {
         cj4 cj4Var = this.w;
         int a = cj4Var.x.a(cj4Var.w, false);
         setTextColor(a);
-        if (eyb.I.o()) {
+        if (gyb.I.o()) {
             f = 0.2f;
         } else {
             f = 0.1f;
         }
-        int p1 = eyb.p1(f, a);
+        int p1 = gyb.p1(f, a);
         Paint paint = this.s;
         paint.setColor(p1);
         RectF rectF = bm.P;

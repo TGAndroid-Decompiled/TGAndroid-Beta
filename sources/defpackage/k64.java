@@ -12,10 +12,10 @@ public final class k64 {
                 this.b = bArr;
                 return;
             }
-            zad.f("bytes is null");
+            bbd.f("bytes is null");
             throw null;
         }
-        zad.f("encoding is null");
+        bbd.f("encoding is null");
         throw null;
     }
 

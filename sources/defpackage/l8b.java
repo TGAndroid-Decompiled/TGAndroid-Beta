@@ -1,13 +1,22 @@
 package defpackage;
-public final class l8b extends u11 {
-    public final o61 d;
 
-    public l8b(o61 o61Var) {
-        this.d = o61Var;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class l8b extends ClickableSpan {
+    public final n7b a;
+
+    public l8b(n7b n7bVar) {
+        this.a = n7bVar;
     }
 
     @Override
-    public final void b() {
-        this.d.setLoading(false);
+    public final void onClick(View view) {
+        this.a.run();
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

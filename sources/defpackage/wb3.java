@@ -37,7 +37,7 @@ public abstract class wb3 {
         return true;
     }
 
-    public static int d(am7 am7Var, SQLiteDatabase sQLiteDatabase, int i) {
+    public static int d(cm7 cm7Var, SQLiteDatabase sQLiteDatabase, int i) {
         char c;
         SQLiteCursor sQLiteCursor;
         SQLiteCursor sQLiteCursor2;
@@ -52,7 +52,7 @@ public abstract class wb3 {
         SQLiteCursor sQLiteCursor7;
         SQLiteCursor sQLiteCursor8;
         SQLiteDatabase sQLiteDatabase2 = sQLiteDatabase;
-        tr3 tr3Var = am7Var.a;
+        tr3 tr3Var = cm7Var.a;
         int i5 = 2;
         int i6 = 4;
         int i7 = i;
@@ -62,7 +62,7 @@ public abstract class wb3 {
             zu2.z(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS user_phones_v6(uid INTEGER, phone TEXT, sphone TEXT, deleted INTEGER, PRIMARY KEY (uid, phone))", "CREATE INDEX IF NOT EXISTS sphone_deleted_idx_user_phones ON user_phones_v6(sphone, deleted);", "CREATE INDEX IF NOT EXISTS mid_idx_randoms ON randoms(mid);", "CREATE TABLE IF NOT EXISTS sent_files_v2(uid TEXT, type INTEGER, data BLOB, PRIMARY KEY (uid, type))");
             zu2.z(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS download_queue(uid INTEGER, type INTEGER, date INTEGER, data BLOB, PRIMARY KEY (uid, type));", "CREATE INDEX IF NOT EXISTS type_date_idx_download_queue ON download_queue(type, date);", "CREATE TABLE IF NOT EXISTS dialog_settings(did INTEGER PRIMARY KEY, flags INTEGER);", "CREATE INDEX IF NOT EXISTS unread_count_idx_dialogs ON dialogs(unread_count);");
             sQLiteDatabase2.executeFast("UPDATE messages SET send_state = 2 WHERE mid < 0 AND send_state = 1").stepThis().dispose();
-            tr3Var.b(new yj7(am7Var, (byte) 2));
+            tr3Var.b(new ak7(cm7Var, (byte) 2));
             sQLiteDatabase2.executeFast("PRAGMA user_version = 4").stepThis().dispose();
             i7 = 4;
         }
@@ -246,7 +246,7 @@ public abstract class wb3 {
             i7 = 40;
         }
         if (i7 == 40) {
-            tr3Var.b(new yj7(am7Var, (byte) 2));
+            tr3Var.b(new ak7(cm7Var, (byte) 2));
             sQLiteDatabase2.executeFast("PRAGMA user_version = 41").stepThis().dispose();
             i7 = 41;
         }
@@ -687,7 +687,7 @@ public abstract class wb3 {
                             TLRPC.Message TLdeserialize2 = TLRPC.Message.TLdeserialize(byteBufferValue6, byteBufferValue6.readInt32(false), false);
                             if (TLdeserialize2 != null) {
                                 i2 = intValue28;
-                                TLdeserialize2.readAttachPath(byteBufferValue6, am7Var.getUserConfig().n);
+                                TLdeserialize2.readAttachPath(byteBufferValue6, cm7Var.getUserConfig().n);
                                 if (TLdeserialize2.params == null) {
                                     HashMap<String, String> hashMap = new HashMap<>();
                                     TLdeserialize2.params = hashMap;
@@ -997,7 +997,7 @@ public abstract class wb3 {
             i7 = 113;
         }
         if (i7 == 113) {
-            am7Var.w1();
+            cm7Var.w1();
             sQLiteDatabase2.executeFast("PRAGMA user_version = 114").stepThis().dispose();
             i7 = 114;
         }
@@ -1012,7 +1012,7 @@ public abstract class wb3 {
         if (i7 == 116 || i7 == 117 || i7 == 118) {
             zu2.z(sQLiteDatabase2, "DROP TABLE IF EXISTS stories", "DROP TABLE IF EXISTS stories_counter", "CREATE TABLE stories (dialog_id INTEGER, story_id INTEGER, data BLOB, local_path TEXT, local_thumb_path TEXT, PRIMARY KEY (dialog_id, story_id));", "CREATE TABLE stories_counter (dialog_id INTEGER PRIMARY KEY, count INTEGER, max_read INTEGER);");
             sQLiteDatabase2.executeFast("PRAGMA user_version = 119").stepThis().dispose();
-            am7Var.getMessagesController().O1().p();
+            cm7Var.getMessagesController().O1().p();
             i7 = 119;
         }
         if (i7 == 119) {
@@ -1293,7 +1293,7 @@ public abstract class wb3 {
             i7 = 186;
         }
         if (i7 == 186) {
-            am7[] am7VarArr = am7.p0;
+            cm7[] cm7VarArr = cm7.p0;
             zu2.y(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS video_captions(uid INTEGER, mid INTEGER, chunk INTEGER, doc INTEGER, route TEXT, cut_from INTEGER, cut_to INTEGER, audio_end INTEGER, text TEXT, words BLOB, PRIMARY KEY(uid, mid, chunk));", "CREATE TRIGGER IF NOT EXISTS video_captions_with_message AFTER DELETE ON messages_v2 BEGIN DELETE FROM video_captions WHERE uid = old.uid AND mid = old.mid; END;", "PRAGMA user_version = 187");
             return 187;
         }

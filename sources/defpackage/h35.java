@@ -1,199 +1,25 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RadialGradient;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class h35 extends Drawable {
-    public static o35 H = new o35();
-    public float A;
-    public int B;
-    public Integer C;
-    public long D;
-    public Bitmap E;
-    public Paint F;
-    public int G;
-    public final View a;
-    public final ayb b;
-    public final Paint c;
-    public final Paint d;
-    public final RectF e;
-    private final Path f;
-    public final boolean g;
-    public TL_stars.starGiftAttributeBackdrop h;
-    public int i;
-    public RadialGradient j;
-    public final Matrix k;
-    public final g35 l;
-    public int[] m;
-    public LinearGradient n;
-    private final Path o;
-    public final Matrix p;
-    public boolean q;
-    public final Paint r;
-    public final gn s;
-    public float t;
-    public boolean u;
-    public int v;
-    public boolean w;
-    public boolean x;
-    public int y;
-    public int z;
+import android.view.ViewTreeObserver;
+public final class h35 extends km9 {
+    public final ViewTreeObserver R;
+    public final z25 S;
 
-    public h35(ayb aybVar, View view, boolean z) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.e = new RectF();
-        this.f = new Path();
-        this.k = new Matrix();
-        this.o = new Path();
-        this.p = new Matrix();
-        Paint paint3 = new Paint(1);
-        this.r = paint3;
-        this.s = new gn(new ll4(this, (byte) 21), 320L, f73.h);
-        this.t = bm.M(11.0f);
-        this.w = true;
-        this.x = false;
-        this.B = eyb.X5;
-        this.a = view;
-        this.b = aybVar;
-        g35 g35Var = new g35(this, view, bm.M(28.0f));
-        this.l = g35Var;
-        view.addOnAttachStateChangeListener(new id(this, (byte) 10));
-        if (view.isAttachedToWindow()) {
-            g35Var.a();
-        }
-        this.g = z;
-        int r0 = eyb.r0(aybVar);
-        this.y = r0;
-        paint.setColor(r0);
-        a(z);
-        Paint.Style style = Paint.Style.STROKE;
-        paint3.setStyle(style);
-        paint2.setStyle(style);
-    }
-
-    public final void a(boolean z) {
-        int i;
-        if (z) {
-            i = eyb.u0(eyb.U5, this.b);
-        } else {
-            i = 0;
-        }
-        if (this.u == z && (!z || this.v == i)) {
-            return;
-        }
-        this.u = z;
-        Paint paint = this.c;
-        if (z) {
-            this.v = i;
-            paint.setShadowLayer(bm.M(1.66f), 0.0f, bm.M(0.33f), i);
-            return;
-        }
-        paint.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
-    }
-
-    public final void b(android.graphics.Canvas r33, float r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h35.b(android.graphics.Canvas, float):void");
-    }
-
-    public final int c() {
-        int r0 = eyb.r0(this.b);
-        float f = this.A;
-        if (f > 0.0f) {
-            if (this.z == 0) {
-                return eyb.p1(1.0f - f, r0);
-            }
-            if (Color.alpha(r0) != 255) {
-                return hp2.f(this.A, r0, this.z);
-            }
-        }
-        return r0;
-    }
-
-    public final void d() {
-        this.a.invalidate();
-        if (getCallback() != null) {
-            getCallback().invalidateDrawable(this);
-        }
+    public h35(long j, String str, long j2, cyb cybVar, ViewTreeObserver viewTreeObserver, z25 z25Var) {
+        super(j, str, j2, cybVar);
+        this.R = viewTreeObserver;
+        this.S = z25Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        b(canvas, 0.0f);
-    }
-
-    public final void e(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
-        if (this.h != stargiftattributebackdrop) {
-            this.j = null;
-        }
-        this.h = stargiftattributebackdrop;
-        d();
-    }
-
-    public final void f(TL_stars.starGiftAttributePattern stargiftattributepattern) {
-        this.D = 0L;
-        g35 g35Var = this.l;
-        if (stargiftattributepattern == null) {
-            g35Var.g(null, false);
-            return;
-        }
-        g35Var.i(stargiftattributepattern.document, false);
-        TLRPC.Document document = stargiftattributepattern.document;
-        if (document != null) {
-            this.D = document.id;
-        }
-    }
-
-    public final void g(boolean z, boolean z2) {
-        if (this.q == z) {
-            return;
-        }
-        this.q = z;
-        if (!z2) {
-            this.s.a(z);
-        }
-        d();
+    public final void onPause() {
+        super.onPause();
+        this.R.removeOnPreDrawListener(this.S);
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final boolean getPadding(Rect rect) {
-        rect.set(bm.M(3.33f), bm.M(4.0f), bm.M(3.33f), bm.M(4.0f));
-        return true;
-    }
-
-    public final void h(int[] iArr) {
-        if (this.m == iArr) {
-            return;
-        }
-        this.m = iArr;
-        this.n = null;
-        d();
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void onResume() {
+        super.onResume();
+        this.R.addOnPreDrawListener(this.S);
     }
 }

@@ -1,23 +1,39 @@
 package defpackage;
-public final class f85 implements smc {
+public final class f85 implements Runnable {
     public final byte a;
-    public final smc b;
+    public final vmc b;
+    public final Exception c;
 
-    public f85(smc smcVar, byte b) {
+    public f85(vmc vmcVar, Exception exc, byte b) {
         this.a = b;
-        this.b = smcVar;
+        this.b = vmcVar;
+        this.c = exc;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final void run() {
         byte b = this.a;
-        smc smcVar = this.b;
+        String str = "NULL_ERROR";
+        Exception exc = this.c;
+        vmc vmcVar = this.b;
         switch (b) {
             case 0:
-                smcVar.a((z85) obj, (String) obj2);
+                if (exc.getMessage() != null) {
+                    str = exc.getMessage();
+                }
+                vmcVar.a(null, str);
+                return;
+            case 1:
+                if (exc.getMessage() != null) {
+                    str = exc.getMessage();
+                }
+                vmcVar.a(null, str);
+                return;
+            case 2:
+                vmcVar.a(null, exc.getMessage());
                 return;
             default:
-                smcVar.a((Long) obj, (Boolean) obj2);
+                vmcVar.a(null, exc.getMessage());
                 return;
         }
     }

@@ -1,8 +1,8 @@
 package defpackage;
-public abstract class cxd {
-    public static final int a = 0;
 
-    static {
-        cxd.class.getClassLoader();
+import android.os.StrictMode;
+public abstract class cxd {
+    public static StrictMode.VmPolicy.Builder a(StrictMode.VmPolicy.Builder builder) {
+        return builder.permitUnsafeIntentLaunch();
     }
 }

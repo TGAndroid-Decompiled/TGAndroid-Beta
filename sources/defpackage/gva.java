@@ -1,45 +1,22 @@
 package defpackage;
-public final class gva implements od6, o7 {
-    public final iva a;
+public final class gva {
+    public static final gva a;
+    public static final gva b;
+    public static final gva[] c;
 
-    public gva(iva ivaVar) {
-        this.a = ivaVar;
+    static {
+        ?? r0 = new Enum("GLASS", 0);
+        a = r0;
+        ?? r1 = new Enum("ACCENT", 1);
+        b = r1;
+        c = new gva[]{r0, r1};
     }
 
-    @Override
-    public final void C() {
-        iva ivaVar = this.a;
-        ivaVar.d();
-        ivaVar.a.invalidate();
+    public static gva valueOf(String str) {
+        return (gva) Enum.valueOf(gva.class, str);
     }
 
-    @Override
-    public final boolean j() {
-        return false;
-    }
-
-    @Override
-    public final void l(int i) {
-        d6 d6Var = this.a.a.k0;
-        if (d6Var != null) {
-            d6Var.b(i);
-        }
-    }
-
-    @Override
-    public final boolean p(float f) {
-        return false;
-    }
-
-    @Override
-    public final void e() {
-    }
-
-    @Override
-    public final void i(boolean z) {
-    }
-
-    @Override
-    public final void r() {
+    public static gva[] values() {
+        return (gva[]) c.clone();
     }
 }

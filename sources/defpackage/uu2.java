@@ -16,14 +16,14 @@ public final class uu2 extends lu2 {
         }
         r(z, Long.valueOf(j));
         final long j2 = this.d;
-        ?? vo6Var = new vo6(s(), new LongSupplier() {
+        ?? xo6Var = new xo6(s(), new LongSupplier() {
             @Override
             public final long getAsLong() {
                 return j2;
             }
         }, this.e, this.f, this.a);
-        q(yu2Var, vo6Var);
-        return vo6Var;
+        q(yu2Var, xo6Var);
+        return xo6Var;
     }
 
     public final void v() {

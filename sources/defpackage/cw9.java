@@ -1,104 +1,36 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-public final class cw9 extends acb {
-    public float d;
-    public final Paint f;
-    public boolean a = false;
-    public long b = 0;
-    public boolean c = false;
-    public int e = 1;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class cw9 extends c4 {
+    public static final Parcelable.Creator<cw9> CREATOR = new qkd((byte) 17);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public final int d;
+    public final int e;
 
-    public cw9(boolean z) {
-        if (z) {
-            this.f = new Paint(1);
-        }
+    public cw9(int i, int i2, int i3, boolean z, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
+        this.d = i2;
+        this.e = i3;
     }
 
     @Override
-    public final void b(int i) {
-        Paint paint = this.f;
-        if (paint != null) {
-            paint.setColor(i);
-        }
-    }
-
-    @Override
-    public final void c(boolean z) {
-        this.a = z;
-    }
-
-    @Override
-    public final void d() {
-        this.b = System.currentTimeMillis();
-        this.c = true;
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        float f;
-        Paint paint = this.f;
-        if (paint == null) {
-            paint = eyb.a2;
-        }
-        paint.setAlpha(((int) (this.d * 200.0f)) + 55);
-        float M = bm.M(6.0f);
-        if (this.a) {
-            f = 8.0f;
-        } else {
-            f = 9.0f;
-        }
-        canvas.drawCircle(M, bm.M(f), bm.M(4.0f), paint);
-        if (this.c) {
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.b;
-            this.b = currentTimeMillis;
-            if (j > 50) {
-                j = 50;
-            }
-            float f2 = this.d;
-            int i = this.e;
-            float f3 = (((float) (i * j)) / 400.0f) + f2;
-            this.d = f3;
-            if (i > 0 && f3 >= 1.0f) {
-                this.e = -1;
-                this.d = 1.0f;
-            } else if (i < 0 && f3 <= 0.0f) {
-                this.e = 1;
-                this.d = 0.0f;
-            }
-            a();
-        }
-    }
-
-    @Override
-    public final void e() {
-        this.c = false;
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(10.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(12.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        q9f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        q9f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        q9f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        q9f.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        q9f.s(parcel, r);
     }
 }

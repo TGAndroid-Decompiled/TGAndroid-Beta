@@ -1,38 +1,43 @@
 package defpackage;
 
+import android.content.Context;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class bi7 implements zmc {
-    public final byte a;
-    public final mj7 b;
+public final class bi7 implements Runnable {
+    public final byte a = 0;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final boolean f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
 
-    public bi7(mj7 mj7Var, byte b) {
-        this.a = b;
-        this.b = mj7Var;
+    public bi7(oj7 oj7Var, long j, int i, int i2, long j2, TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory, boolean z, oo1 oo1Var) {
+        this.h = oj7Var;
+        this.c = j;
+        this.b = i;
+        this.e = i2;
+        this.d = j2;
+        this.n = tL_messages_affectedHistory;
+        this.f = z;
+        this.r = oo1Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        mj7 mj7Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.messages_AvailableEffects messages_availableeffects = (TLRPC.messages_AvailableEffects) obj;
-                if (mj7Var.b5 != messages_availableeffects) {
-                    mj7Var.b5 = messages_availableeffects;
-                    if (messages_availableeffects != null) {
-                        qm.g(mj7Var.currentAccount).f(mj7Var.b5.documents);
-                    }
-                    mj7Var.getNotificationCenter().k(221, new Object[0]);
-                }
-                mj7Var.a5 = false;
-                return;
-            case 1:
-                bm.f3(new bf7(mj7Var, (TLRPC.TL_help_appConfig) obj, (byte) 4));
-                return;
-            default:
-                bm.f3(new df7(mj7Var, (TL_account.TL_webBrowserSettings) obj, (byte) 0));
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bi7.run():void");
+    }
+
+    public bi7(TLObject tLObject, int i, long j, long j2, int i2, boolean z, Context context, String str) {
+        this.h = tLObject;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.e = i2;
+        this.f = z;
+        this.n = context;
+        this.r = str;
     }
 }

@@ -1,20 +1,18 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Bundle;
-public final class xqa extends pw1 {
-    public final rsa f;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class xqa extends wna {
+    public final e Q2;
 
-    public xqa(rsa rsaVar, Context context, gr5 gr5Var, Bundle bundle) {
-        super(context, gr5Var, bundle);
-        this.f = rsaVar;
+    public xqa(Context context, String str, String str2, cyb cybVar, e eVar) {
+        super(context, null, str, false, str2, false, cybVar);
+        this.Q2 = eVar;
     }
 
     @Override
-    public final void b(boolean z) {
-        t7 t7Var = this.f.q0;
-        if (t7Var != null) {
-            t7Var.setShowSearchProgress(z);
-        }
+    public final void G0(wo6 wo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        bm.g3(new ly8(this.Q2, wo6Var, i, (byte) 12), 100L);
     }
 }

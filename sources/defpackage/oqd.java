@@ -1,6 +1,4 @@
 package defpackage;
-public final class oqd {
-    public int a;
-    public long b;
-    public Object c;
+public abstract class oqd {
+    public static final Object a = new Object();
 }

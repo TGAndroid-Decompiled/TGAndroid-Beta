@@ -5,7 +5,7 @@ import android.graphics.Canvas;
 import android.view.View;
 import android.widget.LinearLayout;
 import org.telegram.tgnet.TLRPC;
-public final class c00 extends LinearLayout implements ov7 {
+public final class c00 extends LinearLayout implements qv7 {
     public final mf0 a;
     public final jo b;
     public final jo c;
@@ -13,20 +13,20 @@ public final class c00 extends LinearLayout implements ov7 {
     public final ip2[] e;
     public boolean f;
 
-    public c00(Context context, ayb aybVar) {
+    public c00(Context context, cyb cybVar) {
         super(context);
         this.e = new ip2[1];
         setOrientation(0);
         jo joVar = new jo(context, false, false, false);
         this.c = joVar;
-        int i = eyb.A6;
-        gzb.U(joVar, i, aybVar);
+        int i = gyb.A6;
+        izb.U(joVar, i, cybVar);
         joVar.setTextSize(bm.M(15.0f));
         joVar.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
         joVar.setEllipsizeByGradient(true);
         jo joVar2 = new jo(context, false, false, false);
         this.d = joVar2;
-        gzb.U(joVar2, eyb.s6, aybVar);
+        izb.U(joVar2, gyb.s6, cybVar);
         joVar2.setTextSize(bm.M(15.0f));
         mf0 mf0Var = new mf0(context);
         this.a = mf0Var;
@@ -34,13 +34,13 @@ public final class c00 extends LinearLayout implements ov7 {
         this.b = joVar3;
         joVar3.setTextSize(bm.M(15.0f));
         joVar3.setPadding(bm.M(20.0f), 0, 0, 0);
-        gzb.U(joVar3, i, aybVar);
+        izb.U(joVar3, i, cybVar);
         joVar3.setTypeface(bm.o());
         joVar3.setGravity(17);
-        addView(joVar3, j3f.p(66, -2, 0.0f, 16));
-        addView(mf0Var, j3f.p(32, 32, 0.0f, 16));
-        addView(joVar, j3f.p(0, -2, 1.0f, 16));
-        addView(joVar2, j3f.q(-2, -2, 0.0f, 16, 0, 0, 20, 0));
+        addView(joVar3, l3f.p(66, -2, 0.0f, 16));
+        addView(mf0Var, l3f.p(32, 32, 0.0f, 16));
+        addView(joVar, l3f.p(0, -2, 1.0f, 16));
+        addView(joVar2, l3f.q(-2, -2, 0.0f, 16, 0, 0, 20, 0));
     }
 
     public final void a(int i, boolean z, boolean z2) {
@@ -70,12 +70,12 @@ public final class c00 extends LinearLayout implements ov7 {
     }
 
     public final void b(TLRPC.User user) {
-        ad0 ad0Var = new ad0((ayb) null);
+        ad0 ad0Var = new ad0((cyb) null);
         ad0Var.q(user);
         mf0 mf0Var = this.a;
         mf0Var.g(user, ad0Var);
         mf0Var.setRoundRadius(bm.M(16.0f));
-        this.c.setText(tlc.r(user));
+        this.c.setText(wlc.r(user));
     }
 
     @Override
@@ -87,20 +87,20 @@ public final class c00 extends LinearLayout implements ov7 {
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
         if (this.f) {
-            canvas.drawLine(bm.M(112.0f), getMeasuredHeight() - 1, getMeasuredWidth() - bm.M(16.0f), getMeasuredHeight(), eyb.h0);
+            canvas.drawLine(bm.M(112.0f), getMeasuredHeight() - 1, getMeasuredWidth() - bm.M(16.0f), getMeasuredHeight(), gyb.h0);
         }
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        sv7.e().b(this, sv7.n4);
+        uv7.e().b(this, uv7.n4);
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        sv7.e().n(this, sv7.n4);
+        uv7.e().n(this, uv7.n4);
     }
 
     @Override

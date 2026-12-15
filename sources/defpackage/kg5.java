@@ -1,27 +1,50 @@
 package defpackage;
 
+import java.util.ArrayList;
+import java.util.List;
 import org.telegram.messenger.voip.GroupCallMessage;
 import org.telegram.messenger.voip.GroupCallMessagesController;
-public final class kg5 implements Runnable {
-    public final byte a;
-    public final GroupCallMessage b;
+import org.telegram.tgnet.TLRPC;
+public abstract class kg5 extends lg9 implements GroupCallMessagesController.CallMessageListener {
+    public List c;
+    public boolean d;
+    public int e;
+    public TLRPC.InputGroupCall f;
 
-    public kg5(GroupCallMessage groupCallMessage, byte b) {
-        this.a = b;
-        this.b = groupCallMessage;
+    @Override
+    public final int b() {
+        List list = this.c;
+        if (list != null) {
+            return list.size();
+        }
+        return 0;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        GroupCallMessage groupCallMessage = this.b;
-        switch (b) {
-            case 0:
-                groupCallMessage.notifyStateUpdate();
-                return;
-            default:
-                GroupCallMessagesController.c(groupCallMessage);
-                return;
+    public final void onNewGroupCallMessage(long j, GroupCallMessage groupCallMessage) {
+        if (this.c == null) {
+            this.c = new ArrayList();
+        }
+        this.c.add(0, groupCallMessage);
+        i(0);
+    }
+
+    @Override
+    public final void onPopGroupCallMessage() {
+        List list = this.c;
+        if (list != null && !list.isEmpty()) {
+            int size = this.c.size() - 1;
+            this.c.remove(size);
+            s(size);
+        }
+    }
+
+    @Override
+    public final void t(hh9 hh9Var, int i) {
+        ig5 ig5Var = (ig5) hh9Var;
+        List list = this.c;
+        if (list != null && list.size() > i) {
+            ((jg5) ig5Var.a).set((GroupCallMessage) this.c.get(i));
         }
     }
 }

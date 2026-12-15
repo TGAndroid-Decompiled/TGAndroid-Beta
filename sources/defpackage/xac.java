@@ -1,66 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.ArrayDeque;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import java.lang.ref.WeakReference;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 public final class xac {
-    public final Context a;
-    public final km7 b;
-    public final cn9 c;
-    public final ScheduledThreadPoolExecutor e;
-    public final vac g;
-    public final pt d = new mva(0);
-    public boolean f = false;
+    public static WeakReference d;
+    public final SharedPreferences a;
+    public en9 b;
+    public final ScheduledThreadPoolExecutor c;
 
-    public xac(km7 km7Var, vac vacVar, cn9 cn9Var, Context context, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
-        this.b = km7Var;
-        this.g = vacVar;
-        this.c = cn9Var;
-        this.a = context;
-        this.e = scheduledThreadPoolExecutor;
+    public xac(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
+        this.c = scheduledThreadPoolExecutor;
+        this.a = sharedPreferences;
     }
 
-    public static boolean a() {
-        if (!Log.isLoggable("FirebaseMessaging", 3)) {
-            if (Build.VERSION.SDK_INT != 23 || !Log.isLoggable("FirebaseMessaging", 3)) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public final void b(j8c j8cVar) {
-        synchronized (this.d) {
-            String str = j8cVar.c;
-            if (!this.d.containsKey(str)) {
-                return;
-            }
-            ArrayDeque arrayDeque = (ArrayDeque) this.d.get(str);
-            TaskCompletionSource taskCompletionSource = (TaskCompletionSource) arrayDeque.poll();
-            if (taskCompletionSource != null) {
-                taskCompletionSource.setResult(null);
-            }
-            if (arrayDeque.isEmpty()) {
-                this.d.remove(str);
+    public final synchronized l8c a() {
+        l8c l8cVar;
+        String w = this.b.w();
+        Pattern pattern = l8c.d;
+        l8cVar = null;
+        if (!TextUtils.isEmpty(w)) {
+            String[] split = w.split("!", -1);
+            if (split.length == 2) {
+                l8cVar = new l8c(split[0], split[1]);
             }
         }
+        return l8cVar;
     }
 
-    public final synchronized void c(boolean z) {
-        this.f = z;
+    public final synchronized void b() {
+        this.b = en9.l(this.a, this.c);
     }
 
-    public final boolean d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xac.d():boolean");
-    }
-
-    public final void e(long j) {
-        this.e.schedule(new zac(this, this.a, this.b, Math.min(Math.max(30L, j << 1), 28800L)), j, TimeUnit.SECONDS);
-        c(true);
+    public final synchronized void c(l8c l8cVar) {
+        this.b.A(l8cVar.c);
     }
 }

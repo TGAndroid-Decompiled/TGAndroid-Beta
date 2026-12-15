@@ -1,32 +1,20 @@
 package defpackage;
 
 import android.content.Context;
-public final class zqa extends osa {
-    public final rsa H;
+import android.os.Bundle;
+public final class zqa extends pw1 {
+    public final tsa f;
 
-    public zqa(rsa rsaVar, Context context) {
-        super(rsaVar, context, 0, false);
-        this.H = rsaVar;
+    public zqa(tsa tsaVar, Context context, ir5 ir5Var, Bundle bundle) {
+        super(context, ir5Var, bundle);
+        this.f = tsaVar;
     }
 
     @Override
-    public final void f() {
-        boolean z;
-        super.f();
-        rsa rsaVar = this.H;
-        lra R = rsaVar.R(8);
-        if (R != null && R.n.getVisibility() == 0) {
-            rsaVar.g0.f();
-        }
-        if (R != null) {
-            gqa gqaVar = R.w;
-            vfb vfbVar = this.s;
-            if (vfbVar != null && (vfbVar.k() || (rsaVar.f0() && this.s.g() > 0))) {
-                z = true;
-            } else {
-                z = false;
-            }
-            gqaVar.e(z, true);
+    public final void b(boolean z) {
+        t7 t7Var = this.f.q0;
+        if (t7Var != null) {
+            t7Var.setShowSearchProgress(z);
         }
     }
 }

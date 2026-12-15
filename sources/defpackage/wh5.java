@@ -1,46 +1,40 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class wh5 extends AnimatorListenerAdapter {
+import android.animation.ValueAnimator;
+public final class wh5 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final xh5 b;
+    public final zh5 b;
 
-    public wh5(xh5 xh5Var, byte b) {
+    public wh5(zh5 zh5Var, byte b) {
         this.a = b;
-        this.b = xh5Var;
+        this.b = zh5Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float f;
         byte b = this.a;
-        xh5 xh5Var = this.b;
+        zh5 zh5Var = this.b;
         switch (b) {
             case 0:
-                xh5Var.O0 = null;
-                xh5Var.E.F = false;
-                wg5 wg5Var = xh5Var.F;
-                if (wg5Var != null) {
-                    if (wg5Var.getParent() != null) {
-                        xh5Var.removeView(xh5Var.F);
-                        xh5Var.F.e();
-                    }
-                    xh5Var.F = null;
-                    return;
-                }
-                return;
-            case 1:
-                super.onAnimationEnd(animator);
-                xh5Var.K0 = null;
-                xh5Var.J0 = 0.0f;
-                xh5Var.invalidate();
+                zh5Var.J0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zh5Var.invalidate();
                 return;
             default:
-                xh5Var.C0 = null;
-                xh5Var.z0 = 1.0f;
-                xh5Var.s0 = 0.0f;
-                xh5Var.t0 = 0.0f;
-                xh5Var.invalidate();
+                zh5Var.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zh5Var.c = floatValue;
+                xf5 xf5Var = zh5Var.k0;
+                xf5Var.q3.setAlpha(1.0f - floatValue);
+                re5 re5Var = xf5Var.D1;
+                if (re5Var.getTag() != null) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                re5Var.setAlpha((1.0f - xf5Var.P3.c) * f);
+                xf5Var.t1(xf5Var.o2);
+                zh5Var.j();
                 return;
         }
     }

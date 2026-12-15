@@ -1,11 +1,17 @@
 package defpackage;
-public abstract class w4e implements qy0 {
-    @Override
-    public boolean b() {
-        return true;
+public final class w4e implements iz7 {
+    public static final w4e a = new Object();
+
+    static {
+        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)));
     }
 
     @Override
-    public void a() {
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

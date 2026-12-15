@@ -24,8 +24,8 @@ public final class od3 implements ju3 {
     public final boolean f;
     public final HashMap g;
     public final vz2 h;
-    public final aif i;
-    public final dp8 j;
+    public final cif i;
+    public final fp8 j;
     public final wl4 k;
     public final UUID l;
     public final Looper m;
@@ -35,7 +35,7 @@ public final class od3 implements ju3 {
     public int q;
     public HandlerThread r;
     public md3 s;
-    public nv4 t;
+    public pv4 t;
     public iu3 u;
     public byte[] v;
     public byte[] w;
@@ -43,7 +43,7 @@ public final class od3 implements ju3 {
     public yl4 y;
     public b94 z;
 
-    public od3(UUID uuid, c94 c94Var, vj2 vj2Var, pv2 pv2Var, List list, boolean z, boolean z2, byte[] bArr, HashMap hashMap, wl4 wl4Var, Looper looper, aif aifVar, dp8 dp8Var) {
+    public od3(UUID uuid, c94 c94Var, vj2 vj2Var, pv2 pv2Var, List list, boolean z, boolean z2, byte[] bArr, HashMap hashMap, wl4 wl4Var, Looper looper, cif cifVar, fp8 fp8Var) {
         this.l = uuid;
         this.c = vj2Var;
         this.d = pv2Var;
@@ -60,8 +60,8 @@ public final class od3 implements ju3 {
         this.g = hashMap;
         this.k = wl4Var;
         this.h = new vz2();
-        this.i = aifVar;
-        this.j = dp8Var;
+        this.i = cifVar;
+        this.j = fp8Var;
         this.p = (byte) 2;
         this.m = looper;
         this.n = new d1(this, looper, (byte) 2);
@@ -85,7 +85,7 @@ public final class od3 implements ju3 {
         p();
         int i = this.q;
         if (i <= 0) {
-            lqd.c("DefaultDrmSession", "release() called on a session that's already fully released.");
+            nqd.c("DefaultDrmSession", "release() called on a session that's already fully released.");
             return;
         }
         int i2 = i - 1;
@@ -93,7 +93,7 @@ public final class od3 implements ju3 {
         if (i2 == 0) {
             this.p = (byte) 0;
             d1 d1Var = this.n;
-            String str = pmc.a;
+            String str = smc.a;
             d1Var.removeCallbacksAndMessages(null);
             this.s.b();
             this.s = null;
@@ -145,10 +145,10 @@ public final class od3 implements ju3 {
                     b94 e = od3Var.b.e();
                     od3Var.z = e;
                     md3 md3Var = od3Var.s;
-                    String str2 = pmc.a;
+                    String str2 = smc.a;
                     e.getClass();
                     md3Var.getClass();
-                    md3Var.obtainMessage(1, new nd3(ch6.h.getAndIncrement(), true, SystemClock.elapsedRealtime(), e)).sendToTarget();
+                    md3Var.obtainMessage(1, new nd3(eh6.h.getAndIncrement(), true, SystemClock.elapsedRealtime(), e)).sendToTarget();
                 }
             }
             if (sd3Var.w != -9223372036854775807L) {
@@ -167,7 +167,7 @@ public final class od3 implements ju3 {
         p();
         boolean z = false;
         if (this.q < 0) {
-            lqd.c("DefaultDrmSession", "Session reference count less than zero: " + this.q);
+            nqd.c("DefaultDrmSession", "Session reference count less than zero: " + this.q);
             this.q = 0;
         }
         if (mu3Var != null) {
@@ -197,7 +197,7 @@ public final class od3 implements ju3 {
             if (this.p == 2) {
                 z = true;
             }
-            m7f.p(z);
+            o7f.p(z);
             HandlerThread handlerThread = new HandlerThread("ExoPlayer:DrmRequestHandler");
             this.r = handlerThread;
             handlerThread.start();
@@ -241,7 +241,7 @@ public final class od3 implements ju3 {
     }
 
     @Override
-    public final nv4 h() {
+    public final pv4 h() {
         p();
         return this.t;
     }
@@ -273,23 +273,23 @@ public final class od3 implements ju3 {
         int i2;
         Set<mu3> set;
         if (th instanceof MediaDrm.MediaDrmStateException) {
-            i2 = pmc.A(pmc.B(((MediaDrm.MediaDrmStateException) th).getDiagnosticInfo()));
+            i2 = smc.A(smc.B(((MediaDrm.MediaDrmStateException) th).getDiagnosticInfo()));
         } else {
             if (!(th instanceof MediaDrmResetException)) {
-                if (!(th instanceof NotProvisionedException) && !wue.b(th)) {
+                if (!(th instanceof NotProvisionedException) && !yue.b(th)) {
                     if (th instanceof DeniedByServerException) {
                         i2 = 6007;
-                    } else if (th instanceof okc) {
+                    } else if (th instanceof qkc) {
                         i2 = 6001;
                     } else if (th instanceof qd3) {
                         i2 = 6003;
-                    } else if (th instanceof h46) {
+                    } else if (th instanceof j46) {
                         i2 = 6008;
                     } else if (i != 1) {
                         if (i == 2) {
                             i2 = 6004;
                         } else if (i != 3) {
-                            jd8.h();
+                            ld8.h();
                             return;
                         }
                     }
@@ -299,7 +299,7 @@ public final class od3 implements ju3 {
             i2 = 6006;
         }
         this.u = new iu3(i2, th);
-        lqd.d("DefaultDrmSession", "DRM session error", th);
+        nqd.d("DefaultDrmSession", "DRM session error", th);
         if (th instanceof Exception) {
             vz2 vz2Var = this.h;
             synchronized (vz2Var.a) {
@@ -309,7 +309,7 @@ public final class od3 implements ju3 {
                 mu3Var.d((Exception) th);
             }
         } else if (th instanceof Error) {
-            if (!wue.c(th) && !wue.b(th)) {
+            if (!yue.c(th) && !yue.b(th)) {
                 throw ((Error) th);
             }
         } else {
@@ -323,7 +323,7 @@ public final class od3 implements ju3 {
 
     public final void m(Throwable th, boolean z) {
         int i;
-        if (!(th instanceof NotProvisionedException) && !wue.b(th)) {
+        if (!(th instanceof NotProvisionedException) && !yue.b(th)) {
             if (z) {
                 i = 1;
             } else {
@@ -345,16 +345,16 @@ public final class od3 implements ju3 {
                 this.y = new yl4((byte) 11);
                 List list = this.a;
                 if (list != null) {
-                    zu5.q(list);
+                    bv5.q(list);
                 }
             }
             a94 u = this.b.u(bArr, this.a, i, this.g);
             this.x = u;
             md3 md3Var = this.s;
-            String str = pmc.a;
+            String str = smc.a;
             u.getClass();
             md3Var.getClass();
-            md3Var.obtainMessage(2, new nd3(ch6.h.getAndIncrement(), z, SystemClock.elapsedRealtime(), u)).sendToTarget();
+            md3Var.obtainMessage(2, new nd3(eh6.h.getAndIncrement(), z, SystemClock.elapsedRealtime(), u)).sendToTarget();
         } catch (Exception | NoSuchMethodError e) {
             m(e, true);
         }
@@ -364,7 +364,7 @@ public final class od3 implements ju3 {
         Thread currentThread = Thread.currentThread();
         Looper looper = this.m;
         if (currentThread != looper.getThread()) {
-            lqd.g("DefaultDrmSession", "DefaultDrmSession accessed on the wrong thread.\nCurrent thread: " + Thread.currentThread().getName() + "\nExpected thread: " + looper.getThread().getName(), new IllegalStateException());
+            nqd.g("DefaultDrmSession", "DefaultDrmSession accessed on the wrong thread.\nCurrent thread: " + Thread.currentThread().getName() + "\nExpected thread: " + looper.getThread().getName(), new IllegalStateException());
         }
     }
 }

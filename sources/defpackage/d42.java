@@ -31,7 +31,7 @@ public final class d42 extends th4 {
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, ch9 ch9Var, int i) {
+    public final void u0(RecyclerView recyclerView, eh9 eh9Var, int i) {
         switch (this.U) {
             case 0:
                 c42 c42Var = new c42(this, recyclerView.getContext());
@@ -62,20 +62,20 @@ public final class d42 extends th4 {
     }
 
     @Override
-    public final void y0(ch9 ch9Var, int[] iArr) {
+    public final void y0(eh9 eh9Var, int[] iArr) {
         switch (this.U) {
             case 2:
-                super.y0(ch9Var, iArr);
+                super.y0(eh9Var, iArr);
                 iArr[1] = Math.max(iArr[1], ((i62) this.V).g0.getHeight());
                 return;
             default:
-                super.y0(ch9Var, iArr);
+                super.y0(eh9Var, iArr);
                 return;
         }
     }
 
-    public d42(p22 p22Var, int i, eg9 eg9Var, byte b) {
-        super(i, 0, eg9Var);
+    public d42(p22 p22Var, int i, gg9 gg9Var, byte b) {
+        super(i, 0, gg9Var);
         this.U = b;
         this.V = p22Var;
     }

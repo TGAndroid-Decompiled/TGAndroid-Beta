@@ -13,7 +13,7 @@ public final class yd3 implements db4 {
     public final byte[] a = new byte[4096];
 
     static {
-        mz6.a("media3.extractor");
+        oz6.a("media3.extractor");
     }
 
     public yd3(u93 u93Var, long j, long j2) {
@@ -51,7 +51,7 @@ public final class yd3 implements db4 {
         int i2 = this.f + i;
         byte[] bArr = this.e;
         if (i2 > bArr.length) {
-            this.e = Arrays.copyOf(this.e, pmc.i(bArr.length << 1, 65536 + i2, i2 + 524288));
+            this.e = Arrays.copyOf(this.e, smc.i(bArr.length << 1, 65536 + i2, i2 + 524288));
         }
     }
 

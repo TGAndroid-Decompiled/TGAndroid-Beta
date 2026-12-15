@@ -1,90 +1,137 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import org.telegram.tgnet.tl.TL_iv;
 public final class go9 {
-    public static ArrayList d;
-    public final int a;
-    public final String b;
-    public final List c;
+    public final bp9 a;
+    public final cyb b;
+    public final fo9 c;
+    public boolean d;
 
-    public go9(int i, String str, String... strArr) {
-        this.a = i;
-        this.b = str;
-        this.c = Arrays.asList(strArr);
+    public go9(Context context, cyb cybVar, fo9 fo9Var) {
+        this.b = cybVar;
+        this.c = fo9Var;
+        bp9 bp9Var = new bp9(context, cybVar);
+        this.a = bp9Var;
+        bp9Var.setPadding(bm.M(2.0f), bm.M(4.0f), bm.M(2.0f), bm.M(2.0f));
+        bp9Var.setAllowNewlines(false);
+        bp9Var.setInputType(147457);
+        bp9Var.setGravity(8388659);
+        bp9Var.setTextSize(1, Math.max(8, joa.S0 - 2));
+        bp9Var.setHint(ki6.M0(2131754447, null));
+        bp9Var.setListener(new rq4(this, fo9Var, false, (byte) 22));
+        bp9Var.setDelegate(new se8(this, fo9Var, (byte) 23));
+        a();
     }
 
-    public static ArrayList a(String str) {
-        String trim;
-        if (str == null) {
-            trim = "";
-        } else {
-            trim = str.trim();
-        }
-        if (trim.startsWith("/")) {
-            trim = trim.substring(1);
-        }
-        String lowerCase = trim.toLowerCase();
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = d;
-        if (arrayList2 == null) {
-            ArrayList arrayList3 = new ArrayList();
-            d = arrayList3;
-            arrayList3.add(new go9(2131231565, ii6.M0(2131754015, null), "#", "/h1", "/header", "/title", "/heading"));
-            d.add(new go9(2131231566, ii6.M0(2131754014, null), "##", "/h2"));
-            d.add(new go9(2131231567, ii6.M0(2131754013, null), "###", "/h3"));
-            d.add(new go9(2131231568, ii6.M0(2131754012, null), "####", "/h4"));
-            d.add(new go9(2131231569, ii6.M0(2131754011, null), "#####", "/h5"));
-            d.add(new go9(2131231570, ii6.M0(2131754010, null), "######", "/h6"));
-            d.add(new go9(2131231587, ii6.M0(2131753981, null), "|", "/quote"));
-            d.add(new go9(2131231586, ii6.M0(2131753982, null), "/pullquote"));
-            d.add(new go9(2131231558, ii6.M0(2131754040, null), "```", "/code", "/pre", "/preformatted"));
-            d.add(new go9(2131231561, ii6.M0(2131754017, null), "/footer"));
-            d.add(new go9(2131231571, ii6.M0(2131754036, null), "-", "/list"));
-            d.add(new go9(2131231583, ii6.M0(2131754033, null), "1."));
-            d.add(new go9(2131231604, ii6.M0(2131753989, null), "[]", "/todo", "/checklist"));
-            d.add(new go9(2131231559, ii6.M0(2131754031, null), ">", "/toggle", "/details"));
-            d.add(new go9(2131231555, ii6.M0(2131745650, null), "/button"));
-            d.add(new go9(2131231591, ii6.M0(2131754032, null), "/table"));
-            d.add(new go9(2131231576, ii6.M0(2131754034, null), "/math", "/latex", "/expression"));
-            d.add(new go9(2131231560, ii6.M0(2131754038, null), "---"));
-            d.add(new go9(2131231577, ii6.M0(2131754037, null), "/image", "/pic", "/picture", "/photo", "/img", "/media"));
-            d.add(new go9(2131231577, ii6.M0(2131754030, null), "/video", "/vid", "/media"));
-            d.add(new go9(2131231553, ii6.M0(2131754039, null), "/audio", "/music", "/media"));
-            d.add(new go9(2131231575, ii6.M0(2131754035, null), "/map", "/location", "/venue"));
-            arrayList2 = d;
-        }
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            go9 go9Var = (go9) obj;
-            if (!lowerCase.isEmpty()) {
-                String[] split = go9Var.b.toLowerCase().split(" ");
-                int length = split.length;
-                int i2 = 0;
-                while (true) {
-                    if (i2 < length) {
-                        if (split[i2].startsWith(lowerCase)) {
-                            break;
-                        }
-                        i2++;
-                    } else {
-                        for (String str2 : go9Var.c) {
-                            String lowerCase2 = str2.toLowerCase();
-                            if (lowerCase2.startsWith("/")) {
-                                lowerCase2 = lowerCase2.substring(1);
-                            }
-                            if (lowerCase2.startsWith(lowerCase)) {
-                            }
-                        }
-                    }
-                }
+    public static void d(TL_iv.PageBlock pageBlock) {
+        if (pageBlock != null) {
+            TL_iv.PageCaption pageCaption = pageBlock.caption;
+            if (pageCaption == null) {
+                pageCaption = new TL_iv.PageCaption();
+                pageBlock.caption = pageCaption;
             }
-            arrayList.add(go9Var);
+            if (pageCaption.text == null) {
+                pageCaption.text = new TL_iv.textEmpty();
+            }
+            TL_iv.PageCaption pageCaption2 = pageBlock.caption;
+            if (pageCaption2.credit == null) {
+                pageCaption2.credit = new TL_iv.textEmpty();
+            }
         }
-        return arrayList;
+    }
+
+    public final void a() {
+        bp9 bp9Var = this.a;
+        bp9Var.updateColors();
+        int i = gyb.A6;
+        cyb cybVar = this.b;
+        gyb.u0(i, cybVar);
+        izb.Y(bp9Var, izb.K(0.5f, i), cybVar);
+        ezb K = izb.K(0.35f, i);
+        izb.n(bp9Var, 1, K.a, -1, 2, K.d, cybVar);
+    }
+
+    public final void b() {
+        TL_iv.PageBlock pageBlock;
+        wl0 V0 = this.c.V0();
+        if (V0 != null && (pageBlock = V0.b) != null) {
+            d(pageBlock);
+            TL_iv.RichText richText = V0.b.caption.text;
+            String l = lv9.l(richText);
+            bp9 bp9Var = this.a;
+            if (!String.valueOf(bp9Var.getText()).equals(l)) {
+                bp9Var.setTextSilently(lv9.r(richText, null, true));
+                bp9Var.f();
+            }
+        }
+    }
+
+    public final void c(Canvas canvas) {
+        fo9 fo9Var = this.c;
+        jwb E0 = fo9Var.E0();
+        if (E0 != null) {
+            bp9 bp9Var = this.a;
+            if (bp9Var.getLayout() != null) {
+                canvas.save();
+                canvas.translate(bp9Var.getPaddingLeft() + bp9Var.getLeft(), bp9Var.getPaddingTop() + bp9Var.getTop());
+                E0.Y(canvas, fo9Var.P0(), 0);
+                canvas.restore();
+            }
+        }
+    }
+
+    public final void e(ArrayList arrayList) {
+        bp9 bp9Var = this.a;
+        Layout layout = bp9Var.getLayout();
+        if (layout == null) {
+            return;
+        }
+        arrayList.add(new eo9(this, layout, bp9Var.getPaddingLeft() + bp9Var.getLeft(), bp9Var.getPaddingTop() + bp9Var.getTop()));
+    }
+
+    public final boolean f(int i, int i2) {
+        int lineForVertical;
+        bp9 bp9Var = this.a;
+        Layout layout = bp9Var.getLayout();
+        if (layout == null) {
+            return false;
+        }
+        int paddingLeft = i - (bp9Var.getPaddingLeft() + bp9Var.getLeft());
+        int paddingTop = i2 - (bp9Var.getPaddingTop() + bp9Var.getTop());
+        if (paddingTop >= 0 && paddingTop < layout.getHeight() && (lineForVertical = layout.getLineForVertical(paddingTop)) >= 0 && lineForVertical < layout.getLineCount()) {
+            float f = paddingLeft;
+            if (f >= layout.getLineLeft(lineForVertical) && f <= layout.getLineRight(lineForVertical)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final void g(int i, int i2, int i3, int i4) {
+        int M = bm.M(16.0f) + i;
+        int max = Math.max(M, (i3 - i2) - bm.M(16.0f));
+        bp9 bp9Var = this.a;
+        bp9Var.layout(M, i4, max, bp9Var.getMeasuredHeight() + i4);
+    }
+
+    public final int h(int i, int i2, int i3) {
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, ((i3 - i) - i2) - (bm.M(16.0f) << 1)), 1073741824);
+        bp9 bp9Var = this.a;
+        bp9Var.measure(makeMeasureSpec, 0);
+        return bp9Var.getMeasuredHeight();
+    }
+
+    public final void i() {
+        TL_iv.PageBlock pageBlock;
+        wl0 V0 = this.c.V0();
+        if (V0 != null && (pageBlock = V0.b) != null) {
+            d(pageBlock);
+            V0.b.caption.text = lv9.f(this.a.getText());
+        }
     }
 }

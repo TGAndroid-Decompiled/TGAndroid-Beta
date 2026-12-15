@@ -1,38 +1,55 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 public final class r6a implements Runnable {
     public final byte a;
-    public final t6a b;
-    public final ArrayList c;
+    public final v6a b;
+    public final Activity c;
+    public final de d;
 
-    public r6a(t6a t6aVar, ArrayList arrayList, byte b) {
+    public r6a(v6a v6aVar, Activity activity, de deVar, byte b) {
         this.a = b;
-        this.b = t6aVar;
-        this.c = arrayList;
+        this.b = v6aVar;
+        this.c = activity;
+        this.d = deVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ArrayList arrayList = this.c;
-        t6a t6aVar = this.b;
+        de deVar = this.d;
+        Activity activity = this.c;
+        v6a v6aVar = this.b;
         switch (b) {
             case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    bb7 bb7Var = new bb7(t6aVar.currentAccount, (TLRPC.Message) arrayList.get(i), false, true);
-                    bb7Var.C0 = true;
-                    t6aVar.getSendMessagesHelper().j0(0L, bb7Var, true);
+                v6aVar.n = false;
+                if (!activity.isFinishing()) {
+                    try {
+                        deVar.dismiss();
+                        return;
+                    } catch (Exception e) {
+                        cg4.g(e, true);
+                        return;
+                    }
                 }
                 return;
             default:
-                t6aVar.getClass();
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    bb7 bb7Var2 = (bb7) t6aVar.getMessagesController().V.f(((Long) arrayList.get(i2)).longValue());
-                    if (bb7Var2 != null) {
-                        bb7Var2.Z = true;
+                if (!activity.isFinishing()) {
+                    v6aVar.n = false;
+                    try {
+                        deVar.dismiss();
+                    } catch (Exception e2) {
+                        cg4.g(e2, true);
                     }
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
+                    String M0 = ki6.M0(2131689472, null);
+                    de deVar2 = alertDialog$Builder.a;
+                    deVar2.S = M0;
+                    deVar2.U = ki6.M0(2131751709, null);
+                    alertDialog$Builder.j(ki6.M0(2131747473, null), null);
+                    alertDialog$Builder.o().setCanceledOnTouchOutside(true);
+                    return;
                 }
                 return;
         }

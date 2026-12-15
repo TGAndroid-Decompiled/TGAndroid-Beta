@@ -1,14 +1,16 @@
 package defpackage;
 
-import android.text.TextPaint;
-public final class btc {
-    public int a;
-    public CharSequence b;
-    public int c;
+import android.content.Context;
+public final class btc extends rb6 {
+    public final wh2 r;
 
-    public final int a(TextPaint textPaint) {
-        int ceil = (int) Math.ceil(vm5.h(this.b, textPaint));
-        this.c = ceil;
-        return Math.max(0, ceil);
+    public btc(wh2 wh2Var, Context context) {
+        super(context);
+        this.r = wh2Var;
+    }
+
+    @Override
+    public final void g(android.view.View r6, defpackage.ch9 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.btc.g(android.view.View, ch9):void");
     }
 }

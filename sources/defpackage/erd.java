@@ -1,5 +1,10 @@
 package defpackage;
-public final class erd {
-    public final Object a = new Object();
-    public long b = Long.MIN_VALUE;
+
+import java.io.Closeable;
+public final class erd implements Closeable {
+    public static final erd a = new Object();
+
+    @Override
+    public final void close() {
+    }
 }

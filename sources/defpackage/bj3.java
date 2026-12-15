@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class bj3 implements zmc {
+public final class bj3 implements cnc {
     public final byte a;
     public final int b;
 

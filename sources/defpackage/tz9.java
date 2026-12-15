@@ -1,17 +1,35 @@
 package defpackage;
 
-import android.graphics.Outline;
+import android.view.KeyEvent;
 import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class tz9 extends ViewOutlineProvider {
-    public final d0a a;
+import android.widget.TextView;
+public final class tz9 implements TextView.OnEditorActionListener {
+    public final byte a;
+    public final de b;
 
-    public tz9(d0a d0aVar) {
-        this.a = d0aVar;
+    public tz9(de deVar, byte b) {
+        this.a = b;
+        this.b = deVar;
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), (1.0f - this.a.U) * bm.M(12.0f));
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        de deVar = this.b;
+        switch (b) {
+            case 0:
+                bm.w1(textView);
+                View d = deVar.d(-1);
+                if (d != null) {
+                    d.callOnClick();
+                }
+                return false;
+            default:
+                if (i != 6) {
+                    return false;
+                }
+                deVar.d(-1).callOnClick();
+                return true;
+        }
     }
 }

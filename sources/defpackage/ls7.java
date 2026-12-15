@@ -1,45 +1,28 @@
 package defpackage;
-public final class ls7 implements Runnable {
-    public final byte a;
-    public final nt7 b;
-    public final int c;
 
-    public ls7(nt7 nt7Var, int i, byte b) {
-        this.a = b;
-        this.b = nt7Var;
-        this.c = i;
+import android.view.View;
+public final class ls7 implements jf9, yz7 {
+    public final pt7 a;
+
+    public ls7(pt7 pt7Var) {
+        this.a = pt7Var;
     }
 
     @Override
-    public final void run() {
-        it7 it7Var;
-        byte b = this.a;
-        int i = this.c;
-        nt7 nt7Var = this.b;
-        switch (b) {
-            case 0:
-                nt7Var.X1(i);
-                return;
-            case 1:
-                if (!nt7Var.h && (it7Var = nt7Var.b[i].g) != null) {
-                    it7Var.post(new ls7(nt7Var, i, (byte) 2));
-                    return;
-                }
-                return;
-            case 2:
-                nt7Var.C1(i);
-                return;
-            case 3:
-                nt7Var.E1(i);
-                nt7Var.C1(i);
-                nt7Var.X1(i);
-                return;
-            default:
-                nt7Var.E1(i);
-                nt7Var.C1(i);
-                nt7Var.f2();
-                nt7Var.c2(i, false);
-                return;
-        }
+    public final void e() {
+        this.a.f2();
+    }
+
+    @Override
+    public final rdd r1(View view, rdd rddVar) {
+        xw5 I0 = bm.I0(rddVar, false);
+        int i = I0.d;
+        pt7 pt7Var = this.a;
+        pt7Var.H = i;
+        pt7Var.Q = rddVar.a.f(8).d;
+        view.setPadding(I0.a, view.getPaddingTop(), I0.c, 0);
+        pt7Var.a2(false);
+        view.post(new os7(pt7Var, (byte) 2));
+        return rdd.b;
     }
 }

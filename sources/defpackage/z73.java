@@ -19,7 +19,7 @@ public final class z73 {
     public boolean D;
     public final y73 a;
     public final WindowManager b;
-    public final n7a c;
+    public final p7a c;
     public final boolean d;
     public float e;
     public float g;
@@ -28,12 +28,12 @@ public final class z73 {
     public boolean k;
     public boolean l;
     public final v73 m;
-    public final kd9 n;
+    public final md9 n;
     public final ArrayList p;
     public j49 q;
     public boolean r;
     public final e s;
-    public final ayb t;
+    public final cyb t;
     public float u;
     public float v;
     public boolean w;
@@ -49,7 +49,7 @@ public final class z73 {
     public final ArrayList F = new ArrayList();
     public int G = 0;
 
-    public z73(int i, e eVar, ArrayList arrayList, HashSet hashSet, kd9 kd9Var, ayb aybVar, boolean z) {
+    public z73(int i, e eVar, ArrayList arrayList, HashSet hashSet, md9 md9Var, cyb cybVar, boolean z) {
         Context context;
         boolean z2;
         boolean z3;
@@ -57,16 +57,16 @@ public final class z73 {
         this.z = i;
         this.p = arrayList;
         this.s = eVar;
-        this.t = aybVar;
+        this.t = cybVar;
         if (eVar != null) {
             context = eVar.getContext();
         } else {
-            context = kd9Var.getContext();
+            context = md9Var.getContext();
         }
         Context context2 = context;
-        n7a n7aVar = new n7a(this, context2);
-        this.c = n7aVar;
-        n7aVar.setOnClickListener(new x81(this, (byte) 25));
+        p7a p7aVar = new p7a(this, context2);
+        this.c = p7aVar;
+        p7aVar.setOnClickListener(new x81(this, (byte) 25));
         if (i != 2 && i != 4 && i != 5 && !z) {
             z2 = false;
         } else {
@@ -76,43 +76,43 @@ public final class z73 {
         y73 y73Var = new y73(this, context2);
         this.a = y73Var;
         boolean z4 = z2;
-        int windowType = kd9Var.getWindowType();
+        int windowType = md9Var.getWindowType();
         if (i != 1) {
             z3 = true;
         } else {
             z3 = false;
         }
-        v73 v73Var = new v73(this, eVar, context2, windowType, z3, aybVar, kd9Var, eVar);
+        v73 v73Var = new v73(this, eVar, context2, windowType, z3, cybVar, md9Var, eVar);
         this.m = v73Var;
         v73Var.setOutlineProvider(new w73(this));
         v73Var.setClipToOutline(true);
-        boolean z5 = kd9Var.h1;
-        boolean z6 = kd9Var.i1;
+        boolean z5 = md9Var.h1;
+        boolean z6 = md9Var.i1;
         if (v73Var.M1 != z5) {
             v73Var.M1 = z5;
             v73Var.N1 = z6;
-            j9a j9aVar = v73Var.i0;
-            if (j9aVar != null) {
-                j9aVar.invalidate();
+            l9a l9aVar = v73Var.i0;
+            if (l9aVar != null) {
+                l9aVar.invalidate();
             }
-            z8a z8aVar = v73Var.j0;
-            if (z8aVar != null) {
-                z8aVar.invalidate();
+            b9a b9aVar = v73Var.j0;
+            if (b9aVar != null) {
+                b9aVar.invalidate();
             }
         }
-        v73Var.setOnLongPressedListener(new pv2(kd9Var));
+        v73Var.setOnLongPressedListener(new pv2(md9Var));
         int i3 = 16;
-        v73Var.setOnRecentClearedListener(new glf((byte) 16));
+        v73Var.setOnRecentClearedListener(new ilf((byte) 16));
         v73Var.setRecentReactions(arrayList);
         v73Var.setSelectedReactions(hashSet);
         v73Var.setDrawBackground(false);
         v73Var.r(null);
-        y73Var.addView(v73Var, j3f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
+        y73Var.addView(v73Var, l3f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
         if (i == 5) {
             y73Var.setClipChildren(false);
             y73Var.setClipToPadding(false);
-            n7aVar.setClipChildren(false);
-            n7aVar.setClipToPadding(false);
+            p7aVar.setClipChildren(false);
+            p7aVar.setClipToPadding(false);
             i3 = 2;
         }
         if (i == 5) {
@@ -122,33 +122,33 @@ public final class z73 {
         }
         int i4 = i2;
         float f = i3;
-        n7aVar.addView(y73Var, j3f.d(-1, -1.0f, i4, f, f, f, 16.0f));
-        n7aVar.setClipChildren(false);
-        if (i == 1 || (kd9Var.getDelegate() != null && kd9Var.getDelegate().y())) {
-            v73Var.setBackgroundDelegate(new l92(this, kd9Var, (byte) 15));
+        p7aVar.addView(y73Var, l3f.d(-1, -1.0f, i4, f, f, f, 16.0f));
+        p7aVar.setClipChildren(false);
+        if (i == 1 || (md9Var.getDelegate() != null && md9Var.getDelegate().y())) {
+            v73Var.setBackgroundDelegate(new l92(this, md9Var, (byte) 15));
         }
         if (z4) {
-            ((ViewGroup) kd9Var.getParent()).addView(n7aVar);
+            ((ViewGroup) md9Var.getParent()).addView(p7aVar);
         } else {
             WindowManager.LayoutParams b = b(false);
             WindowManager windowManager = bm.X(context2).getWindowManager();
             this.b = windowManager;
-            bm.v3(windowManager, n7aVar, b);
-            windowManager.addView(n7aVar, b);
+            bm.v3(windowManager, p7aVar, b);
+            windowManager.addView(p7aVar, b);
         }
-        this.n = kd9Var;
-        kd9Var.setOnSwitchedToLoopView(new t73(this, (byte) 0));
-        kd9Var.d1 = true;
-        kd9Var.invalidate();
-        bm.g3(new ty2(this, kd9Var, (byte) 20), 50L);
+        this.n = md9Var;
+        md9Var.setOnSwitchedToLoopView(new t73(this, (byte) 0));
+        md9Var.d1 = true;
+        md9Var.invalidate();
+        bm.g3(new ty2(this, md9Var, (byte) 20), 50L);
         if (i != 5) {
-            sv7.e().k(sv7.l1, 7);
+            uv7.e().k(uv7.l1, 7);
         }
     }
 
     public static void g(View view, float f) {
-        if (view instanceof v9a) {
-            ((v9a) view).setAnimatedScale(f);
+        if (view instanceof x9a) {
+            ((x9a) view).setAnimatedScale(f);
         } else if (view instanceof v14) {
             view.setScaleX(f);
             view.setScaleY(f);
@@ -159,24 +159,24 @@ public final class z73 {
         View view;
         if (this.F.isEmpty()) {
             h(false);
-            bp5.a();
+            dp5.a();
             this.C.e();
             v73 v73Var = this.m;
             v73Var.setEnterAnimationInProgress(false);
-            j9a j9aVar = v73Var.i0;
+            l9a l9aVar = v73Var.i0;
             if (z) {
                 v73Var.e0.m(false);
-                j9aVar.invalidate();
-                j9aVar.m1();
+                l9aVar.invalidate();
+                l9aVar.m1();
                 v73Var.g0.a();
                 v73Var.sendAccessibilityEvent(32);
-                kd9 kd9Var = this.n;
-                kd9Var.setImportantForAccessibility(4);
+                md9 md9Var = this.n;
+                md9Var.setImportantForAccessibility(4);
                 int i = 0;
                 while (true) {
-                    if (i < j9aVar.getChildCount()) {
-                        if (j9aVar.getChildAt(i) instanceof v9a) {
-                            view = j9aVar.getChildAt(i);
+                    if (i < l9aVar.getChildCount()) {
+                        if (l9aVar.getChildAt(i) instanceof x9a) {
+                            view = l9aVar.getChildAt(i);
                             break;
                         }
                         i++;
@@ -190,54 +190,54 @@ public final class z73 {
                 } else {
                     v73Var.performAccessibilityAction(64, null);
                 }
-                if (kd9Var.getPullingLeftProgress() > 0.0f) {
-                    kd9Var.P0 = false;
-                    ValueAnimator valueAnimator = kd9Var.z0;
+                if (md9Var.getPullingLeftProgress() > 0.0f) {
+                    md9Var.P0 = false;
+                    ValueAnimator valueAnimator = md9Var.z0;
                     if (valueAnimator != null) {
                         valueAnimator.cancel();
                     }
-                    kd9Var.C0 = 0.0f;
-                    n7a n7aVar = kd9Var.T;
-                    if (n7aVar != null) {
-                        n7aVar.invalidate();
+                    md9Var.C0 = 0.0f;
+                    p7a p7aVar = md9Var.T;
+                    if (p7aVar != null) {
+                        p7aVar.invalidate();
                     }
-                    kd9Var.invalidate();
+                    md9Var.invalidate();
                 } else {
-                    kd9Var.P0 = true;
-                    ValueAnimator valueAnimator2 = kd9Var.z0;
+                    md9Var.P0 = true;
+                    ValueAnimator valueAnimator2 = md9Var.z0;
                     if (valueAnimator2 != null) {
                         valueAnimator2.cancel();
                     }
-                    kd9Var.C0 = 0.0f;
-                    n7a n7aVar2 = kd9Var.T;
-                    if (n7aVar2 != null) {
-                        n7aVar2.invalidate();
+                    md9Var.C0 = 0.0f;
+                    p7a p7aVar2 = md9Var.T;
+                    if (p7aVar2 != null) {
+                        p7aVar2.invalidate();
                     }
-                    kd9Var.invalidate();
+                    md9Var.invalidate();
                 }
-                z8a z8aVar = v73Var.j0;
-                for (int i2 = 0; i2 < j9aVar.j3.size(); i2++) {
-                    n9a n9aVar = (n9a) j9aVar.j3.get(i2);
-                    for (int i3 = 0; i3 < n9aVar.P.size(); i3++) {
-                        if (((v9a) n9aVar.P.get(i3)).b) {
-                            ((v9a) n9aVar.P.get(i3)).b = false;
-                            ((v9a) n9aVar.P.get(i3)).invalidate();
-                            n9aVar.k();
+                b9a b9aVar = v73Var.j0;
+                for (int i2 = 0; i2 < l9aVar.j3.size(); i2++) {
+                    p9a p9aVar = (p9a) l9aVar.j3.get(i2);
+                    for (int i3 = 0; i3 < p9aVar.P.size(); i3++) {
+                        if (((x9a) p9aVar.P.get(i3)).b) {
+                            ((x9a) p9aVar.P.get(i3)).b = false;
+                            ((x9a) p9aVar.P.get(i3)).invalidate();
+                            p9aVar.k();
                         }
                     }
                 }
-                j9aVar.invalidate();
-                for (int i4 = 0; i4 < z8aVar.j3.size(); i4++) {
-                    n9a n9aVar2 = (n9a) z8aVar.j3.get(i4);
-                    for (int i5 = 0; i5 < n9aVar2.P.size(); i5++) {
-                        if (((v9a) n9aVar2.P.get(i5)).b) {
-                            ((v9a) n9aVar2.P.get(i5)).b = false;
-                            ((v9a) n9aVar2.P.get(i5)).invalidate();
-                            n9aVar2.k();
+                l9aVar.invalidate();
+                for (int i4 = 0; i4 < b9aVar.j3.size(); i4++) {
+                    p9a p9aVar2 = (p9a) b9aVar.j3.get(i4);
+                    for (int i5 = 0; i5 < p9aVar2.P.size(); i5++) {
+                        if (((x9a) p9aVar2.P.get(i5)).b) {
+                            ((x9a) p9aVar2.P.get(i5)).b = false;
+                            ((x9a) p9aVar2.P.get(i5)).invalidate();
+                            p9aVar2.k();
                         }
                     }
                 }
-                z8aVar.invalidate();
+                b9aVar.invalidate();
                 i();
                 this.a.invalidate();
             }
@@ -276,30 +276,30 @@ public final class z73 {
         boolean z5;
         v73 v73Var = this.m;
         byte b = this.z;
-        n7a n7aVar = this.c;
+        p7a p7aVar = this.c;
         int[] iArr = this.B;
         y73 y73Var = this.a;
         RectF rectF = this.f;
-        kd9 kd9Var = this.n;
-        rectF.set(kd9Var.x);
-        this.e = kd9Var.E;
+        md9 md9Var = this.n;
+        rectF.set(md9Var.x);
+        this.e = md9Var.E;
         int[] iArr2 = new int[2];
         if (z) {
-            kd9Var.getLocationOnScreen(iArr);
+            md9Var.getLocationOnScreen(iArr);
         }
-        n7aVar.getLocationOnScreen(iArr2);
+        p7aVar.getLocationOnScreen(iArr2);
         int M = ((iArr[1] - iArr2[1]) - bm.M(44.0f)) - bm.M(52.0f);
         if (v73Var.P0) {
             i = bm.M(26.0f);
         } else {
             i = 0;
         }
-        float topOffset = kd9Var.getTopOffset() + (M - i);
-        if (kd9Var.G0) {
+        float topOffset = md9Var.getTopOffset() + (M - i);
+        if (md9Var.G0) {
             topOffset = (iArr[1] - iArr2[1]) - bm.M(12.0f);
         }
-        if (y73Var.getMeasuredHeight() + topOffset > n7aVar.getMeasuredHeight() - bm.M(32.0f)) {
-            topOffset = (n7aVar.getMeasuredHeight() - bm.M(32.0f)) - y73Var.getMeasuredHeight();
+        if (y73Var.getMeasuredHeight() + topOffset > p7aVar.getMeasuredHeight() - bm.M(32.0f)) {
+            topOffset = (p7aVar.getMeasuredHeight() - bm.M(32.0f)) - y73Var.getMeasuredHeight();
         }
         if (topOffset < bm.M(16.0f)) {
             topOffset = bm.M(16.0f);
@@ -310,7 +310,7 @@ public final class z73 {
         }
         if (b == 1) {
             r18 = 1;
-            y73Var.setTranslationX(((n7aVar.getMeasuredWidth() - y73Var.getMeasuredWidth()) / 2.0f) - bm.M(16.0f));
+            y73Var.setTranslationX(((p7aVar.getMeasuredWidth() - y73Var.getMeasuredWidth()) / 2.0f) - bm.M(16.0f));
         } else {
             boolean z6 = true;
             if (b != 2 && b != 4) {
@@ -332,9 +332,9 @@ public final class z73 {
         float y = (iArr[r18] - iArr2[r18]) - y73Var.getY();
         this.h = y;
         rectF.offset(x, y);
-        kd9Var.setCustomEmojiEnterProgress(this.j);
+        md9Var.setCustomEmojiEnterProgress(this.j);
         if (z) {
-            if (hoa.o() >= 2 && ze6.e(8200)) {
+            if (joa.o() >= 2 && bf6.e(8200)) {
                 z2 = r18;
             } else {
                 z2 = false;
@@ -406,50 +406,50 @@ public final class z73 {
         y73Var.invalidate();
         h(true);
         if (!z) {
-            kd9Var.P0 = true;
-            kd9Var.invalidate();
+            md9Var.P0 = true;
+            md9Var.invalidate();
             this.y.setStartDelay(30L);
             this.y.start();
         } else {
-            kd9Var.setCustomEmojiReactionsBackground(false);
+            md9Var.setCustomEmojiReactionsBackground(false);
             ValueAnimator valueAnimator4 = this.y;
             Objects.requireNonNull(valueAnimator4);
             pe2 pe2Var = new pe2(valueAnimator4, (byte) 24);
-            bp5.f = this.x;
-            bp5.e = true;
-            bp5.g = false;
-            if (bp5.d) {
-                bp5.d = false;
+            dp5.f = this.x;
+            dp5.e = true;
+            dp5.g = false;
+            if (dp5.d) {
+                dp5.d = false;
             }
-            bp5.c = pe2Var;
+            dp5.c = pe2Var;
         }
-        HashSet hashSet = bp5.a;
-        jz2 jz2Var = st5.z().p;
+        HashSet hashSet = dp5.a;
+        jz2 jz2Var = ut5.z().p;
         if (((CountDownLatch) jz2Var.c) == null) {
             z5 = true;
             jz2Var.c = new CountDownLatch(1);
         } else {
             z5 = true;
         }
-        bp5.b = z5;
-        bp5.e = false;
-        bp5.g = false;
+        dp5.b = z5;
+        dp5.e = false;
+        dp5.g = false;
     }
 
     public final void d() {
         if (!this.r) {
-            kd9 kd9Var = this.n;
-            if (kd9Var != null) {
-                ValueAnimator valueAnimator = kd9Var.z0;
+            md9 md9Var = this.n;
+            if (md9Var != null) {
+                ValueAnimator valueAnimator = md9Var.z0;
                 if (valueAnimator != null) {
                     valueAnimator.cancel();
                 }
-                kd9Var.C0 = 0.0f;
-                n7a n7aVar = kd9Var.T;
-                if (n7aVar != null) {
-                    n7aVar.invalidate();
+                md9Var.C0 = 0.0f;
+                p7a p7aVar = md9Var.T;
+                if (p7aVar != null) {
+                    p7aVar.invalidate();
                 }
-                kd9Var.invalidate();
+                md9Var.invalidate();
             }
             e41.e();
             this.r = true;
@@ -468,9 +468,9 @@ public final class z73 {
         if (!this.r) {
             e41.e();
             this.r = true;
-            n7a n7aVar = this.c;
-            bm.w1(n7aVar);
-            n7aVar.animate().alpha(0.0f).setDuration(150L).setListener(new x73(this, (byte) 1));
+            p7a p7aVar = this.c;
+            bm.w1(p7aVar);
+            p7aVar.animate().alpha(0.0f).setDuration(150L).setListener(new x73(this, (byte) 1));
             if (this.w) {
                 e eVar = this.s;
                 if (eVar instanceof gw1) {
@@ -482,7 +482,7 @@ public final class z73 {
 
     public final void f() {
         if (this.z != 5) {
-            sv7.e().k(sv7.m1, 7);
+            uv7.e().k(uv7.m1, 7);
         }
         bm.f3(new t73(this, (byte) 1));
     }
@@ -511,14 +511,14 @@ public final class z73 {
         int i = 0;
         while (true) {
             v73 v73Var = this.m;
-            j9a j9aVar = v73Var.i0;
-            j9a j9aVar2 = v73Var.i0;
-            if (i < j9aVar.getChildCount()) {
-                if (j9aVar2.getChildAt(i) instanceof v9a) {
-                    v9a v9aVar = (v9a) j9aVar2.getChildAt(i);
-                    if (v9aVar.y != null) {
-                        v9aVar.b = false;
-                        v9aVar.invalidate();
+            l9a l9aVar = v73Var.i0;
+            l9a l9aVar2 = v73Var.i0;
+            if (i < l9aVar.getChildCount()) {
+                if (l9aVar2.getChildAt(i) instanceof x9a) {
+                    x9a x9aVar = (x9a) l9aVar2.getChildAt(i);
+                    if (x9aVar.y != null) {
+                        x9aVar.b = false;
+                        x9aVar.invalidate();
                     }
                 }
                 i++;
@@ -533,21 +533,21 @@ public final class z73 {
         HashSet hashSet;
         v73 v73Var = this.m;
         float y = v73Var.getY();
-        g9a g9aVar = v73Var.b0;
-        float y2 = g9aVar.getY() + y;
-        j9a j9aVar = v73Var.i0;
-        int y3 = (int) (j9aVar.getY() + y2);
+        i9a i9aVar = v73Var.b0;
+        float y2 = i9aVar.getY() + y;
+        l9a l9aVar = v73Var.i0;
+        int y3 = (int) (l9aVar.getY() + y2);
         ArrayList arrayList = null;
         int i = 0;
         boolean z2 = false;
         while (true) {
-            int childCount = j9aVar.getChildCount();
+            int childCount = l9aVar.getChildCount();
             rectF = this.i;
             hashSet = this.E;
             if (i >= childCount) {
                 break;
             }
-            View childAt = j9aVar.getChildAt(i);
+            View childAt = l9aVar.getChildAt(i);
             if (!hashSet.contains(childAt)) {
                 float measuredHeight = (childAt.getMeasuredHeight() / 2.0f) + childAt.getTop() + y3;
                 if (measuredHeight < rectF.bottom && measuredHeight > rectF.top && f != 0.0f) {
@@ -563,7 +563,7 @@ public final class z73 {
             }
             i++;
         }
-        int y4 = (int) (v73Var.e0.getY() + g9aVar.getY() + v73Var.getY());
+        int y4 = (int) (v73Var.e0.getY() + i9aVar.getY() + v73Var.getY());
         for (int i2 = 0; i2 < v73Var.e0.b.getChildCount(); i2++) {
             View childAt2 = v73Var.e0.b.getChildAt(i2);
             if (!hashSet.contains(childAt2)) {
@@ -613,8 +613,8 @@ public final class z73 {
     public final void l() {
         float f;
         v73 v73Var = this.m;
-        g9a g9aVar = v73Var.b0;
-        g9a g9aVar2 = v73Var.b0;
+        i9a i9aVar = v73Var.b0;
+        i9a i9aVar2 = v73Var.b0;
         boolean z = this.x;
         y73 y73Var = this.a;
         if (z) {
@@ -622,11 +622,11 @@ public final class z73 {
         } else {
             f = y73Var.f;
         }
-        g9aVar.setTranslationX(f);
-        g9aVar2.setTranslationY(y73Var.h);
-        g9aVar2.setPivotX(y73Var.r);
-        g9aVar2.setPivotY(y73Var.s);
-        g9aVar2.setScaleX(y73Var.n);
-        g9aVar2.setScaleY(y73Var.n);
+        i9aVar.setTranslationX(f);
+        i9aVar2.setTranslationY(y73Var.h);
+        i9aVar2.setPivotX(y73Var.r);
+        i9aVar2.setPivotY(y73Var.s);
+        i9aVar2.setScaleX(y73Var.n);
+        i9aVar2.setScaleY(y73Var.n);
     }
 }

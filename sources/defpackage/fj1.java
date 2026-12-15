@@ -15,7 +15,7 @@ public final class fj1 implements ResultCallback {
 
     @Override
     public final void onComplete(Object obj) {
-        sv7.f(this.a).d(new i41(this, (List) obj, (byte) 25));
+        uv7.f(this.a).d(new i41(this, (List) obj, (byte) 25));
     }
 
     @Override

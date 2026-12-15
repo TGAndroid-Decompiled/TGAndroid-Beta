@@ -43,20 +43,20 @@ public final class ao3 implements RequestDelegate {
                 ArrayList arrayList = new ArrayList();
                 if (tL_error == null) {
                     TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                    uo6 uo6Var = new uo6();
-                    uo6 uo6Var2 = new uo6();
+                    wo6 wo6Var = new wo6();
+                    wo6 wo6Var2 = new wo6();
                     for (int i4 = 0; i4 < messages_messages.chats.size(); i4++) {
                         TLRPC.Chat chat = messages_messages.chats.get(i4);
-                        uo6Var.k(chat.id, chat);
+                        wo6Var.k(chat.id, chat);
                     }
                     for (int i5 = 0; i5 < messages_messages.users.size(); i5++) {
                         TLRPC.User user = messages_messages.users.get(i5);
-                        uo6Var2.k(user.id, user);
+                        wo6Var2.k(user.id, user);
                     }
                     for (int i6 = 0; i6 < messages_messages.messages.size(); i6++) {
-                        bb7 bb7Var = new bb7(lo3Var.t0, messages_messages.messages.get(i6), uo6Var2, uo6Var, false, true);
-                        arrayList.add(bb7Var);
-                        bb7Var.O5(str, true);
+                        db7 db7Var = new db7(lo3Var.t0, messages_messages.messages.get(i6), wo6Var2, wo6Var, false, true);
+                        arrayList.add(db7Var);
+                        db7Var.O5(str, true);
                     }
                 }
                 bm.f3(new bo3(lo3Var, i2, i3, tL_error, str, tLObject, tL_messages_search, arrayList, (byte) 0));
@@ -72,30 +72,30 @@ public final class ao3 implements RequestDelegate {
                 ArrayList arrayList2 = new ArrayList();
                 if (tL_error == null) {
                     TLRPC.messages_Messages messages_messages2 = (TLRPC.messages_Messages) tLObject;
-                    uo6 uo6Var3 = new uo6();
-                    uo6 uo6Var4 = new uo6();
+                    wo6 wo6Var3 = new wo6();
+                    wo6 wo6Var4 = new wo6();
                     int i10 = 0;
                     while (i10 < messages_messages2.chats.size()) {
                         TLRPC.Chat chat2 = messages_messages2.chats.get(i10);
-                        uo6Var3.k(chat2.id, chat2);
+                        wo6Var3.k(chat2.id, chat2);
                         i10++;
                         arrayList2 = arrayList2;
                     }
                     ArrayList arrayList3 = arrayList2;
                     for (int i11 = 0; i11 < messages_messages2.users.size(); i11++) {
                         TLRPC.User user2 = messages_messages2.users.get(i11);
-                        uo6Var4.k(user2.id, user2);
+                        wo6Var4.k(user2.id, user2);
                     }
                     int i12 = 0;
                     while (i12 < messages_messages2.messages.size()) {
-                        uo6 uo6Var5 = uo6Var3;
-                        uo6 uo6Var6 = uo6Var4;
-                        bb7 bb7Var2 = new bb7(lo3Var2.t0, messages_messages2.messages.get(i12), uo6Var6, uo6Var5, false, true);
-                        arrayList3.add(bb7Var2);
-                        bb7Var2.O5(str2, z2);
+                        wo6 wo6Var5 = wo6Var3;
+                        wo6 wo6Var6 = wo6Var4;
+                        db7 db7Var2 = new db7(lo3Var2.t0, messages_messages2.messages.get(i12), wo6Var6, wo6Var5, false, true);
+                        arrayList3.add(db7Var2);
+                        db7Var2.O5(str2, z2);
                         i12++;
-                        uo6Var4 = uo6Var6;
-                        uo6Var3 = uo6Var5;
+                        wo6Var4 = wo6Var6;
+                        wo6Var3 = wo6Var5;
                         z2 = true;
                     }
                     arrayList2 = arrayList3;
@@ -106,11 +106,11 @@ public final class ao3 implements RequestDelegate {
                     int i13 = 0;
                     while (i13 < messages_messages3.messages.size()) {
                         TLRPC.Message message = messages_messages3.messages.get(i13);
-                        long B0 = bb7.B0(message);
+                        long B0 = db7.B0(message);
                         if (message.out) {
-                            concurrentHashMap = mj7.s1(i9).S;
+                            concurrentHashMap = oj7.s1(i9).S;
                         } else {
-                            concurrentHashMap = mj7.s1(i9).R;
+                            concurrentHashMap = oj7.s1(i9).R;
                         }
                         TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal2 = tL_messages_searchGlobal;
                         if (((Integer) concurrentHashMap.get(Long.valueOf(B0))) == null) {
@@ -125,7 +125,7 @@ public final class ao3 implements RequestDelegate {
                     bm.f3(bo3Var);
                     return;
                 } else {
-                    am7.a0(i9).a.b(new g33(lo3Var2, hashSet, bo3Var, (byte) 5));
+                    cm7.a0(i9).a.b(new g33(lo3Var2, hashSet, bo3Var, (byte) 5));
                     return;
                 }
             default:
@@ -196,7 +196,7 @@ public final class ao3 implements RequestDelegate {
                     o40.q(gf4Var.a, sb);
                 }
                 if (gf4Var == hf4Var.f0) {
-                    dt8.r(hf4Var.f0.e, new StringBuilder("frame get request completed "));
+                    ft8.r(hf4Var.f0.e, new StringBuilder("frame get request completed "));
                     hf4Var.f0 = null;
                 }
                 if (tL_error != null) {
@@ -266,7 +266,7 @@ public final class ao3 implements RequestDelegate {
                         TLRPC.TL_upload_reuploadCdnFile tL_upload_reuploadCdnFile = new TLRPC.TL_upload_reuploadCdnFile();
                         tL_upload_reuploadCdnFile.file_token = hf4Var.x0;
                         tL_upload_reuploadCdnFile.request_token = ((TLRPC.TL_upload_cdnFileReuploadNeeded) tLObject).request_token;
-                        ConnectionsManager.getInstance(hf4Var.R).sendRequest(tL_upload_reuploadCdnFile, new xh7(hf4Var, i15, gf4Var, (byte) 6), null, null, 0, hf4Var.T, 1, true);
+                        ConnectionsManager.getInstance(hf4Var.R).sendRequest(tL_upload_reuploadCdnFile, new zh7(hf4Var, i15, gf4Var, (byte) 6), null, null, 0, hf4Var.T, 1, true);
                         return;
                     }
                     return;
@@ -285,17 +285,17 @@ public final class ao3 implements RequestDelegate {
                     if (tLObject != null) {
                         int i19 = hf4Var.b1;
                         if (i19 == 50331648) {
-                            xbb.c(hf4Var.R).f(tLObject.networkType, 3, tLObject.getObjectSize() + 4);
+                            zbb.c(hf4Var.R).f(tLObject.networkType, 3, tLObject.getObjectSize() + 4);
                         } else if (i19 == 33554432) {
-                            xbb.c(hf4Var.R).f(tLObject.networkType, 2, tLObject.getObjectSize() + 4);
+                            zbb.c(hf4Var.R).f(tLObject.networkType, 2, tLObject.getObjectSize() + 4);
                         } else if (i19 == 16777216) {
-                            xbb.c(hf4Var.R).f(tLObject.networkType, 4, tLObject.getObjectSize() + 4);
+                            zbb.c(hf4Var.R).f(tLObject.networkType, 4, tLObject.getObjectSize() + 4);
                         } else if (i19 == 67108864) {
                             String str3 = hf4Var.P0;
                             if (str3 != null && (str3.toLowerCase().endsWith("mp3") || hf4Var.P0.toLowerCase().endsWith("m4a"))) {
-                                xbb.c(hf4Var.R).f(tLObject.networkType, 7, tLObject.getObjectSize() + 4);
+                                zbb.c(hf4Var.R).f(tLObject.networkType, 7, tLObject.getObjectSize() + 4);
                             } else {
-                                xbb.c(hf4Var.R).f(tLObject.networkType, 5, tLObject.getObjectSize() + 4);
+                                zbb.c(hf4Var.R).f(tLObject.networkType, 5, tLObject.getObjectSize() + 4);
                             }
                         }
                     }

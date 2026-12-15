@@ -1,5 +1,5 @@
 package defpackage;
-public final class cz3 extends u8f {
+public final class cz3 extends w8f {
     public final byte a;
     public final Object b;
 
@@ -17,13 +17,13 @@ public final class cz3 extends u8f {
                 ((gz3) obj).k3 = false;
                 return;
             case 1:
-                ((nt7) obj).f2();
+                ((pt7) obj).f2();
                 return;
             case 2:
-                ((u89) obj).w = false;
+                ((w89) obj).w = false;
                 return;
             default:
-                ((naa) obj).y1 = false;
+                ((paa) obj).y1 = false;
                 return;
         }
     }
@@ -37,7 +37,7 @@ public final class cz3 extends u8f {
                 ((gz3) obj).k3 = true;
                 return;
             case 3:
-                ((naa) obj).y1 = true;
+                ((paa) obj).y1 = true;
                 return;
             default:
                 return;

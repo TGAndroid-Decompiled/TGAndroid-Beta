@@ -1,15 +1,16 @@
 package defpackage;
+public final class ix5 {
+    public final boolean a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final long e;
 
-import android.app.Activity;
-import android.view.View;
-public interface ix5 {
-    void I(uu6 uu6Var, zoc zocVar, boolean z, int i, boolean z2, long j);
-
-    int getClassGuid();
-
-    View getFragmentView();
-
-    Activity getParentActivity();
-
-    boolean z();
+    public ix5(int i, int i2, long j, long j2, boolean z) {
+        this.a = z;
+        this.b = i;
+        this.c = i2;
+        this.d = j;
+        this.e = j2;
+    }
 }

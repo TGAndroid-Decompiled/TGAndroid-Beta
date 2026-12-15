@@ -1,32 +1,29 @@
 package defpackage;
+public final class kpa implements cnc {
+    public final byte a;
+    public final tsa b;
 
-import android.content.Context;
-public final class kpa extends osa {
-    public final rsa H;
-
-    public kpa(rsa rsaVar, Context context) {
-        super(rsaVar, context, 0, true);
-        this.H = rsaVar;
+    public kpa(tsa tsaVar, byte b) {
+        this.a = b;
+        this.b = tsaVar;
     }
 
     @Override
-    public final void f() {
-        boolean z;
-        super.f();
-        rsa rsaVar = this.H;
-        lra R = rsaVar.R(9);
-        if (R != null && R.n.getVisibility() == 0) {
-            rsaVar.i0.f();
+    public final void a(Object obj) {
+        wy9 wy9Var;
+        byte b = this.a;
+        tsa tsaVar = this.b;
+        yfb yfbVar = (yfb) obj;
+        switch (b) {
+            case 0:
+                tsaVar.getClass();
+                wy9Var = new wy9(tsaVar, yfbVar, (byte) 29);
+                break;
+            default:
+                int[] iArr = tsa.y2;
+                wy9Var = new wy9(tsaVar, yfbVar, (byte) 29);
+                break;
         }
-        if (R != null) {
-            gqa gqaVar = R.w;
-            vfb vfbVar = this.s;
-            if (vfbVar != null && (vfbVar.k() || (rsaVar.f0() && this.s.g() > 0))) {
-                z = true;
-            } else {
-                z = false;
-            }
-            gqaVar.e(z, true);
-        }
+        bm.g3(wy9Var, 100L);
     }
 }

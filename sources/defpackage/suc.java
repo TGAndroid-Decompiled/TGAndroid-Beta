@@ -1,19 +1,20 @@
 package defpackage;
 
-import android.content.Context;
-public final class suc extends bx8 {
-    public final yuc W;
+import org.webrtc.RendererCommon;
+public final class suc implements RendererCommon.RendererEvents {
+    public final avc a;
 
-    public suc(yuc yucVar, Context context, float f, float f2) {
-        super(context, f, f2);
-        this.W = yucVar;
+    public suc(avc avcVar) {
+        this.a = avcVar;
     }
 
     @Override
-    public final int[] getFloatingViewLocation() {
-        int[] iArr = new int[2];
-        yuc yucVar = this.W;
-        yucVar.Z.getLocationOnScreen(iArr);
-        return new int[]{iArr[0], iArr[1], yucVar.Z.getMeasuredWidth()};
+    public final void onFirstFrameRendered() {
+        bm.f3(new tlc(this, (byte) 13));
+    }
+
+    @Override
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+        bm.f3(new jxa((byte) 14));
     }
 }

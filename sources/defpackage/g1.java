@@ -1,3 +1,3 @@
 package defpackage;
-public final class g1 extends vnb {
+public final class g1 extends xnb {
 }

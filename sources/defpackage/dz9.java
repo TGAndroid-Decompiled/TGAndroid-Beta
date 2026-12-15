@@ -1,33 +1,20 @@
 package defpackage;
-public final class dz9 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public boolean g;
-    public boolean h;
 
-    public final void a(int i, int i2) {
-        this.c = i;
-        this.d = i2;
-        this.h = true;
-        if (this.g) {
-            if (i2 != Integer.MIN_VALUE) {
-                this.a = i2;
-            }
-            if (i != Integer.MIN_VALUE) {
-                this.b = i;
-                return;
-            }
-            return;
-        }
-        if (i != Integer.MIN_VALUE) {
-            this.a = i;
-        }
-        if (i2 != Integer.MIN_VALUE) {
-            this.b = i2;
-        }
+import java.util.ArrayList;
+public final class dz9 implements l0a {
+    public final ez9 a;
+
+    public dz9(ez9 ez9Var) {
+        this.a = ez9Var;
+    }
+
+    @Override
+    public final void onRejoinRequested() {
+        bm.f3(new du9(this, (byte) 6));
+    }
+
+    @Override
+    public final void onStreamChannels(ArrayList arrayList) {
+        bm.f3(new wy9(this, arrayList, (byte) 2));
     }
 }

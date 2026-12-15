@@ -6,8 +6,8 @@ import android.text.TextUtils;
 import android.view.View;
 import android.widget.TextView;
 import java.util.HashSet;
-public final class uv1 extends TextView implements xxb {
-    public final xv9 a;
+public final class uv1 extends TextView implements zxb {
+    public final zv9 a;
     public int b;
     public boolean c;
     public final gw1 d;
@@ -19,10 +19,10 @@ public final class uv1 extends TextView implements xxb {
         setLines(1);
         setMaxLines(1);
         setEllipsize(TextUtils.TruncateAt.END);
-        gzb.X(this, eyb.Bi, gw1Var.getResourceProvider());
-        int themedColor = gw1Var.getThemedColor(eyb.xi);
+        izb.X(this, gyb.Bi, gw1Var.getResourceProvider());
+        int themedColor = gw1Var.getThemedColor(gyb.xi);
         this.b = themedColor;
-        xv9 e = wxb.e(themedColor, 16.0f);
+        zv9 e = yxb.e(themedColor, 16.0f);
         this.a = e;
         setBackground(e);
         setTextSize(1, 14.0f);
@@ -39,14 +39,14 @@ public final class uv1 extends TextView implements xxb {
     @Override
     public final void updateColors() {
         try {
-            int themedColor = this.d.getThemedColor(eyb.xi);
-            if (themedColor != this.b || this.c != eyb.I.o()) {
+            int themedColor = this.d.getThemedColor(gyb.xi);
+            if (themedColor != this.b || this.c != gyb.I.o()) {
                 Drawable background = getBackground();
-                xv9 xv9Var = this.a;
-                if (background == xv9Var) {
-                    this.c = eyb.I.o();
-                    eyb.F1(xv9Var, themedColor, false);
-                    eyb.F1(xv9Var, wxb.b(themedColor), true);
+                zv9 zv9Var = this.a;
+                if (background == zv9Var) {
+                    this.c = gyb.I.o();
+                    gyb.F1(zv9Var, themedColor, false);
+                    gyb.F1(zv9Var, yxb.b(themedColor), true);
                     this.b = themedColor;
                     invalidate();
                 }

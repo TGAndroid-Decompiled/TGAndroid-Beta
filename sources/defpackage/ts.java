@@ -102,15 +102,15 @@ public final class ts implements Application.ActivityLifecycleCallbacks {
         a(activity);
         if (z) {
             a.c(true);
-            long j = tua.f;
+            long j = vua.f;
             if (j == 0) {
                 max = -1;
             } else {
                 max = (int) Math.max(0L, (SystemClock.elapsedRealtime() - j) / 1000);
             }
             for (int i = 0; i < 4; i++) {
-                if (glc.h(i).o()) {
-                    Utilities.d.b(new ki7(tua.b(i), max, (byte) 22));
+                if (ilc.h(i).o()) {
+                    Utilities.d.b(new mi7(vua.b(i), max, (byte) 22));
                 }
             }
         }
@@ -126,10 +126,10 @@ public final class ts implements Application.ActivityLifecycleCallbacks {
         }
         b(activity);
         if (!z && this.a == 0) {
-            tua.f = SystemClock.elapsedRealtime();
+            vua.f = SystemClock.elapsedRealtime();
             for (int i = 0; i < 4; i++) {
-                if (glc.h(i).o()) {
-                    Utilities.d.b(new rua(tua.b(i), (byte) 0));
+                if (ilc.h(i).o()) {
+                    Utilities.d.b(new tua(vua.b(i), (byte) 0));
                 }
             }
         }

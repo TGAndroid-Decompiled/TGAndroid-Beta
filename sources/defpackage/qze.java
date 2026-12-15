@@ -1,17 +1,16 @@
 package defpackage;
-public final class qze implements gz7 {
-    public static final qze a = new Object();
-
-    static {
-        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)));
+public abstract class qze {
+    public static int a(int i) {
+        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
+    public static int b(Object obj) {
+        int hashCode;
         if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+            hashCode = 0;
+        } else {
+            hashCode = obj.hashCode();
         }
-        throw new ClassCastException();
+        return a(hashCode);
     }
 }

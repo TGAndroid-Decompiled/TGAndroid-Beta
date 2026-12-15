@@ -1,19 +1,17 @@
 package defpackage;
-public abstract class sue {
-    public static long a(double d) {
-        m7f.e("not a normal value", b(d));
-        int exponent = Math.getExponent(d);
-        long doubleToRawLongBits = Double.doubleToRawLongBits(d) & 4503599627370495L;
-        if (exponent == -1023) {
-            return doubleToRawLongBits << 1;
-        }
-        return doubleToRawLongBits | 4503599627370496L;
+public final class sue implements iz7 {
+    public static final sue a = new Object();
+
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
-    public static boolean b(double d) {
-        if (Math.getExponent(d) <= 1023) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

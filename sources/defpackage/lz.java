@@ -6,7 +6,7 @@ public enum lz implements Parcelable {
     PLATFORM("platform"),
     CROSS_PLATFORM("cross-platform");
     
-    public static final Parcelable.Creator<lz> CREATOR = new tgd((byte) 26);
+    public static final Parcelable.Creator<lz> CREATOR = new vgd((byte) 26);
     public final String a;
 
     lz(String str) {

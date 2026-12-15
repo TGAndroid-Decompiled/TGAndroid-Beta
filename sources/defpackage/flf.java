@@ -1,34 +1,36 @@
 package defpackage;
-public final class flf extends nuf {
-    private static final flf zzb;
-    private int zzd;
-    private String zze = "";
-    private long zzf;
 
-    static {
-        flf flfVar = new flf();
-        zzb = flfVar;
-        nuf.e(flf.class, flfVar);
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+public abstract class flf {
+    public static ref a;
+
+    public static synchronized ujf a(bjf bjfVar) {
+        ujf ujfVar;
+        synchronized (flf.class) {
+            ref refVar = a;
+            if (refVar == null) {
+                refVar = new ref((byte) 2);
+                a = refVar;
+            }
+            ujfVar = (ujf) refVar.c(bjfVar);
+        }
+        return ujfVar;
     }
 
-    @Override
-    public final Object h(int i, nuf nufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new muf(zzb);
-                }
-                return new flf();
+    public static boolean b(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, prf prfVar, Object obj, Object obj2) {
+        while (!atomicReferenceFieldUpdater.compareAndSet(prfVar, obj, obj2)) {
+            if (atomicReferenceFieldUpdater.get(prfVar) != obj && atomicReferenceFieldUpdater.get(prfVar) != obj) {
+                return false;
             }
-            return new kwf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        return (byte) 1;
+        return true;
+    }
+
+    public static synchronized ujf c() {
+        ujf a2;
+        synchronized (flf.class) {
+            a2 = a(new Object());
+        }
+        return a2;
     }
 }

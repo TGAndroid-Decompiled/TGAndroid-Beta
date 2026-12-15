@@ -1,4 +1,8 @@
 package defpackage;
+
+import android.media.MediaRouter2;
 public abstract class hrb {
-    public static final int a = Runtime.getRuntime().availableProcessors();
+    public static boolean a(MediaRouter2 mediaRouter2) {
+        return mediaRouter2.showSystemOutputSwitcher();
+    }
 }

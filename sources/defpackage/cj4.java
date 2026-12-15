@@ -3,7 +3,7 @@ package defpackage;
 import android.content.Context;
 import android.view.ViewPropertyAnimator;
 import android.widget.TextView;
-public final class cj4 extends wl5 {
+public final class cj4 extends yl5 {
     public final nj4 E;
     public final TextView r;
     public final bj4 s;
@@ -12,28 +12,28 @@ public final class cj4 extends wl5 {
     public boolean y;
 
     public cj4(nj4 nj4Var, Context context) {
-        super(context, eyb.F6, 22, 15, false, nj4.c0(nj4Var));
+        super(context, gyb.F6, 22, 15, false, nj4.c0(nj4Var));
         int i;
         int i2;
         this.E = nj4Var;
         TextView textView = new TextView(getContext());
         this.r = textView;
         textView.setTextSize(1, 14.0f);
-        gzb.X(textView, eyb.t6, nj4Var.getResourceProvider());
+        izb.X(textView, gyb.t6, nj4Var.getResourceProvider());
         if (nj4Var.getUserConfig().p()) {
             i = 2131750574;
         } else {
             i = 2131750573;
         }
-        textView.setText(ii6.M0(i, null));
+        textView.setText(ki6.M0(i, null));
         textView.setGravity(5);
-        if (ii6.a0) {
+        if (ki6.a0) {
             i2 = 3;
         } else {
             i2 = 5;
         }
         float f = this.b;
-        addView(textView, j3f.d(-1, -1.0f, i2 | 48, f, 16.66f, f, this.c));
+        addView(textView, l3f.d(-1, -1.0f, i2 | 48, f, 16.66f, f, this.c));
         textView.setAlpha(0.0f);
         bj4 bj4Var = new bj4(this, getContext());
         this.s = bj4Var;
@@ -42,9 +42,9 @@ public final class cj4 extends wl5 {
         bj4Var.setTypeface(bm.o());
         bj4Var.setGravity(5);
         bj4Var.setPadding(bm.M(4.66f), 0, bm.M(4.66f), 0);
-        int i3 = ii6.a0 ? 3 : 5;
+        int i3 = ki6.a0 ? 3 : 5;
         float f2 = this.b;
-        addView(bj4Var, j3f.d(-1, -1.0f, i3 | 48, f2, 16.66f, f2, this.c));
+        addView(bj4Var, l3f.d(-1, -1.0f, i3 | 48, f2, 16.66f, f2, this.c));
     }
 
     public final void d(int i, boolean z) {
@@ -57,7 +57,7 @@ public final class cj4 extends wl5 {
         } else {
             i2 = 2131750573;
         }
-        String M0 = ii6.M0(i2, null);
+        String M0 = ki6.M0(i2, null);
         TextView textView = this.r;
         textView.setText(M0);
         int i3 = 0;
@@ -67,7 +67,7 @@ public final class cj4 extends wl5 {
             z2 = false;
         }
         if (!z2) {
-            int[] iArr = eyb.l8;
+            int[] iArr = gyb.l8;
             i3 = nj4Var.getThemedColor(iArr[i % iArr.length]);
         }
         this.w = i3;
@@ -108,7 +108,7 @@ public final class cj4 extends wl5 {
         }
         bj4 bj4Var = this.s;
         CharSequence m = ry3.m(charSequence, bj4Var.getPaint().getFontMetricsInt(), false, null, 0);
-        if (z && !ii6.a0) {
+        if (z && !ki6.a0) {
             z2 = true;
         }
         bj4Var.c(m, z2, true);

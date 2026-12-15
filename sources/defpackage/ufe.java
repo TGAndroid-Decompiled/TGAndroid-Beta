@@ -1,17 +1,16 @@
 package defpackage;
-public final class ufe implements gz7 {
-    public static final ufe a = new Object();
-
-    static {
-        l4c.y(l4c.n(bnd.class, new yld(1)));
-    }
+public final class ufe extends whf {
+    public final byte a;
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+    public final void a(Exception exc) {
+        switch (this.a) {
+            case 0:
+                exc.printStackTrace();
+                return;
+            default:
+                exc.printStackTrace();
+                return;
         }
-        throw new ClassCastException();
     }
 }

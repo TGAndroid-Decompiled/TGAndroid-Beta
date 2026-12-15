@@ -71,14 +71,14 @@ public final class bc2 {
         M = values();
     }
 
-    public static defpackage.bc2 a(defpackage.bb7 r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bc2.a(bb7):bc2");
+    public static defpackage.bc2 a(defpackage.db7 r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bc2.a(db7):bc2");
     }
 
-    public static bc2 c(bb7 bb7Var) {
-        bc2 bc2Var = bb7Var.U;
+    public static bc2 c(db7 db7Var) {
+        bc2 bc2Var = db7Var.U;
         if (bc2Var == b) {
-            return a(bb7Var);
+            return a(db7Var);
         }
         return bc2Var;
     }

@@ -1,21 +1,25 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class r7f extends c4 {
-    public static final Parcelable.Creator<r7f> CREATOR = new jxe((byte) 5);
-    public int a;
-    public boolean b;
+public final class r7f extends t6f {
+    @Override
+    public final void a(h3f h3fVar, h3f h3fVar2, long j) {
+        e5f e5fVar = (e5f) dgf.l(h3fVar, j);
+        e5f e5fVar2 = (e5f) dgf.l(h3fVar2, j);
+        int size = e5fVar.size();
+        int size2 = e5fVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!e5fVar.zza()) {
+                e5fVar = e5fVar.zza(size2 + size);
+            }
+            e5fVar.addAll(e5fVar2);
+        }
+        if (size > 0) {
+            e5fVar2 = e5fVar;
+        }
+        dgf.d(j, h3fVar, e5fVar2);
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        int i2 = this.a;
-        o9f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        boolean z = this.b;
-        o9f.q(parcel, 3, 4);
-        parcel.writeInt(z ? 1 : 0);
-        o9f.s(parcel, r);
+    public final void b(long j, Object obj) {
+        ((e5f) dgf.l(obj, j)).zzb();
     }
 }

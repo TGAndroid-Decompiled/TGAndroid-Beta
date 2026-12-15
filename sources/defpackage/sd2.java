@@ -8,13 +8,13 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_keyboard;
 public interface sd2 {
-    boolean A1(bb7 bb7Var);
+    boolean A1(db7 db7Var);
 
     void B(yd2 yd2Var, float f, float f2);
 
     boolean B1(yd2 yd2Var, int i);
 
-    iwb B2();
+    kwb B2();
 
     void C0(yd2 yd2Var, float f, float f2, boolean z);
 
@@ -26,7 +26,7 @@ public interface sd2 {
 
     void E(yd2 yd2Var);
 
-    void E1(ya7 ya7Var);
+    void E1(ab7 ab7Var);
 
     void E2(yd2 yd2Var);
 
@@ -44,7 +44,7 @@ public interface sd2 {
 
     int I0();
 
-    void I1(bb7 bb7Var, String str, String str2, String str3, String str4, int i, int i2);
+    void I1(db7 db7Var, String str, String str2, String str3, String str4, int i, int i2);
 
     void J(yd2 yd2Var, TLRPC.Document document, RectF rectF);
 
@@ -90,7 +90,7 @@ public interface sd2 {
 
     int Y(yd2 yd2Var);
 
-    ym8 Y1();
+    an8 Y1();
 
     void Z(yd2 yd2Var);
 
@@ -104,7 +104,7 @@ public interface sd2 {
 
     boolean b();
 
-    void b0(bb7 bb7Var);
+    void b0(db7 db7Var);
 
     void b1(yd2 yd2Var, float f, float f2);
 
@@ -112,7 +112,7 @@ public interface sd2 {
 
     void c0(yd2 yd2Var, TLRPC.MessageExtendedMedia messageExtendedMedia);
 
-    void c2(yd2 yd2Var, ic8 ic8Var);
+    void c2(yd2 yd2Var, kc8 kc8Var);
 
     void d0(yd2 yd2Var, TLRPC.User user, float f, float f2);
 
@@ -126,7 +126,7 @@ public interface sd2 {
 
     void f1(yd2 yd2Var);
 
-    boolean f2(bb7 bb7Var);
+    boolean f2(db7 db7Var);
 
     CharacterStyle g0(yd2 yd2Var);
 
@@ -144,7 +144,7 @@ public interface sd2 {
 
     boolean k2(yd2 yd2Var);
 
-    void l0(bb7 bb7Var);
+    void l0(db7 db7Var);
 
     boolean m();
 
@@ -194,7 +194,7 @@ public interface sd2 {
 
     void y1(yd2 yd2Var);
 
-    boolean y2(yd2 yd2Var, bb7 bb7Var);
+    boolean y2(yd2 yd2Var, db7 db7Var);
 
     boolean z0(yd2 yd2Var, TLRPC.Chat chat);
 

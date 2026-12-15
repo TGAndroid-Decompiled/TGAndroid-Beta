@@ -1,18 +1,12 @@
 package defpackage;
-public enum nwe implements snd {
-    TYPE_UNKNOWN(0),
-    TYPE_THIN(1),
-    TYPE_THICK(2),
-    TYPE_GMV(3);
-    
-    public final byte a;
-
-    nwe(int i) {
-        this.a = i;
+public final class nwe extends zfe {
+    public final void c(gye gyeVar) {
+        b();
+        zwe.q((zwe) this.b, (zye) gyeVar.a());
     }
 
-    @Override
-    public final int zza() {
-        return this.a;
+    public final void d(p6f p6fVar) {
+        b();
+        zwe.s((zwe) this.b, (x6f) p6fVar.a());
     }
 }

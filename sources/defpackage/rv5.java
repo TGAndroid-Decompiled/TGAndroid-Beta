@@ -1,6 +1,6 @@
 package defpackage;
 public interface rv5 {
-    yu7 b();
+    void a(int i);
 
-    boolean isActive();
+    void b(float f);
 }

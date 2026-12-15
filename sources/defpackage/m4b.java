@@ -1,41 +1,39 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
-public final class m4b extends AnimatorListenerAdapter {
+import android.text.Spanned;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class m4b implements View.OnClickListener {
     public final byte a;
-    public final p4b b;
+    public final r4b b;
 
-    public m4b(p4b p4bVar, byte b) {
+    public m4b(r4b r4bVar, byte b) {
         this.a = b;
-        this.b = p4bVar;
+        this.b = r4bVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onClick(View view) {
+        View.OnClickListener onClickListener;
         byte b = this.a;
-        p4b p4bVar = this.b;
+        r4b r4bVar = this.b;
         switch (b) {
             case 0:
-                p4bVar.l0 = false;
-                return;
-            case 1:
-                p4bVar.l0 = false;
-                return;
-            case 2:
-                p4bVar.Q.setVisibility(4);
-                return;
-            case 3:
-                p4bVar.A0 = p4bVar.z0;
-                p4bVar.d(p4bVar.c0);
+                CharSequence text = r4bVar.w.getText();
+                if (text instanceof Spanned) {
+                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class);
+                    if (clickableSpanArr.length > 0) {
+                        clickableSpanArr[0].onClick(view);
+                        return;
+                    }
+                    return;
+                }
                 return;
             default:
-                p4bVar.B0 = 1.0f;
-                FrameLayout frameLayout = p4bVar.b;
-                frameLayout.setScaleX(1.0f);
-                frameLayout.setScaleY(p4bVar.B0);
-                p4bVar.invalidate();
+                if (r4bVar.Q.getVisibility() == 0 && (onClickListener = r4bVar.b0) != null) {
+                    onClickListener.onClick(view);
+                    return;
+                }
                 return;
         }
     }

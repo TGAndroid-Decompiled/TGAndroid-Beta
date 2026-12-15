@@ -1,44 +1,38 @@
 package defpackage;
 
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.io.Closeable;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
-public abstract class fn7 implements Closeable, x96 {
-    public static final s33 e = new s33("MobileVisionBase", "", (byte) 1);
-    public final AtomicBoolean a = new AtomicBoolean(false);
-    public final lp6 b;
-    public final CancellationTokenSource c;
-    public final Executor d;
+import java.util.Arrays;
+public final class fn7 extends js5 {
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int[] e;
+    public final int[] f;
 
-    public fn7(lp6 lp6Var, Executor executor) {
-        this.b = lp6Var;
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        this.c = cancellationTokenSource;
-        this.d = executor;
-        ((AtomicInteger) lp6Var.b).incrementAndGet();
-        lp6Var.a(executor, ird.a, cancellationTokenSource.getToken()).addOnFailureListener(aif.f);
+    public fn7(int i, int i2, int i3, int[] iArr, int[] iArr2) {
+        super("MLLT");
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = iArr;
+        this.f = iArr2;
     }
 
-    public final synchronized Task c(tw5 tw5Var) {
-        if (this.a.get()) {
-            return Tasks.forException(new bn7("This detector is already closed!", 14));
-        } else if (tw5Var.b >= 32 && tw5Var.c >= 32) {
-            return this.b.a(this.d, new wta(this, tw5Var), this.c.getToken());
-        } else {
-            return Tasks.forException(new bn7("InputImage width and height should be at least 32!", 3));
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && fn7.class == obj.getClass()) {
+                fn7 fn7Var = (fn7) obj;
+                if (this.b == fn7Var.b && this.c == fn7Var.c && this.d == fn7Var.d && Arrays.equals(this.e, fn7Var.e) && Arrays.equals(this.f, fn7Var.f)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
+        return true;
     }
 
-    @Override
-    @n08(o96.ON_DESTROY)
-    public synchronized void close() {
-        if (!this.a.getAndSet(true)) {
-            this.c.cancel();
-            this.b.g(this.d);
-        }
+    public final int hashCode() {
+        int hashCode = Arrays.hashCode(this.e);
+        return Arrays.hashCode(this.f) + ((hashCode + ((((((527 + this.b) * 31) + this.c) * 31) + this.d) * 31)) * 31);
     }
 }

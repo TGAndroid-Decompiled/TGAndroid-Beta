@@ -1,3 +1,3 @@
 package defpackage;
-public final class sge extends b3f {
+public final class sge extends d3f {
 }

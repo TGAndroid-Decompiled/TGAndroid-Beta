@@ -16,8 +16,8 @@ public abstract class fa2 extends lm1 {
     public q8 y0;
     public float z0;
 
-    public fa2(ayb aybVar, Context context, boolean z) {
-        super(aybVar, context, z);
+    public fa2(cyb cybVar, Context context, boolean z) {
+        super(cybVar, context, z);
         this.D0 = new RectF();
     }
 
@@ -122,12 +122,12 @@ public abstract class fa2 extends lm1 {
 
     @Override
     public void didReceivedNotification(int i, int i2, Object... objArr) {
-        bb7 messageObject;
-        if (i == sv7.M3) {
+        db7 messageObject;
+        if (i == uv7.M3) {
             invalidate();
-        } else if (i != sv7.Z2 && i != sv7.I3 && i != sv7.a3) {
-            if (i == sv7.A0) {
-                if (Objects.equals(objArr[0], glc.h(getCurrentAccount()).c0) && (messageObject = getMessageObject()) != null) {
+        } else if (i != uv7.Z2 && i != uv7.I3 && i != uv7.a3) {
+            if (i == uv7.A0) {
+                if (Objects.equals(objArr[0], ilc.h(getCurrentAccount()).c0) && (messageObject = getMessageObject()) != null) {
                     e0(messageObject, true);
                     return;
                 }
@@ -135,7 +135,7 @@ public abstract class fa2 extends lm1 {
             }
             super.didReceivedNotification(i, i2, objArr);
         } else {
-            bb7 messageObject2 = getMessageObject();
+            db7 messageObject2 = getMessageObject();
             if (messageObject2 != null) {
                 e0(messageObject2, true);
             }
@@ -149,7 +149,7 @@ public abstract class fa2 extends lm1 {
 
     @Override
     public int getBoundsLeft() {
-        bb7 bb7Var;
+        db7 db7Var;
         if (this.y0 == null) {
             return super.getBoundsLeft();
         }
@@ -159,7 +159,7 @@ public abstract class fa2 extends lm1 {
         q8Var.d(rectF);
         int i = (int) (this.z0 + rectF.left);
         int i2 = this.J / 2;
-        if (this.x.b != null && ((bb7Var = this.d0) == null || !bb7Var.j2)) {
+        if (this.x.b != null && ((db7Var = this.d0) == null || !db7Var.j2)) {
             i = Math.min(getPillLeft(), i);
         }
         return i2 + i;
@@ -167,7 +167,7 @@ public abstract class fa2 extends lm1 {
 
     @Override
     public int getBoundsRight() {
-        bb7 bb7Var;
+        db7 db7Var;
         if (this.y0 == null) {
             return super.getBoundsRight();
         }
@@ -177,7 +177,7 @@ public abstract class fa2 extends lm1 {
         q8Var.d(rectF);
         int ceil = (int) Math.ceil(this.z0 + rectF.right);
         int i = this.J / 2;
-        if (this.x.b != null && ((bb7Var = this.d0) == null || !bb7Var.j2)) {
+        if (this.x.b != null && ((db7Var = this.d0) == null || !db7Var.j2)) {
             ceil = Math.max(getPillRight(), ceil);
         }
         return i + ceil;
@@ -189,7 +189,7 @@ public abstract class fa2 extends lm1 {
     }
 
     @Override
-    public ta7 getCurrentPosition() {
+    public va7 getCurrentPosition() {
         return null;
     }
 
@@ -203,7 +203,7 @@ public abstract class fa2 extends lm1 {
         return 0.0f;
     }
 
-    public abstract q8 j0(bb7 bb7Var, boolean z);
+    public abstract q8 j0(db7 db7Var, boolean z);
 
     public void k0() {
         if (this.y0 != null) {
@@ -216,11 +216,11 @@ public abstract class fa2 extends lm1 {
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
         int currentAccount = getCurrentAccount();
-        sv7.f(currentAccount).b(this, sv7.Z2);
-        sv7.f(currentAccount).b(this, sv7.a3);
-        sv7.f(currentAccount).b(this, sv7.I3);
-        sv7.f(currentAccount).b(this, sv7.A0);
-        sv7.e().b(this, sv7.M3);
+        uv7.f(currentAccount).b(this, uv7.Z2);
+        uv7.f(currentAccount).b(this, uv7.a3);
+        uv7.f(currentAccount).b(this, uv7.I3);
+        uv7.f(currentAccount).b(this, uv7.A0);
+        uv7.e().b(this, uv7.M3);
         q8 q8Var = this.y0;
         if (q8Var != null) {
             q8Var.h();
@@ -231,11 +231,11 @@ public abstract class fa2 extends lm1 {
     public void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         int currentAccount = getCurrentAccount();
-        sv7.f(currentAccount).n(this, sv7.Z2);
-        sv7.f(currentAccount).n(this, sv7.a3);
-        sv7.f(currentAccount).n(this, sv7.I3);
-        sv7.f(currentAccount).n(this, sv7.A0);
-        sv7.e().n(this, sv7.M3);
+        uv7.f(currentAccount).n(this, uv7.Z2);
+        uv7.f(currentAccount).n(this, uv7.a3);
+        uv7.f(currentAccount).n(this, uv7.I3);
+        uv7.f(currentAccount).n(this, uv7.A0);
+        uv7.e().n(this, uv7.M3);
         q8 q8Var = this.y0;
         if (q8Var != null) {
             q8Var.c();
@@ -256,10 +256,10 @@ public abstract class fa2 extends lm1 {
     }
 
     @Override
-    public void w(bb7 bb7Var, boolean z, boolean z2) {
+    public void w(db7 db7Var, boolean z, boolean z2) {
         q8 q8Var;
         if (z) {
-            q8Var = j0(bb7Var, z2);
+            q8Var = j0(db7Var, z2);
         } else {
             q8Var = null;
         }

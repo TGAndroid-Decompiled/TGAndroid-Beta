@@ -1,3 +1,3 @@
 package defpackage;
-public final class hod extends Exception {
+public final class hod extends yed {
 }

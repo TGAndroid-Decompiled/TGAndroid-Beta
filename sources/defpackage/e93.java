@@ -8,7 +8,7 @@ public interface e93 {
 
     long T(long j, long j2);
 
-    qb9 V(long j);
+    sb9 V(long j);
 
     long Z1(long j);
 

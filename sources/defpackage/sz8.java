@@ -1,139 +1,229 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.ui.ProfileActivity;
-public final class sz8 extends naa {
-    public final caa[] f2;
-    public final ProfileActivity g2;
+public final class sz8 extends View {
+    public final byte a;
+    public final Object b;
 
-    public sz8(ProfileActivity profileActivity, ProfileActivity profileActivity2, Activity activity, Integer num, int i, ayb aybVar, int i2, caa[] caaVarArr) {
-        super(profileActivity2, activity, true, num, i, true, aybVar, i2);
-        this.g2 = profileActivity;
-        this.f2 = caaVarArr;
+    public sz8(Context context, cyb cybVar) {
+        super(context);
+        this.a = (byte) 3;
+        CheckBoxBase checkBoxBase = new CheckBoxBase(20, cybVar, this);
+        this.b = checkBoxBase;
+        checkBoxBase.h(gyb.Ql, gyb.t5, gyb.e7);
+        checkBoxBase.d(10);
+        checkBoxBase.k(true);
+        checkBoxBase.i(bm.M(5.0f));
     }
 
     @Override
-    public final boolean F(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        int i;
-        if (tL_starGiftUnique != null) {
-            i = ((e) this.g2).currentAccount;
-            if (e7b.v(i, false).k(tL_starGiftUnique.id) != null && mj7.e1().getInt("statusgiftpage", 0) < 2) {
-                return false;
-            }
-            return true;
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 13:
+                canvas.save();
+                zlb zlbVar = (zlb) this.b;
+                canvas.translate(zlbVar.d1.getX() + zlbVar.m0.getX(), zlbVar.d1.getY() + zlbVar.m0.getY());
+                plb plbVar = zlbVar.d1;
+                plbVar.k(canvas, plbVar.getBounds(), zlbVar.d1.getOver2Alpha());
+                canvas.restore();
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
         }
-        return true;
     }
 
     @Override
-    public final long getDialogId() {
-        return this.g2.a();
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 6:
+                super.draw(canvas);
+                wna wnaVar = (wna) this.b;
+                an0 an0Var = wnaVar.M2;
+                an0Var.setBounds(0, (getMeasuredHeight() - wnaVar.x2.d) - bm.M(72.0f), getMeasuredWidth(), getMeasuredHeight());
+                an0Var.draw(canvas);
+                return;
+            default:
+                super.draw(canvas);
+                return;
+        }
     }
 
     @Override
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        TLRPC.TL_inputEmojiStatusCollectible tL_inputEmojiStatusCollectible;
-        Long l2;
-        long j;
-        boolean z;
-        int i;
-        int i2;
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 3:
+                super.onAttachedToWindow();
+                ((CheckBoxBase) this.b).l = true;
+                return;
+            default:
+                super.onAttachedToWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 3:
+                super.onDetachedFromWindow();
+                ((CheckBoxBase) this.b).l = false;
+                return;
+            default:
+                super.onDetachedFromWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sz8.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 5:
+                super.onLayout(z, i, i2, i3, i4);
+                d9a d9aVar = (d9a) this.b;
+                int[] iArr = d9aVar.H;
+                getLocationOnScreen(iArr);
+                Rect rect = d9aVar.d;
+                int i5 = iArr[0];
+                rect.set(i5, iArr[1], getWidth() + i5, getHeight() + iArr[1]);
+                bm.Z1(d9aVar.c, rect, d9aVar.J, d9aVar.e);
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
         int i3;
-        caa[] caaVarArr = this.f2;
-        ProfileActivity profileActivity = this.g2;
-        if (tL_starGiftUnique != null) {
-            i = ((e) profileActivity).currentAccount;
-            TL_stars.SavedStarGift k = e7b.v(i, false).k(tL_starGiftUnique.id);
-            if (k != null && mj7.e1().getInt("statusgiftpage", 0) < 2) {
-                mj7.e1().edit().putInt("statusgiftpage", mj7.e1().getInt("statusgiftpage", 0) + 1).apply();
-                Context context = getContext();
-                i2 = ((e) profileActivity).currentAccount;
-                i3 = ((e) profileActivity).currentAccount;
-                t4b t4bVar = new t4b(context, i2, glc.h(i3).e(), profileActivity.A0, null);
-                t4bVar.j2(k, null);
-                t4bVar.p2();
-                t4bVar.show();
-                caa caaVar = caaVarArr[0];
-                if (caaVar != null) {
-                    profileActivity.k6 = null;
-                    caaVar.dismiss();
+        int i4;
+        int i5;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 3:
+                setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(24.0f));
+                return;
+            case 4:
+            case 5:
+            case 6:
+            case 8:
+            case 13:
+            default:
+                super.onMeasure(i, i2);
+                return;
+            case 7:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(((tna) obj).L.A1.R, 1073741824));
+                return;
+            case 9:
+                setMeasuredDimension(View.MeasureSpec.getSize(i), ((kua) obj).getMeasuredHeight());
+                return;
+            case 10:
+                m9b m9bVar = (m9b) obj;
+                if (m9bVar.I) {
+                    i3 = (m9bVar.q0().getMeasuredHeight() + m9bVar.J) - bm.M(16.0f);
+                } else {
+                    int M = bm.M(140.0f) + m9bVar.J;
+                    if (bm.M(24.0f) + m9bVar.E.getMeasuredHeight() > M) {
+                        i3 = bm.M(24.0f) + m9bVar.E.getMeasuredHeight();
+                    } else {
+                        i3 = M;
+                    }
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (i3 - 0.0f), 1073741824));
+                return;
+            case 11:
+                lcb lcbVar = (lcb) obj;
+                tcb tcbVar = lcbVar.d;
+                int size = View.MeasureSpec.getSize(i);
+                if (size <= 0) {
+                    size = ((View) getParent()).getMeasuredWidth();
+                }
+                int size2 = View.MeasureSpec.getSize(i2) - bm.M(4.0f);
+                int i6 = tcbVar.p3;
+                if (i6 > 0) {
+                    i4 = bm.M(4.0f) + i6;
+                } else {
+                    i4 = 0;
+                }
+                int max = Math.max(i4, (int) (size - Math.min(bm.M(4.0f) + ((lcbVar.b() - 1) * size2), tcbVar.g3 * size2)));
+                tcbVar.o3 = max;
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(max, 1073741824), i2);
+                return;
+            case 12:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(40.0f), 1073741824));
+                return;
+            case 14:
+                bsb bsbVar = (bsb) obj;
+                if (bsbVar.I) {
+                    i5 = (bsbVar.q0().getMeasuredHeight() + bsbVar.J) - bm.M(16.0f);
+                } else {
+                    int M2 = bm.M(140.0f) + bsbVar.J;
+                    if (bm.M(24.0f) + bsbVar.E.getMeasuredHeight() > M2) {
+                        i5 = bm.M(24.0f) + bsbVar.E.getMeasuredHeight();
+                    } else {
+                        i5 = M2;
+                    }
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (i5 - 0.0f), 1073741824));
+                return;
+        }
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                super.setAlpha(f);
+                View view = ((ProfileActivity) obj).fragmentView;
+                if (view != null) {
+                    view.invalidate();
                     return;
                 }
                 return;
-            }
-            TLRPC.TL_inputEmojiStatusCollectible tL_inputEmojiStatusCollectible2 = new TLRPC.TL_inputEmojiStatusCollectible();
-            tL_inputEmojiStatusCollectible2.collectible_id = tL_starGiftUnique.id;
-            tL_inputEmojiStatusCollectible = tL_inputEmojiStatusCollectible2;
-            if (num != null) {
-                tL_inputEmojiStatusCollectible2.flags |= 1;
-                tL_inputEmojiStatusCollectible2.until = num.intValue();
-                tL_inputEmojiStatusCollectible = tL_inputEmojiStatusCollectible2;
-            }
-        } else if (l == null) {
-            tL_inputEmojiStatusCollectible = new TLRPC.TL_emojiStatusEmpty();
-        } else {
-            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-            tL_emojiStatus.document_id = l.longValue();
-            tL_inputEmojiStatusCollectible = tL_emojiStatus;
-            if (num != null) {
-                tL_emojiStatus.flags |= 1;
-                tL_emojiStatus.until = num.intValue();
-                tL_inputEmojiStatusCollectible = tL_emojiStatus;
-            }
-        }
-        TLRPC.TL_emojiStatus tL_emojiStatus2 = tL_inputEmojiStatusCollectible;
-        if (tL_starGiftUnique != null) {
-            l2 = Long.valueOf(tL_starGiftUnique.id);
-        } else {
-            l2 = null;
-        }
-        profileActivity.F = l2;
-        mj7 messagesController = profileActivity.getMessagesController();
-        TLRPC.Chat chat = profileActivity.F2;
-        if (chat == null) {
-            j = 0;
-        } else {
-            j = -chat.id;
-        }
-        messagesController.v5(j, tL_emojiStatus2, tL_starGiftUnique, null);
-        om omVar = profileActivity.G;
-        if (omVar != null) {
-            if (l == null) {
-                if (profileActivity.F2 == null) {
-                    omVar.g(profileActivity.s2(), true);
-                } else {
-                    omVar.g(null, true);
+            case 15:
+                super.setAlpha(f);
+                View view2 = ((dac) obj).fragmentView;
+                if (view2 != null) {
+                    view2.invalidate();
+                    return;
                 }
-            } else {
-                omVar.j(l.longValue(), true);
-            }
-            om omVar2 = profileActivity.G;
-            if (tL_starGiftUnique != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            omVar2.m(z, true);
+                return;
+            default:
+                super.setAlpha(f);
+                return;
         }
-        if (l != null) {
-            yn ynVar = profileActivity.e0;
-            ?? obj = new Object();
-            long longValue = l.longValue();
-            obj.g = longValue;
-            obj.h = longValue;
-            ynVar.a(obj);
+    }
+
+    @Override
+    public final void setTranslationX(float f) {
+        switch (this.a) {
+            case 8:
+                super.setTranslationX(f);
+                invalidate();
+                return;
+            default:
+                super.setTranslationX(f);
+                return;
         }
-        profileActivity.X3();
-        profileActivity.Z3();
-        caa caaVar2 = caaVarArr[0];
-        if (caaVar2 != null) {
-            profileActivity.k6 = null;
-            caaVar2.dismiss();
-        }
+    }
+
+    public sz8(byte b, Context context, Object obj) {
+        super(context);
+        this.a = b;
+        this.b = obj;
     }
 }

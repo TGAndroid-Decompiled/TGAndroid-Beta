@@ -1,88 +1,58 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.KeyEvent;
-public final class op9 extends nwa {
-    public boolean U;
-    public final Paint V;
-    private final Path W;
-    public final RectF a0;
-    public final up9 b0;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class op9 implements x42 {
+    public final b32 a;
+    public final wp9 b;
 
-    public op9(up9 up9Var, Context context) {
-        super(context, null);
-        this.b0 = up9Var;
-        this.V = new Paint(1);
-        this.W = new Path();
-        this.a0 = new RectF();
+    public op9(wp9 wp9Var, b32 b32Var) {
+        this.b = wp9Var;
+        this.a = b32Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        up9 up9Var = this.b0;
-        Rect rect = up9Var.x;
-        int p1 = eyb.p1(up9Var.J, up9Var.getThemedColor(eyb.X5));
-        Paint paint = this.V;
-        paint.setColor(p1);
-        if (up9Var.F && up9Var.y != null) {
-            RectF rectF = this.a0;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            rectF.inset(-bm.M(7.0f), -bm.M(7.0f));
-            float U1 = bm.U1(bm.O(22.0f), 0.0f, up9Var.J);
-            bm.Y1(up9Var.J, up9Var.E, rectF, rectF);
-            rect.set(up9Var.y.getBounds());
-            up9Var.y.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-            up9Var.y.s(U1);
-            up9Var.y.setAlpha((int) ((1.0f - up9Var.J) * 255.0f));
-            up9Var.y.draw(canvas);
-            up9Var.y.setBounds(rect);
-            rectF.inset(bm.M(7.0f), bm.M(7.0f));
-            canvas.drawRoundRect(rectF, U1, U1, paint);
-            if (up9Var.w != null) {
-                canvas.save();
-                canvas.translate(bm.X1(up9Var.J, up9Var.H[0], up9Var.I[0]), bm.X1(up9Var.J, up9Var.H[1], up9Var.I[1]));
-                canvas.saveLayerAlpha(0.0f, 0.0f, up9Var.w.getWidth(), up9Var.w.getHeight(), (int) ((1.0f - up9Var.J) * 255.0f), 31);
-                up9Var.w.draw(canvas);
-                canvas.restore();
-                canvas.restore();
-                canvas.save();
-                canvas.translate(bm.U1(rectF.right, (up9Var.z0.getX() + (up9Var.b0.getX() + (up9Var.a0.getX() + up9Var.Z.getX()))) + up9Var.z0.getWidth(), up9Var.J) - up9Var.w.p2.getWidth(), bm.U1(rectF.bottom, (up9Var.z0.getY() + (up9Var.b0.getY() + (up9Var.a0.getY() + up9Var.Z.getY()))) + up9Var.z0.getHeight(), up9Var.J) - up9Var.w.p2.getHeight());
-                canvas.saveLayerAlpha(-bm.M(6.0f), -bm.M(6.0f), up9Var.w.p2.getWidth(), up9Var.w.p2.getHeight(), (int) ((1.0f - up9Var.J) * 255.0f), 31);
-                up9Var.w.p2.draw(canvas);
-                canvas.restore();
-                canvas.restore();
-            }
-            canvas.save();
-            super.dispatchDraw(canvas);
-            canvas.restore();
-            return;
+    public final void A() {
+        try {
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.setType("*/*");
+            this.b.startActivityForResult(intent, 21);
+        } catch (Exception e) {
+            cg4.g(e, true);
         }
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
-        super.dispatchDraw(canvas);
     }
 
     @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        int action = keyEvent.getAction();
-        up9 up9Var = this.b0;
-        if (action == 0 && keyEvent.getKeyCode() == 47 && keyEvent.isCtrlPressed()) {
-            if (up9Var.t0()) {
-                zu2.u(null, 2131745642, new m41(up9Var.Y, up9Var.getResourceProvider()), 2131623990, 36);
-                return true;
+    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        String str2;
+        boolean isEmpty = arrayList.isEmpty();
+        wp9 wp9Var = this.b;
+        if (!isEmpty) {
+            wp9Var.Q.e2((String) arrayList.get(0));
+        } else if (!arrayList3.isEmpty()) {
+            mr9 mr9Var = wp9Var.Q;
+            db7 db7Var = (db7) arrayList3.get(0);
+            mr9Var.getClass();
+            if (db7Var != null && db7Var.F0() != null) {
+                TLRPC.Document F0 = db7Var.F0();
+                TLRPC.Message message = db7Var.k;
+                if (message != null) {
+                    str2 = message.attachPath;
+                } else {
+                    str2 = null;
+                }
+                mr9Var.f2(F0, str2);
             }
-        } else if (!up9Var.Q.k3(keyEvent)) {
-            return super.dispatchKeyEvent(keyEvent);
         }
-        return true;
+        this.a.W(true);
     }
 
     @Override
-    public final boolean dispatchTouchEvent(android.view.MotionEvent r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.op9.dispatchTouchEvent(android.view.MotionEvent):boolean");
+    public final void T() {
+    }
+
+    @Override
+    public final void n(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

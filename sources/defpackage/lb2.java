@@ -20,8 +20,8 @@ public final class lb2 extends d6 {
         if (i == -1) {
             ub2Var.finishFragment();
         } else if (i == 1) {
-            fva fvaVar = ub2Var.r;
-            if (fvaVar == null || !fvaVar.y.f) {
+            hva hvaVar = ub2Var.r;
+            if (hvaVar == null || !hvaVar.y.f) {
                 String K = bf2.K(ub2Var.Y, false);
                 if (ub2Var.W && !TextUtils.isEmpty(K)) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ub2Var.getResourceProvider(), this.a);
@@ -30,7 +30,7 @@ public final class lb2 extends d6 {
                     } else {
                         i2 = 2131748418;
                     }
-                    String M0 = ii6.M0(i2, null);
+                    String M0 = ki6.M0(i2, null);
                     de deVar = alertDialog$Builder.a;
                     deVar.S = M0;
                     if (ub2Var.b0) {
@@ -38,9 +38,9 @@ public final class lb2 extends d6 {
                     } else {
                         i3 = 2131748419;
                     }
-                    deVar.U = bm.V2(ii6.a0(null, null, i3, e37.o(ub2Var.getMessagesController().P2, "/", K, new StringBuilder())));
-                    alertDialog$Builder.j(ii6.M0(2131751730, null), new ff1(this, (byte) 21));
-                    alertDialog$Builder.g(ii6.M0(2131752564, null), null);
+                    deVar.U = bm.V2(ki6.a0(null, null, i3, g37.o(ub2Var.getMessagesController().P2, "/", K, new StringBuilder())));
+                    alertDialog$Builder.j(ki6.M0(2131751730, null), new ff1(this, (byte) 21));
+                    alertDialog$Builder.g(ki6.M0(2131752564, null), null);
                     ub2Var.showDialog(deVar);
                     return;
                 }

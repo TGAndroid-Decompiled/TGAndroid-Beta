@@ -15,21 +15,21 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.PhotoViewer;
-public final class iq2 extends e implements iu5, ov7, qb4 {
+public final class iq2 extends e implements ku5, qv7, qb4 {
     public RadialProgressView E;
     public ad0 F;
-    public ju5 G;
+    public lu5 G;
     public TLRPC.FileLocation H;
     public w8 I;
     public TLRPC.Chat J;
     public TLRPC.ChatFull K;
     public final de[] L;
     public final gq2 M;
-    public j55 a;
+    public l55 a;
     public final on0 b;
     public long c;
     public p91 d;
-    public yjc e;
+    public akc e;
     public String f;
     public boolean h;
     public boolean n;
@@ -80,12 +80,12 @@ public final class iq2 extends e implements iu5, ov7, qb4 {
     }
 
     public final void b0(long j) {
-        mj7.s1(this.currentAccount).Z2(j, this.c, true, false, new eq2(this, (byte) 0));
+        oj7.s1(this.currentAccount).Z2(j, this.c, true, false, new eq2(this, (byte) 0));
     }
 
     public final void c0() {
         this.H = null;
-        mj7.s1(this.currentAccount).z(this.c, null, null, null, null, 0.0d, null, null, null, null);
+        oj7.s1(this.currentAccount).z(this.c, null, null, null, null, 0.0d, null, null, null, null);
         g0(false, true);
         this.x.n(null, null, this.F, this.J);
     }
@@ -99,14 +99,14 @@ public final class iq2 extends e implements iu5, ov7, qb4 {
         this.actionBar.setAddToContainer(false);
         this.actionBar.setAllowOverlayTitle(true);
         this.actionBar.setActionBarMenuOnItemClick(new ui2(this, (byte) 2));
-        j55 j55Var = new j55();
-        this.a = j55Var;
-        j55Var.a(getThemedColor(eyb.X5));
-        this.actionBar.T(new tm0(j55Var, j55Var, j55Var), s4e.o(this.resourceProvider), false);
+        l55 l55Var = new l55();
+        this.a = l55Var;
+        l55Var.a(getThemedColor(gyb.X5));
+        this.actionBar.T(new tm0(l55Var, l55Var, l55Var), u4e.o(this.resourceProvider), false);
         this.actionBar.R0 = true;
         p91 p91Var = new p91(this, context);
         this.d = p91Var;
-        gzb.h(eyb.U6, null, p91Var);
+        izb.h(gyb.U6, null, p91Var);
         this.F = new ad0(this.J);
         hq2 hq2Var = new hq2(context);
         this.s = hq2Var;
@@ -114,13 +114,13 @@ public final class iq2 extends e implements iu5, ov7, qb4 {
         this.x = this.s.a;
         String l = si3.l(this.J);
         this.f = l;
-        ayb aybVar = this.resourceProvider;
+        cyb cybVar = this.resourceProvider;
         kd kdVar = new kd(context, (byte) 15);
         gu0 gu0Var = new gu0(context, (byte) 2);
         kdVar.b = gu0Var;
-        gzb.X(gu0Var, eyb.A6, aybVar);
-        gzb.G(gu0Var, eyb.Rc, aybVar);
-        gzb.D(gu0Var, eyb.B6, aybVar);
+        izb.X(gu0Var, gyb.A6, cybVar);
+        izb.G(gu0Var, gyb.Rc, cybVar);
+        izb.D(gu0Var, gyb.B6, cybVar);
         gu0Var.setTextSize(1, 16.0f);
         gu0Var.setMaxLines(Integer.MAX_VALUE);
         gu0Var.setBackground(null);
@@ -128,65 +128,65 @@ public final class iq2 extends e implements iu5, ov7, qb4 {
         gu0Var.setInputType(gu0Var.getInputType() | 16384);
         gu0Var.setPadding(bm.M(4.0f), bm.M(10.0f), bm.M(4.0f), bm.M(11.0f));
         gu0Var.setMinHeight(bm.M(50.0f));
-        if (ii6.a0) {
+        if (ki6.a0) {
             i = 5;
         } else {
             i = 3;
         }
-        kdVar.addView(gu0Var, j3f.d(-1, -2.0f, i | 16, 13.0f, 0.0f, 13.0f, 0.0f));
+        kdVar.addView(gu0Var, l3f.d(-1, -2.0f, i | 16, 13.0f, 0.0f, 13.0f, 0.0f));
         this.r = kdVar;
         gu0Var.setText(l);
         ((gu0) this.r.b).setSelection(l.length());
         ((gu0) this.r.b).addTextChangedListener(new d7(this, (byte) 14));
         w8 w8Var = new w8(this, context);
         this.I = w8Var;
-        gzb.X(w8Var, eyb.Bi, getResourceProvider());
-        this.I.setText(ii6.M0(2131745586, null));
+        izb.X(w8Var, gyb.Bi, getResourceProvider());
+        this.I.setText(ki6.M0(2131745586, null));
         this.I.setTypeface(bm.o());
         this.I.setTextSize(1, 14.0f);
         this.I.setGravity(17);
         this.I.setVisibility(8);
         this.I.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
         this.I.setOnClickListener(new x81(this, (byte) 18));
-        t9f.a(this.I);
-        this.actionBar.addView(this.I, j3f.d(-2, 56.0f, 85, 0.0f, 0.0f, 12.0f, 0.0f));
+        v9f.a(this.I);
+        this.actionBar.addView(this.I, l3f.d(-2, 56.0f, 85, 0.0f, 0.0f, 12.0f, 0.0f));
         n91 n91Var = new n91(this, context);
         this.w = n91Var;
-        this.s.addView(n91Var, j3f.d(72, 72.0f, 81, 0.0f, 0.0f, 0.0f, 28.0f));
+        this.s.addView(n91Var, l3f.d(72, 72.0f, 81, 0.0f, 0.0f, 0.0f, 28.0f));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         this.E = radialProgressView;
         radialProgressView.setSize(bm.M(30.0f));
         this.E.setProgressColor(-1);
         this.E.setNoProgress(false);
-        this.s.addView(this.E, j3f.d(64, 64.0f, 81, 0.0f, 0.0f, 0.0f, 32.0f));
+        this.s.addView(this.E, l3f.d(64, 64.0f, 81, 0.0f, 0.0f, 0.0f, 32.0f));
         g0(false, false);
-        yjc yjcVar = new yjc(this, new eq2(this, (byte) 1), new fq2(this), new fq2(this));
-        this.e = yjcVar;
-        yjcVar.setClipToPadding(false);
-        yjc yjcVar2 = this.e;
-        tjc tjcVar = yjcVar2.h3;
-        tjcVar.r = false;
-        tjcVar.s = true;
-        yjcVar2.y1();
+        akc akcVar = new akc(this, new eq2(this, (byte) 1), new fq2(this), new fq2(this));
+        this.e = akcVar;
+        akcVar.setClipToPadding(false);
+        akc akcVar2 = this.e;
+        vjc vjcVar = akcVar2.h3;
+        vjcVar.r = false;
+        vjcVar.s = true;
+        akcVar2.y1();
         this.actionBar.setBackground(null);
-        this.d.addView(this.e, j3f.c(-1.0f, -1));
-        this.d.addView(this.actionBar, j3f.e(-1, -2, 48));
+        this.d.addView(this.e, l3f.c(-1.0f, -1));
+        this.d.addView(this.actionBar, l3f.e(-1, -2, 48));
         p91 p91Var2 = this.d;
         fq2 fq2Var = new fq2(this);
-        WeakHashMap weakHashMap = trc.a;
-        lrc.i(p91Var2, fq2Var);
+        WeakHashMap weakHashMap = vrc.a;
+        nrc.i(p91Var2, fq2Var);
         p91 p91Var3 = this.d;
         this.fragmentView = p91Var3;
         return p91Var3;
     }
 
-    public final void d0(iic iicVar) {
+    public final void d0(kic kicVar) {
         TLRPC.Chat M0;
         TLRPC.ChatPhoto chatPhoto;
-        int i = iicVar.d;
+        int i = kicVar.d;
         if (i == 140) {
             if (!this.G.g() && (chatPhoto = (M0 = getMessagesController().M0(Long.valueOf(this.c))).photo) != null && chatPhoto.photo_big != null) {
-                tt5 tt5Var = null;
+                vt5 vt5Var = null;
                 PhotoViewer.r0().T1(null, this, null);
                 TLRPC.ChatPhoto chatPhoto2 = M0.photo;
                 int i2 = chatPhoto2.dc_id;
@@ -197,21 +197,21 @@ public final class iq2 extends e implements iu5, ov7, qb4 {
                 if (chatFull != null) {
                     TLRPC.Photo photo = chatFull.chat_photo;
                     if ((photo instanceof TLRPC.TL_photo) && !photo.video_sizes.isEmpty()) {
-                        tt5Var = tt5.j(this.K.chat_photo.video_sizes.get(0), this.K.chat_photo);
+                        vt5Var = vt5.j(this.K.chat_photo.video_sizes.get(0), this.K.chat_photo);
                     }
                 }
-                PhotoViewer.r0().m1(null, M0.photo.photo_big, null, tt5Var, null, null, null, 0, this.M, null, 0L, 0L, 0L, true, null, null);
+                PhotoViewer.r0().m1(null, M0.photo.photo_big, null, vt5Var, null, null, null, 0, this.M, null, 0L, 0L, 0L, true, null, null);
                 return;
             }
             return;
         }
         boolean z = true;
         if (i == 141) {
-            ju5 ju5Var = this.G;
+            lu5 lu5Var = this.G;
             if (this.H == null) {
                 z = false;
             }
-            ju5Var.n(z, new dq2(this, (byte) 0), new h5((byte) 6), 0);
+            lu5Var.n(z, new dq2(this, (byte) 0), new h5((byte) 6), 0);
         } else if (i == 142) {
             Bundle bundle = new Bundle();
             bundle.putLong("chat_id", this.c);
@@ -239,7 +239,7 @@ public final class iq2 extends e implements iu5, ov7, qb4 {
         } else if (i == 146) {
             rr2.e(this.L, this, this.currentAccount, this.J);
         } else {
-            Object obj = iicVar.H;
+            Object obj = kicVar.H;
             if (obj instanceof TLRPC.Chat) {
                 presentFragment(gw1.da(-((TLRPC.Chat) obj).id));
             } else if (obj instanceof TLRPC.User) {
@@ -250,7 +250,7 @@ public final class iq2 extends e implements iu5, ov7, qb4 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == sv7.V) {
+        if (i == uv7.V) {
             TLRPC.ChatFull chatFull = (TLRPC.ChatFull) objArr[0];
             if (chatFull.id == this.c) {
                 this.K = chatFull;
@@ -285,14 +285,14 @@ public final class iq2 extends e implements iu5, ov7, qb4 {
         return true;
     }
 
-    public final boolean e0(iic iicVar, View view) {
+    public final boolean e0(kic kicVar, View view) {
         long j;
         boolean v;
         boolean z;
         boolean z2;
         boolean z3;
         int i;
-        Object obj = iicVar.H;
+        Object obj = kicVar.H;
         if (obj instanceof TLRPC.Chat) {
             TLRPC.Chat chat = (TLRPC.Chat) obj;
             j = -chat.id;
@@ -309,7 +309,7 @@ public final class iq2 extends e implements iu5, ov7, qb4 {
             if (obj instanceof TLRPC.User) {
                 TLRPC.User user = (TLRPC.User) obj;
                 j = user.id;
-                v = tlc.v(user);
+                v = wlc.v(user);
                 TLRPC.Chat chat3 = this.J;
                 if (chat3 != null && ((user.bot && user.bot_can_edit) || bf2.y(27, chat3))) {
                     z = true;
@@ -328,7 +328,7 @@ public final class iq2 extends e implements iu5, ov7, qb4 {
             z3 = true;
         }
         if (z4 || z3) {
-            t06 I = t06.I(this.d, null, view);
+            v06 I = v06.I(this.d, null, view);
             if (v) {
                 i = 2131751869;
             } else if (z2) {
@@ -336,8 +336,8 @@ public final class iq2 extends e implements iu5, ov7, qb4 {
             } else {
                 i = 2131751867;
             }
-            I.l(2131232432, ii6.M0(i, null), new cq2(this, j, (byte) 1), z3);
-            I.m(2131232097, new kn1(this, v, z2, j, (byte) 1), ii6.M0(2131751874, null), z4, true);
+            I.l(2131232432, ki6.M0(i, null), new cq2(this, j, (byte) 1), z3);
+            I.m(2131232097, new kn1(this, v, z2, j, (byte) 1), ki6.M0(2131751874, null), z4, true);
             I.Z(this.e.b1(view, true));
             I.c0();
             return true;
@@ -349,13 +349,13 @@ public final class iq2 extends e implements iu5, ov7, qb4 {
         if (this.n == z) {
             return;
         }
-        kb9 kb9Var = (kb9) this.e.I1(151);
-        if (kb9Var != null) {
-            kb9Var.a(!z);
+        mb9 mb9Var = (mb9) this.e.I1(151);
+        if (mb9Var != null) {
+            mb9Var.a(!z);
         }
-        kb9 kb9Var2 = (kb9) this.e.I1(150);
-        if (kb9Var2 != null) {
-            kb9Var2.a(z);
+        mb9 mb9Var2 = (mb9) this.e.I1(150);
+        if (mb9Var2 != null) {
+            mb9Var2.a(z);
         }
         this.n = z;
         a0();
@@ -405,7 +405,7 @@ public final class iq2 extends e implements iu5, ov7, qb4 {
     }
 
     @Override
-    public final zl8 getCloseIntoObject() {
+    public final bm8 getCloseIntoObject() {
         return null;
     }
 
@@ -439,21 +439,21 @@ public final class iq2 extends e implements iu5, ov7, qb4 {
         this.h = z;
         this.n = z;
         this.K = getMessagesController().N0(this.c);
-        ju5 ju5Var = new ju5(3, true, true);
-        this.G = ju5Var;
-        ju5Var.a = this;
-        ju5Var.b = this;
-        getNotificationCenter().b(this, sv7.V);
+        lu5 lu5Var = new lu5(3, true, true);
+        this.G = lu5Var;
+        lu5Var.a = this;
+        lu5Var.b = this;
+        getNotificationCenter().b(this, uv7.V);
         return super.onFragmentCreate();
     }
 
     @Override
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        getNotificationCenter().n(this, sv7.V);
-        ju5 ju5Var = this.G;
-        if (ju5Var != null) {
-            ju5Var.c();
+        getNotificationCenter().n(this, uv7.V);
+        lu5 lu5Var = this.G;
+        if (lu5Var != null) {
+            lu5Var.c();
         }
     }
 
@@ -478,9 +478,9 @@ public final class iq2 extends e implements iu5, ov7, qb4 {
     public final void onThemeColorsChanged() {
         super.onThemeColorsChanged();
         try {
-            j55 j55Var = this.a;
-            if (j55Var != null) {
-                j55Var.a(getThemedColor(eyb.X5));
+            l55 l55Var = this.a;
+            if (l55Var != null) {
+                l55Var.a(getThemedColor(gyb.X5));
             }
             a aVar = this.actionBar;
             if (aVar != null) {
@@ -493,17 +493,17 @@ public final class iq2 extends e implements iu5, ov7, qb4 {
 
     @Override
     public final void restoreSelfArgs(Bundle bundle) {
-        ju5 ju5Var = this.G;
-        if (ju5Var != null) {
-            ju5Var.f = bundle.getString("path");
+        lu5 lu5Var = this.G;
+        if (lu5Var != null) {
+            lu5Var.f = bundle.getString("path");
         }
     }
 
     @Override
     public final void saveSelfArgs(Bundle bundle) {
         String str;
-        ju5 ju5Var = this.G;
-        if (ju5Var != null && (str = ju5Var.f) != null) {
+        lu5 lu5Var = this.G;
+        if (lu5Var != null && (str = lu5Var.f) != null) {
             bundle.putString("path", str);
         }
         kd kdVar = this.r;

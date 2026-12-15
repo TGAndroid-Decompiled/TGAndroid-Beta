@@ -1,5 +1,5 @@
 package defpackage;
-public final class g84 implements y1a {
+public final class g84 implements a2a {
     public final is4 a;
     public long[] c;
     public boolean d;
@@ -36,14 +36,14 @@ public final class g84 implements y1a {
         this.c = jArr;
         long j3 = this.n;
         if (j3 != -9223372036854775807L) {
-            int b = pmc.b(jArr, j3, true);
+            int b = smc.b(jArr, j3, true);
             this.h = b;
             if (this.d && b == this.c.length) {
                 j2 = j3;
             }
             this.n = j2;
         } else if (j != -9223372036854775807L) {
-            this.h = pmc.b(jArr, j, false);
+            this.h = smc.b(jArr, j, false);
         }
     }
 
@@ -54,7 +54,7 @@ public final class g84 implements y1a {
 
     @Override
     public final int o(long j) {
-        int max = Math.max(this.h, pmc.b(this.c, j, true));
+        int max = Math.max(this.h, smc.b(this.c, j, true));
         int i = max - this.h;
         this.h = max;
         return i;

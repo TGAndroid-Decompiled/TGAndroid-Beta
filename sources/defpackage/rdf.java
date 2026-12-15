@@ -1,17 +1,13 @@
 package defpackage;
-public final class rdf implements gz7 {
-    public static final rdf a = new Object();
-
-    static {
-        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+public abstract class rdf {
+    public static byte a(long j) {
+        boolean z;
+        if ((j >> 8) == 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        throw new ClassCastException();
+        o7f.d(j, "out of range: %s", z);
+        return (byte) j;
     }
 }

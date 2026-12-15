@@ -24,8 +24,8 @@ public final class vo2 extends ScrollView {
         int M = bm.M(36.0f);
         RectF rectF = bm.P;
         rectF.set((getMeasuredWidth() - M) / 2.0f, y, (getMeasuredWidth() + M) / 2.0f, bm.M(4.0f) + y);
-        eyb.q0.setColor(-10790053);
-        canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), eyb.q0);
+        gyb.q0.setColor(-10790053);
+        canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), gyb.q0);
     }
 
     @Override

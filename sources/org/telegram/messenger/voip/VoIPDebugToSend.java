@@ -37,7 +37,7 @@ public class VoIPDebugToSend {
     }
 
     public void lambda$done$1(File file, TL_phone.saveCallDebug savecalldebug) {
-        xf4.H(this.currentAccount).h0(new uo9(this, savecalldebug, (byte) 23), file.getAbsolutePath());
+        xf4.H(this.currentAccount).h0(new wo9(this, savecalldebug, (byte) 23), file.getAbsolutePath());
     }
 
     public void lambda$done$2(Data data, File file, TL_phone.saveCallDebug savecalldebug) {
@@ -54,7 +54,7 @@ public class VoIPDebugToSend {
                 } else {
                     gZIPOutputStream.close();
                     bufferedInputStream.close();
-                    bm.f3(new hub(this, file, savecalldebug, (byte) 24));
+                    bm.f3(new jub(this, file, savecalldebug, (byte) 24));
                     return;
                 }
             }
@@ -103,7 +103,7 @@ public class VoIPDebugToSend {
     public void push(long j, long j2, Instance.FinalState finalState, String str) {
         if (TextUtils.isEmpty(finalState.debugLog)) {
             try {
-                finalState.debugLog = VoIPService.getStringFromFile(jvc.e(String.valueOf(j)));
+                finalState.debugLog = VoIPService.getStringFromFile(lvc.e(String.valueOf(j)));
             } catch (Exception e) {
                 e.printStackTrace();
             }

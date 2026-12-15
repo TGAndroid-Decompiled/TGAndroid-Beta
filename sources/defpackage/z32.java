@@ -53,7 +53,7 @@ public final class z32 extends p22 {
             this.d.h2.getTitleTextView().setBuildFullLayout(true);
         } catch (Exception unused) {
         }
-        setHeaderTitle(ii6.M0(2131745297, null));
+        setHeaderTitle(ki6.M0(2131745297, null));
         this.L.g1(0, 0);
     }
 
@@ -70,10 +70,10 @@ public final class z32 extends p22 {
             return Integer.MAX_VALUE;
         }
         View childAt = cvVar.getChildAt(0);
-        of9 of9Var = (of9) cvVar.I(childAt);
+        qf9 qf9Var = (qf9) cvVar.I(childAt);
         int top = childAt.getTop();
         int M = bm.M(7.0f);
-        if (top < bm.M(7.0f) || of9Var == null || of9Var.b() != 0) {
+        if (top < bm.M(7.0f) || qf9Var == null || qf9Var.b() != 0) {
             top = M;
         }
         cvVar.setTopGlowOffset(top);

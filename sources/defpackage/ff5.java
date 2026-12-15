@@ -1,53 +1,47 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ActionBar.a;
-public final class ff5 extends vg9 {
-    public final vf5 a;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import org.telegram.ui.LaunchActivity;
+public final class ff5 extends yva {
+    public LinearGradient O0;
+    public int P0;
+    public final Matrix Q0;
+    public float R0;
+    public float S0;
+    public float T0;
+    public float U0;
+    public float V0;
+    public long W0;
+    public final xf5 X0;
 
-    public ff5(vf5 vf5Var) {
-        this.a = vf5Var;
+    public ff5(xf5 xf5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.X0 = xf5Var;
+        this.Q0 = new Matrix();
+        this.R0 = -1.0f;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        of9 of9Var;
-        vf5 vf5Var = this.a;
-        ef5 ef5Var = vf5Var.F1;
-        if (i == 0) {
-            int M = bm.M(74.0f);
-            ef5Var.getChildAt(0);
-            if ((vf5Var.o2 - M) + vf5Var.r0 < a.getCurrentActionBarHeight() && ef5Var.canScrollVertically(1) && (of9Var = (of9) ef5Var.M(0)) != null) {
-                View view = of9Var.a;
-                if (view.getTop() > 0) {
-                    ef5Var.B0(0, view.getTop(), null);
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        wm5 wm5Var = vf5Var.b2;
-        if (wm5Var != null) {
-            wm5Var.a();
-        }
-        wm5 wm5Var2 = vf5Var.c2;
-        if (wm5Var2 != null) {
-            wm5Var2.a();
+    public final void d(int i) {
+        super.d(i);
+        int textWidth = getTextWidth();
+        if (textWidth != this.P0) {
+            float f = textWidth;
+            this.V0 = 1.3f * f;
+            float f2 = f * 2.0f;
+            int v0 = gyb.v0(null, gyb.Rh, false);
+            int v02 = gyb.v0(null, gyb.Th, false);
+            int i2 = gyb.Sh;
+            this.O0 = new LinearGradient(0.0f, getTextHeight(), f2, 0.0f, new int[]{v0, v02, gyb.v0(null, i2, false), gyb.v0(null, i2, false)}, new float[]{0.0f, 0.38f, 0.76f, 1.0f}, Shader.TileMode.CLAMP);
+            getPaint().setShader(this.O0);
+            this.P0 = textWidth;
         }
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        ze2 ze2Var;
-        vf5 vf5Var = this.a;
-        if (vf5Var.F1.getChildCount() > 0 && (ze2Var = vf5Var.P2) != null) {
-            if (!ze2Var.u && !ze2Var.t && vf5Var.N1.M0() > vf5Var.E1.G - 5) {
-                vf5Var.P2.l(false);
-            }
-            vf5Var.A1();
-            vf5Var.b.invalidate();
-        }
+    public final void onDraw(android.graphics.Canvas r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ff5.onDraw(android.graphics.Canvas):void");
     }
 }

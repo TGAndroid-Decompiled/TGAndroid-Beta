@@ -1,12 +1,8 @@
 package defpackage;
-public interface owb {
-    int getBottom();
+public final class owb {
+    public final String a;
 
-    int getTop();
-
-    float getX();
-
-    float getY();
-
-    void invalidate();
+    public owb(String str) {
+        this.a = str;
+    }
 }

@@ -19,22 +19,22 @@ public final class wg2 implements Executor {
                 ((tr3) obj).b(runnable);
                 return;
             case 1:
-                ((crb) obj).e(runnable);
+                ((erb) obj).e(runnable);
                 return;
             case 2:
-                ((t55) obj).post(runnable);
+                ((v55) obj).post(runnable);
                 return;
             case 3:
-                pmc.X(((e47) obj).l, runnable);
+                smc.X(((g47) obj).l, runnable);
                 return;
             case 4:
-                ((v47) obj).m0(runnable);
+                ((x47) obj).m0(runnable);
                 return;
             case 5:
-                ((x57) obj).R(runnable);
+                ((z57) obj).R(runnable);
                 return;
             case 6:
-                ((p0a) obj).b.post(runnable);
+                ((r0a) obj).b.post(runnable);
                 return;
             default:
                 ((ur3) obj).postRunnable(runnable);

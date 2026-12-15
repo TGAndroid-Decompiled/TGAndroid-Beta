@@ -1,16 +1,17 @@
 package defpackage;
+public final class qd5 extends ve3 {
+    public final xf5 F;
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class qd5 extends pg9 {
+    public qd5(xf5 xf5Var) {
+        this.F = xf5Var;
+    }
+
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, ch9 ch9Var) {
-        RecyclerView.T(view);
-        if (!vf5.q5) {
-            rect.set(bm.M(4.0f), 0, bm.M(4.0f), 0);
-        } else {
-            rect.set(0, bm.M(4.0f), 0, bm.M(4.0f));
-        }
+    public final void P(hh9 hh9Var) {
+        xf5 xf5Var = this.F;
+        xf5Var.F1.invalidate();
+        xf5Var.P3.invalidate();
+        xf5Var.b.invalidate();
+        xf5Var.A1();
     }
 }

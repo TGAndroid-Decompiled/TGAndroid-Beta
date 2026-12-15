@@ -1,73 +1,58 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.util.LruCache;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.messenger.support.LongSparseLongArray;
 import org.telegram.tgnet.TLRPC;
 public final class slc {
+    public static final slc[] f = new slc[4];
     public final int a;
-    public final LruCache b = new LruCache(100);
-    public final HashMap c = new HashMap();
+    public final LongSparseLongArray b = new LongSparseLongArray();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public final rlc e = new rlc(this);
 
     public slc(int i) {
         this.a = i;
     }
 
-    public final m2c a(String str, String str2, zmc zmcVar) {
-        TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername;
-        if (TextUtils.isEmpty(str2)) {
-            LruCache lruCache = this.b;
-            rlc rlcVar = (rlc) lruCache.get(str);
-            if (rlcVar != null) {
-                long j = rlcVar.a;
-                if (System.currentTimeMillis() - rlcVar.b < 3600000) {
-                    zmcVar.a(Long.valueOf(j));
-                    cg4.b("resolve username from cache " + str + " " + j);
-                    return null;
+    public final void a(gg9 gg9Var) {
+        long j;
+        TLRPC.UserStatus userStatus;
+        long currentTimeMillis = System.currentTimeMillis();
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        for (int i = 0; i < gg9Var.getChildCount(); i++) {
+            View childAt = gg9Var.getChildAt(i);
+            if (childAt instanceof ki3) {
+                j = ((ki3) childAt).getDialogId();
+            } else if (childAt instanceof elc) {
+                j = ((elc) childAt).getDialogId();
+            } else {
+                j = 0;
+            }
+            int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+            LongSparseLongArray longSparseLongArray = this.b;
+            int i3 = this.a;
+            if (i2 > 0) {
+                TLRPC.User X1 = oj7.s1(i3).X1(Long.valueOf(j));
+                if (X1 != null && !X1.bot && !X1.self && !X1.contact && (userStatus = X1.status) != null && !(userStatus instanceof TLRPC.TL_userStatusEmpty) && currentTimeMillis - longSparseLongArray.get(j, 0L) > 3600000) {
+                    longSparseLongArray.put(j, currentTimeMillis);
+                    arrayList.add(Long.valueOf(j));
                 }
-                lruCache.remove(str);
+            } else {
+                TLRPC.Chat M0 = oj7.s1(i3).M0(Long.valueOf(-j));
+                if (bf2.T(M0) && !bf2.p0(M0) && currentTimeMillis - longSparseLongArray.get(j, 0L) > 3600000) {
+                    longSparseLongArray.put(j, currentTimeMillis);
+                    arrayList.add(Long.valueOf(j));
+                }
             }
         }
-        HashMap hashMap = this.c;
-        ArrayList arrayList = (ArrayList) hashMap.get(str);
-        if (arrayList != null) {
-            arrayList.add(zmcVar);
-            return null;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        arrayList2.add(zmcVar);
-        hashMap.put(str, arrayList2);
-        Typeface typeface = bm.a;
-        try {
-            Double.parseDouble(str);
-            TLRPC.TL_contacts_resolvePhone tL_contacts_resolvePhone = new TLRPC.TL_contacts_resolvePhone();
-            tL_contacts_resolvePhone.phone = str;
-            tL_contacts_resolveUsername = tL_contacts_resolvePhone;
-        } catch (NumberFormatException unused) {
-            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername2 = new TLRPC.TL_contacts_resolveUsername();
-            tL_contacts_resolveUsername2.username = str;
-            if (!TextUtils.isEmpty(str2)) {
-                tL_contacts_resolveUsername2.flags |= 1;
-                tL_contacts_resolveUsername2.referer = str2;
-            }
-            tL_contacts_resolveUsername = tL_contacts_resolveUsername2;
-        }
-        return new m2c(this, str, ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_resolveUsername, new u2b(this, str, (byte) 20)), (byte) 3);
-    }
-
-    public final void b(TLRPC.User user, TLRPC.User user2) {
-        String str;
-        if (user != null && user2 != null && (str = user.username) != null && !TextUtils.equals(str, user2.username)) {
-            String str2 = user.username;
-            LruCache lruCache = this.b;
-            lruCache.remove(str2);
-            String str3 = user2.username;
-            if (str3 != null) {
-                lruCache.put(str3, new rlc(user2.id));
-            }
+        if (!arrayList.isEmpty()) {
+            this.d.addAll(arrayList);
+            rlc rlcVar = this.e;
+            bm.r(rlcVar);
+            bm.g3(rlcVar, 300L);
         }
     }
 }

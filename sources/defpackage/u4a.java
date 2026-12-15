@@ -1,83 +1,77 @@
 package defpackage;
 
 import java.util.ArrayList;
-public final class u4a extends due {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final ArrayList f;
-    public final int g;
-    public final int h;
-    public final ArrayList i;
-    public final y4a j;
+public final class u4a implements Runnable {
+    public final byte a = 1;
+    public final a5a b;
+    public final String c;
+    public final ArrayList d;
+    public final ArrayList e;
 
-    public u4a(y4a y4aVar, int i, int i2, int i3, int i4, int i5, ArrayList arrayList, int i6, int i7, ArrayList arrayList2) {
-        this.j = y4aVar;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = arrayList;
-        this.g = i6;
-        this.h = i7;
-        this.i = arrayList2;
+    public u4a(a5a a5aVar, String str, ArrayList arrayList, ArrayList arrayList2) {
+        this.b = a5aVar;
+        this.c = str;
+        this.d = arrayList;
+        this.e = arrayList2;
     }
 
     @Override
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
-    }
-
-    @Override
-    public final boolean b(int i, int i2) {
-        bb7 bb7Var;
-        y4a y4aVar = this.j;
-        if (i >= 0 && i2 >= 0) {
-            if (i != this.b || i2 != y4aVar.s) {
-                if (i == this.c && i2 == y4aVar.y) {
-                    return true;
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.e;
+        ArrayList arrayList2 = this.d;
+        String str = this.c;
+        a5a a5aVar = this.b;
+        switch (b) {
+            case 0:
+                int i = a5aVar.d;
+                ArrayList arrayList3 = new ArrayList();
+                ArrayList arrayList4 = new ArrayList();
+                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                    String C = xf4.C(((db7) arrayList2.get(i2)).F0());
+                    if (C != null && C.toLowerCase().contains(str)) {
+                        db7 db7Var = new db7(i, ((db7) arrayList2.get(i2)).k, false, false);
+                        db7Var.z0 = ((db7) arrayList2.get(i2)).z0;
+                        db7Var.O5(a5aVar.L, true);
+                        arrayList3.add(db7Var);
+                    }
                 }
-            } else {
-                return true;
-            }
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    String C2 = xf4.C(((db7) arrayList.get(i3)).F0());
+                    if (C2 != null && C2.toLowerCase().contains(str)) {
+                        db7 db7Var2 = new db7(i, ((db7) arrayList.get(i3)).k, false, false);
+                        db7Var2.z0 = ((db7) arrayList.get(i3)).z0;
+                        db7Var2.O5(a5aVar.L, true);
+                        arrayList4.add(db7Var2);
+                    }
+                }
+                bm.f3(new u4a(a5aVar, str, arrayList3, arrayList4));
+                return;
+            default:
+                zcb zcbVar = a5aVar.a;
+                if (str.equals(a5aVar.M)) {
+                    if (a5aVar.r == 0) {
+                        a5aVar.O.b(0);
+                    }
+                    a5aVar.e(arrayList2, arrayList, true);
+                    if (a5aVar.r == 0) {
+                        zcbVar.e(false, true);
+                        id6 id6Var = zcbVar.e;
+                        zcbVar.d.setText(ki6.M0(2131745440, null));
+                        id6Var.setVisibility(0);
+                        id6Var.setText(ki6.M0(2131745447, null));
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        bb7 bb7Var2 = null;
-        int i3 = this.d;
-        if (i >= i3 && i < this.e) {
-            bb7Var = (bb7) this.f.get(i - i3);
-        } else {
-            int i4 = this.g;
-            if (i >= i4 && i < this.h) {
-                bb7Var = (bb7) this.i.get(i - i4);
-            } else {
-                bb7Var = null;
-            }
-        }
-        int i5 = y4aVar.w;
-        if (i2 >= i5 && i2 < y4aVar.x) {
-            bb7Var2 = (bb7) y4aVar.e.get(i2 - i5);
-        } else {
-            int i6 = y4aVar.E;
-            if (i2 >= i6 && i2 < y4aVar.F) {
-                bb7Var2 = (bb7) y4aVar.f.get(i2 - i6);
-            }
-        }
-        if (bb7Var2 != null && bb7Var != null && bb7Var2.F0() != null && bb7Var.F0() != null && bb7Var2.F0().id == bb7Var.F0().id) {
-            return true;
-        }
-        return false;
     }
 
-    @Override
-    public final int c() {
-        return this.j.r;
-    }
-
-    @Override
-    public final int d() {
-        return this.a;
+    public u4a(a5a a5aVar, ArrayList arrayList, String str, ArrayList arrayList2) {
+        this.b = a5aVar;
+        this.d = arrayList;
+        this.c = str;
+        this.e = arrayList2;
     }
 }

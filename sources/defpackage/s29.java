@@ -1,31 +1,29 @@
 package defpackage;
-public final class s29 implements Runnable {
-    public final byte a;
-    public final g39 b;
-    public final int c;
+public final class s29 implements qb4, wmc {
+    public final opa a;
 
-    public s29(g39 g39Var, int i, byte b) {
-        this.a = b;
-        this.b = g39Var;
-        this.c = i;
+    public s29(opa opaVar) {
+        this.a = opaVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        g39 g39Var = this.b;
-        switch (b) {
-            case 0:
-                g39Var.f.scrollBy(0, i);
-                return;
-            default:
-                za zaVar = g39Var.f;
-                if (zaVar != null) {
-                    zaVar.setSpanCount(i);
-                    return;
-                }
-                return;
+    public final Object f(Integer num, Object obj) {
+        Integer num2 = (Integer) obj;
+        opa opaVar = this.a;
+        opaVar.j();
+        if (num.intValue() == -1) {
+            opaVar.i(new r29(opaVar, (byte) 1), null);
+            return Boolean.TRUE;
         }
+        return Boolean.FALSE;
+    }
+
+    @Override
+    public final void u(int i, float f, float f2, rb4 rb4Var) {
+        this.a.o();
+    }
+
+    @Override
+    public final void E(float f, int i) {
     }
 }

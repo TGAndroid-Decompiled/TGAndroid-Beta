@@ -1,10 +1,10 @@
 package defpackage;
 
 import android.content.Context;
-public final class gc4 extends hx4 {
+public final class gc4 extends jx4 {
     public final byte j0;
 
-    public gc4(nu8 nu8Var, Context context, int i, int i2, Context context2) {
+    public gc4(pu8 pu8Var, Context context, int i, int i2, Context context2) {
         super(context, i, i2);
         this.j0 = (byte) 4;
     }

@@ -24,7 +24,7 @@ public final class wd3 extends d84 implements Runnable {
     }
 
     @Override
-    public final es3 a(long j, x2c x2cVar, d03 d03Var) {
+    public final es3 a(long j, z2c z2cVar, d03 d03Var) {
         long j2 = 0;
         if (j > 0) {
             if (j >= 9223372036854L) {
@@ -35,11 +35,11 @@ public final class wd3 extends d84 implements Runnable {
         }
         if (j2 < 4611686018427387903L) {
             long nanoTime = System.nanoTime();
-            a84 a84Var = new a84(j2 + nanoTime, x2cVar);
+            a84 a84Var = new a84(j2 + nanoTime, z2cVar);
             p(nanoTime, a84Var);
             return a84Var;
         }
-        return zu7.a;
+        return bv7.a;
     }
 
     @Override
@@ -99,7 +99,7 @@ public final class wd3 extends d84 implements Runnable {
         boolean z;
         boolean z2;
         boolean n;
-        m1c.a.set(this);
+        o1c.a.set(this);
         try {
             synchronized (this) {
                 int i = debugStatus;

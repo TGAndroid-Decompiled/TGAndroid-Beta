@@ -6,7 +6,7 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.play.core.integrity.IntegrityTokenResponse;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.Dictation.DictationAsr;
-public final class wv2 implements OnSuccessListener, OnFailureListener, ohb {
+public final class wv2 implements OnSuccessListener, OnFailureListener, qhb {
     public final int a;
     public final long b;
     public final int c;
@@ -20,22 +20,22 @@ public final class wv2 implements OnSuccessListener, OnFailureListener, ohb {
     }
 
     @Override
-    public final void a(nhb nhbVar, boolean z) {
+    public final void a(phb phbVar, boolean z) {
         String str;
         String str2;
-        vhb vhbVar = (vhb) this.d;
+        xhb xhbVar = (xhb) this.d;
         String[] strArr = new String[1];
         boolean[] zArr = new boolean[1];
         int i = this.a;
         lp3 lp3Var = null;
-        if (!z && nhbVar != null && nhbVar.a != null) {
+        if (!z && phbVar != null && phbVar.a != null) {
             long elapsedRealtime = SystemClock.elapsedRealtime();
             try {
-                lp3Var = DictationAsr.t(nhbVar.a, strArr, zArr);
+                lp3Var = DictationAsr.t(phbVar.a, strArr, zArr);
             } catch (Throwable th) {
                 cg4.e("Dictation: captions: can't hear the video", th);
             }
-            StringBuilder l = qs9.l(i, "Dictation: captions: chunk ", " heard in ");
+            StringBuilder l = ss9.l(i, "Dictation: captions: chunk ", " heard in ");
             l.append(SystemClock.elapsedRealtime() - elapsedRealtime);
             l.append(" ms (decoded in ");
             l.append(elapsedRealtime - this.b);
@@ -56,9 +56,9 @@ public final class wv2 implements OnSuccessListener, OnFailureListener, ohb {
                     str = "no verdict";
                 }
             }
-            qs9.r(str, l);
+            ss9.r(str, l);
         }
-        bm.f3(new pl7(vhbVar, i, z, this.c, lp3Var, zArr, nhbVar, strArr));
+        bm.f3(new rl7(xhbVar, i, z, this.c, lp3Var, zArr, phbVar, strArr));
     }
 
     @Override
@@ -71,8 +71,8 @@ public final class wv2 implements OnSuccessListener, OnFailureListener, ohb {
         ConnectionsManager.lambda$onIntegrityCheckClassic$25(this.a, this.b, this.c, (String) this.d, (IntegrityTokenResponse) obj);
     }
 
-    public wv2(vhb vhbVar, int i, long j, int i2) {
-        this.d = vhbVar;
+    public wv2(xhb xhbVar, int i, long j, int i2) {
+        this.d = xhbVar;
         this.a = i;
         this.b = j;
         this.c = i2;

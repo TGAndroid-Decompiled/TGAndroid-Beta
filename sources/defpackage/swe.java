@@ -1,11 +1,17 @@
 package defpackage;
-public final class swe {
-    public static final xid a;
+public final class swe implements iz7 {
+    public static final swe a = new Object();
 
     static {
-        int i = gyd.r;
-        Object[] objArr = p1e.F;
-        new t2e("FIDO");
-        a = new xid(Boolean.FALSE, (byte) 3);
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

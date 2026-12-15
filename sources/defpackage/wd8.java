@@ -1,51 +1,37 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class wd8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final ff8 b;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+public final class wd8 extends lp2 {
+    public final byte E;
 
-    public wd8(ff8 ff8Var, byte b) {
-        this.a = b;
-        this.b = ff8Var;
+    public wd8(Drawable drawable, Drawable drawable2, int i, int i2) {
+        super(drawable, drawable2, i, i2);
+        this.E = (byte) 3;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        ae8 ae8Var;
-        Runnable runnable;
-        byte b = this.a;
-        ff8 ff8Var = this.b;
-        switch (b) {
-            case 0:
-                ff8Var.U2 = 0.0f;
-                ff8Var.S2.setAlpha(1.0f);
-                ff8Var.S2.setVisibility(8);
-                ff8Var.S2.k();
-                return;
-            default:
-                super.onAnimationEnd(animator);
-                ff8Var.o2.e();
-                ff8Var.i2 = ff8Var.P1;
-                yd8 yd8Var = ff8Var.C1;
-                if (yd8Var != null && (runnable = yd8Var.x) != null) {
-                    runnable.run();
-                    yd8Var.x = null;
-                }
-                if (ff8Var.l1 && !ff8Var.W1) {
-                    qmb qmbVar = ((hmb) ff8Var.r1).d;
-                    if (qmbVar.y) {
-                        qmbVar.y = false;
-                        qmbVar.U();
-                    }
-                }
-                if (!ff8Var.W1 && (ae8Var = ff8Var.E2) != null) {
-                    ae8Var.setVisibility(8);
-                }
-                ff8Var.w2 = true;
-                ff8Var.invalidate();
-                return;
-        }
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.E;
+    }
+
+    public wd8(Drawable drawable, Drawable drawable2, byte b) {
+        super(drawable, drawable2);
+        this.E = b;
+    }
+
+    private final void a(ColorFilter colorFilter) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
+    }
+
+    private final void d(ColorFilter colorFilter) {
+    }
+
+    private final void e(ColorFilter colorFilter) {
     }
 }

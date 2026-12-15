@@ -10,7 +10,7 @@ public final class ez3 extends fu3 {
     public int O;
     public ArrayList P;
     public final ArrayList Q = new ArrayList();
-    public final boolean R = ze6.e(8200);
+    public final boolean R = bf6.e(8200);
     public final gz3 S;
 
     public ez3(gz3 gz3Var) {
@@ -124,9 +124,9 @@ public final class ez3 extends fu3 {
         while (true) {
             ArrayList arrayList = this.Q;
             if (i < arrayList.size()) {
-                vt5 vt5Var = ((fz3) arrayList.get(i)).n[this.L];
-                if (vt5Var != null) {
-                    vt5Var.c();
+                xt5 xt5Var = ((fz3) arrayList.get(i)).n[this.L];
+                if (xt5Var != null) {
+                    xt5Var.c();
                 }
                 i++;
             } else {

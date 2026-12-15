@@ -1,9 +1,10 @@
 package defpackage;
-public abstract class kda {
-    public static final int a = bbf.b(100, 12, "kotlinx.coroutines.semaphore.maxSpinCycles");
-    public static final zk9 b = new zk9("PERMIT", (byte) 1);
-    public static final zk9 c = new zk9("TAKEN", (byte) 1);
-    public static final zk9 d = new zk9("BROKEN", (byte) 1);
-    public static final zk9 e = new zk9("CANCELLED", (byte) 1);
-    public static final int f = bbf.b(16, 12, "kotlinx.coroutines.semaphore.segmentSize");
+public final class kda extends vw4 implements jw4 {
+    public static final kda a = new vw4(2, mda.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        int i = mda.a;
+        return new nda(((Number) obj).longValue(), (nda) obj2, 0);
+    }
 }

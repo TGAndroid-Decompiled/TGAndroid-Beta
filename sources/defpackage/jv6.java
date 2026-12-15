@@ -1,3 +1,3 @@
 package defpackage;
-public class jv6 extends iv6 {
+public abstract class jv6 {
 }

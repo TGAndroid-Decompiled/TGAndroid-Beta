@@ -1,17 +1,23 @@
 package defpackage;
-public final class p2e implements gz7 {
-    public static final p2e a = new Object();
 
-    static {
-        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)), 4)), 5)), 6)));
-    }
+import j$.util.DesugarCollections;
+import java.util.List;
+public abstract class p2e {
+    public static final r3e a = new Object();
+    public static final s3e b = new Object();
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) pfe.l(j, obj);
+        if (list instanceof k2e) {
+            unmodifiableList = ((k2e) list).g();
+        } else if (r3e.c.isAssignableFrom(list.getClass())) {
+            return;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
-        throw new ClassCastException();
+        pfe.d(j, obj, unmodifiableList);
     }
+
+    public abstract void b(ryd rydVar, ryd rydVar2, long j);
 }

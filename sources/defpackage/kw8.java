@@ -1,171 +1,235 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Shader;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
+import android.graphics.RectF;
+import android.view.KeyEvent;
+import android.widget.TextView;
+import android.widget.Toast;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PrivacyControlActivity;
-public final class kw8 extends FrameLayout {
-    public gf0 a;
-    public final yd2 b;
-    public Drawable c;
-    public final Drawable d;
-    public final bb7 e;
-    public final PrivacyControlActivity f;
+import org.telegram.ui.PrivacySettingsActivity;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.SessionsActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class kw8 implements RequestDelegate {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public kw8(PrivacyControlActivity privacyControlActivity, Context context) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        this.f = privacyControlActivity;
-        setWillNotDraw(false);
-        setClipToPadding(false);
-        this.d = eyb.W0(context, 2131231236, eyb.V6);
-        setPadding(0, bm.M(11.0f), 0, bm.M(11.0f));
-        i = ((e) privacyControlActivity).currentAccount;
-        mj7 s1 = mj7.s1(i);
-        i2 = ((e) privacyControlActivity).currentAccount;
-        TLRPC.User X1 = s1.X1(Long.valueOf(glc.h(i2).e()));
-        TLRPC.TL_message tL_message = new TLRPC.TL_message();
-        tL_message.message = ii6.M0(2131746476, null);
-        tL_message.date = ((int) (System.currentTimeMillis() / 1000)) - 3540;
-        tL_message.dialog_id = 1L;
-        tL_message.flags = 261;
-        tL_message.from_id = new TLRPC.TL_peerUser();
-        tL_message.id = 1;
-        TLRPC.TL_messageFwdHeader tL_messageFwdHeader = new TLRPC.TL_messageFwdHeader();
-        tL_message.fwd_from = tL_messageFwdHeader;
-        tL_messageFwdHeader.from_name = by2.m(0, X1.first_name, X1.last_name);
-        tL_message.media = new TLRPC.TL_messageMediaEmpty();
-        tL_message.out = false;
-        TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-        tL_message.peer_id = tL_peerUser;
-        i3 = ((e) privacyControlActivity).currentAccount;
-        tL_peerUser.user_id = glc.h(i3).e();
-        i4 = ((e) privacyControlActivity).currentAccount;
-        bb7 bb7Var = new bb7(i4, tL_message, true, false);
-        this.e = bb7Var;
-        bb7Var.T = 1L;
-        bb7Var.S1 = false;
-        i5 = ((e) privacyControlActivity).currentAccount;
-        yd2 yd2Var = new yd2(context, i5);
-        this.b = yd2Var;
-        yd2Var.setDelegate(new glf((byte) 23));
-        yd2Var.i6 = false;
-        yd2Var.setFullyDraw(true);
-        yd2Var.B3(bb7Var, null, false, false, false, false);
-        addView(yd2Var, j3f.o(-1, -2));
+    public kw8(boolean[] zArr, hv0 hv0Var, TLRPC.UserFull userFull) {
+        this.a = (byte) 15;
+        this.b = zArr;
+        this.d = hv0Var;
+        this.c = userFull;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        this.f.Q0();
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.b.invalidate();
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.f.Q0();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.f.Q0();
-        gf0 gf0Var = this.a;
-        if (gf0Var != null) {
-            gf0Var.dispose();
-            this.a = null;
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Drawable q0 = eyb.q0();
-        if (q0 != null && this.c != q0) {
-            gf0 gf0Var = this.a;
-            if (gf0Var != null) {
-                gf0Var.dispose();
-                this.a = null;
-            }
-            this.c = q0;
-        }
-        Drawable drawable = this.c;
-        if (!(drawable instanceof ColorDrawable) && !(drawable instanceof GradientDrawable) && !(drawable instanceof yn7)) {
-            if (drawable instanceof BitmapDrawable) {
-                if (((BitmapDrawable) drawable).getTileModeX() == Shader.TileMode.REPEAT) {
-                    canvas.save();
-                    float f = 2.0f / bm.p;
-                    canvas.scale(f, f);
-                    this.c.setBounds(0, 0, (int) Math.ceil(getMeasuredWidth() / f), (int) Math.ceil(getMeasuredHeight() / f));
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        db7 db7Var = null;
+        r1 = null;
+        r1 = null;
+        am1 am1Var = null;
+        db7Var = null;
+        boolean z = true;
+        switch (this.a) {
+            case 0:
+                bm.f3(new e98((Object) ((lw8) this.b), tLObject, (Object) ((TLRPC.UserFull) this.c), (Object) ((TL_account.TL_birthday) this.d), tL_error, (byte) 8));
+                return;
+            case 1:
+                PrivacySettingsActivity privacySettingsActivity = (PrivacySettingsActivity) this.b;
+                privacySettingsActivity.getClass();
+                bm.f3(new a47(privacySettingsActivity, (de) this.c, tLObject, (TL_account.setAccountTTL) this.d, (byte) 28));
+                return;
+            case 2:
+                a09 a09Var = (a09) this.d;
+                RectF rectF = ProfileActivity.s7;
+                bm.f3(new e98((Object) ((ProfileActivity) this.b), tLObject, (Object) ((TLRPC.TL_username) this.c), (Object) a09Var, tL_error, (byte) 11));
+                return;
+            case 3:
+                TLRPC.User user = (TLRPC.User) this.d;
+                RectF rectF2 = ProfileActivity.s7;
+                bm.f3(new e98((Object) ((ProfileActivity) this.b), tLObject, (Object) ((String) this.c), (Object) user, tL_error, (byte) 10));
+                return;
+            case 4:
+                TL_account.TL_birthday tL_birthday = (TL_account.TL_birthday) this.d;
+                RectF rectF3 = ProfileActivity.s7;
+                bm.f3(new e98((Object) ((ProfileActivity) this.b), tLObject, (Object) ((TLRPC.UserFull) this.c), (Object) tL_birthday, tL_error, (byte) 12));
+                return;
+            case 5:
+                bm.f3(new iy8((i09) this.b, tLObject, (ilc) this.c, (TLRPC.Photo) this.d, (byte) 4));
+                return;
+            case 6:
+                bm.f3(new e98((Object) ((ga9) this.b), tLObject, (Object) ((ArrayList) this.c), (Object) ((TLRPC.TL_messages_sendQuickReplyMessages) this.d), tL_error, (byte) 15));
+                return;
+            case 7:
+                bm.f3(new iy8(tLObject, (Object) ((HashMap) this.b), (Object) ((x05) this.c), (Object) ((b15) this.d), (byte) 12));
+                return;
+            case 8:
+                bm.f3(new e98((dba) this.b, tL_error, tLObject, (TwoStepVerificationActivity) this.c, (TLRPC.User) this.d, (byte) 19));
+                return;
+            case 9:
+                bm.f3(new e98((bea) this.b, tLObject, (TLRPC.TL_inputStorePaymentGiftPremium) this.c, tL_error, (TLRPC.TL_payments_canPurchaseStore) this.d));
+                return;
+            case 10:
+                bm.f3(new iy8((tga) this.b, tLObject, (fga) this.c, (String) this.d, (byte) 18));
+                return;
+            case 11:
+                tga tgaVar = (tga) this.b;
+                e eVar = (e) this.c;
+                TLRPC.TL_messages_editMessage tL_messages_editMessage = (TLRPC.TL_messages_editMessage) this.d;
+                if (tL_error == null) {
+                    tgaVar.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    return;
                 } else {
-                    int measuredHeight = getMeasuredHeight();
-                    float max = Math.max(getMeasuredWidth() / this.c.getIntrinsicWidth(), measuredHeight / this.c.getIntrinsicHeight());
-                    int ceil = (int) Math.ceil(this.c.getIntrinsicWidth() * max);
-                    int ceil2 = (int) Math.ceil(this.c.getIntrinsicHeight() * max);
-                    int measuredWidth = (getMeasuredWidth() - ceil) / 2;
-                    int i = (measuredHeight - ceil2) / 2;
-                    canvas.save();
-                    canvas.clipRect(0, 0, ceil, getMeasuredHeight());
-                    this.c.setBounds(measuredWidth, i, ceil + measuredWidth, ceil2 + i);
+                    bm.f3(new bga(tgaVar, tL_error, eVar, tL_messages_editMessage, (byte) 1));
+                    return;
                 }
-                this.c.draw(canvas);
-                canvas.restore();
-            } else {
-                super.onDraw(canvas);
-            }
-        } else {
-            drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            Drawable drawable2 = this.c;
-            if (drawable2 instanceof hf0) {
-                this.a = ((hf0) drawable2).b(canvas, this);
-            } else {
-                drawable2.draw(canvas);
-            }
+            case 12:
+                bm.f3(new yea((tga) this.b, (String) this.c, (List) this.d, (byte) 1));
+                return;
+            case 13:
+                SessionsActivity sessionsActivity = (SessionsActivity) this.b;
+                sessionsActivity.getClass();
+                bm.f3(new iy8((Object) sessionsActivity, (Object) ((de) this.c), tL_error, (Object) ((TLRPC.TL_authorization) this.d), (byte) 22));
+                return;
+            case 14:
+                SessionsActivity sessionsActivity2 = (SessionsActivity) this.b;
+                sessionsActivity2.getClass();
+                bm.f3(new iy8((Object) sessionsActivity2, (Object) ((de) this.c), tL_error, (Object) ((TLRPC.TL_webAuthorization) this.d), (byte) 21));
+                return;
+            case 15:
+                bm.f3(new iy8(tLObject, (Object) ((boolean[]) this.b), (Object) ((hv0) this.d), (Object) ((TLRPC.UserFull) this.c), (byte) 25));
+                return;
+            case 16:
+                Utilities.d.b(new e98((byte) 25, (xua) this.b, tLObject, (HashSet) this.c, (hq9) this.d, tL_error));
+                return;
+            case 17:
+                v4b v4bVar = (v4b) this.b;
+                TLRPC.TL_messageActionStarGift tL_messageActionStarGift = (TLRPC.TL_messageActionStarGift) this.c;
+                de deVar = (de) this.d;
+                if (tLObject instanceof TLRPC.messages_Messages) {
+                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                    oj7.s1(v4bVar.a).k4(messages_messages.users, false);
+                    oj7.s1(v4bVar.a).d4(messages_messages.chats, false);
+                    int i = 0;
+                    while (true) {
+                        if (i < messages_messages.messages.size()) {
+                            TLRPC.Message message = messages_messages.messages.get(i);
+                            if (message != null && !(message instanceof TLRPC.TL_messageEmpty) && message.id == tL_messageActionStarGift.upgrade_msg_id) {
+                                db7Var = new db7(v4bVar.a, message, false, false);
+                                db7Var.P5();
+                            } else {
+                                i++;
+                            }
+                        }
+                    }
+                }
+                if (db7Var != null) {
+                    bm.f3(new mza(v4bVar, deVar, db7Var, (byte) 7));
+                    return;
+                } else {
+                    bm.f3(new fd(deVar, (byte) 7));
+                    return;
+                }
+            case 18:
+                v4b v4bVar2 = (v4b) this.b;
+                u11 u11Var = (u11) this.c;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.d;
+                if (tLObject instanceof TLRPC.Updates) {
+                    oj7.s1(v4bVar2.a).Z3((TLRPC.Updates) tLObject, false);
+                    bm.f3(new mza(v4bVar2, u11Var, tL_starGiftUnique, (byte) 2));
+                    return;
+                } else if (tL_error != null) {
+                    if (tL_error.text.startsWith("STARGIFT_RESELL_TOO_EARLY_")) {
+                        bm.f3(new kw6(v4bVar2, u11Var, Long.parseLong(tL_error.text.substring(26)), (byte) 26));
+                        return;
+                    } else {
+                        bm.f3(new mza(v4bVar2, u11Var, tL_error, (byte) 3));
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            case 19:
+                bm.f3(new iy8((v4b) this.b, tLObject, (TL_wallet.nftItem) this.c, (String) this.d, (byte) 27));
+                return;
+            case 20:
+                bm.f3(new q6b((g7b) this.b, tL_error, (vmc) this.c, tLObject, (TLRPC.TL_inputInvoiceStars) this.d, (byte) 0));
+                return;
+            case 21:
+                bm.f3(new e98((g7b) this.b, tL_error, (b05) this.c, tLObject, (TLRPC.TL_inputInvoiceStars) this.d, (byte) 27));
+                return;
+            case 22:
+                bm.f3(new e98((g7b) this.b, tL_error, (xg2) this.c, tLObject, (TLRPC.TL_inputInvoiceStars) this.d, (byte) 26));
+                return;
+            case 23:
+                gbb gbbVar = (gbb) this.b;
+                String str = (String) this.c;
+                ubb ubbVar = (ubb) this.d;
+                if (tLObject instanceof TL_stats.TL_statsGraph) {
+                    try {
+                        JSONObject jSONObject = new JSONObject(((TL_stats.TL_statsGraph) tLObject).json.data);
+                        hbb hbbVar = gbbVar.r;
+                        byte b = hbbVar.i;
+                        if (hbbVar != gbbVar.x.x) {
+                            z = false;
+                        }
+                        am1Var = vbb.g0(jSONObject, b, z);
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                    }
+                } else if (tLObject instanceof TL_stats.TL_statsGraphError) {
+                    Toast.makeText(gbbVar.getContext(), ((TL_stats.TL_statsGraphError) tLObject).error, 1).show();
+                }
+                bm.f3(new d2b(gbbVar, am1Var, str, ubbVar, (byte) 3));
+                return;
+            case 24:
+                bm.f3(new q6b((Object) ((seb) this.b), (Object) ((String) this.c), (TLObject) tL_error, tLObject, (KeyEvent.Callback) ((TextView) this.d), (byte) 3));
+                return;
+            case 25:
+                bm.f3(new q6b((xjb) this.b, (de) this.c, tLObject, (TL_phone.getGroupCallStreamRtmpUrl) this.d, tL_error));
+                return;
+            case 26:
+                bm.f3(new q6b((bpb) this.b, tLObject, (TLRPC.UserFull) this.c, (TL_account.TL_birthday) this.d, tL_error));
+                return;
+            case 27:
+                bm.f3(new d2b(tLObject, (eyb) this.b, (fyb) this.c, (TLRPC.TL_theme) this.d, (byte) 13));
+                return;
+            case 28:
+                bm.f3(new d2b((f8c) this.b, tLObject, (String) this.c, (de) this.d, (byte) 15));
+                return;
+            default:
+                TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) this.b;
+                byte[] bArr = (byte[]) this.c;
+                byte[] bArr2 = (byte[]) this.d;
+                if (tL_error == null) {
+                    Utilities.e.b(new d2b(twoStepVerificationActivity, bArr, tLObject, bArr2, (byte) 19));
+                    return;
+                } else {
+                    bm.f3(new cpb(twoStepVerificationActivity, tL_error, (byte) 24));
+                    return;
+                }
         }
-        if ((getParent() instanceof eg9) && ((eg9) getParent()).g1()) {
-            return;
-        }
-        int measuredWidth2 = getMeasuredWidth();
-        int measuredHeight2 = getMeasuredHeight();
-        Drawable drawable3 = this.d;
-        drawable3.setBounds(0, 0, measuredWidth2, measuredHeight2);
-        drawable3.draw(canvas);
     }
 
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void dispatchSetPressed(boolean z) {
+    public kw8(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

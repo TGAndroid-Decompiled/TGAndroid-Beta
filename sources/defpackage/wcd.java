@@ -1,75 +1,57 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.os.Build;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.AccelerateInterpolator;
-import android.view.animation.DecelerateInterpolator;
 import android.view.animation.PathInterpolator;
-import java.util.List;
-public final class wcd extends zcd {
-    public static final PathInterpolator e = new PathInterpolator(0.0f, 1.1f, 0.0f, 1.0f);
-    public static final vb4 f = new vb4((byte) 0);
-    public static final DecelerateInterpolator g = new DecelerateInterpolator(1.5f);
-    public static final AccelerateInterpolator h = new AccelerateInterpolator(1.5f);
+import java.util.Collections;
+public final class wcd implements ValueAnimator.AnimatorUpdateListener {
+    public final cdd a;
+    public final rdd b;
+    public final rdd c;
+    public final int d;
+    public final View e;
 
-    public static void e(View view, add addVar) {
-        ncd i = i(view);
-        if (i != null) {
-            i.b(addVar);
-        } else if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                e(viewGroup.getChildAt(i2), addVar);
-            }
-        }
+    public wcd(cdd cddVar, rdd rddVar, rdd rddVar2, int i, View view) {
+        this.a = cddVar;
+        this.b = rddVar;
+        this.c = rddVar2;
+        this.d = i;
+        this.e = view;
     }
 
-    public static void f(View view, add addVar, pdd pddVar, boolean z) {
-        ncd i = i(view);
-        if (i != null) {
-            i.a = pddVar;
-            if (!z) {
-                i.c(addVar);
-                z = true;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        hdd dddVar;
+        float animatedFraction = valueAnimator.getAnimatedFraction();
+        cdd cddVar = this.a;
+        bdd bddVar = cddVar.a;
+        bddVar.d(animatedFraction);
+        float b = bddVar.b();
+        PathInterpolator pathInterpolator = ycd.e;
+        int i = Build.VERSION.SDK_INT;
+        rdd rddVar = this.b;
+        if (i >= 34) {
+            dddVar = new gdd(rddVar);
+        } else if (i >= 30) {
+            dddVar = new fdd(rddVar);
+        } else if (i >= 29) {
+            dddVar = new edd(rddVar);
+        } else {
+            dddVar = new ddd(rddVar);
+        }
+        for (int i2 = 1; i2 <= 512; i2 <<= 1) {
+            int i3 = this.d & i2;
+            odd oddVar = rddVar.a;
+            if (i3 == 0) {
+                dddVar.c(i2, oddVar.f(i2));
+            } else {
+                xw5 f = oddVar.f(i2);
+                xw5 f2 = this.c.a.f(i2);
+                float f3 = 1.0f - b;
+                dddVar.c(i2, rdd.e(f, (int) (((f.a - f2.a) * f3) + 0.5d), (int) (((f.b - f2.b) * f3) + 0.5d), (int) (((f.c - f2.c) * f3) + 0.5d), (int) (((f.d - f2.d) * f3) + 0.5d)));
             }
         }
-        if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                f(viewGroup.getChildAt(i2), addVar, pddVar, z);
-            }
-        }
-    }
-
-    public static void g(View view, pdd pddVar, List list) {
-        ncd i = i(view);
-        if (i != null) {
-            i.d(pddVar, list);
-        } else if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                g(viewGroup.getChildAt(i2), pddVar, list);
-            }
-        }
-    }
-
-    public static void h(View view, add addVar, fza fzaVar) {
-        ncd i = i(view);
-        if (i != null) {
-            i.e(addVar, fzaVar);
-        } else if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                h(viewGroup.getChildAt(i2), addVar, fzaVar);
-            }
-        }
-    }
-
-    public static ncd i(View view) {
-        Object tag = view.getTag(2131296700);
-        if (tag instanceof vcd) {
-            return ((vcd) tag).a;
-        }
-        return null;
+        ycd.g(this.e, dddVar.b(), Collections.singletonList(cddVar));
     }
 }

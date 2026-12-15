@@ -113,7 +113,7 @@ public final class zx1 extends FrameLayout {
                                     rm0Var.setAlpha((int) (f2 * 255.0f));
                                     rm0Var.draw(canvas);
                                 } else {
-                                    paint.setColor(eyb.p1(f2, chatActivityEnterView.I0(eyb.De)));
+                                    paint.setColor(gyb.p1(f2, chatActivityEnterView.I0(gyb.De)));
                                     canvas.drawRoundRect(rectF, bm.M(f3), bm.M(f3), paint);
                                 }
                                 canvas.restore();
@@ -192,7 +192,7 @@ public final class zx1 extends FrameLayout {
         switch (b) {
             case 1:
                 if (view != null && view == chatActivityEnterView.F0) {
-                    return chatActivityEnterView.x0(canvas, new rmc() {
+                    return chatActivityEnterView.x0(canvas, new umc() {
                         @Override
                         public final Object run() {
                             return zx1.this.a(canvas, view, j);

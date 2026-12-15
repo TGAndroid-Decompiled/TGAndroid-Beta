@@ -3,8 +3,8 @@ package defpackage;
 import android.util.SparseIntArray;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class e24 implements rr5 {
-    public dyb a;
+public final class e24 implements tr5 {
+    public fyb a;
     public TLRPC.TL_theme b;
     public TLRPC.TL_chatThemeUniqueGift c;
     public int d;

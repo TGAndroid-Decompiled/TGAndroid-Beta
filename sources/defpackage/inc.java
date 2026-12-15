@@ -1,3 +1,4 @@
 package defpackage;
-public interface inc extends m64 {
+public final class inc {
+    public static final inc a = new Object();
 }

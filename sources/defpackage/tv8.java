@@ -1,4 +1,4 @@
 package defpackage;
-public final class tv8 {
-    public volatile rv8 a;
+public interface tv8 {
+    void a(yt4 yt4Var);
 }

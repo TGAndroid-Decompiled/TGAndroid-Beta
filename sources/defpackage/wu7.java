@@ -1,6 +1,9 @@
 package defpackage;
-public final class wu7 extends pz4 {
-    public wu7(CharSequence charSequence) {
-        super(charSequence, "android.credentials.GetCredentialException.TYPE_NO_CREDENTIAL");
+public final class wu7 extends RuntimeException {
+    public Throwable a;
+
+    @Override
+    public final Throwable getCause() {
+        return this.a;
     }
 }

@@ -1,29 +1,29 @@
 package defpackage;
-public final class ts4 implements wo8 {
-    public final wo8 a;
+public final class ts4 implements yo8 {
+    public final yo8 a;
 
-    public ts4(jp8 jp8Var, wo8 wo8Var) {
-        this.a = wo8Var;
+    public ts4(lp8 lp8Var, yo8 yo8Var) {
+        this.a = yo8Var;
     }
 
     @Override
-    public final void A(int i, xo8 xo8Var, xo8 xo8Var2) {
-        this.a.A(i, xo8Var, xo8Var2);
+    public final void A(int i, zo8 zo8Var, zo8 zo8Var2) {
+        this.a.A(i, zo8Var, zo8Var2);
     }
 
     @Override
-    public final void B(tz6 tz6Var) {
-        this.a.B(tz6Var);
+    public final void B(vz6 vz6Var) {
+        this.a.B(vz6Var);
     }
 
     @Override
-    public final void C(tz6 tz6Var) {
-        this.a.C(tz6Var);
+    public final void C(vz6 vz6Var) {
+        this.a.C(vz6Var);
     }
 
     @Override
-    public final void D(j2c j2cVar, int i) {
-        this.a.D(j2cVar, i);
+    public final void D(l2c l2cVar, int i) {
+        this.a.D(l2cVar, i);
     }
 
     @Override
@@ -37,8 +37,8 @@ public final class ts4 implements wo8 {
     }
 
     @Override
-    public final void G(ji9 ji9Var) {
-        this.a.G(ji9Var);
+    public final void G(li9 li9Var) {
+        this.a.G(li9Var);
     }
 
     @Override
@@ -47,18 +47,18 @@ public final class ts4 implements wo8 {
     }
 
     @Override
-    public final void J(jo8 jo8Var) {
-        this.a.J(jo8Var);
+    public final void J(lo8 lo8Var) {
+        this.a.J(lo8Var);
     }
 
     @Override
-    public final void K(uo8 uo8Var) {
-        this.a.K(uo8Var);
+    public final void K(wo8 wo8Var) {
+        this.a.K(wo8Var);
     }
 
     @Override
-    public final void L(lm7 lm7Var) {
-        this.a.L(lm7Var);
+    public final void L(nm7 nm7Var) {
+        this.a.L(nm7Var);
     }
 
     @Override
@@ -72,8 +72,8 @@ public final class ts4 implements wo8 {
     }
 
     @Override
-    public final void b(sqc sqcVar) {
-        this.a.b(sqcVar);
+    public final void b(uqc uqcVar) {
+        this.a.b(uqcVar);
     }
 
     @Override
@@ -82,8 +82,8 @@ public final class ts4 implements wo8 {
     }
 
     @Override
-    public final void d(vo8 vo8Var) {
-        this.a.d(vo8Var);
+    public final void d(xo8 xo8Var) {
+        this.a.d(xo8Var);
     }
 
     @Override
@@ -117,8 +117,8 @@ public final class ts4 implements wo8 {
     }
 
     @Override
-    public final void m(kcc kccVar) {
-        this.a.m(kccVar);
+    public final void m(mcc mccVar) {
+        this.a.m(mccVar);
     }
 
     @Override
@@ -142,8 +142,8 @@ public final class ts4 implements wo8 {
     }
 
     @Override
-    public final void r(int i, lz6 lz6Var) {
-        this.a.r(i, lz6Var);
+    public final void r(int i, nz6 nz6Var) {
+        this.a.r(i, nz6Var);
     }
 
     @Override
@@ -162,7 +162,7 @@ public final class ts4 implements wo8 {
     }
 
     @Override
-    public final void z(ncc nccVar) {
-        this.a.z(nccVar);
+    public final void z(pcc pccVar) {
+        this.a.z(pccVar);
     }
 }

@@ -1,85 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.drawable.BitmapDrawable;
-import android.net.Uri;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-public final class xg8 extends e {
-    public Bitmap a;
-    public BitmapDrawable b;
-    public ju5 c;
-    public wg8 d;
-    public boolean e;
-    public boolean f;
+import android.graphics.Path;
+import android.graphics.RectF;
+public class xg8 extends Path {
+    public int a;
+    public int b;
+    public int c;
 
-    @Override
-    public final View createView(Context context) {
-        this.actionBar.setBackgroundColor(-13421773);
-        this.actionBar.K(-12763843, false);
-        this.actionBar.setTitleColor(-1);
-        this.actionBar.L(-1, false);
-        this.actionBar.setBackButtonImage(2131231246);
-        this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setTitle(ii6.M0(2131751657, null));
-        this.actionBar.setActionBarMenuOnItemClick(new oy5(this, (byte) 19));
-        this.actionBar.x().g(1, 2131231248, bm.M(56.0f), ii6.M0(2131751313, null));
-        wg8 wg8Var = new wg8(this, context);
-        this.d = wg8Var;
-        this.fragmentView = wg8Var;
-        wg8Var.H = getArguments().getBoolean("freeform", false);
-        this.fragmentView.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
-        return this.fragmentView;
-    }
-
-    @Override
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        int max;
-        if (this.a == null) {
-            String string = getArguments().getString("photoPath");
-            Uri uri = (Uri) getArguments().getParcelable("photoUri");
-            if (string == null) {
-                if (uri == null) {
-                    return false;
-                }
-            } else if (!ds1.u(string)) {
-                return false;
-            }
-            if (bm.R1()) {
-                max = bm.M(520.0f);
-            } else {
-                Point point = bm.q;
-                max = Math.max(point.x, point.y);
-            }
-            float f = max;
-            Bitmap H = st5.H(string, uri, f, f, true);
-            this.a = H;
-            if (H == null) {
-                return false;
-            }
+    public final void a(int i, int i2, int i3) {
+        if (this.a == i && this.b == i2 && this.c == i3) {
+            return;
         }
-        this.b = new BitmapDrawable(this.a);
-        super.onFragmentCreate();
-        return true;
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        Bitmap bitmap = this.a;
-        if (bitmap != null && !this.e) {
-            bitmap.recycle();
-            this.a = null;
-        }
-        this.b = null;
+        rewind();
+        RectF rectF = bm.P;
+        float f = i - i3;
+        float f2 = i2 + i3;
+        rectF.set(f, i2 - i3, i + i3, f2);
+        arcTo(rectF, -180.0f, 270.0f, false);
+        float f3 = i3 / 81.0f;
+        float f4 = i;
+        float f5 = f2 - (3.0f * f3);
+        cubicTo(f4 - (13.0f * f3), f2, f4 - (25.0f * f3), f5, f4 - (36.0f * f3), f2 - (8.42f * f3));
+        float f6 = f2 - f3;
+        cubicTo(f4 - (52.0f * f3), f6, f4 - (56.5f * f3), f6, f4 - (78.02f * f3), f6);
+        cubicTo(f4 - (80.0f * f3), f6, f4 - (81.0f * f3), f5, f4 - (79.52f * f3), f2 - (4.5f * f3));
+        float f7 = f4 - (63.73f * f3);
+        cubicTo(f4 - (78.0f * f3), f2 - (6.0f * f3), f7, f2 - (15.0f * f3), f7, f2 - (31.0f * f3));
+        float f8 = i2;
+        cubicTo(f4 - (74.5f * f3), f2 - (44.75f * f3), f, (f3 * 18.87f) + f8, f, f8);
+        close();
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

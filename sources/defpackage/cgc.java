@@ -1,52 +1,39 @@
 package defpackage;
+public final class cgc {
+    public final lgc a;
+    public final ogc b;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class cgc extends eg9 {
-    public final jgc g3;
-    public final mgc h3;
-
-    public cgc(mgc mgcVar, Context context, jgc jgcVar) {
-        super(context, null);
-        this.h3 = mgcVar;
-        this.g3 = jgcVar;
+    public cgc(ogc ogcVar, lgc lgcVar) {
+        this.b = ogcVar;
+        this.a = lgcVar;
     }
 
-    @Override
-    public final boolean K0(float f) {
-        if (f >= bm.M(58.0f) + this.h3.F) {
-            return true;
+    public final int a() {
+        return this.b.s.w;
+    }
+
+    public final void b(boolean z) {
+        ogc ogcVar = this.b;
+        egc egcVar = ogcVar.n;
+        if (z) {
+            lg9 adapter = egcVar.getAdapter();
+            afb afbVar = ogcVar.w;
+            if (adapter != afbVar) {
+                egcVar.setAdapter(afbVar);
+            } else {
+                return;
+            }
+        } else {
+            lg9 adapter2 = egcVar.getAdapter();
+            ngc ngcVar = ogcVar.s;
+            if (adapter2 != ngcVar) {
+                egcVar.setAdapter(ngcVar);
+            } else {
+                return;
+            }
         }
-        return false;
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        this.h3.G = true;
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        boolean d = this.g3.d(this, motionEvent);
-        if (!super.onInterceptTouchEvent(motionEvent) && !d) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.h3.M != null) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (!this.h3.I) {
-            super.requestLayout();
+        if (egcVar.getAdapter().b() > 0) {
+            ogcVar.r.h1(0, bm.M(58.0f) + (-egcVar.getPaddingTop()) + ogcVar.F, false);
         }
     }
 }

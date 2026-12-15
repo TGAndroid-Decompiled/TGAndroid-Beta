@@ -1,42 +1,32 @@
 package defpackage;
+
+import org.telegram.tgnet.tl.TL_feed;
 public final class xs7 implements Runnable {
     public final byte a;
-    public final nt7 b;
-    public final ot7 c;
+    public final pt7 b;
+    public final lt7 c;
 
-    public xs7(nt7 nt7Var, ot7 ot7Var, byte b) {
+    public xs7(pt7 pt7Var, lt7 lt7Var, byte b) {
         this.a = b;
-        this.b = nt7Var;
-        this.c = ot7Var;
+        this.b = pt7Var;
+        this.c = lt7Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ot7 ot7Var = this.c;
-        nt7 nt7Var = this.b;
+        lt7 lt7Var = this.c;
+        pt7 pt7Var = this.b;
         switch (b) {
             case 0:
-                nt7Var.z0(ot7Var.g);
-                return;
-            case 1:
-                nt7Var.z0(ot7Var.h);
-                return;
-            case 2:
-                nt7Var.z0(ot7Var.d);
+                pt7Var.v1(lt7Var);
                 return;
             default:
-                nt7Var.getClass();
-                if (!ot7Var.j) {
-                    ot7Var.j = true;
-                    for (int i = 0; i < 2; i++) {
-                        it7 it7Var = nt7Var.b[i].g;
-                        if (it7Var != null) {
-                            it7Var.h3.O(true);
-                        }
-                    }
-                    return;
-                }
+                pt7Var.getClass();
+                lt7Var.I = null;
+                TL_feed.TL_feed_readFeed tL_feed_readFeed = new TL_feed.TL_feed_readFeed();
+                tL_feed_readFeed.max_position = lt7Var.H;
+                pt7Var.getConnectionsManager().sendRequest(tL_feed_readFeed, new ts7(pt7Var, (byte) 1));
                 return;
         }
     }

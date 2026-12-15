@@ -1,23 +1,28 @@
 package defpackage;
 
-import android.media.VolumeProvider;
-public final class vyc extends VolumeProvider {
-    public final p14 a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
+public final class vyc extends AnimatorListenerAdapter {
+    public final wyc a;
 
-    public vyc(p14 p14Var, int i, int i2, int i3, String str) {
-        super(i, i2, i3, str);
-        this.a = p14Var;
+    public vyc(wyc wycVar) {
+        this.a = wycVar;
     }
 
     @Override
-    public final void onAdjustVolume(int i) {
-        p14 p14Var = this.a;
-        ((w55) ((lp3) p14Var.f).d).a.post(new u55(p14Var, i, (byte) 1));
-    }
-
-    @Override
-    public final void onSetVolumeTo(int i) {
-        p14 p14Var = this.a;
-        ((w55) ((lp3) p14Var.f).d).a.post(new u55(p14Var, i, (byte) 0));
+    public final void onAnimationEnd(Animator animator, boolean z) {
+        wyc wycVar = this.a;
+        wycVar.e = wycVar.c;
+        wycVar.f = wycVar.d;
+        SecureRandom secureRandom = Utilities.b;
+        wycVar.c = bm.M(12.0f) + secureRandom.nextInt(bm.M(16.0f));
+        wycVar.d = bm.M(12.0f) + secureRandom.nextInt(bm.M(16.0f));
+        ValueAnimator valueAnimator = wycVar.b;
+        if (valueAnimator != null) {
+            valueAnimator.start();
+        }
     }
 }

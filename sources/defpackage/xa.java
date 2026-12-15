@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import java.io.Serializable;
-public final class xa implements vd, xmc {
+public final class xa implements vd, anc {
     public final ib a;
 
     public xa(ib ibVar) {
@@ -12,22 +12,22 @@ public final class xa implements vd, xmc {
     @Override
     public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
         ut utVar;
-        iic iicVar = (iic) obj;
+        kic kicVar = (kic) obj;
         View view = (View) obj2;
         Integer num = (Integer) number;
         Float f = (Float) serializable;
         Float f2 = (Float) serializable2;
-        boolean J = iicVar.J(ab.class);
+        boolean J = kicVar.J(ab.class);
         ib ibVar = this.a;
         if (J) {
-            String charSequence = iicVar.m.toString();
+            String charSequence = kicVar.m.toString();
             rd rdVar = ibVar.M;
             if (rdVar != null) {
                 rdVar.a(charSequence);
             }
-        } else if (iicVar.J(eb.class) && (utVar = ibVar.O) != null) {
+        } else if (kicVar.J(eb.class) && (utVar = ibVar.O) != null) {
             try {
-                utVar.a(ib.a((bb7) iicVar.I));
+                utVar.a(ib.a((db7) kicVar.I));
             } catch (Exception e) {
                 cg4.g(e, true);
             }

@@ -1,17 +1,25 @@
 package defpackage;
-public final class t5e implements gz7 {
-    public static final t5e a = new Object();
 
-    static {
-        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+import java.util.LinkedHashMap;
+public final class t5e {
+    public static g5e a(Object obj, Object obj2) {
+        g5e g5eVar = (g5e) obj;
+        g5e g5eVar2 = (g5e) obj2;
+        if (!g5eVar2.isEmpty()) {
+            if (!g5eVar.a) {
+                if (g5eVar.isEmpty()) {
+                    g5eVar = new g5e();
+                } else {
+                    ?? linkedHashMap = new LinkedHashMap(g5eVar);
+                    linkedHashMap.a = true;
+                    g5eVar = linkedHashMap;
+                }
+            }
+            g5eVar.b();
+            if (!g5eVar2.isEmpty()) {
+                g5eVar.putAll(g5eVar2);
+            }
         }
-        throw new ClassCastException();
+        return g5eVar;
     }
 }

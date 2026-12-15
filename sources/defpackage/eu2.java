@@ -2,11 +2,11 @@ package defpackage;
 
 import android.os.SystemClock;
 public final class eu2 {
-    public final arb a;
+    public final crb a;
     public boolean b;
 
     public eu2() {
-        this(arb.a);
+        this(crb.a);
     }
 
     public final synchronized void a() {
@@ -72,7 +72,7 @@ public final class eu2 {
         return true;
     }
 
-    public eu2(arb arbVar) {
-        this.a = arbVar;
+    public eu2(crb crbVar) {
+        this.a = crbVar;
     }
 }

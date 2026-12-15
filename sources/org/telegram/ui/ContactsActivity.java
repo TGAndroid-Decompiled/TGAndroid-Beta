@@ -19,7 +19,7 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4, ov7, yp6, mcd {
+public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4, qv7, aq6, ocd {
     public boolean E;
     public boolean F;
     public boolean G;
@@ -43,16 +43,16 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
     public boolean Y;
     public boolean Z;
     public final rb4 a;
-    public final uo6 a0;
+    public final wo6 a0;
     public ax2 b;
-    public jva b0;
-    public xcb c;
+    public lva b0;
+    public zcb c;
     public String c0;
-    public eg9 d;
+    public gg9 d;
     public boolean d0;
-    public l27 e;
+    public n27 e;
     public long e0;
-    public ob6 f;
+    public qb6 f;
     public ViewPropertyAnimator f0;
     public boolean g0;
     public zw2 h;
@@ -62,7 +62,7 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
     public float k0;
     public int l0;
     public int m0;
-    public jva n;
+    public lva n;
     public boolean n0;
     public boolean o0;
     public int phonebookRow;
@@ -85,17 +85,17 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
         this.T = null;
         this.U = true;
         this.Y = true;
-        this.a0 = new uo6();
+        this.a0 = new wo6();
         this.d0 = true;
         this.h0 = new p1(this, (byte) 21);
     }
 
-    public static cva b0(ContactsActivity contactsActivity) {
+    public static eva b0(ContactsActivity contactsActivity) {
         return contactsActivity.simpleActionBar;
     }
 
     @Override
-    public final n55 B() {
+    public final p55 B() {
         return getBaseSimpleGlass().f();
     }
 
@@ -106,8 +106,8 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
 
     @Override
     public final boolean X(MotionEvent motionEvent, boolean z) {
-        eg9 eg9Var = this.d;
-        if (eg9Var != null && eg9Var.getFastScroll() != null && this.d.getFastScroll().n) {
+        gg9 gg9Var = this.d;
+        if (gg9Var != null && gg9Var.getFastScroll() != null && this.d.getFastScroll().n) {
             return false;
         }
         return true;
@@ -116,38 +116,38 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
     @Override
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(eyb.T8));
-        hashSet.add(Integer.valueOf(eyb.R8));
-        hashSet.add(Integer.valueOf(eyb.j6));
-        hashSet.add(Integer.valueOf(eyb.u6));
-        hashSet.add(Integer.valueOf(eyb.t9));
-        hashSet.add(Integer.valueOf(eyb.u9));
-        hashSet.add(Integer.valueOf(eyb.Y6));
-        hashSet.add(Integer.valueOf(eyb.Z6));
-        hashSet.add(Integer.valueOf(eyb.g6));
-        hashSet.add(Integer.valueOf(eyb.A6));
-        hashSet.add(Integer.valueOf(eyb.O7));
-        hashSet.add(Integer.valueOf(eyb.N7));
-        hashSet.add(Integer.valueOf(eyb.M7));
-        hashSet.add(Integer.valueOf(eyb.L7));
-        hashSet.add(Integer.valueOf(eyb.K7));
-        hashSet.add(Integer.valueOf(eyb.J7));
-        hashSet.add(Integer.valueOf(eyb.I7));
-        hashSet.add(Integer.valueOf(eyb.D7));
-        hashSet.add(Integer.valueOf(eyb.s6));
-        hashSet.add(Integer.valueOf(eyb.X6));
-        hashSet.add(Integer.valueOf(eyb.v6));
-        hashSet.add(Integer.valueOf(eyb.c6));
-        hashSet.add(Integer.valueOf(eyb.n8));
-        hashSet.add(Integer.valueOf(eyb.u8));
-        hashSet.add(Integer.valueOf(eyb.p8));
-        hashSet.add(Integer.valueOf(eyb.m8));
-        hashSet.add(Integer.valueOf(eyb.X5));
+        hashSet.add(Integer.valueOf(gyb.T8));
+        hashSet.add(Integer.valueOf(gyb.R8));
+        hashSet.add(Integer.valueOf(gyb.j6));
+        hashSet.add(Integer.valueOf(gyb.u6));
+        hashSet.add(Integer.valueOf(gyb.t9));
+        hashSet.add(Integer.valueOf(gyb.u9));
+        hashSet.add(Integer.valueOf(gyb.Y6));
+        hashSet.add(Integer.valueOf(gyb.Z6));
+        hashSet.add(Integer.valueOf(gyb.g6));
+        hashSet.add(Integer.valueOf(gyb.A6));
+        hashSet.add(Integer.valueOf(gyb.O7));
+        hashSet.add(Integer.valueOf(gyb.N7));
+        hashSet.add(Integer.valueOf(gyb.M7));
+        hashSet.add(Integer.valueOf(gyb.L7));
+        hashSet.add(Integer.valueOf(gyb.K7));
+        hashSet.add(Integer.valueOf(gyb.J7));
+        hashSet.add(Integer.valueOf(gyb.I7));
+        hashSet.add(Integer.valueOf(gyb.D7));
+        hashSet.add(Integer.valueOf(gyb.s6));
+        hashSet.add(Integer.valueOf(gyb.X6));
+        hashSet.add(Integer.valueOf(gyb.v6));
+        hashSet.add(Integer.valueOf(gyb.c6));
+        hashSet.add(Integer.valueOf(gyb.n8));
+        hashSet.add(Integer.valueOf(gyb.u8));
+        hashSet.add(Integer.valueOf(gyb.p8));
+        hashSet.add(Integer.valueOf(gyb.m8));
+        hashSet.add(Integer.valueOf(gyb.X5));
     }
 
     public final void c0(boolean z) {
         Activity parentActivity = getParentActivity();
-        if (parentActivity != null && glc.h(this.currentAccount).V && parentActivity.checkSelfPermission("android.permission.READ_CONTACTS") != 0) {
+        if (parentActivity != null && ilc.h(this.currentAccount).V && parentActivity.checkSelfPermission("android.permission.READ_CONTACTS") != 0) {
             if (z && this.Y) {
                 showDialog(dk.v(parentActivity, new uw2(this, (byte) 1)).a);
                 return;
@@ -171,16 +171,16 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
     }
 
     public final void d0() {
-        xcb xcbVar = this.c;
-        if (xcbVar != null) {
-            xcbVar.b(Math.max(this.l0 + this.i0, this.m0), false);
+        zcb zcbVar = this.c;
+        if (zcbVar != null) {
+            zcbVar.b(Math.max(this.l0 + this.i0, this.m0), false);
         }
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        eg9 eg9Var;
-        if (i == sv7.N) {
+        gg9 gg9Var;
+        if (i == uv7.N) {
             ax2 ax2Var = this.b;
             if (ax2Var != null) {
                 if (!this.r) {
@@ -189,7 +189,7 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
                 this.b.f();
             }
             if (this.h != null) {
-                jg9 adapter = this.d.getAdapter();
+                lg9 adapter = this.d.getAdapter();
                 zw2 zw2Var = this.h;
                 if (adapter == zw2Var) {
                     zw2Var.G(this.c0);
@@ -201,17 +201,17 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
         }
         if (i == 2) {
             int intValue = ((Integer) objArr[0]).intValue();
-            int i3 = mj7.w5;
-            if (((intValue & 2) != 0 || (intValue & 1) != 0 || (intValue & 4) != 0) && (eg9Var = this.d) != null) {
-                int childCount = eg9Var.getChildCount();
+            int i3 = oj7.w5;
+            if (((intValue & 2) != 0 || (intValue & 1) != 0 || (intValue & 4) != 0) && (gg9Var = this.d) != null) {
+                int childCount = gg9Var.getChildCount();
                 for (int i4 = 0; i4 < childCount; i4++) {
                     View childAt = this.d.getChildAt(i4);
-                    if (childAt instanceof clc) {
-                        ((clc) childAt).i(intValue);
+                    if (childAt instanceof elc) {
+                        ((elc) childAt).i(intValue);
                     }
                 }
             }
-            int i5 = mj7.w5;
+            int i5 = oj7.w5;
             if ((intValue & 4) != 0 && !this.r && this.b != null && !this.g0) {
                 this.g0 = true;
                 p1 p1Var = this.h0;
@@ -221,13 +221,13 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
             }
             return;
         }
-        int i6 = sv7.c0;
-        int i7 = sv7.s;
+        int i6 = uv7.c0;
+        int i7 = uv7.s;
         if (i == i6) {
             if (this.K && this.L) {
                 Bundle bundle = new Bundle();
                 bundle.putInt("enc_id", ((TLRPC.EncryptedChat) objArr[0]).id);
-                sv7.f(this.currentAccount).k(i7, new Object[0]);
+                uv7.f(this.currentAccount).k(i7, new Object[0]);
                 presentFragment(new gw1(bundle), false);
             }
         } else if (i == i7 && !this.L) {
@@ -273,19 +273,19 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
         if (this.n0 == z && this.o0) {
             return;
         }
-        jva jvaVar = this.b0;
+        lva lvaVar = this.b0;
         if (z) {
             i = 2131745374;
         } else {
             i = 2131745452;
         }
-        jvaVar.setSearchFieldHint(ii6.M0(i, null));
+        lvaVar.setSearchFieldHint(ki6.M0(i, null));
         this.n0 = z;
         this.o0 = true;
     }
 
     @Override
-    public final eg9 getListViewForSimpleGlass() {
+    public final gg9 getListViewForSimpleGlass() {
         return this.d;
     }
 
@@ -294,18 +294,18 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
         ArrayList arrayList = new ArrayList();
         fc2 fc2Var = new fc2(this, (byte) 3);
         if (!this.H) {
-            arrayList.add(new izb(this.fragmentView, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.X5));
+            arrayList.add(new kzb(this.fragmentView, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (jzb) null, gyb.X5));
         }
-        arrayList.add(new izb(this.d, 32768, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.m8));
-        arrayList.add(new izb(this.d, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.f7));
-        arrayList.add(new izb(this.d, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.g7));
-        arrayList.add(new izb(this.d, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.h7));
-        arrayList.add(new izb(this.d, 0, new Class[]{clc.class}, new String[]{"statusOnlineColor"}, (Drawable[]) null, fc2Var, eyb.h6));
-        arrayList.add(new izb(this.d, 262148, new Class[]{yub.class}, new String[]{"textView"}, (Drawable[]) null, (hzb) null, eyb.i6));
+        arrayList.add(new kzb(this.d, 32768, (Class[]) null, (Paint) null, (Drawable[]) null, (jzb) null, gyb.m8));
+        arrayList.add(new kzb(this.d, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (jzb) null, gyb.f7));
+        arrayList.add(new kzb(this.d, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (jzb) null, gyb.g7));
+        arrayList.add(new kzb(this.d, 33554432, (Class[]) null, (Paint) null, (Drawable[]) null, (jzb) null, gyb.h7));
+        arrayList.add(new kzb(this.d, 0, new Class[]{elc.class}, new String[]{"statusOnlineColor"}, (Drawable[]) null, fc2Var, gyb.h6));
+        arrayList.add(new kzb(this.d, 262148, new Class[]{avb.class}, new String[]{"textView"}, (Drawable[]) null, (jzb) null, gyb.i6));
         wt4 wt4Var = this.s;
         if (wt4Var != null) {
-            arrayList.add(new izb(wt4Var.c, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.J9));
-            arrayList.add(new izb(this.s.c, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.K9));
+            arrayList.add(new kzb(wt4Var.c, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (jzb) null, gyb.J9));
+            arrayList.add(new kzb(this.s.c, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (jzb) null, gyb.K9));
         }
         return arrayList;
     }
@@ -317,7 +317,7 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
                 if (user.bot) {
                     if (user.bot_nochats) {
                         try {
-                            m41.b0(this).t(ii6.M0(2131753095, null), null).j();
+                            m41.b0(this).t(ki6.M0(2131753095, null), null).j();
                             return;
                         } catch (Exception e) {
                             cg4.g(e, true);
@@ -329,41 +329,41 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
                         boolean w = bf2.w(4, M0);
                         de deVar = alertDialog$Builder.a;
                         if (w) {
-                            deVar.S = ii6.M0(2131754454, null);
-                            deVar.U = ii6.M0(2131754453, null);
-                            alertDialog$Builder.j(ii6.M0(2131754459, null), new l92(this, user, str));
-                            alertDialog$Builder.g(ii6.M0(2131752564, null), null);
+                            deVar.S = ki6.M0(2131754454, null);
+                            deVar.U = ki6.M0(2131754453, null);
+                            alertDialog$Builder.j(ki6.M0(2131754459, null), new l92(this, user, str));
+                            alertDialog$Builder.g(ki6.M0(2131752564, null), null);
                         } else {
-                            deVar.U = ii6.M0(2131752541, null);
-                            alertDialog$Builder.j(ii6.M0(2131747473, null), null);
+                            deVar.U = ki6.M0(2131752541, null);
+                            alertDialog$Builder.j(ki6.M0(2131747473, null), null);
                         }
                         showDialog(deVar);
                         return;
                     }
                 }
                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-                String M02 = ii6.M0(2131689472, null);
+                String M02 = ki6.M0(2131689472, null);
                 de deVar2 = alertDialog$Builder2.a;
                 deVar2.S = M02;
-                String b0 = ii6.b0(this.T, tlc.r(user));
+                String b0 = ki6.b0(this.T, wlc.r(user));
                 if (!user.bot && this.O) {
-                    b0 = jo4.x(b0, "\n\n", ii6.M0(2131754358, null));
+                    b0 = jo4.x(b0, "\n\n", ki6.M0(2131754358, null));
                     editTextBoldCursor = new EditTextBoldCursor(getParentActivity());
                     editTextBoldCursor.setTextSize(1, 18.0f);
                     editTextBoldCursor.setText("50");
-                    gzb.X(editTextBoldCursor, eyb.d5, getResourceProvider());
+                    izb.X(editTextBoldCursor, gyb.d5, getResourceProvider());
                     editTextBoldCursor.setGravity(17);
                     editTextBoldCursor.setInputType(2);
                     editTextBoldCursor.setImeOptions(6);
-                    editTextBoldCursor.setBackground(eyb.Q(getParentActivity()));
+                    editTextBoldCursor.setBackground(gyb.Q(getParentActivity()));
                     editTextBoldCursor.addTextChangedListener(new cx2(editTextBoldCursor));
                     alertDialog$Builder2.n(editTextBoldCursor);
                 } else {
                     editTextBoldCursor = null;
                 }
                 deVar2.U = b0;
-                alertDialog$Builder2.j(ii6.M0(2131747473, null), new ww2(this, user, editTextBoldCursor, (byte) 0));
-                alertDialog$Builder2.g(ii6.M0(2131752564, null), null);
+                alertDialog$Builder2.j(ki6.M0(2131747473, null), new ww2(this, user, editTextBoldCursor, (byte) 0));
+                alertDialog$Builder2.g(ki6.M0(2131752564, null), null);
                 showDialog(deVar2);
                 if (editTextBoldCursor != null) {
                     ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) editTextBoldCursor.getLayoutParams();
@@ -401,23 +401,23 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
         int childCount = this.d.getChildCount();
         int i = 0;
         while (true) {
-            uo6 uo6Var = this.a0;
+            wo6 wo6Var = this.a0;
             if (i < childCount) {
                 View childAt = this.d.getChildAt(i);
-                if (childAt instanceof clc) {
-                    clc clcVar = (clc) childAt;
-                    if (uo6Var.h(clcVar.getDialogId()) >= 0) {
-                        clcVar.c(false, true);
+                if (childAt instanceof elc) {
+                    elc elcVar = (elc) childAt;
+                    if (wo6Var.h(elcVar.getDialogId()) >= 0) {
+                        elcVar.c(false, true);
                     }
-                } else if (childAt instanceof h49) {
-                    h49 h49Var = (h49) childAt;
-                    if (uo6Var.h(h49Var.getDialogId()) >= 0) {
-                        h49Var.y(false, true);
+                } else if (childAt instanceof k49) {
+                    k49 k49Var = (k49) childAt;
+                    if (wo6Var.h(k49Var.getDialogId()) >= 0) {
+                        k49Var.y(false, true);
                     }
                 }
                 i++;
             } else {
-                uo6Var.b();
+                wo6Var.b();
                 return;
             }
         }
@@ -429,14 +429,14 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
     }
 
     @Override
-    public final n55 j() {
+    public final p55 j() {
         return getBaseSimpleGlass().e();
     }
 
     public final void j0(int i) {
         boolean z;
-        mj7.f1().edit().putBoolean("askAboutContacts2", false).commit();
-        sv7.f(this.currentAccount).k(sv7.U5, new Object[0]);
+        oj7.f1().edit().putBoolean("askAboutContacts2", false).commit();
+        uv7.f(this.currentAccount).k(uv7.U5, new Object[0]);
         if (i != 0) {
             z = true;
         } else {
@@ -461,16 +461,16 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
 
     public final void l0(View view, int i, int i2) {
         String str;
-        jg9 adapter = this.d.getAdapter();
+        lg9 adapter = this.d.getAdapter();
         zw2 zw2Var = this.h;
-        uo6 uo6Var = this.a0;
+        wo6 wo6Var = this.a0;
         if (adapter == zw2Var) {
             zw2Var.getClass();
             Object E = this.h.E(i2);
-            if (!uo6Var.i() && (view instanceof h49)) {
-                h49 h49Var = (h49) view;
-                if (h49Var.getUser() != null && h49Var.getUser().contact) {
-                    n0(h49Var);
+            if (!wo6Var.i() && (view instanceof k49)) {
+                k49 k49Var = (k49) view;
+                if (k49Var.getUser() != null && k49Var.getUser().contact) {
+                    n0(k49Var);
                     return;
                 }
                 return;
@@ -479,22 +479,22 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
                 zw2 zw2Var2 = this.h;
                 int size = zw2Var2.d.size();
                 int size2 = zw2Var2.I.size();
-                q4a q4aVar = zw2Var2.f;
-                int size3 = q4aVar.e.size();
-                int size4 = q4aVar.j.size();
+                s4a s4aVar = zw2Var2.f;
+                int size3 = s4aVar.e.size();
+                int size4 = s4aVar.j.size();
                 if ((i2 < 0 || i2 >= size) && ((i2 <= size || i2 >= size + size2 + 1) && ((i2 <= size + size2 + 1 || i2 >= size + size4 + size2 + 1) && i2 > size + size4 + size2 + 1 && i2 <= size3 + size4 + size + size2 + 1))) {
                     ArrayList arrayList = new ArrayList();
                     arrayList.add(user);
                     getMessagesController().k4(arrayList, false);
-                    am7.a0(this.currentAccount).q1(arrayList, null, false, true);
+                    cm7.a0(this.currentAccount).q1(arrayList, null, false, true);
                 }
                 if (this.J) {
                     h0(user, true, null);
                     return;
                 } else if (this.K) {
-                    if (user.id != glc.h(this.currentAccount).e()) {
+                    if (user.id != ilc.h(this.currentAccount).e()) {
                         this.L = true;
-                        t6a.i(this.currentAccount).A(getParentActivity(), user);
+                        v6a.i(this.currentAccount).A(getParentActivity(), user);
                         return;
                     }
                     return;
@@ -510,13 +510,13 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
             } else if (E instanceof String) {
                 String str2 = (String) E;
                 if (!str2.equals("section")) {
-                    if (mj7.s1(this.currentAccount).x2()) {
+                    if (oj7.s1(this.currentAccount).x2()) {
                         i5.b(this.currentAccount);
                         return;
                     }
-                    fs7 fs7Var = new fs7(this, getParentActivity());
-                    fs7Var.C0(str2, true);
-                    fs7Var.show();
+                    hs7 hs7Var = new hs7(this, getParentActivity());
+                    hs7Var.C0(str2, true);
+                    hs7Var.show();
                     return;
                 }
                 return;
@@ -537,22 +537,22 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
                 if (wt4Var != null) {
                     wt4Var.performClick();
                 }
-            } else if (!uo6Var.i() && (view instanceof clc)) {
-                n0((clc) view);
+            } else if (!wo6Var.i() && (view instanceof elc)) {
+                n0((elc) view);
             } else if ((!this.F || i != 0) && S == 0) {
                 if (this.G) {
                     if (Q == 0) {
-                        if (mj7.s1(this.currentAccount).x2()) {
+                        if (oj7.s1(this.currentAccount).x2()) {
                             i5.b(this.currentAccount);
                         } else {
-                            presentFragment(new ty5());
+                            presentFragment(new vy5());
                         }
                     } else if (Q == 1) {
                         presentFragment(new wa1(null));
                     }
                 } else if (i != 0) {
                     if (Q == 0) {
-                        if (mj7.s1(this.currentAccount).x2()) {
+                        if (oj7.s1(this.currentAccount).x2()) {
                             i5.b(this.currentAccount);
                             return;
                         }
@@ -565,17 +565,17 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
                         presentFragment((org.telegram.ui.ActionBar.e) eVar);
                     }
                 } else if (Q == 0) {
-                    if (mj7.s1(this.currentAccount).x2()) {
+                    if (oj7.s1(this.currentAccount).x2()) {
                         i5.b(this.currentAccount);
                     } else {
-                        presentFragment(new cj5(new Bundle()), false);
+                        presentFragment(new ej5(new Bundle()), false);
                     }
                 } else if (Q == 1) {
-                    if (mj7.s1(this.currentAccount).x2()) {
+                    if (oj7.s1(this.currentAccount).x2()) {
                         i5.b(this.currentAccount);
                         return;
                     }
-                    SharedPreferences e1 = mj7.e1();
+                    SharedPreferences e1 = oj7.e1();
                     boolean z = o21.a;
                     presentFragment(new x8(0));
                     e1.edit().putBoolean("channel_intro", true).commit();
@@ -588,7 +588,7 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
                         h0(user2, true, null);
                     } else if (this.K) {
                         this.L = true;
-                        t6a.i(this.currentAccount).A(getParentActivity(), user2);
+                        v6a.i(this.currentAccount).A(getParentActivity(), user2);
                     } else {
                         Bundle bundle2 = new Bundle();
                         bundle2.putLong("user_id", user2.id);
@@ -605,12 +605,12 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
                     }
                     if (str != null && getParentActivity() != null) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                        String M0 = ii6.M0(2131748827, null);
+                        String M0 = ki6.M0(2131748827, null);
                         de deVar = alertDialog$Builder.a;
                         deVar.U = M0;
-                        deVar.S = ii6.M0(2131689472, null);
-                        alertDialog$Builder.j(ii6.M0(2131747473, null), new l92(this, str, (byte) 11));
-                        alertDialog$Builder.g(ii6.M0(2131752564, null), null);
+                        deVar.S = ki6.M0(2131689472, null);
+                        alertDialog$Builder.j(ki6.M0(2131747473, null), new l92(this, str, (byte) 11));
+                        alertDialog$Builder.g(ki6.M0(2131752564, null), null);
                         showDialog(deVar);
                     }
                 }
@@ -619,39 +619,39 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
     }
 
     public final void m0() {
-        if (mj7.s1(this.currentAccount).x2()) {
+        if (oj7.s1(this.currentAccount).x2()) {
             i5.b(this.currentAccount);
         } else {
-            new fs7(this, getParentActivity()).show();
+            new hs7(this, getParentActivity()).show();
         }
     }
 
     public final void n0(ViewGroup viewGroup) {
         boolean z;
-        boolean z2 = viewGroup instanceof clc;
+        boolean z2 = viewGroup instanceof elc;
         boolean z3 = true;
-        uo6 uo6Var = this.a0;
+        wo6 wo6Var = this.a0;
         if (z2) {
-            clc clcVar = (clc) viewGroup;
-            long dialogId = clcVar.getDialogId();
-            if (uo6Var.h(dialogId) >= 0) {
-                uo6Var.l(dialogId);
-                clcVar.c(false, true);
-            } else if (clcVar.getCurrentObject() instanceof TLRPC.User) {
-                uo6Var.k(dialogId, (TLRPC.User) clcVar.getCurrentObject());
-                clcVar.c(true, true);
+            elc elcVar = (elc) viewGroup;
+            long dialogId = elcVar.getDialogId();
+            if (wo6Var.h(dialogId) >= 0) {
+                wo6Var.l(dialogId);
+                elcVar.c(false, true);
+            } else if (elcVar.getCurrentObject() instanceof TLRPC.User) {
+                wo6Var.k(dialogId, (TLRPC.User) elcVar.getCurrentObject());
+                elcVar.c(true, true);
                 z = true;
             }
             z = false;
-        } else if (viewGroup instanceof h49) {
-            h49 h49Var = (h49) viewGroup;
-            long dialogId2 = h49Var.getDialogId();
-            if (uo6Var.h(dialogId2) >= 0) {
-                uo6Var.l(dialogId2);
-                h49Var.y(false, true);
-            } else if (h49Var.getUser() != null) {
-                uo6Var.k(dialogId2, h49Var.getUser());
-                h49Var.y(true, true);
+        } else if (viewGroup instanceof k49) {
+            k49 k49Var = (k49) viewGroup;
+            long dialogId2 = k49Var.getDialogId();
+            if (wo6Var.h(dialogId2) >= 0) {
+                wo6Var.l(dialogId2);
+                k49Var.y(false, true);
+            } else if (k49Var.getUser() != null) {
+                wo6Var.k(dialogId2, k49Var.getUser());
+                k49Var.y(true, true);
                 z = true;
             }
             z = false;
@@ -659,19 +659,19 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
             return;
         }
         if (this.simpleActionBar.M()) {
-            if (uo6Var.i()) {
+            if (wo6Var.i()) {
                 i0();
                 return;
             }
         } else {
             if (z) {
                 bm.w1(this.fragmentView.findFocus());
-                this.simpleActionBar.Y(uo6Var.m(), false);
+                this.simpleActionBar.Y(wo6Var.m(), false);
                 this.simpleActionBar.f0();
             }
             z3 = false;
         }
-        this.simpleActionBar.Y(uo6Var.m(), z3);
+        this.simpleActionBar.Y(wo6Var.m(), z3);
     }
 
     @Override
@@ -682,10 +682,10 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
                 return false;
             }
         } else {
-            cva cvaVar = this.simpleActionBar;
-            if (cvaVar.N) {
+            eva evaVar = this.simpleActionBar;
+            if (evaVar.N) {
                 if (z) {
-                    cvaVar.x(true);
+                    evaVar.x(true);
                 }
             } else {
                 return super.onBackPressed(z);
@@ -725,11 +725,11 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
     public final boolean onFragmentCreate() {
         int i;
         super.onFragmentCreate();
-        sv7.f(this.currentAccount).b(this, sv7.N);
-        sv7.f(this.currentAccount).b(this, 2);
-        sv7.f(this.currentAccount).b(this, sv7.c0);
-        sv7.f(this.currentAccount).b(this, sv7.s);
-        this.d0 = glc.h(this.currentAccount).V;
+        uv7.f(this.currentAccount).b(this, uv7.N);
+        uv7.f(this.currentAccount).b(this, 2);
+        uv7.f(this.currentAccount).b(this, uv7.c0);
+        uv7.f(this.currentAccount).b(this, uv7.s);
+        this.d0 = ilc.h(this.currentAccount).V;
         Bundle bundle = this.arguments;
         int i2 = 0;
         if (bundle != null) {
@@ -753,7 +753,7 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
             this.G = true;
         }
         if (!this.K && !this.J) {
-            this.r = hoa.H0;
+            this.r = joa.H0;
         }
         getContactsController().f();
         getContactsController().J(false);
@@ -773,10 +773,10 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
     @Override
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        sv7.f(this.currentAccount).n(this, sv7.N);
-        sv7.f(this.currentAccount).n(this, 2);
-        sv7.f(this.currentAccount).n(this, sv7.c0);
-        sv7.f(this.currentAccount).n(this, sv7.s);
+        uv7.f(this.currentAccount).n(this, uv7.N);
+        uv7.f(this.currentAccount).n(this, 2);
+        uv7.f(this.currentAccount).n(this, uv7.c0);
+        uv7.f(this.currentAccount).n(this, uv7.s);
         this.V = null;
     }
 
@@ -791,9 +791,9 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
     @Override
     public final void onPause() {
         super.onPause();
-        cva cvaVar = this.simpleActionBar;
-        if (cvaVar != null) {
-            cvaVar.x(true);
+        eva evaVar = this.simpleActionBar;
+        if (evaVar != null) {
+            evaVar.x(true);
         }
     }
 
@@ -806,7 +806,7 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
                         by2.r(this.currentAccount).l();
                         return;
                     }
-                    SharedPreferences.Editor edit = mj7.f1().edit();
+                    SharedPreferences.Editor edit = oj7.f1().edit();
                     this.Y = false;
                     edit.putBoolean("askAboutContacts", false).putBoolean("askAboutContacts2", false).apply();
                     if (SystemClock.elapsedRealtime() - this.e0 < 200) {
@@ -840,9 +840,9 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
         try {
             super.onThemeColorsChanged();
             try {
-                eg9 eg9Var = this.d;
-                if (eg9Var != null) {
-                    eg9Var.E1();
+                gg9 gg9Var = this.d;
+                if (gg9Var != null) {
+                    gg9Var.E1();
                 }
             } catch (Exception e) {
                 cg4.g(e, true);
@@ -862,8 +862,8 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
     }
 
     @Override
-    public final void p(pdd pddVar) {
-        this.m0 = pddVar.a.f(8).d;
+    public final void p(rdd rddVar) {
+        this.m0 = rddVar.a.f(8).d;
         d0();
     }
 
@@ -874,7 +874,7 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
             ArrayList arrayList = ax2Var.O;
             ax2Var.M = f;
             for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                ((j96) arrayList.get(i2)).setLetterProgress(f);
+                ((l96) arrayList.get(i2)).setLetterProgress(f);
             }
             this.d.invalidate();
         }
@@ -891,9 +891,9 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements qb4
             this.d.D0(0);
             return;
         }
-        l27 l27Var = this.e;
-        l27Var.b = 1;
-        l27Var.d(0, 0, false, false);
+        n27 n27Var = this.e;
+        n27Var.b = 1;
+        n27Var.d(0, 0, false, false);
     }
 
     @Override

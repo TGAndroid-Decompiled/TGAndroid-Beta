@@ -1,49 +1,11 @@
 package defpackage;
+public final class kwa {
+    public float a;
+    public float b;
+    public boolean c;
 
-import android.content.Context;
-import android.view.View;
-public final class kwa extends View {
-    public final byte a;
-    public final nwa b;
-
-    public kwa(nwa nwaVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = nwaVar;
-    }
-
-    @Override
-    public final void invalidate() {
-        switch (this.a) {
-            case 0:
-                super.invalidate();
-                this.b.L();
-                return;
-            default:
-                super.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kwa.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 0:
-                super.setVisibility(i);
-                lwa lwaVar = this.b.N;
-                if (lwaVar != null) {
-                    lwaVar.b();
-                    return;
-                }
-                return;
-            default:
-                super.setVisibility(i);
-                return;
-        }
+    public kwa(float f, float f2) {
+        this.a = f;
+        this.b = f2;
     }
 }

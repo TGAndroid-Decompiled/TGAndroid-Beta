@@ -33,32 +33,32 @@ public final class gu implements Runnable {
                 HttpGetFileTask.a((HttpGetFileTask) obj, f);
                 return;
             case 3:
-                yw8 yw8Var = (yw8) obj;
+                ax8 ax8Var = (ax8) obj;
                 int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-                suc sucVar = yw8Var.c;
-                int i2 = sucVar.x;
+                uuc uucVar = ax8Var.c;
+                int i2 = uucVar.x;
                 if (i > 0) {
                     if (i2 < 2) {
-                        sucVar.c(i2 + 1, true);
+                        uucVar.c(i2 + 1, true);
                     }
                 } else if (i2 > 0) {
-                    sucVar.c(i2 - 1, true);
+                    uucVar.c(i2 - 1, true);
                 }
-                yw8Var.b = false;
+                ax8Var.b = false;
                 return;
             case 4:
-                d0a d0aVar = ((sz9) obj).a;
-                if (d0aVar.t0 != f) {
-                    d0aVar.t0 = f;
-                    d0aVar.r();
-                    d0aVar.f.requestLayout();
+                f0a f0aVar = ((uz9) obj).a;
+                if (f0aVar.t0 != f) {
+                    f0aVar.t0 = f;
+                    f0aVar.r();
+                    f0aVar.f.requestLayout();
                     return;
                 }
                 return;
             default:
-                p0a p0aVar = (p0a) obj;
-                p0aVar.i = f;
-                r94 r94Var = p0aVar.f;
+                r0a r0aVar = (r0a) obj;
+                r0aVar.i = f;
+                r94 r94Var = r0aVar.f;
                 if (r94Var != null) {
                     r94Var.R(f);
                     return;

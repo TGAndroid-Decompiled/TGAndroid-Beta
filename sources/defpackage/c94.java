@@ -8,7 +8,7 @@ public interface c94 {
 
     b94 e();
 
-    nv4 f(byte[] bArr);
+    pv4 f(byte[] bArr);
 
     byte[] j();
 
@@ -28,7 +28,7 @@ public interface c94 {
 
     int v();
 
-    void w(byte[] bArr, dp8 dp8Var);
+    void w(byte[] bArr, fp8 fp8Var);
 
     boolean x(String str, byte[] bArr);
 }

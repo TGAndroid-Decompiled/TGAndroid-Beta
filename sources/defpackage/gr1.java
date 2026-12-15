@@ -4,24 +4,24 @@ public final class gr1 implements Runnable {
     public final boolean b;
     public final int c;
     public final boolean d;
-    public final kd9 e;
+    public final md9 e;
     public final float f;
     public final float h;
-    public final yd9 n;
-    public final bb7 r;
+    public final ae9 n;
+    public final db7 r;
     public final gw1 s;
 
-    public gr1(gw1 gw1Var, boolean z, boolean z2, int i, boolean z3, kd9 kd9Var, float f, float f2, yd9 yd9Var, bb7 bb7Var) {
+    public gr1(gw1 gw1Var, boolean z, boolean z2, int i, boolean z3, md9 md9Var, float f, float f2, ae9 ae9Var, db7 db7Var) {
         this.s = gw1Var;
         this.a = z;
         this.b = z2;
         this.c = i;
         this.d = z3;
-        this.e = kd9Var;
+        this.e = md9Var;
         this.f = f;
         this.h = f2;
-        this.n = yd9Var;
-        this.r = bb7Var;
+        this.n = ae9Var;
+        this.r = db7Var;
     }
 
     @Override

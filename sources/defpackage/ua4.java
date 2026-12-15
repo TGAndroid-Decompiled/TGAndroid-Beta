@@ -14,7 +14,7 @@ public final class ua4 {
 
     public static ua4 a() {
         ua4 ua4Var;
-        u59 u59Var = u59.c;
+        w59 w59Var = w59.c;
         ua4 ua4Var2 = a;
         if (ua4Var2 == null) {
             synchronized (ua4.class) {

@@ -28,13 +28,13 @@ public final class ek3 implements Runnable {
         switch (b) {
             case 0:
                 om3 om3Var2 = this.b;
-                cgb O1 = om3Var2.getMessagesController().O1();
+                egb O1 = om3Var2.getMessagesController().O1();
                 long j2 = this.c;
                 boolean z2 = this.d;
                 O1.l0(j2, z2, false);
-                v37 v37Var = new v37((byte) 9, false);
-                v37Var.b = new ek3(om3Var2, j2, z2, (byte) 1);
-                v37Var.c = new ek3(om3Var2, j2, z2, (byte) 2);
+                x37 x37Var = new x37((byte) 9, false);
+                x37Var.b = new ek3(om3Var2, j2, z2, (byte) 1);
+                x37Var.c = new ek3(om3Var2, j2, z2, (byte) 2);
                 if (j2 >= 0) {
                     TLRPC.User X1 = om3Var2.getMessagesController().X1(Long.valueOf(j2));
                     str = by2.m(15, X1.first_name, null);
@@ -45,11 +45,11 @@ public final class ek3 implements Runnable {
                     chat = M0;
                 }
                 if (om3Var2.G3()) {
-                    V2 = bm.V2(ii6.a0("StoriesMovedToDialogs", null, 2131744318, str));
+                    V2 = bm.V2(ki6.a0("StoriesMovedToDialogs", null, 2131744318, str));
                 } else {
-                    V2 = bm.V2(ii6.a0("StoriesMovedToContacts", null, 2131744319, by2.m(15, str, null)));
+                    V2 = bm.V2(ki6.a0("StoriesMovedToContacts", null, 2131744319, by2.m(15, str, null)));
                 }
-                om3Var2.T = m41.Y().V(Collections.singletonList(chat), V2, null, v37Var).j();
+                om3Var2.T = m41.Y().V(Collections.singletonList(chat), V2, null, x37Var).j();
                 return;
             case 1:
                 om3Var.getMessagesController().O1().l0(j, !z, false);

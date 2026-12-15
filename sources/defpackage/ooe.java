@@ -1,10 +1,17 @@
 package defpackage;
-public abstract class ooe {
-    public static final uk2 a(pha phaVar) {
-        phaVar.getClass();
-        if (phaVar instanceof qha) {
-            return a(((qha) phaVar).a);
+public final class ooe implements iz7 {
+    public static final ooe a = new Object();
+
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        return null;
+        throw new ClassCastException();
     }
 }

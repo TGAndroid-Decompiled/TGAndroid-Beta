@@ -12,7 +12,7 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class w12 extends eg9 {
+public final class w12 extends gg9 {
     public final on0 g3;
     public final on0 h3;
     public final Paint i3;
@@ -83,7 +83,7 @@ public final class w12 extends eg9 {
             canvas.saveLayer(M, getPaddingTop(), bm.M(19.0f), getMeasuredHeight() - getPaddingBottom(), null);
             super.drawChild(canvas, view, j);
             canvas.save();
-            canvas.translate(e37.z(1.0f, this.g3.e, bm.M(8.0f), M), 0.0f);
+            canvas.translate(g37.z(1.0f, this.g3.e, bm.M(8.0f), M), 0.0f);
             canvas.drawPaint(this.i3);
             canvas.restore();
             canvas.restore();
@@ -119,7 +119,7 @@ public final class w12 extends eg9 {
                         r22Var = new r22(b32Var, u22Var.c);
                         u22Var.M = r22Var;
                     }
-                    q55 q55Var = r22Var.a;
+                    s55 s55Var = r22Var.a;
                     String str = "";
                     TLRPC.User user = null;
                     if (u22Var.d(i4) == 1) {
@@ -128,42 +128,42 @@ public final class w12 extends eg9 {
                             str = ((TLRPC.TL_attachMenuBot) u22Var.h.get(i4 - i7)).short_name;
                         } else {
                             int i8 = i4 - u22Var.K;
-                            ArrayList arrayList = qy6.d0(i5).k1;
+                            ArrayList arrayList = sy6.d0(i5).k1;
                             if (i8 >= 0 && i8 < arrayList.size()) {
-                                user = mj7.s1(i5).X1(Long.valueOf(((TLRPC.TL_topPeer) arrayList.get(i8)).peer.user_id));
+                                user = oj7.s1(i5).X1(Long.valueOf(((TLRPC.TL_topPeer) arrayList.get(i8)).peer.user_id));
                             }
                             if (user != null) {
                                 str = by2.m(0, user.first_name, user.last_name);
                             }
                         }
                     } else if (i4 == u22Var.d) {
-                        str = ii6.M0(2131752197, null);
+                        str = ki6.M0(2131752197, null);
                     } else if (i4 == u22Var.r) {
-                        str = ii6.M0(2131742747, null);
+                        str = ki6.M0(2131742747, null);
                     } else if (i4 == u22Var.n) {
-                        str = ii6.M0(2131752199, null);
+                        str = ki6.M0(2131752199, null);
                     } else if (i4 == u22Var.F) {
-                        str = ii6.M0(2131752179, null);
+                        str = ki6.M0(2131752179, null);
                     } else if (i4 == u22Var.s) {
-                        str = ii6.M0(2131753937, null);
+                        str = ki6.M0(2131753937, null);
                     } else if (i4 == u22Var.w) {
-                        str = ii6.M0(2131746827, null);
+                        str = ki6.M0(2131746827, null);
                     } else if (i4 == u22Var.y) {
-                        str = ii6.M0(2131753964, null);
+                        str = ki6.M0(2131753964, null);
                     } else if (i4 == u22Var.E) {
-                        str = ii6.M0(2131753927, null);
+                        str = ki6.M0(2131753927, null);
                     } else if (i4 == u22Var.x) {
-                        str = ii6.M0(2131743665, null);
+                        str = ki6.M0(2131743665, null);
                     } else if (i4 == u22Var.G) {
-                        str = ii6.M0(2131752168, null);
+                        str = ki6.M0(2131752168, null);
                     } else if (i4 == u22Var.I) {
-                        str = ii6.M0(2131752185, null);
+                        str = ki6.M0(2131752185, null);
                     } else if (i4 == u22Var.H) {
-                        str = ii6.M0(2131752198, null);
+                        str = ki6.M0(2131752198, null);
                     } else if (i4 == u22Var.J) {
-                        str = ii6.M0(2131753968, null);
+                        str = ki6.M0(2131753968, null);
                     }
-                    q55Var.setText(str);
+                    s55Var.setText(str);
                     i6 = (int) u22Var.M.a.d();
                     sparseIntArray.put(i4, i6);
                 }

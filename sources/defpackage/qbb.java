@@ -1,51 +1,88 @@
 package defpackage;
 
+import java.util.Locale;
 import org.telegram.tgnet.tl.TL_stats;
 public final class qbb {
-    public TL_stats.PostInteractionCounters a;
-    public bb7 b;
+    public String A;
+    public boolean B;
+    public boolean C;
+    public String D;
+    public String E;
+    public String F;
+    public boolean G;
+    public boolean H;
+    public String a;
+    public String b;
+    public String c;
+    public boolean d;
+    public String e;
+    public String f;
+    public String g;
+    public boolean h;
+    public String i;
+    public String j;
+    public String k;
+    public boolean l;
+    public String m;
+    public String n;
+    public String o;
+    public String p;
+    public String q;
+    public boolean r;
+    public boolean s;
+    public String t;
+    public String u;
+    public String v;
+    public boolean w;
+    public boolean x;
+    public String y;
+    public String z;
 
-    public final int a() {
-        TL_stats.PostInteractionCounters postInteractionCounters = this.a;
-        if (postInteractionCounters instanceof TL_stats.TL_postInteractionCountersMessage) {
-            return ((TL_stats.TL_postInteractionCountersMessage) postInteractionCounters).forwards;
+    public static cia a(TL_stats.TL_statsAbsValueAndPrev tL_statsAbsValueAndPrev) {
+        float abs;
+        boolean z;
+        double d = tL_statsAbsValueAndPrev.current;
+        double d2 = tL_statsAbsValueAndPrev.previous;
+        int i = (int) (d - d2);
+        if (d2 == 0.0d) {
+            abs = 0.0f;
+        } else {
+            abs = Math.abs((i / ((float) d2)) * 100.0f);
         }
-        if (postInteractionCounters instanceof TL_stats.TL_postInteractionCountersStory) {
-            return ((TL_stats.TL_postInteractionCountersStory) postInteractionCounters).forwards;
+        String p0 = bm.p0((int) tL_statsAbsValueAndPrev.current, 0);
+        boolean z2 = true;
+        String str = "";
+        if (i != 0 && abs != 0.0f) {
+            int i2 = (int) abs;
+            if (abs == i2) {
+                Locale locale = Locale.ENGLISH;
+                if (i > 0) {
+                    str = "+";
+                }
+                str = (str + bm.p0(i, 0)) + " (" + i2 + "%)";
+            } else {
+                Locale locale2 = Locale.ENGLISH;
+                if (i > 0) {
+                    str = "+";
+                }
+                str = String.format(locale2, "%s (%.1f%s)", str + bm.p0(i, 0), Float.valueOf(abs), "%");
+            }
         }
-        return 0;
-    }
-
-    public final int b() {
-        TL_stats.PostInteractionCounters postInteractionCounters = this.a;
-        if (postInteractionCounters instanceof TL_stats.TL_postInteractionCountersMessage) {
-            return ((TL_stats.TL_postInteractionCountersMessage) postInteractionCounters).msg_id;
+        if (i >= 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        if (postInteractionCounters instanceof TL_stats.TL_postInteractionCountersStory) {
-            return ((TL_stats.TL_postInteractionCountersStory) postInteractionCounters).story_id;
+        if (i == 0 && tL_statsAbsValueAndPrev.current == 0.0d) {
+            z2 = false;
         }
-        return 0;
-    }
-
-    public final int c() {
-        TL_stats.PostInteractionCounters postInteractionCounters = this.a;
-        if (postInteractionCounters instanceof TL_stats.TL_postInteractionCountersMessage) {
-            return ((TL_stats.TL_postInteractionCountersMessage) postInteractionCounters).reactions;
-        }
-        if (postInteractionCounters instanceof TL_stats.TL_postInteractionCountersStory) {
-            return ((TL_stats.TL_postInteractionCountersStory) postInteractionCounters).reactions;
-        }
-        return 0;
-    }
-
-    public final int d() {
-        TL_stats.PostInteractionCounters postInteractionCounters = this.a;
-        if (postInteractionCounters instanceof TL_stats.TL_postInteractionCountersMessage) {
-            return ((TL_stats.TL_postInteractionCountersMessage) postInteractionCounters).views;
-        }
-        if (postInteractionCounters instanceof TL_stats.TL_postInteractionCountersStory) {
-            return ((TL_stats.TL_postInteractionCountersStory) postInteractionCounters).views;
-        }
-        return 0;
+        Boolean valueOf = Boolean.valueOf(z);
+        Boolean valueOf2 = Boolean.valueOf(z2);
+        cia ciaVar = new cia((byte) 16, false);
+        ciaVar.b = p0;
+        ciaVar.e = str;
+        ciaVar.c = valueOf;
+        ciaVar.d = valueOf2;
+        return ciaVar;
     }
 }

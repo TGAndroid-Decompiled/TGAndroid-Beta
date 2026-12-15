@@ -1,8 +1,14 @@
 package defpackage;
-public final class esc {
-    public final ls1 a;
 
-    public esc(ls1 ls1Var) {
-        this.a = ls1Var;
+import java.util.LinkedHashMap;
+public final class esc {
+    public final LinkedHashMap a = new LinkedHashMap();
+
+    public final void a() {
+        LinkedHashMap linkedHashMap = this.a;
+        for (asc ascVar : linkedHashMap.values()) {
+            ascVar.a();
+        }
+        linkedHashMap.clear();
     }
 }

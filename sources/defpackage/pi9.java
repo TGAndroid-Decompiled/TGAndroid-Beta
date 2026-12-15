@@ -1,40 +1,32 @@
 package defpackage;
-public final class pi9 extends jv5 {
-    public static final pi9 n;
-    public final transient dz7 e;
-    public final transient int f;
-    public transient iv5 h;
 
-    static {
-        ?? obj = new Object();
-        obj.d(3);
-        n = new pi9(obj);
+import j$.util.Objects;
+public final class pi9 extends bv5 {
+    public final transient Object[] c;
+    public final transient boolean d;
+    public final transient int e;
+
+    public pi9(int i, int i2, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+        this.e = i2;
     }
 
-    public pi9(dz7 dz7Var) {
-        this.e = dz7Var;
-        long j = 0;
-        int i = 0;
-        while (true) {
-            int i2 = dz7Var.c;
-            if (i < i2) {
-                m7f.j(i, i2);
-                j += dz7Var.b[i];
-                i++;
-            } else {
-                this.f = h1f.d(j);
-                return;
-            }
-        }
+    @Override
+    public final Object get(int i) {
+        o7f.j(i, this.e);
+        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
     @Override
     public final boolean m() {
-        throw null;
+        return true;
     }
 
     @Override
     public final int size() {
-        return this.f;
+        return this.e;
     }
 }

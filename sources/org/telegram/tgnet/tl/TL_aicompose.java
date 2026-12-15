@@ -200,8 +200,8 @@ public class TL_aicompose {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt64(z);
-            this.tones = Vector.deserialize(inputSerializedData, new rrb((byte) 5), z);
-            this.users = Vector.deserialize(inputSerializedData, new krb((byte) 0), z);
+            this.tones = Vector.deserialize(inputSerializedData, new trb((byte) 5), z);
+            this.users = Vector.deserialize(inputSerializedData, new mrb((byte) 0), z);
         }
 
         @Override

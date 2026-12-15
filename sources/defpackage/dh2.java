@@ -19,10 +19,10 @@ public final class dh2 implements Runnable {
         long j = this.b;
         switch (b) {
             case 0:
-                ief.d(ief.c(j), bitmap);
+                kef.d(kef.c(j), bitmap);
                 return;
             default:
-                ief.d("thumb_" + j, bitmap);
+                kef.d("thumb_" + j, bitmap);
                 return;
         }
     }

@@ -42,13 +42,13 @@ public final class yz1 extends AnimatorListenerAdapter {
                 return;
             case 1:
                 h44 h44Var = (h44) frameLayout;
-                jt8 jt8Var = h44Var.r;
+                lt8 lt8Var = h44Var.r;
                 if (b2 == 1) {
                     i = 0;
                 } else {
                     i = 8;
                 }
-                jt8Var.setVisibility(i);
+                lt8Var.setVisibility(i);
                 TextView textView = h44Var.h;
                 if (b2 == 2) {
                     i2 = 0;
@@ -63,11 +63,11 @@ public final class yz1 extends AnimatorListenerAdapter {
                 textView2.setVisibility(i3);
                 return;
             default:
-                ki5 ki5Var = (ki5) frameLayout;
-                if (!ki5Var.c()) {
-                    ki5Var.b(b2);
+                mi5 mi5Var = (mi5) frameLayout;
+                if (!mi5Var.c()) {
+                    mi5Var.b(b2);
                 }
-                ki5Var.e0 = null;
+                mi5Var.e0 = null;
                 return;
         }
     }

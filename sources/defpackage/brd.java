@@ -1,67 +1,60 @@
 package defpackage;
 
-import java.util.Arrays;
-public enum brd {
-    RESPONSE_CODE_UNSPECIFIED(-999),
-    SERVICE_TIMEOUT(-3),
-    FEATURE_NOT_SUPPORTED(-2),
-    SERVICE_DISCONNECTED(-1),
-    OK(0),
-    USER_CANCELED(1),
-    SERVICE_UNAVAILABLE(2),
-    BILLING_UNAVAILABLE(3),
-    ITEM_UNAVAILABLE(4),
-    DEVELOPER_ERROR(5),
-    ERROR(6),
-    ITEM_ALREADY_OWNED(7),
-    ITEM_NOT_OWNED(8),
-    EXPIRED_OFFER_TOKEN(11),
-    NETWORK_ERROR(12);
-    
-    public static final kyd c;
-    public final int a;
-
-    static {
-        brd[] values;
-        kq kqVar = new kq((byte) 20, false);
-        kqVar.c = new Object[8];
-        kqVar.b = 0;
-        for (brd brdVar : values()) {
-            Integer valueOf = Integer.valueOf(brdVar.a);
-            Object[] objArr = (Object[]) kqVar.c;
-            int length = objArr.length;
-            int i = (kqVar.b + 1) << 1;
-            if (i > length) {
-                if (i > length) {
-                    length = length + (length >> 1) + 1;
-                    length = length < i ? Integer.highestOneBit(i - 1) << 1 : length;
-                    if (length < 0) {
-                        length = Integer.MAX_VALUE;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public abstract class brd extends Binder implements IInterface {
+    @Override
+    public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i > 16777215) {
+            if (super.onTransact(i, parcel, parcel2, i2)) {
+                return true;
+            }
+        } else {
+            parcel.enforceInterface(getInterfaceDescriptor());
+        }
+        l3e l3eVar = (l3e) this;
+        if (i != 1) {
+            boolean z = false;
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        if (i != 5) {
+                            return false;
+                        }
+                        String stringFlagValue = l3eVar.getStringFlagValue(parcel.readString(), parcel.readString(), parcel.readInt());
+                        parcel2.writeNoException();
+                        parcel2.writeString(stringFlagValue);
+                        return true;
                     }
+                    long longFlagValue = l3eVar.getLongFlagValue(parcel.readString(), parcel.readLong(), parcel.readInt());
+                    parcel2.writeNoException();
+                    parcel2.writeLong(longFlagValue);
+                    return true;
                 }
-                objArr = Arrays.copyOf(objArr, length);
-                kqVar.c = objArr;
+                int intFlagValue = l3eVar.getIntFlagValue(parcel.readString(), parcel.readInt(), parcel.readInt());
+                parcel2.writeNoException();
+                parcel2.writeInt(intFlagValue);
+                return true;
             }
-            int i2 = kqVar.b;
-            int i3 = i2 << 1;
-            objArr[i3] = valueOf;
-            objArr[i3 + 1] = brdVar;
-            kqVar.b = i2 + 1;
-        }
-        cvd cvdVar = (cvd) kqVar.d;
-        if (cvdVar == null) {
-            kyd c2 = kyd.c(kqVar.b, (Object[]) kqVar.c, kqVar);
-            cvd cvdVar2 = (cvd) kqVar.d;
-            if (cvdVar2 == null) {
-                c = c2;
-                return;
+            String readString = parcel.readString();
+            int i3 = jwd.a;
+            if (parcel.readInt() != 0) {
+                z = true;
             }
-            throw cvdVar2.a();
+            boolean booleanFlagValue = l3eVar.getBooleanFlagValue(readString, z, parcel.readInt());
+            parcel2.writeNoException();
+            parcel2.writeInt(booleanFlagValue ? 1 : 0);
+            return true;
         }
-        throw cvdVar.a();
+        l3eVar.init(kz7.T(parcel.readStrongBinder()));
+        parcel2.writeNoException();
+        return true;
     }
 
-    brd(int i) {
-        this.a = i;
+    @Override
+    public IBinder asBinder() {
+        return this;
     }
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class m71 implements y36 {
+public final class m71 implements a46 {
     public final byte a;
     public final p71 b;
     public final g71 c;

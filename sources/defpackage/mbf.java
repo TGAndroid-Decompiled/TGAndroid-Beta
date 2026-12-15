@@ -1,27 +1,17 @@
 package defpackage;
+public final class mbf implements iz7 {
+    public static final mbf a = new Object();
 
-import android.content.Context;
-import android.widget.TextView;
-public abstract class mbf {
-    public static gd6 a(Context context, float f, int i, boolean z, ayb aybVar) {
-        int i2 = eyb.Rc;
-        gd6 gd6Var = new gd6(context, null);
-        gd6Var.setTextSize(1, f);
-        gzb.X(gd6Var, i, aybVar);
-        gzb.G(gd6Var, i2, aybVar);
-        if (z) {
-            gd6Var.setTypeface(bm.o());
-        }
-        return gd6Var;
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
     }
 
-    public static TextView b(Context context, float f, int i, boolean z, ayb aybVar) {
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, f);
-        gzb.X(textView, i, aybVar);
-        if (z) {
-            textView.setTypeface(bm.o());
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        return textView;
+        throw new ClassCastException();
     }
 }

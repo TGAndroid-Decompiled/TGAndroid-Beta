@@ -23,12 +23,12 @@ public final class tw extends VideoPlayerHolderBase {
             uwVar.n.setAlpha(1.0f);
             TL_iv.pageBlockVideo pageblockvideo = uwVar.M;
             if (pageblockvideo != null) {
-                hp5 hp5Var = uwVar.a;
-                uo6 uo6Var = hp5Var.E;
+                jp5 jp5Var = uwVar.a;
+                wo6 wo6Var = jp5Var.E;
                 long j = pageblockvideo.video_id;
-                vw a = vw.a(hp5Var.x, uwVar);
+                vw a = vw.a(jp5Var.x, uwVar);
                 uwVar.c(a);
-                uo6Var.k(j, a);
+                wo6Var.k(j, a);
             }
         }
     }

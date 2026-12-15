@@ -1,11 +1,17 @@
 package defpackage;
+public final class cef implements iz7 {
+    public static final cef a = new Object();
 
-import org.telegram.ui.Dictation.DictationAsr;
-public abstract class cef {
-    public static boolean a() {
-        if (mj7.e1().getBoolean("asr_live_text", true) && DictationAsr.Q()) {
-            return true;
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

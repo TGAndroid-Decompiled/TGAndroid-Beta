@@ -54,22 +54,22 @@ public final class y6 implements View.OnKeyListener {
                 d04Var.dismiss();
                 return true;
             case 4:
-                s98 s98Var = (s98) obj;
-                if (i != 67 || s98Var.Z[2].length() != 0) {
+                u98 u98Var = (u98) obj;
+                if (i != 67 || u98Var.Z[2].length() != 0) {
                     return false;
                 }
-                s98Var.Z[1].requestFocus();
-                EditTextBoldCursor editTextBoldCursor3 = s98Var.Z[1];
+                u98Var.Z[1].requestFocus();
+                EditTextBoldCursor editTextBoldCursor3 = u98Var.Z[1];
                 editTextBoldCursor3.setSelection(editTextBoldCursor3.length());
-                s98Var.Z[1].dispatchKeyEvent(keyEvent);
+                u98Var.Z[1].dispatchKeyEvent(keyEvent);
                 return true;
             default:
-                oq8 oq8Var = (oq8) obj;
+                qq8 qq8Var = (qq8) obj;
                 EditTextBoldCursor editTextBoldCursor4 = (EditTextBoldCursor) view;
                 if (i != 67 || keyEvent.getAction() != 0 || editTextBoldCursor4.length() != 0) {
                     return false;
                 }
-                ImageView imageView2 = oq8Var.f;
+                ImageView imageView2 = qq8Var.f;
                 if (imageView2 != null) {
                     imageView2.callOnClick();
                 }

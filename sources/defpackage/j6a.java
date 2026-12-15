@@ -1,9 +1,13 @@
 package defpackage;
-public final class j6a {
-    public final byte a;
-    public byte b;
 
-    public j6a(int i) {
-        this.a = i;
+import org.telegram.ui.Components.NumberTextView;
+public final class j6a extends NumberTextView {
+    public static final int x = 0;
+    public int w;
+
+    @Override
+    public final void setTextColor(int i) {
+        super.setTextColor(i);
+        this.w = i;
     }
 }

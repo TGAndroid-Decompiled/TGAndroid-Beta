@@ -1,20 +1,21 @@
 package defpackage;
-public final class zva extends rz2 {
-    public Object a;
-    public kq7 b;
-    public Object c;
-    public final cwa d;
-    public int e;
+public final class zva extends j4c {
+    public final short c;
+    public final short d;
 
-    public zva(cwa cwaVar, qz2 qz2Var) {
-        super(qz2Var);
-        this.d = cwaVar;
+    public zva(j4c j4cVar, int i, int i2) {
+        super(j4cVar);
+        this.c = (short) i;
+        this.d = (short) i2;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.c(null, this);
+    public final void a(al0 al0Var, byte[] bArr) {
+        al0Var.b(this.c, this.d);
+    }
+
+    public final String toString() {
+        short s = this.d;
+        return "<" + Integer.toBinaryString((this.c & ((1 << s) - 1)) | (1 << s) | (1 << s)).substring(1) + '>';
     }
 }

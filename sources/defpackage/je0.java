@@ -10,6 +10,6 @@ public final class je0 extends rz2 {
     public final Object invokeSuspend(Object obj) {
         this.b = obj;
         this.c |= Integer.MIN_VALUE;
-        return o3e.b(null, this);
+        return q3e.b(null, this);
     }
 }

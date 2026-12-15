@@ -1,26 +1,50 @@
 package defpackage;
-public class kra extends eg9 implements igb {
-    public int g3;
-    public int h3;
-    public int i3;
-    public int j3;
-    public boolean k3;
 
-    @Override
-    public final void b(int[] iArr) {
-        if (this.k3) {
-            iArr[0] = getPaddingTop() - bm.M(2.0f);
-            iArr[1] = getMeasuredHeight() - getPaddingBottom();
-            return;
-        }
-        iArr[0] = (getPaddingTop() - bm.M(2.0f)) - this.i3;
-        iArr[1] = (getMeasuredHeight() - getPaddingBottom()) - this.j3;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class kra implements Runnable {
+    public final byte a;
+    public final lra b;
+    public final String c;
+
+    public kra(lra lraVar, String str, byte b) {
+        this.a = b;
+        this.b = lraVar;
+        this.c = str;
     }
 
     @Override
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        this.g3 = i2;
-        this.h3 = i4;
-        super.setPadding(i, i2, i3, i4);
+    public final void run() {
+        long j;
+        switch (this.a) {
+            case 0:
+                lra lraVar = this.b;
+                String str = this.c;
+                lraVar.getClass();
+                bm.f3(new kra(lraVar, str, (byte) 1));
+                return;
+            default:
+                lra lraVar2 = this.b;
+                String str2 = this.c;
+                ArrayList arrayList = null;
+                lraVar2.f = null;
+                if (!bf2.T(lraVar2.n) && lraVar2.s.g1 != null) {
+                    arrayList = new ArrayList(lraVar2.s.g1.participants.participants);
+                }
+                lraVar2.r = 2;
+                if (arrayList != null) {
+                    Utilities.g.b(new hq9(lraVar2, str2, arrayList, (byte) 26));
+                } else {
+                    lraVar2.r = 1;
+                }
+                s4a s4aVar = lraVar2.e;
+                if (bf2.T(lraVar2.n)) {
+                    j = lraVar2.n.id;
+                } else {
+                    j = 0;
+                }
+                s4aVar.g(str2, false, false, true, false, j, false, 2, 1);
+                return;
+        }
     }
 }

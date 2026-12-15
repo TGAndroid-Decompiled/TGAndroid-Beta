@@ -4,7 +4,7 @@ import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import java.io.File;
 import org.telegram.ui.Components.ThemeEditorView;
-public final class t implements t6d {
+public final class t implements v6d {
     public final ThemeEditorView a;
 
     public t(ThemeEditorView themeEditorView) {
@@ -17,9 +17,9 @@ public final class t implements t6d {
         while (true) {
             ThemeEditorView themeEditorView = this.a;
             if (i < themeEditorView.e.size()) {
-                izb izbVar = (izb) themeEditorView.e.get(i);
-                int v0 = eyb.v0(izbVar.i, izbVar.e, false);
-                izbVar.h = v0;
+                kzb kzbVar = (kzb) themeEditorView.e.get(i);
+                int v0 = gyb.v0(kzbVar.i, kzbVar.e, false);
+                kzbVar.h = v0;
                 if (i == 0) {
                     themeEditorView.n.h1.c(v0);
                 }
@@ -35,32 +35,32 @@ public final class t implements t6d {
 
     @Override
     public final void b(File file, Bitmap bitmap, boolean z) {
-        dyb dybVar = this.a.o;
-        eyb.dm.delete(eyb.ye);
-        eyb.dm.delete(eyb.ze);
-        eyb.dm.delete(eyb.Ae);
-        eyb.dm.delete(eyb.Be);
-        eyb.dm.delete(eyb.Ce);
-        eyb.e0 = null;
-        dybVar.v(null);
+        fyb fybVar = this.a.o;
+        gyb.dm.delete(gyb.ye);
+        gyb.dm.delete(gyb.ze);
+        gyb.dm.delete(gyb.Ae);
+        gyb.dm.delete(gyb.Be);
+        gyb.dm.delete(gyb.Ce);
+        gyb.e0 = null;
+        fybVar.v(null);
         if (bitmap != null) {
-            eyb.c0 = new BitmapDrawable(bitmap);
-            eyb.v1(dybVar, false, false, false);
-            int[] q = bm.q(eyb.c0);
+            gyb.c0 = new BitmapDrawable(bitmap);
+            gyb.v1(fybVar, false, false, false);
+            int[] q = bm.q(gyb.c0);
             int i = q[0];
-            eyb.Z = i;
-            eyb.W = i;
+            gyb.Z = i;
+            gyb.W = i;
             int i2 = q[1];
-            eyb.a0 = i2;
-            eyb.Y = i2;
-            eyb.h();
-            eyb.g(eyb.b0);
-            sv7.e().k(sv7.E4, new Object[0]);
+            gyb.a0 = i2;
+            gyb.Y = i2;
+            gyb.h();
+            gyb.g(gyb.b0);
+            uv7.e().k(uv7.E4, new Object[0]);
             return;
         }
-        eyb.c0 = null;
-        eyb.b0 = null;
-        eyb.v1(dybVar, false, false, false);
-        eyb.s1(true);
+        gyb.c0 = null;
+        gyb.b0 = null;
+        gyb.v1(fybVar, false, false, false);
+        gyb.s1(true);
     }
 }

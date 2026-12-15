@@ -1,44 +1,35 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class k2f extends ved {
-    public final byte b;
-    public final TaskCompletionSource c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class k2f extends c4 {
+    public static final Parcelable.Creator<k2f> CREATOR = new lxe((byte) 14);
+    public final int a;
+    public final float b;
+    public final int c;
 
-    public k2f(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 13);
-        this.b = b;
-        this.c = taskCompletionSource;
+    public k2f(int i, int i2, float f, int i3) {
+        if (i == 1) {
+            this.a = i2;
+            this.b = f;
+            this.c = i3;
+            return;
+        }
+        ji6.j("Unknown language.");
+        throw null;
     }
 
     @Override
-    public final void P(Status status, aw5 aw5Var) {
-        switch (this.b) {
-            case 0:
-                return;
-            default:
-                status.getClass();
-                fbf.a(status, aw5Var, this.c);
-                return;
-        }
-    }
-
-    @Override
-    public final void f(Status status, m84 m84Var) {
-        switch (this.b) {
-            case 0:
-                status.getClass();
-                fbf.a(status, m84Var, this.c);
-                return;
-            default:
-                return;
-        }
-    }
-
-    private final void T(Status status, m84 m84Var) {
-    }
-
-    private final void U(Status status, aw5 aw5Var) {
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.q(parcel, 2, 4);
+        parcel.writeInt(1);
+        q9f.q(parcel, 3, 4);
+        parcel.writeInt(this.a);
+        q9f.q(parcel, 4, 4);
+        parcel.writeFloat(this.b);
+        q9f.q(parcel, 5, 4);
+        parcel.writeInt(this.c);
+        q9f.s(parcel, r);
     }
 }

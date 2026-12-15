@@ -59,7 +59,7 @@ public final class wz3 extends vz3 {
         if (drawable == null) {
             ny3 f3 = ry3.f(null);
             this.i = f3;
-            boolean B = dt8.B(f3);
+            boolean B = ft8.B(f3);
             ny3Var = f3;
             if (B) {
                 f3.a = false;
@@ -83,7 +83,7 @@ public final class wz3 extends vz3 {
         if (this.i != null) {
             i = 28;
         }
-        qs9.m(this.k.getHeight(), 2.0f, (this.c / 2.0f) + rectF.top, (f4 + bm.M(6 + i)) - this.m, canvas);
+        ss9.m(this.k.getHeight(), 2.0f, (this.c / 2.0f) + rectF.top, (f4 + bm.M(6 + i)) - this.m, canvas);
         this.k.draw(canvas);
         canvas.restore();
     }

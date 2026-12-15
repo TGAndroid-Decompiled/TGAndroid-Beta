@@ -1,28 +1,32 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class oxc extends AnimatorListenerAdapter {
+public final class oxc implements Runnable {
     public final byte a;
-    public final qxc b;
+    public final txc b;
+    public final int c;
 
-    public oxc(qxc qxcVar, byte b) {
+    public oxc(txc txcVar, int i, byte b) {
         this.a = b;
-        this.b = qxcVar;
+        this.b = txcVar;
+        this.c = i;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        qxc qxcVar = this.b;
+        int i = this.c;
+        txc txcVar = this.b;
         switch (b) {
             case 0:
-                qxcVar.r = 0;
-                qxcVar.invalidate();
+                bm.f3(new oxc(txcVar, i, (byte) 2));
+                return;
+            case 1:
+                bm.f3(new oxc(txcVar, i, (byte) 3));
+                return;
+            case 2:
+                txcVar.c(i);
                 return;
             default:
-                qxcVar.s = 0;
-                qxcVar.invalidate();
+                txcVar.a(i);
                 return;
         }
     }

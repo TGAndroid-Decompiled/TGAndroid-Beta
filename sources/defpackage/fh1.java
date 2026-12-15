@@ -5,7 +5,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
-public final class fh1 extends jg9 {
+public final class fh1 extends lg9 {
     public final Context c;
     public int d;
     public int e;
@@ -52,7 +52,7 @@ public final class fh1 extends jg9 {
     public final long c(int i) {
         if (i >= this.f && i < this.h) {
             ArrayList arrayList = this.n.q0;
-            return ((bb7) arrayList.get((arrayList.size() - (i - this.f)) - 1)).m1;
+            return ((db7) arrayList.get((arrayList.size() - (i - this.f)) - 1)).m1;
         } else if (i == this.e) {
             return 2L;
         } else {
@@ -64,7 +64,7 @@ public final class fh1 extends jg9 {
     public final int d(int i) {
         if (i >= this.f && i < this.h) {
             ArrayList arrayList = this.n.q0;
-            return bc2.c((bb7) arrayList.get((arrayList.size() - (i - this.f)) - 1)).ordinal();
+            return bc2.c((db7) arrayList.get((arrayList.size() - (i - this.f)) - 1)).ordinal();
         }
         bc2 bc2Var = bc2.a;
         return 4;
@@ -131,13 +131,13 @@ public final class fh1 extends jg9 {
     }
 
     @Override
-    public final void t(defpackage.fh9 r21, int r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fh1.t(fh9, int):void");
+    public final void t(defpackage.hh9 r21, int r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fh1.t(hh9, int):void");
     }
 
     @Override
-    public final fh9 x(ViewGroup viewGroup, int i) {
-        ayb aybVar;
+    public final hh9 x(ViewGroup viewGroup, int i) {
+        cyb cybVar;
         ge2 ge2Var;
         int i2;
         View yd2Var;
@@ -166,21 +166,21 @@ public final class fh1 extends jg9 {
         } else if (bc2Var == bc2.c) {
             ge2Var = new jh2(context, null);
         } else if (bc2Var == bc2.s) {
-            aybVar = ((e) ih1Var).resourceProvider;
-            ge2 ge2Var2 = new ge2(context, aybVar);
-            ge2Var2.setDelegate(new ckd(this));
+            cybVar = ((e) ih1Var).resourceProvider;
+            ge2 ge2Var2 = new ge2(context, cybVar);
+            ge2Var2.setDelegate(new ekd(this));
             ge2Var = ge2Var2;
         } else {
             ge2Var = new dd2(context, null);
         }
-        return e37.h(ge2Var, ge2Var, -1, -2);
+        return g37.h(ge2Var, ge2Var, -1, -2);
     }
 
     @Override
-    public final void y(fh9 fh9Var) {
-        View view = fh9Var.a;
+    public final void y(hh9 hh9Var) {
+        View view = hh9Var.a;
         if ((view instanceof yd2) || (view instanceof lm1)) {
-            view.getViewTreeObserver().addOnPreDrawListener(new eh1(this, view, fh9Var, (byte) 0));
+            view.getViewTreeObserver().addOnPreDrawListener(new eh1(this, view, hh9Var, (byte) 0));
         }
         if (view instanceof yd2) {
             yd2 yd2Var = (yd2) view;

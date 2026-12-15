@@ -12,7 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.HashSet;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
-public final class ex extends eg9 {
+public final class ex extends gg9 {
     public final byte g3 = 2;
     public final Object h3;
     public final KeyEvent.Callback i3;
@@ -85,7 +85,7 @@ public final class ex extends eg9 {
                             }
                         }
                         if (i < i2) {
-                            paint.setColor(eyb.p1(e, eyb.u0(eyb.we, this.o2)));
+                            paint.setColor(gyb.p1(e, gyb.u0(gyb.we, this.o2)));
                             canvas.drawRect(0.0f, i, getMeasuredWidth(), i2, paint);
                         }
                         invalidate();
@@ -241,8 +241,8 @@ public final class ex extends eg9 {
         }
     }
 
-    public ex(m14 m14Var, Context context, ayb aybVar) {
-        super(context, aybVar);
+    public ex(m14 m14Var, Context context, cyb cybVar) {
+        super(context, cybVar);
         this.i3 = m14Var;
         this.h3 = new Paint(1);
     }

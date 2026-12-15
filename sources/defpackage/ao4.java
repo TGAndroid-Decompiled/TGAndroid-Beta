@@ -18,6 +18,6 @@ public final class ao4 extends fi0 {
     }
 
     @Override
-    public final void b(long j, long j2, long j3, List list, zs6[] zs6VarArr) {
+    public final void b(long j, long j2, long j3, List list, bt6[] bt6VarArr) {
     }
 }

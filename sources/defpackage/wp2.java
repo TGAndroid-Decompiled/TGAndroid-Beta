@@ -10,11 +10,11 @@ public final class wp2 extends View {
     public final Paint b;
     public final Paint c;
     public final RectF d;
-    public final ayb e;
+    public final cyb e;
 
-    public wp2(Context context, ayb aybVar) {
+    public wp2(Context context, cyb cybVar) {
         super(context);
-        this.e = aybVar;
+        this.e = cybVar;
         Paint paint = new Paint(1);
         this.a = paint;
         Paint paint2 = new Paint(1);
@@ -23,19 +23,19 @@ public final class wp2 extends View {
         this.c = paint3;
         this.d = new RectF();
         paint2.setColor(-1);
-        paint.setColor(eyb.u0(eyb.X5, aybVar));
-        paint3.setColor(eyb.u0(eyb.fk, aybVar));
+        paint.setColor(gyb.u0(gyb.X5, cybVar));
+        paint3.setColor(gyb.u0(gyb.fk, cybVar));
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        int i = eyb.X5;
-        ayb aybVar = this.e;
-        int u0 = eyb.u0(i, aybVar);
+        int i = gyb.X5;
+        cyb cybVar = this.e;
+        int u0 = gyb.u0(i, cybVar);
         Paint paint = this.a;
         paint.setColor(u0);
-        int u02 = eyb.u0(eyb.fk, aybVar);
+        int u02 = gyb.u0(gyb.fk, cybVar);
         Paint paint2 = this.c;
         paint2.setColor(u02);
         RectF rectF = this.d;

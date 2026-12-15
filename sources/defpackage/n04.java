@@ -8,14 +8,14 @@ import android.view.inputmethod.InputConnectionWrapper;
 import android.widget.EditText;
 public final class n04 extends InputConnectionWrapper {
     public final EditText a;
-    public final am5 b;
+    public final cm5 b;
 
     public n04(EditText editText, InputConnection inputConnection, EditorInfo editorInfo) {
         super(inputConnection, false);
         int i;
-        am5 am5Var = new am5((byte) 19);
+        cm5 cm5Var = new cm5((byte) 19);
         this.a = editText;
-        this.b = am5Var;
+        this.b = cm5Var;
         if (i04.j != null) {
             i04 a = i04.a();
             if (a.b() != 1 || editorInfo == null) {
@@ -27,10 +27,10 @@ public final class n04 extends InputConnectionWrapper {
             nk nkVar = a.e;
             nkVar.getClass();
             Bundle bundle = editorInfo.extras;
-            pm7 pm7Var = (pm7) ((q9d) nkVar.c).a;
-            int a2 = pm7Var.a(4);
+            rm7 rm7Var = (rm7) ((s9d) nkVar.c).a;
+            int a2 = rm7Var.a(4);
             if (a2 != 0) {
-                i = pm7Var.b.getInt(a2 + pm7Var.a);
+                i = rm7Var.b.getInt(a2 + rm7Var.a);
             } else {
                 i = 0;
             }

@@ -1,27 +1,17 @@
 package defpackage;
+public final class kse implements iz7 {
+    public static final kse a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class kse extends c4 {
-    public static final Parcelable.Creator<kse> CREATOR = new jee((byte) 26);
-    public final int a;
-    public final int b;
-    public final byte[] c;
-
-    public kse(int i, int i2, byte[] bArr) {
-        this.a = i;
-        this.b = i2;
-        this.c = bArr;
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        o9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        o9f.c(parcel, 3, this.c);
-        o9f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

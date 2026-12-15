@@ -1,32 +1,34 @@
 package defpackage;
-public final class qhc implements Runnable {
+public final class qhc implements vd {
     public final byte a;
-    public final vhc b;
-    public final byte[] c;
+    public final xhc b;
 
-    public qhc(vhc vhcVar, byte[] bArr, byte b) {
+    public qhc(xhc xhcVar, byte b) {
         this.a = b;
-        this.b = vhcVar;
-        this.c = bArr;
+        this.b = xhcVar;
     }
 
     @Override
-    public final void run() {
+    public final void o(de deVar, int i) {
         byte b = this.a;
-        byte[] bArr = this.c;
-        vhc vhcVar = this.b;
+        xhc xhcVar = this.b;
         switch (b) {
             case 0:
-                vhcVar.n0(bArr);
+                xhcVar.finishFragment();
+                return;
+            case 1:
+                xhcVar.C0();
+                xhcVar.finishFragment();
+                return;
+            case 2:
+                xhcVar.R = "";
+                xhcVar.F0(false);
+                return;
+            case 3:
+                xhcVar.j0();
                 return;
             default:
-                vhcVar.x0();
-                vhcVar.V = bArr;
-                vhcVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
-                vhc vhcVar2 = new vhc(9, vhcVar.U);
-                vhcVar2.K = vhcVar.K;
-                vhcVar2.J = vhcVar.J;
-                vhcVar.presentFragment(vhcVar2, true);
+                xhcVar.p0();
                 return;
         }
     }

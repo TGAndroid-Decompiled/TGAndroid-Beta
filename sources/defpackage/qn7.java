@@ -1,86 +1,22 @@
 package defpackage;
 
-import java.util.List;
-import java.util.concurrent.AbstractExecutorService;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.TimeUnit;
-public class qn7 extends AbstractExecutorService implements AutoCloseable, ExecutorService {
-    public final ExecutorService a;
+import android.os.Build;
+import java.lang.reflect.Method;
+public final class qn7 {
+    public Method a;
+    public Method b;
+    public Method c;
 
-    public qn7(ExecutorService executorService) {
-        executorService.getClass();
-        this.a = executorService;
+    public qn7(Method method, Method method2, Method method3) {
+        this.a = method;
+        this.b = method2;
+        this.c = method3;
     }
 
-    public final oe6 a(Callable callable) {
-        return (oe6) super.submit(callable);
-    }
-
-    @Override
-    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.a.awaitTermination(j, timeUnit);
-    }
-
-    @Override
-    public void close() {
-        a3.f(this);
-    }
-
-    @Override
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
-    }
-
-    @Override
-    public final boolean isShutdown() {
-        return this.a.isShutdown();
-    }
-
-    @Override
-    public final boolean isTerminated() {
-        return this.a.isTerminated();
-    }
-
-    @Override
-    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
-        return new rgc(Executors.callable(runnable, obj));
-    }
-
-    @Override
-    public final void shutdown() {
-        this.a.shutdown();
-    }
-
-    @Override
-    public final List shutdownNow() {
-        return this.a.shutdownNow();
-    }
-
-    @Override
-    public final Future submit(Runnable runnable) {
-        return (oe6) super.submit(runnable);
-    }
-
-    public final String toString() {
-        return super.toString() + "[" + this.a + "]";
-    }
-
-    @Override
-    public final Future submit(Runnable runnable, Object obj) {
-        return (oe6) super.submit(runnable, obj);
-    }
-
-    @Override
-    public final Future submit(Callable callable) {
-        return (oe6) super.submit(callable);
-    }
-
-    @Override
-    public final RunnableFuture newTaskFor(Callable callable) {
-        return new rgc(callable);
+    public static void a() {
+        if (Build.VERSION.SDK_INT < 29) {
+            return;
+        }
+        throw new UnsupportedClassVersionError("This function can only be used for API Level < 29.");
     }
 }

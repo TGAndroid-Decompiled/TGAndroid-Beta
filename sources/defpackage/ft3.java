@@ -15,16 +15,16 @@ public final class ft3 extends ImageView {
     public boolean d;
     public boolean e;
     public nk2 f;
-    public hkb h;
+    public jkb h;
     public et3 n;
-    public gib r;
+    public iib r;
     public ct3 s;
     public Uri w;
     public boolean x;
     public boolean y;
 
     public final void a() {
-        hkb hkbVar = this.h;
+        jkb jkbVar = this.h;
         int i = Build.VERSION.SDK_INT;
         if ((i <= 28 || o21.b) && getContext().checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") != 0) {
             Activity X = bm.X(getContext());
@@ -56,22 +56,22 @@ public final class ft3 extends ImageView {
                 ct3Var.a(true);
                 this.s = null;
             }
-            if (hkbVar != null) {
+            if (jkbVar != null) {
                 this.e = true;
-                hkbVar.a(new zs3(this, (byte) 0));
+                jkbVar.a(new zs3(this, (byte) 0));
             }
             d();
-            if (hkbVar == null) {
+            if (jkbVar == null) {
                 b();
             }
         }
     }
 
     public final void b() {
-        gib gibVar;
-        if (this.e && (gibVar = this.r) != null) {
+        iib iibVar;
+        if (this.e && (iibVar = this.r) != null) {
             this.e = false;
-            if (gibVar.D()) {
+            if (iibVar.D()) {
                 this.d = true;
                 et3 et3Var = new et3(getContext());
                 this.n = et3Var;
@@ -83,7 +83,7 @@ public final class ft3 extends ImageView {
                 this.d = false;
                 File r0 = bm.r0("png", false);
                 if (r0 == null) {
-                    this.n.b(2131624012, 3500, ii6.N0("UnknownError"));
+                    this.n.b(2131624012, 3500, ki6.N0("UnknownError"));
                     this.c = false;
                     d();
                     return;
@@ -154,9 +154,9 @@ public final class ft3 extends ImageView {
         }
     }
 
-    public void setEntry(gib gibVar) {
+    public void setEntry(iib iibVar) {
         this.w = null;
-        this.r = gibVar;
+        this.r = iibVar;
         ct3 ct3Var = this.s;
         if (ct3Var != null) {
             ct3Var.a(true);
@@ -167,7 +167,7 @@ public final class ft3 extends ImageView {
             et3Var.a();
             this.n = null;
         }
-        if (gibVar == null) {
+        if (iibVar == null) {
             this.c = false;
             d();
         }

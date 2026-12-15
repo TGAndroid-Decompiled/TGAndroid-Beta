@@ -1,4 +1,10 @@
 package defpackage;
 public interface b67 {
-    void a(bi0 bi0Var, j2c j2cVar);
+    b67 a();
+
+    b67 b();
+
+    b67 c(ytf ytfVar);
+
+    bi0 d(nz6 nz6Var);
 }

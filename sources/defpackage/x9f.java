@@ -1,17 +1,17 @@
 package defpackage;
-public abstract class x9f {
-    public static final g8a a(Object obj) {
-        if (obj != pg3.a) {
-            return (g8a) obj;
-        }
-        trb.b("Does not contain segment");
-        return null;
+public final class x9f implements iz7 {
+    public static final x9f a = new Object();
+
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static final boolean b(Object obj) {
-        if (obj == pg3.a) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

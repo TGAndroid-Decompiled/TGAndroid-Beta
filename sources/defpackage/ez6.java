@@ -1,8 +1,19 @@
 package defpackage;
+
+import android.net.Uri;
+import java.util.UUID;
 public final class ez6 {
-    public long a = -9223372036854775807L;
-    public long b = -9223372036854775807L;
-    public long c = -9223372036854775807L;
-    public float d = -3.4028235E38f;
-    public float e = -3.4028235E38f;
+    public UUID a;
+    public Uri b;
+    public boolean d;
+    public boolean f;
+    public bv5 g;
+    public byte[] h;
+    public fv5 c = qi9.h;
+    public boolean e = true;
+
+    public ez6() {
+        zu5 zu5Var = bv5.b;
+        this.g = li9.e;
+    }
 }

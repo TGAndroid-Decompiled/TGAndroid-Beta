@@ -14,13 +14,13 @@ import android.view.ViewConfiguration;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.a;
 public abstract class v32 extends FrameLayout {
-    public static final tva c0 = new tva(new p32((byte) 2), new p32((byte) 3));
+    public static final vva c0 = new vva(new p32((byte) 2), new p32((byte) 3));
     public Runnable E;
     public Runnable F;
     public u32 G;
-    public nza H;
+    public pza H;
     public int I;
-    public ez4 J;
+    public gz4 J;
     public boolean K;
     public boolean L;
     public boolean M;
@@ -46,7 +46,7 @@ public abstract class v32 extends FrameLayout {
     public float n;
     public float r;
     public boolean s;
-    public nza w;
+    public pza w;
     public boolean x;
     public uw0 y;
 
@@ -210,25 +210,25 @@ public abstract class v32 extends FrameLayout {
     }
 
     public final void e(float f, boolean z, Runnable runnable) {
-        nza nzaVar;
+        pza pzaVar;
         if (this.K && !z) {
             f = (-getOffsetY()) + getTopActionBarOffsetY();
         }
-        if (this.r != f && ((nzaVar = this.H) == null || ((float) nzaVar.m.i) != f)) {
+        if (this.r != f && ((pzaVar = this.H) == null || ((float) pzaVar.m.i) != f)) {
             this.n = f;
-            nza nzaVar2 = this.w;
-            if (nzaVar2 != null) {
-                nzaVar2.d();
+            pza pzaVar2 = this.w;
+            if (pzaVar2 != null) {
+                pzaVar2.d();
             }
-            nza nzaVar3 = this.H;
-            if (nzaVar3 != null) {
-                nzaVar3.d();
+            pza pzaVar3 = this.H;
+            if (pzaVar3 != null) {
+                pzaVar3.d();
             }
-            nza nzaVar4 = new nza(this, c0, f);
-            nzaVar4.m = ds1.n(f, 1200.0f, 1.0f);
-            nzaVar4.a(new g31(this, runnable, (byte) 2));
-            this.H = nzaVar4;
-            nzaVar4.h();
+            pza pzaVar4 = new pza(this, c0, f);
+            pzaVar4.m = ds1.n(f, 1200.0f, 1.0f);
+            pzaVar4.a(new g31(this, runnable, (byte) 2));
+            this.H = pzaVar4;
+            pzaVar4.h();
             return;
         }
         if (runnable != null) {
@@ -314,8 +314,8 @@ public abstract class v32 extends FrameLayout {
         }
     }
 
-    public void setIsKeyboardVisible(ez4 ez4Var) {
-        this.J = ez4Var;
+    public void setIsKeyboardVisible(gz4 gz4Var) {
+        this.J = gz4Var;
     }
 
     public void setOffsetY(final float f) {
@@ -324,9 +324,9 @@ public abstract class v32 extends FrameLayout {
             this.h = f;
             return;
         }
-        nza nzaVar = this.w;
-        if (nzaVar != null) {
-            nzaVar.d();
+        pza pzaVar = this.w;
+        if (pzaVar != null) {
+            pzaVar.d();
         }
         final float f2 = this.f;
         final float f3 = f - f2;
@@ -336,15 +336,15 @@ public abstract class v32 extends FrameLayout {
             z = false;
         }
         if (!this.s) {
-            nza nzaVar2 = this.w;
-            if (nzaVar2 != null) {
-                nzaVar2.d();
+            pza pzaVar2 = this.w;
+            if (pzaVar2 != null) {
+                pzaVar2.d();
             }
-            nza nzaVar3 = new nza(new vo4(f2));
-            nzaVar3.m = ds1.n(f, 1400.0f, 1.0f);
-            nzaVar3.b(new rv3() {
+            pza pzaVar3 = new pza(new vo4(f2));
+            pzaVar3.m = ds1.n(f, 1400.0f, 1.0f);
+            pzaVar3.b(new rv3() {
                 @Override
-                public final void a(nza nzaVar4, float f4, float f5) {
+                public final void a(pza pzaVar4, float f4, float f5) {
                     float f6;
                     v32 v32Var = v32.this;
                     v32Var.f = f4;
@@ -357,27 +357,27 @@ public abstract class v32 extends FrameLayout {
                         f6 = (f4 - f8) / f7;
                     }
                     if (z) {
-                        v32Var.r = o4f.a(v32Var.r - (Math.max(0.0f, f7) * f6), (-v32Var.f) + v32Var.e, (v32Var.getHeight() - v32Var.f) + v32Var.e);
+                        v32Var.r = q4f.a(v32Var.r - (Math.max(0.0f, f7) * f6), (-v32Var.f) + v32Var.e, (v32Var.getHeight() - v32Var.f) + v32Var.e);
                     }
-                    nza nzaVar5 = v32Var.H;
-                    if (nzaVar5 != null) {
-                        oza ozaVar = nzaVar5.m;
+                    pza pzaVar5 = v32Var.H;
+                    if (pzaVar5 != null) {
+                        qza qzaVar = pzaVar5.m;
                         float f9 = v32Var.e;
-                        if (((float) ozaVar.i) == (-f8) + f9) {
-                            ozaVar.i = (-f) + f9;
+                        if (((float) qzaVar.i) == (-f8) + f9) {
+                            qzaVar.i = (-f) + f9;
                         }
                     }
                     v32Var.c();
                 }
             });
-            nzaVar3.a(new s32(this, f, (byte) 0));
-            this.w = nzaVar3;
-            nzaVar3.h();
+            pzaVar3.a(new s32(this, f, (byte) 0));
+            this.w = pzaVar3;
+            pzaVar3.h();
             return;
         }
         this.f = f;
         if (z) {
-            this.r = o4f.a(this.r - Math.max(0.0f, f3), (-this.f) + this.e, (getHeight() - this.f) + this.e);
+            this.r = q4f.a(this.r - Math.max(0.0f, f3), (-this.f) + this.e, (getHeight() - this.f) + this.e);
         }
         c();
     }

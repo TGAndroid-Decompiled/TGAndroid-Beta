@@ -4,11 +4,11 @@ import android.view.ViewPropertyAnimator;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 public final class na2 extends kb {
-    public final n7a x;
+    public final p7a x;
 
-    public na2(n7a n7aVar, n7a n7aVar2) {
-        super(n7aVar2);
-        this.x = n7aVar;
+    public na2(p7a p7aVar, p7a p7aVar2) {
+        super(p7aVar2);
+        this.x = p7aVar;
     }
 
     @Override
@@ -16,7 +16,7 @@ public final class na2 extends kb {
         boolean z;
         boolean z2;
         ra2 ra2Var = (ra2) this.x.c;
-        gr5 parentLayout = ra2Var.getParentLayout();
+        ir5 parentLayout = ra2Var.getParentLayout();
         z = ((e) ra2Var).inPreviewMode;
         if (!z && !bm.R1()) {
             z2 = ((e) ra2Var).inBubbleMode;
@@ -47,6 +47,6 @@ public final class na2 extends kb {
         } else {
             f = 0.0f;
         }
-        animate.alpha(f).withEndAction(new elc((byte) 10, this, z)).start();
+        animate.alpha(f).withEndAction(new glc((byte) 10, this, z)).start();
     }
 }

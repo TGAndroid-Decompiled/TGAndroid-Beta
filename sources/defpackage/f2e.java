@@ -1,15 +1,17 @@
 package defpackage;
+public final class f2e implements iz7 {
+    public static final f2e a = new Object();
 
-import android.view.View;
-import android.view.ViewParent;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.widget.TextView;
-public abstract class f2e {
-    public static void a(EditorInfo editorInfo, InputConnection inputConnection, TextView textView) {
-        if (inputConnection != null && editorInfo.hintText == null) {
-            for (ViewParent parent = textView.getParent(); parent instanceof View; parent = parent.getParent()) {
-            }
+    static {
+        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

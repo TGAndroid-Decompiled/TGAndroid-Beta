@@ -62,7 +62,7 @@ public final class fd implements Runnable {
                 deVar.dismiss();
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    e41 Q = m41.b0(S).Q(2131624012, 36, ii6.M0(2131748270, null));
+                    e41 Q = m41.b0(S).Q(2131624012, 36, ki6.M0(2131748270, null));
                     Q.u = true;
                     Q.j();
                     return;

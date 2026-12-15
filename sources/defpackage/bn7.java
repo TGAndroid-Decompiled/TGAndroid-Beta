@@ -1,16 +1,16 @@
 package defpackage;
-public final class bn7 extends Exception {
-    public final byte a;
 
-    public bn7(String str, Throwable th) {
-        super(str, th);
-        l7f.g(str, "Provided message must not be empty.");
-        this.a = (byte) 13;
+import java.util.ArrayList;
+public final class bn7 extends uha {
+    public final ArrayList a;
+
+    public bn7(java.lang.String r3, java.util.ArrayList r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bn7.<init>(java.lang.String, java.util.ArrayList):void");
     }
 
-    public bn7(String str, int i) {
-        super(str);
-        l7f.g(str, "Provided message must not be empty.");
-        this.a = i;
+    public bn7(ArrayList arrayList, String str, bn7 bn7Var) {
+        super(str, bn7Var);
+        arrayList.getClass();
+        this.a = arrayList;
     }
 }

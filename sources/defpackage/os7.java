@@ -1,192 +1,246 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.util.Pair;
 import android.view.View;
-import java.util.Comparator;
-import org.telegram.tgnet.TLObject;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.Stories.ProfileStoriesView;
-public final class os7 implements Comparator {
+public final class os7 implements Runnable {
     public final byte a;
+    public final pt7 b;
 
-    public os7(byte b) {
+    public os7(pt7 pt7Var, byte b) {
         this.a = b;
+        this.b = pt7Var;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
+    public final void run() {
+        pcd pcdVar;
         int i;
-        int i2;
-        switch (this.a) {
+        bq6 bq6Var;
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        long j;
+        boolean z5;
+        lt7[] lt7VarArr;
+        qt7 ad;
+        rt7[] rt7VarArr;
+        byte b = this.a;
+        boolean z6 = false;
+        boolean z7 = true;
+        pt7 pt7Var = this.b;
+        switch (b) {
             case 0:
-                return Integer.compare(((bb7) obj).f1(), ((bb7) obj2).f1());
+                pt7Var.y0();
+                return;
             case 1:
-                return Integer.compare(((View) obj).getTop(), ((View) obj2).getTop());
+                pt7Var.S = null;
+                pt7Var.t1(2, true);
+                return;
             case 2:
-                int i3 = (glc.h(((Integer) obj).intValue()).Z > glc.h(((Integer) obj2).intValue()).Z ? 1 : (glc.h(((Integer) obj).intValue()).Z == glc.h(((Integer) obj2).intValue()).Z ? 0 : -1));
-                if (i3 > 0) {
-                    return 1;
+                LaunchActivity launchActivity = LaunchActivity.I1;
+                if (launchActivity != null) {
+                    pcdVar = launchActivity.g1;
+                } else {
+                    pcdVar = null;
                 }
-                if (i3 >= 0) {
-                    return 0;
+                if ((pcdVar == null || pcdVar.c <= 0) && pt7Var.P != (i = pt7Var.Q)) {
+                    pt7Var.P = i;
+                    pt7Var.a2(false);
+                    return;
                 }
-                return -1;
+                return;
             case 3:
-                return ((TL_account.TL_businessWeeklyOpen) obj).start_minute - ((TL_account.TL_businessWeeklyOpen) obj2).start_minute;
+                pt7Var.T1();
+                return;
             case 4:
-                return ((Integer) obj2).intValue() - ((Integer) obj).intValue();
+                pt7Var.m1();
+                return;
             case 5:
-                int i1 = s98.i1((String) obj);
-                int i12 = s98.i1((String) obj2);
-                if (i1 < i12) {
-                    return -1;
-                }
-                if (i1 <= i12) {
-                    return 0;
-                }
-                return 1;
+                pt7Var.f2();
+                pt7Var.W1(0);
+                pt7Var.c2(0, true);
+                pt7Var.E1(0);
+                pt7Var.C1(0);
+                return;
             case 6:
-                int i13 = s98.i1((String) obj);
-                int i14 = s98.i1((String) obj2);
-                if (i13 < i14) {
-                    return -1;
-                }
-                if (i13 <= i14) {
-                    return 0;
-                }
-                return 1;
+                pt7Var.f2();
+                pt7Var.W1(1);
+                pt7Var.c2(1, true);
+                pt7Var.E1(1);
+                pt7Var.C1(1);
+                return;
             case 7:
-                Drawable[] drawableArr = PhotoViewer.f9;
-                return ((bb7) obj).f1() - ((bb7) obj2).f1();
+                pt7Var.getClass();
+                pt7Var.showDialog(new ut8((e) pt7Var, 3, true));
+                return;
             case 8:
-                float f = ((nr8) obj).a;
-                float f2 = ((nr8) obj2).a;
-                if (f > f2) {
-                    return -1;
-                }
-                if (f >= f2) {
-                    return 0;
-                }
-                return 1;
+                pt7Var.K0();
+                return;
             case 9:
-                return (int) ((((zu8) obj).a * 100.0f) - (((zu8) obj2).a * 100.0f));
-            case 10:
-                return (int) (((View) obj).getY() - ((View) obj2).getY());
-            case 11:
-                if (obj instanceof j19) {
-                    i = ((j19) obj).g;
-                } else if (obj instanceof yi7) {
-                    i = ((yi7) obj).d;
-                } else {
-                    i = 0;
-                }
-                if (obj2 instanceof j19) {
-                    i2 = ((j19) obj2).g;
-                } else if (obj2 instanceof yi7) {
-                    i2 = ((yi7) obj2).d;
-                } else {
-                    i2 = 0;
-                }
-                if (i < i2) {
-                    return -1;
-                }
-                if (i <= i2) {
-                    return 0;
-                }
-                return 1;
-            case 12:
-                return Float.compare(((l39) obj).s, ((l39) obj2).s);
-            case 13:
-                int i4 = ProfileStoriesView.t0;
-                return (int) (((o49) obj2).i - ((o49) obj).i);
-            case 14:
-                return Long.compare(((goa) obj).b, ((goa) obj2).b);
-            case 15:
-                return ((da9) obj).c - ((da9) obj2).c;
-            case 16:
-                return (int) (zd9.j((TLObject) obj) - zd9.j((TLObject) obj2));
-            case 17:
-                return Float.compare(((ag9) obj).a, ((ag9) obj2).a);
-            case 18:
-                TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
-                TL_stars.StarGift starGift2 = (TL_stars.StarGift) obj2;
-                boolean z = starGift.is_new;
-                if (z != starGift2.is_new) {
-                    if (z) {
-                        return -1;
+                lt7[] lt7VarArr2 = pt7Var.b;
+                ne4 ne4Var = pt7Var.b0;
+                de4[] de4VarArr = pt7Var.Z;
+                if (pt7Var.getParentLayout() != null) {
+                    bq6Var = null;
+                    for (e eVar : pt7Var.getParentLayout().getFragmentStack()) {
+                        if (eVar instanceof bq6) {
+                            bq6Var = (bq6) eVar;
+                        }
                     }
-                    return 1;
+                } else {
+                    bq6Var = null;
                 }
-                return Long.compare(starGift2.id, starGift.id);
-            case 19:
-                return ((ws9) obj).d - ((ws9) obj2).d;
-            case 20:
-                return ((k2a) obj2).c() - ((k2a) obj).c();
-            case 21:
-                return ((k2a) obj).k - ((k2a) obj2).k;
-            case 22:
-                return ((k2a) obj2).c() - ((k2a) obj).c();
-            case 23:
-                int i5 = ((o4a) obj).b;
-                int i6 = ((o4a) obj2).b;
-                if (i5 < i6) {
-                    return 1;
+                if (bq6Var != null && bq6Var.d0() == pt7Var) {
+                    z = true;
+                } else {
+                    z = false;
                 }
-                if (i5 <= i6) {
-                    return 0;
+                if (ee4.e(bq6Var) && !ee4.b(pt7Var)) {
+                    z2 = true;
+                } else {
+                    z2 = false;
                 }
-                return -1;
-            case 24:
-                return bm.A(((TLRPC.Message) obj).seq_out, ((TLRPC.Message) obj2).seq_out);
-            case 25:
-                int i7 = ((s6a) obj).b.out_seq_no;
-                int i8 = ((s6a) obj2).b.out_seq_no;
-                if (i7 > i8) {
-                    return 1;
+                if (z && z2) {
+                    z3 = true;
+                } else {
+                    z3 = false;
                 }
-                if (i7 >= i8) {
-                    return 0;
+                if (PhotoViewer.C0() && PhotoViewer.r0().V0()) {
+                    z4 = true;
+                } else {
+                    z4 = false;
                 }
-                return -1;
-            case 26:
-                Pair pair = (Pair) obj;
-                Pair pair2 = (Pair) obj2;
-                if (((Float) pair.first).floatValue() > ((Float) pair2.first).floatValue()) {
-                    return 1;
+                ne4Var.c(z2, z3, z4, ee4.l(pt7Var));
+                if (!z && pt7Var.d0) {
+                    ne4Var.b();
                 }
-                if (((Float) pair2.first).floatValue() <= ((Float) pair.first).floatValue()) {
-                    return 0;
+                if (z && !pt7Var.d0) {
+                    for (rt7 rt7Var : pt7Var.s0) {
+                        if (rt7Var != null) {
+                            rt7Var.h = false;
+                        }
+                    }
                 }
-                return -1;
-            case 27:
-                Pair pair3 = (Pair) obj;
-                Pair pair4 = (Pair) obj2;
-                if (((Float) pair3.first).floatValue() > ((Float) pair4.first).floatValue()) {
-                    return 1;
+                pt7Var.d0 = z;
+                int i2 = 0;
+                boolean z8 = false;
+                while (i2 < de4VarArr.length) {
+                    if (z2 && ee4.d(lt7VarArr2[i2].g)) {
+                        z5 = z7;
+                    } else {
+                        z5 = z6;
+                    }
+                    z8 |= z5;
+                    if (z5) {
+                        rt7 h0 = pt7Var.h0(i2);
+                        ?? r12 = lt7VarArr2[i2].g;
+                        if (h0 != null && r12 != 0) {
+                            int paddingTop = r12.getPaddingTop();
+                            int height = r12.getHeight() - r12.getPaddingBottom();
+                            for (int i3 = z6; i3 < r12.getChildCount(); i3++) {
+                                View childAt = r12.getChildAt(i3);
+                                if ((childAt instanceof pc4) && childAt.getHeight() > 0) {
+                                    pc4 pc4Var = (pc4) childAt;
+                                    boolean z9 = z7;
+                                    if (!pc4Var.P) {
+                                        lt7VarArr = lt7VarArr2;
+                                        if (((Math.min(height, childAt.getBottom()) - Math.max(paddingTop, childAt.getTop())) << 1) >= childAt.getHeight() && (ad = pc4Var.getAd()) != null && !ad.k) {
+                                            ad.k = z9;
+                                            TLRPC.TL_messages_viewSponsoredMessage tL_messages_viewSponsoredMessage = new TLRPC.TL_messages_viewSponsoredMessage();
+                                            tL_messages_viewSponsoredMessage.random_id = ad.b.random_id;
+                                            ConnectionsManager.getInstance(h0.a).sendRequest(tL_messages_viewSponsoredMessage, null);
+                                        }
+                                        lt7VarArr2 = lt7VarArr;
+                                        z7 = true;
+                                    }
+                                }
+                                lt7VarArr = lt7VarArr2;
+                                lt7VarArr2 = lt7VarArr;
+                                z7 = true;
+                            }
+                        }
+                    }
+                    pt7Var.e2(i2);
+                    de4VarArr[i2].a.b(z5);
+                    de4VarArr[i2].a.c();
+                    i2++;
+                    lt7VarArr2 = lt7VarArr2;
+                    z6 = false;
+                    z7 = true;
                 }
-                if (((Float) pair4.first).floatValue() <= ((Float) pair3.first).floatValue()) {
-                    return 0;
+                os7 os7Var = pt7Var.a0;
+                if (!z8 && !z3) {
+                    j = 400;
+                } else {
+                    j = 100;
                 }
-                return -1;
-            case 28:
-                return ((q90) ((t13) obj)).a.compareTo(((q90) ((t13) obj2)).a);
+                bm.g3(os7Var, j);
+                return;
+            case 10:
+                lt7[] lt7VarArr3 = pt7Var.b;
+                if (pt7Var.w0) {
+                    pt7Var.w0 = false;
+                    pt7Var.Z1(lt7VarArr3[0]);
+                    pt7Var.Z1(lt7VarArr3[1]);
+                    return;
+                }
+                return;
+            case 11:
+                pt7Var.o1();
+                return;
+            case 12:
+                pt7Var.n0(false);
+                return;
+            case 13:
+                if (pt7Var.q0) {
+                    pt7Var.q0 = false;
+                    pt7Var.p0 = false;
+                    pt7Var.Z1(pt7Var.b[0]);
+                    return;
+                }
+                return;
+            case 14:
+                pt7Var.getClass();
+                pt7Var.presentFragment(new ou7(new yl4(pt7Var, (byte) 20)));
+                return;
+            case 15:
+                pt7Var.m0(true);
+                return;
+            case 16:
+                pt7Var.m0(false);
+                return;
+            case 17:
+                lt7[] lt7VarArr4 = pt7Var.b;
+                if (pt7Var.i0 != 0) {
+                    pt7Var.i0 = (byte) 0;
+                    pt7Var.Z1(lt7VarArr4[1]);
+                    HashSet hashSet = pt7Var.n0;
+                    if (hashSet != null) {
+                        if (hashSet.equals(pt7Var.V1())) {
+                            pt7Var.n0 = null;
+                            return;
+                        }
+                        kt7 kt7Var = lt7VarArr4[1].g;
+                        if (kt7Var == null) {
+                            pt7Var.n0 = null;
+                            return;
+                        }
+                        kt7Var.animate().cancel();
+                        kt7Var.animate().alpha(0.0f).setDuration(160L).setInterpolator(f73.g).withEndAction(new il7(pt7Var, kt7Var, (byte) 11)).start();
+                        return;
+                    }
+                    return;
+                }
+                return;
             default:
-                int i9 = (glc.h(((Integer) obj).intValue()).Z > glc.h(((Integer) obj2).intValue()).Z ? 1 : (glc.h(((Integer) obj).intValue()).Z == glc.h(((Integer) obj2).intValue()).Z ? 0 : -1));
-                if (i9 > 0) {
-                    return 1;
-                }
-                if (i9 >= 0) {
-                    return 0;
-                }
-                return -1;
+                pt7Var.I.setVisibility(8);
+                return;
         }
-    }
-
-    public os7(Object obj, byte b) {
-        this.a = b;
     }
 }

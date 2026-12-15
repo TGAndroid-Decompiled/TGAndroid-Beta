@@ -1,18 +1,27 @@
 package defpackage;
-public abstract class m8a {
-    public final qb9 a;
+public final class m8a {
+    public final long a;
     public final long b;
-    public final long c;
 
-    public m8a(qb9 qb9Var, long j, long j2) {
-        this.a = qb9Var;
-        this.b = j;
-        this.c = j2;
+    public m8a(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    public abstract m8a a();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && m8a.class == obj.getClass()) {
+            m8a m8aVar = (m8a) obj;
+            if (this.a == m8aVar.a && this.b == m8aVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
 
-    public qb9 b(wk9 wk9Var) {
-        return this.a;
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

@@ -1,48 +1,85 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Parcelable;
+import android.util.SparseArray;
 import android.widget.TextView;
-import org.telegram.ui.Components.RadioButton;
-public final class hy7 extends FrameLayout {
-    public TextView a;
-    public RadioButton b;
-    public yi2 c;
-    public boolean d;
-    public gy7 e;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class hy7 extends d6 {
+    public final Context a;
+    public final ky7 b;
+
+    public hy7(ky7 ky7Var, Context context) {
+        this.b = ky7Var;
+        this.a = context;
+    }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        if (this.d) {
-            float f2 = 60.0f;
-            if (ii6.a0) {
-                f = 0.0f;
+    public final void b(int i) {
+        int i2;
+        int i3;
+        eva evaVar;
+        ky7 ky7Var = this.b;
+        cyb cybVar = ky7Var.f;
+        SparseArray sparseArray = ky7Var.J;
+        if (i == -1) {
+            evaVar = ((e) ky7Var).simpleActionBar;
+            if (evaVar.M()) {
+                ky7Var.e0();
+                return;
             } else {
-                f = 60.0f;
+                ky7Var.finishFragment();
+                return;
             }
-            float M = bm.M(f);
-            float height = getHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (!ii6.a0) {
-                f2 = 0.0f;
-            }
-            canvas.drawLine(M, height, measuredWidth - bm.M(f2), getHeight() - 1, eyb.h0);
         }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.b.f);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), 1073741824));
+        if (i == 1) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cybVar, ky7Var.getParentActivity());
+            String G = ki6.G(sparseArray.size(), "DeleteTones", new Object[0]);
+            de deVar = alertDialog$Builder.a;
+            deVar.S = G;
+            deVar.U = bm.V2(ki6.G(sparseArray.size(), "DeleteTonesMessage", new Object[0]));
+            alertDialog$Builder.g(ki6.M0(2131752564, null), new ss7((byte) 7));
+            alertDialog$Builder.j(ki6.M0(2131751557, null), new ws6(this, (byte) 22));
+            TextView textView = (TextView) alertDialog$Builder.o().d(-1);
+            if (textView != null) {
+                izb.X(textView, gyb.k7, cybVar);
+            }
+        } else if (i == 2) {
+            int size = sparseArray.size();
+            Context context = this.a;
+            if (size == 1) {
+                Intent intent = new Intent(context, LaunchActivity.class);
+                intent.setAction("android.intent.action.SEND");
+                i3 = ((e) ky7Var).currentAccount;
+                Uri a = ((iy7) sparseArray.valueAt(0)).a(i3);
+                if (a != null) {
+                    intent.putExtra("android.intent.extra.STREAM", a);
+                    context.startActivity(intent);
+                }
+            } else {
+                Intent intent2 = new Intent(context, LaunchActivity.class);
+                intent2.setAction("android.intent.action.SEND_MULTIPLE");
+                ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+                for (int i4 = 0; i4 < sparseArray.size(); i4++) {
+                    i2 = ((e) ky7Var).currentAccount;
+                    Uri a2 = ((iy7) sparseArray.valueAt(i4)).a(i2);
+                    if (a2 != null) {
+                        arrayList.add(a2);
+                    }
+                }
+                if (!arrayList.isEmpty()) {
+                    intent2.putParcelableArrayListExtra("android.intent.extra.STREAM", arrayList);
+                    context.startActivity(intent2);
+                }
+            }
+            ky7Var.e0();
+            ky7Var.j0();
+            ky7Var.e.f();
+        }
     }
 }

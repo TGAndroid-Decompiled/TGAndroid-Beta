@@ -1,29 +1,26 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
-public final class qz9 implements vd, wz7 {
-    public final d0a a;
+import android.content.DialogInterface;
+public final class qz9 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final f0a b;
 
-    public qz9(d0a d0aVar) {
-        this.a = d0aVar;
+    public qz9(f0a f0aVar, byte b) {
+        this.a = b;
+        this.b = f0aVar;
     }
 
     @Override
-    public final void o(de deVar, int i) {
-        if (VoIPService.getSharedInstance() != null) {
-            VoIPService.getSharedInstance().hangUp(1);
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        f0a f0aVar = this.b;
+        switch (b) {
+            case 0:
+                f0aVar.K0 = null;
+                return;
+            default:
+                f0aVar.dismiss();
+                return;
         }
-        this.a.dismiss();
-        sv7.e().k(sv7.w2, new Object[0]);
-    }
-
-    @Override
-    public final pdd r1(View view, pdd pddVar) {
-        vw5 g = pddVar.a.g(647);
-        d0a d0aVar = this.a;
-        d0aVar.R = g;
-        d0aVar.f.requestLayout();
-        return pdd.b;
     }
 }

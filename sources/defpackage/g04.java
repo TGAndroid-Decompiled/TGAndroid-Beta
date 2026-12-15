@@ -7,7 +7,7 @@ public final class g04 implements Runnable {
     public final byte b;
 
     public g04(List list, int i, Throwable th) {
-        z7f.a(list, "initCallbacks cannot be null");
+        b8f.a(list, "initCallbacks cannot be null");
         this.a = new ArrayList(list);
         this.b = i;
     }

@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class u3f {
-    public static final void a(int i) {
-        if (i >= 1) {
-            return;
+public final class u3f implements iz7 {
+    public static final u3f a = new Object();
+
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        kja.j(qs9.j(i, "Expected positive parallelism level, but got "));
+        throw new ClassCastException();
     }
 }

@@ -1,92 +1,17 @@
 package defpackage;
-
-import java.util.Iterator;
-public final class yme extends jke {
-    public static final Object[] F;
-    public static final yme G;
-    public final transient int E;
-    public final transient Object[] s;
-    public final transient int w;
-    public final transient Object[] x;
-    public final transient int y;
+public final class yme implements iz7 {
+    public static final yme a = new Object();
 
     static {
-        Object[] objArr = new Object[0];
-        F = objArr;
-        G = new yme(0, 0, 0, objArr, objArr);
-    }
-
-    public yme(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
-        super((byte) 5);
-        this.s = objArr;
-        this.w = i;
-        this.x = objArr2;
-        this.y = i2;
-        this.E = i3;
+        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj != null) {
-            Object[] objArr = this.x;
-            if (objArr.length != 0) {
-                int a = xhf.a(obj.hashCode());
-                while (true) {
-                    int i = a & this.y;
-                    Object obj2 = objArr[i];
-                    if (obj2 == null) {
-                        return false;
-                    }
-                    if (obj2.equals(obj)) {
-                        return true;
-                    }
-                    a = i + 1;
-                }
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.w;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        nje njeVar = this.n;
-        if (njeVar == null) {
-            njeVar = nje.z(this.E, this.s);
-            this.n = njeVar;
-        }
-        return njeVar.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.s;
-        int i = this.E;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int q() {
-        return this.E;
-    }
-
-    @Override
-    public final int s() {
-        return 0;
-    }
-
-    @Override
-    public final int size() {
-        return this.E;
-    }
-
-    @Override
-    public final Object[] x() {
-        return this.s;
+        throw new ClassCastException();
     }
 }

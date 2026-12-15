@@ -1,70 +1,96 @@
 package defpackage;
 
-import android.content.Context;
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.Collections;
-import java.util.Set;
-import java.util.concurrent.Executor;
-public final class rfc {
-    public static volatile p83 e;
-    public final zl2 a;
-    public final zl2 b;
-    public final nf3 c;
-    public final kb0 d;
+import android.media.AudioRecordingConfiguration;
+import com.google.firebase.datatransport.TransportRegistrar;
+import java.io.InputStream;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.TurnCustomizer;
+public final class rfc implements ufc, et2, NativeLifecycleLock.NativeDisposer, Vector.TLDeserializer, vd, o6d {
+    public final byte a;
 
-    public rfc(zl2 zl2Var, zl2 zl2Var2, nf3 nf3Var, kb0 kb0Var, q9d q9dVar) {
-        this.a = zl2Var;
-        this.b = zl2Var2;
-        this.c = nf3Var;
-        this.d = kb0Var;
-        ((Executor) q9dVar.a).execute(new b3d(q9dVar, (byte) 16));
+    public rfc(byte b) {
+        this.a = b;
     }
 
-    public static rfc a() {
-        p83 p83Var = e;
-        if (p83Var != null) {
-            return (rfc) p83Var.f.mo22get();
-        }
-        trb.b("Not initialized!");
-        return null;
+    public static AudioRecordingConfiguration b(Object obj) {
+        return (AudioRecordingConfiguration) obj;
     }
 
-    public static void b(Context context) {
-        if (e == null) {
-            synchronized (rfc.class) {
-                if (e == null) {
-                    ?? obj = new Object();
-                    context.getClass();
-                    obj.a = context;
-                    e = obj.b();
-                }
-            }
+    public static void e() {
+        throw new ClassCastException();
+    }
+
+    public static void f(Object obj, String str) {
+        throw new RuntimeException(str + obj);
+    }
+
+    public static void g(String str) {
+        throw new UnsupportedOperationException(str);
+    }
+
+    public static void h(String str, Throwable th) {
+        throw new RuntimeException(str, th);
+    }
+
+    public static void i(StringBuilder sb, Object obj) {
+        sb.append(obj);
+        throw new IllegalStateException(sb.toString());
+    }
+
+    public static void k(Object obj, String str) {
+        throw new RuntimeException(str + obj);
+    }
+
+    @Override
+    public final Object H(mo2 mo2Var) {
+        pfc lambda$getComponents$0;
+        pfc lambda$getComponents$1;
+        pfc lambda$getComponents$2;
+        switch (this.a) {
+            case 1:
+                lambda$getComponents$0 = TransportRegistrar.lambda$getComponents$0(mo2Var);
+                return lambda$getComponents$0;
+            case 2:
+                lambda$getComponents$1 = TransportRegistrar.lambda$getComponents$1(mo2Var);
+                return lambda$getComponents$1;
+            default:
+                lambda$getComponents$2 = TransportRegistrar.lambda$getComponents$2(mo2Var);
+                return lambda$getComponents$2;
         }
     }
 
-    public final ofc c(c71 c71Var) {
-        Set singleton;
-        byte[] bytes;
-        if (dt8.B(c71Var)) {
-            singleton = DesugarCollections.unmodifiableSet(c71.d);
-        } else {
-            singleton = Collections.singleton(new o64("proto"));
+    @Override
+    public final InputStream a() {
+        return a.b.getResources().openRawResource(2131623998);
+    }
+
+    @Override
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.Int.TLDeserialize(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final void dispose(long j) {
+        TurnCustomizer.lambda$dispose$0(j);
+    }
+
+    @Override
+    public final void o(de deVar, int i) {
+        switch (this.a) {
+            case 14:
+                deVar.dismiss();
+                return;
+            default:
+                deVar.dismiss();
+                return;
         }
-        w37 a = cc0.a();
-        c71Var.getClass();
-        a.b = "cct";
-        String str = c71Var.a;
-        String str2 = c71Var.b;
-        if (str2 == null && str == null) {
-            bytes = null;
-        } else {
-            if (str2 == null) {
-                str2 = "";
-            }
-            bytes = jo4.q("1$", str, "\\", str2).getBytes(Charset.forName("UTF-8"));
-        }
-        a.c = bytes;
-        return new ofc(singleton, a.r(), this);
+    }
+
+    @Override
+    public final void d(Exception exc) {
     }
 }

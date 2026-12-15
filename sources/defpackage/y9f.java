@@ -1,17 +1,6 @@
 package defpackage;
-public final class y9f implements gz7 {
-    public static final y9f a = new Object();
+public interface y9f {
+    boolean zza(Class cls);
 
-    static {
-        l4c.y(l4c.p(zxd.class, new uvd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    mcf zzb(Class cls);
 }

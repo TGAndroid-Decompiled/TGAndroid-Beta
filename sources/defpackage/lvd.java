@@ -1,20 +1,17 @@
 package defpackage;
+public final class lvd implements iz7 {
+    public static final lvd a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class lvd extends c4 {
-    public static final Parcelable.Creator<lvd> CREATOR = new fpd((byte) 27);
-    public final int a;
-
-    public lvd(int i) {
-        this.a = i;
+    static {
+        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        o9f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

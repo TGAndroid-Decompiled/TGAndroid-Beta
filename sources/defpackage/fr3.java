@@ -35,7 +35,7 @@ public final class fr3 extends ReplacementSpan {
                 charCount++;
             }
             float f5 = f4;
-            float d = e37.d((float) ((uptimeMillis - fr3Var.a) - ((i7 - i) * 22)), 320.0f, 1.0f, 0.0f);
+            float d = g37.d((float) ((uptimeMillis - fr3Var.a) - ((i7 - i) * 22)), 320.0f, 1.0f, 0.0f);
             if (d > 0.0f) {
                 float measureText = paint.measureText(charSequence2, i, i7) + f;
                 float measureText2 = paint.measureText(charSequence2, i7, charCount);

@@ -52,7 +52,7 @@ public final class e52 implements ViewTreeObserver.OnPreDrawListener {
                 animatorSet.start();
                 if (ro4Var != null && ro4Var.getParent() == null) {
                     h52Var.K.addView(ro4Var);
-                    qg9 layoutManager = h52Var.K.getLayoutManager();
+                    sg9 layoutManager = h52Var.K.getLayoutManager();
                     if (layoutManager != null) {
                         layoutManager.L(ro4Var);
                         ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(ro4Var, View.ALPHA, ro4Var.getAlpha(), 0.0f);
@@ -81,7 +81,7 @@ public final class e52 implements ViewTreeObserver.OnPreDrawListener {
                 }
                 if (ro4Var != null && ro4Var.getParent() == null) {
                     ji2Var.c.addView(ro4Var);
-                    qg9 layoutManager2 = ji2Var.c.getLayoutManager();
+                    sg9 layoutManager2 = ji2Var.c.getLayoutManager();
                     if (layoutManager2 != null) {
                         layoutManager2.L(ro4Var);
                         ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(ro4Var, View.ALPHA, ro4Var.getAlpha(), 0.0f);
@@ -121,7 +121,7 @@ public final class e52 implements ViewTreeObserver.OnPreDrawListener {
                 animatorSet3.start();
                 if (ro4Var != null && ro4Var.getParent() == null) {
                     cvVar.addView(ro4Var);
-                    qg9 layoutManager3 = cvVar.getLayoutManager();
+                    sg9 layoutManager3 = cvVar.getLayoutManager();
                     if (layoutManager3 != null) {
                         layoutManager3.L(ro4Var);
                         ObjectAnimator ofFloat6 = ObjectAnimator.ofFloat(ro4Var, View.ALPHA, ro4Var.getAlpha(), 0.0f);
@@ -131,22 +131,22 @@ public final class e52 implements ViewTreeObserver.OnPreDrawListener {
                 }
                 return true;
             default:
-                if9 if9Var = (if9) obj;
-                SparseArray sparseArray = if9Var.b;
-                eg9 eg9Var = if9Var.a;
-                eg9Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                if9Var.h.remove(this);
-                int childCount4 = eg9Var.getChildCount();
+                kf9 kf9Var = (kf9) obj;
+                SparseArray sparseArray = kf9Var.b;
+                gg9 gg9Var = kf9Var.a;
+                gg9Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                kf9Var.h.remove(this);
+                int childCount4 = gg9Var.getChildCount();
                 AnimatorSet animatorSet4 = new AnimatorSet();
                 int i6 = 0;
                 while (i6 < childCount4) {
-                    View childAt4 = eg9Var.getChildAt(i6);
-                    eg9Var.getClass();
+                    View childAt4 = gg9Var.getChildAt(i6);
+                    gg9Var.getClass();
                     int T = RecyclerView.T(childAt4);
                     if (childAt4 != ro4Var && T >= i - 1 && sparseArray.get(T, null) == null) {
                         sparseArray.put(T, Float.valueOf(0.0f));
-                        if9Var.d = true;
-                        eg9Var.invalidate();
+                        kf9Var.d = true;
+                        gg9Var.invalidate();
                         float[] fArr = new float[i2];
                         
                         fArr[0] = 0.0f;
@@ -154,16 +154,16 @@ public final class e52 implements ViewTreeObserver.OnPreDrawListener {
                         ValueAnimator ofFloat7 = ValueAnimator.ofFloat(fArr);
                         ofFloat7.addUpdateListener(new ly0(this, T, (byte) 3));
                         ofFloat7.addListener(new eo(this, T, (byte) 8));
-                        ofFloat7.setStartDelay((int) ((Math.min(eg9Var.getMeasuredHeight(), Math.max(0, childAt4.getTop())) / eg9Var.getMeasuredHeight()) * 100.0f));
+                        ofFloat7.setStartDelay((int) ((Math.min(gg9Var.getMeasuredHeight(), Math.max(0, childAt4.getTop())) / gg9Var.getMeasuredHeight()) * 100.0f));
                         ofFloat7.setDuration(200L);
                         animatorSet4.playTogether(ofFloat7);
                     }
                     i6++;
                     i2 = 2;
                 }
-                if9Var.g.add(animatorSet4);
+                kf9Var.g.add(animatorSet4);
                 animatorSet4.start();
-                animatorSet4.addListener(new a98(this, animatorSet4, (byte) 10));
+                animatorSet4.addListener(new c98(this, animatorSet4, (byte) 10));
                 return false;
         }
     }

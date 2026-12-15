@@ -50,7 +50,7 @@ public final class gr0 extends Drawable {
             canvas.translate(-bm.O(8.166f), bm.O(5.0f));
             float f = (d * 0.5f) + 0.5f;
             canvas.scale(f, f);
-            int p1 = eyb.p1(0.4f, -1);
+            int p1 = gyb.p1(0.4f, -1);
             Paint paint = this.c;
             paint.setColor(p1);
             canvas.drawPath(this.d, paint);
@@ -58,13 +58,13 @@ public final class gr0 extends Drawable {
             float f2 = 0.5f + currentTimeMillis;
             canvas.save();
             canvas.clipRect(-bm.M(5.0f), bm.U1(-bm.O(3.5f), bm.O(3.5f), currentTimeMillis), bm.M(5.0f), bm.U1(-bm.O(3.5f), bm.O(3.5f), f2));
-            paint.setColor(eyb.p1(1.0f, -1));
+            paint.setColor(gyb.p1(1.0f, -1));
             canvas.drawPath(this.d, paint);
             canvas.restore();
             if (f2 > 1.0f) {
                 canvas.save();
                 canvas.clipRect(-bm.M(5.0f), bm.U1(-bm.O(3.5f), bm.O(3.5f), 0.0f), bm.M(5.0f), bm.U1(-bm.O(3.5f), bm.O(3.5f), f2 - 1.0f));
-                paint.setColor(eyb.p1(1.0f, -1));
+                paint.setColor(gyb.p1(1.0f, -1));
                 canvas.drawPath(this.d, paint);
                 canvas.restore();
             }

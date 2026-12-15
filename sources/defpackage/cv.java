@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.DataSettingsActivity;
 import org.telegram.ui.PhotoViewer;
-public final class cv extends eg9 {
+public final class cv extends gg9 {
     public final byte g3;
     public final Object h3;
 
@@ -21,7 +21,7 @@ public final class cv extends eg9 {
         this.h3 = p54Var;
         setNestedScrollingEnabled(true);
         setSelectorRadius(bm.M(4.0f));
-        gzb.l(this, 20, eyb.c6, this.o2);
+        izb.l(this, 20, gyb.c6, this.o2);
         setTag(9);
         setItemAnimator(null);
         setLayoutAnimation(null);
@@ -128,13 +128,13 @@ public final class cv extends eg9 {
         ej4 ej4Var;
         byte b = this.g3;
         Object obj = this.h3;
-        ayb aybVar = this.o2;
+        cyb cybVar = this.o2;
         switch (b) {
             case 15:
                 if (i == DataSettingsActivity.c0((DataSettingsActivity) obj)) {
-                    return Integer.valueOf(eyb.p1(0.1f, eyb.u0(eyb.j7, aybVar)));
+                    return Integer.valueOf(gyb.p1(0.1f, gyb.u0(gyb.j7, cybVar)));
                 }
-                return Integer.valueOf(eyb.u0(eyb.c6, aybVar));
+                return Integer.valueOf(gyb.u0(gyb.c6, cybVar));
             case 18:
                 ArrayList arrayList = ((nj4) obj).Q;
                 if (i >= 0 && i < arrayList.size()) {
@@ -143,9 +143,9 @@ public final class cv extends eg9 {
                     ej4Var = null;
                 }
                 if (ej4Var != null && ej4Var.l) {
-                    return Integer.valueOf(eyb.p1(0.12f, eyb.u0(eyb.j7, aybVar)));
+                    return Integer.valueOf(gyb.p1(0.12f, gyb.u0(gyb.j7, cybVar)));
                 }
-                return Integer.valueOf(eyb.u0(eyb.c6, aybVar));
+                return Integer.valueOf(gyb.u0(gyb.c6, cybVar));
             case 26:
                 return 0;
             default:
@@ -161,7 +161,7 @@ public final class cv extends eg9 {
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         kd kdVar;
-        fh9 M;
+        hh9 M;
         byte b = this.g3;
         boolean z = false;
         Object obj = this.h3;
@@ -177,30 +177,30 @@ public final class cv extends eg9 {
                 }
                 return super.dispatchTouchEvent(motionEvent);
             case 23:
-                if (((by4) obj).L) {
+                if (((dy4) obj).L) {
                     return false;
                 }
                 return super.dispatchTouchEvent(motionEvent);
             case 24:
-                z05 z05Var = (z05) obj;
+                b15 b15Var = (b15) obj;
                 if (motionEvent.getActionMasked() == 0) {
-                    if (motionEvent.getY() < z05Var.I1 + z05Var.D1) {
+                    if (motionEvent.getY() < b15Var.I1 + b15Var.D1) {
                         z = true;
                     }
-                    z05Var.K1 = z;
-                    ValueAnimator valueAnimator = z05Var.M1;
+                    b15Var.K1 = z;
+                    ValueAnimator valueAnimator = b15Var.M1;
                     if (valueAnimator != null) {
                         valueAnimator.cancel();
                     }
                 }
                 return super.dispatchTouchEvent(motionEvent);
             case 26:
-                if (((td8) obj).g0) {
+                if (((vd8) obj).g0) {
                     return false;
                 }
                 return super.dispatchTouchEvent(motionEvent);
             case 27:
-                if (motionEvent.getActionMasked() == 0 && motionEvent.getY() < ((oj6) obj).b0) {
+                if (motionEvent.getActionMasked() == 0 && motionEvent.getY() < ((qj6) obj).b0) {
                     return false;
                 }
                 return super.dispatchTouchEvent(motionEvent);
@@ -229,13 +229,13 @@ public final class cv extends eg9 {
                 return;
             case 26:
                 super.invalidate();
-                ((td8) obj).invalidate();
+                ((vd8) obj).invalidate();
                 return;
             case 29:
                 super.invalidate();
-                gc8 gc8Var = ((xc8) obj).G;
-                if (gc8Var != null) {
-                    gc8Var.run();
+                ic8 ic8Var = ((zc8) obj).G;
+                if (ic8Var != null) {
+                    ic8Var.run();
                     return;
                 }
                 return;
@@ -250,7 +250,7 @@ public final class cv extends eg9 {
         switch (this.g3) {
             case 28:
                 if (i == 0) {
-                    ((xb7) this.h3).e.U();
+                    ((zb7) this.h3).e.U();
                     return;
                 }
                 return;
@@ -264,9 +264,9 @@ public final class cv extends eg9 {
         switch (this.g3) {
             case 6:
                 super.onAttachedToWindow();
-                qj7 qj7Var = ((gw1) this.h3).b4;
-                if (qj7Var != null) {
-                    sv7.f(qj7Var.r).b(qj7Var, 332);
+                sj7 sj7Var = ((gw1) this.h3).b4;
+                if (sj7Var != null) {
+                    uv7.f(sj7Var.r).b(sj7Var, 332);
                     return;
                 }
                 return;
@@ -281,10 +281,10 @@ public final class cv extends eg9 {
         switch (this.g3) {
             case 6:
                 super.onDetachedFromWindow();
-                qj7 qj7Var = ((gw1) this.h3).b4;
-                if (qj7Var != null) {
-                    bm.r(qj7Var.F);
-                    sv7.f(qj7Var.r).n(qj7Var, 332);
+                sj7 sj7Var = ((gw1) this.h3).b4;
+                if (sj7Var != null) {
+                    bm.r(sj7Var.F);
+                    uv7.f(sj7Var.r).n(sj7Var, 332);
                     return;
                 }
                 return;
@@ -333,7 +333,7 @@ public final class cv extends eg9 {
                 }
                 return super.onInterceptTouchEvent(motionEvent);
             case 23:
-                if (((by4) obj).L) {
+                if (((dy4) obj).L) {
                     return false;
                 }
                 return super.onInterceptTouchEvent(motionEvent);
@@ -345,7 +345,7 @@ public final class cv extends eg9 {
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int i5;
-        bb7 bb7Var;
+        db7 db7Var;
         byte b = this.g3;
         int i6 = 0;
         Object obj = this.h3;
@@ -363,11 +363,11 @@ public final class cv extends eg9 {
                             if (i6 < fh1Var.d) {
                                 if (i6 >= fh1Var.f && i6 < fh1Var.h) {
                                     ArrayList arrayList = fh1Var.n.q0;
-                                    bb7Var = (bb7) arrayList.get((arrayList.size() - (i6 - fh1Var.f)) - 1);
+                                    db7Var = (db7) arrayList.get((arrayList.size() - (i6 - fh1Var.f)) - 1);
                                 } else {
-                                    bb7Var = null;
+                                    db7Var = null;
                                 }
-                                if (bb7Var != null && bb7Var.T == ih1Var.N0) {
+                                if (db7Var != null && db7Var.T == ih1Var.N0) {
                                     i5 = i6;
                                 } else {
                                     i6++;
@@ -393,30 +393,30 @@ public final class cv extends eg9 {
                 return;
             case 24:
                 super.onLayout(z, i, i2, i3, i4);
-                ((z05) obj).G0();
+                ((b15) obj).G0();
                 return;
             case 28:
-                xb7 xb7Var = (xb7) obj;
-                int i7 = xb7Var.a;
-                if (xb7Var.L) {
+                zb7 zb7Var = (zb7) obj;
+                int i7 = zb7Var.a;
+                if (zb7Var.L) {
                     if (i7 != 0) {
                         A0(0);
                     }
-                    xb7Var.L = false;
+                    zb7Var.L = false;
                 }
                 super.onLayout(z, i, i2, i3, i4);
-                xb7Var.j();
-                cv cvVar = xb7Var.f;
-                if (xb7Var.V) {
+                zb7Var.j();
+                cv cvVar = zb7Var.f;
+                if (zb7Var.V) {
                     if (cvVar.computeVerticalScrollRange() > cvVar.computeVerticalScrollExtent()) {
-                        xb7Var.postDelayed(new ob7(xb7Var, (byte) 0), 0L);
+                        zb7Var.postDelayed(new qb7(zb7Var, (byte) 0), 0L);
                     }
-                    xb7Var.V = false;
+                    zb7Var.V = false;
                 }
-                if (xb7Var.O && i7 == 0) {
-                    int i8 = xb7Var.M;
-                    int i9 = xb7Var.N;
-                    xb7Var.O = false;
+                if (zb7Var.O && i7 == 0) {
+                    int i8 = zb7Var.M;
+                    int i9 = zb7Var.N;
+                    zb7Var.O = false;
                     post(new au(this, i8, i9, (byte) 12));
                     return;
                 }
@@ -447,7 +447,7 @@ public final class cv extends eg9 {
             case 24:
                 super.onSizeChanged(i, i2, i3, i4);
                 for (int i5 = 0; i5 < getChildCount(); i5++) {
-                    if (getChildAt(i5) instanceof u05) {
+                    if (getChildAt(i5) instanceof w05) {
                         getChildAt(i5).forceLayout();
                     }
                 }
@@ -531,7 +531,7 @@ public final class cv extends eg9 {
             case 12:
                 return;
             case 28:
-                ((xb7) obj).e.F();
+                ((zb7) obj).e.F();
                 return;
             default:
                 return;
@@ -593,8 +593,8 @@ public final class cv extends eg9 {
     private final void G1(int i) {
     }
 
-    public cv(Object obj, Context context, ayb aybVar, byte b) {
-        super(context, aybVar);
+    public cv(Object obj, Context context, cyb cybVar, byte b) {
+        super(context, cybVar);
         this.g3 = b;
         this.h3 = obj;
     }

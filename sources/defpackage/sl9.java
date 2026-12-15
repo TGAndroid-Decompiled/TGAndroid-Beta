@@ -2,53 +2,45 @@ package defpackage;
 
 import android.content.Context;
 import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class sl9 extends hic {
-    public static final int b = 0;
+import android.widget.TextView;
+public final class sl9 extends TextView {
+    public final ip2 a;
 
-    static {
-        hic.h(new hic());
+    public sl9(Context context, cyb cybVar) {
+        super(context);
+        int i = gyb.s8;
+        int u0 = gyb.u0(i, cybVar);
+        izb.X(this, i, cybVar);
+        zv9 W = gyb.W(gyb.p1(0.08f, u0), gyb.p1(0.15f, u0), bm.M(13.0f), bm.M(13.0f));
+        ezb K = izb.K(0.08f, i);
+        ezb K2 = izb.K(0.15f, i);
+        setBackground(W);
+        izb.j(this, W, K, K2, cybVar);
+        setPadding(bm.M(11.0f), 0, bm.M(11.0f), 0);
+        setGravity(17);
+        setTypeface(bm.o());
+        v9f.a(this);
+        ip2 ip2Var = new ip2(2131230876, 0);
+        this.a = ip2Var;
+        ip2Var.H = 0.8f;
+        ip2Var.r = 0.0f;
+        ip2Var.s = bm.M(1.0f);
     }
 
     @Override
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
-        tl9 tl9Var = (tl9) view;
-        TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) iicVar.H;
-        int i = iicVar.A;
-        String str = (String) iicVar.m;
-        boolean z2 = iicVar.e;
-        hb9 hb9Var = tl9Var.c;
-        rl9 rl9Var = tl9Var.d0;
-        if (rl9Var == null || tl9Var.c0 != stargiftattributemodel.document.id) {
-            tl9Var.c0 = stargiftattributemodel.document.id;
-            if (rl9Var != null) {
-                rl9Var.o(hb9Var);
-            }
-            tl9Var.d0 = new qm(3, tl9Var.b0, stargiftattributemodel.document);
-        }
-        if (hb9Var.isAttachedToWindow()) {
-            tl9Var.d0.b(hb9Var);
-        }
-        SpannableStringBuilder spannableStringBuilder = stargiftattributemodel.name;
-        if (!TextUtils.isEmpty(str)) {
-            spannableStringBuilder = bm.x1(spannableStringBuilder, str, tl9Var.P);
-        }
-        if (i > 0) {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
-            spannableStringBuilder2.append((CharSequence) "  ");
-            int length = spannableStringBuilder2.length();
-            spannableStringBuilder2.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder2.setSpan(new fic(bm.o()), length, spannableStringBuilder2.length(), 33);
-            spannableStringBuilder = spannableStringBuilder2;
-        }
-        tl9Var.k(spannableStringBuilder, 0, tl9Var.d0);
-        tl9Var.setChecked(z2);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(26.0f), 1073741824));
     }
 
-    @Override
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        return new tl9(i, aybVar, context);
+    public void setSorting(defpackage.zl9 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sl9.setSorting(zl9):void");
+    }
+
+    public void setValue(CharSequence charSequence) {
+        SpannableStringBuilder append = new SpannableStringBuilder(charSequence).append((CharSequence) " v");
+        int length = append.length();
+        append.setSpan(this.a, append.length() - 1, length, 33);
+        setText(append);
     }
 }

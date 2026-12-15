@@ -1,74 +1,24 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import org.json.JSONArray;
-import org.json.JSONException;
-public final class gnc extends c4 {
-    public static final Parcelable.Creator<gnc> CREATOR = new fpd((byte) 22);
-    public final ArrayList a;
+import android.text.TextUtils;
+import java.util.regex.Pattern;
+public final class gnc {
+    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
+    public static gnc c;
+    public final yle a;
 
-    public gnc(ArrayList arrayList) {
-        this.a = arrayList;
+    public gnc(yle yleVar) {
+        this.a = yleVar;
     }
 
-    public final JSONArray b() {
-        try {
-            JSONArray jSONArray = new JSONArray();
-            ArrayList arrayList = this.a;
-            if (arrayList != null) {
-                for (int i = 0; i < arrayList.size(); i++) {
-                    hnc hncVar = (hnc) arrayList.get(i);
-                    JSONArray jSONArray2 = new JSONArray();
-                    jSONArray2.put((int) hncVar.c);
-                    jSONArray2.put((int) hncVar.b);
-                    jSONArray2.put((int) hncVar.c);
-                    jSONArray.put(i, jSONArray2);
-                }
-            }
-            return jSONArray;
-        } catch (JSONException e) {
-            pfc.h("Error encoding UvmEntries to JSON object", e);
-            return null;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof gnc) {
-            ArrayList arrayList = ((gnc) obj).a;
-            ArrayList arrayList2 = this.a;
-            if (arrayList2 == null) {
-                if (arrayList == null) {
-                    return true;
-                }
-                return false;
-            } else if (arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
+    public final boolean a(rb0 rb0Var) {
+        if (!TextUtils.isEmpty(rb0Var.c)) {
+            this.a.getClass();
+            if (rb0Var.f + rb0Var.e < (System.currentTimeMillis() / 1000) + 3600) {
                 return true;
-            } else {
-                return false;
             }
+            return false;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        HashSet hashSet;
-        ArrayList arrayList = this.a;
-        if (arrayList == null) {
-            hashSet = null;
-        } else {
-            hashSet = new HashSet(arrayList);
-        }
-        return Arrays.hashCode(new Object[]{hashSet});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.p(parcel, 1, this.a);
-        o9f.s(parcel, r);
+        return true;
     }
 }

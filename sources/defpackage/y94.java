@@ -1,13 +1,13 @@
 package defpackage;
 public final class y94 {
     public boolean a;
-    public io8 b;
+    public ko8 b;
     public int c;
     public boolean d;
     public byte e;
 
-    public y94(io8 io8Var) {
-        this.b = io8Var;
+    public y94(ko8 ko8Var) {
+        this.b = ko8Var;
     }
 
     public final void a(int i) {

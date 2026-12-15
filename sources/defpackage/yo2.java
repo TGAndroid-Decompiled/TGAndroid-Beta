@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class yo2 extends xsc {
+public final class yo2 extends zsc {
     public final byte a;
     public final Object b;
 
@@ -68,14 +68,14 @@ public final class yo2 extends xsc {
                 vb3Var.e.add(sb3Var);
                 return sb3Var;
             case 3:
-                return (View) ((hr7) obj).i1.get(i);
+                return (View) ((jr7) obj).i1.get(i);
             default:
-                yc8 yc8Var = (yc8) obj;
+                ad8 ad8Var = (ad8) obj;
                 if (i == 1) {
-                    return yc8Var.h;
+                    return ad8Var.h;
                 }
                 if (i == 0) {
-                    return yc8Var.n;
+                    return ad8Var.n;
                 }
                 return null;
         }
@@ -96,7 +96,7 @@ public final class yo2 extends xsc {
             case 2:
                 return 4;
             case 3:
-                return ((hr7) obj).i1.size();
+                return ((jr7) obj).i1.size();
             default:
                 return 2;
         }
@@ -108,11 +108,11 @@ public final class yo2 extends xsc {
             case 0:
                 if (i != 1) {
                     if (i != 2) {
-                        return ii6.M0(2131747311, null).toUpperCase();
+                        return ki6.M0(2131747311, null).toUpperCase();
                     }
-                    return ii6.M0(2131747310, null).toUpperCase();
+                    return ki6.M0(2131747310, null).toUpperCase();
                 }
-                return ii6.M0(2131747305, null).toUpperCase();
+                return ki6.M0(2131747305, null).toUpperCase();
             case 1:
             default:
                 return super.g(i);
@@ -123,13 +123,13 @@ public final class yo2 extends xsc {
                             if (i != 3) {
                                 return "";
                             }
-                            return ii6.M0(2131748006, null);
+                            return ki6.M0(2131748006, null);
                         }
-                        return ii6.M0(2131748004, null);
+                        return ki6.M0(2131748004, null);
                     }
-                    return ii6.M0(2131748007, null);
+                    return ki6.M0(2131748007, null);
                 }
-                return ii6.M0(2131748008, null);
+                return ki6.M0(2131748008, null);
         }
     }
 

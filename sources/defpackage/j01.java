@@ -10,10 +10,10 @@ public final class j01 {
     public final Object f;
     public final Object g;
 
-    public j01(wub wubVar, int i, j01 j01Var, jh3 jh3Var, boolean z) {
+    public j01(yub yubVar, int i, j01 j01Var, jh3 jh3Var, boolean z) {
         this.c = true;
         this.d = false;
-        this.e = wubVar;
+        this.e = yubVar;
         this.b = i;
         this.a = z;
         this.f = j01Var;

@@ -8,12 +8,12 @@ public final class dv0 implements TextWatcher {
     public boolean a;
     public final EditTextBoldCursor b;
     public final int c;
-    public final y28 d;
+    public final b38 d;
 
-    public dv0(EditTextBoldCursor editTextBoldCursor, int i, y28 y28Var) {
+    public dv0(EditTextBoldCursor editTextBoldCursor, int i, b38 b38Var) {
         this.b = editTextBoldCursor;
         this.c = i;
-        this.d = y28Var;
+        this.d = b38Var;
     }
 
     @Override

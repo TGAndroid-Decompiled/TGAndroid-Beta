@@ -5,7 +5,7 @@ import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class tq1 implements nsc {
+public final class tq1 implements psc {
     public final AtomicBoolean a;
     public final LinearLayout b;
     public final int c;
@@ -45,7 +45,7 @@ public final class tq1 implements nsc {
                 if (i3 >= childCount) {
                     break;
                 }
-                tc9 tc9Var = (tc9) linearLayout.getChildAt(i3);
+                vc9 vc9Var = (vc9) linearLayout.getChildAt(i3);
                 if (i3 == i) {
                     f2 = 1.0f - f;
                 } else if (i3 == (i + 1) % this.c) {
@@ -53,12 +53,12 @@ public final class tq1 implements nsc {
                 } else {
                     f2 = 0.0f;
                 }
-                tc9Var.setOutlineProgress(f2);
+                vc9Var.setOutlineProgress(f2);
                 if (i3 == i) {
-                    f3 = tc9Var.getX() - ((horizontalScrollView.getWidth() - tc9Var.getWidth()) / 2.0f);
+                    f3 = vc9Var.getX() - ((horizontalScrollView.getWidth() - vc9Var.getWidth()) / 2.0f);
                 }
                 if (i3 == i + 1) {
-                    f4 = tc9Var.getX() - ((horizontalScrollView.getWidth() - tc9Var.getWidth()) / 2.0f);
+                    f4 = vc9Var.getX() - ((horizontalScrollView.getWidth() - vc9Var.getWidth()) / 2.0f);
                 }
                 i3++;
             }

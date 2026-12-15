@@ -1,26 +1,34 @@
 package defpackage;
-public final class r1b implements vd {
+public final class r1b implements Runnable {
     public final byte a;
-    public final t4b b;
+    public final v4b b;
+    public final d25 c;
 
-    public r1b(t4b t4bVar, byte b) {
+    public r1b(v4b v4bVar, d25 d25Var, byte b) {
         this.a = b;
-        this.b = t4bVar;
+        this.b = v4bVar;
+        this.c = d25Var;
     }
 
     @Override
-    public final void o(de deVar, int i) {
+    public final void run() {
         byte b = this.a;
-        t4b t4bVar = this.b;
+        d25 d25Var = this.c;
+        v4b v4bVar = this.b;
         switch (b) {
             case 0:
-                t4bVar.U1();
-                return;
-            case 1:
-                k1d.P0(t4bVar.a, t4bVar.H0, t4bVar.getContext());
+                if (d25Var != null) {
+                    d25Var.dismiss();
+                    v4bVar.M0 = true;
+                }
+                v4bVar.dismiss();
                 return;
             default:
-                t4bVar.U1();
+                if (d25Var != null) {
+                    d25Var.dismiss();
+                    v4bVar.M0 = true;
+                }
+                v4bVar.dismiss();
                 return;
         }
     }

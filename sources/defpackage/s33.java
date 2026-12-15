@@ -6,7 +6,7 @@ public final class s33 {
     public s33(String str, String str2, byte b) {
         switch (b) {
             case 1:
-                l7f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
+                n7f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
                 this.a = str;
                 this.b = (str2 == null || str2.length() <= 0) ? null : str2;
                 return;
@@ -20,24 +20,24 @@ public final class s33 {
                 if (str.length() > 0) {
                     return;
                 }
-                hi6.j("userId should not be empty");
+                ji6.j("userId should not be empty");
                 throw null;
         }
     }
 
-    public final o99 a() {
+    public final q99 a() {
         if (!"first_party".equals(this.b)) {
             if (this.a != null) {
                 if (this.b != null) {
-                    return new o99(this);
+                    return new q99(this);
                 }
-                hi6.j("Product type must be provided.");
+                ji6.j("Product type must be provided.");
                 return null;
             }
-            hi6.j("Product id must be provided.");
+            ji6.j("Product id must be provided.");
             return null;
         }
-        hi6.j("Serialized doc id must be provided for first party products.");
+        ji6.j("Serialized doc id must be provided for first party products.");
         return null;
     }
 }

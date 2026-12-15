@@ -20,6 +20,6 @@ public class BotWebViewContainer$WebViewProxy {
 
     @JavascriptInterface
     public void resolveShare(String str, byte[] bArr, String str2, String str3) {
-        bm.f3(new wg7(this, str, bArr, str2, str3, (byte) 10));
+        bm.f3(new yg7(this, str, bArr, str2, str3, (byte) 10));
     }
 }

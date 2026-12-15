@@ -1,31 +1,31 @@
 package defpackage;
-public final class jd1 implements zmc {
+public final class jd1 implements cnc {
     public final byte a;
-    public final nlb b;
+    public final plb b;
 
-    public jd1(nlb nlbVar, byte b) {
+    public jd1(plb plbVar, byte b) {
         this.a = b;
-        this.b = nlbVar;
+        this.b = plbVar;
     }
 
     @Override
     public final void a(Object obj) {
         byte b = this.a;
-        nlb nlbVar = this.b;
+        plb plbVar = this.b;
         Integer num = (Integer) obj;
         switch (b) {
             case 0:
-                nlbVar.setPeriod(num.intValue());
-                zmc zmcVar = nlbVar.B1;
-                if (zmcVar != null) {
-                    zmcVar.a(num);
+                plbVar.setPeriod(num.intValue());
+                cnc cncVar = plbVar.B1;
+                if (cncVar != null) {
+                    cncVar.a(num);
                     return;
                 }
                 return;
             default:
-                zmc zmcVar2 = nlbVar.C1;
-                if (zmcVar2 != null) {
-                    zmcVar2.a(num);
+                cnc cncVar2 = plbVar.C1;
+                if (cncVar2 != null) {
+                    cncVar2.a(num);
                     return;
                 }
                 return;

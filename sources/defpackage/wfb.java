@@ -1,19 +1,22 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class wfb {
-    public int a;
-    public String b;
-    public TLRPC.Photo c;
-    public TLRPC.Document d;
+import java.util.List;
+public final class wfb implements dnc {
+    public final xfb a;
+    public final boolean b;
+    public final int c;
+    public final List d;
 
-    public static wfb a(TL_stories.TL_storyAlbum tL_storyAlbum) {
-        ?? obj = new Object();
-        obj.a = tL_storyAlbum.album_id;
-        obj.b = tL_storyAlbum.title;
-        obj.c = tL_storyAlbum.icon_photo;
-        obj.d = tL_storyAlbum.icon_video;
-        return obj;
+    public wfb(xfb xfbVar, boolean z, int i, List list) {
+        this.a = xfbVar;
+        this.b = z;
+        this.c = i;
+        this.d = list;
+    }
+
+    @Override
+    public final Object a(Object obj) {
+        Integer num = (Integer) obj;
+        return Boolean.valueOf(this.a.q(this.c, this.d, this.b));
     }
 }

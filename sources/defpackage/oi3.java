@@ -2,7 +2,7 @@ package defpackage;
 
 import android.app.Dialog;
 import android.view.View;
-public final class oi3 extends oye {
+public final class oi3 extends qye {
     public final byte a = 1;
     public final et4 b;
 

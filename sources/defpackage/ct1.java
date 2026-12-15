@@ -1,5 +1,5 @@
 package defpackage;
-public final class ct1 extends l27 {
+public final class ct1 extends n27 {
     public final gw1 l;
 
     public ct1(gw1 gw1Var, es1 es1Var, hs1 hs1Var) {

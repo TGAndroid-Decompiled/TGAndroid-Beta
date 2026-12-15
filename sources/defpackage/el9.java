@@ -1,26 +1,45 @@
 package defpackage;
+public final class el9 {
+    public static final Throwable a;
+    public static final el9 b;
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.tl.TL_stars;
-public final class el9 implements d3b, xmc {
-    public final im9 a;
-
-    public el9(im9 im9Var) {
-        this.a = im9Var;
+    static {
+        try {
+            b = new Object();
+        } catch (Throwable th) {
+            a = th;
+        }
     }
 
-    @Override
-    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
-        this.a.k0(tL_starGiftUnique, j, z);
+    public static el9 a() {
+        String stringBuffer;
+        el9 el9Var = b;
+        if (el9Var == null) {
+            Throwable th = a;
+            if (th == null) {
+                stringBuffer = "com.googlecode.mp4parser.RequiresParseDetailAspect";
+            } else {
+                StringBuffer stringBuffer2 = new StringBuffer("Exception while initializing com.googlecode.mp4parser.RequiresParseDetailAspect: ");
+                stringBuffer2.append(th);
+                stringBuffer = stringBuffer2.toString();
+            }
+            ?? runtimeException = new RuntimeException(stringBuffer);
+            runtimeException.a = th;
+            throw runtimeException;
+        }
+        return el9Var;
     }
 
-    @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.o0((iic) obj);
+    public static void b(cia ciaVar) {
+        Object obj = ciaVar.c;
+        if (obj instanceof z1) {
+            if (!((z1) obj).isParsed()) {
+                ((z1) obj).parseDetails();
+                return;
+            }
+            return;
+        }
+        String name = z1.class.getName();
+        throw new RuntimeException("Only methods in subclasses of " + name + " can  be annotated with ParseDetail");
     }
 }

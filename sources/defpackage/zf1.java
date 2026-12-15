@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class zf1 implements sf9 {
+public final class zf1 implements uf9 {
     public final ig1 a;
 
     public zf1(ig1 ig1Var) {
@@ -32,7 +32,7 @@ public final class zf1 implements sf9 {
                 } else {
                     i2 = 2131743229;
                 }
-                String M0 = ii6.M0(i2, null);
+                String M0 = ki6.M0(i2, null);
                 de deVar = alertDialog$Builder.a;
                 deVar.S = M0;
                 if (tL_username.active) {
@@ -40,14 +40,14 @@ public final class zf1 implements sf9 {
                 } else {
                     i3 = 2131743227;
                 }
-                deVar.U = ii6.M0(i3, null);
+                deVar.U = ki6.M0(i3, null);
                 if (tL_username.active) {
                     i4 = 2131749046;
                 } else {
                     i4 = 2131744987;
                 }
-                alertDialog$Builder.j(ii6.M0(i4, null), new ao(this, tL_username, i, view, (byte) 2));
-                alertDialog$Builder.g(ii6.M0(2131752564, null), new ao0((byte) 20));
+                alertDialog$Builder.j(ki6.M0(i4, null), new ao(this, tL_username, i, view, (byte) 2));
+                alertDialog$Builder.g(ki6.M0(2131752564, null), new ao0((byte) 20));
                 alertDialog$Builder.o();
             }
         } else if (view instanceof cg1) {

@@ -1,17 +1,16 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.app.AppOpsManager;
+import android.content.Context;
+import android.os.Build;
+import android.os.Process;
 public abstract class h7f {
-    public static final void a(int i, int i2, pha phaVar) {
-        phaVar.getClass();
-        ArrayList arrayList = new ArrayList();
-        int i3 = i2 & (~i);
-        for (int i4 = 0; i4 < 32; i4++) {
-            if ((i3 & 1) != 0) {
-                arrayList.add(phaVar.g(i4));
-            }
-            i3 >>>= 1;
+    public static in8 a;
+
+    public static boolean a(Context context) {
+        if (Build.VERSION.SDK_INT < 26 || !context.getPackageManager().hasSystemFeature("android.software.picture_in_picture") || ((AppOpsManager) context.getSystemService("appops")).checkOpNoThrow("android:picture_in_picture", Process.myUid(), context.getPackageName()) != 0) {
+            return false;
         }
-        throw new zm7(phaVar.a(), arrayList);
+        return true;
     }
 }

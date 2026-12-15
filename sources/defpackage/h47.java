@@ -1,30 +1,23 @@
 package defpackage;
-public final class h47 implements u47 {
+public final class h47 implements Runnable {
     public final byte a;
-    public final v47 b;
-    public final long c;
+    public final x47 b;
 
-    public h47(v47 v47Var, long j, byte b) {
+    public h47(x47 x47Var, byte b) {
         this.a = b;
-        this.b = v47Var;
-        this.c = j;
+        this.b = x47Var;
     }
 
     @Override
-    public final void a(b37 b37Var) {
+    public final void run() {
         byte b = this.a;
-        long j = this.c;
-        v47 v47Var = this.b;
+        x47 x47Var = this.b;
         switch (b) {
             case 0:
-                e47 e47Var = v47Var.j;
-                e47Var.t();
-                e47Var.t.W((int) j);
+                x47Var.m0(new h47(x47Var, (byte) 1));
                 return;
             default:
-                e47 e47Var2 = v47Var.j;
-                e47Var2.t();
-                e47Var2.t.g(j);
+                x47Var.p0();
                 return;
         }
     }

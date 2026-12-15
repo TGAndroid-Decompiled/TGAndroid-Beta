@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.ui.ActionBar.e;
-public final class ph1 implements zmc {
+public final class ph1 implements cnc {
     public final byte a = 0;
     public final long b;
     public final Object c;
@@ -15,13 +15,13 @@ public final class ph1 implements zmc {
     public final Object f;
     public final Object g;
 
-    public ph1(int i, long j, vy0 vy0Var, ayb aybVar, Context context, TL_payments.connectedBotStarRef connectedbotstarref) {
+    public ph1(int i, long j, vy0 vy0Var, cyb cybVar, Context context, TL_payments.connectedBotStarRef connectedbotstarref) {
         this.d = i;
         this.f = connectedbotstarref;
         this.g = vy0Var;
         this.c = context;
         this.b = j;
-        this.e = aybVar;
+        this.e = cybVar;
     }
 
     @Override
@@ -39,31 +39,31 @@ public final class ph1 implements zmc {
                 TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) obj5;
                 vy0 vy0Var = (vy0) obj4;
                 Context context = (Context) obj3;
-                ayb aybVar = (ayb) obj2;
+                cyb cybVar = (cyb) obj2;
                 TL_payments.connectedBotStarRef connectedbotstarref2 = (TL_payments.connectedBotStarRef) obj;
                 int i2 = this.d;
                 long j2 = this.b;
                 if (connectedbotstarref2 == null) {
-                    TLRPC.User X1 = mj7.s1(i2).X1(Long.valueOf(connectedbotstarref.bot_id));
+                    TLRPC.User X1 = oj7.s1(i2).X1(Long.valueOf(connectedbotstarref.bot_id));
                     if (X1 != null) {
-                        mj7.s1(i2).f3(X1, 0, true, new nh1(vy0Var, context, i2, j2, aybVar, (byte) 1));
+                        oj7.s1(i2).f3(X1, 0, true, new nh1(vy0Var, context, i2, j2, cybVar, (byte) 1));
                         return;
                     }
                     return;
                 }
                 vy0Var.dismiss();
-                zh1.L0(context, i2, connectedbotstarref2, j2, aybVar);
+                zh1.L0(context, i2, connectedbotstarref2, j2, cybVar);
                 return;
             case 1:
-                gj7 gj7Var = (gj7) obj5;
+                ij7 ij7Var = (ij7) obj5;
                 Context context2 = (Context) obj3;
-                ayb aybVar2 = (ayb) obj2;
+                cyb cybVar2 = (cyb) obj2;
                 m41 m41Var = (m41) obj4;
                 String str = (String) obj;
                 if (str != null) {
-                    e18.g(j);
-                    gj7Var.run();
-                    w18.v(context2, this.d, aybVar2, m41Var, str, null);
+                    g18.g(j);
+                    ij7Var.run();
+                    y18.v(context2, this.d, cybVar2, m41Var, str, null);
                     return;
                 }
                 return;
@@ -72,7 +72,7 @@ public final class ph1 implements zmc {
                 int[] iArr = (int[]) obj3;
                 ArrayList arrayList = (ArrayList) obj2;
                 TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers2 = (TLRPC.TL_messages_invitedUsers) obj;
-                bac bacVar = ((n9c) obj5).b;
+                dac dacVar = ((p9c) obj5).b;
                 if (tL_messages_invitedUsers2 != null) {
                     tL_messages_invitedUsers.missing_invitees.addAll(tL_messages_invitedUsers2.missing_invitees);
                 }
@@ -80,27 +80,27 @@ public final class ph1 implements zmc {
                 iArr[0] = i3;
                 if (i3 == this.d) {
                     if (tL_messages_invitedUsers.missing_invitees.isEmpty()) {
-                        m41 b0 = m41.b0(bacVar);
-                        TLRPC.Chat M0 = bacVar.getMessagesController().M0(Long.valueOf(j));
+                        m41 b0 = m41.b0(dacVar);
+                        TLRPC.Chat M0 = dacVar.getMessagesController().M0(Long.valueOf(j));
                         b0.getClass();
                         if (arrayList.size() == 0) {
                             V2 = null;
                         } else if (arrayList.size() == 1) {
                             if (bf2.V(M0)) {
-                                V2 = bm.V2(ii6.a0("HasBeenAddedToChannel", null, 2131749085, "**" + tlc.k((TLRPC.User) arrayList.get(0), true) + "**"));
+                                V2 = bm.V2(ki6.a0("HasBeenAddedToChannel", null, 2131749085, "**" + wlc.k((TLRPC.User) arrayList.get(0), true) + "**"));
                             } else {
-                                V2 = bm.V2(ii6.a0("HasBeenAddedToGroup", null, 2131749084, "**" + tlc.k((TLRPC.User) arrayList.get(0), true) + "**"));
+                                V2 = bm.V2(ki6.a0("HasBeenAddedToGroup", null, 2131749084, "**" + wlc.k((TLRPC.User) arrayList.get(0), true) + "**"));
                             }
                         } else if (bf2.V(M0)) {
-                            V2 = bm.V2(ii6.G(arrayList.size(), "AddedMembersToChannel", new Object[0]));
+                            V2 = bm.V2(ki6.G(arrayList.size(), "AddedMembersToChannel", new Object[0]));
                         } else {
-                            V2 = bm.V2(ii6.G(arrayList.size(), "AddedSubscribersToChannel", new Object[0]));
+                            V2 = bm.V2(ki6.G(arrayList.size(), "AddedSubscribersToChannel", new Object[0]));
                         }
                         b0.V(arrayList, V2, null, null).j();
                         return;
                     }
-                    TLRPC.Chat M02 = bacVar.getMessagesController().M0(Long.valueOf(j));
-                    i = ((e) bacVar).currentAccount;
+                    TLRPC.Chat M02 = dacVar.getMessagesController().M0(Long.valueOf(j));
+                    i = ((e) dacVar).currentAccount;
                     dk.f(i, M02, tL_messages_invitedUsers);
                     return;
                 }
@@ -108,17 +108,17 @@ public final class ph1 implements zmc {
         }
     }
 
-    public ph1(long j, gj7 gj7Var, Context context, int i, ayb aybVar, m41 m41Var) {
+    public ph1(long j, ij7 ij7Var, Context context, int i, cyb cybVar, m41 m41Var) {
         this.b = j;
-        this.f = gj7Var;
+        this.f = ij7Var;
         this.c = context;
         this.d = i;
-        this.e = aybVar;
+        this.e = cybVar;
         this.g = m41Var;
     }
 
-    public ph1(n9c n9cVar, TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers, int[] iArr, int i, ArrayList arrayList, long j) {
-        this.f = n9cVar;
+    public ph1(p9c p9cVar, TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers, int[] iArr, int i, ArrayList arrayList, long j) {
+        this.f = p9cVar;
         this.g = tL_messages_invitedUsers;
         this.c = iArr;
         this.d = i;

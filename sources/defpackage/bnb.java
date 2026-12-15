@@ -1,46 +1,49 @@
 package defpackage;
-public final class bnb implements kh3 {
-    @Override
-    public final void a(wub wubVar, wub wubVar2, int i) {
-        sp6 sp6Var = new sp6();
-        for (sp6 sp6Var2 = (sp6) wubVar.f; sp6Var2 != null && sp6Var2 != wubVar2; sp6Var2 = (sp6) sp6Var2.f) {
-            sp6Var.b(sp6Var2);
-        }
-        sp6Var.g();
-        sp6 sp6Var3 = (sp6) wubVar.f;
-        sp6Var.f = sp6Var3;
-        if (sp6Var3 != null) {
-            sp6Var3.e = sp6Var;
-        }
-        sp6Var.e = wubVar;
-        wubVar.f = sp6Var;
-        sp6 sp6Var4 = (sp6) wubVar.b;
-        sp6Var.b = sp6Var4;
-        if (((sp6) sp6Var.f) == null) {
-            sp6Var4.d = sp6Var;
-        }
+public abstract class bnb {
+    public hcc b;
+    public eb4 c;
+    public wz7 d;
+    public long e;
+    public long f;
+    public long g;
+    public byte h;
+    public int i;
+    public long k;
+    public boolean l;
+    public boolean m;
+    public final uz7 a = new uz7();
+    public rq4 j = new rq4((byte) 28);
+
+    public void a(long j) {
+        this.g = j;
     }
 
-    @Override
-    public final char b() {
-        return '~';
-    }
-
-    @Override
-    public final int c() {
-        return 2;
-    }
-
-    @Override
-    public final int d(jh3 jh3Var, jh3 jh3Var2) {
-        if (jh3Var.g >= 2 && jh3Var2.g >= 2) {
-            return 2;
+    public long b(v68 v68Var) {
+        byte[] bArr = v68Var.a;
+        if (bArr[0] == -1) {
+            int i = (bArr[2] & 255) >> 4;
+            if (i == 6 || i == 7) {
+                v68Var.O(4);
+                v68Var.I();
+            }
+            int b = axe.b(i, v68Var);
+            v68Var.N(0);
+            return b;
         }
-        return 0;
+        return -1L;
     }
 
-    @Override
-    public final char e() {
-        return '~';
+    public abstract boolean c(v68 v68Var, long j, rq4 rq4Var);
+
+    public void d(boolean z) {
+        if (z) {
+            this.j = new rq4((byte) 28);
+            this.f = 0L;
+            this.h = (byte) 0;
+        } else {
+            this.h = (byte) 1;
+        }
+        this.e = -1L;
+        this.g = 0L;
     }
 }

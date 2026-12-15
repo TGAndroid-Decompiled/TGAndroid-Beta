@@ -7,66 +7,67 @@ public final class bob {
     public Object b;
     public int c;
     public int d;
-    public boolean e;
+    public long e;
     public long f;
-    public final za0 g;
+    public boolean g;
+    public long h;
+    public final za0 i;
 
     public bob(za0 za0Var, int i) {
-        this.g = za0Var;
+        this.i = za0Var;
         this.a = i;
     }
 
     public final void a() {
         Object l;
-        long j;
-        za0 za0Var = this.g;
-        g2c g2cVar = (g2c) za0Var.e;
-        crb crbVar = (crb) za0Var.f;
+        Object obj;
+        za0 za0Var = this.i;
+        erb erbVar = (erb) za0Var.f;
         r94 r94Var = (r94) za0Var.a;
-        j2c y0 = r94Var.y0();
-        if (y0.p()) {
-            l = null;
-        } else {
-            l = y0.l(r94Var.A());
-        }
-        int k0 = r94Var.k0();
-        int L = r94Var.L();
-        long n = r94Var.n();
-        if (l != null && k0 == -1) {
-            y0.g(l, g2cVar);
-            n -= pmc.i0(g2cVar.e);
-            j = pmc.i0(g2cVar.d);
-        } else if (k0 != -1) {
-            j = r94Var.getDuration();
-        } else {
-            j = -9223372036854775807L;
-        }
-        boolean k = r94Var.k();
-        if (k && j != -9223372036854775807L && n >= j) {
-            ((arb) za0Var.d).getClass();
+        if (r94Var.h() == 2 && r94Var.s() && r94Var.v0() == 0) {
+            l2c y0 = r94Var.y0();
+            if (y0.p()) {
+                l = null;
+            } else {
+                l = y0.l(r94Var.A());
+            }
+            int k0 = r94Var.k0();
+            int L = r94Var.L();
+            long b0 = r94Var.b0();
+            long max = Math.max(0L, r94Var.o() - Math.max(0L, b0 - r94Var.n()));
+            if (l != null && k0 == -1) {
+                b0 -= smc.i0(y0.g(l, (i2c) za0Var.e).e);
+            }
+            ((crb) za0Var.d).getClass();
             long elapsedRealtime = SystemClock.elapsedRealtime();
-            boolean z = this.e;
+            boolean z = this.g;
             int i = this.a;
             if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
-                if (elapsedRealtime - this.f >= i) {
-                    ((m94) za0Var.c).a.t1(new d94(2, new dob(3, i), 1003));
+                obj = l;
+                if (b0 == this.e && max == this.f) {
+                    if (elapsedRealtime - this.h >= i) {
+                        ((m94) za0Var.c).a.t1(new d94(2, new fob(1, i), 1003));
+                        return;
+                    }
                     return;
                 }
-                return;
+            } else {
+                obj = l;
             }
-            this.e = true;
-            this.f = elapsedRealtime;
-            this.b = l;
+            this.g = true;
+            this.h = elapsedRealtime;
+            this.b = obj;
             this.c = k0;
             this.d = L;
-            crbVar.g(3);
-            crbVar.a.sendEmptyMessageDelayed(3, i);
+            this.e = b0;
+            this.f = max;
+            erbVar.g(1);
+            erbVar.a.sendEmptyMessageDelayed(1, i);
             return;
         }
-        crbVar.g(3);
-        if (k && j != -9223372036854775807L) {
-            crbVar.a.sendEmptyMessageDelayed(3, (int) Math.ceil(((float) (j - n)) / r94Var.e().a));
+        if (this.g) {
+            erbVar.g(1);
         }
-        this.e = false;
+        this.g = false;
     }
 }

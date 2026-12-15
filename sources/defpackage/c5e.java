@@ -1,35 +1,17 @@
 package defpackage;
-public final class c5e extends vhe {
-    private static final c5e zzb;
-    private int zzd;
-    private g6e zze;
-    private g6e zzf;
-    private int zzg;
+public final class c5e implements iz7 {
+    public static final c5e a = new Object();
 
     static {
-        ?? vheVar = new vhe();
-        zzb = vheVar;
-        vhe.k(c5e.class, vheVar);
+        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new xfe(zzb);
-                }
-                return new vhe();
-            }
-            return new nqe(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", "zzf", "zzg", r6e.b});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

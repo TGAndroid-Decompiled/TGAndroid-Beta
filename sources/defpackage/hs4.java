@@ -27,7 +27,7 @@ public final class hs4 {
     public int W;
     public String a;
     public String b;
-    public zu5 c;
+    public bv5 c;
     public String d;
     public int e;
     public int f;
@@ -36,7 +36,7 @@ public final class hs4 {
     public int i;
     public int j;
     public String k;
-    public lm7 l;
+    public nm7 l;
     public String m;
     public boolean n;
     public long o;
@@ -53,8 +53,8 @@ public final class hs4 {
     public int z;
 
     public hs4() {
-        xu5 xu5Var = zu5.b;
-        this.c = ji9.e;
+        zu5 zu5Var = bv5.b;
+        this.c = li9.e;
         this.g = -1.0f;
         this.i = -1;
         this.j = -1;
@@ -90,7 +90,7 @@ public final class hs4 {
         } else {
             z = true;
         }
-        m7f.f(z);
+        o7f.f(z);
         this.E = f;
     }
 }

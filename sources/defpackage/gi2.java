@@ -3,7 +3,7 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class gi2 implements eq6, p4a {
+public final class gi2 implements gq6, r4a {
     public final ii2 a;
 
     public gi2(ii2 ii2Var) {
@@ -11,7 +11,7 @@ public final class gi2 implements eq6, p4a {
     }
 
     @Override
-    public final uo6 S0() {
+    public final wo6 S0() {
         return null;
     }
 
@@ -21,12 +21,12 @@ public final class gi2 implements eq6, p4a {
     }
 
     @Override
-    public final boolean d(fq6 fq6Var, boolean z) {
-        int intValue = ((Integer) fq6Var.getTag()).intValue();
+    public final boolean d(hq6 hq6Var, boolean z) {
+        int intValue = ((Integer) hq6Var.getTag()).intValue();
         ii2 ii2Var = this.a;
         TLObject E = ii2Var.E(intValue);
         if (E instanceof TLRPC.ChannelParticipant) {
-            return ii2Var.E.j0((TLRPC.ChannelParticipant) E, !z, fq6Var);
+            return ii2Var.E.j0((TLRPC.ChannelParticipant) E, !z, hq6Var);
         }
         return false;
     }
@@ -48,7 +48,7 @@ public final class gi2 implements eq6, p4a {
     }
 
     @Override
-    public final uo6 u1() {
+    public final wo6 u1() {
         return null;
     }
 

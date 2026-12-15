@@ -1,212 +1,126 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.RectF;
 import android.graphics.Shader;
-import android.widget.ImageView;
-import org.telegram.messenger.ImageReceiver;
-public class xt8 extends ImageView {
-    public static final int M = 0;
-    public Paint E;
-    public ImageReceiver F;
-    public qm G;
-    public float H;
-    public boolean I;
-    public boolean J;
-    public tf1 K;
-    public Integer L;
-    public final byte a;
-    public final float[] b;
-    public final z4b c;
-    public final ayb d;
-    public boolean e;
-    public final float f;
-    public boolean h;
-    public int n;
-    public int r;
-    public int s;
-    public LinearGradient w;
-    Path x;
-    public Paint y;
+public class xt8 {
+    public final cyb a;
+    public LinearGradient d;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public boolean m;
+    public boolean n;
+    public float b = 0.5f;
+    public float c = 0.5f;
+    public final Matrix e = new Matrix();
+    public final Paint f = new Paint(1);
+    public final int[] l = new int[5];
+    public float o = 1.0f;
+    public float p = 1.5f;
+    public float q = 0.0f;
+    public final int k = -1;
 
-    public xt8(int i, ayb aybVar, Context context) {
-        super(context);
-        int i2;
-        this.b = new float[3];
-        this.f = 1.0f;
-        this.h = false;
-        this.n = -1;
-        this.w = null;
-        this.x = new Path();
-        this.y = new Paint(1);
-        this.H = 1.0f;
-        this.a = i;
-        this.d = aybVar;
-        if (i == 0) {
-            i2 = 2131232318;
-        } else {
-            i2 = 2131232255;
-        }
-        setImageResource(i2);
-        if (i == 0) {
-            z4b z4bVar = new z4b(5);
-            this.c = z4bVar;
-            z4bVar.g();
-            z4bVar.L = false;
-            z4bVar.s = (byte) 4;
-            z4bVar.t = (byte) 4;
-            z4bVar.r = (byte) 2;
-            z4bVar.o = 0.1f;
-            z4bVar.c();
-        } else if (i == 2) {
-            this.f = 0.8f;
-            this.y.setColor(eyb.v0(null, eyb.U6, false));
-        } else if (i == 3) {
-            setScaleType(ImageView.ScaleType.CENTER);
-            setImageResource(2131232063);
-        } else if (i == 4) {
-            setScaleType(ImageView.ScaleType.CENTER);
-            setImageResource(2131232211);
-        }
+    public xt8(int i, int i2, int i3, int i4, cyb cybVar) {
+        this.a = cybVar;
+        this.g = i;
+        this.h = i2;
+        this.i = i3;
+        this.j = i4;
     }
 
     public final void a() {
-        if (this.e && getMeasuredHeight() != 0 && getMeasuredWidth() != 0) {
-            int i = this.n;
-            float[] fArr = this.b;
-            Color.colorToHSV(i, fArr);
-            fArr[1] = fArr[1] * 1.0f;
-            if (fArr[2] > 0.7f) {
-                fArr[2] = 0.7f;
-            }
-            int HSVToColor = Color.HSVToColor(fArr);
-            int i2 = eyb.X5;
-            ayb aybVar = this.d;
-            int f = hp2.f(0.5f, HSVToColor, eyb.u0(i2, aybVar));
-            int f2 = hp2.f(0.4f, HSVToColor, eyb.u0(i2, aybVar));
-            if (this.w == null || this.r != f2 || this.s != f) {
-                if (this.J) {
-                    Paint paint = this.y;
-                    this.E = paint;
-                    paint.setAlpha(255);
-                    this.H = 0.0f;
-                }
-                this.y = new Paint(1);
-                this.r = f2;
-                this.s = f;
-                LinearGradient linearGradient = new LinearGradient(0.0f, getMeasuredHeight(), 0.0f, 0.0f, new int[]{f2, f}, (float[]) null, Shader.TileMode.CLAMP);
-                this.w = linearGradient;
-                this.y.setShader(linearGradient);
-                invalidate();
-            }
+        int b;
+        int b2;
+        int b3;
+        LinearGradient linearGradient;
+        int b4 = b(this.g);
+        int b5 = b(this.h);
+        int i = this.i;
+        if (i < 0) {
+            b = 0;
+        } else {
+            b = b(i);
         }
-    }
-
-    public ImageReceiver getImageReceiver() {
-        return this.F;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = true;
-        if (this.a != 0) {
-            a();
+        int i2 = this.j;
+        if (i2 < 0) {
+            b2 = 0;
+        } else {
+            b2 = b(i2);
         }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e = false;
-        Paint paint = this.y;
-        if (paint != null && this.a != 2) {
-            paint.setShader(null);
-            this.y = null;
+        int i3 = this.k;
+        if (i3 < 0) {
+            b3 = 0;
+        } else {
+            b3 = b(i3);
         }
-        this.w = null;
-        this.J = false;
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xt8.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (this.a == 0) {
-            this.x.rewind();
-            RectF rectF = bm.P;
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            Path.Direction direction = Path.Direction.CW;
-            this.x.addCircle(rectF.width() / 2.0f, rectF.centerY(), rectF.width() / 2.0f, direction);
-            rectF.set((getMeasuredWidth() / 2.0f) + bm.M(2.5f), bm.O(5.7f) + (getMeasuredHeight() / 2.0f), getMeasuredWidth() - bm.O(0.2f), getMeasuredHeight());
-            this.x.addRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), direction);
-            this.x.close();
-            z4b z4bVar = this.c;
-            z4bVar.a.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            z4bVar.a.inset(bm.M(6.0f), bm.M(6.0f));
+        LinearGradient linearGradient2 = this.d;
+        int[] iArr = this.l;
+        if (linearGradient2 != null && iArr[0] == b4 && iArr[1] == b5 && iArr[2] == b && iArr[3] == b2 && iArr[4] == b3) {
             return;
         }
+        iArr[0] = b4;
+        iArr[1] = b5;
+        iArr[2] = b;
+        iArr[3] = b2;
+        iArr[4] = b3;
+        if (b == 0) {
+            linearGradient = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1]}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+            this.d = linearGradient;
+        } else if (b2 == 0) {
+            LinearGradient linearGradient3 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2]}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.CLAMP);
+            this.d = linearGradient3;
+            linearGradient = linearGradient3;
+        } else if (b3 == 0) {
+            LinearGradient linearGradient4 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2], iArr[3]}, new float[]{0.0f, 0.5f, 0.78f, 1.0f}, Shader.TileMode.CLAMP);
+            this.d = linearGradient4;
+            linearGradient = linearGradient4;
+        } else {
+            LinearGradient linearGradient5 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2], iArr[3], iArr[4]}, new float[]{0.0f, 0.425f, 0.655f, 0.78f, 1.0f}, Shader.TileMode.CLAMP);
+            this.d = linearGradient5;
+            linearGradient = linearGradient5;
+        }
+        linearGradient.setLocalMatrix(this.e);
+        this.f.setShader(this.d);
+    }
+
+    public final int b(int i) {
+        int c = c(i);
+        if (this.n) {
+            return Color.argb(Color.alpha(c), Color.red(c) - 15, Color.green(c) - 15, Color.blue(c) - 15);
+        }
+        return c;
+    }
+
+    public int c(int i) {
+        return gyb.u0(i, this.a);
+    }
+
+    public final void d(int i, float f, int i2, int i3, float f2, int i4) {
         a();
+        boolean z = this.m;
+        Matrix matrix = this.e;
+        int i5 = i4 - i2;
+        if (z) {
+            matrix.reset();
+            matrix.postScale((i3 - i) / 100.0f, i5 / 100.0f, this.b * 100.0f, this.c * 100.0f);
+            matrix.postTranslate(f, f2);
+            this.d.setLocalMatrix(matrix);
+            return;
+        }
+        int i6 = i5 << 1;
+        a();
+        matrix.reset();
+        matrix.postScale((i3 - i) / 100.0f, i6 / 100.0f, 75.0f, 50.0f);
+        matrix.postTranslate(f, (-i6) + f2);
+        this.d.setLocalMatrix(matrix);
     }
 
-    public void setAnimatedEmojiDrawable(qm qmVar) {
-        this.G = qmVar;
-        if (qmVar != null) {
-            this.I = true;
-            invalidate();
-        }
-    }
-
-    public void setBlendWithColor(Integer num) {
-        this.L = num;
-    }
-
-    public void setColor(int i) {
-        this.h = true;
-        Integer num = this.L;
-        if (num != null) {
-            i = eyb.s(i, num.intValue());
-        }
-        if (this.n != i) {
-            this.n = i;
-            byte b = this.a;
-            if (b != 0 && b != 2) {
-                a();
-            } else {
-                Paint paint = this.y;
-                if (paint != null) {
-                    paint.setColor(i);
-                }
-            }
-            invalidate();
-        }
-    }
-
-    public void setImageReceiver(ImageReceiver imageReceiver) {
-        this.F = imageReceiver;
-        if (imageReceiver != null) {
-            this.I = true;
-            invalidate();
-        }
-    }
-
-    public void setLocked(boolean z) {
-        int i;
-        if (this.a != 0) {
-            if (z) {
-                i = 2131232255;
-            } else {
-                i = 2131232259;
-            }
-            setImageResource(i);
-        }
+    public final void e(RectF rectF) {
+        d((int) rectF.left, 0.0f, (int) rectF.top, (int) rectF.right, 0.0f, (int) rectF.bottom);
     }
 }

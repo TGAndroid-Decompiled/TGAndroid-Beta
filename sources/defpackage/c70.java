@@ -1,5 +1,5 @@
 package defpackage;
-public final class c70 implements gz7 {
+public final class c70 implements iz7 {
     public static final c70 a = new Object();
     public static final se4 b = se4.c("sdkVersion");
     public static final se4 c = se4.c("gmpAppId");
@@ -17,19 +17,19 @@ public final class c70 implements gz7 {
     @Override
     public final void a(Object obj, Object obj2) {
         s23 s23Var = (s23) obj;
-        hz7 hz7Var = (hz7) obj2;
-        hz7Var.a(b, ((l90) s23Var).b);
+        jz7 jz7Var = (jz7) obj2;
+        jz7Var.a(b, ((l90) s23Var).b);
         l90 l90Var = (l90) s23Var;
-        hz7Var.a(c, l90Var.c);
-        hz7Var.e(d, l90Var.d);
-        hz7Var.a(e, l90Var.e);
-        hz7Var.a(f, l90Var.f);
-        hz7Var.a(g, l90Var.g);
-        hz7Var.a(h, l90Var.h);
-        hz7Var.a(i, l90Var.i);
-        hz7Var.a(j, l90Var.j);
-        hz7Var.a(k, l90Var.k);
-        hz7Var.a(l, l90Var.l);
-        hz7Var.a(m, l90Var.m);
+        jz7Var.a(c, l90Var.c);
+        jz7Var.e(d, l90Var.d);
+        jz7Var.a(e, l90Var.e);
+        jz7Var.a(f, l90Var.f);
+        jz7Var.a(g, l90Var.g);
+        jz7Var.a(h, l90Var.h);
+        jz7Var.a(i, l90Var.i);
+        jz7Var.a(j, l90Var.j);
+        jz7Var.a(k, l90Var.k);
+        jz7Var.a(l, l90Var.l);
+        jz7Var.a(m, l90Var.m);
     }
 }

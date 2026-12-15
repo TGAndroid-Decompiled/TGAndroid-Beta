@@ -10,7 +10,7 @@ public final class tq extends ss4 {
     }
 
     @Override
-    public final zta b() {
+    public final bua b() {
         return this.s;
     }
 

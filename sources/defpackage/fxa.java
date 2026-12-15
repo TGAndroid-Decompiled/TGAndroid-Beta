@@ -1,97 +1,59 @@
 package defpackage;
 
-import java.util.Map;
-public final class fxa implements Map.Entry, Comparable {
-    public final Comparable a;
-    public Object b;
-    public final exa c;
+import java.util.ArrayList;
+public final class fxa implements lm7 {
+    public final ArrayList a;
 
-    public fxa(exa exaVar, Comparable comparable, Object obj) {
-        this.c = exaVar;
-        this.a = comparable;
-        this.b = obj;
-    }
-
-    @Override
-    public final int compareTo(Object obj) {
-        return this.a.compareTo(((fxa) obj).a);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        boolean equals;
-        boolean equals2;
-        if (obj != this) {
-            if (obj instanceof Map.Entry) {
-                Map.Entry entry = (Map.Entry) obj;
-                Object key = entry.getKey();
-                Comparable comparable = this.a;
-                if (comparable == null) {
-                    if (key == null) {
-                        equals = true;
-                    } else {
-                        equals = false;
-                    }
+    public fxa(ArrayList arrayList) {
+        this.a = arrayList;
+        boolean z = false;
+        if (!arrayList.isEmpty()) {
+            long j = ((exa) arrayList.get(0)).b;
+            int i = 1;
+            while (true) {
+                if (i >= arrayList.size()) {
+                    break;
+                } else if (((exa) arrayList.get(i)).a < j) {
+                    z = true;
+                    break;
                 } else {
-                    equals = comparable.equals(key);
-                }
-                if (equals) {
-                    Object obj2 = this.b;
-                    Object value = entry.getValue();
-                    if (obj2 == null) {
-                        if (value == null) {
-                            equals2 = true;
-                        } else {
-                            equals2 = false;
-                        }
-                    } else {
-                        equals2 = obj2.equals(value);
-                    }
-                    if (equals2) {
-                    }
+                    j = ((exa) arrayList.get(i)).b;
+                    i++;
                 }
             }
-            return false;
         }
-        return true;
+        o7f.f(!z);
     }
 
     @Override
-    public final Object getKey() {
-        return this.a;
+    public final is4 a() {
+        return null;
     }
 
     @Override
-    public final Object getValue() {
-        return this.b;
+    public final byte[] c() {
+        return null;
     }
 
-    @Override
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && fxa.class == obj.getClass()) {
+            return this.a.equals(((fxa) obj).a);
+        }
+        return false;
+    }
+
     public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        Comparable comparable = this.a;
-        if (comparable == null) {
-            hashCode = 0;
-        } else {
-            hashCode = comparable.hashCode();
-        }
-        Object obj = this.b;
-        if (obj != null) {
-            i = obj.hashCode();
-        }
-        return hashCode ^ i;
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        this.c.c();
-        Object obj2 = this.b;
-        this.b = obj;
-        return obj2;
+        return this.a.hashCode();
     }
 
     public final String toString() {
-        return this.a + "=" + this.b;
+        return "SlowMotion: segments=" + this.a;
+    }
+
+    @Override
+    public final void b(tz6 tz6Var) {
     }
 }

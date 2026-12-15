@@ -16,7 +16,7 @@ public final class k74 {
         if (!this.c) {
             synchronized (this) {
                 if (!this.c) {
-                    SharedPreferences sharedPreferences = gla.a;
+                    SharedPreferences sharedPreferences = ila.a;
                     String str = this.a;
                     Enum r2 = this.b;
                     String string = sharedPreferences.getString(str, r2.name());
@@ -37,6 +37,6 @@ public final class k74 {
     public final synchronized void b(Enum r3) {
         this.d = r3;
         this.c = true;
-        gla.a.edit().putString(this.a, r3.name()).apply();
+        ila.a.edit().putString(this.a, r3.name()).apply();
     }
 }

@@ -7,13 +7,13 @@ import android.view.View;
 import android.view.ViewPropertyAnimator;
 import android.view.ViewTreeObserver;
 public final class x implements ViewTreeObserver.OnPreDrawListener {
-    public final yl8 a;
+    public final am8 a;
     public final Integer b;
     public final PhotoViewer c;
 
-    public x(PhotoViewer photoViewer, yl8 yl8Var, Integer num) {
+    public x(PhotoViewer photoViewer, am8 am8Var, Integer num) {
         this.c = photoViewer;
-        this.a = yl8Var;
+        this.a = am8Var;
         this.b = num;
     }
 

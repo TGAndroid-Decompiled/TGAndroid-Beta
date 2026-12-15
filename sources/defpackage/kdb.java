@@ -1,6 +1,10 @@
 package defpackage;
-public final class kdb extends a41 {
-    public kdb(android.content.Context r15, org.telegram.tgnet.TLObject r16, int r17, int r18, org.telegram.tgnet.TLRPC.Document r19, defpackage.ayb r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kdb.<init>(android.content.Context, org.telegram.tgnet.TLObject, int, int, org.telegram.tgnet.TLRPC$Document, ayb):void");
-    }
+
+import android.graphics.Bitmap;
+public final class kdb {
+    public Bitmap a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
 }

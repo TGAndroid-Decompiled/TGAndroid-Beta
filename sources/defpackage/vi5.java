@@ -1,22 +1,36 @@
 package defpackage;
 
-import java.util.Comparator;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class vi5 implements Comparator {
-    public static String a(TLObject tLObject) {
-        if (tLObject instanceof TLRPC.User) {
-            TLRPC.User user = (TLRPC.User) tLObject;
-            return by2.m(0, user.first_name, user.last_name);
-        } else if (tLObject instanceof TLRPC.Chat) {
-            return ((TLRPC.Chat) tLObject).title;
-        } else {
-            return "";
-        }
+import android.content.Context;
+public final class vi5 extends tu4 {
+    public final ej5 r;
+
+    public vi5(ej5 ej5Var, Context context, int i) {
+        super(context, i);
+        this.r = ej5Var;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        return a((TLObject) obj).compareTo(a((TLObject) obj2));
+    public final void a(lj5 lj5Var) {
+        super.a(lj5Var);
+        this.r.w0();
+    }
+
+    @Override
+    public final void b() {
+        super.b();
+        this.r.w0();
+    }
+
+    @Override
+    public final void c(lj5 lj5Var) {
+        ej5 ej5Var = this.r;
+        if (lj5Var == ej5Var.Y) {
+            ej5Var.Y = null;
+        }
+        if (lj5Var == ej5Var.Z) {
+            ej5Var.Z = null;
+        }
+        super.c(lj5Var);
+        ej5Var.w0();
     }
 }

@@ -1,67 +1,61 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
-import android.widget.LinearLayout;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class ar8 implements View.OnClickListener {
-    public final mc7 a;
-    public final gw1 b;
-    public final eg9 c;
-    public final LinearLayout d;
-    public final t06 e;
-    public final t06 f;
-    public final er8 h;
+import org.telegram.ui.ActionBar.e;
+public final class ar8 implements Runnable {
+    public final byte a = 1;
+    public final gr8 b;
+    public final boolean c;
+    public final TLRPC.PollAnswer d;
+    public final e e;
+    public final ArrayList f;
 
-    public ar8(er8 er8Var, mc7 mc7Var, gw1 gw1Var, eg9 eg9Var, LinearLayout linearLayout, t06 t06Var, t06 t06Var2) {
-        this.h = er8Var;
-        this.a = mc7Var;
-        this.b = gw1Var;
-        this.c = eg9Var;
-        this.d = linearLayout;
-        this.e = t06Var;
-        this.f = t06Var2;
+    public ar8(gr8 gr8Var, boolean z, TLRPC.PollAnswer pollAnswer, e eVar, ArrayList arrayList) {
+        this.b = gr8Var;
+        this.c = z;
+        this.d = pollAnswer;
+        this.e = eVar;
+        this.f = arrayList;
     }
 
     @Override
-    public final void onClick(View view) {
-        mc7 mc7Var = this.a;
-        ArrayList arrayList = mc7Var.b;
-        ArrayList arrayList2 = mc7Var.c;
-        if (!arrayList2.isEmpty()) {
-            int size = arrayList2.size();
-            er8 er8Var = this.h;
-            gw1 gw1Var = this.b;
-            if (size == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
-                TLObject tLObject = (TLObject) arrayList2.get(0);
-                if (tLObject == null) {
-                    return;
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.f;
+        e eVar = this.e;
+        TLRPC.PollAnswer pollAnswer = this.d;
+        boolean z = this.c;
+        gr8 gr8Var = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    eVar.getSendMessagesHelper().v0(gr8Var.I, null, null);
+                } else {
+                    arrayList.remove(pollAnswer);
+                    eVar.getSendMessagesHelper().v0(gr8Var.I, arrayList, null);
                 }
-                Bundle bundle = new Bundle();
-                if (tLObject instanceof TLRPC.User) {
-                    bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
-                } else if (tLObject instanceof TLRPC.Chat) {
-                    bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
-                }
-                gw1Var.presentFragment(new ProfileActivity(bundle, null));
-                er8Var.b(false);
+                gr8Var.b(true);
                 return;
-            }
-            if (hoa.Y0 > 0 && gw1Var.m1.getKeyboardHeight() < bm.M(20.0f)) {
-                e41 t = new m41(x21.a(er8Var.getContext()), er8Var.b).t(bm.V2(ii6.M0(2131748206, null)), null);
-                gw1Var.C1 = t;
-                t.j = 4000;
-                t.j();
-                hoa.O(hoa.Y0 - 1);
-            }
-            eg9 eg9Var = this.c;
-            eg9Var.requestLayout();
-            this.d.requestLayout();
-            eg9Var.getAdapter().f();
-            this.e.N(this.f);
+            default:
+                if (!z) {
+                    ArrayList arrayList2 = new ArrayList(1);
+                    arrayList2.add(pollAnswer);
+                    eVar.getSendMessagesHelper().v0(gr8Var.I, arrayList2, null);
+                } else {
+                    arrayList.add(pollAnswer);
+                    eVar.getSendMessagesHelper().v0(gr8Var.I, arrayList, null);
+                }
+                gr8Var.b(true);
+                return;
         }
+    }
+
+    public ar8(gr8 gr8Var, boolean z, e eVar, ArrayList arrayList, TLRPC.PollAnswer pollAnswer) {
+        this.b = gr8Var;
+        this.c = z;
+        this.e = eVar;
+        this.f = arrayList;
+        this.d = pollAnswer;
     }
 }

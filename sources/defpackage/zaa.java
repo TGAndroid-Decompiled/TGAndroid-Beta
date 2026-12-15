@@ -1,35 +1,15 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
 import android.view.View;
-public final class zaa extends View {
-    public final Paint a;
-    public int b;
-    public LinearGradient c;
-    public final bba d;
+public final class zaa implements View.OnLayoutChangeListener {
+    public final dba a;
 
-    public zaa(bba bbaVar, Context context) {
-        super(context);
-        this.d = bbaVar;
-        this.a = new Paint(1);
-        this.b = eyb.u0(eyb.b5, bbaVar.H0);
-        this.c = new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(68.0f), new int[]{eyb.p1(0.0f, this.b), this.b}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
+    public zaa(dba dbaVar) {
+        this.a = dbaVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int u0 = eyb.u0(eyb.b5, this.d.H0);
-        if (u0 != this.b) {
-            this.b = u0;
-            this.c = new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(68.0f), new int[]{eyb.p1(0.0f, u0), u0}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
-        }
-        LinearGradient linearGradient = this.c;
-        Paint paint = this.a;
-        paint.setShader(linearGradient);
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        this.a.V0();
     }
 }

@@ -67,7 +67,7 @@ public class Camera2Session implements CameraSession {
         if (Thread.currentThread() == this.cameraThreadHandler.getLooper().getThread()) {
             return;
         }
-        trb.b("Wrong thread");
+        vrb.b("Wrong thread");
     }
 
     public static void create(CameraSession.CreateSessionCallback createSessionCallback, CameraSession.Events events, Context context, CameraManager cameraManager, SurfaceTextureHelper surfaceTextureHelper, String str, int i, int i2, int i3) {
@@ -216,7 +216,7 @@ public class Camera2Session implements CameraSession {
                     if (i != 3) {
                         if (i != 4) {
                             if (i != 5) {
-                                return qs9.j(i, "Unknown camera error: ");
+                                return ss9.j(i, "Unknown camera error: ");
                             }
                             return "Camera service has encountered a fatal error.";
                         }

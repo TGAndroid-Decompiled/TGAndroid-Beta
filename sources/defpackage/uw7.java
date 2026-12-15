@@ -1,13 +1,8 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.os.IBinder;
-public final class uw7 {
-    public final ComponentName a;
-    public final IBinder b;
-
-    public uw7(ComponentName componentName, IBinder iBinder) {
-        this.a = componentName;
-        this.b = iBinder;
+import android.app.Notification;
+public abstract class uw7 {
+    public static Notification.Action.Builder a(Notification.Action.Builder builder, boolean z) {
+        return builder.setAuthenticationRequired(z);
     }
 }

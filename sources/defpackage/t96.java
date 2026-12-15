@@ -1,12 +1,11 @@
 package defpackage;
 
 import android.app.Activity;
-import android.os.Bundle;
-public final class t96 extends s54 {
-    @Override
-    public void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        int i = sk9.b;
-        qk9.b(activity);
+public final class t96 {
+    public final Activity a;
+
+    public t96(Activity activity) {
+        n7f.i(activity, "Activity must not be null");
+        this.a = activity;
     }
 }

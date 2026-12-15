@@ -19,20 +19,20 @@ import java.util.HashSet;
 import java.util.regex.Pattern;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class h44 extends FrameLayout implements xxb, ov7 {
+public final class h44 extends FrameLayout implements zxb, qv7 {
     public Paint E;
     public byte F;
     public AnimatorSet G;
     public final p54 H;
     public int a;
     public int b;
-    public final hb9 c;
-    public final wva d;
+    public final jb9 c;
+    public final yva d;
     public final TextView e;
     public final FrameLayout f;
     public final TextView h;
     public final TextView n;
-    public final jt8 r;
+    public final lt8 r;
     public TLRPC.TL_inputStickerSetID s;
     public TLRPC.TL_inputStickerSetID w;
     public d44 x;
@@ -41,84 +41,84 @@ public final class h44 extends FrameLayout implements xxb, ov7 {
     public h44(p54 p54Var, Context context) {
         super(context);
         this.H = p54Var;
-        fzb fzbVar = gzb.a;
+        hzb hzbVar = izb.a;
         ?? imageView = new ImageView(context);
         this.c = imageView;
         imageView.f(2131624313, 24, 24, null);
-        int i = eyb.Ff;
-        ayb aybVar = p54Var.a2;
-        gzb.s(imageView, i, aybVar, PorterDuff.Mode.SRC_ATOP);
-        addView((View) imageView, j3f.i(20.0f, 20.0f, 8388611, 10.0f, 15.0f, 0.0f, 0.0f));
-        wva wvaVar = new wva(context);
-        this.d = wvaVar;
-        wvaVar.setTextSize(15);
-        gzb.W(wvaVar, i, aybVar);
-        wvaVar.setTypeface(bm.o());
-        wvaVar.setOnClickListener(new g44(this, (byte) 0));
+        int i = gyb.Ff;
+        cyb cybVar = p54Var.a2;
+        izb.s(imageView, i, cybVar, PorterDuff.Mode.SRC_ATOP);
+        addView((View) imageView, l3f.i(20.0f, 20.0f, 8388611, 10.0f, 15.0f, 0.0f, 0.0f));
+        yva yvaVar = new yva(context);
+        this.d = yvaVar;
+        yvaVar.setTextSize(15);
+        izb.W(yvaVar, i, cybVar);
+        yvaVar.setTypeface(bm.o());
+        yvaVar.setOnClickListener(new g44(this, (byte) 0));
         TextView textView = new TextView(context);
         this.e = textView;
         textView.setTextSize(1, 11.0f);
-        gzb.X(textView, i, aybVar);
+        izb.X(textView, i, cybVar);
         textView.setTypeface(bm.o());
         int M = bm.M(8.0f);
-        int i2 = eyb.yf;
-        ShapeDrawable Y = eyb.Y(M, eyb.p1(0.12f, p54Var.y(i2)));
-        czb K = gzb.K(0.12f, i2);
+        int i2 = gyb.yf;
+        ShapeDrawable Y = gyb.Y(M, gyb.p1(0.12f, p54Var.y(i2)));
+        ezb K = izb.K(0.12f, i2);
         textView.setBackground(Y);
-        gzb.j(textView, Y, K, null, aybVar);
+        izb.j(textView, Y, K, null, cybVar);
         textView.setPadding(bm.M(6.0f), bm.M(1.5f), bm.M(6.0f), bm.M(1.5f));
-        textView.setText(ii6.M0(2131749165, null));
-        wvaVar.setEllipsizeByGradient(true);
-        addView(wvaVar, j3f.i(-2.0f, -1.0f, 8388611, 15.0f, 15.0f, 0.0f, 0.0f));
-        addView(textView, j3f.i(-2.0f, -2.0f, 8388611, 15.0f, 10.0f, 0.0f, 0.0f));
+        textView.setText(ki6.M0(2131749165, null));
+        yvaVar.setEllipsizeByGradient(true);
+        addView(yvaVar, l3f.i(-2.0f, -1.0f, 8388611, 15.0f, 15.0f, 0.0f, 0.0f));
+        addView(textView, l3f.i(-2.0f, -2.0f, 8388611, 15.0f, 10.0f, 0.0f, 0.0f));
         FrameLayout frameLayout = new FrameLayout(context);
         this.f = frameLayout;
         frameLayout.setPadding(bm.M(11.0f), bm.M(11.0f), bm.M(11.0f), 0);
         frameLayout.setClipToPadding(false);
         frameLayout.setOnClickListener(new g44(this, (byte) 1));
-        addView(frameLayout, j3f.h(-2.0f, -1.0f, 8388725));
+        addView(frameLayout, l3f.h(-2.0f, -1.0f, 8388725));
         TextView textView2 = new TextView(context);
         this.h = textView2;
         textView2.setTextSize(1, 14.0f);
         textView2.setTypeface(bm.o());
-        textView2.setText(ii6.M0(2131754479, null));
-        gzb.X(textView2, eyb.Bi, aybVar);
-        int i3 = eyb.xi;
-        textView2.setBackground(wxb.d(p54Var.y(i3), p54Var.y(eyb.zi), 16.0f));
+        textView2.setText(ki6.M0(2131754479, null));
+        izb.X(textView2, gyb.Bi, cybVar);
+        int i3 = gyb.xi;
+        textView2.setBackground(yxb.d(p54Var.y(i3), p54Var.y(gyb.zi), 16.0f));
         textView2.setPadding(bm.M(14.0f), 0, bm.M(14.0f), 0);
         textView2.setGravity(17);
         textView2.setOnClickListener(new g44(this, (byte) 2));
-        frameLayout.addView(textView2, j3f.h(-2.0f, 26.0f, 8388661));
+        frameLayout.addView(textView2, l3f.h(-2.0f, 26.0f, 8388661));
         TextView textView3 = new TextView(context);
         this.n = textView3;
         textView3.setTextSize(1, 14.0f);
         textView3.setTypeface(bm.o());
-        textView3.setText(ii6.M0(2131744415, null));
-        gzb.X(textView3, eyb.Ai, aybVar);
-        textView3.setBackground(wxb.d(0, p54Var.y(i3) & 452984831, 16.0f));
+        textView3.setText(ki6.M0(2131744415, null));
+        izb.X(textView3, gyb.Ai, cybVar);
+        textView3.setBackground(yxb.d(0, p54Var.y(i3) & 452984831, 16.0f));
         textView3.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
         textView3.setGravity(17);
         textView3.setTranslationX(bm.M(4.0f));
         textView3.setOnClickListener(new g44(this, (byte) 3));
-        frameLayout.addView(textView3, j3f.h(-2.0f, 26.0f, 8388661));
-        jt8 jt8Var = new jt8(bm.M(16.0f), aybVar, context, false);
-        this.r = jt8Var;
-        jt8Var.setIcon(2131624313);
-        jt8Var.b(ii6.M0(2131743434, null), new g44(this, (byte) 4), false);
+        frameLayout.addView(textView3, l3f.h(-2.0f, 26.0f, 8388661));
+        lt8 lt8Var = new lt8(bm.M(16.0f), cybVar, context, false);
+        this.r = lt8Var;
+        lt8Var.setIcon(2131624313);
+        lt8Var.b(ki6.M0(2131743434, null), new g44(this, (byte) 4), false);
         try {
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) jt8Var.getIconView().getLayoutParams();
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) lt8Var.getIconView().getLayoutParams();
             marginLayoutParams.leftMargin = bm.M(1.0f);
             marginLayoutParams.topMargin = bm.M(1.0f);
             int M2 = bm.M(20.0f);
             marginLayoutParams.height = M2;
             marginLayoutParams.width = M2;
-            ViewGroup.MarginLayoutParams marginLayoutParams2 = (ViewGroup.MarginLayoutParams) jt8Var.getTextView().getLayoutParams();
+            ViewGroup.MarginLayoutParams marginLayoutParams2 = (ViewGroup.MarginLayoutParams) lt8Var.getTextView().getLayoutParams();
             marginLayoutParams2.leftMargin = bm.M(5.0f);
             marginLayoutParams2.topMargin = bm.M(-0.5f);
-            jt8Var.getChildAt(0).setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
+            lt8Var.getChildAt(0).setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
         } catch (Exception unused) {
         }
-        this.f.addView(this.r, j3f.h(-2.0f, 26.0f, 8388661));
+        this.f.addView(this.r, l3f.h(-2.0f, 26.0f, 8388661));
         setWillNotDraw(false);
     }
 
@@ -169,7 +169,7 @@ public final class h44 extends FrameLayout implements xxb, ov7 {
         } else {
             z2 = true;
         }
-        if (!this.x.e && !glc.h(p54Var.d1).p() && !p54Var.V0) {
+        if (!this.x.e && !ilc.h(p54Var.d1).p() && !p54Var.V0) {
             b = 1;
         } else if (this.x.g) {
             if (z2) {
@@ -204,8 +204,8 @@ public final class h44 extends FrameLayout implements xxb, ov7 {
         } else {
             z5 = false;
         }
-        jt8 jt8Var = this.r;
-        jt8Var.setEnabled(z5);
+        lt8 lt8Var = this.r;
+        lt8Var.setEnabled(z5);
         if (b == 2) {
             z6 = true;
         } else {
@@ -220,8 +220,8 @@ public final class h44 extends FrameLayout implements xxb, ov7 {
         }
         TextView textView2 = this.n;
         textView2.setEnabled(z7);
-        wva wvaVar = this.d;
-        hb9 hb9Var = this.c;
+        yva yvaVar = this.d;
+        jb9 jb9Var = this.c;
         if (z) {
             AnimatorSet animatorSet2 = new AnimatorSet();
             this.G = animatorSet2;
@@ -235,7 +235,7 @@ public final class h44 extends FrameLayout implements xxb, ov7 {
             float[] fArr = new float[1];
             fArr[c] = f13;
             Property property = FrameLayout.TRANSLATION_X;
-            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(hb9Var, property, fArr);
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(jb9Var, property, fArr);
             if (b == 1) {
                 f14 = 1.0f;
             } else {
@@ -244,7 +244,7 @@ public final class h44 extends FrameLayout implements xxb, ov7 {
             float[] fArr2 = new float[1];
             fArr2[c] = f14;
             Property property2 = FrameLayout.ALPHA;
-            ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(hb9Var, property2, fArr2);
+            ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(jb9Var, property2, fArr2);
             if (b == 1) {
                 f15 = bm.M(16.0f);
             } else {
@@ -252,7 +252,7 @@ public final class h44 extends FrameLayout implements xxb, ov7 {
             }
             float[] fArr3 = new float[1];
             fArr3[c] = f15;
-            ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(wvaVar, property, fArr3);
+            ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(yvaVar, property, fArr3);
             if (b == 1) {
                 f16 = 1.0f;
             } else {
@@ -260,7 +260,7 @@ public final class h44 extends FrameLayout implements xxb, ov7 {
             }
             float[] fArr4 = new float[1];
             fArr4[c] = f16;
-            ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(jt8Var, property2, fArr4);
+            ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(lt8Var, property2, fArr4);
             if (b == 1) {
                 f17 = 1.0f;
             } else {
@@ -269,7 +269,7 @@ public final class h44 extends FrameLayout implements xxb, ov7 {
             float[] fArr5 = new float[1];
             fArr5[c] = f17;
             Property property3 = FrameLayout.SCALE_X;
-            ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(jt8Var, property3, fArr5);
+            ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(lt8Var, property3, fArr5);
             if (b == 1) {
                 f18 = 1.0f;
             } else {
@@ -278,7 +278,7 @@ public final class h44 extends FrameLayout implements xxb, ov7 {
             float[] fArr6 = new float[1];
             fArr6[c] = f18;
             Property property4 = FrameLayout.SCALE_Y;
-            ObjectAnimator ofFloat6 = ObjectAnimator.ofFloat(jt8Var, property4, fArr6);
+            ObjectAnimator ofFloat6 = ObjectAnimator.ofFloat(lt8Var, property4, fArr6);
             if (b == 2) {
                 f19 = 1.0f;
             } else {
@@ -352,43 +352,43 @@ public final class h44 extends FrameLayout implements xxb, ov7 {
         } else {
             f = 0.0f;
         }
-        hb9Var.setAlpha(f);
+        jb9Var.setAlpha(f);
         if (b == 1) {
             f2 = 0.0f;
         } else {
             f2 = -bm.M(16.0f);
         }
-        hb9Var.setTranslationX(f2);
+        jb9Var.setTranslationX(f2);
         if (b == 1) {
             f3 = bm.M(16.0f);
         } else {
             f3 = 0.0f;
         }
-        wvaVar.setTranslationX(f3);
+        yvaVar.setTranslationX(f3);
         if (b == 1) {
             f4 = 1.0f;
         } else {
             f4 = 0.0f;
         }
-        jt8Var.setAlpha(f4);
+        lt8Var.setAlpha(f4);
         if (b == 1) {
             f5 = 1.0f;
         } else {
             f5 = 0.6f;
         }
-        jt8Var.setScaleX(f5);
+        lt8Var.setScaleX(f5);
         if (b == 1) {
             f6 = 1.0f;
         } else {
             f6 = 0.6f;
         }
-        jt8Var.setScaleY(f6);
+        lt8Var.setScaleY(f6);
         if (b == 1) {
             i = 0;
         } else {
             i = 8;
         }
-        jt8Var.setVisibility(i);
+        lt8Var.setVisibility(i);
         if (b == 2) {
             f7 = 1.0f;
         } else {
@@ -445,8 +445,8 @@ public final class h44 extends FrameLayout implements xxb, ov7 {
         TLRPC.TL_messages_stickerSet p02;
         p54 p54Var = this.H;
         int i3 = p54Var.d1;
-        if (i == sv7.D0) {
-            if (this.s != null && (p02 = qy6.d0(i3).p0(this.s.id)) != null && p02.set != null) {
+        if (i == uv7.D0) {
+            if (this.s != null && (p02 = sy6.d0(i3).p0(this.s.id)) != null && p02.set != null) {
                 e eVar = p54Var.Z1;
                 if (eVar == null) {
                     eVar = new zv0(this, (byte) 5);
@@ -454,7 +454,7 @@ public final class h44 extends FrameLayout implements xxb, ov7 {
                 m14.z0(eVar, p02, true, null, new wy3(this, (byte) 8));
                 this.s = null;
             }
-            if (this.w != null && (p0 = qy6.d0(i3).p0(this.w.id)) != null && p0.set != null) {
+            if (this.w != null && (p0 = sy6.d0(i3).p0(this.w.id)) != null && p0.set != null) {
                 e eVar2 = p54Var.Z1;
                 if (eVar2 == null) {
                     eVar2 = new zv0(this, (byte) 5);
@@ -463,7 +463,7 @@ public final class h44 extends FrameLayout implements xxb, ov7 {
                 a34 a34Var = new a34(this, p0, (byte) 1);
                 Pattern pattern = m14.L1;
                 if (eVar3.getFragmentView() != null) {
-                    qy6.d0(eVar3.getCurrentAccount()).j2(eVar3.getFragmentView().getContext(), p0, null, 0, eVar3, null, true, true, a34Var, false);
+                    sy6.d0(eVar3.getCurrentAccount()).j2(eVar3.getFragmentView().getContext(), p0, null, 0, eVar3, null, true, true, a34Var, false);
                 }
                 this.w = null;
             }
@@ -473,7 +473,7 @@ public final class h44 extends FrameLayout implements xxb, ov7 {
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        sv7.f(this.H.d1).n(this, sv7.D0);
+        uv7.f(this.H.d1).n(this, uv7.D0);
     }
 
     @Override
@@ -484,7 +484,7 @@ public final class h44 extends FrameLayout implements xxb, ov7 {
                 Paint paint = new Paint(1);
                 this.E = paint;
                 paint.setStrokeWidth(1.0f);
-                this.E.setColor(this.H.y(eyb.X6));
+                this.E.setColor(this.H.y(gyb.X6));
             }
             canvas2 = canvas;
             canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), 1.0f, this.E);
@@ -506,11 +506,11 @@ public final class h44 extends FrameLayout implements xxb, ov7 {
             i5 = 0;
         }
         int i6 = M + i5;
-        wva wvaVar = this.d;
-        wvaVar.setRightPadding(i6);
+        yva yvaVar = this.d;
+        yvaVar.setRightPadding(i6);
         if (textView.getVisibility() == 0) {
-            textView.setTranslationX(bm.M(4.0f) + wvaVar.getTextWidth());
-            float M2 = bm.M(4.0f) + (wvaVar.getMaxTextWidth() - i6);
+            textView.setTranslationX(bm.M(4.0f) + yvaVar.getTextWidth());
+            float M2 = bm.M(4.0f) + (yvaVar.getMaxTextWidth() - i6);
             if (textView.getTranslationX() > M2) {
                 textView.setTranslationX(M2);
             }
@@ -541,20 +541,20 @@ public final class h44 extends FrameLayout implements xxb, ov7 {
     public final void updateColors() {
         p54 p54Var = this.H;
         try {
-            int y = p54Var.y(eyb.xi);
-            int y2 = p54Var.y(eyb.zi);
+            int y = p54Var.y(gyb.xi);
+            int y2 = p54Var.y(gyb.zi);
             if (y != this.a || y2 != this.b) {
                 this.a = y;
                 this.b = y2;
                 TextView textView = this.h;
                 if (textView != null) {
-                    eyb.F1(textView.getBackground(), y, false);
-                    eyb.F1(textView.getBackground(), y2, true);
+                    gyb.F1(textView.getBackground(), y, false);
+                    gyb.F1(textView.getBackground(), y2, true);
                     textView.invalidate();
                 }
                 TextView textView2 = this.n;
                 if (textView2 != null) {
-                    eyb.F1(textView2.getBackground(), y & 452984831, true);
+                    gyb.F1(textView2.getBackground(), y & 452984831, true);
                     textView2.invalidate();
                 }
             }

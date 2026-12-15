@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class hv6 {
+public final class hv6 extends gv6 {
 }

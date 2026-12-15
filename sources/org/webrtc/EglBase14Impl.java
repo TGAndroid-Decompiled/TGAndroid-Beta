@@ -73,7 +73,7 @@ public class EglBase14Impl implements EglBase14 {
 
     private void createSurfaceInternal(Object obj) {
         if (!(obj instanceof Surface) && !(obj instanceof SurfaceTexture)) {
-            trb.b("Input must be either a Surface or SurfaceTexture");
+            vrb.b("Input must be either a Surface or SurfaceTexture");
             return;
         }
         checkIsNotReleased();

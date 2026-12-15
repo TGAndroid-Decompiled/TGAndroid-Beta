@@ -1,165 +1,70 @@
 package defpackage;
 
-import j$.util.List;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
-public abstract class mmd extends cfd implements List, RandomAccess, j$.util.List {
-    public static final wld n = new wld(wnd.w, 0);
+import android.content.Context;
+import android.os.Looper;
+import android.os.Parcel;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import java.util.HashSet;
+import java.util.Set;
+public final class mmd extends xed {
+    public static final el6 d = new el6("AppVisibilityProxy", null);
+    public static final boolean e = true;
+    public final Set b;
+    public byte c;
 
-    @Override
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
+    public mmd() {
+        super("com.google.android.gms.cast.framework.IAppVisibilityListener", (byte) 4);
+        this.b = DesugarCollections.synchronizedSet(new HashSet());
+        this.c = e ? (byte) 1 : (byte) 0;
     }
 
     @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        Object next;
-        Object next2;
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (list instanceof RandomAccess) {
-                        for (int i = 0; i < size; i++) {
-                            Object obj2 = get(i);
-                            Object obj3 = list.get(i);
-                            if (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) {
-                            }
-                        }
-                        return true;
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        if (i != 1) {
+            Set<mqd> set = this.b;
+            el6 el6Var = d;
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        return false;
                     }
-                    wld listIterator = listIterator(0);
-                    Iterator it = list.iterator();
-                    while (true) {
-                        if (listIterator.hasNext()) {
-                            if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
-                                break;
-                            }
-                        } else if (!it.hasNext()) {
-                            return true;
+                    parcel2.writeNoException();
+                    parcel2.writeInt(12451000);
+                    return true;
+                }
+                Log.i(el6Var.a, el6Var.d("onAppEnteredBackground", new Object[0]));
+                this.c = (byte) 2;
+                for (mqd mqdVar : set) {
+                    pqd pqdVar = mqdVar.a;
+                    pqd.f.b("Stopping RouteDiscovery.", new Object[0]);
+                    pqdVar.c.clear();
+                    if (Looper.myLooper() == Looper.getMainLooper()) {
+                        hza hzaVar = pqdVar.e;
+                        r27 r27Var = (r27) hzaVar.c;
+                        if (r27Var == null) {
+                            r27Var = r27.d((Context) hzaVar.b);
+                            hzaVar.c = r27Var;
                         }
+                        r27Var.h(pqdVar);
+                    } else {
+                        new di9(Looper.getMainLooper(), (byte) 3).post(new tpd(pqdVar, (byte) 0));
                     }
                 }
+                parcel2.writeNoException();
+                return true;
             }
-            return false;
+            Log.i(el6Var.a, el6Var.d("onAppEnteredForeground", new Object[0]));
+            this.c = (byte) 1;
+            for (mqd mqdVar2 : set) {
+                mqdVar2.a.m();
+            }
+            parcel2.writeNoException();
+            return true;
         }
+        kz7 kz7Var = new kz7(this);
+        parcel2.writeNoException();
+        ewd.d(parcel2, kz7Var);
         return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public int p(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void replaceAll(UnaryOperator unaryOperator) {
-        List.CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void sort(Comparator comparator) {
-        List.CC.$default$sort(this, comparator);
-    }
-
-    @Override
-    public mmd subList(int i, int i2) {
-        rlf.c(i, i2, size());
-        int i3 = i2 - i;
-        if (i3 == size()) {
-            return this;
-        }
-        if (i3 == 0) {
-            return wnd.w;
-        }
-        return new emd(this, i, i3);
-    }
-
-    @Override
-    public final wld listIterator(int i) {
-        rlf.b(i, size());
-        if (isEmpty()) {
-            return n;
-        }
-        return new wld(this, i);
     }
 }

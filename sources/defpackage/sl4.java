@@ -16,7 +16,7 @@ import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.telegram.tgnet.TLRPC;
-public final class sl4 extends eg9 implements xxb {
+public final class sl4 extends gg9 implements zxb {
     public static final ql4[] l3 = {new ql4(2131232714, 2131745041, new TLRPC.TL_inputMessagesFilterPhotoVideo(), 0), new ql4(2131232713, 2131745044, new TLRPC.TL_inputMessagesFilterUrl(), 2), new ql4(2131232712, 2131745048, new TLRPC.TL_inputMessagesFilterDocument(), 1), new ql4(2131232715, 2131745039, new TLRPC.TL_inputMessagesFilterMusic(), 3), new ql4(2131232717, 2131745036, new TLRPC.TL_inputMessagesFilterRoundVoice(), 5)};
     public static final Pattern m3 = Pattern.compile("20[0-9]{1,2}");
     public static final Pattern n3 = Pattern.compile("(\\w{3,}) ([0-9]{0,4})");
@@ -30,8 +30,8 @@ public final class sl4 extends eg9 implements xxb {
     public boolean j3;
     public final nl4 k3;
 
-    public sl4(Context context, ayb aybVar) {
-        super(context, aybVar);
+    public sl4(Context context, cyb cybVar) {
+        super(context, cybVar);
         this.g3 = new ArrayList();
         this.h3 = new ArrayList();
         this.j3 = true;
@@ -46,7 +46,7 @@ public final class sl4 extends eg9 implements xxb {
         setWillNotDraw(false);
         setHideIfEmpty(false);
         setSelectorRadius(bm.M(28.0f));
-        gzb.l(this, 20, eyb.c6, aybVar);
+        izb.l(this, 20, gyb.c6, cybVar);
     }
 
     public static void G1(int i, int i2, ArrayList arrayList) {
@@ -65,9 +65,9 @@ public final class sl4 extends eg9 implements xxb {
                         calendar.set(i5, i2, i + 2, 0, 0, 0);
                         long timeInMillis3 = calendar.getTimeInMillis() - 1;
                         if (i5 == i4) {
-                            arrayList.add(new ol4(timeInMillis2, timeInMillis3, ii6.D0().p0().format(timeInMillis2)));
+                            arrayList.add(new ol4(timeInMillis2, timeInMillis3, ki6.D0().p0().format(timeInMillis2)));
                         } else {
-                            arrayList.add(new ol4(timeInMillis2, timeInMillis3, ii6.D0().C0().format(timeInMillis2)));
+                            arrayList.add(new ol4(timeInMillis2, timeInMillis3, ki6.D0().C0().format(timeInMillis2)));
                         }
                     }
                 }
@@ -86,7 +86,7 @@ public final class sl4 extends eg9 implements xxb {
             long timeInMillis2 = calendar.getTimeInMillis();
             if (timeInMillis2 <= timeInMillis) {
                 calendar.add(2, 1);
-                arrayList.add(new ol4(timeInMillis2, calendar.getTimeInMillis() - 1, ii6.D0().u0().format(timeInMillis2)));
+                arrayList.add(new ol4(timeInMillis2, calendar.getTimeInMillis() - 1, ki6.D0().u0().format(timeInMillis2)));
             }
         }
     }
@@ -96,15 +96,15 @@ public final class sl4 extends eg9 implements xxb {
         if (str != null) {
             String trim = str.trim();
             if (trim.length() >= 3) {
-                if (!ii6.M0(2131745348, null).toLowerCase().startsWith(trim) && !"today".startsWith(trim)) {
-                    if (!ii6.M0(2131745347, null).toLowerCase().startsWith(trim) && !"yesterday".startsWith(trim)) {
+                if (!ki6.M0(2131745348, null).toLowerCase().startsWith(trim) && !"today".startsWith(trim)) {
+                    if (!ki6.M0(2131745347, null).toLowerCase().startsWith(trim) && !"yesterday".startsWith(trim)) {
                         Calendar calendar = Calendar.getInstance();
                         int i = -1;
                         if (trim.length() > 3) {
                             SimpleDateFormat simpleDateFormat = new SimpleDateFormat("EEEE", Locale.ENGLISH);
                             for (int i2 = 0; i2 < 7; i2++) {
                                 calendar.set(7, i2);
-                                if (ii6.D0().A0().format(calendar.getTime()).toLowerCase().startsWith(trim) || simpleDateFormat.format(calendar.getTime()).toLowerCase().startsWith(trim)) {
+                                if (ki6.D0().A0().format(calendar.getTime()).toLowerCase().startsWith(trim) || simpleDateFormat.format(calendar.getTime()).toLowerCase().startsWith(trim)) {
                                     i = i2;
                                     break;
                                 }
@@ -123,7 +123,7 @@ public final class sl4 extends eg9 implements xxb {
                             calendar2.set(i3, i4, i5, 0, 0, 0);
                             long timeInMillis2 = calendar2.getTimeInMillis();
                             calendar2.set(i3, i4, i5 + 1, 0, 0, 0);
-                            arrayList.add(new ol4(timeInMillis2, calendar2.getTimeInMillis() - 1, ii6.D0().A0().format(timeInMillis2)));
+                            arrayList.add(new ol4(timeInMillis2, calendar2.getTimeInMillis() - 1, ki6.D0().A0().format(timeInMillis2)));
                             return;
                         }
                         Matcher matcher = p3.matcher(trim);
@@ -169,7 +169,7 @@ public final class sl4 extends eg9 implements xxb {
                                     calendar3.set(i6, parseInt4, parseInt3, 0, 0, 0);
                                     long timeInMillis3 = calendar3.getTimeInMillis();
                                     calendar3.set(i6, parseInt4, parseInt3 + 1, 0, 0, 0);
-                                    arrayList.add(new ol4(timeInMillis3, calendar3.getTimeInMillis() - 1, ii6.D0().C0().format(timeInMillis3)));
+                                    arrayList.add(new ol4(timeInMillis3, calendar3.getTimeInMillis() - 1, ki6.D0().C0().format(timeInMillis3)));
                                     return;
                                 }
                                 return;
@@ -239,7 +239,7 @@ public final class sl4 extends eg9 implements xxb {
                                         long timeInMillis7 = calendar6.getTimeInMillis();
                                         if (timeInMillis7 <= timeInMillis6) {
                                             calendar6.add(2, 1);
-                                            arrayList.add(new ol4(timeInMillis7, calendar6.getTimeInMillis() - 1, ii6.D0().u0().format(timeInMillis7)));
+                                            arrayList.add(new ol4(timeInMillis7, calendar6.getTimeInMillis() - 1, ki6.D0().u0().format(timeInMillis7)));
                                         }
                                     }
                                     return;
@@ -255,7 +255,7 @@ public final class sl4 extends eg9 implements xxb {
                     int i13 = calendar7.get(5);
                     calendar7.set(i11, i12, i13, 0, 0, 0);
                     calendar7.set(i11, i12, i13 + 1, 0, 0, 0);
-                    arrayList.add(new ol4(calendar7.getTimeInMillis() - 86400000, calendar7.getTimeInMillis() - 86400001, ii6.M0(2131745347, null)));
+                    arrayList.add(new ol4(calendar7.getTimeInMillis() - 86400000, calendar7.getTimeInMillis() - 86400001, ki6.M0(2131745347, null)));
                     return;
                 }
                 Calendar calendar8 = Calendar.getInstance();
@@ -265,13 +265,13 @@ public final class sl4 extends eg9 implements xxb {
                 calendar8.set(i14, i15, i16, 0, 0, 0);
                 long timeInMillis8 = calendar8.getTimeInMillis();
                 calendar8.set(i14, i15, i16 + 1, 0, 0, 0);
-                arrayList.add(new ol4(timeInMillis8, calendar8.getTimeInMillis() - 1, ii6.M0(2131745348, null)));
+                arrayList.add(new ol4(timeInMillis8, calendar8.getTimeInMillis() - 1, ki6.M0(2131745348, null)));
             }
         }
     }
 
     public static int J1(String str) {
-        String[] strArr = {ii6.M0(2131748807, null).toLowerCase(), ii6.M0(2131750788, null).toLowerCase(), ii6.M0(2131748401, null).toLowerCase(), ii6.M0(2131754158, null).toLowerCase(), ii6.M0(2131748380, null).toLowerCase(), ii6.M0(2131748785, null).toLowerCase(), ii6.M0(2131748787, null).toLowerCase(), ii6.M0(2131753881, null).toLowerCase(), ii6.M0(2131745199, null).toLowerCase(), ii6.M0(2131747472, null).toLowerCase(), ii6.M0(2131747477, null).toLowerCase(), ii6.M0(2131751564, null).toLowerCase()};
+        String[] strArr = {ki6.M0(2131748807, null).toLowerCase(), ki6.M0(2131750788, null).toLowerCase(), ki6.M0(2131748401, null).toLowerCase(), ki6.M0(2131754158, null).toLowerCase(), ki6.M0(2131748380, null).toLowerCase(), ki6.M0(2131748785, null).toLowerCase(), ki6.M0(2131748787, null).toLowerCase(), ki6.M0(2131753881, null).toLowerCase(), ki6.M0(2131745199, null).toLowerCase(), ki6.M0(2131747472, null).toLowerCase(), ki6.M0(2131747477, null).toLowerCase(), ki6.M0(2131751564, null).toLowerCase()};
         String[] strArr2 = new String[12];
         Calendar calendar = Calendar.getInstance();
         for (int i = 1; i <= 12; i++) {
@@ -299,8 +299,8 @@ public final class sl4 extends eg9 implements xxb {
                 Object obj = arrayList.get(i);
                 if (obj instanceof TLRPC.User) {
                     TLRPC.User user = (TLRPC.User) obj;
-                    if (glc.h(glc.t0).f().id == user.id) {
-                        m = ii6.M0(2131745541, null);
+                    if (ilc.h(ilc.t0).f().id == user.id) {
+                        m = ki6.M0(2131745541, null);
                     } else {
                         m = by2.m(10, user.first_name, user.last_name);
                     }
@@ -332,17 +332,17 @@ public final class sl4 extends eg9 implements xxb {
         }
         if (getAdapter() != null) {
             w41 w41Var = new w41((byte) 4, (Object) getAdapter(), false);
-            r68.a(this.k3, true).b(w41Var);
+            t68.a(this.k3, true).b(w41Var);
             if (!arrayList4.isEmpty() && w41Var.b) {
                 this.i3.g1(0, 0);
             }
         }
     }
 
-    public ArrayList<izb> getThemeDescriptions() {
-        ArrayList<izb> arrayList = new ArrayList<>();
-        arrayList.add(new izb(this, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.Y6));
-        arrayList.add(new izb(this, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.Z6));
+    public ArrayList<kzb> getThemeDescriptions() {
+        ArrayList<kzb> arrayList = new ArrayList<>();
+        arrayList.add(new kzb(this, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (jzb) null, gyb.Y6));
+        arrayList.add(new kzb(this, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (jzb) null, gyb.Z6));
         return arrayList;
     }
 
@@ -350,7 +350,7 @@ public final class sl4 extends eg9 implements xxb {
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (this.j3) {
-            canvas.drawRect(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), eyb.h0);
+            canvas.drawRect(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), gyb.h0);
         }
     }
 

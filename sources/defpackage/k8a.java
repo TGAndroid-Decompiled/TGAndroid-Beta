@@ -1,27 +1,31 @@
 package defpackage;
-public final class k8a {
-    public final long a;
-    public final long b;
 
-    public k8a(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+import java.util.ArrayList;
+public final class k8a extends j8a {
+    public final ArrayList j;
+
+    public k8a(sb9 sb9Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, ArrayList arrayList2, long j6, long j7) {
+        super(sb9Var, j, j2, j3, j4, arrayList, j5, j6, j7);
+        this.j = arrayList2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && k8a.class == obj.getClass()) {
-            k8a k8aVar = (k8a) obj;
-            if (this.a == k8aVar.a && this.b == k8aVar.b) {
-                return true;
-            }
-        }
-        return false;
+    @Override
+    public final o8a a() {
+        return new k8a(this.a, this.b, 0L, this.d, this.e, this.f, this.i, this.j, this.g, this.h);
     }
 
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
+    @Override
+    public final long e(long j) {
+        return this.j.size();
+    }
+
+    @Override
+    public final sb9 i(wk9 wk9Var, long j) {
+        return (sb9) this.j.get((int) (j - this.d));
+    }
+
+    @Override
+    public final boolean j() {
+        return true;
     }
 }

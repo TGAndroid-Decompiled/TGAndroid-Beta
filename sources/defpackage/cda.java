@@ -1,47 +1,82 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class cda extends h38 {
-    public final qmb c;
-    public final Context d;
-    public final fda e;
+import android.view.MotionEvent;
+public final class cda extends rsc {
+    public boolean x0;
+    public final hda y0;
+    public final hda z0;
 
-    public cda(fda fdaVar, qmb qmbVar, Context context) {
-        this.e = fdaVar;
-        this.c = qmbVar;
-        this.d = context;
+    public cda(hda hdaVar, Context context) {
+        super(context);
+        this.z0 = hdaVar;
+        this.y0 = hdaVar;
+    }
+
+    public final boolean A(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.x0 = true;
+        }
+        if (this.x0 && this.y0.y <= 0) {
+            try {
+                return super.onInterceptTouchEvent(motionEvent);
+            } catch (Exception unused) {
+            }
+        }
+        return false;
+    }
+
+    public final boolean B(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.x0 = true;
+        }
+        if (this.x0 && this.y0.y <= 0) {
+            return super.onTouchEvent(motionEvent);
+        }
+        return false;
     }
 
     @Override
-    public final void a(psc pscVar, Object obj) {
-        pscVar.removeView((View) obj);
-        this.e.H.remove(obj);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float y = motionEvent.getY();
+        currentTopOffset = this.z0.getCurrentTopOffset();
+        if (y < currentTopOffset && motionEvent.getAction() == 0) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final int b() {
-        return this.e.G.size();
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float currentTopOffset2;
+        float y = motionEvent.getY();
+        hda hdaVar = this.z0;
+        currentTopOffset = hdaVar.getCurrentTopOffset();
+        if (y >= currentTopOffset) {
+            currentTopOffset2 = hdaVar.getCurrentTopOffset();
+            if (Math.abs(currentTopOffset2 - hdaVar.d) > bm.M(1.0f)) {
+                return false;
+            }
+            return A(motionEvent);
+        }
+        return false;
     }
 
     @Override
-    public final Object e(psc pscVar, int i) {
-        fda fdaVar = this.e;
-        bda bdaVar = new bda(this, this.c, this.d, fdaVar.I, new ip9(this, (byte) 6));
-        bdaVar.setTag(Integer.valueOf(i));
-        bdaVar.setShadowDrawable(fdaVar.s);
-        bdaVar.setPadding(0, bm.M(16.0f), 0, 0);
-        bdaVar.f(fdaVar.E, (eda) fdaVar.G.get(i));
-        bdaVar.setListBottomPadding(fdaVar.d);
-        pscVar.addView(bdaVar);
-        fdaVar.H.add(bdaVar);
-        return bdaVar;
-    }
-
-    @Override
-    public final boolean f(View view, Object obj) {
-        if (view == obj) {
-            return true;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float currentTopOffset2;
+        float y = motionEvent.getY();
+        hda hdaVar = this.z0;
+        currentTopOffset = hdaVar.getCurrentTopOffset();
+        if (y >= currentTopOffset) {
+            currentTopOffset2 = hdaVar.getCurrentTopOffset();
+            if (Math.abs(currentTopOffset2 - hdaVar.d) > bm.M(1.0f)) {
+                return false;
+            }
+            return B(motionEvent);
         }
         return false;
     }

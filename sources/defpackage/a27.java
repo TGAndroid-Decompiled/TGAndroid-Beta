@@ -1,42 +1,63 @@
 package defpackage;
 
-import android.widget.SeekBar;
-public final class a27 implements SeekBar.OnSeekBarChangeListener {
-    public final b27 a;
+import android.view.View;
+import android.widget.CheckBox;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+public final class a27 extends v17 {
+    public final ImageView A;
+    public final ProgressBar B;
+    public final TextView C;
+    public final RelativeLayout D;
+    public final CheckBox E;
+    public final float F;
+    public final int G;
+    public final h6 H;
+    public final b27 I;
+    public final View z;
 
-    public a27(b27 b27Var) {
-        this.a = b27Var;
+    public a27(defpackage.b27 r4, android.view.View r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a27.<init>(b27, android.view.View):void");
     }
 
-    @Override
-    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
-        boolean z2;
-        if (z) {
-            n27 n27Var = (n27) seekBar.getTag();
-            t17 t17Var = (t17) this.a.M.get(n27Var.c);
-            if (t17Var != null) {
-                if (i == 0) {
-                    z2 = true;
+    public final boolean v(p27 p27Var) {
+        int i;
+        if (!p27Var.g()) {
+            pd3 b = this.I.x.r.b(p27Var);
+            if (b != null) {
+                f27 f27Var = (f27) b.b;
+                if (f27Var != null) {
+                    i = f27Var.b;
                 } else {
-                    z2 = false;
+                    i = 1;
                 }
-                t17Var.u(z2);
+                if (i != 3) {
+                    return false;
+                }
+            } else {
+                return false;
             }
-            n27Var.j(i);
         }
+        return true;
     }
 
-    @Override
-    public final void onStartTrackingTouch(SeekBar seekBar) {
-        b27 b27Var = this.a;
-        if (b27Var.N != null) {
-            b27Var.I.removeMessages(2);
+    public final void w(boolean z, boolean z2) {
+        CheckBox checkBox = this.E;
+        int i = 0;
+        checkBox.setEnabled(false);
+        this.z.setEnabled(false);
+        checkBox.setChecked(z);
+        if (z) {
+            this.A.setVisibility(4);
+            this.B.setVisibility(0);
         }
-        b27Var.N = (n27) seekBar.getTag();
-    }
-
-    @Override
-    public final void onStopTrackingTouch(SeekBar seekBar) {
-        this.a.I.sendEmptyMessageDelayed(2, 500L);
+        if (z2) {
+            if (z) {
+                i = this.G;
+            }
+            this.I.D(i, this.D);
+        }
     }
 }

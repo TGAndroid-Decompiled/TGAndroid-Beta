@@ -1,18 +1,20 @@
 package defpackage;
+public final class jrc {
+    public final int a;
+    public final Class b;
+    public final byte c;
+    public final byte d;
+    public final byte e;
 
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class jrc {
-    public static WindowInsets a(View view, WindowInsets windowInsets) {
-        int i = vrc.a;
-        return view.dispatchApplyWindowInsets(windowInsets);
+    public jrc(int i, Class cls, int i2, int i3, byte b) {
+        this.e = b;
+        this.a = i;
+        this.b = cls;
+        this.d = i2;
+        this.c = i3;
     }
 
-    public static WindowInsets b(View view, WindowInsets windowInsets) {
-        return view.onApplyWindowInsets(windowInsets);
-    }
-
-    public static void c(View view) {
-        view.requestApplyInsets();
+    public final void a(android.view.View r7, java.lang.Object r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jrc.a(android.view.View, java.lang.Object):void");
     }
 }

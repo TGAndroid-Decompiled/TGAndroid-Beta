@@ -6,7 +6,7 @@ import android.os.Build;
 import android.util.Pair;
 import android.view.View;
 import java.util.ArrayList;
-public final class i24 implements i45, uf9, t3a, qb4 {
+public final class i24 implements k45, wf9, v3a, qb4 {
     public final byte a;
     public final p54 b;
 
@@ -35,7 +35,7 @@ public final class i24 implements i45, uf9, t3a, qb4 {
                     p54Var.i0.H0();
                     p54Var.q0.k(i, 0);
                     if (i != p54Var.s0 && i != p54Var.t0) {
-                        ArrayList arrayList = mj7.s1(i7).A3;
+                        ArrayList arrayList = oj7.s1(i7).A3;
                         p54Var.k0.H((String) arrayList.get(i - p54Var.u0));
                         int i8 = i - p54Var.u0;
                         if (i8 > 0) {
@@ -58,7 +58,7 @@ public final class i24 implements i45, uf9, t3a, qb4 {
                             v44Var.g1(i2, 0);
                         }
                         if (i == p54Var.t0) {
-                            ArrayList arrayList2 = mj7.s1(i7).A3;
+                            ArrayList arrayList2 = oj7.s1(i7).A3;
                             if (!arrayList2.isEmpty()) {
                                 x44Var.a((String) arrayList2.get(0), true);
                             }
@@ -76,7 +76,7 @@ public final class i24 implements i45, uf9, t3a, qb4 {
                 x24 x24Var = p54Var.E0;
                 if (!p54Var.T0) {
                     if (i == p54Var.I1) {
-                        p54Var.u1.g(new mgc(p54Var.getContext(), new k34(p54Var), p54Var.y1, p54Var.z1, p54Var.A1, null, p54Var.a2));
+                        p54Var.u1.g(new ogc(p54Var.getContext(), new k34(p54Var), p54Var.y1, p54Var.z1, p54Var.A1, null, p54Var.a2));
                         return;
                     }
                     if (b34Var != null && (c54Var = b34Var.r) != null && c54Var.getSelectedCategory() != null) {
@@ -168,13 +168,13 @@ public final class i24 implements i45, uf9, t3a, qb4 {
         d04 d04Var = p54Var.C1;
         if (view instanceof y44) {
             y44 y44Var = (y44) view;
-            fh9 fh9Var = null;
+            hh9 hh9Var = null;
             if (y44Var.c) {
                 View H = c44Var.H(view);
                 if (H != null) {
-                    fh9Var = c44Var.V(H);
+                    hh9Var = c44Var.V(H);
                 }
-                if (fh9Var != null && fh9Var.b() <= p54Var.getRecentEmoji().size()) {
+                if (hh9Var != null && hh9Var.b() <= p54Var.getRecentEmoji().size()) {
                     p54Var.u1.n();
                 }
                 c44Var.H1(view);
@@ -349,7 +349,7 @@ public final class i24 implements i45, uf9, t3a, qb4 {
         p54 p54Var = this.b;
         tt3 tt3Var = p54Var.k2;
         if (Build.VERSION.SDK_INT >= 31 && tt3Var != null) {
-            if (l4e.a(i, 4)) {
+            if (n4e.a(i, 4)) {
                 tt3Var.h(p54Var.n2.e());
             }
             tt3Var.e(p54Var.l2, p54Var.getWidth(), p54Var.getHeight());

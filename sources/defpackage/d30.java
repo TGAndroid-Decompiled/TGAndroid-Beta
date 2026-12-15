@@ -80,10 +80,10 @@ public final class d30 extends FrameLayout {
             RectF rectF = this.a;
             if (!z && f2 != 1.0f) {
                 f3 = 20.0f;
-                eyb.q0.setColor(eyb.u0(eyb.b5, p30Var.H0));
+                gyb.q0.setColor(gyb.u0(gyb.b5, p30Var.H0));
                 f4 = 4.0f;
                 rectF.set(p30Var.s0, p30Var.r0 + i4, getMeasuredWidth() - p30Var.s0, bm.M(24.0f) + p30Var.r0 + i4);
-                canvas.drawRoundRect(rectF, bm.M(12.0f) * f2, bm.M(12.0f) * f2, eyb.q0);
+                canvas.drawRoundRect(rectF, bm.M(12.0f) * f2, bm.M(12.0f) * f2, gyb.q0);
             } else {
                 f3 = 20.0f;
                 f4 = 4.0f;
@@ -91,11 +91,11 @@ public final class d30 extends FrameLayout {
             if (!z && f2 != 0.0f) {
                 int M5 = bm.M(36.0f);
                 rectF.set((getMeasuredWidth() - M5) / 2, i5, (getMeasuredWidth() + M5) / 2, bm.M(f4) + i5);
-                int u0 = eyb.u0(eyb.rj, p30Var.H0);
+                int u0 = gyb.u0(gyb.rj, p30Var.H0);
                 int alpha = Color.alpha(u0);
-                eyb.q0.setColor(u0);
-                eyb.q0.setAlpha((int) (alpha * 1.0f * f2));
-                canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), eyb.q0);
+                gyb.q0.setColor(u0);
+                gyb.q0.setAlpha((int) (alpha * 1.0f * f2));
+                canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), gyb.q0);
             }
             if (z) {
                 e30Var.setVisibility(0);

@@ -1,34 +1,29 @@
 package defpackage;
+public final class ijc implements b03, c03 {
+    public static final ijc a = new Object();
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.UUID;
-public final class ijc {
-    public hjc a;
-    public final HashMap b = new HashMap();
-    public final ArrayList c = new ArrayList();
-
-    public final boolean a() {
-        return !this.c.isEmpty();
+    @Override
+    public final Object fold(Object obj, jw4 jw4Var) {
+        return jw4Var.invoke(obj, this);
     }
 
-    public final void b(UUID uuid, Runnable runnable) {
-        this.b.put(uuid, runnable);
-        this.c.add(uuid);
-        bm.f3(new fub(this, (byte) 25));
+    @Override
+    public final b03 get(c03 c03Var) {
+        return bpe.a(this, c03Var);
     }
 
-    public final void c() {
-        ArrayList arrayList = this.c;
-        if (arrayList.size() == 0) {
-            return;
-        }
-        int size = arrayList.size() - 1;
-        UUID uuid = (UUID) arrayList.get(size);
-        HashMap hashMap = this.b;
-        hashMap.remove(uuid);
-        arrayList.remove(size);
-        ((Runnable) hashMap.get(uuid)).run();
-        bm.f3(new fub(this, (byte) 25));
+    @Override
+    public final d03 minusKey(c03 c03Var) {
+        return bpe.b(this, c03Var);
+    }
+
+    @Override
+    public final d03 plus(d03 d03Var) {
+        return bpe.c(this, d03Var);
+    }
+
+    @Override
+    public final c03 getKey() {
+        return this;
     }
 }

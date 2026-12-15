@@ -2,9 +2,9 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class k44 extends yjc {
-    public k44(Context context, int i, smc smcVar, xmc xmcVar, ayb aybVar) {
-        super(context, i, -1, false, smcVar, xmcVar, null, aybVar, -1, 0);
+public final class k44 extends akc {
+    public k44(Context context, int i, vmc vmcVar, anc ancVar, cyb cybVar) {
+        super(context, i, -1, false, vmcVar, ancVar, null, cybVar, -1, 0);
         this.z2 = true;
         setOverScrollMode(2);
     }
@@ -24,7 +24,7 @@ public final class k44 extends yjc {
                 i = 0;
             }
             if (i != 0) {
-                bm.K(this, new ql7(this, view, i, (byte) 28));
+                bm.K(this, new sl7(this, view, i, (byte) 28));
             }
         }
     }

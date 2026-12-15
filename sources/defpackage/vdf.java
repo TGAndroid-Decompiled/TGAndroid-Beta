@@ -1,26 +1,9 @@
 package defpackage;
-
-import java.io.UnsupportedEncodingException;
 public abstract class vdf {
-    public static byte[] a(String str) {
-        if (str != null) {
-            try {
-                return str.getBytes("UTF-8");
-            } catch (UnsupportedEncodingException e) {
-                throw new Error(e);
-            }
+    public static boolean a(byte b) {
+        if (b > -65) {
+            return true;
         }
-        return null;
-    }
-
-    public static int b(String str) {
-        if (str != null) {
-            try {
-                return str.getBytes("UTF-8").length;
-            } catch (UnsupportedEncodingException unused) {
-                throw new RuntimeException();
-            }
-        }
-        return 0;
+        return false;
     }
 }

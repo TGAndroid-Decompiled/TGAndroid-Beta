@@ -1,26 +1,51 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-public abstract class dt5 {
-    public static final int[] a;
+import java.util.ArrayList;
+public final class dt5 implements Runnable {
+    public final byte a = 0;
+    public final String b;
+    public final int c;
+    public final boolean d;
 
-    static {
-        Bitmap.CompressFormat compressFormat;
-        int[] iArr = new int[Bitmap.CompressFormat.values().length];
-        a = iArr;
-        try {
-            iArr[Bitmap.CompressFormat.WEBP.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+    public dt5(int i, String str, boolean z) {
+        this.c = i;
+        this.b = str;
+        this.d = z;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        int i = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                uv7.f(i).k(142, str, Boolean.valueOf(z));
+                return;
+            default:
+                obd obdVar = (obd) rbd.a.get(str);
+                if (obdVar != null && obdVar.v != null) {
+                    if (rbd.g.contains(obdVar)) {
+                        obdVar.M = i;
+                        obdVar.v.m(i);
+                        return;
+                    }
+                    obdVar.M = i;
+                    obdVar.N = z;
+                    ArrayList arrayList = rbd.f;
+                    arrayList.remove(obdVar);
+                    arrayList.add(obdVar);
+                    rbd.o();
+                    return;
+                }
+                return;
         }
-        try {
-            int[] iArr2 = a;
-            compressFormat = Bitmap.CompressFormat.WEBP_LOSSY;
-            iArr2[compressFormat.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[Bitmap.CompressFormat.WEBP_LOSSLESS.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
+    }
+
+    public dt5(String str, int i, boolean z) {
+        this.b = str;
+        this.c = i;
+        this.d = z;
     }
 }

@@ -1,19 +1,50 @@
 package defpackage;
-public final class fib {
-    public int a;
-    public int b;
 
-    public final int a() {
-        if (this.a == 6) {
-            int i = this.b;
-            if (i == 7) {
-                return 1;
-            }
-            if (i == 6) {
-                return 2;
-            }
-            return 0;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
+public final class fib implements gib, o6d {
+    public final byte a;
+    public final File b;
+
+    public fib(File file, byte b) {
+        this.a = b;
+        this.b = file;
+    }
+
+    @Override
+    public final InputStream a() {
+        byte b = this.a;
+        File file = this.b;
+        switch (b) {
+            case 2:
+                return new FileInputStream(file);
+            case 3:
+                if (!file.exists()) {
+                    return null;
+                }
+                return new FileInputStream(file);
+            case 4:
+                if (!file.exists()) {
+                    return null;
+                }
+                return new FileInputStream(file);
+            default:
+                return new FileInputStream(file);
         }
-        return 0;
+    }
+
+    @Override
+    public final Bitmap g(BitmapFactory.Options options) {
+        byte b = this.a;
+        File file = this.b;
+        switch (b) {
+            case 0:
+                return BitmapFactory.decodeFile(file.getPath(), options);
+            default:
+                return BitmapFactory.decodeFile(file.getPath(), options);
+        }
     }
 }

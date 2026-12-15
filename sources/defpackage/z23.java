@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.Looper;
-public final class z23 extends tw4 implements rv4 {
+public final class z23 extends vw4 implements tv4 {
     public final byte a;
 
     public z23(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
@@ -13,13 +13,13 @@ public final class z23 extends tw4 implements rv4 {
     public final Object invoke() {
         byte b = this.a;
         boolean z = false;
-        ojc ojcVar = ojc.a;
+        qjc qjcVar = qjc.a;
         switch (b) {
             case 0:
                 ((a33) this.receiver).getClass();
                 String name = Thread.currentThread().getName();
                 name.getClass();
-                if (inb.f(0, 2, name, "Firebase Background Thread #") >= 0) {
+                if (knb.f(0, 2, name, "Firebase Background Thread #") >= 0) {
                     z = true;
                 }
                 return Boolean.valueOf(z);
@@ -27,7 +27,7 @@ public final class z23 extends tw4 implements rv4 {
                 ((a33) this.receiver).getClass();
                 String name2 = Thread.currentThread().getName();
                 name2.getClass();
-                if (inb.f(0, 2, name2, "Firebase Blocking Thread #") >= 0) {
+                if (knb.f(0, 2, name2, "Firebase Blocking Thread #") >= 0) {
                     z = true;
                 }
                 return Boolean.valueOf(z);
@@ -35,11 +35,11 @@ public final class z23 extends tw4 implements rv4 {
                 ((a33) this.receiver).getClass();
                 return Boolean.valueOf(!Looper.getMainLooper().isCurrentThread());
             case 3:
-                ((e08) this.receiver).c();
-                return ojcVar;
+                ((g08) this.receiver).c();
+                return qjcVar;
             default:
-                ((e08) this.receiver).c();
-                return ojcVar;
+                ((g08) this.receiver).c();
+                return qjcVar;
         }
     }
 }

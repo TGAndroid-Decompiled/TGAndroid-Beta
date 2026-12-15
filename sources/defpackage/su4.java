@@ -11,7 +11,7 @@ public final class su4 extends ViewGroup {
     public AnimatorSet a;
     public boolean b;
     public final ArrayList c;
-    public jj5 d;
+    public lj5 d;
     public final ArrayList e;
     public int f;
     public int h;
@@ -60,7 +60,7 @@ public final class su4 extends ViewGroup {
                 break;
             }
             View childAt = getChildAt(i4);
-            if (!(childAt instanceof jj5)) {
+            if (!(childAt instanceof lj5)) {
                 b2 = b3;
             } else {
                 childAt.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), 1073741824));
@@ -69,14 +69,14 @@ public final class su4 extends ViewGroup {
                 if (!contains) {
                     b2 = b3;
                     if (childAt.getMeasuredWidth() + i5 > M) {
-                        M2 = qs9.v(8.0f, childAt.getMeasuredHeight(), M2);
+                        M2 = ss9.v(8.0f, childAt.getMeasuredHeight(), M2);
                         i5 = b2;
                     }
                 } else {
                     b2 = b3;
                 }
                 if (childAt.getMeasuredWidth() + i6 > M) {
-                    M3 = qs9.v(8.0f, childAt.getMeasuredHeight(), M3);
+                    M3 = ss9.v(8.0f, childAt.getMeasuredHeight(), M3);
                     i6 = b2;
                 }
                 int M4 = bm.M(13.0f) + i5;
@@ -105,9 +105,9 @@ public final class su4 extends ViewGroup {
                     }
                 }
                 if (!contains) {
-                    i5 = qs9.v(9.0f, childAt.getMeasuredWidth(), i5);
+                    i5 = ss9.v(9.0f, childAt.getMeasuredWidth(), i5);
                 }
-                i6 = qs9.v(9.0f, childAt.getMeasuredWidth(), i6);
+                i6 = ss9.v(9.0f, childAt.getMeasuredWidth(), i6);
             }
             i4++;
             b3 = b2;
@@ -117,7 +117,7 @@ public final class su4 extends ViewGroup {
             E = bm.M(372.0f) / 3;
         } else {
             Point point = bm.q;
-            E = dt8.E(158.0f, Math.min(point.x, point.y), 3);
+            E = ft8.E(158.0f, Math.min(point.x, point.y), 3);
         }
         if (M - i5 < E) {
             M2 += bm.M(40.0f);
@@ -135,7 +135,7 @@ public final class su4 extends ViewGroup {
                 this.a.playTogether(arrayList);
                 b = b4;
                 this.a.addListener(new ru4(this, b));
-                this.f = sv7.f(tu4Var.a).p(null, this.f, true);
+                this.f = uv7.f(tu4Var.a).p(null, this.f, true);
                 this.a.start();
                 this.b = true;
             } else {

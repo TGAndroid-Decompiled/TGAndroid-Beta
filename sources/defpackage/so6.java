@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class so6 {
+
+import java.util.RandomAccess;
+public abstract class so6 extends t3 implements RandomAccess {
 }

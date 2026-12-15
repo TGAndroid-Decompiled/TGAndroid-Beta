@@ -31,7 +31,7 @@ public final class j54 implements Runnable {
         } else {
             str = G0[0];
         }
-        qy6.d0(this.x.R.d1).c2(false, str, this.a, new u62(this, z, runnable, (byte) 1), z);
+        sy6.d0(this.x.R.d1).c2(false, str, this.a, new u62(this, z, runnable, (byte) 1), z);
     }
 
     @Override
@@ -39,7 +39,7 @@ public final class j54 implements Runnable {
         k54 k54Var = this.x;
         p54 p54Var = k54Var.R;
         if (TextUtils.isEmpty(k54Var.O)) {
-            jg9 adapter = p54Var.E0.getAdapter();
+            lg9 adapter = p54Var.E0.getAdapter();
             h54 h54Var = p54Var.z0;
             if (adapter != h54Var) {
                 p54Var.E0.setAdapter(h54Var);

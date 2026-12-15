@@ -1,32 +1,45 @@
 package defpackage;
-public final class ko7 implements y7a {
-    public final long a;
-    public final lo7[] b;
-    public final int c;
 
-    public ko7(long j, lo7[] lo7VarArr, int i) {
-        this.a = j;
-        this.b = lo7VarArr;
-        this.c = i;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class ko7 extends y06 {
+    public final long e;
+    public final ArrayList f;
+    public final ArrayList g;
+
+    public ko7(int i, long j) {
+        super(i, (byte) 1);
+        this.e = j;
+        this.f = new ArrayList();
+        this.g = new ArrayList();
     }
 
     @Override
-    public final boolean d() {
-        return true;
+    public final String toString() {
+        return y06.e(this.b) + " leaves: " + Arrays.toString(this.f.toArray()) + " containers: " + Arrays.toString(this.g.toArray());
     }
 
-    @Override
-    public final boolean e() {
-        return false;
+    public final ko7 u(int i) {
+        ArrayList arrayList = this.g;
+        int size = arrayList.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            ko7 ko7Var = (ko7) arrayList.get(i2);
+            if (ko7Var.b == i) {
+                return ko7Var;
+            }
+        }
+        return null;
     }
 
-    @Override
-    public final defpackage.x7a f(long r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ko7.f(long):x7a");
-    }
-
-    @Override
-    public final long h() {
-        return this.a;
+    public final lo7 v(int i) {
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            lo7 lo7Var = (lo7) arrayList.get(i2);
+            if (lo7Var.b == i) {
+                return lo7Var;
+            }
+        }
+        return null;
     }
 }

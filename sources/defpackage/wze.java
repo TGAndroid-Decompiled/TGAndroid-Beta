@@ -1,12 +1,17 @@
 package defpackage;
+public final class wze implements iz7 {
+    public static final wze a = new Object();
 
-import android.content.SharedPreferences;
-public abstract class wze {
-    public static void a() {
-        SharedPreferences.Editor edit = mj7.e1().edit();
-        for (xm5 xm5Var : xm5.values()) {
-            edit.remove(xm5Var.a);
+    static {
+        n4c.y(n4c.p(byd.class, new wvd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        edit.apply();
+        throw new ClassCastException();
     }
 }

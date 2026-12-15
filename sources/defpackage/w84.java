@@ -7,7 +7,7 @@ public final class w84 extends s84 {
         if (inputStream.markSupported()) {
             this.a.mark(Integer.MAX_VALUE);
         } else {
-            hi6.j("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
+            ji6.j("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
             throw null;
         }
     }

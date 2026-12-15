@@ -27,8 +27,8 @@ public final class nm2 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.nm2.run():void");
     }
 
-    public nm2(qy6 qy6Var, boolean z, ArrayList arrayList, int i, long j, int i2, Runnable runnable) {
-        this.f = qy6Var;
+    public nm2(sy6 sy6Var, boolean z, ArrayList arrayList, int i, long j, int i2, Runnable runnable) {
+        this.f = sy6Var;
         this.b = z;
         this.h = arrayList;
         this.c = i;
@@ -37,8 +37,8 @@ public final class nm2 implements Runnable {
         this.n = runnable;
     }
 
-    public nm2(qx7 qx7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, long j, int i, int i2, boolean z) {
-        this.f = qx7Var;
+    public nm2(sx7 sx7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, long j, int i, int i2, boolean z) {
+        this.f = sx7Var;
         this.h = longSparseIntArray;
         this.n = arrayList;
         this.d = j;

@@ -1,15 +1,21 @@
 package defpackage;
 
-import android.os.Build;
+import android.view.ScrollFeedbackProvider;
 import androidx.core.widget.NestedScrollView;
-public final class o3a {
-    public final n3a a;
+public final class o3a implements p3a {
+    public final ScrollFeedbackProvider a;
 
     public o3a(NestedScrollView nestedScrollView) {
-        if (Build.VERSION.SDK_INT >= 35) {
-            this.a = new m3a(nestedScrollView);
-        } else {
-            this.a = new glf((byte) 25);
-        }
+        this.a = ScrollFeedbackProvider.createProvider(nestedScrollView);
+    }
+
+    @Override
+    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
+        this.a.onScrollLimit(i, i2, i3, z);
+    }
+
+    @Override
+    public final void onScrollProgress(int i, int i2, int i3, int i4) {
+        this.a.onScrollProgress(i, i2, i3, i4);
     }
 }

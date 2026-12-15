@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class dre {
-    public static String a(int i) {
-        return jo4.n(i, "activity with result code: ", " indicating not RESULT_OK");
+public final class dre implements iz7 {
+    public static final dre a = new Object();
+
+    static {
+        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

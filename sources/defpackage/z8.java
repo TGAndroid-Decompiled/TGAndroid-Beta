@@ -12,7 +12,7 @@ public final class z8 extends ss4 {
     }
 
     @Override
-    public final zta b() {
+    public final bua b() {
         b9 b9Var;
         byte b = this.s;
         View view = this.w;
@@ -34,14 +34,14 @@ public final class z8 extends ss4 {
 
     @Override
     public final boolean c() {
-        zta b;
+        bua b;
         byte b2 = this.s;
         View view = this.w;
         switch (b2) {
             case 0:
                 ActionMenuItemView actionMenuItemView = (ActionMenuItemView) view;
-                k87 k87Var = actionMenuItemView.w;
-                if (k87Var != null && k87Var.a(actionMenuItemView.n) && (b = b()) != null && b.a()) {
+                m87 m87Var = actionMenuItemView.w;
+                if (m87Var != null && m87Var.a(actionMenuItemView.n) && (b = b()) != null && b.a()) {
                     return true;
                 }
                 return false;

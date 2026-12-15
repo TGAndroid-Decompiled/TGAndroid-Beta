@@ -1,67 +1,58 @@
 package defpackage;
-public final class onc implements d8a {
-    public final long[] a;
-    public final long[] b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final int f;
 
-    public onc(long[] jArr, long[] jArr2, long j, long j2, long j3) {
-        this.a = jArr;
-        this.b = jArr2;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
-        this.f = o5f.a(j3 - j2, j);
-    }
+import android.graphics.RectF;
+public final class onc {
+    public final RectF e = new RectF();
+    public final nnc a = new nnc(0.0f);
+    public final nnc b = new nnc(0.0f);
+    public final nnc c = new nnc(0.0f);
+    public final nnc d = new nnc(0.0f);
 
-    @Override
-    public final long a() {
-        return this.e;
-    }
-
-    @Override
-    public final long b() {
-        return this.d;
-    }
-
-    @Override
-    public final long c(long j) {
-        return this.a[pmc.f(this.b, j, true)];
-    }
-
-    @Override
-    public final boolean d() {
-        return true;
-    }
-
-    @Override
-    public final boolean e() {
+    public final boolean a(float f) {
+        boolean z;
+        boolean z2;
+        boolean a = this.a.a(f);
+        if (!this.b.a(f) && !a) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (!this.c.a(f) && !z) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        if (this.d.a(f) || z2) {
+            return true;
+        }
         return false;
     }
 
-    @Override
-    public final x7a f(long j) {
-        long[] jArr = this.a;
-        int f = pmc.f(jArr, j, true);
-        long j2 = jArr[f];
-        long[] jArr2 = this.b;
-        a8a a8aVar = new a8a(j2, jArr2[f]);
-        if (j2 < j && f != jArr.length - 1) {
-            int i = f + 1;
-            return new x7a(a8aVar, new a8a(jArr[i], jArr2[i]));
+    public final boolean b(float f, float f2, float f3, float f4) {
+        if (!this.a.b(f) && !this.b.b(f2) && !this.c.b(f3) && !this.d.b(f4)) {
+            return false;
         }
-        return new x7a(a8aVar, a8aVar);
+        return true;
     }
 
-    @Override
-    public final int g() {
-        return this.f;
+    public final void c(boolean z) {
+        this.a.c(z);
+        this.b.c(z);
+        this.c.c(z);
+        this.d.c(z);
     }
 
-    @Override
-    public final long h() {
-        return this.c;
+    public final void d(float f, float f2, float f3, float f4) {
+        this.a.d(f);
+        this.b.d(f2);
+        this.c.d(f3);
+        this.d.d(f4);
+    }
+
+    public final void e(float f, float f2, float f3, float f4) {
+        this.a.c = f;
+        this.b.c = f2;
+        this.c.c = f3;
+        this.d.c = f4;
     }
 }

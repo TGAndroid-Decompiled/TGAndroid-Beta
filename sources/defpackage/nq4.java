@@ -8,6 +8,6 @@ public final class nq4 extends rz2 {
     public final Object invokeSuspend(Object obj) {
         this.b = obj;
         this.c |= Integer.MIN_VALUE;
-        return aye.a(null, null, null, this);
+        return cye.a(null, null, null, this);
     }
 }

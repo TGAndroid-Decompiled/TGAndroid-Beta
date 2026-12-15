@@ -1,18 +1,18 @@
 package defpackage;
+public final class p59 extends q59 implements v36, jw4 {
+    public final void c() {
+        ((p59) getReflected()).c();
+    }
 
-import java.util.HashMap;
-public abstract class p59 {
-    public static final x59 a;
+    @Override
+    public final s36 computeReflected() {
+        uh9.a.getClass();
+        return this;
+    }
 
-    static {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap.put(p59.class, s80.a);
-        hashMap2.remove(p59.class);
-        hashMap.put(fm7.class, r80.a);
-        hashMap2.remove(fm7.class);
-        hashMap.put(em7.class, q80.a);
-        hashMap2.remove(em7.class);
-        a = new x59(new HashMap(hashMap), new HashMap(hashMap2));
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        c();
+        throw null;
     }
 }

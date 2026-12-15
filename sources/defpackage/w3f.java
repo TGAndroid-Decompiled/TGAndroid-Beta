@@ -1,17 +1,9 @@
 package defpackage;
-public final class w3f implements gz7 {
-    public static final w3f a = new Object();
-
-    static {
-        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+public abstract class w3f {
+    public static final void a(int i) {
+        if (i >= 1) {
+            return;
         }
-        throw new ClassCastException();
+        mja.j(ss9.j(i, "Expected positive parallelism level, but got "));
     }
 }

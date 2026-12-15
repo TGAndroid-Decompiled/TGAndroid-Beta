@@ -1,36 +1,35 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.SessionsActivity;
-public final class tja implements zmc {
-    public final byte a;
-    public final SessionsActivity b;
+import android.media.session.MediaSession;
+import android.os.Bundle;
+public final class tja {
+    public static final String b;
+    public static final String c;
+    public final uja a;
 
-    public tja(SessionsActivity sessionsActivity, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
+    static {
+        oz6.a("media3.session");
+        String str = smc.a;
+        b = "0";
+        c = "1";
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                TL_account.connectedBots connectedbots = (TL_account.connectedBots) obj;
-                if (connectedbots != null) {
-                    sessionsActivity.f = connectedbots.connected_bots;
-                    if (sessionsActivity.a != null) {
-                        sessionsActivity.s0();
-                        sessionsActivity.a.f();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                sessionsActivity.o0((Boolean) obj);
-                return;
+    public tja(int i, String str, z57 z57Var, Bundle bundle, MediaSession.Token token) {
+        this.a = new uja(i, str, z57Var, bundle, token);
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof tja)) {
+            return false;
         }
+        return this.a.equals(((tja) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

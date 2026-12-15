@@ -1,17 +1,6 @@
 package defpackage;
-public final class jve implements gz7 {
-    public static final jve a = new Object();
+public abstract class jve {
+    public abstract void a(Throwable th);
 
-    static {
-        l4c.y(l4c.p(zxd.class, new uvd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    public abstract void b(s9d s9dVar);
 }

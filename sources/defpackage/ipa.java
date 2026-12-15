@@ -1,29 +1,30 @@
 package defpackage;
-public final class ipa implements zmc {
-    public final byte a;
-    public final rsa b;
 
-    public ipa(rsa rsaVar, byte b) {
-        this.a = b;
-        this.b = rsaVar;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+public final class ipa implements vd, am7 {
+    public final tsa a;
+    public final TL_stories.StoryItem b;
+
+    public ipa(tsa tsaVar, TL_stories.StoryItem storyItem) {
+        this.a = tsaVar;
+        this.b = storyItem;
     }
 
     @Override
-    public final void a(Object obj) {
-        uy9 uy9Var;
-        byte b = this.a;
-        rsa rsaVar = this.b;
-        wfb wfbVar = (wfb) obj;
-        switch (b) {
-            case 0:
-                rsaVar.getClass();
-                uy9Var = new uy9(rsaVar, wfbVar, (byte) 29);
-                break;
-            default:
-                int[] iArr = rsa.y2;
-                uy9Var = new uy9(rsaVar, wfbVar, (byte) 29);
-                break;
-        }
-        bm.g3(uy9Var, 100L);
+    public final void a(String str) {
+        this.a.C0(this.b, str);
+    }
+
+    @Override
+    public final void o(de deVar, int i) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(this.b);
+        tsa tsaVar = this.a;
+        e eVar = tsaVar.y1;
+        eVar.getMessagesController().O1().r(arrayList, tsaVar.m1);
+        m41.b0(eVar).Q(2131624053, 36, ki6.G(1, "StoriesDeleted", new Object[0])).j();
+        tsaVar.F(false);
     }
 }

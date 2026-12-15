@@ -4,12 +4,12 @@ import android.content.Context;
 import android.view.MotionEvent;
 import android.view.WindowManager;
 import org.telegram.ui.ActionBar.e;
-public final class m31 extends kd9 {
+public final class m31 extends md9 {
     public final byte n1 = 1;
     public final Object o1;
 
-    public m31(iz2 iz2Var, Context context, int i, ayb aybVar) {
-        super(4, i, aybVar, context, null);
+    public m31(iz2 iz2Var, Context context, int i, cyb cybVar) {
+        super(4, i, cybVar, context, null);
         this.o1 = iz2Var;
     }
 
@@ -80,8 +80,8 @@ public final class m31 extends kd9 {
         }
     }
 
-    public m31(p31 p31Var, e eVar, Context context, int i, ayb aybVar) {
-        super(3, i, aybVar, context, eVar);
+    public m31(p31 p31Var, e eVar, Context context, int i, cyb cybVar) {
+        super(3, i, cybVar, context, eVar);
         this.o1 = p31Var;
     }
 }

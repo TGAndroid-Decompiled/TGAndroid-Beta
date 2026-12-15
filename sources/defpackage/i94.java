@@ -1,5 +1,5 @@
 package defpackage;
-public final class i94 implements se6 {
+public final class i94 implements ue6 {
     public final byte a;
     public final r94 b;
 
@@ -12,13 +12,13 @@ public final class i94 implements se6 {
     public final void invoke(Object obj) {
         byte b = this.a;
         r94 r94Var = this.b;
-        wo8 wo8Var = (wo8) obj;
+        yo8 yo8Var = (yo8) obj;
         switch (b) {
             case 2:
-                wo8Var.K(r94Var.P);
+                yo8Var.K(r94Var.P);
                 return;
             default:
-                wo8Var.C(r94Var.R);
+                yo8Var.C(r94Var.R);
                 return;
         }
     }

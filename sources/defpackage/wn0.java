@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.tgnet.TLRPC;
-public final class wn0 implements zmc {
+public final class wn0 implements cnc {
     public final byte a;
     public final AtomicBoolean b;
     public final u11 c;

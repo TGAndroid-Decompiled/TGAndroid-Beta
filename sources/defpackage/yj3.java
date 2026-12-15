@@ -16,7 +16,7 @@ public final class yj3 implements Runnable {
 
     @Override
     public final void run() {
-        bac bacVar;
+        dac dacVar;
         byte b = this.a;
         om3 om3Var = this.b;
         switch (b) {
@@ -109,22 +109,22 @@ public final class yj3 implements Runnable {
                 om3Var.getMessagesController().w4(0L, "SETUP_LOGIN_EMAIL");
                 return;
             case 16:
-                vm5 vm5Var = om3Var.r0;
-                if (vm5Var != null) {
-                    vm5Var.f(true);
+                xm5 xm5Var = om3Var.r0;
+                if (xm5Var != null) {
+                    xm5Var.f(true);
                 }
                 om3Var.presentFragment(new PremiumPreviewFragment(0, "stories"));
                 return;
             case 17:
                 om3Var.f0[0].a.requestLayout();
                 gl3 gl3Var = om3Var.H3;
-                if (gl3Var != null && (gl3Var.getFragment() instanceof bac)) {
-                    bacVar = (bac) om3Var.H3.getFragment();
+                if (gl3Var != null && (gl3Var.getFragment() instanceof dac)) {
+                    dacVar = (dac) om3Var.H3.getFragment();
                 } else {
-                    bacVar = null;
+                    dacVar = null;
                 }
-                if (bacVar != null) {
-                    bacVar.D0();
+                if (dacVar != null) {
+                    dacVar.D0();
                 }
                 om3Var.c3(false);
                 om3Var.p5();

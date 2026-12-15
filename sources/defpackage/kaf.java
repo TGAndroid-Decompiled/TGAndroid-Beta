@@ -1,19 +1,17 @@
 package defpackage;
+public final class kaf implements iz7 {
+    public static final kaf a = new Object();
 
-import java.nio.ByteBuffer;
-public abstract class kaf {
-    public final lm7 a(nm7 nm7Var) {
-        boolean z;
-        ByteBuffer byteBuffer = nm7Var.c;
-        byteBuffer.getClass();
-        if (byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        m7f.f(z);
-        return b(nm7Var, byteBuffer);
+    static {
+        n4c.y(n4c.p(byd.class, new wvd(1)));
     }
 
-    public abstract lm7 b(nm7 nm7Var, ByteBuffer byteBuffer);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

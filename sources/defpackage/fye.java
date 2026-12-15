@@ -1,11 +1,17 @@
 package defpackage;
-public final class fye {
-    public static final xid a;
+public final class fye implements iz7 {
+    public static final fye a = new Object();
 
     static {
-        int i = gyd.r;
-        Object[] objArr = p1e.F;
-        new t2e("FIDO");
-        a = new xid(Boolean.FALSE, (byte) 3);
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

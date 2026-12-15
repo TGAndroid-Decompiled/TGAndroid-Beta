@@ -1,23 +1,43 @@
 package defpackage;
-public final class es8 implements Runnable {
-    public final byte a;
-    public final hs8 b;
 
-    public es8(hs8 hs8Var, byte b) {
+import android.view.View;
+import java.io.Serializable;
+public final class es8 implements vd, anc {
+    public final byte a;
+    public final fs8 b;
+
+    public es8(fs8 fs8Var, byte b) {
         this.a = b;
-        this.b = hs8Var;
+        this.b = fs8Var;
     }
 
     @Override
-    public final void run() {
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        if (((kic) obj).d == 1) {
+            evb evbVar = (evb) view;
+            boolean z = !evbVar.e.h;
+            fs8 fs8Var = this.b;
+            fs8Var.n = z;
+            evbVar.setChecked(z);
+            fs8Var.d.h3.O(true);
+            fs8Var.a0(true);
+        }
+    }
+
+    @Override
+    public final void o(de deVar, int i) {
         byte b = this.a;
-        hs8 hs8Var = this.b;
+        fs8 fs8Var = this.b;
         switch (b) {
             case 0:
-                hs8Var.a(true);
+                fs8Var.e0();
                 return;
             default:
-                hs8Var.d();
+                fs8Var.finishFragment();
                 return;
         }
     }

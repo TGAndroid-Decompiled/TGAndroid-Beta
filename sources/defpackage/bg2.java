@@ -35,12 +35,12 @@ public final class bg2 implements Runnable {
                     } else {
                         i = 0;
                     }
-                    ?? kd9Var = new kd9(i, gw1Var.getCurrentAccount(), gw1Var.getResourceProvider(), dg2Var.getContext(), dg2Var.a);
-                    kd9Var.n1 = 1.0f;
-                    kd9Var.setWillNotDraw(false);
-                    dg2Var.b = kd9Var;
+                    ?? md9Var = new md9(i, gw1Var.getCurrentAccount(), gw1Var.getResourceProvider(), dg2Var.getContext(), dg2Var.a);
+                    md9Var.n1 = 1.0f;
+                    md9Var.setWillNotDraw(false);
+                    dg2Var.b = md9Var;
                     int M = bm.M(4.0f);
-                    if (ii6.a0) {
+                    if (ki6.a0) {
                         b = 0;
                     } else {
                         b = b4;
@@ -48,14 +48,14 @@ public final class bg2 implements Runnable {
                     int i2 = M + b;
                     int M2 = bm.M(4.0f);
                     int M3 = bm.M(4.0f);
-                    if (!ii6.a0) {
+                    if (!ki6.a0) {
                         b4 = 0;
                     }
-                    kd9Var.setPadding(i2, M2, M3 + b4, bm.M(b3));
+                    md9Var.setPadding(i2, M2, M3 + b4, bm.M(b3));
                     dg2Var.b.setDelegate(new pv2(dg2Var));
                     dg2Var.b.setClipChildren(false);
                     dg2Var.b.setClipToPadding(false);
-                    dg2Var.addView(dg2Var.b, j3f.e(-2, b3 + 70, 5));
+                    dg2Var.addView(dg2Var.b, l3f.e(-2, b3 + 70, 5));
                 }
                 dg2Var.c(false);
                 if (dg2Var.b.isEnabled()) {

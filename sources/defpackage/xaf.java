@@ -1,18 +1,16 @@
 package defpackage;
+public final class xaf implements iz7 {
+    public static final xaf a = new Object();
+    public static final se4 b = new se4("errorCode", o40.o(n4c.p(byd.class, new wvd(1))));
+    public static final se4 c = new se4("durationMs", o40.o(n4c.p(byd.class, new wvd(2))));
+    public static final se4 d = new se4("subjectSegmenterOptions", o40.o(n4c.p(byd.class, new wvd(3))));
 
-import java.util.concurrent.Executor;
-public abstract class xaf {
-    public static e3e a(iob iobVar) {
-        zwd zwdVar = (zwd) an7.c().a(zwd.class);
-        kuf b = suf.b();
-        ?? fn7Var = new fn7((n2f) zwdVar.a.c(iobVar), (Executor) zwdVar.b.a.get());
-        ?? obj = new Object();
-        obj.c = nkf.TYPE_THIN;
-        fza fzaVar = new fza((byte) 21, false);
-        fzaVar.c = iobVar.a();
-        fzaVar.b = elf.NO_ERROR;
-        obj.d = new pqf(fzaVar);
-        l4c.c(1, new re1(b, new oy((hh4) obj, 1), hlf.ON_DEVICE_SUBJECT_SEGMENTATION_CREATE, b.c(), (byte) 5));
-        return fn7Var;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        grf grfVar = (grf) obj;
+        jz7 jz7Var = (jz7) obj2;
+        jz7Var.a(b, grfVar.a);
+        jz7Var.a(c, grfVar.b);
+        jz7Var.a(d, grfVar.c);
     }
 }

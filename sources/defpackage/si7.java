@@ -1,15 +1,17 @@
 package defpackage;
-public final class si7 implements Runnable {
-    public final byte a;
-    public final ui7 b;
 
-    public si7(ui7 ui7Var, byte b) {
-        this.a = b;
-        this.b = ui7Var;
-    }
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_communities;
+public final class si7 {
+    public final TL_communities.CommunityPeer a;
+    public final TLRPC.Chat b;
+    public final TLRPC.User c;
+    public final TLRPC.Dialog d;
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.si7.run():void");
+    public si7(TLRPC.Chat chat, TLRPC.Dialog dialog, TLRPC.User user, TL_communities.CommunityPeer communityPeer) {
+        this.a = communityPeer;
+        this.b = chat;
+        this.c = user;
+        this.d = dialog;
     }
 }

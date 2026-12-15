@@ -6,8 +6,8 @@ import android.view.MotionEvent;
 public final class t22 extends pu4 {
     public final b32 L;
 
-    public t22(b32 b32Var, ayb aybVar, Context context) {
-        super(context, aybVar);
+    public t22(b32 b32Var, cyb cybVar, Context context) {
+        super(context, cybVar);
         this.L = b32Var;
     }
 

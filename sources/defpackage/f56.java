@@ -1,32 +1,26 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ViewGroup;
-public final class f56 extends t38 {
-    private Path p3;
-    public final zk8 q3;
+import android.graphics.Bitmap;
+public final class f56 extends rj9 {
+    public final Bitmap F;
+    public final bl8 G;
 
-    public f56(zk8 zk8Var, Context context) {
-        super(context);
-        this.q3 = zk8Var;
-        this.p3 = new Path();
+    public f56(bl8 bl8Var, Context context, e68 e68Var, Bitmap bitmap, Bitmap bitmap2) {
+        super(context, e68Var, bitmap, null, null);
+        this.G = bl8Var;
+        this.F = bitmap2;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        ViewGroup barView;
-        zk8 zk8Var = this.q3;
-        barView = zk8Var.getBarView();
-        RectF rectF = bm.P;
-        rectF.set(bm.X1(zk8Var.o1, barView.getLeft() - getLeft(), 0), bm.X1(zk8Var.o1, barView.getTop() - getTop(), 0), bm.X1(zk8Var.o1, barView.getRight() - getLeft(), getWidth()), bm.X1(zk8Var.o1, barView.getBottom() - getTop(), getHeight()));
-        this.p3.rewind();
-        this.p3.addRoundRect(rectF, bm.M(32.0f), bm.M(32.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.p3);
-        super.draw(canvas);
-        canvas.restore();
+    public final void g(e21 e21Var) {
+        int indexOf = e21.a.indexOf(e21Var);
+        int i = indexOf + 1;
+        if (i <= 1 || this.F != null) {
+            indexOf = i;
+        }
+        bl8 bl8Var = this.G;
+        bl8Var.U0.b(indexOf);
+        bl8Var.s(e21Var);
     }
 }

@@ -1,35 +1,40 @@
 package defpackage;
-public final class sb7 implements Runnable {
-    public final byte a;
-    public final tb7 b;
 
-    public sb7(tb7 tb7Var, byte b) {
-        this.a = b;
-        this.b = tb7Var;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class sb7 extends c8 {
+    public final byte b0;
+
+    public sb7(Context context, int i, boolean z, boolean z2, cyb cybVar, byte b) {
+        super(i, cybVar, context, z, z2);
+        this.b0 = b;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        tb7 tb7Var = this.b;
-        switch (b) {
+    public final void m() {
+        switch (this.b0) {
             case 0:
-                if (tb7Var.W != -1) {
-                    sv7.f(tb7Var.Y.d0.x).j(tb7Var.W);
-                    tb7Var.W = -1;
-                    return;
-                }
-                return;
-            case 1:
-                tb7Var.Y.i();
+                setBackground(null);
                 return;
             default:
-                if (tb7Var.W != -1) {
-                    sv7.f(tb7Var.Y.d0.x).j(tb7Var.W);
-                    tb7Var.W = -1;
-                    return;
-                }
+                setBackground(null);
                 return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.b0) {
+            case 0:
+                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+                    return super.onTouchEvent(motionEvent);
+                }
+                return false;
+            default:
+                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+                    return super.onTouchEvent(motionEvent);
+                }
+                return false;
         }
     }
 }

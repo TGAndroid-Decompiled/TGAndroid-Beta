@@ -1,17 +1,4 @@
 package defpackage;
-public final class gwe implements gz7 {
-    public static final gwe a = new Object();
-
-    static {
-        l4c.y(l4c.q(e0e.class, new wyd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public final class gwe {
+    public final Float a;
 }

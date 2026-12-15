@@ -1,45 +1,41 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
 import android.view.View;
-import java.util.ArrayList;
-public final class yba extends AnimatorListenerAdapter {
-    public final byte a;
-    public final ArrayList b;
-    public final zba c;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class yba extends FrameLayout {
+    public final cyb a;
+    public final TextView b;
 
-    public yba(zba zbaVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.c = zbaVar;
-        this.b = arrayList;
+    public yba(Context context, cyb cybVar) {
+        super(context);
+        int i;
+        this.a = cybVar;
+        izb.h(gyb.Y6, cybVar, this);
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        zu2.r(textView, 1, 14.0f);
+        izb.X(textView, gyb.Z6, cybVar);
+        if (ki6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i | 16);
+        addView(textView, l3f.d(-1, -1.0f, (ki6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        zba zbaVar = this.c;
-        ArrayList arrayList = this.b;
-        switch (b) {
-            case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    zbaVar.removeView((View) arrayList.get(i));
-                }
-                zbaVar.getClass();
-                zbaVar.h.clear();
-                zbaVar.b = null;
-                zbaVar.c = false;
-                ((aca) zbaVar.n).b.setAllowDrawCursor(true);
-                return;
-            default:
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    zbaVar.removeView((View) arrayList.get(i2));
-                }
-                zbaVar.h.clear();
-                zbaVar.b = null;
-                zbaVar.c = false;
-                ((aca) zbaVar.n).b.setAllowDrawCursor(true);
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), 1073741824));
+    }
+
+    public void setLetter(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        izb.X(this.b, i, this.a);
     }
 }

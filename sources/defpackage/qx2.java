@@ -48,46 +48,46 @@ public final class qx2 implements RequestDelegate {
                 }
                 return;
             case 1:
-                oj6 oj6Var = (oj6) obj;
+                qj6 qj6Var = (qj6) obj;
                 if (tLObject != null) {
-                    bm.f3(new bh2(oj6Var, tLObject, this.b, (byte) 28));
+                    bm.f3(new bh2(qj6Var, tLObject, this.b, (byte) 28));
                     return;
                 }
                 return;
             case 2:
-                ck6 ck6Var = (ck6) obj;
+                ek6 ek6Var = (ek6) obj;
                 if (tL_error == null) {
-                    bm.f3(new bh2(ck6Var, this.b, tLObject, (byte) 1));
+                    bm.f3(new bh2(ek6Var, this.b, tLObject, (byte) 1));
                     return;
                 }
                 return;
             case 3:
-                bm.f3(new iw6((l2a) obj, tLObject, this.b, (byte) 24));
+                bm.f3(new kw6((n2a) obj, tLObject, this.b, (byte) 24));
                 return;
             case 4:
-                t6a t6aVar = (t6a) obj;
+                v6a v6aVar = (v6a) obj;
                 if (j != 0) {
-                    t6aVar.getMessagesStorage().u1(j);
+                    v6aVar.getMessagesStorage().u1(j);
                     return;
                 }
                 return;
             case 5:
-                rga rgaVar = (rga) obj;
+                tga tgaVar = (tga) obj;
                 if (tL_error == null) {
-                    rgaVar.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    tgaVar.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
                 }
                 if (j != 0) {
-                    rgaVar.getMessagesStorage().u1(j);
+                    tgaVar.getMessagesStorage().u1(j);
                     return;
                 }
                 return;
             case 6:
-                bm.f3(new jfb((cgb) obj, this.b, tLObject, (byte) 0));
+                bm.f3(new lfb((egb) obj, this.b, tLObject, (byte) 0));
                 return;
             default:
-                b9c b9cVar = (b9c) obj;
-                b9cVar.getClass();
-                bm.f3(new jfb(b9cVar, this.b, tLObject, (byte) 7));
+                d9c d9cVar = (d9c) obj;
+                d9cVar.getClass();
+                bm.f3(new lfb(d9cVar, this.b, tLObject, (byte) 7));
                 return;
         }
     }

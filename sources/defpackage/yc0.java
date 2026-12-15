@@ -33,9 +33,9 @@ public final class yc0 implements Runnable {
                 int i3 = iArr[1];
                 int i4 = iArr[2];
                 int i5 = iArr[3];
-                k75 k75Var = new k75();
-                m72Var.f = k75Var;
-                k75Var.d(i2, i3, i4, i5);
+                m75 m75Var = new m75();
+                m72Var.f = m75Var;
+                m75Var.d(i2, i3, i4, i5);
                 m72Var.x = 0.0f;
                 m72Var.b();
                 m72Var.invalidate();

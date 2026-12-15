@@ -1,33 +1,22 @@
 package defpackage;
 
-import android.util.SparseArray;
+import android.graphics.PointF;
 public final class t79 {
-    public static final t79 a;
-    public static final t79[] b;
+    public final String a;
+    public final PointF[] b;
+    public final float c;
+    public final float d;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        Enum r1 = new Enum("UNMETERED_ONLY", 1);
-        Enum r3 = new Enum("UNMETERED_OR_DAILY", 2);
-        Enum r5 = new Enum("FAST_IF_RADIO_AWAKE", 3);
-        Enum r7 = new Enum("NEVER", 4);
-        Enum r9 = new Enum("UNRECOGNIZED", 5);
-        b = new t79[]{r0, r1, r3, r5, r7, r9};
-        SparseArray sparseArray = new SparseArray();
-        sparseArray.put(0, r0);
-        sparseArray.put(1, r1);
-        sparseArray.put(2, r3);
-        sparseArray.put(3, r5);
-        sparseArray.put(4, r7);
-        sparseArray.put(-1, r9);
-    }
-
-    public static t79 valueOf(String str) {
-        return (t79) Enum.valueOf(t79.class, str);
-    }
-
-    public static t79[] values() {
-        return (t79[]) b.clone();
+    public t79(String str, PointF[] pointFArr) {
+        this.a = str;
+        this.b = pointFArr;
+        float f = 0.0f;
+        float f2 = 0.0f;
+        for (PointF pointF : pointFArr) {
+            f += pointF.x;
+            f2 += pointF.y;
+        }
+        this.c = f / pointFArr.length;
+        this.d = f2 / pointFArr.length;
     }
 }

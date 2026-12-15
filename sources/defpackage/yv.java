@@ -9,17 +9,17 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class yv extends View implements gwb, ax {
-    public final hp5 a;
+public final class yv extends View implements iwb, ax {
+    public final jp5 a;
     public final ay b;
     public yw c;
     public int d;
     public int e;
     public TL_iv.pageBlockParagraph f;
 
-    public yv(Activity activity, hp5 hp5Var, ay ayVar) {
+    public yv(Activity activity, jp5 jp5Var, ay ayVar) {
         super(activity);
-        this.a = hp5Var;
+        this.a = jp5Var;
         this.b = ayVar;
     }
 
@@ -30,7 +30,7 @@ public final class yv extends View implements gwb, ax {
             return -1;
         }
         int i = ywVar.s;
-        return dt8.h(this.a, 18.0f, ywVar.m() + i);
+        return ft8.h(this.a, 18.0f, ywVar.m() + i);
     }
 
     @Override
@@ -40,7 +40,7 @@ public final class yv extends View implements gwb, ax {
             return -1;
         }
         int i = ywVar.s;
-        return dt8.D(this.a, 18.0f, ywVar.n() + i);
+        return ft8.D(this.a, 18.0f, ywVar.n() + i);
     }
 
     @Override
@@ -50,11 +50,11 @@ public final class yv extends View implements gwb, ax {
             return -1;
         }
         int i = ywVar.s;
-        return dt8.D(this.a, 18.0f, ywVar.o() + i);
+        return ft8.D(this.a, 18.0f, ywVar.o() + i);
     }
 
     public int getMinWidth() {
-        return dt8.a(this);
+        return ft8.a(this);
     }
 
     @Override
@@ -89,15 +89,15 @@ public final class yv extends View implements gwb, ax {
             return;
         }
         yw ywVar = this.c;
-        hp5 hp5Var = this.a;
+        jp5 jp5Var = this.a;
         if (ywVar != null) {
             canvas.save();
             canvas.translate(this.d, this.e);
-            o.s(hp5Var, canvas, this, 0);
+            o.s(jp5Var, canvas, this, 0);
             this.c.d(canvas, this);
             canvas.restore();
         }
-        o.r(canvas, hp5Var, this.f, getMeasuredHeight());
+        o.r(canvas, jp5Var, this.f, getMeasuredHeight());
     }
 
     @Override
@@ -121,16 +121,16 @@ public final class yv extends View implements gwb, ax {
         TL_iv.pageBlockParagraph pageblockparagraph = this.f;
         if (pageblockparagraph != null) {
             int i4 = pageblockparagraph.level;
-            hp5 hp5Var = this.a;
+            jp5 jp5Var = this.a;
             i3 = 0;
             if (i4 == 0) {
-                hp5Var.getClass();
+                jp5Var.getClass();
                 this.e = bm.M(8.0f);
-                hp5Var.getClass();
+                jp5Var.getClass();
                 this.d = bm.M(18.0f);
             } else {
                 this.e = 0;
-                hp5Var.getClass();
+                jp5Var.getClass();
                 this.d = bm.M((this.f.level * 14) + 18);
             }
             if (this.f.text instanceof TL_iv.textMath) {
@@ -138,22 +138,22 @@ public final class yv extends View implements gwb, ax {
             } else {
                 ay ayVar = this.b;
                 if (ayVar != null && ayVar.H) {
-                    alignment = lab.a();
+                    alignment = nab.a();
                 } else {
                     alignment = Layout.Alignment.ALIGN_NORMAL;
                 }
             }
             Layout.Alignment alignment2 = alignment;
             TL_iv.RichText richText = this.f.text;
-            hp5 hp5Var2 = this.a;
-            yw n = o.n(hp5Var2, this, null, richText, dt8.h(hp5Var2, 18.0f, size) - this.d, this.e, this.f, alignment2, 0, this.b);
+            jp5 jp5Var2 = this.a;
+            yw n = o.n(jp5Var2, this, null, richText, ft8.h(jp5Var2, 18.0f, size) - this.d, this.e, this.f, alignment2, 0, this.b);
             this.c = n;
             if (n != null) {
                 int height = n.d.getHeight();
                 if (this.f.level > 0) {
-                    D = dt8.D(hp5Var, 8.0f, height);
+                    D = ft8.D(jp5Var, 8.0f, height);
                 } else {
-                    D = dt8.D(hp5Var, 16.0f, height);
+                    D = ft8.D(jp5Var, 16.0f, height);
                 }
                 i3 = D;
                 yw ywVar = this.c;

@@ -22,7 +22,7 @@ public final class kl0 implements Runnable {
     public final Object n;
     public final Object r;
 
-    public kl0(int i, File file, String str, de deVar, boolean[] zArr, String str2, zmc zmcVar, boolean[] zArr2) {
+    public kl0(int i, File file, String str, de deVar, boolean[] zArr, String str2, cnc cncVar, boolean[] zArr2) {
         this.a = (byte) 3;
         this.b = i;
         this.c = file;
@@ -30,7 +30,7 @@ public final class kl0 implements Runnable {
         this.e = deVar;
         this.f = zArr;
         this.h = str2;
-        this.n = zmcVar;
+        this.n = cncVar;
         this.r = zArr2;
     }
 
@@ -39,12 +39,12 @@ public final class kl0 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.kl0.run():void");
     }
 
-    public kl0(ol0 ol0Var, AtomicBoolean atomicBoolean, Bitmap bitmap, qu5 qu5Var, int i, RandomAccessFile randomAccessFile, ArrayList arrayList, CountDownLatch countDownLatch) {
+    public kl0(ol0 ol0Var, AtomicBoolean atomicBoolean, Bitmap bitmap, su5 su5Var, int i, RandomAccessFile randomAccessFile, ArrayList arrayList, CountDownLatch countDownLatch) {
         this.a = (byte) 0;
         this.c = ol0Var;
         this.d = atomicBoolean;
         this.e = bitmap;
-        this.f = qu5Var;
+        this.f = su5Var;
         this.b = i;
         this.h = randomAccessFile;
         this.n = arrayList;
@@ -75,12 +75,12 @@ public final class kl0 implements Runnable {
         this.r = str2;
     }
 
-    public kl0(Runnable[] runnableArr, TextView[] textViewArr, int i, ayb aybVar, TL_wallet.walletTransaction wallettransaction, String[] strArr, boolean[] zArr, byte[] bArr) {
+    public kl0(Runnable[] runnableArr, TextView[] textViewArr, int i, cyb cybVar, TL_wallet.walletTransaction wallettransaction, String[] strArr, boolean[] zArr, byte[] bArr) {
         this.a = (byte) 5;
         this.c = runnableArr;
         this.d = textViewArr;
         this.b = i;
-        this.e = aybVar;
+        this.e = cybVar;
         this.f = wallettransaction;
         this.h = strArr;
         this.n = zArr;

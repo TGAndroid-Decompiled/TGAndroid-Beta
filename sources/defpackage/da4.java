@@ -4,9 +4,9 @@ import java.util.List;
 public interface da4 {
     boolean a(int i, long j);
 
-    void b(long j, long j2, long j3, List list, zs6[] zs6VarArr);
+    void b(long j, long j2, long j3, List list, bt6[] bt6VarArr);
 
-    bcc c();
+    dcc c();
 
     int d();
 

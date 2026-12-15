@@ -1,6 +1,6 @@
 package defpackage;
 public interface cy3 {
-    void b(t68 t68Var);
+    void b(v68 v68Var);
 
     void d();
 
@@ -10,5 +10,5 @@ public interface cy3 {
 
     void g(int i, long j);
 
-    void h(eb4 eb4Var, vgc vgcVar);
+    void h(eb4 eb4Var, xgc xgcVar);
 }

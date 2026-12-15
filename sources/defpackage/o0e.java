@@ -1,4 +1,17 @@
 package defpackage;
-public abstract class o0e {
-    public static final yb4[] a = {new yb4("name_ulr_private", 1), new yb4("name_sleep_segment_request", 1), new yb4("get_last_activity_feature_id", 1), new yb4("support_context_feature_id", 1), new yb4("get_current_location", 2), new yb4("get_last_location_with_request", 1), new yb4("set_mock_mode_with_callback", 1), new yb4("set_mock_location_with_callback", 1), new yb4("inject_location_with_callback", 1), new yb4("location_updates_with_callback", 1), new yb4("use_safe_parcelable_in_intents", 1)};
+public final class o0e implements iz7 {
+    public static final o0e a = new Object();
+
+    static {
+        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

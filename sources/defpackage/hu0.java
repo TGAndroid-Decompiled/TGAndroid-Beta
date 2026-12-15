@@ -2,16 +2,16 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class hu0 extends xsc {
+public final class hu0 extends zsc {
     public final iu0[] a = new iu0[3];
     public final Context b;
-    public final hg9 c;
+    public final jg9 c;
     public final ju0 d;
 
-    public hu0(ju0 ju0Var, Context context, hg9 hg9Var) {
+    public hu0(ju0 ju0Var, Context context, jg9 jg9Var) {
         this.d = ju0Var;
         this.b = context;
-        this.c = hg9Var;
+        this.c = jg9Var;
     }
 
     @Override
@@ -43,7 +43,7 @@ public final class hu0 extends xsc {
         } else {
             i2 = 2131744480;
         }
-        return ii6.M0(i2, null);
+        return ki6.M0(i2, null);
     }
 
     @Override

@@ -1,17 +1,20 @@
 package defpackage;
-public final class nvd implements gz7 {
-    public static final nvd a = new Object();
 
-    static {
-        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)), 4)), 5)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class nvd extends c4 {
+    public static final Parcelable.Creator<nvd> CREATOR = new hpd((byte) 27);
+    public final int a;
+
+    public nvd(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        q9f.s(parcel, r);
     }
 }

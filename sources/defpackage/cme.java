@@ -1,17 +1,35 @@
 package defpackage;
-public final class cme implements gz7 {
-    public static final cme a = new Object();
 
-    static {
-        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)), 4)));
-    }
+import java.io.Serializable;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+public final class cme extends dif implements Serializable {
+    public final MessageDigest a;
+    public final int b;
+    public final boolean c;
+    public final String d;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
+    public cme() {
+        boolean z;
+        try {
+            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+            this.a = messageDigest;
+            this.b = messageDigest.getDigestLength();
+            this.d = "Hashing.sha256()";
+            try {
+                messageDigest.clone();
+                z = true;
+            } catch (CloneNotSupportedException unused) {
+                z = false;
+            }
+            this.c = z;
+        } catch (NoSuchAlgorithmException e) {
+            l57.a(e);
             throw null;
         }
-        throw new ClassCastException();
+    }
+
+    public final String toString() {
+        return this.d;
     }
 }

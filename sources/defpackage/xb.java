@@ -5,8 +5,8 @@ import android.view.MotionEvent;
 public final class xb extends o61 {
     public final byte m0;
 
-    public xb(Context context, boolean z, ayb aybVar, byte b) {
-        super(aybVar, context, z);
+    public xb(Context context, boolean z, cyb cybVar, byte b) {
+        super(cybVar, context, z);
         this.m0 = b;
     }
 

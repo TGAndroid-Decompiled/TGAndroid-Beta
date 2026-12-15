@@ -1,5 +1,5 @@
 package defpackage;
-public final class fn4 extends dqb implements hw4 {
+public final class fn4 extends fqb implements jw4 {
     public final byte a;
     public byte b;
     public Object c;
@@ -18,27 +18,27 @@ public final class fn4 extends dqb implements hw4 {
         Object obj2 = this.d;
         switch (b) {
             case 0:
-                return new fn4((gn4) this.c, (gka) obj2, qz2Var, (byte) 0);
+                return new fn4((gn4) this.c, (ika) obj2, qz2Var, (byte) 0);
             case 1:
-                return new fn4((jta) this.c, (uia) obj2, qz2Var, (byte) 1);
+                return new fn4((lta) this.c, (wia) obj2, qz2Var, (byte) 1);
             default:
-                return new fn4((aia) obj2, qz2Var);
+                return new fn4((cia) obj2, qz2Var);
         }
     }
 
     @Override
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        ojc ojcVar = ojc.a;
+        qjc qjcVar = qjc.a;
         l03 l03Var = (l03) obj;
         qz2 qz2Var = (qz2) obj2;
         switch (b) {
             case 0:
-                return ((fn4) create(l03Var, qz2Var)).invokeSuspend(ojcVar);
+                return ((fn4) create(l03Var, qz2Var)).invokeSuspend(qjcVar);
             case 1:
-                return ((fn4) create(l03Var, qz2Var)).invokeSuspend(ojcVar);
+                return ((fn4) create(l03Var, qz2Var)).invokeSuspend(qjcVar);
             default:
-                return ((fn4) create(l03Var, qz2Var)).invokeSuspend(ojcVar);
+                return ((fn4) create(l03Var, qz2Var)).invokeSuspend(qjcVar);
         }
     }
 
@@ -47,9 +47,9 @@ public final class fn4 extends dqb implements hw4 {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.fn4.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 
-    public fn4(aia aiaVar, qz2 qz2Var) {
+    public fn4(cia ciaVar, qz2 qz2Var) {
         super(2, qz2Var);
         this.a = (byte) 2;
-        this.d = aiaVar;
+        this.d = ciaVar;
     }
 }

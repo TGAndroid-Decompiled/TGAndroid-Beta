@@ -23,15 +23,15 @@ public final class pf0 {
         obj.a = 0L;
         obj.b = 0L;
         obj.c = 0;
-        if (qse.a == null) {
-            synchronized (cle.a) {
-                if (qse.a == null) {
-                    qse.a = new qse[0];
+        if (sse.a == null) {
+            synchronized (ele.a) {
+                if (sse.a == null) {
+                    sse.a = new sse[0];
                 }
             }
         }
-        obj.d = qse.a;
-        byte[] bArr2 = hxd.b;
+        obj.d = sse.a;
+        byte[] bArr2 = jxd.b;
         obj.e = bArr2;
         obj.f = bArr2;
         obj.h = "";
@@ -40,11 +40,11 @@ public final class pf0 {
         obj.s = 180000L;
         obj.w = bArr2;
         obj.x = "";
-        obj.y = hxd.a;
+        obj.y = jxd.a;
         obj.E = false;
         this.e = obj;
         this.b = false;
-        obj.E = bld.a(ll2Var.a);
+        obj.E = dld.a(ll2Var.a);
         ll2Var.h.getClass();
         obj.a = System.currentTimeMillis();
         ll2Var.h.getClass();

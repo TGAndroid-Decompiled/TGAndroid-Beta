@@ -37,9 +37,9 @@ public final class v93 extends ah0 {
         long j = ia3Var.f;
         Uri normalizeScheme = uri.normalizeScheme();
         String scheme = normalizeScheme.getScheme();
-        m7f.h("data".equals(scheme), "Unsupported scheme: %s", scheme);
+        o7f.h("data".equals(scheme), "Unsupported scheme: %s", scheme);
         String schemeSpecificPart = normalizeScheme.getSchemeSpecificPart();
-        String str = pmc.a;
+        String str = smc.a;
         String[] split = schemeSpecificPart.split(",", -1);
         if (split.length == 2) {
             String str2 = split[1];
@@ -48,7 +48,7 @@ public final class v93 extends ah0 {
                     decode = Base64.decode(str2, 0);
                     this.b = decode;
                 } catch (IllegalArgumentException e) {
-                    throw new w68(o40.j("Error while parsing Base64 encoded string: ", str2), e, true, 0);
+                    throw new y68(o40.j("Error while parsing Base64 encoded string: ", str2), e, true, 0);
                 }
             } else {
                 decode = URLDecoder.decode(str2, StandardCharsets.US_ASCII.name()).getBytes(StandardCharsets.UTF_8);
@@ -73,7 +73,7 @@ public final class v93 extends ah0 {
             this.b = null;
             throw new fa3(2008);
         }
-        throw new w68("Unexpected URI format: " + normalizeScheme, null, true, 0);
+        throw new y68("Unexpected URI format: " + normalizeScheme, null, true, 0);
     }
 
     @Override
@@ -87,7 +87,7 @@ public final class v93 extends ah0 {
         }
         int min = Math.min(i2, i3);
         byte[] bArr2 = this.b;
-        String str = pmc.a;
+        String str = smc.a;
         System.arraycopy(bArr2, this.c, bArr, i, min);
         this.c += min;
         this.d -= min;

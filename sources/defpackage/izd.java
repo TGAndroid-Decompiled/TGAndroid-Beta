@@ -1,17 +1,19 @@
 package defpackage;
-public final class izd implements gz7 {
-    public static final izd a = new Object();
 
-    static {
-        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)), 4)));
+import java.util.concurrent.Executor;
+public final class izd {
+    public static final izd d = new izd();
+    public final Runnable a;
+    public final Executor b;
+    public izd c;
+
+    public izd() {
+        this.a = null;
+        this.b = null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public izd(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

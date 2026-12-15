@@ -1,35 +1,6 @@
 package defpackage;
+public interface zn5 {
+    z68 a(vn5 vn5Var, rn5 rn5Var);
 
-import j$.util.Objects;
-public final class zn5 {
-    public final is4 a;
-    public final String b;
-    public final String c;
-
-    public zn5(is4 is4Var, String str, String str2) {
-        hs4 a = is4Var.a();
-        a.a = null;
-        a.l = null;
-        this.a = new is4(a);
-        this.b = str;
-        this.c = str2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof zn5) {
-                zn5 zn5Var = (zn5) obj;
-                if (this.a.equals(zn5Var.a) && Objects.equals(this.b, zn5Var.b) && Objects.equals(this.c, zn5Var.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c);
-    }
+    z68 c();
 }

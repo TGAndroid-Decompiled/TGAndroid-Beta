@@ -1,35 +1,37 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class sc5 implements smc {
+import android.content.DialogInterface;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class sc5 implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final vf5 b;
+    public final xf5 b;
 
-    public sc5(vf5 vf5Var, byte b) {
+    public sc5(xf5 xf5Var, byte b) {
         this.a = b;
-        this.b = vf5Var;
+        this.b = xf5Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        vf5 vf5Var = this.b;
-        TLRPC.Updates updates = (TLRPC.Updates) obj;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+        xf5 xf5Var = this.b;
         switch (b) {
             case 0:
-                if (updates != null) {
-                    mj7.s1(vf5Var.j1.a).Z3(updates, false);
-                } else {
-                    vf5Var.getClass();
-                }
-                bm.f3(new lc5(vf5Var, (byte) 8));
-                return;
-            default:
-                if (updates != null) {
-                    mj7.s1(vf5Var.j1.a).Z3(updates, false);
+                e S = LaunchActivity.S();
+                if (xf5Var.n2 && (S instanceof gw1)) {
+                    ((gw1) S).fa(true, true);
                     return;
                 }
+                return;
+            case 1:
+                xf5Var.dismiss();
+                return;
+            case 2:
+                xf5Var.g2 = null;
+                return;
+            default:
+                xf5Var.u3 = null;
                 return;
         }
     }

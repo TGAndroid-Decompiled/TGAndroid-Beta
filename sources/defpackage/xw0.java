@@ -5,10 +5,10 @@ public final class xw0 implements Runnable {
     public final Object c;
     public final Object d;
 
-    public xw0(gw1 gw1Var, t06 t06Var, String str) {
+    public xw0(gw1 gw1Var, v06 v06Var, String str) {
         this.a = (byte) 28;
         this.b = gw1Var;
-        this.d = t06Var;
+        this.d = v06Var;
         this.c = str;
     }
 

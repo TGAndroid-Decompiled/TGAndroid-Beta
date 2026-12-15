@@ -29,13 +29,13 @@ public final class bx3 implements Runnable {
                 cx3Var.h();
                 ArrayList arrayList = cx3Var.a;
                 if (!arrayList.isEmpty()) {
-                    ((dza) arrayList.get(0)).q = new bx3(cx3Var, (byte) 3);
+                    ((fza) arrayList.get(0)).q = new bx3(cx3Var, (byte) 3);
                     float sqrt = (float) Math.sqrt(Math.pow(cx3Var.getHeight(), 2.0d) + Math.pow(cx3Var.getWidth(), 2.0d));
                     int size = arrayList.size();
                     while (i < size) {
                         Object obj = arrayList.get(i);
                         i++;
-                        ((dza) obj).j(cx3Var.w, cx3Var.x, sqrt, true);
+                        ((fza) obj).j(cx3Var.w, cx3Var.x, sqrt, true);
                     }
                     return;
                 }

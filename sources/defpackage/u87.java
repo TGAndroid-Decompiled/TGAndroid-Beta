@@ -1,57 +1,22 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.View;
-public interface u87 {
-    boolean a();
+import android.view.MenuItem;
+public final class u87 implements MenuItem.OnActionExpandListener {
+    public final MenuItem.OnActionExpandListener a;
+    public final v87 b;
 
-    void b(lva lvaVar, t7 t7Var);
+    public u87(v87 v87Var, MenuItem.OnActionExpandListener onActionExpandListener) {
+        this.b = v87Var;
+        this.a = onActionExpandListener;
+    }
 
-    boolean c(t7 t7Var, RectF rectF);
+    @Override
+    public final boolean onMenuItemActionCollapse(MenuItem menuItem) {
+        return this.a.onMenuItemActionCollapse(this.b.f(menuItem));
+    }
 
-    boolean e();
-
-    boolean f(t7 t7Var);
-
-    boolean g();
-
-    int getButtonsGlassBackgroundColor();
-
-    jm0 getButtonsGlassColorProvider();
-
-    int getMenuAnchorTint();
-
-    int getMenuDimAlpha();
-
-    int getMenuExtraBelow();
-
-    jm0 getMenuGlassColorProvider();
-
-    View getMenuHostView();
-
-    int getMenuMaxHeight();
-
-    ayb getMenuResourcesProvider();
-
-    int getMenuRise();
-
-    int getMenuShiftX();
-
-    int getMenuShiftY();
-
-    View getMenuView();
-
-    lva getOpenMenuOverlay();
-
-    boolean h();
-
-    boolean i();
-
-    boolean j(t7 t7Var);
-
-    rm0 k(lva lvaVar);
-
-    boolean l();
-
-    void setMenuGlassFrostedProgress(float f);
+    @Override
+    public final boolean onMenuItemActionExpand(MenuItem menuItem) {
+        return this.a.onMenuItemActionExpand(this.b.f(menuItem));
+    }
 }

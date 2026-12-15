@@ -1,34 +1,39 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stars;
-public final class c2b implements Runnable {
+import android.view.View;
+import android.widget.TextView;
+public final class c2b implements View.OnLayoutChangeListener {
     public final byte a;
-    public final p b;
-    public final k61[] c;
-    public final TL_stars.UniqueStarGiftValueInfo d;
-    public final String e;
+    public final TextView b;
+    public final Object c;
 
-    public c2b(p pVar, k61[] k61VarArr, TL_stars.UniqueStarGiftValueInfo uniqueStarGiftValueInfo, String str, byte b) {
+    public c2b(TextView textView, Object obj, byte b) {
         this.a = b;
-        this.b = pVar;
-        this.c = k61VarArr;
-        this.d = uniqueStarGiftValueInfo;
-        this.e = str;
+        this.b = textView;
+        this.c = obj;
     }
 
     @Override
-    public final void run() {
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
         byte b = this.a;
-        String str = this.e;
-        TL_stars.UniqueStarGiftValueInfo uniqueStarGiftValueInfo = this.d;
-        k61[] k61VarArr = this.c;
-        p pVar = this.b;
+        Object obj = this.c;
+        TextView textView = this.b;
         switch (b) {
             case 0:
-                pVar.a(k61VarArr[0], ii6.a0(null, null, 2131749317, mj0.h().e(uniqueStarGiftValueInfo.floor_price, uniqueStarGiftValueInfo.currency), str));
+                CharSequence charSequence = (CharSequence) obj;
+                if (i3 - i != i7 - i5) {
+                    bm.f3(new dra(textView, charSequence, (byte) 13));
+                    return;
+                }
                 return;
             default:
-                pVar.a(k61VarArr[0], ii6.a0(null, null, 2131749325, mj0.h().e(uniqueStarGiftValueInfo.average_price, uniqueStarGiftValueInfo.currency), str));
+                id6 id6Var = (id6) textView;
+                k61 k61Var = (k61) obj;
+                if (id6Var.getLayout() != null && id6Var.getLayout().getLineCount() > 0) {
+                    int left = id6Var.getLeft();
+                    k61Var.setTranslationX(Math.min(0.0f, ((id6Var.getLayout().getLineRight(0) + (id6Var.getPaddingLeft() + left)) + bm.M(6.0f)) - k61Var.getLeft()));
+                    return;
+                }
                 return;
         }
     }

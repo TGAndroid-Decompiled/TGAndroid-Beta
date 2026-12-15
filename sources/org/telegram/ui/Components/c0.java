@@ -4,12 +4,12 @@ import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
-public final class c0 extends dg9 {
+public final class c0 extends fg9 {
     public Context c;
     public ArrayList d;
 
     @Override
-    public final boolean D(fh9 fh9Var) {
+    public final boolean D(hh9 hh9Var) {
         return true;
     }
 
@@ -31,38 +31,38 @@ public final class c0 extends dg9 {
     }
 
     @Override
-    public final void t(fh9 fh9Var, int i) {
+    public final void t(hh9 hh9Var, int i) {
         int c;
-        if (fh9Var.f == 0) {
+        if (hh9Var.f == 0) {
             boolean z = true;
-            izb izbVar = (izb) ((ArrayList) this.d.get(i - 1)).get(0);
-            if (izbVar.e == eyb.ye) {
+            kzb kzbVar = (kzb) ((ArrayList) this.d.get(i - 1)).get(0);
+            if (kzbVar.e == gyb.ye) {
                 c = 0;
             } else {
-                c = izbVar.c();
+                c = kzbVar.c();
             }
-            fvb fvbVar = (fvb) fh9Var.a;
-            fvbVar.a.setText(rbf.c(izbVar.e));
-            fvbVar.b = c;
+            hvb hvbVar = (hvb) hh9Var.a;
+            hvbVar.a.setText(tbf.c(kzbVar.e));
+            hvbVar.b = c;
             if (c != 0) {
                 z = false;
             }
-            fvbVar.setWillNotDraw(z);
-            fvbVar.invalidate();
+            hvbVar.setWillNotDraw(z);
+            hvbVar.invalidate();
         }
     }
 
     @Override
-    public final fh9 x(ViewGroup viewGroup, int i) {
-        View fvbVar;
+    public final hh9 x(ViewGroup viewGroup, int i) {
+        View hvbVar;
         Context context = this.c;
         if (i != 0) {
-            fvbVar = new View(context);
-            fvbVar.setLayoutParams(new rg9(-1, bm.M(56.0f)));
+            hvbVar = new View(context);
+            hvbVar.setLayoutParams(new tg9(-1, bm.M(56.0f)));
         } else {
-            fvbVar = new fvb(context);
-            fvbVar.setLayoutParams(new rg9(-1, -2));
+            hvbVar = new hvb(context);
+            hvbVar.setLayoutParams(new tg9(-1, -2));
         }
-        return new fh9(fvbVar);
+        return new hh9(hvbVar);
     }
 }

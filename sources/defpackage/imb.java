@@ -1,20 +1,11 @@
 package defpackage;
 
 import android.content.Context;
-public final class imb extends ep5 {
-    public final qmb a;
+public final class imb extends fp5 {
+    public final smb S0;
 
-    public imb(qmb qmbVar, Context context) {
-        super(context);
-        this.a = qmbVar;
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        k40 k40Var = this.a.G0;
-        if (k40Var != null) {
-            k40Var.m();
-        }
+    public imb(smb smbVar, int i, Context context, smb smbVar2, s83 s83Var) {
+        super(i, context, smbVar2, s83Var);
+        this.S0 = smbVar;
     }
 }

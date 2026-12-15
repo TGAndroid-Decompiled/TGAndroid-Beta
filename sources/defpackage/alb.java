@@ -1,26 +1,20 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class alb implements ValueAnimator.AnimatorUpdateListener {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class alb extends AnimatorListenerAdapter {
     public final byte a;
-    public final xlb b;
+    public final byte b;
+    public final zlb c;
 
-    public alb(xlb xlbVar, byte b) {
-        this.a = b;
-        this.b = xlbVar;
+    public alb(zlb zlbVar, int i, int i2) {
+        this.c = zlbVar;
+        this.a = i;
+        this.b = i2;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        xlb xlbVar = this.b;
-        switch (b) {
-            case 0:
-                xlbVar.d1.m();
-                return;
-            default:
-                xlbVar.n0();
-                return;
-        }
+    public final void onAnimationEnd(Animator animator) {
+        this.c.M(this.a, this.b);
     }
 }

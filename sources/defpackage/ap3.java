@@ -84,7 +84,7 @@ public final class ap3 implements Runnable {
                 }
                 jp3Var2.m = false;
                 if (z4) {
-                    mj7.e1().edit().putLong("tinyasr_checked_" + jp3Var2.a, System.currentTimeMillis()).apply();
+                    oj7.e1().edit().putLong("tinyasr_checked_" + jp3Var2.a, System.currentTimeMillis()).apply();
                 }
                 boolean D = DictationAsr.D(jp3Var2);
                 synchronized (jp3Var2.p) {

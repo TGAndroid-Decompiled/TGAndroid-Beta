@@ -19,7 +19,7 @@ public final class xz0 implements InvocationHandler {
         } catch (InvocationTargetException e) {
             throw e.getTargetException();
         } catch (ReflectiveOperationException e2) {
-            hy9.d("Reflection failed for method ", method, e2);
+            jy9.d("Reflection failed for method ", method, e2);
             return null;
         }
     }

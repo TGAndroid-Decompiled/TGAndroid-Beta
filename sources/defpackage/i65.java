@@ -1,16 +1,8 @@
 package defpackage;
 
-import java.util.Collections;
-import java.util.Set;
-import java.util.WeakHashMap;
-public abstract class i65 {
-    public static final Set a = Collections.newSetFromMap(new WeakHashMap());
+import android.os.Bundle;
+public interface i65 {
+    void onConnected(Bundle bundle);
 
-    public boolean b(pjd pjdVar) {
-        throw new UnsupportedOperationException();
-    }
-
-    public void e() {
-        throw new UnsupportedOperationException();
-    }
+    void onConnectionSuspended(int i);
 }

@@ -1,30 +1,30 @@
 package defpackage;
-public final class nz5 implements Runnable {
-    public final byte a;
-    public final n7 b;
 
-    public nz5(n7 n7Var, byte b) {
-        this.a = b;
-        this.b = n7Var;
+import android.content.Context;
+public final class nz5 extends qvb {
+    public final oz5 E;
+    public final ex3 x;
+    public boolean y;
+
+    public nz5(oz5 oz5Var, Context context) {
+        super(context);
+        this.E = oz5Var;
+        this.x = new ex3(this, (byte) 18);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        n7 n7Var = this.b;
-        switch (b) {
-            case 0:
-                bm.H3(n7Var);
-                return;
-            case 1:
-                bm.H3(n7Var);
-                return;
-            case 2:
-                bm.H3(n7Var);
-                return;
-            default:
-                bm.H3(n7Var);
-                return;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ex3 ex3Var = this.x;
+        bm.r(ex3Var);
+        if (this.y) {
+            bm.g3(ex3Var, 500L);
         }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        bm.r(this.x);
     }
 }

@@ -1,12 +1,12 @@
 package defpackage;
 
 import java.util.concurrent.ThreadPoolExecutor;
-public final class k04 extends hve {
-    public final hve a;
+public final class k04 extends jve {
+    public final jve a;
     public final ThreadPoolExecutor b;
 
-    public k04(hve hveVar, ThreadPoolExecutor threadPoolExecutor) {
-        this.a = hveVar;
+    public k04(jve jveVar, ThreadPoolExecutor threadPoolExecutor) {
+        this.a = jveVar;
         this.b = threadPoolExecutor;
     }
 
@@ -21,10 +21,10 @@ public final class k04 extends hve {
     }
 
     @Override
-    public final void b(q9d q9dVar) {
+    public final void b(s9d s9dVar) {
         ThreadPoolExecutor threadPoolExecutor = this.b;
         try {
-            this.a.b(q9dVar);
+            this.a.b(s9dVar);
         } finally {
             threadPoolExecutor.shutdown();
         }

@@ -17,7 +17,7 @@ public final class ge0 implements fc1 {
             if (es3Var != null) {
                 es3Var.dispose();
             } else {
-                ey5.e("handle");
+                gy5.e("handle");
                 throw null;
             }
         }

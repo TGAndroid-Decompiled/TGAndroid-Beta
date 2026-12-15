@@ -30,7 +30,7 @@ public final class xt4 implements LayoutInflater.Factory2 {
         }
         if ("fragment".equals(str)) {
             String attributeValue = attributeSet.getAttributeValue(null, "class");
-            TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, xa9.a);
+            TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, za9.a);
             int i2 = 0;
             if (attributeValue == null) {
                 attributeValue = obtainStyledAttributes.getString(0);
@@ -122,7 +122,7 @@ public final class xt4 implements LayoutInflater.Factory2 {
                     et4Var.W = viewGroup;
                     g.j();
                     g.i();
-                    trb.b(jo4.x("Fragment ", attributeValue, " did not create a view."));
+                    vrb.b(jo4.x("Fragment ", attributeValue, " did not create a view."));
                     return null;
                 }
             }

@@ -1,15 +1,17 @@
 package defpackage;
-public final class yzd {
-    public static final yzd a;
-    public static final yzd[] b;
+public final class yzd implements iz7 {
+    public static final yzd a = new Object();
 
     static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new yzd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)), 4)));
     }
 
-    public static yzd[] values() {
-        return (yzd[]) b.clone();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

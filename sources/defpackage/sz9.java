@@ -1,25 +1,29 @@
 package defpackage;
 
-import android.view.Surface;
-public final class sz9 implements o0a {
-    public final d0a a;
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
+public final class sz9 implements vd, yz7 {
+    public final f0a a;
 
-    public sz9(d0a d0aVar) {
-        this.a = d0aVar;
+    public sz9(f0a f0aVar) {
+        this.a = f0aVar;
     }
 
     @Override
-    public final void a(int i, int i2) {
-        bm.f3(new gu(this, i / i2, (byte) 4));
+    public final void o(de deVar, int i) {
+        if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().hangUp(1);
+        }
+        this.a.dismiss();
+        uv7.e().k(uv7.w2, new Object[0]);
     }
 
     @Override
-    public final boolean b() {
-        return true;
-    }
-
-    @Override
-    public final Surface getSurface() {
-        return this.a.r0;
+    public final rdd r1(View view, rdd rddVar) {
+        xw5 g = rddVar.a.g(647);
+        f0a f0aVar = this.a;
+        f0aVar.R = g;
+        f0aVar.f.requestLayout();
+        return rdd.b;
     }
 }

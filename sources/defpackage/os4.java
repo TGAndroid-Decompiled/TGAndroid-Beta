@@ -27,7 +27,7 @@ public final class os4 extends Drawable {
         if (i == 0) {
             drawable.setBounds(bounds);
         } else {
-            drawable.setBounds((int) qs9.w(bounds.width(), 2.0f, f, bounds.centerX()), (int) qs9.w(bounds.height(), 2.0f, f, bounds.centerY()), (int) o40.B(bounds.width(), 2.0f, f, bounds.centerX()), (int) o40.B(bounds.height(), 2.0f, f, bounds.centerY()));
+            drawable.setBounds((int) ss9.w(bounds.width(), 2.0f, f, bounds.centerX()), (int) ss9.w(bounds.height(), 2.0f, f, bounds.centerY()), (int) o40.B(bounds.width(), 2.0f, f, bounds.centerX()), (int) o40.B(bounds.height(), 2.0f, f, bounds.centerY()));
         }
         drawable.draw(canvas);
     }

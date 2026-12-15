@@ -12,8 +12,8 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.HashSet;
-public final class fb extends FrameLayout implements xxb {
-    public final ayb a;
+public final class fb extends FrameLayout implements zxb {
+    public final cyb a;
     public final mf0 b;
     public final LinearLayout c;
     public final FrameLayout.LayoutParams d;
@@ -26,15 +26,15 @@ public final class fb extends FrameLayout implements xxb {
     public final Paint w;
     public boolean x;
 
-    public fb(Context context, ayb aybVar) {
+    public fb(Context context, cyb cybVar) {
         super(context);
         this.w = new Paint(1);
-        this.a = aybVar;
-        t9f.b(this, 0.03f, 1.25f);
+        this.a = cybVar;
+        v9f.b(this, 0.03f, 1.25f);
         mf0 mf0Var = new mf0(context);
         this.b = mf0Var;
         mf0Var.setRoundRadius(bm.M(6.0f));
-        addView(mf0Var, j3f.d(32, 32.0f, 19, 10.0f, 8.0f, 8.0f, 8.0f));
+        addView(mf0Var, l3f.d(32, 32.0f, 19, 10.0f, 8.0f, 8.0f, 8.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         this.c = linearLayout;
         linearLayout.setOrientation(1);
@@ -44,14 +44,14 @@ public final class fb extends FrameLayout implements xxb {
         textView.setMaxLines(1);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView.setEllipsize(truncateAt);
-        linearLayout.addView(textView, j3f.r(-1, -2, 51));
+        linearLayout.addView(textView, l3f.r(-1, -2, 51));
         TextView textView2 = new TextView(context);
         this.f = textView2;
         textView2.setTextSize(1, 13.0f);
         textView2.setMaxLines(1);
         textView2.setEllipsize(truncateAt);
-        linearLayout.addView(textView2, j3f.t(-1, -2, 51, 0, 3, 0, 0));
-        FrameLayout.LayoutParams d = j3f.d(-1, -2.0f, 19, 64.0f, 0.0f, 70.0f, 0.0f);
+        linearLayout.addView(textView2, l3f.t(-1, -2, 51, 0, 3, 0, 0));
+        FrameLayout.LayoutParams d = l3f.d(-1, -2.0f, 19, 64.0f, 0.0f, 70.0f, 0.0f);
         this.d = d;
         addView(linearLayout, d);
         TextView textView3 = new TextView(context);
@@ -61,24 +61,24 @@ public final class fb extends FrameLayout implements xxb {
         textView3.setEllipsize(truncateAt);
         textView3.setGravity(5);
         textView3.setTextAlignment(6);
-        addView(textView3, j3f.d(-2, -2.0f, 21, 64.0f, -10.0f, 12.0f, 0.0f));
+        addView(textView3, l3f.d(-2, -2.0f, 21, 64.0f, -10.0f, 12.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.n = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(2131230878);
-        addView(imageView, j3f.d(32, 32.0f, 21, 8.0f, 8.0f, 8.0f, 8.0f));
-        cb cbVar = new cb(this, getContext(), aybVar, (byte) 0);
+        addView(imageView, l3f.d(32, 32.0f, 21, 8.0f, 8.0f, 8.0f, 8.0f));
+        cb cbVar = new cb(this, getContext(), cybVar, (byte) 0);
         this.r = cbVar;
-        cbVar.b(-1, eyb.X5, eyb.e7);
+        cbVar.b(-1, gyb.X5, gyb.e7);
         cbVar.setDrawUnchecked(false);
         cbVar.setDrawBackgroundAsArc(3);
-        addView(cbVar, j3f.d(24, 24.0f, 19, 26.0f, 12.0f, 0.0f, 0.0f));
+        addView(cbVar, l3f.d(24, 24.0f, 19, 26.0f, 12.0f, 0.0f, 0.0f));
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(eyb.X5));
-        hashSet.add(Integer.valueOf(eyb.A6));
+        hashSet.add(Integer.valueOf(gyb.X5));
+        hashSet.add(Integer.valueOf(gyb.A6));
     }
 
     @Override
@@ -100,16 +100,16 @@ public final class fb extends FrameLayout implements xxb {
 
     @Override
     public final void updateColors() {
-        int i = eyb.X5;
-        ayb aybVar = this.a;
-        int u0 = eyb.u0(i, aybVar);
-        int u02 = eyb.u0(eyb.A6, aybVar);
+        int i = gyb.X5;
+        cyb cybVar = this.a;
+        int u0 = gyb.u0(i, cybVar);
+        int u02 = gyb.u0(gyb.A6, cybVar);
         this.s = u02;
         this.e.setTextColor(u02);
-        this.f.setTextColor(eyb.s(u0, eyb.p1(0.55f, u02)));
-        this.h.setTextColor(eyb.p1(0.55f, u02));
-        this.n.setColorFilter(new PorterDuffColorFilter(eyb.p1(0.6f, u02), PorterDuff.Mode.SRC_IN));
-        this.w.setColor(eyb.p1(0.1f, u02));
+        this.f.setTextColor(gyb.s(u0, gyb.p1(0.55f, u02)));
+        this.h.setTextColor(gyb.p1(0.55f, u02));
+        this.n.setColorFilter(new PorterDuffColorFilter(gyb.p1(0.6f, u02), PorterDuff.Mode.SRC_IN));
+        this.w.setColor(gyb.p1(0.1f, u02));
         this.b.invalidate();
     }
 }

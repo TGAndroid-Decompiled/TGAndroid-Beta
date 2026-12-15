@@ -28,7 +28,7 @@ public final class tk3 extends ym3 {
         de deVar = new de(3, null, om3Var.getParentActivity());
         TLRPC.RequestPeerType requestPeerType = om3Var.H;
         if (requestPeerType instanceof TLRPC.TL_requestPeerTypeBroadcast) {
-            Bundle j = e37.j(0, "step");
+            Bundle j = g37.j(0, "step");
             Boolean bool = om3Var.H.has_username;
             if (bool != null) {
                 j.putBoolean("forcePublic", bool.booleanValue());
@@ -48,9 +48,9 @@ public final class tk3 extends ym3 {
             }
             bundle.putInt("chatType", i);
             bundle.putBoolean("canToggleTopics", false);
-            hj5 hj5Var = new hj5(bundle);
-            hj5Var.X = new ll3(om3Var, deVar);
-            om3Var.presentFragment(hj5Var);
+            jj5 jj5Var = new jj5(bundle);
+            jj5Var.X = new ll3(om3Var, deVar);
+            om3Var.presentFragment(jj5Var);
         }
     }
 
@@ -58,7 +58,7 @@ public final class tk3 extends ym3 {
     public final void M(TLRPC.User user) {
         int i;
         i = ((e) this.d0).currentAccount;
-        mj7.s1(i).H3(null, user, null, 0, null, false, false);
+        oj7.s1(i).H3(null, user, null, 0, null, false, false);
     }
 
     @Override
@@ -97,7 +97,7 @@ public final class tk3 extends ym3 {
         if (ki3Var.getMessage() != null) {
             om3 om3Var = this.d0;
             i = ((e) om3Var).currentAccount;
-            TLRPC.TL_forumTopic f = om3Var.getMessagesController().j4.f(-ki3Var.getDialogId(), bb7.c2(i, ki3Var.getMessage().k, true, false));
+            TLRPC.TL_forumTopic f = om3Var.getMessagesController().j4.f(-ki3Var.getDialogId(), db7.c2(i, ki3Var.getMessage().k, true, false));
             if (f != null) {
                 if (om3Var.n2) {
                     om3Var.k3(ki3Var.getDialogId(), f.id, false, null);

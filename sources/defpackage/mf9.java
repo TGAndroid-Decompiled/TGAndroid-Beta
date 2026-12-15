@@ -1,28 +1,50 @@
 package defpackage;
-public abstract class mf9 extends dg9 {
-    public boolean E(eg9 eg9Var) {
-        return true;
+
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class mf9 extends Drawable {
+    public final Paint a = new Paint(1);
+    public final View b;
+    final Path c;
+    public final RectF d;
+    public final gg9 e;
+
+    public mf9(gg9 gg9Var, View view, Path path, RectF rectF) {
+        this.e = gg9Var;
+        this.b = view;
+        this.c = path;
+        this.d = rectF;
     }
 
-    public String F(int i) {
-        return null;
+    @Override
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        View view = this.b;
+        canvas.translate(-view.getX(), -view.getY());
+        canvas.clipPath(this.c);
+        int u0 = gyb.u0(gyb.X5, this.e.o2);
+        Paint paint = this.a;
+        paint.setColor(hp2.o(u0, paint.getAlpha()));
+        canvas.drawRect(this.d, paint);
+        canvas.restore();
     }
 
-    public void G(eg9 eg9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
+    @Override
+    public final int getOpacity() {
+        return -2;
     }
 
-    public float H(eg9 eg9Var) {
-        return eg9Var.computeVerticalScrollOffset() / ((e() * eg9Var.getChildAt(0).getMeasuredHeight()) - eg9Var.getMeasuredHeight());
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
     }
 
-    public void I() {
-    }
-
-    public void J(eg9 eg9Var) {
-    }
-
-    public void K() {
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

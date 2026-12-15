@@ -2,7 +2,7 @@ package defpackage;
 
 import android.graphics.drawable.Drawable;
 import org.telegram.ui.PhotoViewer;
-public final class e01 implements xqc {
+public final class e01 implements zqc {
     public int a;
     public boolean b;
     public Object c;
@@ -12,23 +12,23 @@ public final class e01 implements xqc {
         this.d = photoViewer;
     }
 
-    public final kha a(nja njaVar) {
-        kha khaVar;
+    public final mha a(pja pjaVar) {
+        mha mhaVar;
         synchronized (this.c) {
             int d = d();
-            khaVar = new kha(d, njaVar);
+            mhaVar = new mha(d, pjaVar);
             if (this.b) {
-                khaVar.o();
+                mhaVar.o();
             } else {
-                ((pt) this.d).put(Integer.valueOf(d), khaVar);
+                ((pt) this.d).put(Integer.valueOf(d), mhaVar);
             }
         }
-        return khaVar;
+        return mhaVar;
     }
 
     public final void b(int i) {
         PhotoViewer photoViewer = (PhotoViewer) this.d;
-        Object obj = yqc.g0;
+        Object obj = arc.g0;
         if (i == 2) {
             Drawable[] drawableArr = PhotoViewer.f9;
             photoViewer.m();
@@ -37,12 +37,12 @@ public final class e01 implements xqc {
                 photoViewer.k();
                 photoViewer.c8 = -1L;
             }
-            gl8 gl8Var = photoViewer.g0;
-            if (gl8Var != null && gl8Var.y) {
-                z = gl8Var.H;
+            jl8 jl8Var = photoViewer.g0;
+            if (jl8Var != null && jl8Var.y) {
+                z = jl8Var.H;
             } else {
-                vpc vpcVar = photoViewer.G2;
-                if (vpcVar == null || !vpcVar.c0()) {
+                xpc xpcVar = photoViewer.G2;
+                if (xpcVar == null || !xpcVar.c0()) {
                     z = false;
                 }
             }
@@ -57,16 +57,16 @@ public final class e01 implements xqc {
 
     public final void c(int i) {
         PhotoViewer photoViewer = (PhotoViewer) this.d;
-        j38 j38Var = (j38) this.c;
-        if (j38Var != null) {
-            bm.r(j38Var);
-            ((j38) this.c).run();
+        j28 j28Var = (j28) this.c;
+        if (j28Var != null) {
+            bm.r(j28Var);
+            ((j28) this.c).run();
         }
         Drawable[] drawableArr = PhotoViewer.f9;
         photoViewer.m();
         int i2 = photoViewer.d2;
         if (i2 == 1 && photoViewer.A2 != null) {
-            Object obj = yqc.g0;
+            Object obj = arc.g0;
             if (i == 2) {
                 photoViewer.k();
                 photoViewer.c8 = photoViewer.C8;
@@ -95,11 +95,11 @@ public final class e01 implements xqc {
 
     public final void e(float f) {
         PhotoViewer photoViewer = (PhotoViewer) this.d;
-        vpc vpcVar = photoViewer.G2;
-        if (vpcVar == null) {
+        xpc xpcVar = photoViewer.G2;
+        if (xpcVar == null) {
             return;
         }
-        if (vpcVar.c0()) {
+        if (xpcVar.c0()) {
             photoViewer.H2 = false;
             photoViewer.G2.f0();
             photoViewer.f0.invalidate();
@@ -114,7 +114,7 @@ public final class e01 implements xqc {
     public final void f(float f) {
         PhotoViewer photoViewer = (PhotoViewer) this.d;
         this.a = (int) (photoViewer.p8 * f);
-        if (hoa.o() == 2) {
+        if (joa.o() == 2) {
             photoViewer.C1(this.a);
             if (photoViewer.d2 == 1) {
                 long j = this.a;
@@ -124,10 +124,10 @@ public final class e01 implements xqc {
                 }
             }
             this.c = null;
-        } else if (((j38) this.c) == null) {
-            j38 j38Var = new j38(this, (byte) 24);
-            this.c = j38Var;
-            bm.g3(j38Var, 100L);
+        } else if (((j28) this.c) == null) {
+            j28 j28Var = new j28(this, (byte) 25);
+            this.c = j28Var;
+            bm.g3(j28Var, 100L);
         }
     }
 

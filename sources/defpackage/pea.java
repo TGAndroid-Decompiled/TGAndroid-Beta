@@ -1,53 +1,52 @@
 package defpackage;
 
 import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
 public final class pea implements Runnable {
-    public final qd7 E;
-    public final fr8 F;
-    public final ArrayList G;
-    public final ArrayList H;
-    public final ArrayList a;
+    public final TL_stories.StoryItem E;
+    public final dea F;
+    public final long G;
+    public final boolean H;
+    public final long I;
+    public final sea J;
+    public final hr8 a;
     public final ArrayList b;
-    public final k5 c;
-    public final ArrayList d;
-    public final long e;
-    public final bb7 f;
-    public final bb7 h;
-    public final vv1 n;
-    public final boolean r;
-    public final int s;
-    public final bea w;
-    public final long x;
-    public final long y;
+    public final long c;
+    public final k5 d;
+    public final CharSequence e;
+    public final boolean f;
+    public final ArrayList h;
+    public final db7 n;
+    public final db7 r;
+    public final db7 s;
+    public final boolean w;
+    public final int x;
+    public final int y;
 
-    public pea(ArrayList arrayList, ArrayList arrayList2, k5 k5Var, ArrayList arrayList3, long j, bb7 bb7Var, bb7 bb7Var2, vv1 vv1Var, boolean z, int i, bea beaVar, long j2, long j3, qd7 qd7Var, fr8 fr8Var, ArrayList arrayList4, ArrayList arrayList5) {
-        this.a = arrayList;
-        this.b = arrayList2;
-        this.c = k5Var;
-        this.d = arrayList3;
-        this.e = j;
-        this.f = bb7Var;
-        this.h = bb7Var2;
-        this.n = vv1Var;
-        this.r = z;
-        this.s = i;
-        this.w = beaVar;
-        this.x = j2;
-        this.y = j3;
-        this.E = qd7Var;
-        this.F = fr8Var;
-        this.G = arrayList4;
-        this.H = arrayList5;
+    public pea(hr8 hr8Var, ArrayList arrayList, long j, k5 k5Var, CharSequence charSequence, boolean z, ArrayList arrayList2, db7 db7Var, db7 db7Var2, db7 db7Var3, boolean z2, int i, int i2, TL_stories.StoryItem storyItem, dea deaVar, long j2, boolean z3, long j3, sea seaVar) {
+        this.a = hr8Var;
+        this.b = arrayList;
+        this.c = j;
+        this.d = k5Var;
+        this.e = charSequence;
+        this.f = z;
+        this.h = arrayList2;
+        this.n = db7Var;
+        this.r = db7Var2;
+        this.s = db7Var3;
+        this.w = z2;
+        this.x = i;
+        this.y = i2;
+        this.E = storyItem;
+        this.F = deaVar;
+        this.G = j2;
+        this.H = z3;
+        this.I = j3;
+        this.J = seaVar;
     }
 
     @Override
     public final void run() {
-        ArrayList arrayList = this.a;
-        boolean isEmpty = arrayList.isEmpty();
-        ArrayList arrayList2 = this.b;
-        if (isEmpty && arrayList2.isEmpty()) {
-            return;
-        }
-        rga.U(this.s, this.e, 0L, this.x, this.y, this.c, this.n, null, this.f, this.h, null, this.E, this.F, this.w, null, null, arrayList, this.d, arrayList2, null, this.G, this.H, null, this.r, false);
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pea.run():void");
     }
 }

@@ -1,52 +1,17 @@
 package defpackage;
-public abstract class s4f {
-    public static Integer a(String str) {
-        if (str != null) {
-            switch (str.hashCode()) {
-                case -1118317585:
-                    if (str.equals("REPEAT_ALL_AND_SHUFFLE")) {
-                        return 3;
-                    }
-                    return null;
-                case -962896020:
-                    if (str.equals("REPEAT_SINGLE")) {
-                        return 2;
-                    }
-                    return null;
-                case 1645938909:
-                    if (str.equals("REPEAT_ALL")) {
-                        return 1;
-                    }
-                    return null;
-                case 1645952171:
-                    if (str.equals("REPEAT_OFF")) {
-                        return 0;
-                    }
-                    return null;
-                default:
-                    return null;
-            }
-        }
-        return null;
+public final class s4f implements iz7 {
+    public static final s4f a = new Object();
+
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)));
     }
 
-    public static String b(Integer num) {
-        if (num != null) {
-            int intValue = num.intValue();
-            if (intValue != 0) {
-                if (intValue != 1) {
-                    if (intValue != 2) {
-                        if (intValue != 3) {
-                            return null;
-                        }
-                        return "REPEAT_ALL_AND_SHUFFLE";
-                    }
-                    return "REPEAT_SINGLE";
-                }
-                return "REPEAT_ALL";
-            }
-            return "REPEAT_OFF";
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        return null;
+        throw new ClassCastException();
     }
 }

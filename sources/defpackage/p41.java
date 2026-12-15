@@ -47,21 +47,21 @@ public final class p41 implements Parcelable.Creator {
             case 1:
                 int dataPosition = parcel.dataPosition();
                 if (parcel.readInt() == -204102970) {
-                    int z2 = n9f.z(parcel);
+                    int z2 = p9f.z(parcel);
                     while (parcel.dataPosition() < z2) {
                         int readInt = parcel.readInt();
                         char c = (char) readInt;
                         if (c != 1) {
                             if (c != 2) {
-                                n9f.y(parcel, readInt);
+                                p9f.y(parcel, readInt);
                             } else {
-                                z = n9f.n(parcel, readInt);
+                                z = p9f.n(parcel, readInt);
                             }
                         } else {
-                            ns2Var = (ns2) n9f.g(parcel, readInt, ns2.CREATOR);
+                            ns2Var = (ns2) p9f.g(parcel, readInt, ns2.CREATOR);
                         }
                     }
-                    n9f.m(parcel, z2);
+                    p9f.m(parcel, z2);
                     return new ip(ns2Var, z);
                 }
                 parcel.setDataPosition(dataPosition - 4);
@@ -80,68 +80,68 @@ public final class p41 implements Parcelable.Creator {
             case 5:
                 return new ve0(parcel);
             case 6:
-                int z3 = n9f.z(parcel);
+                int z3 = p9f.z(parcel);
                 while (parcel.dataPosition() < z3) {
                     int readInt2 = parcel.readInt();
                     if (((char) readInt2) != 1) {
-                        n9f.y(parcel, readInt2);
+                        p9f.y(parcel, readInt2);
                     } else {
-                        z = n9f.n(parcel, readInt2);
+                        z = p9f.n(parcel, readInt2);
                     }
                 }
-                n9f.m(parcel, z3);
+                p9f.m(parcel, z3);
                 return new al2(z);
             case 7:
-                int z4 = n9f.z(parcel);
+                int z4 = p9f.z(parcel);
                 while (parcel.dataPosition() < z4) {
-                    n9f.y(parcel, parcel.readInt());
+                    p9f.y(parcel, parcel.readInt());
                 }
-                n9f.m(parcel, z4);
+                p9f.m(parcel, z4);
                 return new Object();
             case 8:
-                int z5 = n9f.z(parcel);
+                int z5 = p9f.z(parcel);
                 while (parcel.dataPosition() < z5) {
                     int readInt3 = parcel.readInt();
                     if (((char) readInt3) != 1) {
-                        n9f.y(parcel, readInt3);
+                        p9f.y(parcel, readInt3);
                     } else {
-                        z = n9f.n(parcel, readInt3);
+                        z = p9f.n(parcel, readInt3);
                     }
                 }
-                n9f.m(parcel, z5);
+                p9f.m(parcel, z5);
                 return new el2(z);
             case 9:
-                int z6 = n9f.z(parcel);
+                int z6 = p9f.z(parcel);
                 while (parcel.dataPosition() < z6) {
                     int readInt4 = parcel.readInt();
                     if (((char) readInt4) != 1) {
-                        n9f.y(parcel, readInt4);
+                        p9f.y(parcel, readInt4);
                     } else {
-                        z = n9f.n(parcel, readInt4);
+                        z = p9f.n(parcel, readInt4);
                     }
                 }
-                n9f.m(parcel, z6);
+                p9f.m(parcel, z6);
                 return new kl2(z);
             case 10:
-                int z7 = n9f.z(parcel);
+                int z7 = p9f.z(parcel);
                 v33 v33Var = null;
                 while (parcel.dataPosition() < z7) {
                     int readInt5 = parcel.readInt();
                     char c2 = (char) readInt5;
                     if (c2 != 1) {
                         if (c2 != 2) {
-                            n9f.y(parcel, readInt5);
+                            p9f.y(parcel, readInt5);
                         } else {
-                            v33Var = (v33) n9f.g(parcel, readInt5, v33.CREATOR);
+                            v33Var = (v33) p9f.g(parcel, readInt5, v33.CREATOR);
                         }
                     } else {
-                        pendingIntent = (PendingIntent) n9f.g(parcel, readInt5, PendingIntent.CREATOR);
+                        pendingIntent = (PendingIntent) p9f.g(parcel, readInt5, PendingIntent.CREATOR);
                     }
                 }
-                n9f.m(parcel, z7);
+                p9f.m(parcel, z7);
                 return new p33(pendingIntent, v33Var);
             case 11:
-                int z8 = n9f.z(parcel);
+                int z8 = p9f.z(parcel);
                 String str2 = null;
                 Bundle bundle6 = null;
                 Bundle bundle7 = null;
@@ -152,50 +152,50 @@ public final class p41 implements Parcelable.Creator {
                     int readInt6 = parcel.readInt();
                     switch ((char) readInt6) {
                         case 1:
-                            str2 = n9f.h(parcel, readInt6);
+                            str2 = p9f.h(parcel, readInt6);
                             break;
                         case 2:
-                            bundle6 = n9f.a(parcel, readInt6);
+                            bundle6 = p9f.a(parcel, readInt6);
                             break;
                         case 3:
-                            bundle7 = n9f.a(parcel, readInt6);
+                            bundle7 = p9f.a(parcel, readInt6);
                             break;
                         case 4:
-                            str3 = n9f.h(parcel, readInt6);
+                            str3 = p9f.h(parcel, readInt6);
                             break;
                         case 5:
-                            str4 = n9f.h(parcel, readInt6);
+                            str4 = p9f.h(parcel, readInt6);
                             break;
                         case 6:
-                            resultReceiver = (ResultReceiver) n9f.g(parcel, readInt6, ResultReceiver.CREATOR);
+                            resultReceiver = (ResultReceiver) p9f.g(parcel, readInt6, ResultReceiver.CREATOR);
                             break;
                         default:
-                            n9f.y(parcel, readInt6);
+                            p9f.y(parcel, readInt6);
                             break;
                     }
                 }
-                n9f.m(parcel, z8);
+                p9f.m(parcel, z8);
                 return new t33(str2, bundle6, bundle7, str3, str4, resultReceiver);
             case 12:
-                int z9 = n9f.z(parcel);
+                int z9 = p9f.z(parcel);
                 Bundle bundle8 = null;
                 while (parcel.dataPosition() < z9) {
                     int readInt7 = parcel.readInt();
                     char c3 = (char) readInt7;
                     if (c3 != 1) {
                         if (c3 != 2) {
-                            n9f.y(parcel, readInt7);
+                            p9f.y(parcel, readInt7);
                         } else {
-                            bundle8 = n9f.a(parcel, readInt7);
+                            bundle8 = p9f.a(parcel, readInt7);
                         }
                     } else {
-                        str = n9f.h(parcel, readInt7);
+                        str = p9f.h(parcel, readInt7);
                     }
                 }
-                n9f.m(parcel, z9);
+                p9f.m(parcel, z9);
                 return new v33(str, bundle8);
             case 13:
-                int z10 = n9f.z(parcel);
+                int z10 = p9f.z(parcel);
                 String str5 = "";
                 String str6 = str5;
                 String str7 = str6;
@@ -206,57 +206,57 @@ public final class p41 implements Parcelable.Creator {
                     int readInt8 = parcel.readInt();
                     switch ((char) readInt8) {
                         case 1:
-                            str5 = n9f.h(parcel, readInt8);
+                            str5 = p9f.h(parcel, readInt8);
                             break;
                         case 2:
-                            bundle9 = n9f.a(parcel, readInt8);
+                            bundle9 = p9f.a(parcel, readInt8);
                             break;
                         case 3:
-                            bundle10 = n9f.a(parcel, readInt8);
+                            bundle10 = p9f.a(parcel, readInt8);
                             break;
                         case 4:
-                            str8 = n9f.h(parcel, readInt8);
+                            str8 = p9f.h(parcel, readInt8);
                             break;
                         case 5:
-                            str6 = n9f.h(parcel, readInt8);
+                            str6 = p9f.h(parcel, readInt8);
                             break;
                         case 6:
-                            str7 = n9f.h(parcel, readInt8);
+                            str7 = p9f.h(parcel, readInt8);
                             break;
                         default:
-                            n9f.y(parcel, readInt8);
+                            p9f.y(parcel, readInt8);
                             break;
                     }
                 }
-                n9f.m(parcel, z10);
+                p9f.m(parcel, z10);
                 return new c53(str5, bundle9, bundle10, str8, str6, str7);
             case 14:
-                int z11 = n9f.z(parcel);
+                int z11 = p9f.z(parcel);
                 while (parcel.dataPosition() < z11) {
                     int readInt9 = parcel.readInt();
                     if (((char) readInt9) != 1) {
-                        n9f.y(parcel, readInt9);
+                        p9f.y(parcel, readInt9);
                     } else {
-                        bundle5 = n9f.a(parcel, readInt9);
+                        bundle5 = p9f.a(parcel, readInt9);
                     }
                 }
-                n9f.m(parcel, z11);
+                p9f.m(parcel, z11);
                 return new z53(bundle5);
             case 15:
                 return new hu3(parcel);
             case 16:
                 return new gu3(parcel);
             case 17:
-                int z12 = n9f.z(parcel);
+                int z12 = p9f.z(parcel);
                 while (parcel.dataPosition() < z12) {
                     int readInt10 = parcel.readInt();
                     if (((char) readInt10) != 1) {
-                        n9f.y(parcel, readInt10);
+                        p9f.y(parcel, readInt10);
                     } else {
-                        bundle4 = n9f.a(parcel, readInt10);
+                        bundle4 = p9f.a(parcel, readInt10);
                     }
                 }
-                n9f.m(parcel, z12);
+                p9f.m(parcel, z12);
                 return new ma4(bundle4);
             case 18:
                 ?? obj = new Object();
@@ -280,7 +280,7 @@ public final class p41 implements Parcelable.Creator {
             case 20:
                 return new uu4(parcel);
             case 21:
-                int z13 = n9f.z(parcel);
+                int z13 = p9f.z(parcel);
                 Bundle bundle11 = null;
                 String str9 = null;
                 ResultReceiver resultReceiver2 = null;
@@ -291,39 +291,39 @@ public final class p41 implements Parcelable.Creator {
                         if (c4 != 2) {
                             if (c4 != 3) {
                                 if (c4 != 4) {
-                                    n9f.y(parcel, readInt11);
+                                    p9f.y(parcel, readInt11);
                                 } else {
-                                    resultReceiver2 = (ResultReceiver) n9f.g(parcel, readInt11, ResultReceiver.CREATOR);
+                                    resultReceiver2 = (ResultReceiver) p9f.g(parcel, readInt11, ResultReceiver.CREATOR);
                                 }
                             } else {
-                                str9 = n9f.h(parcel, readInt11);
+                                str9 = p9f.h(parcel, readInt11);
                             }
                         } else {
-                            bundle11 = n9f.a(parcel, readInt11);
+                            bundle11 = p9f.a(parcel, readInt11);
                         }
                     } else {
-                        arrayList = n9f.l(parcel, readInt11, c53.CREATOR);
+                        arrayList = p9f.l(parcel, readInt11, c53.CREATOR);
                     }
                 }
-                n9f.m(parcel, z13);
+                p9f.m(parcel, z13);
                 return new GetCredentialRequest(arrayList, bundle11, str9, resultReceiver2);
             case 22:
-                int z14 = n9f.z(parcel);
+                int z14 = p9f.z(parcel);
                 while (parcel.dataPosition() < z14) {
                     int readInt12 = parcel.readInt();
                     if (((char) readInt12) != 1) {
-                        n9f.y(parcel, readInt12);
+                        p9f.y(parcel, readInt12);
                     } else {
-                        bundle3 = n9f.a(parcel, readInt12);
+                        bundle3 = p9f.a(parcel, readInt12);
                     }
                 }
-                n9f.m(parcel, z14);
-                return new mv5(bundle3);
+                p9f.m(parcel, z14);
+                return new ov5(bundle3);
             case 23:
                 parcel.getClass();
                 Parcelable readParcelable = parcel.readParcelable(IntentSender.class.getClassLoader());
                 readParcelable.getClass();
-                return new wx5((IntentSender) readParcelable, (Intent) parcel.readParcelable(Intent.class.getClassLoader()), parcel.readInt(), parcel.readInt());
+                return new yx5((IntentSender) readParcelable, (Intent) parcel.readParcelable(Intent.class.getClassLoader()), parcel.readInt(), parcel.readInt());
             case 24:
                 ?? obj3 = new Object();
                 obj3.a = parcel.readInt();
@@ -367,7 +367,7 @@ public final class p41 implements Parcelable.Creator {
                 CharSequence description = mediaDescription.getDescription();
                 Bitmap iconBitmap = mediaDescription.getIconBitmap();
                 Uri iconUri = mediaDescription.getIconUri();
-                Bundle o = pmc.o(mediaDescription.getExtras());
+                Bundle o = smc.o(mediaDescription.getExtras());
                 if (o != null) {
                     try {
                         Bundle bundle12 = new Bundle(o);
@@ -384,7 +384,7 @@ public final class p41 implements Parcelable.Creator {
                         bundle = bundle2;
                         uri = uri2;
                     } catch (RuntimeException e) {
-                        lqd.g("MediaDescriptionCompat", "Failed to parse extras", e);
+                        nqd.g("MediaDescriptionCompat", "Failed to parse extras", e);
                         bundle = null;
                     }
                 } else {
@@ -393,13 +393,13 @@ public final class p41 implements Parcelable.Creator {
                 if (uri == null) {
                     uri = mediaDescription.getMediaUri();
                 }
-                ty6 ty6Var = new ty6(mediaId, title, subtitle, description, iconBitmap, iconUri, bundle, uri);
-                ty6Var.s = mediaDescription;
-                return ty6Var;
+                vy6 vy6Var = new vy6(mediaId, title, subtitle, description, iconBitmap, iconUri, bundle, uri);
+                vy6Var.s = mediaDescription;
+                return vy6Var;
             case 27:
                 return MediaDescriptionCompat.a(MediaDescription.CREATOR.createFromParcel(parcel));
             case 28:
-                return new vz6(parcel);
+                return new xz6(parcel);
             default:
                 return new MediaMetadataCompat(parcel);
         }
@@ -453,19 +453,19 @@ public final class p41 implements Parcelable.Creator {
             case 21:
                 return new GetCredentialRequest[i];
             case 22:
-                return new mv5[i];
+                return new ov5[i];
             case 23:
-                return new wx5[i];
+                return new yx5[i];
             case 24:
-                return new nb6[i];
+                return new pb6[i];
             case 25:
                 return new MediaBrowserCompat$MediaItem[i];
             case 26:
-                return new ty6[i];
+                return new vy6[i];
             case 27:
                 return new MediaDescriptionCompat[i];
             case 28:
-                return new vz6[i];
+                return new xz6[i];
             default:
                 return new MediaMetadataCompat[i];
         }

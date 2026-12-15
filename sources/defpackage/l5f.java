@@ -1,18 +1,36 @@
 package defpackage;
-public final class l5f {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
 
-    public l5f(z4f z4fVar) {
-        this.a = z4fVar.a;
-        this.b = z4fVar.b;
-        this.c = z4fVar.c;
-        this.d = z4fVar.d;
-        this.e = z4fVar.e;
-        this.f = z4fVar.f;
+import j$.util.Objects;
+import java.util.ArrayList;
+public abstract class l5f {
+    public static String a(ArrayList arrayList) {
+        int size = arrayList.size();
+        boolean z = false;
+        String str = null;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            String str2 = ((icc) obj).a.g.t;
+            if (wm7.m(str2)) {
+                return "video/mp4";
+            }
+            if (wm7.i(str2)) {
+                z = true;
+            } else if (wm7.k(str2)) {
+                if (Objects.equals(str2, "image/heic")) {
+                    str = "image/heif";
+                } else if (Objects.equals(str2, "image/avif")) {
+                    str = "image/avif";
+                }
+            }
+        }
+        if (z) {
+            return "audio/mp4";
+        }
+        if (str != null) {
+            return str;
+        }
+        return "application/mp4";
     }
 }

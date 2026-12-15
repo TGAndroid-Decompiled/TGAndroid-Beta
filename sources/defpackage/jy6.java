@@ -1,18 +1,18 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 public final class jy6 implements Runnable {
-    public final byte a;
+    public final byte a = 0;
     public final Object b;
-    public final Object c;
-    public final Object d;
+    public final boolean c;
+    public final ArrayList d;
+    public final byte e;
 
-    public jy6(TLObject tLObject, mj7 mj7Var, qba qbaVar) {
-        this.a = (byte) 21;
-        this.d = tLObject;
-        this.c = mj7Var;
-        this.b = qbaVar;
+    public jy6(sy6 sy6Var, boolean z, int i, ArrayList arrayList) {
+        this.b = sy6Var;
+        this.c = z;
+        this.e = i;
+        this.d = arrayList;
     }
 
     @Override
@@ -20,24 +20,17 @@ public final class jy6 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.jy6.run():void");
     }
 
-    public jy6(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
-        this.d = obj3;
+    public jy6(sy6 sy6Var, boolean z, ArrayList arrayList, int i) {
+        this.b = sy6Var;
+        this.c = z;
+        this.d = arrayList;
+        this.e = i;
     }
 
-    public jy6(byte b, Object obj, Object obj2, TLObject tLObject) {
-        this.a = b;
-        this.c = obj;
-        this.d = tLObject;
-        this.b = obj2;
-    }
-
-    public jy6(TLRPC.TL_error tL_error, zmc zmcVar, zmc zmcVar2) {
-        this.a = (byte) 19;
-        this.b = tL_error;
-        this.c = zmcVar;
-        this.d = zmcVar2;
+    public jy6(u98 u98Var, ArrayList arrayList, int i, boolean z) {
+        this.b = u98Var;
+        this.d = arrayList;
+        this.e = i;
+        this.c = z;
     }
 }

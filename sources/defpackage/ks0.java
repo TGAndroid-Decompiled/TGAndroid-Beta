@@ -17,15 +17,15 @@ public final class ks0 extends os0 {
         if (ps0Var.r.getVisibility() == 0) {
             ps0Var.x.f();
         }
-        xcb xcbVar = ps0Var.E;
-        if (xcbVar != null) {
-            pfb pfbVar = this.e;
-            if (pfbVar != null && pfbVar.C) {
+        zcb zcbVar = ps0Var.E;
+        if (zcbVar != null) {
+            rfb rfbVar = this.e;
+            if (rfbVar != null && rfbVar.C) {
                 z = true;
             } else {
                 z = false;
             }
-            xcbVar.e(z, true);
+            zcbVar.e(z, true);
         }
     }
 }

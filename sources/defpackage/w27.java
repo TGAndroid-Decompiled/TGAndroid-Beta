@@ -1,20 +1,20 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class w27 {
-    public final long a;
+import android.media.MediaRouter;
+public final class w27 extends MediaRouter.VolumeCallback {
+    public final v27 a;
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if ((obj instanceof w27) && this.a == ((w27) obj).a && j6f.a(null, null)) {
-                return true;
-            }
-            return false;
-        }
-        return true;
+    public w27(v27 v27Var) {
+        this.a = v27Var;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), 0, Boolean.FALSE, null});
+    @Override
+    public final void onVolumeSetRequest(MediaRouter.RouteInfo routeInfo, int i) {
+        this.a.a(routeInfo, i);
+    }
+
+    @Override
+    public final void onVolumeUpdateRequest(MediaRouter.RouteInfo routeInfo, int i) {
+        this.a.b(routeInfo, i);
     }
 }

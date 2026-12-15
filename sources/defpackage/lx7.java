@@ -1,24 +1,22 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.PostProcessor;
-public final class lx7 implements PostProcessor {
+import java.util.ArrayList;
+import org.telegram.messenger.support.LongSparseIntArray;
+public final class lx7 implements Runnable {
+    public final byte a;
+    public final sx7 b;
+    public final LongSparseIntArray c;
+    public final ArrayList d;
+
+    public lx7(sx7 sx7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = sx7Var;
+        this.c = longSparseIntArray;
+        this.d = arrayList;
+    }
+
     @Override
-    public final int onPostProcess(Canvas canvas) {
-        Path path = new Path();
-        path.setFillType(Path.FillType.INVERSE_EVEN_ODD);
-        int width = canvas.getWidth();
-        float f = width / 2;
-        path.addRoundRect(0.0f, 0.0f, width, canvas.getHeight(), f, f, Path.Direction.CW);
-        Paint paint = new Paint();
-        paint.setAntiAlias(true);
-        paint.setColor(0);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC));
-        canvas.drawPath(path, paint);
-        return -3;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lx7.run():void");
     }
 }

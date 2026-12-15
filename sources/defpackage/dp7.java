@@ -1,8 +1,6 @@
 package defpackage;
-public final class dp7 {
-    public final b69 a;
 
-    public dp7(b69 b69Var) {
-        this.a = b69Var;
-    }
+import java.util.ArrayList;
+public interface dp7 {
+    void a(ArrayList arrayList);
 }

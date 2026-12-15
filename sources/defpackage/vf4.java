@@ -31,20 +31,20 @@ public final class vf4 {
         String str = this.c;
         concurrentHashMap.remove(str);
         xf4.K.c(new g33(xf4Var, hf4Var.e1, hf4Var, (byte) 25), 0L);
-        ct5 ct5Var = xf4Var.F;
-        if (ct5Var != null) {
-            ct5Var.b.u.remove(str);
+        et5 et5Var = xf4Var.F;
+        if (et5Var != null) {
+            et5Var.b.u.remove(str);
             i2 = i;
-            bm.f3(new ir1(ct5Var, str, i2, ct5Var.a, (byte) 6));
+            bm.f3(new ir1(et5Var, str, i2, et5Var.a, (byte) 6));
         } else {
             i2 = i;
         }
-        if (this.b != null && (obj instanceof bb7) && i2 == 0) {
+        if (this.b != null && (obj instanceof db7) && i2 == 0) {
             lt3 downloadController = xf4Var.getDownloadController();
-            bb7 bb7Var = (bb7) obj;
+            db7 db7Var = (db7) obj;
             downloadController.getClass();
-            bm.f3(new ql7(downloadController, bb7Var, i2, (byte) 22));
-            downloadController.getMessagesStorage().a.b(new gt3(downloadController, bb7Var, (byte) 0));
+            bm.f3(new sl7(downloadController, db7Var, i2, (byte) 22));
+            downloadController.getMessagesStorage().a.b(new gt3(downloadController, db7Var, (byte) 0));
         } else if (i2 == -1) {
             LaunchActivity.E(2);
         }
@@ -65,25 +65,25 @@ public final class vf4 {
                 jg4Var.i(new g33(jg4Var, file, F, (byte) 26));
             }
         }
-        if (obj instanceof bb7) {
-            bb7 bb7Var = (bb7) obj;
-            if (this.b != null && bb7Var.P) {
+        if (obj instanceof db7) {
+            db7 db7Var = (db7) obj;
+            if (this.b != null && db7Var.P) {
                 lt3 downloadController = xf4Var.getDownloadController();
                 downloadController.getClass();
-                if (bb7Var.F0() != null) {
-                    bm.f3(new it3(downloadController, bb7Var.F0(), bb7Var, (byte) 1));
+                if (db7Var.F0() != null) {
+                    bm.f3(new it3(downloadController, db7Var.F0(), db7Var, (byte) 1));
                 }
             }
         }
         if (!hf4Var.y) {
             xf4Var.x.remove(this.c);
-            ct5 ct5Var = xf4Var.F;
-            if (ct5Var != null) {
+            et5 et5Var = xf4Var.F;
+            if (et5Var != null) {
                 String str = this.c;
                 Object obj2 = this.a;
                 byte b = this.d;
-                ct5Var.b.u.remove(str);
-                bm.f3(new r62(ct5Var, file, str, ct5Var.a, obj2, b));
+                et5Var.b.u.remove(str);
+                bm.f3(new r62(et5Var, file, str, et5Var.a, obj2, b));
             }
         }
         xf4.K.c(new g33(xf4Var, hf4Var.e1, hf4Var, (byte) 25), 0L);

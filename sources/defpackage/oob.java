@@ -1,3 +1,12 @@
 package defpackage;
-public final class oob extends lc3 {
+
+import java.util.List;
+public interface oob {
+    int b(long j);
+
+    long d(int i);
+
+    List g(long j);
+
+    int h();
 }

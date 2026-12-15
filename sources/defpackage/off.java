@@ -1,46 +1,59 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class off extends c4 {
-    public static final Parcelable.Creator<off> CREATOR = new uff((byte) 6);
-    public final int a;
-    public final Bundle b;
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+public final class off extends AbstractList implements y6f, RandomAccess {
+    public final j6f a;
 
-    public off(int i, Bundle bundle) {
-        this.a = i;
-        this.b = bundle;
-    }
-
-    public final boolean equals(java.lang.Object r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.off.equals(java.lang.Object):boolean");
-    }
-
-    public final int hashCode() {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(Integer.valueOf(this.a));
-        Bundle bundle = this.b;
-        if (bundle != null) {
-            for (String str : bundle.keySet()) {
-                arrayList.add(str);
-                String string = bundle.getString(str);
-                if (string != null) {
-                    arrayList.add(string);
-                }
-            }
-        }
-        return Arrays.hashCode(arrayList.toArray(new Object[0]));
+    public off(j6f j6fVar) {
+        this.a = j6fVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        o9f.b(parcel, 2, this.b);
-        o9f.s(parcel, r);
+    public final Object d(int i) {
+        return this.a.b.get(i);
+    }
+
+    @Override
+    public final void e(mye myeVar) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Object get(int i) {
+        return (String) this.a.get(i);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        bsd bsdVar = new bsd((byte) 3);
+        bsdVar.b = this.a.iterator();
+        return bsdVar;
+    }
+
+    @Override
+    public final ListIterator listIterator(int i) {
+        afe afeVar = new afe((byte) 1);
+        afeVar.b = this.a.listIterator(i);
+        return afeVar;
+    }
+
+    @Override
+    public final int size() {
+        return this.a.size();
+    }
+
+    @Override
+    public final List zzd() {
+        return DesugarCollections.unmodifiableList(this.a.b);
+    }
+
+    @Override
+    public final y6f zze() {
+        return this;
     }
 }

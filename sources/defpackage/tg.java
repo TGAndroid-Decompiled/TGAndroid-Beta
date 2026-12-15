@@ -3,12 +3,12 @@ package defpackage;
 import java.util.HashMap;
 public final class tg implements Runnable {
     public final byte a;
-    public final zmc b;
+    public final cnc b;
     public final HashMap c;
 
-    public tg(zmc zmcVar, HashMap hashMap, byte b) {
+    public tg(cnc cncVar, HashMap hashMap, byte b) {
         this.a = b;
-        this.b = zmcVar;
+        this.b = cncVar;
         this.c = hashMap;
     }
 
@@ -16,13 +16,13 @@ public final class tg implements Runnable {
     public final void run() {
         byte b = this.a;
         HashMap hashMap = this.c;
-        zmc zmcVar = this.b;
+        cnc cncVar = this.b;
         switch (b) {
             case 0:
-                zmcVar.a(hashMap);
+                cncVar.a(hashMap);
                 return;
             default:
-                zmcVar.a(hashMap);
+                cncVar.a(hashMap);
                 return;
         }
     }

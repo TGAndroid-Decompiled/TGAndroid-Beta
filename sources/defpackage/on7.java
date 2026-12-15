@@ -1,22 +1,20 @@
 package defpackage;
 
-import android.os.Build;
-import java.lang.reflect.Method;
-public final class on7 {
-    public Method a;
-    public Method b;
-    public Method c;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class on7 extends c4 {
+    public static final Parcelable.Creator<on7> CREATOR = new vgd((byte) 1);
+    public final PendingIntent a;
 
-    public on7(Method method, Method method2, Method method3) {
-        this.a = method;
-        this.b = method2;
-        this.c = method3;
+    public on7(PendingIntent pendingIntent) {
+        this.a = pendingIntent;
     }
 
-    public static void a() {
-        if (Build.VERSION.SDK_INT < 29) {
-            return;
-        }
-        throw new UnsupportedClassVersionError("This function can only be used for API Level < 29.");
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.k(parcel, 1, this.a, i);
+        q9f.s(parcel, r);
     }
 }

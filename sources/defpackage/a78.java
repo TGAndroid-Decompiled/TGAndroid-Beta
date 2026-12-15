@@ -1,67 +1,55 @@
 package defpackage;
 
-import org.telegram.ui.PasscodeActivity;
-public final class a78 implements Runnable {
-    public final byte a;
-    public final PasscodeActivity b;
+import android.net.Uri;
+import java.io.IOException;
+public final class a78 implements jh6 {
+    public final long a;
+    public final ia3 b;
+    public final byte c;
+    public final acb d;
+    public final z68 e;
+    public volatile Object f;
 
-    public a78(PasscodeActivity passcodeActivity, byte b) {
-        this.a = b;
-        this.b = passcodeActivity;
+    public a78(cia ciaVar) {
+        this.d = new acb((ca3) ciaVar.c);
+        this.b = (ia3) ciaVar.d;
+        this.c = (byte) 4;
+        this.e = (z68) ciaVar.e;
+        this.a = eh6.h.getAndIncrement();
     }
 
     @Override
-    public final void run() {
-        long j;
-        byte b = this.a;
-        PasscodeActivity passcodeActivity = this.b;
-        switch (b) {
-            case 0:
-                passcodeActivity.n.postDelayed(passcodeActivity.T, 3000L);
-                passcodeActivity.S = true;
-                return;
-            case 1:
-                si4 si4Var = passcodeActivity.W;
-                if (si4Var != null) {
-                    bm.f3(si4Var);
-                    passcodeActivity.W = null;
-                }
-                passcodeActivity.finishFragment();
-                return;
-            case 2:
-                passcodeActivity.presentFragment(new PasscodeActivity(0), true);
-                oc6 oc6Var = passcodeActivity.V;
-                if (oc6Var != null) {
-                    bm.f3(oc6Var);
-                    passcodeActivity.V = null;
-                    return;
-                }
-                return;
-            case 3:
-                a78 a78Var = new a78(passcodeActivity, (byte) 4);
-                if (passcodeActivity.r0()) {
-                    j = 150;
-                } else {
-                    j = 1000;
-                }
-                bm.g3(a78Var, j);
-                return;
-            case 4:
-                if (passcodeActivity.r0()) {
-                    for (zm2 zm2Var : passcodeActivity.n.f) {
-                        zm2Var.B(0.0f);
-                    }
-                    return;
-                }
-                passcodeActivity.f.a(0.0f);
-                return;
-            case 5:
-                passcodeActivity.S = false;
-                bm.U3(passcodeActivity.r, false);
-                return;
-            default:
-                passcodeActivity.y0();
-                return;
+    public final void a() {
+        this.d.b = 0L;
+        ga3 ga3Var = new ga3(this.d, this.b);
+        try {
+            ga3Var.a.open(ga3Var.b);
+            ga3Var.d = true;
+            Uri uri = this.d.a.getUri();
+            uri.getClass();
+            this.f = this.e.s(uri, ga3Var);
+            try {
+                ga3Var.close();
+            } catch (IOException unused) {
+            }
+        } finally {
+            String str = smc.a;
+            try {
+                ga3Var.close();
+            } catch (IOException unused2) {
+            }
         }
+    }
+
+    @Override
+    public final void c() {
+    }
+
+    public a78(ca3 ca3Var, ia3 ia3Var, int i, z68 z68Var) {
+        this.d = new acb(ca3Var);
+        this.b = ia3Var;
+        this.c = i;
+        this.e = z68Var;
+        this.a = eh6.h.getAndIncrement();
     }
 }

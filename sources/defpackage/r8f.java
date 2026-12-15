@@ -1,17 +1,10 @@
 package defpackage;
-public final class r8f implements gz7 {
-    public static final r8f a = new Object();
-
-    static {
-        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+public abstract class r8f {
+    public static ux5 a(int i, int i2) {
+        if (i2 <= Integer.MIN_VALUE) {
+            ux5 ux5Var = ux5.d;
+            return ux5.d;
         }
-        throw new ClassCastException();
+        return new ux5(i, i2 - 1, 1);
     }
 }

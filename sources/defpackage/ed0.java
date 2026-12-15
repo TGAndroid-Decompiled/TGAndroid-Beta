@@ -14,15 +14,15 @@ public final class ed0 extends FrameLayout {
     public ValueAnimator e;
     public final int f;
 
-    public ed0(Context context, ayb aybVar) {
+    public ed0(Context context, cyb cybVar) {
         super(context);
         this.f = bm.M(64.0f);
         mf0 mf0Var = new mf0(context);
         this.a = mf0Var;
         mf0Var.setAspectFit(true);
         mf0Var.setRoundRadius(bm.M(12.0f));
-        addView(mf0Var, j3f.c(-1.0f, -1));
-        RadialProgress2 radialProgress2 = new RadialProgress2(this, aybVar);
+        addView(mf0Var, l3f.c(-1.0f, -1));
+        RadialProgress2 radialProgress2 = new RadialProgress2(this, cybVar);
         this.b = radialProgress2;
         radialProgress2.E = 0.0f;
         radialProgress2.setIcon(10, false, false);
@@ -31,7 +31,7 @@ public final class ed0 extends FrameLayout {
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        rs6 rs6Var;
+        ts6 ts6Var;
         super.dispatchDraw(canvas);
         if (this.c) {
             Drawable t = this.a.getImageReceiver().t();
@@ -42,11 +42,11 @@ public final class ed0 extends FrameLayout {
                 if (valueAnimator != null) {
                     valueAnimator.cancel();
                     if (radialProgress2.c) {
-                        rs6Var = radialProgress2.j;
+                        ts6Var = radialProgress2.j;
                     } else {
-                        rs6Var = radialProgress2.i;
+                        ts6Var = radialProgress2.i;
                     }
-                    if (rs6Var.w < 1.0f) {
+                    if (ts6Var.w < 1.0f) {
                         radialProgress2.n(true, 1.0f);
                     }
                     ValueAnimator ofFloat = ValueAnimator.ofFloat(((Float) this.e.getAnimatedValue()).floatValue(), 0.0f);

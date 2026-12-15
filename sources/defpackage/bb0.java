@@ -44,6 +44,6 @@ public final class bb0 {
         sb.append(", eventCleanUpAge=");
         sb.append(this.d);
         sb.append(", maxBlobByteSizePerRow=");
-        return qs9.k(sb, this.e, "}");
+        return ss9.k(sb, this.e, "}");
     }
 }

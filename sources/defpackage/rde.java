@@ -1,15 +1,15 @@
 package defpackage;
-public final class rde implements gz7 {
+public final class rde implements iz7 {
     public static final rde a = new Object();
 
     static {
-        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)), 4)));
+        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)), 4)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
+            jz7 jz7Var = (jz7) obj2;
             throw null;
         }
         throw new ClassCastException();

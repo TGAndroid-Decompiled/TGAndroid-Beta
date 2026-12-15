@@ -6,12 +6,12 @@ public final class me3 extends n84 implements Executor {
     public static final g03 d;
 
     static {
-        ckc ckcVar = ckc.c;
-        int i = hrb.a;
+        ekc ekcVar = ekc.c;
+        int i = jrb.a;
         if (64 >= i) {
             i = 64;
         }
-        d = ckcVar.e(bbf.b(i, 12, "kotlinx.coroutines.io.parallelism"));
+        d = ekcVar.e(dbf.b(i, 12, "kotlinx.coroutines.io.parallelism"));
     }
 
     @Override

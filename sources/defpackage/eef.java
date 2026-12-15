@@ -1,17 +1,11 @@
 package defpackage;
-public final class eef implements gz7 {
-    public static final eef a = new Object();
 
-    static {
-        l4c.y(l4c.p(zxd.class, new uvd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+import org.telegram.ui.Dictation.DictationAsr;
+public abstract class eef {
+    public static boolean a() {
+        if (oj7.e1().getBoolean("asr_live_text", true) && DictationAsr.Q()) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
     }
 }

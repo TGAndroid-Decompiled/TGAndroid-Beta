@@ -11,7 +11,7 @@ public final class bs2 implements SensorEventListener {
     public float G;
     public boolean H;
     public long I;
-    public final wi6 a;
+    public final yi6 a;
     public SensorManager b;
     public Sensor c;
     public Sensor d;
@@ -25,8 +25,8 @@ public final class bs2 implements SensorEventListener {
     public boolean x;
     public float y;
 
-    public bs2(wi6 wi6Var) {
-        this.a = wi6Var;
+    public bs2(yi6 yi6Var) {
+        this.a = yi6Var;
     }
 
     public final void a(Location location) {

@@ -169,7 +169,7 @@ public final class t84 {
         StringBuilder sb = new StringBuilder("(");
         sb.append(x84.E[this.a]);
         sb.append(", data length:");
-        return qs9.k(sb, this.d.length, ")");
+        return ss9.k(sb, this.d.length, ")");
     }
 
     public t84(int i, int i2, byte[] bArr) {

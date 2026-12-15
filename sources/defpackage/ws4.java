@@ -1,19 +1,19 @@
 package defpackage;
-public abstract class ws4 implements fcc {
-    public final fcc a;
+public abstract class ws4 implements hcc {
+    public final hcc a;
 
-    public ws4(fcc fccVar) {
-        this.a = fccVar;
+    public ws4(hcc hccVar) {
+        this.a = hccVar;
     }
 
     @Override
-    public void a(long j, int i, int i2, int i3, ecc eccVar) {
-        this.a.a(j, i, i2, i3, eccVar);
+    public void a(long j, int i, int i2, int i3, gcc gccVar) {
+        this.a.a(j, i, i2, i3, gccVar);
     }
 
     @Override
-    public void b(t68 t68Var, int i, int i2) {
-        this.a.b(t68Var, i, i2);
+    public void b(v68 v68Var, int i, int i2) {
+        this.a.b(v68Var, i, i2);
     }
 
     @Override
@@ -27,8 +27,8 @@ public abstract class ws4 implements fcc {
     }
 
     @Override
-    public void e(int i, t68 t68Var) {
-        this.a.e(i, t68Var);
+    public void e(int i, v68 v68Var) {
+        this.a.e(i, v68Var);
     }
 
     @Override

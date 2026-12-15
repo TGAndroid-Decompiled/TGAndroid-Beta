@@ -1,42 +1,32 @@
 package defpackage;
+
+import org.telegram.tgnet.TLRPC;
 public final class zk7 implements Runnable {
     public final byte a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final Object f;
+    public final cm7 b;
+    public final TLRPC.TL_chatFull c;
 
-    public zk7(Object obj, int i, int i2, int i3, int i4, byte b) {
+    public zk7(cm7 cm7Var, TLRPC.TL_chatFull tL_chatFull, byte b) {
         this.a = b;
-        this.f = obj;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
+        this.b = cm7Var;
+        this.c = tL_chatFull;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int i = this.e;
-        int i2 = this.d;
-        int i3 = this.c;
-        int i4 = this.b;
-        Object obj = this.f;
+        TLRPC.TL_chatFull tL_chatFull = this.c;
+        cm7 cm7Var = this.b;
         switch (b) {
             case 0:
-                ((am7) obj).F1(i4, i3, i2, i);
+                uv7 notificationCenter = cm7Var.getNotificationCenter();
+                Boolean bool = Boolean.FALSE;
+                notificationCenter.k(33, tL_chatFull, 0, bool, bool);
                 return;
             default:
-                hxb hxbVar = (hxb) obj;
-                hxbVar.J = null;
-                hxbVar.h = i4;
-                hxbVar.n = i3;
-                hxbVar.e = i2;
-                hxbVar.f = i;
-                hxbVar.g();
-                hxbVar.requestLayout();
+                uv7 notificationCenter2 = cm7Var.getNotificationCenter();
+                Boolean bool2 = Boolean.FALSE;
+                notificationCenter2.k(33, tL_chatFull, 0, bool2, bool2);
                 return;
         }
     }

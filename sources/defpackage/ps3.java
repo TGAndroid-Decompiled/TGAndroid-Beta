@@ -1,16 +1,16 @@
 package defpackage;
-public final class ps3 implements z59 {
+public final class ps3 implements b69 {
     public static final Object c = new Object();
-    public volatile z59 a;
+    public volatile b69 a;
     public volatile Object b;
 
-    public static z59 a(z59 z59Var) {
-        if (z59Var instanceof ps3) {
-            return z59Var;
+    public static b69 a(b69 b69Var) {
+        if (b69Var instanceof ps3) {
+            return b69Var;
         }
         ?? obj = new Object();
         obj.b = c;
-        obj.a = z59Var;
+        obj.a = b69Var;
         return obj;
     }
 

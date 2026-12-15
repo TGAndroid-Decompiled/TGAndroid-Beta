@@ -1,56 +1,17 @@
 package defpackage;
+public final class i5e implements iz7 {
+    public static final i5e a = new Object();
 
-import android.util.LongSparseArray;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public abstract class i5e {
-    public static boolean a;
-    public static boolean b;
-    public static ArrayList c;
-    public static LongSparseArray d;
-    public static ArrayList e;
-
-    public static ArrayList a(zmc zmcVar) {
-        boolean z;
-        if (zmcVar != null && !b) {
-            ArrayList arrayList = e;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                e = arrayList;
-            }
-            arrayList.add(zmcVar);
-            z = true;
-        } else {
-            z = false;
-        }
-        b();
-        if (z) {
-            return null;
-        }
-        return c;
+    static {
+        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)));
     }
 
-    public static void b() {
-        if (!a && !b) {
-            a = true;
-            c = new ArrayList();
-            d = new LongSparseArray();
-            Utilities.e.b(new vc((byte) 12));
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-    }
-
-    public static void c(w11 w11Var) {
-        if (w11Var != null && w11Var.d != null) {
-            b();
-            w11 w11Var2 = (w11) d.get(w11Var.a);
-            if (w11Var2 != null) {
-                w11Var2.d = w11Var.d;
-            } else {
-                c.add(w11Var);
-                d.put(w11Var.a, w11Var);
-            }
-            bm.r(new vc((byte) 11));
-            bm.g3(new vc((byte) 11), 1000L);
-        }
+        throw new ClassCastException();
     }
 }

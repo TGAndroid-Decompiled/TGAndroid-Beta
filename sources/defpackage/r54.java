@@ -1,5 +1,5 @@
 package defpackage;
-public final class r54 implements rv5 {
+public final class r54 implements tv5 {
     public final boolean a;
 
     public r54(boolean z) {
@@ -7,7 +7,7 @@ public final class r54 implements rv5 {
     }
 
     @Override
-    public final yu7 b() {
+    public final av7 b() {
         return null;
     }
 

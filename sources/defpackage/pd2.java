@@ -30,8 +30,8 @@ public final class pd2 extends OldVideoPlayerRewinder {
                 Drawable[] drawableArr = PhotoViewer.f9;
                 photoViewer.h1(obtain);
                 photoViewer.A1.d(false);
-                hn8 hn8Var = photoViewer.W8;
-                if (hn8Var != null && (up4Var = hn8Var.e) != null) {
+                jn8 jn8Var = photoViewer.W8;
+                if (jn8Var != null && (up4Var = jn8Var.e) != null) {
                     up4Var.I.d(false);
                     return;
                 }
@@ -47,9 +47,9 @@ public final class pd2 extends OldVideoPlayerRewinder {
         switch (b) {
             case 0:
                 yd2 yd2Var = (yd2) obj;
-                cpc cpcVar = yd2Var.gc;
-                cpcVar.n = new zv9(this, (byte) 23);
-                cpcVar.c(false);
+                epc epcVar = yd2Var.gc;
+                epcVar.n = new bw9(this, (byte) 23);
+                epcVar.c(false);
                 yd2Var.gc.b(!z);
                 yd2Var.gc.d(true);
                 yd2Var.invalidate();
@@ -61,12 +61,12 @@ public final class pd2 extends OldVideoPlayerRewinder {
                 photoViewer.A1.b(z2);
                 photoViewer.A1.d(true);
                 photoViewer.f0.invalidate();
-                hn8 hn8Var = photoViewer.W8;
-                if (hn8Var != null && (up4Var = hn8Var.e) != null) {
-                    cpc cpcVar2 = up4Var.I;
-                    cpcVar2.c(false);
-                    cpcVar2.b(z2);
-                    cpcVar2.d(true);
+                jn8 jn8Var = photoViewer.W8;
+                if (jn8Var != null && (up4Var = jn8Var.e) != null) {
+                    epc epcVar2 = up4Var.I;
+                    epcVar2.c(false);
+                    epcVar2.b(z2);
+                    epcVar2.d(true);
                     ls1 ls1Var = up4Var.q;
                     if (ls1Var != null) {
                         ls1Var.invalidate();
@@ -104,8 +104,8 @@ public final class pd2 extends OldVideoPlayerRewinder {
                     photoViewer.q3.h(false, f);
                     photoViewer.r3.invalidate();
                 }
-                hn8 hn8Var = photoViewer.W8;
-                if (hn8Var != null && (up4Var = hn8Var.e) != null) {
+                jn8 jn8Var = photoViewer.W8;
+                if (jn8Var != null && (up4Var = jn8Var.e) != null) {
                     up4Var.I.e(0L);
                     if (z) {
                         up4Var.L = f;

@@ -2,11 +2,11 @@ package defpackage;
 
 import java.util.List;
 public final class er4 implements cb4 {
-    public final t68 a = new t68(4);
-    public final t68 b = new t68(9);
-    public final t68 c = new t68(11);
-    public final t68 d = new t68();
-    public final l3a e;
+    public final v68 a = new v68(4);
+    public final v68 b = new v68(9);
+    public final v68 c = new v68(11);
+    public final v68 d = new v68();
+    public final n3a e;
     public eb4 f;
     public byte g;
     public boolean h;
@@ -17,7 +17,7 @@ public final class er4 implements cb4 {
     public long m;
     public boolean n;
     public i50 o;
-    public tqc p;
+    public vqc p;
 
     public er4() {
         ?? x43Var = new x43(new pr3());
@@ -35,22 +35,22 @@ public final class er4 implements cb4 {
 
     @Override
     public final boolean c(db4 db4Var) {
-        t68 t68Var = this.a;
+        v68 v68Var = this.a;
         yd3 yd3Var = (yd3) db4Var;
-        yd3Var.f(t68Var.a, 0, 3, false);
-        t68Var.N(0);
-        if (t68Var.D() == 4607062) {
-            yd3Var.f(t68Var.a, 0, 2, false);
-            t68Var.N(0);
-            if ((t68Var.H() & 250) == 0) {
-                yd3Var.f(t68Var.a, 0, 4, false);
-                t68Var.N(0);
-                int m = t68Var.m();
+        yd3Var.f(v68Var.a, 0, 3, false);
+        v68Var.N(0);
+        if (v68Var.D() == 4607062) {
+            yd3Var.f(v68Var.a, 0, 2, false);
+            v68Var.N(0);
+            if ((v68Var.H() & 250) == 0) {
+                yd3Var.f(v68Var.a, 0, 4, false);
+                v68Var.N(0);
+                int m = v68Var.m();
                 yd3Var.f = 0;
                 yd3Var.a(m, false);
-                yd3Var.f(t68Var.a, 0, 4, false);
-                t68Var.N(0);
-                if (t68Var.m() == 0) {
+                yd3Var.f(v68Var.a, 0, 4, false);
+                v68Var.N(0);
+                if (v68Var.m() == 0) {
                     return true;
                 }
             }
@@ -71,8 +71,8 @@ public final class er4 implements cb4 {
 
     @Override
     public final List e() {
-        xu5 xu5Var = zu5.b;
-        return ji9.e;
+        zu5 zu5Var = bv5.b;
+        return li9.e;
     }
 
     @Override
@@ -80,18 +80,18 @@ public final class er4 implements cb4 {
         this.f = eb4Var;
     }
 
-    public final t68 g(yd3 yd3Var) {
+    public final v68 g(yd3 yd3Var) {
         int i = this.l;
-        t68 t68Var = this.d;
-        byte[] bArr = t68Var.a;
+        v68 v68Var = this.d;
+        byte[] bArr = v68Var.a;
         if (i > bArr.length) {
-            t68Var.L(0, new byte[Math.max(bArr.length << 1, i)]);
+            v68Var.L(0, new byte[Math.max(bArr.length << 1, i)]);
         } else {
-            t68Var.N(0);
+            v68Var.N(0);
         }
-        t68Var.M(this.l);
-        yd3Var.d(t68Var.a, 0, this.l, false);
-        return t68Var;
+        v68Var.M(this.l);
+        yd3Var.d(v68Var.a, 0, this.l, false);
+        return v68Var;
     }
 
     @Override

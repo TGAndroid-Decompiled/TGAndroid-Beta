@@ -1,83 +1,71 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class dfd extends dkc implements ListIterator {
-    public final int b;
-    public int c;
-    public final ffd d;
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.os.Build;
+import android.util.Base64;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.Iterator;
+public abstract class dfd {
+    public static final kgd a = new kgd("PhoneskyVerificationUtils");
 
-    public dfd(ffd ffdVar, int i) {
-        super((byte) 1);
-        int size = ffdVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = ffdVar;
-            return;
+    public static int a(Context context) {
+        try {
+            PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.android.vending", 64);
+            ApplicationInfo applicationInfo = packageInfo.applicationInfo;
+            if (applicationInfo != null && applicationInfo.enabled && b(packageInfo.signatures)) {
+                return packageInfo.versionCode;
+            }
+            return 0;
+        } catch (PackageManager.NameNotFoundException unused) {
+            return 0;
         }
-        wu3.g(wef.c(i, size, "index"));
-        throw null;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+    public static boolean b(Signature[] signatureArr) {
+        String str;
+        kgd kgdVar = a;
+        if (signatureArr != null && (r2 = signatureArr.length) != 0) {
+            ArrayList arrayList = new ArrayList();
+            for (Signature signature : signatureArr) {
+                byte[] byteArray = signature.toByteArray();
+                try {
+                    MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+                    messageDigest.update(byteArray);
+                    str = Base64.encodeToString(messageDigest.digest(), 11);
+                } catch (NoSuchAlgorithmException unused) {
+                    str = "";
+                }
+                arrayList.add(str);
+                if (!"8P1sW0EPJcslw7UzRsiXL64w-O50Ed-RBICtay1g24M".equals(str)) {
+                    String str2 = Build.TAGS;
+                    if ((str2.contains("dev-keys") || str2.contains("test-keys")) && "GXWy8XF3vIml3_MfnmSmyuKBpT3B0dWbHRR_4cgq-gA".equals(str)) {
+                        return true;
+                    }
+                } else {
+                    return true;
+                }
+            }
+            StringBuilder sb = new StringBuilder();
+            Iterator it = arrayList.iterator();
+            if (it.hasNext()) {
+                while (true) {
+                    sb.append((CharSequence) it.next());
+                    if (!it.hasNext()) {
+                        break;
+                    }
+                    sb.append((CharSequence) ", ");
+                }
+            }
+            kgdVar.c(jo4.x("Play Store package certs are not valid. Found these sha256 certs: [", sb.toString(), "]."), new Object[0]);
+            return false;
         }
+        kgdVar.c("Play Store package is not signed -- possibly self-built package. Could not verify.", new Object[0]);
         return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        h95.p();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        h95.p();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

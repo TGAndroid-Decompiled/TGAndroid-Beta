@@ -1,9 +1,14 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-public interface k3c {
-    void setSupportCompoundDrawablesTintList(ColorStateList colorStateList);
+import android.content.Context;
+import android.content.ContextWrapper;
+public abstract class k3c extends ContextWrapper {
+    public static final Object a = null;
 
-    void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode);
+    public static void a(Context context) {
+        if (!(context.getResources() instanceof l3c)) {
+            context.getResources();
+            int i = foc.a;
+        }
+    }
 }

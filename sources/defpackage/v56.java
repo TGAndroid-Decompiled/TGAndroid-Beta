@@ -1,17 +1,20 @@
 package defpackage;
-public final class v56 {
-    public final ldf a;
-    public final xle b;
-    public final p84 c;
 
-    public v56(xle xleVar, p84 p84Var) {
-        ldf d;
-        this.b = xleVar;
-        this.c = p84Var;
-        xleVar.getClass();
-        synchronized (wef.class) {
-            d = wef.d(new zbf("language-id"));
+import java.util.Arrays;
+public final class v56 {
+    public static final v56 a = new Object();
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if ((obj instanceof v56) && l6f.a(null, null) && l6f.a(null, null)) {
+                return true;
+            }
+            return false;
         }
-        this.a = d;
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, null});
     }
 }

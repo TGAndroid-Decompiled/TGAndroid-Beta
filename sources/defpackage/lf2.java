@@ -9,22 +9,22 @@ import java.util.ArrayList;
 import java.util.concurrent.CountDownLatch;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class lf2 extends e implements ov7 {
-    public lb9 E;
+public final class lf2 extends e implements qv7 {
+    public nb9 E;
     public final ArrayList F;
     public TLRPC.Chat a;
     public TLRPC.ChatFull b;
     public final long c;
     public ArrayList d;
     public FrameLayout e;
-    public eg9 f;
+    public gg9 f;
     public kf2 h;
     public final ArrayList n;
     public LinearLayout r;
     public int s;
     public byte w;
-    public lb9 x;
-    public lb9 y;
+    public nb9 x;
+    public nb9 y;
 
     public lf2(Bundle bundle) {
         super(bundle);
@@ -45,11 +45,11 @@ public final class lf2 extends e implements ov7 {
                 if (i2 >= arrayList.size()) {
                     break;
                 }
-                lb9 lb9Var = (lb9) arrayList.get(i2);
+                nb9 nb9Var = (nb9) arrayList.get(i2);
                 if (i != i2) {
                     z2 = false;
                 }
-                lb9Var.a(z2, z);
+                nb9Var.a(z2, z);
                 i2++;
             }
             ArrayList arrayList2 = this.n;
@@ -96,30 +96,30 @@ public final class lf2 extends e implements ov7 {
     @Override
     public final View createView(Context context) {
         setHasOwnBackground(true);
-        this.simpleActionBar.setTitle(ii6.M0(2131746029, null));
+        this.simpleActionBar.setTitle(ki6.M0(2131746029, null));
         this.simpleActionBar.setBackButtonImage(2131231246);
         this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 27));
         FrameLayout frameLayout = new FrameLayout(context);
         this.n.addAll(getMediaDataController().n);
-        wl5 wl5Var = new wl5(context);
-        wl5Var.setText(ii6.M0(2131753745, null));
+        yl5 yl5Var = new yl5(context);
+        yl5Var.setText(ki6.M0(2131753745, null));
         LinearLayout linearLayout = new LinearLayout(context);
         this.r = linearLayout;
         linearLayout.setOrientation(1);
         this.r.setClickable(true);
-        lb9 lb9Var = new lb9(context, null);
-        this.x = lb9Var;
-        lb9Var.c(ii6.M0(2131754276, null), false, true);
-        lb9 lb9Var2 = new lb9(context, null);
-        this.y = lb9Var2;
-        lb9Var2.c(ii6.M0(2131744926, null), false, true);
-        lb9 lb9Var3 = new lb9(context, null);
-        this.E = lb9Var3;
-        lb9Var3.c(ii6.M0(2131747821, null), false, false);
-        this.r.addView(wl5Var, j3f.o(-1, -2));
-        this.r.addView(this.x, j3f.o(-1, -2));
-        this.r.addView(this.y, j3f.o(-1, -2));
-        this.r.addView(this.E, j3f.o(-1, -2));
+        nb9 nb9Var = new nb9(context, null);
+        this.x = nb9Var;
+        nb9Var.c(ki6.M0(2131754276, null), false, true);
+        nb9 nb9Var2 = new nb9(context, null);
+        this.y = nb9Var2;
+        nb9Var2.c(ki6.M0(2131744926, null), false, true);
+        nb9 nb9Var3 = new nb9(context, null);
+        this.E = nb9Var3;
+        nb9Var3.c(ki6.M0(2131747821, null), false, false);
+        this.r.addView(yl5Var, l3f.o(-1, -2));
+        this.r.addView(this.x, l3f.o(-1, -2));
+        this.r.addView(this.y, l3f.o(-1, -2));
+        this.r.addView(this.E, l3f.o(-1, -2));
         ArrayList arrayList = this.F;
         arrayList.clear();
         arrayList.add(this.x);
@@ -350,23 +350,23 @@ public final class lf2 extends e implements ov7 {
                 }
             }
         });
-        lb9 lb9Var4 = this.x;
-        int i = eyb.X5;
-        int v0 = eyb.v0(null, i, false);
-        int i2 = eyb.c6;
-        gzb.R(lb9Var4, eyb.d0(v0, eyb.v0(null, i2, false)), gzb.M(i), gzb.M(i2), null);
-        gzb.R(this.y, eyb.d0(eyb.v0(null, i, false), eyb.v0(null, i2, false)), gzb.M(i), gzb.M(i2), null);
-        gzb.R(this.E, eyb.d0(eyb.v0(null, i, false), eyb.v0(null, i2, false)), gzb.M(i), gzb.M(i2), null);
+        nb9 nb9Var4 = this.x;
+        int i = gyb.X5;
+        int v0 = gyb.v0(null, i, false);
+        int i2 = gyb.c6;
+        izb.R(nb9Var4, gyb.d0(v0, gyb.v0(null, i2, false)), izb.M(i), izb.M(i2), null);
+        izb.R(this.y, gyb.d0(gyb.v0(null, i, false), gyb.v0(null, i2, false)), izb.M(i), izb.M(i2), null);
+        izb.R(this.E, gyb.d0(gyb.v0(null, i, false), gyb.v0(null, i2, false)), izb.M(i), izb.M(i2), null);
         b0(this.w, false);
-        eg9 eg9Var = new eg9(context, null);
-        this.f = eg9Var;
-        eg9Var.setLayoutManager(new ob6());
-        eg9 eg9Var2 = this.f;
+        gg9 gg9Var = new gg9(context, null);
+        this.f = gg9Var;
+        gg9Var.setLayoutManager(new qb6());
+        gg9 gg9Var2 = this.f;
         kf2 kf2Var = new kf2(this, context);
         this.h = kf2Var;
-        eg9Var2.setAdapter(kf2Var);
+        gg9Var2.setAdapter(kf2Var);
         this.f.setOnItemClickListener(new u(this, (byte) 11));
-        frameLayout.addView(this.f, j3f.g());
+        frameLayout.addView(this.f, l3f.g());
         this.f.y1();
         this.f.setSectionsDrawBackground(true);
         this.e = frameLayout;
@@ -378,14 +378,14 @@ public final class lf2 extends e implements ov7 {
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         if (i2 == this.currentAccount) {
-            if (i == sv7.a5) {
+            if (i == uv7.a5) {
                 ArrayList arrayList = this.n;
                 arrayList.clear();
                 arrayList.addAll(getMediaDataController().n);
                 this.h.f();
-            } else if (i == sv7.A1 && ((Long) objArr[0]).longValue() == (-this.c)) {
-                gr5 gr5Var = this.parentLayout;
-                if (gr5Var != null && gr5Var.getLastFragment() == this) {
+            } else if (i == uv7.A1 && ((Long) objArr[0]).longValue() == (-this.c)) {
+                ir5 ir5Var = this.parentLayout;
+                if (ir5Var != null && ir5Var.getLastFragment() == this) {
                     finishFragment();
                 } else {
                     removeSelfFromStack();
@@ -395,13 +395,13 @@ public final class lf2 extends e implements ov7 {
     }
 
     @Override
-    public final eg9 getListViewForSimpleGlass() {
+    public final gg9 getListViewForSimpleGlass() {
         return this.f;
     }
 
     @Override
     public final ArrayList getThemeDescriptions() {
-        return laf.a(new b20(this, (byte) 4), eyb.X5, eyb.A6, eyb.t6, eyb.c6, eyb.U6, eyb.v6, eyb.j7, eyb.Z5, eyb.a6, eyb.I6, eyb.J6, eyb.K6, eyb.L6);
+        return naf.a(new b20(this, (byte) 4), gyb.X5, gyb.A6, gyb.t6, gyb.c6, gyb.U6, gyb.v6, gyb.j7, gyb.Z5, gyb.a6, gyb.I6, gyb.J6, gyb.K6, gyb.L6);
     }
 
     @Override
@@ -411,17 +411,17 @@ public final class lf2 extends e implements ov7 {
 
     @Override
     public final boolean onFragmentCreate() {
-        mj7 messagesController = getMessagesController();
+        oj7 messagesController = getMessagesController();
         long j = this.c;
         TLRPC.Chat M0 = messagesController.M0(Long.valueOf(j));
         this.a = M0;
         if (M0 == null) {
-            TLRPC.Chat Q = am7.a0(this.currentAccount).Q(j);
+            TLRPC.Chat Q = cm7.a0(this.currentAccount).Q(j);
             this.a = Q;
             if (Q != null) {
                 getMessagesController().b4(this.a, true);
                 if (this.b == null) {
-                    TLRPC.ChatFull H0 = am7.a0(this.currentAccount).H0(this.c, bf2.T(this.a), new CountDownLatch(1), false, false, 0);
+                    TLRPC.ChatFull H0 = cm7.a0(this.currentAccount).H0(this.c, bf2.T(this.a), new CountDownLatch(1), false, false, 0);
                     this.b = H0;
                     if (H0 == null) {
                         return false;
@@ -431,15 +431,15 @@ public final class lf2 extends e implements ov7 {
                 return false;
             }
         }
-        getNotificationCenter().b(this, sv7.a5);
-        getNotificationCenter().b(this, sv7.A1);
+        getNotificationCenter().b(this, uv7.a5);
+        getNotificationCenter().b(this, uv7.A1);
         return super.onFragmentCreate();
     }
 
     @Override
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        mj7 messagesController = getMessagesController();
+        oj7 messagesController = getMessagesController();
         int i = this.s;
         ArrayList arrayList = this.d;
         messagesController.getClass();
@@ -459,9 +459,9 @@ public final class lf2 extends e implements ov7 {
                 tL_chatReactionsSome.reactions.add(tL_reactionEmoji);
             }
         }
-        messagesController.getConnectionsManager().sendRequest(tL_messages_setChatAvailableReactions, new ef7(messagesController, j, tL_messages_setChatAvailableReactions, (byte) 5));
-        getNotificationCenter().n(this, sv7.a5);
-        getNotificationCenter().n(this, sv7.A1);
+        messagesController.getConnectionsManager().sendRequest(tL_messages_setChatAvailableReactions, new gf7(messagesController, j, tL_messages_setChatAvailableReactions, (byte) 5));
+        getNotificationCenter().n(this, uv7.a5);
+        getNotificationCenter().n(this, uv7.A1);
     }
 
     @Override

@@ -1,3 +1,3 @@
 package defpackage;
-public enum bed extends ced {
+public enum bed extends eed {
 }

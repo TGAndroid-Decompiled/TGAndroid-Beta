@@ -5,12 +5,12 @@ import org.telegram.ui.FiltersSetupActivity;
 public final class dm3 implements Runnable {
     public final byte a = 1;
     public final fm3 b;
-    public final ri7 c;
+    public final ti7 c;
     public final boolean d;
 
-    public dm3(fm3 fm3Var, ri7 ri7Var, boolean z) {
+    public dm3(fm3 fm3Var, ti7 ti7Var, boolean z) {
         this.b = fm3Var;
-        this.c = ri7Var;
+        this.c = ti7Var;
         this.d = z;
     }
 
@@ -19,7 +19,7 @@ public final class dm3 implements Runnable {
         e nj4Var;
         byte b = this.a;
         boolean z = this.d;
-        ri7 ri7Var = this.c;
+        ti7 ti7Var = this.c;
         fm3 fm3Var = this.b;
         switch (b) {
             case 0:
@@ -27,19 +27,19 @@ public final class dm3 implements Runnable {
                 if (z) {
                     nj4Var = new FiltersSetupActivity();
                 } else {
-                    nj4Var = new nj4(ri7Var, null);
+                    nj4Var = new nj4(ti7Var, null);
                 }
                 om3Var.presentFragment(nj4Var);
                 return;
             default:
-                fm3Var.b.getMessagesController().X4(ri7Var, !z);
+                fm3Var.b.getMessagesController().X4(ti7Var, !z);
                 return;
         }
     }
 
-    public dm3(fm3 fm3Var, boolean z, ri7 ri7Var) {
+    public dm3(fm3 fm3Var, boolean z, ti7 ti7Var) {
         this.b = fm3Var;
         this.d = z;
-        this.c = ri7Var;
+        this.c = ti7Var;
     }
 }

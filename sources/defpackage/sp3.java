@@ -3,7 +3,7 @@ package defpackage;
 import android.graphics.Canvas;
 import android.graphics.RectF;
 import org.telegram.ui.Components.d;
-public final class sp3 implements aq3, o15 {
+public final class sp3 implements aq3, q15 {
     public final byte a;
     public final zp3 b;
 

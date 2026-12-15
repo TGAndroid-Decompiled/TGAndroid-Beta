@@ -1,297 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class o4b extends FrameLayout {
+public final class o4b extends AnimatorListenerAdapter {
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public final r4b b;
 
-    public o4b(Context context) {
-        super(context);
-        this.a = (byte) 0;
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        addView(imageView, j3f.d(24, 24.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTypeface(bm.o());
-        textView.setTextSize(1, 12.0f);
-        textView.setTextColor(-1);
-        textView.setGravity(17);
-        addView(textView, j3f.d(-1, -2.0f, 49, 4.0f, 35.0f, 4.0f, 0.0f));
-    }
-
-    public final void a(int i, CharSequence charSequence, boolean z) {
-        ImageView imageView = (ImageView) this.b;
-        if (z) {
-            bm.O3(imageView, i);
-        } else {
-            imageView.setImageResource(i);
-        }
-        ((TextView) this.c).setText(charSequence);
-        requestLayout();
+    public o4b(r4b r4bVar, byte b) {
+        this.a = b;
+        this.b = r4bVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 4:
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 4:
-                k1d k1dVar = (k1d) this.c;
-                if (view == k1dVar.A0 && k1dVar.G) {
-                    int save = canvas.save();
-                    canvas.concat(k1dVar.J);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restoreToCount(save);
-                    return drawChild;
-                }
-                return super.drawChild(canvas, view, j);
-            default:
-                return super.drawChild(canvas, view, j);
-        }
-    }
-
-    @Override
-    public final void invalidate() {
-        switch (this.a) {
-            case 2:
-                super.invalidate();
-                m7 m7Var = ((y0c) this.c).v0;
-                if (m7Var != null) {
-                    m7Var.invalidate();
-                    return;
-                }
-                return;
-            default:
-                super.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 4:
-                super.onAttachedToWindow();
-                getViewTreeObserver().addOnPreDrawListener((nd) this.b);
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 4:
-                getViewTreeObserver().removeOnPreDrawListener((nd) this.b);
-                super.onDetachedFromWindow();
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
+        r4b r4bVar = this.b;
         switch (b) {
+            case 0:
+                r4bVar.l0 = false;
+                return;
             case 1:
-                int intrinsicHeight = eyb.c3.getIntrinsicHeight();
-                eyb.c3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight);
-                eyb.c3.draw(canvas);
-                Paint paint = (Paint) obj;
-                paint.setColor(((y0c) obj2).getThemedColor(eyb.De));
-                canvas.drawRect(0.0f, intrinsicHeight, getMeasuredWidth(), getMeasuredHeight(), paint);
+                r4bVar.l0 = false;
                 return;
             case 2:
-                int[] iArr = (int[]) obj;
-                y0c y0cVar = (y0c) obj2;
-                if (!bm.D) {
-                    getLocationInWindow(iArr);
-                    float translationY = y0cVar.u0.getTranslationY();
-                    int i = iArr[1];
-                    if (translationY != i) {
-                        y0cVar.u0.setTranslationY(-i);
-                        y0cVar.v0.invalidate();
-                    }
-                    if (SystemClock.elapsedRealtime() < y0cVar.R) {
-                        invalidate();
-                        return;
-                    }
-                    return;
-                }
+                r4bVar.Q.setVisibility(4);
                 return;
             case 3:
-                canvas.save();
-                ovc ovcVar = ((pvc) obj2).b;
-                canvas.scale(ovcVar.getScaleX(), ovcVar.getScaleY(), ovcVar.getPivotX() + ovcVar.getLeft(), ovcVar.getPivotY() + ovcVar.getTop());
-                Drawable drawable = (Drawable) obj;
-                drawable.setBounds(ovcVar.getLeft() - bm.M(2.0f), ovcVar.getTop() - bm.M(2.0f), bm.M(2.0f) + ovcVar.getRight(), bm.M(2.0f) + ovcVar.getBottom());
-                drawable.draw(canvas);
-                canvas.restore();
-                super.onDraw(canvas);
+                r4bVar.A0 = r4bVar.z0;
+                r4bVar.d(r4bVar.c0);
                 return;
             default:
-                super.onDraw(canvas);
+                r4bVar.B0 = 1.0f;
+                FrameLayout frameLayout = r4bVar.b;
+                frameLayout.setScaleX(1.0f);
+                frameLayout.setScaleY(r4bVar.B0);
+                r4bVar.invalidate();
                 return;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        boolean z;
-        int i3;
-        int i4;
-        float f;
-        boolean z2;
-        float f2;
-        float f3;
-        StaticLayout staticLayout;
-        float f4;
-        switch (this.a) {
-            case 0:
-                float f5 = 8.0f;
-                int size = View.MeasureSpec.getSize(i) - bm.M(8.0f);
-                TextView textView = (TextView) this.c;
-                CharSequence text = textView.getText();
-                if (size > 0 && !TextUtils.isEmpty(text)) {
-                    FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
-                    TextPaint textPaint = new TextPaint(textView.getPaint());
-                    textPaint.setTextSize(bm.M(12.0f));
-                    float measureText = textPaint.measureText(text, 0, text.length());
-                    float f6 = size;
-                    if (measureText > f6) {
-                        textPaint.setTextSize(bm.M(11.0f));
-                        String[] split = text.toString().split("\\s+");
-                        int length = split.length;
-                        int i5 = 0;
-                        while (true) {
-                            if (i5 < length) {
-                                if (textPaint.measureText(split[i5]) > f6) {
-                                    staticLayout = null;
-                                    z = true;
-                                    f4 = 12.0f;
-                                    i3 = 2;
-                                } else {
-                                    i5++;
-                                }
-                            } else {
-                                f4 = 12.0f;
-                                z = true;
-                                i3 = 2;
-                                staticLayout = new StaticLayout(text, textPaint, size, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
-                            }
-                        }
-                        if (staticLayout != null && staticLayout.getLineCount() <= i3) {
-                            i4 = i3;
-                            f = 11.0f;
-                        } else {
-                            f = Math.max(8.0f, (f6 * f4) / measureText);
-                            i4 = z ? 1 : 0;
-                        }
-                    } else {
-                        z = true;
-                        i3 = 2;
-                        i4 = 1;
-                        f = 12.0f;
-                    }
-                    textView.setTextSize(z ? 1 : 0, f);
-                    textView.setMaxLines(i4);
-                    if (i4 == z) {
-                        z2 = z ? 1 : 0;
-                    } else {
-                        z2 = false;
-                    }
-                    textView.setSingleLine(z2);
-                    if (i4 == i3) {
-                        f2 = 0.85f;
-                    } else {
-                        f2 = 1.0f;
-                    }
-                    textView.setLineSpacing(0.0f, f2);
-                    if (i4 == i3) {
-                        z = false;
-                    }
-                    textView.setIncludeFontPadding(z);
-                    if (i4 == i3) {
-                        f3 = 29.0f;
-                    } else {
-                        f3 = 35.0f;
-                    }
-                    layoutParams.topMargin = bm.M(f3);
-                    FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) ((ImageView) this.b).getLayoutParams();
-                    if (i4 == i3) {
-                        f5 = 4.0f;
-                    }
-                    layoutParams2.topMargin = bm.M(f5);
-                }
-                super.onMeasure(i, i2);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    public o4b(k1d k1dVar, Context context) {
-        super(context);
-        this.a = (byte) 4;
-        this.c = k1dVar;
-        this.b = new nd(this, (byte) 10);
-    }
-
-    public o4b(y0c y0cVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 2:
-                this.c = y0cVar;
-                super(context);
-                this.b = new int[2];
-                return;
-            default:
-                this.c = y0cVar;
-                this.b = new Paint();
-                return;
-        }
-    }
-
-    public o4b(pvc pvcVar, Context context, Drawable drawable) {
-        super(context);
-        this.a = (byte) 3;
-        this.c = pvcVar;
-        this.b = drawable;
     }
 }

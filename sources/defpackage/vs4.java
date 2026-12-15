@@ -1,9 +1,9 @@
 package defpackage;
-public abstract class vs4 extends j2c {
-    public final j2c e;
+public abstract class vs4 extends l2c {
+    public final l2c e;
 
-    public vs4(j2c j2cVar) {
-        this.e = j2cVar;
+    public vs4(l2c l2cVar) {
+        this.e = l2cVar;
     }
 
     @Override
@@ -27,8 +27,8 @@ public abstract class vs4 extends j2c {
     }
 
     @Override
-    public g2c f(int i, g2c g2cVar, boolean z) {
-        return this.e.f(i, g2cVar, z);
+    public i2c f(int i, i2c i2cVar, boolean z) {
+        return this.e.f(i, i2cVar, z);
     }
 
     @Override
@@ -47,8 +47,8 @@ public abstract class vs4 extends j2c {
     }
 
     @Override
-    public i2c m(int i, i2c i2cVar, long j) {
-        return this.e.m(i, i2cVar, j);
+    public k2c m(int i, k2c k2cVar, long j) {
+        return this.e.m(i, k2cVar, j);
     }
 
     @Override

@@ -1,17 +1,15 @@
 package defpackage;
-public final class q8e implements gz7 {
-    public static final q8e a = new Object();
+public abstract class q8e {
+    public static final j8e a;
+    public static final j8e b;
 
     static {
-        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+        j8e j8eVar = null;
+        try {
+            j8eVar = (j8e) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        a = j8eVar;
+        b = new Object();
     }
 }

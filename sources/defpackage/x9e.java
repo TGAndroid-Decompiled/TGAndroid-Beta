@@ -1,32 +1,17 @@
 package defpackage;
-public final class x9e extends sae {
-    public final int d;
+public final class x9e implements iz7 {
+    public static final x9e a = new Object();
 
-    public x9e(int i, byte[] bArr) {
-        super(bArr);
-        sae.k(0, i, bArr.length);
-        this.d = i;
+    static {
+        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)));
     }
 
     @Override
-    public final byte h(int i) {
-        int i2 = this.d;
-        if (((i2 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(qs9.j(i, "Index < 0: "));
-            }
-            throw new ArrayIndexOutOfBoundsException(o40.i(i, i2, "Index > length: ", ", "));
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        return this.b[i];
-    }
-
-    @Override
-    public final byte i(int i) {
-        return this.b[i];
-    }
-
-    @Override
-    public final int j() {
-        return this.d;
+        throw new ClassCastException();
     }
 }

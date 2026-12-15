@@ -27,7 +27,7 @@ import android.view.ViewConfiguration;
 import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.ui.ActionBar.a;
-public abstract class y7 extends FrameLayout implements xxb {
+public abstract class y7 extends FrameLayout implements zxb {
     public final Paint E;
     public final Paint F;
     public final Paint G;
@@ -49,7 +49,7 @@ public abstract class y7 extends FrameLayout implements xxb {
     public boolean W;
     public float a;
     public boolean a0;
-    public smc b;
+    public vmc b;
     public final c1 b0;
     public final u7 c;
     public PorterDuffColorFilter c0;
@@ -66,9 +66,9 @@ public abstract class y7 extends FrameLayout implements xxb {
     public float s;
     public boolean w;
     public boolean x;
-    public final ayb y;
+    public final cyb y;
 
-    public y7(Context context, ayb aybVar) {
+    public y7(Context context, cyb cybVar) {
         super(context);
         int i;
         int i2;
@@ -97,7 +97,7 @@ public abstract class y7 extends FrameLayout implements xxb {
         this.O = true;
         this.a0 = false;
         this.b0 = new c1(this, (byte) 5);
-        this.y = aybVar;
+        this.y = cybVar;
         setWillNotDraw(false);
         u7 u7Var = new u7(this, (byte) 0);
         this.c = u7Var;
@@ -109,7 +109,7 @@ public abstract class y7 extends FrameLayout implements xxb {
         TextPaint textPaint = u7Var.a;
         textPaint.setStyle(style);
         textPaint.setStrokeWidth(bm.O(0.3f));
-        if (ii6.a0) {
+        if (ki6.a0) {
             i = 5;
         } else {
             i = 3;
@@ -124,7 +124,7 @@ public abstract class y7 extends FrameLayout implements xxb {
         TextPaint textPaint2 = u7Var2.a;
         textPaint2.setStyle(style);
         textPaint2.setStrokeWidth(bm.O(0.3f));
-        if (ii6.a0) {
+        if (ki6.a0) {
             i2 = 3;
         } else {
             i2 = 5;
@@ -136,7 +136,7 @@ public abstract class y7 extends FrameLayout implements xxb {
         bm.i(colorMatrix, -0.4f);
         bm.h(colorMatrix, 0.1f);
         paint5.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-        int u0 = eyb.u0(eyb.A8, aybVar);
+        int u0 = gyb.u0(gyb.A8, cybVar);
         this.V = u0;
         paint2.setColor(u0);
         if (bm.B(paint2.getColor()) <= 0.721f) {
@@ -157,9 +157,9 @@ public abstract class y7 extends FrameLayout implements xxb {
             i4 = -16777216;
         }
         u7Var2.u(i4);
-        paint4.setColor(eyb.p1(0.025f, -16777216));
-        paint3.setColor(eyb.p1(0.35f, -1));
-        paint6.setColor(eyb.p1(0.2f, -1));
+        paint4.setColor(gyb.p1(0.025f, -16777216));
+        paint3.setColor(gyb.p1(0.35f, -1));
+        paint6.setColor(gyb.p1(0.2f, -1));
     }
 
     public final void a(Canvas canvas) {
@@ -206,9 +206,9 @@ public abstract class y7 extends FrameLayout implements xxb {
     }
 
     public final int c(float f) {
-        int i = eyb.bk;
-        ayb aybVar = this.y;
-        return hp2.f(o4f.a((((f * 2.8f) + 0.2f) - 1.0f) / 1.0f, 0.0f, 1.0f), eyb.u0(i, aybVar), eyb.u0(eyb.ck, aybVar));
+        int i = gyb.bk;
+        cyb cybVar = this.y;
+        return hp2.f(q4f.a((((f * 2.8f) + 0.2f) - 1.0f) / 1.0f, 0.0f, 1.0f), gyb.u0(i, cybVar), gyb.u0(gyb.ck, cybVar));
     }
 
     public final void d(boolean z, float f) {
@@ -218,7 +218,7 @@ public abstract class y7 extends FrameLayout implements xxb {
             valueAnimator.cancel();
             this.U = null;
         }
-        float a = o4f.a(f, 0.0f, 1.0f);
+        float a = q4f.a(f, 0.0f, 1.0f);
         if (!z) {
             this.a = a;
             invalidate();
@@ -234,7 +234,7 @@ public abstract class y7 extends FrameLayout implements xxb {
         x7 x7Var = (x7) this;
         String str2 = x7Var.i0;
         if (str2 == null) {
-            str2 = pya.a((a * 2.8f) + 0.2f).concat("x");
+            str2 = rya.a((a * 2.8f) + 0.2f).concat("x");
         }
         u7 u7Var = this.c;
         if (!TextUtils.equals(u7Var.i, str2)) {
@@ -242,7 +242,7 @@ public abstract class y7 extends FrameLayout implements xxb {
             u7Var.t(str2, true, true);
         }
         if (x7Var.i0 != null) {
-            str = pya.a((2.8f * a) + 0.2f).concat("x");
+            str = rya.a((2.8f * a) + 0.2f).concat("x");
         }
         if (str != null) {
             u7 u7Var2 = this.d;
@@ -351,15 +351,15 @@ public abstract class y7 extends FrameLayout implements xxb {
             }
         }
         boolean z2 = this.O;
-        ayb aybVar = this.y;
+        cyb cybVar = this.y;
         if (z2) {
-            Drawable p0 = eyb.p0();
+            Drawable p0 = gyb.p0();
             if (p0 instanceof ColorDrawable) {
                 u0 = ((ColorDrawable) p0).getColor();
             } else {
                 Pair pair = null;
-                if (p0 instanceof yn7) {
-                    bitmap = ((yn7) p0).h;
+                if (p0 instanceof ao7) {
+                    bitmap = ((ao7) p0).h;
                 } else if (p0 instanceof BitmapDrawable) {
                     bitmap = ((BitmapDrawable) p0).getBitmap();
                 } else {
@@ -387,12 +387,12 @@ public abstract class y7 extends FrameLayout implements xxb {
                     this.P = linearGradient;
                     this.J.setShader(linearGradient);
                 }
-                u0 = eyb.p1(0.25f, eyb.u0(eyb.X5, aybVar));
+                u0 = gyb.p1(0.25f, gyb.u0(gyb.X5, cybVar));
             }
         } else {
-            u0 = eyb.u0(eyb.X5, aybVar);
-            if (!eyb.I.o()) {
-                u0 = eyb.s(u0, eyb.p1(0.18f, -16777216));
+            u0 = gyb.u0(gyb.X5, cybVar);
+            if (!gyb.I.o()) {
+                u0 = gyb.s(u0, gyb.p1(0.18f, -16777216));
             }
         }
         i5 = u0;
@@ -412,7 +412,7 @@ public abstract class y7 extends FrameLayout implements xxb {
             i = View.MeasureSpec.makeMeasureSpec(getPaddingLeft() + getPaddingRight() + View.MeasureSpec.getSize(i), 1073741824);
         }
         super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + bm.M(44.0f), 1073741824));
-        if (hoa.o() >= 2 && ze6.e(256)) {
+        if (joa.o() >= 2 && bf6.e(256)) {
             z = true;
         } else {
             z = false;
@@ -452,9 +452,9 @@ public abstract class y7 extends FrameLayout implements xxb {
                             }
                         }
                     }
-                    smc smcVar = this.b;
-                    if (smcVar != null) {
-                        smcVar.a(Float.valueOf(paddingLeft), Boolean.TRUE);
+                    vmc vmcVar = this.b;
+                    if (vmcVar != null) {
+                        vmcVar.a(Float.valueOf(paddingLeft), Boolean.TRUE);
                         return true;
                     }
                 }
@@ -476,9 +476,9 @@ public abstract class y7 extends FrameLayout implements xxb {
             }
             boolean z = !this.g0;
             d(false, max);
-            smc smcVar2 = this.b;
-            if (smcVar2 != null) {
-                smcVar2.a(Float.valueOf(this.a), Boolean.valueOf(z));
+            vmc vmcVar2 = this.b;
+            if (vmcVar2 != null) {
+                vmcVar2.a(Float.valueOf(this.a), Boolean.valueOf(z));
             }
         }
         return true;
@@ -526,8 +526,8 @@ public abstract class y7 extends FrameLayout implements xxb {
         invalidate();
     }
 
-    public void setOnValueChange(smc smcVar) {
-        this.b = smcVar;
+    public void setOnValueChange(vmc vmcVar) {
+        this.b = vmcVar;
     }
 
     public void setRoundRadiusDp(float f) {
@@ -553,7 +553,7 @@ public abstract class y7 extends FrameLayout implements xxb {
         Paint paint = this.F;
         if (paint != null) {
             try {
-                if (paint.getColor() == this.V && (u0 = eyb.u0(eyb.A8, this.y)) != this.V) {
+                if (paint.getColor() == this.V && (u0 = gyb.u0(gyb.A8, this.y)) != this.V) {
                     this.V = u0;
                     paint.setColor(u0);
                     if (bm.B(u0) <= 0.721f) {

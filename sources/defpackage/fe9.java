@@ -1,39 +1,21 @@
 package defpackage;
-public final class fe9 implements a31 {
-    @Override
-    public final boolean a() {
-        return true;
+public abstract class fe9 extends Exception {
+    public static final boolean a;
+    public static final StackTraceElement[] b;
+
+    static {
+        boolean z;
+        if (System.getProperty("surefire.test.class.path") != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a = z;
+        b = new StackTraceElement[0];
     }
 
     @Override
-    public final boolean d() {
-        return true;
-    }
-
-    @Override
-    public final int e(int i) {
-        return 0;
-    }
-
-    @Override
-    public final boolean f(int i) {
-        return false;
-    }
-
-    @Override
-    public final int h(int i) {
-        return bm.m;
-    }
-
-    @Override
-    public final void b(float f) {
-    }
-
-    @Override
-    public final void c(e41 e41Var) {
-    }
-
-    @Override
-    public final void g(e41 e41Var) {
+    public final synchronized Throwable fillInStackTrace() {
+        return null;
     }
 }

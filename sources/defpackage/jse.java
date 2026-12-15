@@ -1,28 +1,20 @@
 package defpackage;
-public enum jse implements t3f {
-    UNKNOWN_FORMAT(0),
-    CONTACT_INFO(1),
-    EMAIL(2),
-    ISBN(3),
-    PHONE(4),
-    PRODUCT(5),
-    SMS(6),
-    TEXT(7),
-    URL(8),
-    WIFI(9),
-    GEO(10),
-    CALENDAR_EVENT(11),
-    DRIVER_LICENSE(12),
-    BOARDING_PASS(13);
-    
-    public final byte a;
-
-    jse(int i) {
-        this.a = i;
-    }
+public final class jse implements iz7 {
+    public static final jse a = new Object();
+    public static final se4 b = new se4("inferenceCommonLogEvent", o40.o(n4c.q(g0e.class, new yyd(1))));
+    public static final se4 c = new se4("options", o40.o(n4c.q(g0e.class, new yyd(2))));
+    public static final se4 d = new se4("imageInfo", o40.o(n4c.q(g0e.class, new yyd(3))));
+    public static final se4 e = new se4("labelCount", o40.o(n4c.q(g0e.class, new yyd(4))));
+    public static final se4 f = new se4("highestConfidence", o40.o(n4c.q(g0e.class, new yyd(5))));
 
     @Override
-    public final String toString() {
-        return "<" + jse.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void a(Object obj, Object obj2) {
+        kcf kcfVar = (kcf) obj;
+        jz7 jz7Var = (jz7) obj2;
+        jz7Var.a(b, kcfVar.a);
+        jz7Var.a(c, kcfVar.b);
+        jz7Var.a(d, kcfVar.c);
+        jz7Var.a(e, null);
+        jz7Var.a(f, null);
     }
 }

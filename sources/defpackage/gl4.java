@@ -4,7 +4,7 @@ import android.text.TextUtils;
 import org.telegram.tgnet.TLRPC;
 public final class gl4 extends na {
     public CharSequence c;
-    public ri7 d;
+    public ti7 d;
     public TLRPC.TL_dialogFilterSuggested e;
 
     public final boolean equals(Object obj) {
@@ -29,14 +29,14 @@ public final class gl4 extends na {
         }
         int i3 = this.a;
         if (i3 == 2) {
-            ri7 ri7Var = this.d;
-            if (ri7Var == null) {
+            ti7 ti7Var = this.d;
+            if (ti7Var == null) {
                 z3 = true;
             } else {
                 z3 = false;
             }
-            ri7 ri7Var2 = gl4Var.d;
-            if (ri7Var2 == null) {
+            ti7 ti7Var2 = gl4Var.d;
+            if (ti7Var2 == null) {
                 z4 = true;
             } else {
                 z4 = false;
@@ -44,7 +44,7 @@ public final class gl4 extends na {
             if (z3 != z4) {
                 return false;
             }
-            if (ri7Var != null && ri7Var.a != ri7Var2.a) {
+            if (ti7Var != null && ti7Var.a != ti7Var2.a) {
                 return false;
             }
         }

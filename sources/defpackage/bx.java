@@ -12,7 +12,7 @@ import org.telegram.messenger.video.VideoPlayerHolderBase;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class bx extends sl8 {
+public final class bx extends ul8 {
     public final int[] a = new int[2];
     public final List b;
     public final o c;
@@ -28,7 +28,7 @@ public final class bx extends sl8 {
     }
 
     @Override
-    public final zl8 M(bb7 bb7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+    public final bm8 M(db7 db7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
         if (i >= 0) {
             List list = this.b;
             if (i < list.size()) {
@@ -36,15 +36,15 @@ public final class bx extends sl8 {
                 int[] iArr = this.a;
                 ImageReceiver e0 = e0(oVar.v0[0].b, (TL_iv.PageBlock) list.get(i), iArr);
                 if (e0 != null) {
-                    zl8 zl8Var = new zl8();
-                    zl8Var.b = iArr[0];
-                    zl8Var.c = iArr[1];
-                    zl8Var.d = oVar.v0[0].b;
-                    zl8Var.a = e0;
-                    zl8Var.e = e0.p();
-                    zl8Var.h = e0.z();
-                    zl8Var.j = oVar.K0;
-                    return zl8Var;
+                    bm8 bm8Var = new bm8();
+                    bm8Var.b = iArr[0];
+                    bm8Var.c = iArr[1];
+                    bm8Var.d = oVar.v0[0].b;
+                    bm8Var.a = e0;
+                    bm8Var.e = e0.p();
+                    bm8Var.h = e0.z();
+                    bm8Var.j = oVar.K0;
+                    return bm8Var;
                 }
                 return null;
             }
@@ -70,7 +70,7 @@ public final class bx extends sl8 {
     }
 
     public final ImageReceiver f0(View view, TL_iv.PageBlock pageBlock, int[] iArr) {
-        of9 of9Var;
+        qf9 qf9Var;
         ImageReceiver f0;
         ImageReceiver f02;
         VideoPlayerHolderBase videoPlayerHolderBase;
@@ -116,12 +116,12 @@ public final class bx extends sl8 {
             }
             return null;
         } else if (view instanceof uv) {
-            of9 of9Var2 = ((uv) view).d;
-            if (of9Var2 != null && (f02 = f0(of9Var2.a, pageBlock, iArr)) != null) {
+            qf9 qf9Var2 = ((uv) view).d;
+            if (qf9Var2 != null && (f02 = f0(qf9Var2.a, pageBlock, iArr)) != null) {
                 return f02;
             }
             return null;
-        } else if ((view instanceof xv) && (of9Var = ((xv) view).d) != null && (f0 = f0(of9Var.a, pageBlock, iArr)) != null) {
+        } else if ((view instanceof xv) && (qf9Var = ((xv) view).d) != null && (f0 = f0(qf9Var.a, pageBlock, iArr)) != null) {
             return f0;
         } else {
             return null;

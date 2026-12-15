@@ -1,41 +1,30 @@
 package defpackage;
 
-import org.telegram.messenger.camera.CameraController;
-public final class vkb implements Runnable {
-    public final byte a;
-    public final xkb b;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class vkb extends bq7 {
+    private final Path O;
+    public final zlb P;
 
-    public vkb(xkb xkbVar, byte b) {
-        this.a = b;
-        this.b = xkbVar;
+    public vkb(zlb zlbVar, Activity activity, s83 s83Var, cn0 cn0Var) {
+        super(activity, s83Var, cn0Var);
+        this.P = zlbVar;
+        this.O = new Path();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        xkb xkbVar = this.b;
-        switch (b) {
-            case 0:
-                xlb xlbVar = xkbVar.a;
-                ud1 ud1Var = xlbVar.D0;
-                if (ud1Var != null) {
-                    ud1Var.h(false);
-                }
-                if (xlbVar.R1 && xlbVar.S1 && xlbVar.C0 != null) {
-                    xlbVar.j0(false);
-                    CameraController.getInstance().stopVideoRecording(xlbVar.C0.getCameraSessionRecording(), false, false);
-                    return;
-                }
-                return;
-            case 1:
-                xkbVar.a.J(1, true);
-                return;
-            case 2:
-                xkbVar.a.J(1, true);
-                return;
-            default:
-                xkbVar.a.J(1, true);
-                return;
+    public final void a(gn0 gn0Var, Canvas canvas, RectF rectF, float f) {
+        if (!canvas.isHardwareAccelerated()) {
+            return;
         }
+        canvas.save();
+        this.O.rewind();
+        this.O.addRoundRect(rectF, f, f, Path.Direction.CW);
+        canvas.clipPath(this.O);
+        canvas.translate(0.0f, 0.0f);
+        gn0Var.b(canvas, true);
+        canvas.restore();
     }
 }

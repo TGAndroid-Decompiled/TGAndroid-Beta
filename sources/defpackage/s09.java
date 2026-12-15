@@ -1,11 +1,25 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-public final class s09 extends ivb {
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+public final class s09 extends URLSpan {
+    public final String a;
+    public final b19 b;
+
+    public s09(b19 b19Var, String str, String str2) {
+        super(str);
+        this.b = b19Var;
+        this.a = str2;
+    }
+
     @Override
-    public final int a(int i) {
-        RectF rectF = ProfileActivity.s7;
-        return i;
+    public final void onClick(View view) {
+        v11.u(this.b.f.getParentActivity(), this.a);
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(true);
     }
 }

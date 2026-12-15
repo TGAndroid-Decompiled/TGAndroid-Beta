@@ -1,9 +1,30 @@
 package defpackage;
-public final class dy7 {
-    public int a;
-    public boolean b;
-    public int c;
-    public long d;
-    public boolean e;
-    public boolean f;
+
+import android.view.View;
+import org.telegram.ui.NotificationsSettingsActivity;
+public final class dy7 implements vf9, vd {
+    public final NotificationsSettingsActivity a;
+
+    public dy7(NotificationsSettingsActivity notificationsSettingsActivity) {
+        this.a = notificationsSettingsActivity;
+    }
+
+    @Override
+    public final void g(float f, float f2, int i, View view) {
+        this.a.A0(f, i, view);
+    }
+
+    @Override
+    public final void o(de deVar, int i) {
+        this.a.C0();
+    }
+
+    @Override
+    public final boolean z(View view) {
+        return false;
+    }
+
+    @Override
+    public final void l(View view, float f, float f2) {
+    }
 }

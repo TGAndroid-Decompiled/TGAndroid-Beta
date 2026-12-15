@@ -1,51 +1,71 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class whb extends hic {
-    public static final int c = 0;
-    public it2 b;
+import android.media.MediaDataSource;
+import android.net.Uri;
+import java.io.IOException;
+public final class whb extends MediaDataSource {
+    public final Uri a;
+    public final long b;
+    public volatile ih4 c;
+    public long d = -1;
+    public volatile boolean e;
 
-    static {
-        hic.h(new hic());
+    public whb(long j, Uri uri) {
+        this.a = uri;
+        this.b = j;
     }
 
     @Override
-    public final void a(eg9 eg9Var, View view, iic iicVar) {
-        boolean z;
-        usa usaVar = (usa) view;
-        if (iicVar != null && iicVar.h) {
-            z = true;
-        } else {
-            z = false;
+    public final void close() {
+        this.e = true;
+        ih4 ih4Var = this.c;
+        if (ih4Var != null) {
+            try {
+                ih4Var.close();
+            } catch (Throwable unused) {
+            }
         }
-        usaVar.l(z, false);
     }
 
     @Override
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
-        usa usaVar = (usa) view;
-        usaVar.k(iicVar.w, (bb7) iicVar.H, false);
-        usaVar.i(iicVar.e, false);
-        usaVar.l(iicVar.h, false);
+    public final long getSize() {
+        return this.b;
     }
 
     @Override
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        if (this.b == null) {
-            this.b = new it2(context, aybVar);
+    public final synchronized int readAt(long j, byte[] bArr, int i, int i2) {
+        if (!this.e) {
+            int i3 = -1;
+            if (j >= this.b) {
+                return -1;
+            }
+            if (i2 == 0) {
+                return 0;
+            }
+            if (this.c == null || j != this.d) {
+                ih4 ih4Var = this.c;
+                this.c = null;
+                if (ih4Var != null) {
+                    ih4Var.close();
+                }
+                ih4 ih4Var2 = new ih4();
+                ih4Var2.open(new ia3(j, this.a));
+                this.c = ih4Var2;
+                this.d = j;
+            }
+            int read = this.c.read(bArr, i, i2);
+            if (!this.e) {
+                if (read <= 0) {
+                    if (read == 0) {
+                        i3 = 0;
+                    }
+                    return i3;
+                }
+                this.d += read;
+                return read;
+            }
+            throw new IOException("closed");
         }
-        usa usaVar = new usa(context, this.b, i);
-        usaVar.x0 = true;
-        usaVar.e0 = true;
-        return usaVar;
-    }
-
-    @Override
-    public final boolean e(iic iicVar, iic iicVar2) {
-        if (iicVar.r == iicVar2.r && iicVar.e == iicVar2.e && iicVar.C == iicVar2.C) {
-            return true;
-        }
-        return false;
+        throw new IOException("closed");
     }
 }

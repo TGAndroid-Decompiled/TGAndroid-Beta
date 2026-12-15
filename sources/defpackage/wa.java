@@ -103,13 +103,13 @@ public final class wa implements Comparator {
             case 19:
                 return ((Integer) obj2).compareTo((Integer) obj);
             case 20:
-                return ((bb7) obj).f1() - ((bb7) obj2).f1();
+                return ((db7) obj).f1() - ((db7) obj2).f1();
             case 21:
-                return ((bb7) obj2).f1() - ((bb7) obj).f1();
+                return ((db7) obj2).f1() - ((db7) obj).f1();
             case 22:
-                return ((bb7) obj2).f1() - ((bb7) obj).f1();
+                return ((db7) obj2).f1() - ((db7) obj).f1();
             case 23:
-                return ((fh9) obj2).a.getTop() - ((fh9) obj).a.getTop();
+                return ((hh9) obj2).a.getTop() - ((hh9) obj).a.getTop();
             case 24:
                 xd2 xd2Var = (xd2) obj;
                 xd2 xd2Var2 = (xd2) obj2;
@@ -140,7 +140,7 @@ public final class wa implements Comparator {
                 if (!(tLObject instanceof TLRPC.ChannelParticipant) || !(tLObject2 instanceof TLRPC.ChannelParticipant)) {
                     return 0;
                 }
-                return (int) (bb7.C1(((TLRPC.ChannelParticipant) tLObject).peer) - bb7.C1(((TLRPC.ChannelParticipant) tLObject2).peer));
+                return (int) (db7.C1(((TLRPC.ChannelParticipant) tLObject).peer) - db7.C1(((TLRPC.ChannelParticipant) tLObject2).peer));
             case 27:
                 int l03 = ji2.l0((TLObject) obj);
                 int l04 = ji2.l0((TLObject) obj2);

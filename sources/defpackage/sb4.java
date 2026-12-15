@@ -31,12 +31,12 @@ public final class sb4 {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.sb4.a(java.lang.ClassLoader, java.lang.String):java.lang.Class");
     }
 
-    public static aia b(yl4 yl4Var, Object obj, Object obj2) {
-        return new aia(yl4Var, obj, obj2, c, (byte) 7);
+    public static cia b(yl4 yl4Var, Object obj, Object obj2) {
+        return new cia(yl4Var, obj, obj2, c, (byte) 7);
     }
 
-    public static aia c(yl4 yl4Var, Object obj, Object obj2, Object obj3) {
-        return new aia(yl4Var, obj, obj2, new Object[]{obj3}, (byte) 7);
+    public static cia c(yl4 yl4Var, Object obj, Object obj2, Object obj3) {
+        return new cia(yl4Var, obj, obj2, new Object[]{obj3}, (byte) 7);
     }
 
     public final la d(String str, String str2, String str3, String str4, String str5) {

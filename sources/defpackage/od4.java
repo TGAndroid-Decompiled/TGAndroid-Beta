@@ -42,7 +42,7 @@ public final class od4 extends AnimatorListenerAdapter {
                 return;
             default:
                 kq kqVar = (kq) obj2;
-                ((eg9) kqVar.d).scrollBy(0, i - ((int[]) obj)[0]);
+                ((gg9) kqVar.d).scrollBy(0, i - ((int[]) obj)[0]);
                 kqVar.c = null;
                 return;
         }

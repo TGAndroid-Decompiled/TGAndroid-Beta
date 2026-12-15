@@ -1,36 +1,16 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-public abstract class dlf {
-    public static pef a;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class dlf implements IInterface {
+    public final IBinder a;
 
-    public static synchronized sjf a(zif zifVar) {
-        sjf sjfVar;
-        synchronized (dlf.class) {
-            pef pefVar = a;
-            if (pefVar == null) {
-                pefVar = new pef((byte) 2);
-                a = pefVar;
-            }
-            sjfVar = (sjf) pefVar.c(zifVar);
-        }
-        return sjfVar;
+    public dlf(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    public static boolean b(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, nrf nrfVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(nrfVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(nrfVar) != obj && atomicReferenceFieldUpdater.get(nrfVar) != obj) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public static synchronized sjf c() {
-        sjf a2;
-        synchronized (dlf.class) {
-            a2 = a(new Object());
-        }
-        return a2;
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

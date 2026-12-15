@@ -18,7 +18,7 @@ import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
 import java.util.HashSet;
-public class o61 extends FrameLayout implements dh6, xxb {
+public class o61 extends FrameLayout implements fh6, zxb {
     public int E;
     public boolean F;
     public int G;
@@ -29,7 +29,7 @@ public class o61 extends FrameLayout implements dh6, xxb {
     public float L;
     public ValueAnimator M;
     public boolean N;
-    public oh6 O;
+    public qh6 O;
     public boolean P;
     public float Q;
     public boolean R;
@@ -38,7 +38,7 @@ public class o61 extends FrameLayout implements dh6, xxb {
     public float U;
     public ValueAnimator V;
     public int W;
-    public ayb a;
+    public cyb a;
     public boolean a0;
     public int b;
     public boolean b0;
@@ -64,7 +64,7 @@ public class o61 extends FrameLayout implements dh6, xxb {
     public boolean x;
     public boolean y;
 
-    public o61(ayb aybVar, Context context, boolean z) {
+    public o61(cyb cybVar, Context context, boolean z) {
         super(context);
         this.b = 8;
         f73 f73Var = f73.h;
@@ -79,24 +79,24 @@ public class o61 extends FrameLayout implements dh6, xxb {
         this.e0 = true;
         this.h0 = 255;
         this.s = z;
-        this.a = aybVar;
-        t9f.b(this, 0.02f, 1.2f);
+        this.a = cybVar;
+        v9f.b(this, 0.02f, 1.2f);
         View view = new View(context);
         this.r = view;
-        addView(view, j3f.c(-1.0f, -1));
+        addView(view, l3f.c(-1.0f, -1));
         if (z) {
             int M = bm.M(8.0f);
-            int i = eyb.xi;
-            int u0 = eyb.u0(i, aybVar);
+            int i = gyb.xi;
+            int u0 = gyb.u0(i, cybVar);
             this.E = u0;
-            ShapeDrawable Y = eyb.Y(M, u0);
-            czb M2 = gzb.M(i);
+            ShapeDrawable Y = gyb.Y(M, u0);
+            ezb M2 = izb.M(i);
             setBackground(Y);
-            gzb.j(this, Y, M2, null, aybVar);
+            izb.j(this, Y, M2, null, cybVar);
         }
         Paint paint = new Paint(1);
         this.c = paint;
-        paint.setColor(eyb.u0(eyb.Bi, aybVar));
+        paint.setColor(gyb.u0(gyb.Bi, cybVar));
         io ioVar = new io(true, true, false, false, true);
         this.d = ioVar;
         ioVar.n(0.3f, 250L, f73Var);
@@ -147,7 +147,7 @@ public class o61 extends FrameLayout implements dh6, xxb {
             return;
         }
         int i2 = this.b;
-        view.setBackground(eyb.V(i, i2, i2));
+        view.setBackground(gyb.V(i, i2, i2));
     }
 
     @Override
@@ -187,26 +187,26 @@ public class o61 extends FrameLayout implements dh6, xxb {
             f = 1.0f;
         }
         this.h = f;
-        ioVar.t(ii6.E(i, ' '), z, true);
+        ioVar.t(ki6.E(i, ' '), z, true);
         invalidate();
     }
 
     public final void d() {
         int i;
-        ShapeDrawable Y = eyb.Y(bm.M(this.b), this.E);
+        ShapeDrawable Y = gyb.Y(bm.M(this.b), this.E);
         if (this.y) {
             setBackground(Y);
             return;
         }
         if (this.x) {
-            i = eyb.ib;
+            i = gyb.ib;
         } else {
-            i = eyb.xi;
+            i = gyb.xi;
         }
-        czb M = gzb.M(i);
-        ayb aybVar = this.a;
+        ezb M = izb.M(i);
+        cyb cybVar = this.a;
         setBackground(Y);
-        gzb.j(this, Y, M, null, aybVar);
+        izb.j(this, Y, M, null, cybVar);
     }
 
     @Override
@@ -218,7 +218,7 @@ public class o61 extends FrameLayout implements dh6, xxb {
         this.x = true;
         setFilled(true);
         if (!this.y) {
-            this.E = eyb.u0(eyb.ib, this.a);
+            this.E = gyb.u0(gyb.ib, this.a);
             d();
         }
         updateColors();
@@ -325,25 +325,25 @@ public class o61 extends FrameLayout implements dh6, xxb {
         int i2 = 0;
         if (this.P) {
             boolean z2 = this.R;
-            oh6 oh6Var = this.O;
+            qh6 qh6Var = this.O;
             if (z2) {
-                if (oh6Var == null) {
-                    oh6 oh6Var2 = new oh6(this.a);
-                    this.O = oh6Var2;
-                    oh6Var2.setCallback(this);
-                    oh6 oh6Var3 = this.O;
-                    oh6Var3.t = 2.0f;
-                    oh6Var3.D = true;
-                    oh6Var3.x.setStrokeWidth(0.0f);
-                    this.O.g(eyb.p1(0.02f, -1), eyb.p1(0.375f, -1));
+                if (qh6Var == null) {
+                    qh6 qh6Var2 = new qh6(this.a);
+                    this.O = qh6Var2;
+                    qh6Var2.setCallback(this);
+                    qh6 qh6Var3 = this.O;
+                    qh6Var3.t = 2.0f;
+                    qh6Var3.D = true;
+                    qh6Var3.x.setStrokeWidth(0.0f);
+                    this.O.g(gyb.p1(0.02f, -1), gyb.p1(0.375f, -1));
                 }
-                oh6 oh6Var4 = this.O;
-                oh6Var4.c = -1L;
-                oh6Var4.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+                qh6 qh6Var4 = this.O;
+                qh6Var4.c = -1L;
+                qh6Var4.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
                 this.O.k(this.b);
                 this.O.draw(canvas);
-            } else if (oh6Var != null) {
-                oh6Var.a();
+            } else if (qh6Var != null) {
+                qh6Var.a();
                 this.O.draw(canvas);
                 if (this.O.c()) {
                     this.O.b = -1L;
@@ -531,14 +531,14 @@ public class o61 extends FrameLayout implements dh6, xxb {
             this.y = true;
             int M = bm.M(this.b);
             this.E = i;
-            setBackground(eyb.Y(M, i));
+            setBackground(gyb.Y(M, i));
             return;
         }
         this.F = true;
         this.d.u(i);
-        int p1 = eyb.p1(0.1f, i);
+        int p1 = gyb.p1(0.1f, i);
         int i2 = this.b;
-        this.r.setBackground(eyb.V(p1, i2, i2));
+        this.r.setBackground(gyb.V(p1, i2, i2));
     }
 
     public void setCountFilled(boolean z) {
@@ -689,7 +689,7 @@ public class o61 extends FrameLayout implements dh6, xxb {
         io ioVar = this.d;
         ioVar.u(i);
         if (!this.s) {
-            setRippleColor(eyb.p1(0.1f, ioVar.a.getColor()));
+            setRippleColor(gyb.p1(0.1f, ioVar.a.getColor()));
         }
     }
 
@@ -709,11 +709,11 @@ public class o61 extends FrameLayout implements dh6, xxb {
         int i2;
         if (!this.y) {
             if (this.x) {
-                i2 = eyb.ib;
+                i2 = gyb.ib;
             } else {
-                i2 = eyb.xi;
+                i2 = gyb.xi;
             }
-            this.E = eyb.u0(i2, this.a);
+            this.E = gyb.u0(i2, this.a);
         }
         boolean z = this.F;
         io ioVar = this.d;
@@ -722,35 +722,35 @@ public class o61 extends FrameLayout implements dh6, xxb {
             if (i3 < 0) {
                 if (this.s) {
                     if (this.x) {
-                        i3 = eyb.jb;
+                        i3 = gyb.jb;
                     } else {
-                        i3 = eyb.Bi;
+                        i3 = gyb.Bi;
                     }
                 } else {
-                    i3 = eyb.xi;
+                    i3 = gyb.xi;
                 }
             }
-            ioVar.u(eyb.u0(i3, this.a));
+            ioVar.u(gyb.u0(i3, this.a));
         }
         if (this.s) {
-            setRippleColor(eyb.u0(eyb.c6, this.a));
+            setRippleColor(gyb.u0(gyb.c6, this.a));
         } else if (!this.F) {
-            setRippleColor(eyb.p1(0.1f, ioVar.a.getColor()));
+            setRippleColor(gyb.p1(0.1f, ioVar.a.getColor()));
         }
         if (!this.F) {
             if (this.s) {
                 if (this.x) {
-                    i = eyb.jb;
+                    i = gyb.jb;
                 } else {
-                    i = eyb.Bi;
+                    i = gyb.Bi;
                 }
             } else {
-                i = eyb.xi;
+                i = gyb.xi;
             }
-            this.e.u(eyb.u0(i, this.a));
+            this.e.u(gyb.u0(i, this.a));
         }
         this.f.u(this.E);
-        this.c.setColor(eyb.u0(eyb.Bi, this.a));
+        this.c.setColor(gyb.u0(gyb.Bi, this.a));
         invalidate();
     }
 
@@ -766,7 +766,7 @@ public class o61 extends FrameLayout implements dh6, xxb {
     public final void addColorKeys(HashSet hashSet) {
     }
 
-    public o61(Context context, ayb aybVar) {
-        this(aybVar, context, true);
+    public o61(Context context, cyb cybVar) {
+        this(cybVar, context, true);
     }
 }

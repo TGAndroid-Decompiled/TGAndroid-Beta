@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.Locale;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.RadialProgressView;
-public final class iy3 extends w4e {
+public final class iy3 extends y4e {
     public final boolean a;
     public final ky3 b;
 
@@ -21,11 +21,11 @@ public final class iy3 extends w4e {
         ky3 ky3Var = this.b;
         RadialProgressView radialProgressView = ky3Var.n1;
         gy3 gy3Var = ky3Var.h1;
-        m9d m9dVar = ky3Var.i1;
+        o9d o9dVar = ky3Var.i1;
         if (this.a && ky3Var.i1.g(ky3Var.A1, null, null, ky3Var.y1, true)) {
             radialProgressView.setVisibility(4);
             gy3Var.setVisibility(4);
-            m9dVar.setVisibility(0);
+            o9dVar.setVisibility(0);
             return;
         }
         radialProgressView.setVisibility(0);
@@ -33,17 +33,17 @@ public final class iy3 extends w4e {
         ky3Var.p1.setVisibility(0);
         ky3Var.q1.setVisibility(4);
         gy3Var.setKeepScreenOn(true);
-        m9dVar.setVisibility(4);
-        m9dVar.getControlsView().setVisibility(4);
-        m9dVar.getTextureView().setVisibility(4);
-        if (m9dVar.getTextureImageView() != null) {
-            m9dVar.getTextureImageView().setVisibility(4);
+        o9dVar.setVisibility(4);
+        o9dVar.getControlsView().setVisibility(4);
+        o9dVar.getTextureView().setVisibility(4);
+        if (o9dVar.getTextureImageView() != null) {
+            o9dVar.getTextureImageView().setVisibility(4);
         }
         ky3Var.i1.g(null, null, null, null, false);
         HashMap hashMap = new HashMap();
         hashMap.put("Referer", "messenger.telegram.org");
         try {
-            String youtubeId = m9dVar.getYoutubeId();
+            String youtubeId = o9dVar.getYoutubeId();
             if (youtubeId != null) {
                 ky3Var.m1.setVisibility(0);
                 ky3Var.t1 = true;
@@ -88,13 +88,13 @@ public final class iy3 extends w4e {
     @Override
     public final boolean b() {
         ky3 ky3Var = this.b;
-        m9d m9dVar = ky3Var.i1;
-        boolean z = m9dVar.U;
+        o9d o9dVar = ky3Var.i1;
+        boolean z = o9dVar.U;
         if (z) {
             if (z) {
-                m9dVar.U = false;
-                m9dVar.m();
-                m9dVar.l(false);
+                o9dVar.U = false;
+                o9dVar.m();
+                o9dVar.l(false);
             }
             return false;
         }

@@ -1,36 +1,54 @@
 package defpackage;
 
 import java.util.Iterator;
-public final class iod extends mnd {
-    public final transient qod r;
-    public final transient nod s;
+import java.util.Map;
+public final class iod extends ond {
+    public final transient cnd r;
+    public final transient Object[] s;
+    public final transient int w;
 
-    public iod(qod qodVar, nod nodVar) {
+    public iod(cnd cndVar, Object[] objArr, int i) {
         super((byte) 2);
-        this.r = qodVar;
-        this.s = nodVar;
+        this.r = cndVar;
+        this.s = objArr;
+        this.w = i;
     }
 
     @Override
     public final boolean contains(Object obj) {
-        if (this.r.get(obj) != null) {
-            return true;
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.r.get(key))) {
+                return true;
+            }
         }
         return false;
     }
 
     @Override
     public final Iterator iterator() {
-        return this.s.listIterator(0);
+        omd omdVar = this.n;
+        if (omdVar == null) {
+            omdVar = new eod(this);
+            this.n = omdVar;
+        }
+        return omdVar.listIterator(0);
     }
 
     @Override
     public final int p(Object[] objArr) {
-        return this.s.p(objArr);
+        omd omdVar = this.n;
+        if (omdVar == null) {
+            omdVar = new eod(this);
+            this.n = omdVar;
+        }
+        return omdVar.p(objArr);
     }
 
     @Override
     public final int size() {
-        return this.r.h;
+        return this.w;
     }
 }

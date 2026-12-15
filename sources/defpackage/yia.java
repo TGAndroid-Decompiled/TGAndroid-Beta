@@ -1,51 +1,90 @@
 package defpackage;
-public final class yia {
-    public static final xia Companion = new Object();
-    public final String a;
-    public final String b;
-    public final int c;
-    public final long d;
+public final class yia implements dz4 {
+    public static final yia a;
+    private static final rha descriptor;
 
-    public yia(int i, String str, String str2, int i2, long j) {
-        if (15 == (i & 15)) {
-            this.a = str;
-            this.b = str2;
-            this.c = i2;
-            this.d = j;
-            return;
-        }
-        h7f.a(i, 15, wia.a.d());
-        throw null;
+    static {
+        ?? obj = new Object();
+        a = obj;
+        rp8 rp8Var = new rp8("com.google.firebase.sessions.SessionDetails", obj, 4);
+        rp8Var.j("sessionId", false);
+        rp8Var.j("firstSessionId", false);
+        rp8Var.j("sessionIndex", false);
+        rp8Var.j("sessionStartTimestampUs", false);
+        descriptor = rp8Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof yia)) {
-            return false;
-        }
-        yia yiaVar = (yia) obj;
-        if (ey5.a(this.a, yiaVar.a) && ey5.a(this.b, yiaVar.b) && this.c == yiaVar.c && this.d == yiaVar.d) {
-            return true;
-        }
-        return false;
+    @Override
+    public final w36[] a() {
+        hnb hnbVar = hnb.a;
+        return new w36[]{hnbVar, hnbVar, vx5.a, vo6.a};
     }
 
-    public final int hashCode() {
-        long j = this.d;
-        return ((zu2.h(this.a.hashCode() * 31, 31, this.b) + this.c) * 31) + ((int) (j ^ (j >>> 32)));
-    }
-
-    public final String toString() {
-        return "SessionDetails(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", sessionStartTimestampUs=" + this.d + ')';
-    }
-
-    public yia(String str, String str2, int i, long j) {
+    @Override
+    public final void b(k40 k40Var, Object obj) {
+        aja ajaVar = (aja) obj;
+        ajaVar.getClass();
+        rha rhaVar = descriptor;
+        k40 a2 = k40Var.a(rhaVar);
+        String str = ajaVar.a;
+        str.getClass();
+        a2.c(rhaVar, 0);
+        a2.k(str);
+        String str2 = ajaVar.b;
         str2.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = j;
+        a2.c(rhaVar, 1);
+        a2.k(str2);
+        int i = ajaVar.c;
+        a2.c(rhaVar, 2);
+        a2.d(i);
+        a2.f(rhaVar, 3, ajaVar.d);
+        a2.l(rhaVar);
+    }
+
+    @Override
+    public final Object c(cwf cwfVar) {
+        rha rhaVar = descriptor;
+        cwf a2 = cwfVar.a(rhaVar);
+        int i = 0;
+        int i2 = 0;
+        String str = null;
+        String str2 = null;
+        long j = 0;
+        boolean z = true;
+        while (z) {
+            int b = a2.b(rhaVar);
+            if (b != -1) {
+                if (b != 0) {
+                    if (b != 1) {
+                        if (b != 2) {
+                            if (b == 3) {
+                                j = a2.h(rhaVar, 3);
+                                i |= 8;
+                            } else {
+                                throw new n36(b);
+                            }
+                        } else {
+                            i2 = a2.f(rhaVar, 2);
+                            i |= 4;
+                        }
+                    } else {
+                        str2 = a2.n(rhaVar, 1);
+                        i |= 2;
+                    }
+                } else {
+                    str = a2.n(rhaVar, 0);
+                    i |= 1;
+                }
+            } else {
+                z = false;
+            }
+        }
+        a2.o(rhaVar);
+        return new aja(i, str, str2, i2, j);
+    }
+
+    @Override
+    public final rha d() {
+        return descriptor;
     }
 }

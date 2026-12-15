@@ -1,33 +1,30 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class mcb extends AnimatorListenerAdapter {
+import android.animation.ValueAnimator;
+public final class mcb implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final ncb b;
+    public final pcb b;
 
-    public mcb(ncb ncbVar, byte b) {
+    public mcb(pcb pcbVar, byte b) {
         this.a = b;
-        this.b = ncbVar;
+        this.b = pcbVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        ncb ncbVar = this.b;
+        pcb pcbVar = this.b;
         switch (b) {
             case 0:
-                ncbVar.E = 1.0f;
-                ncbVar.invalidate();
-                ncbVar.H = null;
+                pcbVar.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pcbVar.invalidate();
                 return;
             case 1:
-                ncbVar.m(((Float) ncbVar.w.getAnimatedValue()).floatValue());
-                ncbVar.w = null;
+                pcbVar.m(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             default:
-                super.onAnimationEnd(animator);
-                ncbVar.G = null;
+                pcbVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pcbVar.invalidate();
                 return;
         }
     }

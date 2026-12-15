@@ -1,188 +1,247 @@
 package defpackage;
 
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.content.pm.ResolveInfo;
+import android.content.pm.ServiceInfo;
+import android.os.DeadObjectException;
+import android.os.Handler;
+import android.os.HandlerThread;
 import android.os.IBinder;
 import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
+import android.os.Message;
+import android.os.RemoteException;
+import android.provider.Settings;
+import android.util.Log;
+import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
-public final class yw7 extends c4 {
-    public static final Parcelable.Creator<yw7> CREATOR;
-    public static final ble Z;
-    public static final int[] a0;
-    public final int E;
-    public final int F;
-    public final int G;
-    public final int H;
-    public final int I;
-    public final int J;
-    public final int K;
-    public final int L;
-    public final int M;
-    public final int N;
-    public final int O;
-    public final int P;
-    public final int Q;
-    public final int R;
-    public final int S;
-    public final int T;
-    public final int U;
-    public final int V;
-    public final x8e W;
-    public final boolean X;
-    public final boolean Y;
-    public final ArrayList a;
-    public final int[] b;
-    public final long c;
-    public final String d;
-    public final int e;
-    public final int f;
-    public final int h;
-    public final int n;
-    public final int r;
-    public final int s;
-    public final int w;
-    public final int x;
-    public final int y;
+import java.util.Map;
+public final class yw7 implements Handler.Callback, ServiceConnection {
+    public final Context a;
+    public final Handler b;
+    public final HashMap c = new HashMap();
+    public HashSet d = new HashSet();
 
-    static {
-        bje bjeVar = nje.n;
-        Object[] objArr = {"com.google.android.gms.cast.framework.action.TOGGLE_PLAYBACK", "com.google.android.gms.cast.framework.action.STOP_CASTING"};
-        for (int i = 0; i < 2; i++) {
-            if (objArr[i] == null) {
-                zad.f(qs9.j(i, "at index "));
-                return;
-            }
-        }
-        Z = nje.z(2, objArr);
-        a0 = new int[]{0, 1};
-        CREATOR = new okd((byte) 5);
+    public yw7(Context context) {
+        this.a = context;
+        HandlerThread handlerThread = new HandlerThread("NotificationManagerCompat");
+        handlerThread.start();
+        this.b = new Handler(handlerThread.getLooper(), this);
     }
 
-    public yw7(List list, int[] iArr, long j, String str, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, int i11, int i12, int i13, int i14, int i15, int i16, int i17, int i18, int i19, int i20, int i21, int i22, int i23, int i24, int i25, int i26, int i27, IBinder iBinder, boolean z, boolean z2) {
-        x8e wedVar;
-        this.a = new ArrayList(list);
-        this.b = Arrays.copyOf(iArr, iArr.length);
-        this.c = j;
-        this.d = str;
-        this.e = i;
-        this.f = i2;
-        this.h = i3;
-        this.n = i4;
-        this.r = i5;
-        this.s = i6;
-        this.w = i7;
-        this.x = i8;
-        this.y = i9;
-        this.E = i10;
-        this.F = i11;
-        this.G = i12;
-        this.H = i13;
-        this.I = i14;
-        this.J = i15;
-        this.K = i16;
-        this.L = i17;
-        this.M = i18;
-        this.N = i19;
-        this.O = i20;
-        this.P = i21;
-        this.Q = i22;
-        this.R = i23;
-        this.S = i24;
-        this.T = i25;
-        this.U = i26;
-        this.V = i27;
-        this.X = z;
-        this.Y = z2;
-        if (iBinder == null) {
-            wedVar = 0;
-        } else {
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.framework.media.INotificationActionsProvider");
-            if (queryLocalInterface instanceof x8e) {
-                wedVar = (x8e) queryLocalInterface;
-            } else {
-                wedVar = new wed(iBinder, "com.google.android.gms.cast.framework.media.INotificationActionsProvider", (byte) 3);
-            }
+    public final void a(xw7 xw7Var) {
+        boolean z;
+        ArrayDeque arrayDeque = xw7Var.d;
+        ComponentName componentName = xw7Var.a;
+        if (Log.isLoggable("NotifManCompat", 3)) {
+            Log.d("NotifManCompat", "Processing component " + componentName + ", " + arrayDeque.size() + " queued tasks");
         }
-        this.W = wedVar;
+        if (!arrayDeque.isEmpty()) {
+            if (xw7Var.b) {
+                z = true;
+            } else {
+                Intent component = new Intent("android.support.BIND_NOTIFICATION_SIDE_CHANNEL").setComponent(componentName);
+                Context context = this.a;
+                boolean bindService = context.bindService(component, this, 33);
+                xw7Var.b = bindService;
+                if (bindService) {
+                    xw7Var.e = 0;
+                } else {
+                    Log.w("NotifManCompat", "Unable to bind to listener " + componentName);
+                    context.unbindService(this);
+                }
+                z = xw7Var.b;
+            }
+            if (z && xw7Var.c != null) {
+                while (true) {
+                    vw7 vw7Var = (vw7) arrayDeque.peek();
+                    if (vw7Var == null) {
+                        break;
+                    }
+                    try {
+                        if (Log.isLoggable("NotifManCompat", 3)) {
+                            Log.d("NotifManCompat", "Sending task " + vw7Var);
+                        }
+                        vw7Var.a(xw7Var.c);
+                        arrayDeque.remove();
+                    } catch (DeadObjectException unused) {
+                        if (Log.isLoggable("NotifManCompat", 3)) {
+                            Log.d("NotifManCompat", "Remote service has died: " + componentName);
+                        }
+                    } catch (RemoteException e) {
+                        Log.w("NotifManCompat", "RemoteException communicating with " + componentName, e);
+                    }
+                }
+                if (!arrayDeque.isEmpty()) {
+                    b(xw7Var);
+                    return;
+                }
+                return;
+            }
+            b(xw7Var);
+        }
+    }
+
+    public final void b(xw7 xw7Var) {
+        ComponentName componentName = xw7Var.a;
+        ArrayDeque arrayDeque = xw7Var.d;
+        Handler handler = this.b;
+        if (handler.hasMessages(3, componentName)) {
+            return;
+        }
+        int i = xw7Var.e;
+        int i2 = i + 1;
+        xw7Var.e = i2;
+        if (i2 > 6) {
+            Log.w("NotifManCompat", "Giving up on delivering " + arrayDeque.size() + " tasks to " + componentName + " after " + xw7Var.e + " retries");
+            arrayDeque.clear();
+            return;
+        }
+        int i3 = (1 << i) * 1000;
+        if (Log.isLoggable("NotifManCompat", 3)) {
+            Log.d("NotifManCompat", "Scheduling retry for " + i3 + " ms");
+        }
+        handler.sendMessageDelayed(handler.obtainMessage(3, componentName), i3);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        IBinder iBinder;
-        int r = o9f.r(parcel, 20293);
-        o9f.n(parcel, 2, this.a);
-        int[] iArr = this.b;
-        o9f.g(parcel, 3, Arrays.copyOf(iArr, iArr.length));
-        o9f.q(parcel, 4, 8);
-        parcel.writeLong(this.c);
-        o9f.l(parcel, 5, this.d);
-        o9f.q(parcel, 6, 4);
-        parcel.writeInt(this.e);
-        o9f.q(parcel, 7, 4);
-        parcel.writeInt(this.f);
-        o9f.q(parcel, 8, 4);
-        parcel.writeInt(this.h);
-        o9f.q(parcel, 9, 4);
-        parcel.writeInt(this.n);
-        o9f.q(parcel, 10, 4);
-        parcel.writeInt(this.r);
-        o9f.q(parcel, 11, 4);
-        parcel.writeInt(this.s);
-        o9f.q(parcel, 12, 4);
-        parcel.writeInt(this.w);
-        o9f.q(parcel, 13, 4);
-        parcel.writeInt(this.x);
-        o9f.q(parcel, 14, 4);
-        parcel.writeInt(this.y);
-        o9f.q(parcel, 15, 4);
-        parcel.writeInt(this.E);
-        o9f.q(parcel, 16, 4);
-        parcel.writeInt(this.F);
-        o9f.q(parcel, 17, 4);
-        parcel.writeInt(this.G);
-        o9f.q(parcel, 18, 4);
-        parcel.writeInt(this.H);
-        o9f.q(parcel, 19, 4);
-        parcel.writeInt(this.I);
-        o9f.q(parcel, 20, 4);
-        parcel.writeInt(this.J);
-        o9f.q(parcel, 21, 4);
-        parcel.writeInt(this.K);
-        o9f.q(parcel, 22, 4);
-        parcel.writeInt(this.L);
-        o9f.q(parcel, 23, 4);
-        parcel.writeInt(this.M);
-        o9f.q(parcel, 24, 4);
-        parcel.writeInt(this.N);
-        o9f.q(parcel, 25, 4);
-        parcel.writeInt(this.O);
-        o9f.q(parcel, 26, 4);
-        parcel.writeInt(this.P);
-        o9f.q(parcel, 27, 4);
-        parcel.writeInt(this.Q);
-        o9f.q(parcel, 28, 4);
-        parcel.writeInt(this.R);
-        o9f.q(parcel, 29, 4);
-        parcel.writeInt(this.S);
-        o9f.q(parcel, 30, 4);
-        parcel.writeInt(this.T);
-        o9f.q(parcel, 31, 4);
-        parcel.writeInt(this.U);
-        o9f.q(parcel, 32, 4);
-        parcel.writeInt(this.V);
-        x8e x8eVar = this.W;
-        if (x8eVar == null) {
-            iBinder = null;
+    public final boolean handleMessage(Message message) {
+        HashSet hashSet;
+        int i = message.what;
+        lr5 lr5Var = null;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        return false;
+                    }
+                    xw7 xw7Var = (xw7) this.c.get((ComponentName) message.obj);
+                    if (xw7Var != null) {
+                        a(xw7Var);
+                        return true;
+                    }
+                } else {
+                    xw7 xw7Var2 = (xw7) this.c.get((ComponentName) message.obj);
+                    if (xw7Var2 != null) {
+                        if (xw7Var2.b) {
+                            this.a.unbindService(this);
+                            xw7Var2.b = false;
+                        }
+                        xw7Var2.c = null;
+                        return true;
+                    }
+                }
+            } else {
+                ww7 ww7Var = (ww7) message.obj;
+                ComponentName componentName = ww7Var.a;
+                IBinder iBinder = ww7Var.b;
+                xw7 xw7Var3 = (xw7) this.c.get(componentName);
+                if (xw7Var3 != null) {
+                    int i2 = kr5.a;
+                    if (iBinder != null) {
+                        IInterface queryLocalInterface = iBinder.queryLocalInterface(lr5.g);
+                        if (queryLocalInterface != null && (queryLocalInterface instanceof lr5)) {
+                            lr5Var = (lr5) queryLocalInterface;
+                        } else {
+                            ?? obj = new Object();
+                            obj.a = iBinder;
+                            lr5Var = obj;
+                        }
+                    }
+                    xw7Var3.c = lr5Var;
+                    xw7Var3.e = 0;
+                    a(xw7Var3);
+                    return true;
+                }
+            }
         } else {
-            iBinder = x8eVar.b;
+            vw7 vw7Var = (vw7) message.obj;
+            String string = Settings.Secure.getString(this.a.getContentResolver(), "enabled_notification_listeners");
+            synchronized (zw7.c) {
+                if (string != null) {
+                    if (!string.equals(zw7.d)) {
+                        String[] split = string.split(":", -1);
+                        HashSet hashSet2 = new HashSet(split.length);
+                        for (String str : split) {
+                            ComponentName unflattenFromString = ComponentName.unflattenFromString(str);
+                            if (unflattenFromString != null) {
+                                hashSet2.add(unflattenFromString.getPackageName());
+                            }
+                        }
+                        zw7.e = hashSet2;
+                        zw7.d = string;
+                    }
+                }
+                hashSet = zw7.e;
+            }
+            if (!hashSet.equals(this.d)) {
+                this.d = hashSet;
+                List<ResolveInfo> queryIntentServices = this.a.getPackageManager().queryIntentServices(new Intent().setAction("android.support.BIND_NOTIFICATION_SIDE_CHANNEL"), 0);
+                HashSet hashSet3 = new HashSet();
+                for (ResolveInfo resolveInfo : queryIntentServices) {
+                    if (hashSet.contains(resolveInfo.serviceInfo.packageName)) {
+                        ServiceInfo serviceInfo = resolveInfo.serviceInfo;
+                        ComponentName componentName2 = new ComponentName(serviceInfo.packageName, serviceInfo.name);
+                        if (resolveInfo.serviceInfo.permission != null) {
+                            Log.w("NotifManCompat", "Permission present on component " + componentName2 + ", not adding listener record.");
+                        } else {
+                            hashSet3.add(componentName2);
+                        }
+                    }
+                }
+                Iterator it = hashSet3.iterator();
+                while (it.hasNext()) {
+                    ComponentName componentName3 = (ComponentName) it.next();
+                    if (!this.c.containsKey(componentName3)) {
+                        if (Log.isLoggable("NotifManCompat", 3)) {
+                            Log.d("NotifManCompat", "Adding listener record for " + componentName3);
+                        }
+                        this.c.put(componentName3, new xw7(componentName3));
+                    }
+                }
+                Iterator it2 = this.c.entrySet().iterator();
+                while (it2.hasNext()) {
+                    Map.Entry entry = (Map.Entry) it2.next();
+                    if (!hashSet3.contains(entry.getKey())) {
+                        if (Log.isLoggable("NotifManCompat", 3)) {
+                            Log.d("NotifManCompat", "Removing listener record for " + entry.getKey());
+                        }
+                        xw7 xw7Var4 = (xw7) entry.getValue();
+                        if (xw7Var4.b) {
+                            this.a.unbindService(this);
+                            xw7Var4.b = false;
+                        }
+                        xw7Var4.c = null;
+                        it2.remove();
+                    }
+                }
+            }
+            for (xw7 xw7Var5 : this.c.values()) {
+                xw7Var5.d.add(vw7Var);
+                a(xw7Var5);
+            }
         }
-        o9f.f(parcel, 33, iBinder);
-        o9f.q(parcel, 34, 4);
-        parcel.writeInt(this.X ? 1 : 0);
-        o9f.q(parcel, 35, 4);
-        parcel.writeInt(this.Y ? 1 : 0);
-        o9f.s(parcel, r);
+        return true;
+    }
+
+    @Override
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        if (Log.isLoggable("NotifManCompat", 3)) {
+            Log.d("NotifManCompat", "Connected to service " + componentName);
+        }
+        this.b.obtainMessage(1, new ww7(componentName, iBinder)).sendToTarget();
+    }
+
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+        if (Log.isLoggable("NotifManCompat", 3)) {
+            Log.d("NotifManCompat", "Disconnected from service " + componentName);
+        }
+        this.b.obtainMessage(2, componentName).sendToTarget();
     }
 }

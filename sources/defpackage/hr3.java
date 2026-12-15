@@ -31,7 +31,7 @@ public final class hr3 {
 
     public static float b(float f) {
         if (f < 0.5f) {
-            return l4c.B(f, 4.0f, f, f);
+            return n4c.B(f, 4.0f, f, f);
         }
         return 1.0f - (((float) Math.pow((f * (-2.0f)) + 2.0f, 3.0d)) / 2.0f);
     }

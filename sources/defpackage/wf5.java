@@ -1,57 +1,85 @@
 package defpackage;
-public final class wf5 implements qb4 {
-    public final rb4 a;
-    public final rb4 b;
-    public final on0 c;
-    public final on0 d;
-    public final wwc e;
-    public final xb5 f;
-    public boolean h;
 
-    public wf5(wwc wwcVar, xb5 xb5Var) {
-        f73 f73Var = f73.h;
-        this.a = new rb4(1, this, f73Var, 350L);
-        this.b = new rb4(2, this, f73Var, 350L);
-        this.c = new on0(0, this, f73Var, 350L, true);
-        this.d = new on0(3, this, f73Var, 350L, true);
-        this.h = true;
-        this.e = wwcVar;
-        this.f = xb5Var;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
+public final class wf5 {
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public Shader g;
+    public final byte i;
+    public float a = -1.0f;
+    public float b = -1.0f;
+    public final Matrix h = new Matrix();
+
+    public wf5(int i) {
+        this.i = i;
     }
 
-    @Override
-    public final void u(int i, float f, float f2, rb4 rb4Var) {
-        int i2;
-        wwc wwcVar = this.e;
-        if (i == 1) {
-            wwcVar.setTranslationX(this.a.f);
+    public final void a() {
+        byte b = this.i;
+        if (xf5.c1(b)) {
+            this.a = jo4.A(Utilities.b.nextInt(100), 0.2f, 100.0f, 0.85f);
+            this.b = 1.0f;
+        } else if (b == 1) {
+            SecureRandom secureRandom = Utilities.b;
+            this.a = jo4.A(secureRandom.nextInt(100), 0.3f, 100.0f, 0.2f);
+            this.b = jo4.A(secureRandom.nextInt(100), 0.3f, 100.0f, 0.7f);
+        } else {
+            SecureRandom secureRandom2 = Utilities.b;
+            this.a = o40.B(secureRandom2.nextInt(100), 100.0f, 0.2f, 0.8f);
+            this.b = secureRandom2.nextInt(100) / 100.0f;
         }
-        if (i == 2) {
-            wwcVar.setTranslationY(this.b.f);
+    }
+
+    public final void b(int i, int i2, int i3, long j, float f) {
+        float f2;
+        if (this.g == null) {
+            return;
         }
-        on0 on0Var = this.d;
-        on0 on0Var2 = this.c;
-        if (i == 0) {
-            wwcVar.setAlpha(bm.U1(0.5f, 1.0f, on0Var.e) * on0Var2.e);
-            wwcVar.setScaleX(bm.U1(0.3f, 1.0f, f));
-            wwcVar.setScaleY(bm.U1(0.3f, 1.0f, f));
-            if (f > 0.0f) {
-                i2 = 0;
-            } else {
-                i2 = 8;
+        float f3 = this.e;
+        if (f3 == 0.0f || this.f >= f3) {
+            this.e = Utilities.b.nextInt(200) + 1500;
+            this.f = 0.0f;
+            if (this.a == -1.0f) {
+                a();
             }
-            wwcVar.setVisibility(i2);
+            this.c = this.a;
+            this.d = this.b;
+            a();
         }
-        if (i == 3) {
-            wwcVar.setAlpha(bm.U1(0.5f, 1.0f, on0Var.e) * on0Var2.e);
+        float f4 = (float) j;
+        float f5 = 1.0f;
+        float f6 = (f4 * 0.02f * f) + (f4 * 1.0f) + this.f;
+        this.f = f6;
+        float f7 = this.e;
+        if (f6 > f7) {
+            this.f = f7;
+            f6 = f7;
         }
-        xb5 xb5Var = this.f;
-        if (xb5Var != null) {
-            xb5Var.run();
+        float interpolation = f73.g.getInterpolation(f6 / f7);
+        float f8 = i3;
+        float f9 = this.c;
+        float f10 = (((((this.a - f9) * interpolation) + f9) * f8) + i2) - 200.0f;
+        float f11 = this.d;
+        float f12 = (((((this.b - f11) * interpolation) + f11) * f8) + i) - 200.0f;
+        byte b = this.i;
+        if (!xf5.c1(b)) {
+            if (b == 1) {
+                f2 = 4.0f;
+            } else {
+                f2 = 2.5f;
+            }
+            f5 = f2;
         }
-    }
-
-    @Override
-    public final void E(float f, int i) {
+        float M = (bm.M(122.0f) / 400.0f) * f5;
+        Matrix matrix = this.h;
+        matrix.reset();
+        matrix.postTranslate(f10, f12);
+        matrix.postScale(M, M, f10 + 200.0f, f12 + 200.0f);
+        this.g.setLocalMatrix(matrix);
     }
 }

@@ -1,16 +1,16 @@
 package defpackage;
-public final class qs3 implements a69 {
+public final class qs3 implements c69 {
     public static final Object c = new Object();
-    public volatile a69 a;
+    public volatile c69 a;
     public volatile Object b;
 
-    public static a69 a(a69 a69Var) {
-        if (a69Var instanceof qs3) {
-            return a69Var;
+    public static c69 a(c69 c69Var) {
+        if (c69Var instanceof qs3) {
+            return c69Var;
         }
         ?? obj = new Object();
         obj.b = c;
-        obj.a = a69Var;
+        obj.a = c69Var;
         return obj;
     }
 

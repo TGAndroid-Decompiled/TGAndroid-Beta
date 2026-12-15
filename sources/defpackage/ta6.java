@@ -1,20 +1,59 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import java.util.ArrayList;
-public final class ta6 implements View.OnClickListener {
-    public final ua6 a;
+public final class ta6 extends View {
+    public final byte a = 1;
+    public final Paint b;
+    public final Drawable c;
 
-    public ta6(ua6 ua6Var) {
-        this.a = ua6Var;
+    public ta6(Context context, Context context2) {
+        super(context);
+        this.b = new Paint(1);
+        this.c = context2.getDrawable(2131231607).mutate();
     }
 
     @Override
-    public final void onClick(View view) {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(((nb) view.getParent()).getCurrentChannel());
-        cb6 cb6Var = this.a.c;
-        int i = cb6.N2;
-        cb6Var.j1(arrayList);
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        Paint paint = this.b;
+        Drawable drawable = this.c;
+        switch (b) {
+            case 0:
+                float measuredWidth = getMeasuredWidth() / 2.0f;
+                float measuredHeight = getMeasuredHeight() / 2.0f;
+                canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, paint);
+                yt8.d().f(-bm.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - bm.M(2.0f), yt8.d().e());
+                float M = bm.M(18.0f) / 2.0f;
+                drawable.setBounds((int) (measuredWidth - M), (int) (measuredHeight - M), (int) (measuredWidth + M), (int) (measuredHeight + M));
+                drawable.draw(canvas);
+                return;
+            default:
+                float width = getWidth();
+                float height = getHeight();
+                if (paint.getShader() == null) {
+                    paint.setShader(new LinearGradient(width, 0.0f, 0.0f, height, -4690704, -9794305, Shader.TileMode.CLAMP));
+                }
+                canvas.drawCircle(width / 2.0f, height / 2.0f, Math.min(width, height) / 2.0f, paint);
+                drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+                float min = (int) (Math.min(width, height) * 0.68f);
+                drawable.setBounds(((int) (width - min)) / 2, ((int) (height - min)) / 2, ((int) (width + min)) / 2, ((int) (height + min)) / 2);
+                drawable.draw(canvas);
+                return;
+        }
+    }
+
+    public ta6(Context context, Paint paint, Drawable drawable) {
+        super(context);
+        this.b = paint;
+        this.c = drawable;
     }
 }

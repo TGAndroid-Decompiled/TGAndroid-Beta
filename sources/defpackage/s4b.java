@@ -1,95 +1,84 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-public final class s4b extends View implements xxb {
-    public final ImageReceiver a;
-    public final ImageReceiver b;
-    private final Path c;
+public final class s4b extends cs2 {
+    public final o61 c;
     public final Paint d;
+    private final Path e;
+    public final long f;
+    public float h;
 
-    public s4b(Context context, TLObject tLObject, TLObject tLObject2) {
-        super(context);
-        Path path = new Path();
-        this.c = path;
+    public s4b(o61 o61Var, int i) {
+        super(o61Var);
         Paint paint = new Paint(1);
         this.d = paint;
-        fzb fzbVar = gzb.a;
-        ad0 ad0Var = new ad0((ayb) null);
-        ad0Var.k(tLObject);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.a = imageReceiver;
-        imageReceiver.q0(bm.M(30.0f));
-        imageReceiver.U(tLObject, ad0Var, null);
-        ad0 ad0Var2 = new ad0((ayb) null);
-        ad0Var2.k(tLObject2);
-        ImageReceiver imageReceiver2 = new ImageReceiver(this);
-        this.b = imageReceiver2;
-        imageReceiver2.q0(bm.M(30.0f));
-        imageReceiver2.U(tLObject2, ad0Var2, null);
-        paint.setColor(eyb.v0(null, eyb.y6, false));
+        Path path = new Path();
+        this.e = path;
+        this.f = System.currentTimeMillis();
+        this.h = 1.0f;
+        this.c = o61Var;
+        ((Paint) this.b).setColor(-1);
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(bm.M(2.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setColor(i);
         path.rewind();
-        path.moveTo(0.0f, -bm.M(8.0f));
-        path.lineTo(bm.M(6.166f), 0.0f);
-        path.lineTo(0.0f, bm.M(8.0f));
+        path.moveTo(-bm.O(2.91f), bm.O(1.08f));
+        path.lineTo(0.0f, -bm.O(1.08f));
+        path.lineTo(bm.O(2.91f), bm.O(1.08f));
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.I();
-        this.b.I();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.K();
-        this.b.K();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int width = (getWidth() / 2) - (bm.M(156.0f) / 2);
-        float height = (getHeight() / 2) - bm.M(30.0f);
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(width, height, bm.M(60.0f), bm.M(60.0f));
-        imageReceiver.h(canvas, null);
+    public final void draw(Canvas canvas) {
+        float f;
+        Paint paint = (Paint) this.b;
+        paint.setAlpha((int) (this.h * 255.0f));
+        canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint);
+        float currentTimeMillis = ((float) ((System.currentTimeMillis() - this.f) % 400)) / 400.0f;
+        Paint paint2 = this.d;
+        int alpha = paint2.getAlpha();
+        paint2.setAlpha((int) (alpha * this.h));
+        paint2.setStrokeWidth(bm.O(1.33f));
         canvas.save();
-        canvas.translate((getWidth() / 2.0f) - (bm.M(6.166f) / 2.0f), getHeight() / 2.0f);
-        canvas.drawPath(this.c, this.d);
+        ss9.m(ds1.h(1.166f, 2.0f, bm.O(2.16f) * 3.0f), 2.0f, getBounds().centerY(), getBounds().centerX(), canvas);
+        for (int i = 0; i < 4; i++) {
+            if (i == 0) {
+                f = 1.0f - currentTimeMillis;
+            } else if (i == 3) {
+                f = currentTimeMillis;
+            } else {
+                f = 1.0f;
+            }
+            paint2.setAlpha((int) (f * 255.0f * this.h));
+            canvas.save();
+            float U1 = bm.U1(0.5f, 1.0f, f);
+            canvas.scale(U1, U1);
+            canvas.drawPath(this.e, paint2);
+            canvas.restore();
+            canvas.translate(0.0f, bm.O(3.3260002f) * f);
+        }
         canvas.restore();
-        ImageReceiver imageReceiver2 = this.b;
-        imageReceiver2.i0(bm.M(96.0f) + width, height, bm.M(60.0f), bm.M(60.0f));
-        imageReceiver2.h(canvas, null);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(100.0f), 1073741824));
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.d.setColor(eyb.v0(null, eyb.y6, false));
-            invalidate();
-        } catch (Exception e) {
-            cg4.g(e, true);
+        paint2.setAlpha(alpha);
+        o61 o61Var = this.c;
+        if (o61Var != null) {
+            o61Var.invalidate();
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final int getIntrinsicHeight() {
+        return bm.M(18.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return bm.M(18.0f);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.h = i / 255.0f;
     }
 }

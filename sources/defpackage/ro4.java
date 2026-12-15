@@ -12,7 +12,7 @@ import android.text.TextPaint;
 import android.view.View;
 import java.util.HashSet;
 import java.util.Random;
-public class ro4 extends View implements xxb {
+public class ro4 extends View implements zxb {
     public boolean E;
     public int F;
     public int G;
@@ -21,7 +21,7 @@ public class ro4 extends View implements xxb {
     public int J;
     public int K;
     public int L;
-    public final ayb M;
+    public final cyb M;
     public float[] N;
     public Paint O;
     public int P;
@@ -44,22 +44,22 @@ public class ro4 extends View implements xxb {
     public boolean x;
     public boolean y;
 
-    public ro4(Context context, ayb aybVar) {
+    public ro4(Context context, cyb cybVar) {
         super(context);
         this.c = new Paint();
         this.d = new Paint();
         this.n = new RectF();
         this.x = true;
-        this.I = eyb.A8;
-        this.J = eyb.c6;
+        this.I = gyb.A8;
+        this.J = gyb.c6;
         this.K = -1;
         this.L = 1;
-        this.M = aybVar;
+        this.M = cybVar;
         this.h = new Matrix();
     }
 
     public final float a(float f) {
-        if (ii6.a0) {
+        if (ki6.a0) {
             return getMeasuredWidth() - f;
         }
         return f;
@@ -72,7 +72,7 @@ public class ro4 extends View implements xxb {
     }
 
     public final void b(RectF rectF) {
-        if (ii6.a0) {
+        if (ki6.a0) {
             rectF.left = getMeasuredWidth() - rectF.left;
             rectF.right = getMeasuredWidth() - rectF.right;
         }
@@ -95,7 +95,7 @@ public class ro4 extends View implements xxb {
             case 18:
                 return bm.M(64.0f);
             case 7:
-                if (hoa.l1) {
+                if (joa.l1) {
                     i2 = 78;
                 } else {
                     i2 = 72;
@@ -130,7 +130,7 @@ public class ro4 extends View implements xxb {
             case 22:
                 return bm.M(60.0f);
             case 24:
-                if (hoa.l1) {
+                if (joa.l1) {
                     i3 = 76;
                 } else {
                     i3 = 64;
@@ -168,7 +168,7 @@ public class ro4 extends View implements xxb {
     }
 
     public final int d(int i) {
-        return eyb.u0(i, this.M);
+        return gyb.u0(i, this.M);
     }
 
     public final void e(int i, int i2, int i3) {
@@ -328,7 +328,7 @@ public class ro4 extends View implements xxb {
         RectF rectF = this.n;
         if (viewType == 39) {
             canvas2.save();
-            if (ii6.a0) {
+            if (ki6.a0) {
                 canvas2.scale(-1.0f, 1.0f, getMeasuredWidth() / 2.0f, 0.0f);
             }
             int i7 = 0;
@@ -375,7 +375,7 @@ public class ro4 extends View implements xxb {
                     rectF.set(bm.M(76.0f), bm.M(38.0f) + i4, bm.M(268.0f), bm.M(46.0f) + i4);
                     b(rectF);
                     canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint4);
-                    if (hoa.l1) {
+                    if (joa.l1) {
                         rectF.set(bm.M(76.0f), bm.M(54.0f) + i4, bm.M(220.0f), bm.M(62.0f) + i4);
                         b(rectF);
                         canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint4);
@@ -394,7 +394,7 @@ public class ro4 extends View implements xxb {
                 }
             } else if (getViewType() == 24) {
                 while (i4 <= getMeasuredHeight()) {
-                    canvas2.drawCircle(a(bm.M(10.0f) + M18), qs9.v(10.0f, i4, M18), bm.M(14.0f), paint4);
+                    canvas2.drawCircle(a(bm.M(10.0f) + M18), ss9.v(10.0f, i4, M18), bm.M(14.0f), paint4);
                     canvas2.save();
                     canvas2.translate(0.0f, -bm.M(4.0f));
                     rectF.set(bm.M(50.0f), bm.M(16.0f) + i4, bm.M(148.0f), bm.M(24.0f) + i4);
@@ -403,7 +403,7 @@ public class ro4 extends View implements xxb {
                     rectF.set(bm.M(50.0f), bm.M(38.0f) + i4, bm.M(268.0f), bm.M(46.0f) + i4);
                     b(rectF);
                     canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint4);
-                    if (hoa.l1) {
+                    if (joa.l1) {
                         rectF.set(bm.M(50.0f), bm.M(54.0f) + i4, bm.M(220.0f), bm.M(62.0f) + i4);
                         b(rectF);
                         canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint4);
@@ -424,7 +424,7 @@ public class ro4 extends View implements xxb {
             } else if (getViewType() == 18) {
                 int i13 = i4;
                 while (i13 <= getMeasuredHeight()) {
-                    canvas2.drawCircle(a(qs9.v(9.0f, this.H, M17)), bm.M(32.0f) + i13, bm.M(25.0f), paint4);
+                    canvas2.drawCircle(a(ss9.v(9.0f, this.H, M17)), bm.M(32.0f) + i13, bm.M(25.0f), paint4);
                     if (i6 % 2 == 0) {
                         i3 = 52;
                     } else {
@@ -459,7 +459,7 @@ public class ro4 extends View implements xxb {
                     if (getViewType() == 19) {
                         int i15 = i4;
                         while (i15 <= getMeasuredHeight()) {
-                            canvas2.drawCircle(a(qs9.v(9.0f, this.H, M16)), bm.M(29.0f) + i15, bm.M(20.0f), paint7);
+                            canvas2.drawCircle(a(ss9.v(9.0f, this.H, M16)), bm.M(29.0f) + i15, bm.M(20.0f), paint7);
                             if (i6 % 2 == 0) {
                                 i2 = 92;
                             } else {
@@ -530,7 +530,7 @@ public class ro4 extends View implements xxb {
                             }
                         } else if (getViewType() == 4) {
                             while (i4 <= getMeasuredHeight()) {
-                                canvas2.drawCircle(a(bm.M(12.0f) + M14), qs9.v(6.0f, i4, M14), bm.M(44.0f) >> 1, paint7);
+                                canvas2.drawCircle(a(bm.M(12.0f) + M14), ss9.v(6.0f, i4, M14), bm.M(44.0f) >> 1, paint7);
                                 rectF.set(bm.M(68.0f), bm.M(12.0f) + i4, bm.M(140.0f), bm.M(20.0f) + i4);
                                 b(rectF);
                                 canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint7);
@@ -578,7 +578,7 @@ public class ro4 extends View implements xxb {
                         } else if (getViewType() != 6 && getViewType() != 10) {
                             if (getViewType() == 29) {
                                 while (i4 <= getMeasuredHeight()) {
-                                    canvas2.drawCircle(a(qs9.v(9.0f, this.H, M13)), (bm.M(64.0f) >> 1) + i4, bm.M(23.0f), paint7);
+                                    canvas2.drawCircle(a(ss9.v(9.0f, this.H, M13)), (bm.M(64.0f) >> 1) + i4, bm.M(23.0f), paint7);
                                     rectF.set(bm.M(68.0f) + this.H, bm.M(17.0f) + i4, bm.M(260.0f) + this.H, bm.M(25.0f) + i4);
                                     b(rectF);
                                     canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint7);
@@ -594,7 +594,7 @@ public class ro4 extends View implements xxb {
                                 }
                             } else if (getViewType() == 33) {
                                 while (i4 <= getMeasuredHeight()) {
-                                    canvas2.drawCircle(a(qs9.v(13.0f, this.H, M12)), (bm.M(58.0f) >> 1) + i4, bm.M(23.0f), paint7);
+                                    canvas2.drawCircle(a(ss9.v(13.0f, this.H, M12)), (bm.M(58.0f) >> 1) + i4, bm.M(23.0f), paint7);
                                     rectF.set(bm.M(72.0f) + this.H, bm.M(17.0f) + i4, bm.M(260.0f) + this.H, bm.M(25.0f) + i4);
                                     b(rectF);
                                     canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint7);
@@ -622,7 +622,7 @@ public class ro4 extends View implements xxb {
                                 }
                             } else if (getViewType() == 8) {
                                 while (i4 <= getMeasuredHeight()) {
-                                    canvas2.drawCircle(a(qs9.v(11.0f, this.H, M11)), (bm.M(64.0f) >> 1) + i4, bm.M(23.0f), paint7);
+                                    canvas2.drawCircle(a(ss9.v(11.0f, this.H, M11)), (bm.M(64.0f) >> 1) + i4, bm.M(23.0f), paint7);
                                     rectF.set(bm.M(68.0f) + this.H, bm.M(17.0f) + i4, bm.M(140.0f) + this.H, bm.M(25.0f) + i4);
                                     b(rectF);
                                     canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint7);
@@ -702,11 +702,11 @@ public class ro4 extends View implements xxb {
                                 if (this.O == null) {
                                     Paint paint9 = new Paint(1);
                                     this.O = paint9;
-                                    paint9.setColor(eyb.t0(eyb.A8));
+                                    paint9.setColor(gyb.t0(gyb.A8));
                                 }
                                 for (int i28 = 0; i28 < 3; i28++) {
-                                    canvas2.drawCircle(qs9.x(12.0f, i28, bm.M(13.0f) + (getMeasuredWidth() - bm.M(56.0f))), measuredHeight2, bm.M(13.0f), this.O);
-                                    canvas2.drawCircle(qs9.x(12.0f, i28, bm.M(13.0f) + (getMeasuredWidth() - bm.M(56.0f))), measuredHeight2, bm.M(12.0f), paint7);
+                                    canvas2.drawCircle(ss9.x(12.0f, i28, bm.M(13.0f) + (getMeasuredWidth() - bm.M(56.0f))), measuredHeight2, bm.M(13.0f), this.O);
+                                    canvas2.drawCircle(ss9.x(12.0f, i28, bm.M(13.0f) + (getMeasuredWidth() - bm.M(56.0f))), measuredHeight2, bm.M(12.0f), paint7);
                                 }
                             } else {
                                 float f13 = 21.0f;
@@ -715,7 +715,7 @@ public class ro4 extends View implements xxb {
                                         int M26 = bm.M(23.0f);
                                         int M27 = bm.M(4.0f);
                                         while (i4 <= getMeasuredHeight()) {
-                                            canvas2.drawCircle(a(qs9.v(12.0f, this.H, M26)), qs9.v(f9, i4, M26), M26, paint7);
+                                            canvas2.drawCircle(a(ss9.v(12.0f, this.H, M26)), ss9.v(f9, i4, M26), M26, paint7);
                                             rectF.set(bm.M(74.0f) + this.H, bm.M(12.0f) + i4, bm.M(260.0f) + this.H, bm.M(20.0f) + i4);
                                             b(rectF);
                                             float f14 = M27;
@@ -756,7 +756,7 @@ public class ro4 extends View implements xxb {
                                             }
                                         } else if (i30 == 22) {
                                             while (i4 <= getMeasuredHeight()) {
-                                                canvas2.drawCircle(a(bm.M(20.0f) + M9), qs9.v(6.0f, i4, M9), bm.M(48.0f) >> 1, paint7);
+                                                canvas2.drawCircle(a(bm.M(20.0f) + M9), ss9.v(6.0f, i4, M9), bm.M(48.0f) >> 1, paint7);
                                                 rectF.set(bm.M(76.0f), bm.M(16.0f) + i4, bm.M(140.0f), bm.M(24.0f) + i4);
                                                 b(rectF);
                                                 canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint7);
@@ -772,7 +772,7 @@ public class ro4 extends View implements xxb {
                                             }
                                         } else if (i30 == 25) {
                                             while (i4 <= getMeasuredHeight()) {
-                                                canvas2.drawCircle(bm.M(17.0f) + M8, qs9.v(6.0f, i4, M8), bm.M(38.0f) >> 1, paint7);
+                                                canvas2.drawCircle(bm.M(17.0f) + M8, ss9.v(6.0f, i4, M8), bm.M(38.0f) >> 1, paint7);
                                                 rectF.set(bm.M(76.0f), bm.M(21.0f) + i4, bm.M(220.0f), bm.M(29.0f) + i4);
                                                 canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint7);
                                                 i4 = jo4.h(this, i4);
@@ -785,12 +785,12 @@ public class ro4 extends View implements xxb {
                                         } else if (i30 == 26) {
                                             while (i4 <= getMeasuredHeight()) {
                                                 int M28 = bm.M(21.0f) >> 1;
-                                                if (ii6.a0) {
-                                                    M7 = e37.x(21.0f, getMeasuredWidth(), M28);
+                                                if (ki6.a0) {
+                                                    M7 = g37.x(21.0f, getMeasuredWidth(), M28);
                                                 } else {
                                                     M7 = bm.M(21.0f) + M28;
                                                 }
-                                                canvas2.drawCircle(M7, qs9.v(16.0f, i4, M28), M28, paint7);
+                                                canvas2.drawCircle(M7, ss9.v(16.0f, i4, M28), M28, paint7);
                                                 rectF.set(bm.M(60.0f), bm.M(21.0f) + i4, bm.M(190.0f), bm.M(29.0f) + i4);
                                                 b(rectF);
                                                 canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint7);
@@ -806,7 +806,7 @@ public class ro4 extends View implements xxb {
                                             }
                                         } else if (getViewType() == 28) {
                                             while (i4 <= getMeasuredHeight()) {
-                                                canvas2.drawCircle(a(qs9.v(f10, this.H, M6)), (bm.M(58.0f) >> 1) + i4, bm.M(24.0f), paint7);
+                                                canvas2.drawCircle(a(ss9.v(f10, this.H, M6)), (bm.M(58.0f) >> 1) + i4, bm.M(24.0f), paint7);
                                                 rectF.set(bm.M(68.0f) + this.H, bm.M(17.0f) + i4, bm.M(260.0f) + this.H, bm.M(25.0f) + i4);
                                                 b(rectF);
                                                 canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint7);
@@ -871,12 +871,12 @@ public class ro4 extends View implements xxb {
                                     } else {
                                         int i38 = 0;
                                         while (i4 <= getMeasuredHeight()) {
-                                            canvas2.drawCircle(a(qs9.v(8.0f, this.H, M4)), bm.M(24.0f) + i4, bm.M(18.0f), paint7);
+                                            canvas2.drawCircle(a(ss9.v(8.0f, this.H, M4)), bm.M(24.0f) + i4, bm.M(18.0f), paint7);
                                             rectF.set(bm.M(58.0f) + this.H, bm.M(20.0f) + i4, getWidth() - bm.M(53.0f), bm.M(28.0f) + i4);
                                             b(rectF);
                                             canvas2.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), paint7);
                                             if (i38 < 4) {
-                                                canvas2.drawCircle(a(e37.x(12.0f, getWidth(), M5)), bm.M(24.0f) + i4, bm.M(12.0f), paint7);
+                                                canvas2.drawCircle(a(g37.x(12.0f, getWidth(), M5)), bm.M(24.0f) + i4, bm.M(12.0f), paint7);
                                             }
                                             i4 = jo4.h(this, i4);
                                             i38++;
@@ -903,7 +903,7 @@ public class ro4 extends View implements xxb {
                                             paint10 = new Paint(i10);
                                             this.O = paint10;
                                         }
-                                        paint10.setColor(eyb.u0(eyb.b5, this.M));
+                                        paint10.setColor(gyb.u0(gyb.b5, this.M));
                                         RectF rectF4 = bm.P;
                                         int i39 = M29 + M30;
                                         int i40 = i10;
@@ -946,7 +946,7 @@ public class ro4 extends View implements xxb {
                             }
                         } else {
                             while (i4 <= getMeasuredHeight()) {
-                                canvas2.drawCircle(a(qs9.v(9.0f, this.H, M2)), (bm.M(64.0f) >> 1) + i4, bm.M(23.0f), paint7);
+                                canvas2.drawCircle(a(ss9.v(9.0f, this.H, M2)), (bm.M(64.0f) >> 1) + i4, bm.M(23.0f), paint7);
                                 rectF.set(bm.M(68.0f) + this.H, bm.M(17.0f) + i4, bm.M(260.0f) + this.H, bm.M(25.0f) + i4);
                                 b(rectF);
                                 canvas2.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint7);
@@ -992,7 +992,7 @@ public class ro4 extends View implements xxb {
                                 paint7 = paint2;
                             }
                             Paint paint11 = paint7;
-                            i43 = qs9.v(2.0f, i, i43);
+                            i43 = ss9.v(2.0f, i, i43);
                             i44++;
                             int i46 = i42;
                             if (this.E && i44 >= i46) {
@@ -1107,7 +1107,7 @@ public class ro4 extends View implements xxb {
         } else {
             i = 2131754366;
         }
-        this.U = textPaint.measureText(ii6.M0(i, null)) + M;
+        this.U = textPaint.measureText(ki6.M0(i, null)) + M;
     }
 
     public void setPaddingLeft(int i) {
@@ -1146,9 +1146,9 @@ public class ro4 extends View implements xxb {
             return;
         }
         int i2 = this.I;
-        ayb aybVar = this.M;
-        int u0 = eyb.u0(i2, aybVar);
-        int u02 = eyb.u0(this.J, aybVar);
+        cyb cybVar = this.M;
+        int u0 = gyb.u0(i2, cybVar);
+        int u02 = gyb.u0(this.J, cybVar);
         if (this.s == u02 && this.r == u0) {
             return;
         }

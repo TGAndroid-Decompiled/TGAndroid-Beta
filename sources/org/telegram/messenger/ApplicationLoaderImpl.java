@@ -13,7 +13,7 @@ public class ApplicationLoaderImpl extends a {
         boolean z = false;
         try {
             xf4.s(null, document);
-            xf4.H(glc.t0);
+            xf4.H(ilc.t0);
             File L = xf4.L(document, null, true, true);
             z = L.exists();
             if (z) {

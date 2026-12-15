@@ -1,8 +1,8 @@
 package defpackage;
 
 import android.view.View;
-public final class rv1 extends u8f {
-    public bb7 a;
+public final class rv1 extends w8f {
+    public db7 a;
     public int b = 0;
     public boolean c = true;
     public int d = 0;
@@ -17,10 +17,10 @@ public final class rv1 extends u8f {
 
     @Override
     public final void a() {
-        bb7 bb7Var = this.a;
+        db7 db7Var = this.a;
         gw1 gw1Var = this.h;
         pu1 pu1Var = gw1Var.D0;
-        if (bb7Var != null) {
+        if (db7Var != null) {
             pu1Var.O();
             int indexOf = gw1Var.M6.indexOf(this.a) + gw1Var.D0.K;
             if (indexOf >= 0) {

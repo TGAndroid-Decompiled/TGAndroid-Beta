@@ -11,7 +11,7 @@ public final class f31 implements rv3 {
     }
 
     @Override
-    public final void a(nza nzaVar, float f, float f2) {
+    public final void a(pza pzaVar, float f, float f2) {
         byte b = this.a;
         i31 i31Var = this.b;
         fw2 fw2Var = this.c;

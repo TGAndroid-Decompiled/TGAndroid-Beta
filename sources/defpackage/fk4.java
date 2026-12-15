@@ -5,7 +5,7 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import org.telegram.ui.FiltersSetupActivity;
-public final class fk4 extends w06 {
+public final class fk4 extends y06 {
     public final byte e;
     public final Runnable f;
     public final Object g;
@@ -17,18 +17,18 @@ public final class fk4 extends w06 {
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, fh9 fh9Var) {
+    public final void a(RecyclerView recyclerView, hh9 hh9Var) {
         switch (this.e) {
             case 0:
-                super.a(recyclerView, fh9Var);
-                View view = fh9Var.a;
+                super.a(recyclerView, hh9Var);
+                View view = hh9Var.a;
                 view.setPressed(false);
                 view.setBackground(null);
                 view.setTag(2131296421, null);
                 return;
             default:
-                super.a(recyclerView, fh9Var);
-                View view2 = fh9Var.a;
+                super.a(recyclerView, hh9Var);
+                View view2 = hh9Var.a;
                 view2.setPressed(false);
                 view2.setTag(2131296421, null);
                 if (view2 instanceof el4) {
@@ -40,19 +40,19 @@ public final class fk4 extends w06 {
     }
 
     @Override
-    public final int f(RecyclerView recyclerView, fh9 fh9Var) {
+    public final int f(RecyclerView recyclerView, hh9 hh9Var) {
         switch (this.e) {
             case 0:
                 gk4 gk4Var = (gk4) this.g;
-                if (mj7.s1(glc.t0).N3() && (!gk4Var.n || (fh9Var.b() == 0 && ((ck4) gk4Var.h.get(0)).e && !glc.h(glc.t0).p()))) {
-                    return w06.m(0, 0);
+                if (oj7.s1(ilc.t0).N3() && (!gk4Var.n || (hh9Var.b() == 0 && ((ck4) gk4Var.h.get(0)).e && !ilc.h(ilc.t0).p()))) {
+                    return y06.m(0, 0);
                 }
-                return w06.m(12, 0);
+                return y06.m(12, 0);
             default:
-                if (fh9Var.f != 2) {
-                    return w06.m(0, 0);
+                if (hh9Var.f != 2) {
+                    return y06.m(0, 0);
                 }
-                return w06.m(3, 0);
+                return y06.m(3, 0);
         }
     }
 
@@ -67,32 +67,32 @@ public final class fk4 extends w06 {
     }
 
     @Override
-    public final boolean o(RecyclerView recyclerView, fh9 fh9Var, fh9 fh9Var2) {
-        ri7 ri7Var;
-        ri7 ri7Var2;
+    public final boolean o(RecyclerView recyclerView, hh9 hh9Var, hh9 hh9Var2) {
+        ti7 ti7Var;
+        ti7 ti7Var2;
         byte b = this.e;
         Object obj = this.g;
         switch (b) {
             case 0:
-                if (mj7.s1(glc.t0).N3() && ((fh9Var.b() == 0 || fh9Var2.b() == 0) && !glc.h(glc.t0).p())) {
+                if (oj7.s1(ilc.t0).N3() && ((hh9Var.b() == 0 || hh9Var2.b() == 0) && !ilc.h(ilc.t0).p())) {
                     return false;
                 }
                 t82 t82Var = ((gk4) obj).J;
-                int b2 = fh9Var.b();
-                int b3 = fh9Var2.b();
+                int b2 = hh9Var.b();
+                int b3 = hh9Var2.b();
                 gk4 gk4Var = (gk4) t82Var.e;
                 ArrayList arrayList = gk4Var.h;
                 SparseIntArray sparseIntArray = gk4Var.m0;
                 int size = arrayList.size();
                 if (b2 >= 0 && b3 >= 0 && b2 < size && b3 < size) {
-                    ArrayList T0 = mj7.s1(glc.t0).T0();
-                    ri7 ri7Var3 = (ri7) T0.get(b2);
-                    ri7 ri7Var4 = (ri7) T0.get(b3);
-                    int i = ri7Var3.f;
-                    ri7Var3.f = ri7Var4.f;
-                    ri7Var4.f = i;
-                    T0.set(b2, ri7Var4);
-                    T0.set(b3, ri7Var3);
+                    ArrayList T0 = oj7.s1(ilc.t0).T0();
+                    ti7 ti7Var3 = (ti7) T0.get(b2);
+                    ti7 ti7Var4 = (ti7) T0.get(b3);
+                    int i = ti7Var3.f;
+                    ti7Var3.f = ti7Var4.f;
+                    ti7Var4.f = i;
+                    T0.set(b2, ti7Var4);
+                    T0.set(b3, ti7Var3);
                     ck4 ck4Var = (ck4) arrayList.get(b2);
                     ck4 ck4Var2 = (ck4) arrayList.get(b3);
                     int i2 = ck4Var.a;
@@ -127,22 +127,22 @@ public final class fk4 extends w06 {
                 }
                 return true;
             default:
-                if (fh9Var.f != fh9Var2.f) {
+                if (hh9Var.f != hh9Var2.f) {
                     return false;
                 }
                 il4 il4Var = ((FiltersSetupActivity) obj).b;
-                int b4 = fh9Var.b();
-                int b5 = fh9Var2.b();
+                int b4 = hh9Var.b();
+                int b5 = hh9Var2.b();
                 FiltersSetupActivity filtersSetupActivity = il4Var.e;
                 int i6 = filtersSetupActivity.r;
                 ArrayList arrayList2 = filtersSetupActivity.n;
                 if (b4 >= i6 && b5 >= i6) {
                     gl4 gl4Var = (gl4) arrayList2.get(b4);
                     gl4 gl4Var2 = (gl4) arrayList2.get(b5);
-                    if (gl4Var != null && gl4Var2 != null && (ri7Var = gl4Var.d) != null && (ri7Var2 = gl4Var2.d) != null) {
-                        int i7 = ri7Var.f;
-                        ri7Var.f = ri7Var2.f;
-                        ri7Var2.f = i7;
+                    if (gl4Var != null && gl4Var2 != null && (ti7Var = gl4Var.d) != null && (ti7Var2 = gl4Var2.d) != null) {
+                        int i7 = ti7Var.f;
+                        ti7Var.f = ti7Var2.f;
+                        ti7Var2.f = i7;
                         ArrayList arrayList3 = filtersSetupActivity.getMessagesController().I0;
                         try {
                             arrayList3.set(b4 - filtersSetupActivity.r, gl4Var2.d);
@@ -158,18 +158,18 @@ public final class fk4 extends w06 {
     }
 
     @Override
-    public final void p(RecyclerView recyclerView, fh9 fh9Var, fh9 fh9Var2, int i, int i2, int i3) {
+    public final void p(RecyclerView recyclerView, hh9 hh9Var, hh9 hh9Var2, int i, int i2, int i3) {
         switch (this.e) {
             case 1:
                 return;
             default:
-                super.p(recyclerView, fh9Var, fh9Var2, i, i2, i3);
+                super.p(recyclerView, hh9Var, hh9Var2, i, i2, i3);
                 return;
         }
     }
 
     @Override
-    public final void q(fh9 fh9Var, int i) {
+    public final void q(hh9 hh9Var, int i) {
         byte b = this.e;
         Boolean bool = null;
         Object obj = this.g;
@@ -181,14 +181,14 @@ public final class fk4 extends w06 {
                 gk4 gk4Var = (gk4) obj;
                 if (i != 0) {
                     gk4Var.G.O0(false);
-                    fh9Var.a.setPressed(true);
-                    gzb.h(gk4Var.d0, gk4Var.a, fh9Var.a);
+                    hh9Var.a.setPressed(true);
+                    izb.h(gk4Var.d0, gk4Var.a, hh9Var.a);
                 } else {
                     bm.r(wy3Var);
                     bm.g3(wy3Var, 320L);
                 }
-                if (fh9Var != null) {
-                    View view = fh9Var.a;
+                if (hh9Var != null) {
+                    View view = hh9Var.a;
                     if (i == 2) {
                         bool = Boolean.TRUE;
                     }
@@ -200,13 +200,13 @@ public final class fk4 extends w06 {
                 ll4 ll4Var = (ll4) runnable;
                 if (i != 0) {
                     ((FiltersSetupActivity) obj).a.O0(false);
-                    fh9Var.a.setPressed(true);
+                    hh9Var.a.setPressed(true);
                 } else {
                     bm.r(ll4Var);
                     bm.g3(ll4Var, 320L);
                 }
-                if (fh9Var != null) {
-                    View view2 = fh9Var.a;
+                if (hh9Var != null) {
+                    View view2 = hh9Var.a;
                     if (i == 2) {
                         bool = Boolean.TRUE;
                     }
@@ -226,7 +226,7 @@ public final class fk4 extends w06 {
     }
 
     @Override
-    public final void r(fh9 fh9Var) {
+    public final void r(hh9 hh9Var) {
         byte b = this.e;
     }
 
@@ -236,12 +236,12 @@ public final class fk4 extends w06 {
         this.f = new ll4(this, (byte) 0);
     }
 
-    private final void v(fh9 fh9Var) {
+    private final void v(hh9 hh9Var) {
     }
 
-    private final void w(fh9 fh9Var) {
+    private final void w(hh9 hh9Var) {
     }
 
-    private final void u(RecyclerView recyclerView, fh9 fh9Var, fh9 fh9Var2, int i, int i2, int i3) {
+    private final void u(RecyclerView recyclerView, hh9 hh9Var, hh9 hh9Var2, int i, int i2, int i3) {
     }
 }

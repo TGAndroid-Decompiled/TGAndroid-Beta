@@ -1,12 +1,8 @@
 package defpackage;
-public final class ygc {
-    public final float a;
-    public final int b;
-    public final int c;
+public interface ygc {
+    void a(int i, v68 v68Var);
 
-    public ygc(float f, int i, int i2) {
-        this.a = f;
-        this.b = i;
-        this.c = i2;
-    }
+    void c(g3c g3cVar, eb4 eb4Var, xgc xgcVar);
+
+    void d();
 }

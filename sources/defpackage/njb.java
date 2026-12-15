@@ -1,64 +1,121 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.graphics.drawable.BitmapDrawable;
+import android.text.TextUtils;
 import org.telegram.tgnet.TLRPC;
-public final class njb implements zmc {
-    public final byte a;
-    public final vjb b;
+public final class njb extends na {
+    public byte c;
+    public BitmapDrawable d;
+    public CharSequence e;
+    public CharSequence f;
+    public TLRPC.User g;
+    public TLRPC.Chat h;
+    public byte i;
+    public int j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public int o;
+    public int p;
+    public byte q;
 
-    public njb(vjb vjbVar, byte b) {
-        this.a = b;
-        this.b = vjbVar;
+    public njb(int i, boolean z) {
+        super(i, z);
+        this.p = -1;
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        vjb vjbVar = this.b;
-        switch (b) {
-            case 0:
-                bkb bkbVar = vjbVar.a0;
-                bkbVar.i1 = (TLRPC.InputPeer) obj;
-                HashSet hashSet = bkbVar.q1;
-                hashSet.clear();
-                if (bkbVar.A1 && bkbVar.w1) {
-                    bkbVar.w1 = false;
+    public static njb b(String str, CharSequence charSequence, int i) {
+        njb njbVar = new njb(9, false);
+        njbVar.e = str;
+        njbVar.f = charSequence;
+        njbVar.q = i;
+        return njbVar;
+    }
+
+    public static njb c() {
+        return new njb(0, false);
+    }
+
+    public static njb d() {
+        njb njbVar = new njb(-1, false);
+        njbVar.o = -1;
+        return njbVar;
+    }
+
+    public static njb e() {
+        return new njb(1, false);
+    }
+
+    public static njb f() {
+        return new njb(2, false);
+    }
+
+    public static njb g(CharSequence charSequence) {
+        njb njbVar = new njb(6, false);
+        njbVar.e = charSequence;
+        return njbVar;
+    }
+
+    public static njb h(int i, int i2, boolean z) {
+        njb njbVar = new njb(3, false);
+        njbVar.i = i;
+        njbVar.k = z;
+        njbVar.j = i2;
+        return njbVar;
+    }
+
+    public static njb i(TLRPC.User user, boolean z, boolean z2) {
+        njb njbVar = new njb(3, true);
+        njbVar.g = user;
+        njbVar.k = z;
+        njbVar.l = z2;
+        return njbVar;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && njb.class == obj.getClass()) {
+                njb njbVar = (njb) obj;
+                int i = this.a;
+                if (i == njbVar.a) {
+                    if (i != -1 || (this.o == njbVar.o && this.p == njbVar.p)) {
+                        if (i != 3 || (this.g == njbVar.g && this.h == njbVar.h && this.i == njbVar.i && this.j == njbVar.j && this.k == njbVar.k && this.m == njbVar.m && this.n == njbVar.n)) {
+                            if (i != 0 || this.c == njbVar.c) {
+                                if (i != 2 || TextUtils.equals(this.e, njbVar.e)) {
+                                    if (this.a != 8 || TextUtils.equals(this.e, njbVar.e)) {
+                                        int i2 = this.a;
+                                        if ((i2 != 4 && i2 != 11) || (TextUtils.equals(this.e, njbVar.e) && TextUtils.equals(this.f, njbVar.f))) {
+                                            if (this.a != 6 || (TextUtils.equals(this.e, njbVar.e) && this.c == njbVar.c)) {
+                                                if (this.a != 7 || (this.c == njbVar.c && TextUtils.equals(this.e, njbVar.e) && this.k == njbVar.k)) {
+                                                    if (this.a != 9 || (this.q == njbVar.q && this.d == njbVar.d && TextUtils.equals(this.e, njbVar.e) && TextUtils.equals(this.f, njbVar.f))) {
+                                                        if (this.a != 10 || this.q == njbVar.q) {
+                                                            return true;
+                                                        }
+                                                        return false;
+                                                    }
+                                                    return false;
+                                                }
+                                                return false;
+                                            }
+                                            return false;
+                                        }
+                                        return false;
+                                    }
+                                    return false;
+                                }
+                                return false;
+                            }
+                            return false;
+                        }
+                        return false;
+                    }
+                    return false;
                 }
-                zmc zmcVar = bkbVar.M1;
-                if (zmcVar != null) {
-                    zmcVar.a(bkbVar.i1);
-                }
-                hkb hkbVar = bkbVar.N1;
-                if (hkbVar != null) {
-                    hkbVar.a(new HashSet(hashSet));
-                }
-                vjbVar.h(true);
-                return;
-            case 1:
-                bkb bkbVar2 = vjbVar.a0;
-                int i = bkb.T1;
-                bkbVar2.B0(new zjb(5, bkbVar2.a, (ArrayList) obj), new te8(bkbVar2, (byte) 1), false);
-                return;
-            case 2:
-                bkb bkbVar3 = vjbVar.a0;
-                HashSet hashSet2 = bkbVar3.q1;
-                hashSet2.add(Integer.valueOf(((wfb) obj).a));
-                vjbVar.h(true);
-                hkb hkbVar2 = bkbVar3.N1;
-                if (hkbVar2 != null) {
-                    hkbVar2.a(new HashSet(hashSet2));
-                    return;
-                }
-                return;
-            default:
-                String str = (String) obj;
-                if (str != null && str.isEmpty()) {
-                    str = null;
-                }
-                vjbVar.J = str;
-                vjbVar.h(false);
-                return;
+                return false;
+            }
+            return false;
         }
+        return true;
     }
 }

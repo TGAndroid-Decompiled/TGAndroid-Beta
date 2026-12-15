@@ -1,32 +1,49 @@
 package defpackage;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 public abstract class uaf {
-    public static HashMap a(ne1 ne1Var) {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap2.put("number", waf.e((String) ne1Var.a));
-        hashMap2.put("cvc", waf.e((String) ne1Var.b));
-        hashMap2.put("exp_month", (Integer) ne1Var.m);
-        hashMap2.put("exp_year", (Integer) ne1Var.n);
-        hashMap2.put("name", waf.e((String) ne1Var.c));
-        hashMap2.put("currency", waf.e((String) ne1Var.l));
-        hashMap2.put("address_line1", waf.e((String) ne1Var.d));
-        hashMap2.put("address_line2", waf.e((String) ne1Var.e));
-        hashMap2.put("address_city", waf.e((String) ne1Var.f));
-        hashMap2.put("address_zip", waf.e((String) ne1Var.h));
-        hashMap2.put("address_state", waf.e((String) ne1Var.g));
-        hashMap2.put("address_country", waf.e((String) ne1Var.i));
-        Iterator it = new HashSet(hashMap2.keySet()).iterator();
-        while (it.hasNext()) {
-            String str = (String) it.next();
-            if (hashMap2.get(str) == null) {
-                hashMap2.remove(str);
+    public static String a(String str, Object... objArr) {
+        int indexOf;
+        String sb;
+        String valueOf = String.valueOf(str);
+        int i = 0;
+        for (int i2 = 0; i2 < objArr.length; i2++) {
+            Object obj = objArr[i2];
+            if (obj == null) {
+                sb = "null";
+            } else {
+                try {
+                    sb = obj.toString();
+                } catch (Exception e) {
+                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
+                    Logger.getLogger("com.google.common.base.Strings").log(Level.WARNING, "Exception during lenientFormat for ".concat(str2), (Throwable) e);
+                    StringBuilder p = ft8.p("<", str2, " threw ");
+                    p.append(e.getClass().getName());
+                    p.append(">");
+                    sb = p.toString();
+                }
             }
+            objArr[i2] = sb;
         }
-        hashMap.put("card", hashMap2);
-        return hashMap;
+        StringBuilder sb2 = new StringBuilder(valueOf.length() + (objArr.length << 4));
+        int i3 = 0;
+        while (i < objArr.length && (indexOf = valueOf.indexOf("%s", i3)) != -1) {
+            sb2.append((CharSequence) valueOf, i3, indexOf);
+            sb2.append(objArr[i]);
+            i3 = indexOf + 2;
+            i++;
+        }
+        sb2.append((CharSequence) valueOf, i3, valueOf.length());
+        if (i < objArr.length) {
+            sb2.append(" [");
+            sb2.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb2.append(", ");
+                sb2.append(objArr[i4]);
+            }
+            sb2.append(']');
+        }
+        return sb2.toString();
     }
 }

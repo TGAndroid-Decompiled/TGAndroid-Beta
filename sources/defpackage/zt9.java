@@ -1,47 +1,97 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Region;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.messenger.Utilities;
-public final class zt9 {
-    public float a;
-    public boolean b;
-    public float c;
-    public float d;
-    public float e;
-    public ValueAnimator f;
-    private final Path g = new Path();
+public final class zt9 extends bt9 implements Drawable.Callback {
+    public final pkc Z;
+    public final int a0;
+    public final int b0;
+    public final int c0;
+    public final int d0;
+    public wuf e0;
+    public Bitmap f0;
 
-    public final void a(Canvas canvas) {
-        if (this.a > 0.0f) {
-            this.g.rewind();
-            this.g.addCircle(this.c, this.d, this.e * this.a, Path.Direction.CW);
-            canvas.clipPath(this.g, Region.Op.DIFFERENCE);
-        }
+    public zt9(gu9 gu9Var, Rect rect, int i, int i2, int i3) {
+        super(gu9Var, rect, i);
+        this.c0 = i2;
+        this.d0 = i3;
+        pkc pkcVar = new pkc();
+        this.Z = pkcVar;
+        pkcVar.setCallback(this);
+        pkcVar.n = ki6.M0(2131743389, null);
+        pkcVar.o = ki6.M0(2131743390, null);
+        pkcVar.p = ki6.M0(2131743384, null);
+        pkcVar.j = new j49(gu9Var, (byte) 29);
+        int i4 = this.c;
+        this.a0 = i4;
+        this.b0 = pkcVar.a(i4);
     }
 
-    public final boolean b() {
-        if (this.b && this.a >= 1.0f) {
-            return true;
+    @Override
+    public final int J() {
+        Rect rect = this.b;
+        return rect.top + this.b0 + rect.bottom;
+    }
+
+    @Override
+    public final boolean Z(MotionEvent motionEvent) {
+        View view = this.Y;
+        if (view != null) {
+            return this.Z.i.a(view, motionEvent);
         }
         return false;
     }
 
-    public final void c(View view, float f, float f2, float f3, float f4) {
-        if (!this.b && this.f == null) {
-            this.c = f;
-            this.d = f2;
-            this.e = (float) Math.sqrt((f4 * f4) + (f3 * f3));
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.f = ofFloat;
-            ofFloat.setDuration(Utilities.i(this.e * 0.3f, 550.0f, 250.0f));
-            this.f.setInterpolator(f73.j);
-            this.f.addUpdateListener(new fl(this, view, (byte) 29));
-            this.f.addListener(new a98((Object) this, (Object) view, (byte) 12));
-            this.f.start();
+    @Override
+    public final void invalidateDrawable(Drawable drawable) {
+        View view = this.Y;
+        if (view != null) {
+            view.invalidate();
         }
+    }
+
+    public final float j0(fe2 fe2Var) {
+        int i;
+        if (fe2Var != null) {
+            gu9 gu9Var = this.a;
+            if (gu9Var.s || gu9Var.u) {
+                i = bm.X1(Math.max(0.0f, Math.min(1.0f, fe2Var.L1)), this.S, this.Q);
+                return i;
+            }
+        }
+        i = this.Q;
+        return i;
+    }
+
+    public final float k0(fe2 fe2Var) {
+        if (fe2Var != null) {
+            gu9 gu9Var = this.a;
+            if (gu9Var.s || gu9Var.u) {
+                return bm.U1(this.R, this.P, Math.max(0.0f, Math.min(1.0f, fe2Var.L1)));
+            }
+        }
+        return this.P;
+    }
+
+    @Override
+    public final void r(Canvas canvas) {
+        Rect rect = this.b;
+        int i = rect.left;
+        int i2 = rect.top;
+        pkc pkcVar = this.Z;
+        pkcVar.setBounds(i, i2, this.a0 + i, this.b0 + i2);
+        pkcVar.draw(canvas);
+    }
+
+    @Override
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+    }
+
+    @Override
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
     }
 }

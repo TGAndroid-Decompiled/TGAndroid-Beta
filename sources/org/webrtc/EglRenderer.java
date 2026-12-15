@@ -132,7 +132,7 @@ public class EglRenderer implements VideoSink {
         if (i <= 0) {
             return "NA";
         }
-        return e37.p(new StringBuilder(), (j / i) / 1000, " us");
+        return g37.p(new StringBuilder(), (j / i) / 1000, " us");
     }
 
     public static void b(EglRenderer eglRenderer, CountDownLatch countDownLatch, RenderListener renderListener) {

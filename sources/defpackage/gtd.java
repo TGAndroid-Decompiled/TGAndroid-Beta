@@ -1,43 +1,31 @@
 package defpackage;
-public abstract class gtd {
-    public static final zk9 a = new zk9("NO_THREAD_ELEMENTS", (byte) 1);
-    public static final jp2 b = new jp2((byte) 6);
-    public static final jp2 c = new jp2((byte) 7);
-    public static final jp2 d = new jp2((byte) 8);
 
-    public static final void a(d03 d03Var, Object obj) {
-        if (obj != a) {
-            if (obj instanceof o1c) {
-                zz2[] zz2VarArr = ((o1c) obj).b;
-                int length = zz2VarArr.length - 1;
-                if (length < 0) {
-                    return;
-                }
-                zz2 zz2Var = zz2VarArr[length];
-                throw null;
-            }
-            d03Var.fold(null, c).getClass();
-            pfc.e();
-        }
+import android.util.Log;
+public final class gtd implements Runnable {
+    public final byte a;
+    public final utd b;
+
+    public gtd(utd utdVar, byte b) {
+        this.a = b;
+        this.b = utdVar;
     }
 
-    public static final Object b(d03 d03Var) {
-        Object fold = d03Var.fold(0, b);
-        fold.getClass();
-        return fold;
-    }
-
-    public static final Object c(d03 d03Var, Object obj) {
-        if (obj == null) {
-            obj = b(d03Var);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        utd utdVar = this.b;
+        switch (b) {
+            case 0:
+                el6 el6Var = utd.i;
+                Log.i(el6Var.a, el6Var.d("transfer with type = %d has timed out", Integer.valueOf(utdVar.e)));
+                utdVar.b(101);
+                return;
+            default:
+                c09 c09Var = new c09(utdVar, (byte) 29);
+                jja jjaVar = utdVar.f;
+                n7f.h(jjaVar);
+                jjaVar.a(c09Var);
+                return;
         }
-        if (obj == 0) {
-            return a;
-        }
-        if (obj instanceof Integer) {
-            return d03Var.fold(new o1c(((Number) obj).intValue(), d03Var), d);
-        }
-        pfc.e();
-        return null;
     }
 }

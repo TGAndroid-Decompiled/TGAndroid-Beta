@@ -1,64 +1,54 @@
 package defpackage;
-public final class qhe extends f3f {
-    private static final qhe zzi;
-    private static volatile vbf zzj;
+public final class qhe extends h3f {
+    private static final qhe zzh;
+    private static volatile xbf zzi;
     private int zzc;
     private xge zzd;
-    private lhe zze;
+    private int zze;
     private hhe zzf;
-    private int zzg;
-    private boolean zzh;
+    private wge zzg;
 
     static {
-        ?? f3fVar = new f3f();
-        zzi = f3fVar;
-        f3f.g(qhe.class, f3fVar);
-    }
-
-    public static phe k() {
-        return (phe) ((b3f) zzi.d(5));
+        ?? h3fVar = new h3f();
+        zzh = h3fVar;
+        h3f.g(qhe.class, h3fVar);
     }
 
     @Override
     public final Object d(int i) {
-        vbf vbfVar;
-        switch (eie.a[i - 1]) {
+        xbf xbfVar;
+        switch (gie.a[i - 1]) {
             case 1:
-                return new f3f();
+                return new h3f();
             case 2:
-                return new b3f(zzi);
+                return new d3f(zzh);
             case 3:
-                return new kcf(zzi, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003ဉ\u0002\u0004င\u0003\u0005ဇ\u0004", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh"});
+                return new mcf(zzh, "\u0001\u0004\u0000\u0001\u0001\u0011\u0004\u0000\u0000\u0000\u0001ဉ\u0000\u0002င\u0001\u0010ဉ\u0002\u0011ဉ\u0003", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg"});
             case 4:
-                return zzi;
+                return zzh;
             case 5:
-                vbf vbfVar2 = zzj;
-                if (vbfVar2 == null) {
+                xbf xbfVar2 = zzi;
+                if (xbfVar2 == null) {
                     synchronized (qhe.class) {
-                        vbf vbfVar3 = zzj;
-                        vbfVar = vbfVar3;
-                        if (vbfVar3 == null) {
+                        xbf xbfVar3 = zzi;
+                        xbfVar = xbfVar3;
+                        if (xbfVar3 == null) {
                             ?? obj = new Object();
-                            zzj = obj;
-                            vbfVar = obj;
+                            zzi = obj;
+                            xbfVar = obj;
                         }
                     }
-                    return vbfVar;
+                    return xbfVar;
                 }
-                return vbfVar2;
+                return xbfVar2;
             case 6:
                 return (byte) 1;
             case 7:
                 break;
             default:
-                zad.b();
+                bbd.b();
                 break;
         }
         return null;
-    }
-
-    public final void j(hhe hheVar) {
-        this.zzf = hheVar;
-        this.zzc |= 4;
     }
 }

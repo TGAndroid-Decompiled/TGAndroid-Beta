@@ -5,10 +5,10 @@ public final class wk1 extends e61 {
     public final byte k;
     public final Object l;
 
-    public wk1(l19 l19Var) {
+    public wk1(n19 n19Var) {
         super((View) null);
         this.k = (byte) 2;
-        this.l = l19Var;
+        this.l = n19Var;
     }
 
     @Override
@@ -23,7 +23,7 @@ public final class wk1 extends e61 {
                 ((yd2) obj).s2();
                 return;
             default:
-                ((l19) obj).invalidateSelf();
+                ((n19) obj).invalidateSelf();
                 return;
         }
     }

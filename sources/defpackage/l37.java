@@ -2,57 +2,76 @@ package defpackage;
 
 import android.content.Context;
 import android.media.session.MediaSession;
-import android.os.Bundle;
+import android.os.Handler;
 import android.os.RemoteCallbackList;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.MediaSessionCompat$Token;
+import android.support.v4.media.session.PlaybackStateCompat;
+import android.support.v4.media.session.d;
 import java.util.ArrayList;
 public class l37 {
     public final MediaSession a;
-    public final k37 b;
-    public final u37 c;
-    public final Bundle e;
-    public no8 g;
-    public ArrayList h;
-    public vz6 i;
-    public byte j;
-    public int k;
-    public i37 l;
-    public w47 m;
+    public final d b;
+    public final MediaSessionCompat$Token c;
     public final Object d = new Object();
-    public final RemoteCallbackList f = new RemoteCallbackList();
+    public final RemoteCallbackList e = new RemoteCallbackList();
+    public PlaybackStateCompat f;
+    public ArrayList g;
+    public MediaMetadataCompat h;
+    public byte i;
+    public int j;
+    public k37 k;
+    public z47 l;
 
-    public l37(Context context, String str, Bundle bundle) {
-        MediaSession a = a(context, str, bundle);
+    public l37(Context context, String str) {
+        MediaSession a = a(context, str);
         this.a = a;
-        k37 k37Var = new k37(this);
-        this.b = k37Var;
-        this.c = new u37(a.getSessionToken(), k37Var);
-        this.e = bundle;
+        d dVar = new d(this);
+        this.b = dVar;
+        this.c = new MediaSessionCompat$Token(a.getSessionToken(), dVar);
         a.setFlags(3);
     }
 
-    public MediaSession a(Context context, String str, Bundle bundle) {
+    public MediaSession a(Context context, String str) {
         return new MediaSession(context, str);
     }
 
-    public final i37 b() {
-        i37 i37Var;
+    public final k37 b() {
+        k37 k37Var;
         synchronized (this.d) {
-            i37Var = this.l;
+            k37Var = this.k;
         }
-        return i37Var;
+        return k37Var;
     }
 
-    public w47 c() {
-        w47 w47Var;
+    public z47 c() {
+        z47 z47Var;
         synchronized (this.d) {
-            w47Var = this.m;
+            z47Var = this.l;
         }
-        return w47Var;
+        return z47Var;
     }
 
-    public void d(w47 w47Var) {
+    public final void d(k37 k37Var, Handler handler) {
+        j37 j37Var;
         synchronized (this.d) {
-            this.m = w47Var;
+            this.k = k37Var;
+            MediaSession mediaSession = this.a;
+            if (k37Var == null) {
+                j37Var = null;
+            } else {
+                j37Var = (j37) k37Var.e;
+            }
+            mediaSession.setCallback(j37Var, handler);
+            if (k37Var != null) {
+                k37Var.c0(this, handler);
+            }
+        }
+    }
+
+    public void e(z47 z47Var) {
+        synchronized (this.d) {
+            this.l = z47Var;
         }
     }
 }

@@ -1,85 +1,31 @@
 package defpackage;
+public final class tu8 implements Runnable {
+    public final byte a;
+    public final vu8 b;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class tu8 extends fu8 {
-    public static tu8 J2;
-    public final p8 H2;
-    public final String I2;
+    public tu8(vu8 vu8Var, byte b) {
+        this.a = b;
+        this.b = vu8Var;
+    }
 
-    public tu8(e eVar, int i, TLRPC.User user, i25 i25Var, String str, boolean z, ayb aybVar) {
-        super(eVar, i, user, i25Var, null, aybVar);
-        this.I2 = str;
-        e41.a((FrameLayout) this.b, new zz((byte) 12));
-        if (!z) {
-            eg9 eg9Var = this.j1;
-            int i2 = this.s0;
-            eg9Var.setPadding(i2, 0, i2, bm.M(68.0f));
-            p8 p8Var = new p8(getContext(), this.H0);
-            this.H2 = p8Var;
-            p8Var.setOnClickListener(new qu8(this, (byte) 0));
-            p8 p8Var2 = this.H2;
-            p8Var2.e = true;
-            o61 o61Var = p8Var2.a;
-            o61Var.setEnabled(true);
-            o61Var.i(ii6.M0(2131749431, null), false, true);
-            gzb.h(eyb.b5, p8Var2.c, p8Var2.b);
-            this.b.addView(this.H2, j3f.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+    @Override
+    public final void run() {
+        byte b = this.a;
+        vu8 vu8Var = this.b;
+        switch (b) {
+            case 0:
+                om3 om3Var = new om3(jo4.j(3, "onlySelect", "dialogsType", true));
+                om3Var.E2 = new se8(vu8Var, "https://t.me/giftcode/" + vu8Var.I2, (byte) 11);
+                vu8Var.n1.presentFragment(om3Var);
+                vu8Var.dismiss();
+                return;
+            default:
+                hu8 hu8Var = new hu8(vu8Var.n1, ilc.t0, null, null, null, vu8Var.H0);
+                hu8Var.A2 = true;
+                hu8Var.B2 = true;
+                hu8Var.T1 = true;
+                vu8Var.n1.showDialog(hu8Var);
+                return;
         }
-        G();
-    }
-
-    @Override
-    public final void F() {
-        super.F();
-        J2 = null;
-    }
-
-    @Override
-    public final int V0() {
-        return 6;
-    }
-
-    @Override
-    public final void W0(View view) {
-        ((cc6) view).setSlug(this.I2);
-    }
-
-    @Override
-    public final View X0(Context context, int i) {
-        if (i == 6) {
-            cc6 cc6Var = new cc6(context, this.H0);
-            cc6Var.setPadding(0, 0, 0, bm.M(8.0f));
-            return cc6Var;
-        }
-        return null;
-    }
-
-    @Override
-    public final void Z0(boolean z) {
-        super.Z0(z);
-        this.G2.setLineSpacing(bm.M(2.0f), 1.0f);
-        ((ViewGroup.MarginLayoutParams) this.G2.getLayoutParams()).bottomMargin = bm.M(14.0f);
-        ((ViewGroup.MarginLayoutParams) this.G2.getLayoutParams()).topMargin = bm.M(12.0f);
-        this.G2.setText(bm.J2(bm.Q2(ii6.M0(2131749435, "GiftPremiumAboutThisLink"), eyb.Rc, 0, new ru8(this, (byte) 0), null), bm.V2(ii6.M0(2131749434, "GiftPremiumAboutThisLinkEnd")), "%1$s"));
-    }
-
-    @Override
-    public final void a1() {
-        int i = this.W1;
-        this.X1 = i;
-        this.Y1 = i + 1;
-        int i2 = i + 2;
-        this.W1 = i2;
-        this.Z1 = i2;
-        this.a2 = i2;
-        int size = this.O1.size() + i2;
-        this.b2 = size;
-        this.W1 = size + 1;
-        this.c2 = size;
     }
 }

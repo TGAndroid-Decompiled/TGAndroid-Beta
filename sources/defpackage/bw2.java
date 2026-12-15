@@ -2,20 +2,20 @@ package defpackage;
 
 import java.util.Iterator;
 import java.util.concurrent.atomic.AtomicReference;
-public final class bw2 implements gha {
+public final class bw2 implements iha {
     public final AtomicReference a;
 
-    public bw2(mha mhaVar) {
-        this.a = new AtomicReference(mhaVar);
+    public bw2(oha ohaVar) {
+        this.a = new AtomicReference(ohaVar);
     }
 
     @Override
     public final Iterator iterator() {
-        gha ghaVar = (gha) this.a.getAndSet(null);
-        if (ghaVar != null) {
-            return ghaVar.iterator();
+        iha ihaVar = (iha) this.a.getAndSet(null);
+        if (ihaVar != null) {
+            return ihaVar.iterator();
         }
-        trb.b("This sequence can be consumed only once.");
+        vrb.b("This sequence can be consumed only once.");
         return null;
     }
 }

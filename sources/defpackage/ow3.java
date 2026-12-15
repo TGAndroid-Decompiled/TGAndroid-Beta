@@ -44,12 +44,12 @@ public final class ow3 implements View.OnFocusChangeListener {
                 return;
             default:
                 if (z) {
-                    raa raaVar = (raa) callback;
-                    raaVar.Z1 = true;
-                    qb6 qb6Var = new qb6(raaVar.getContext(), 2);
-                    qb6Var.a = 1;
-                    qb6Var.p = (a.getCurrentActionBarHeight() + bm.m) - bm.M(1.0f);
-                    ((ob6) raaVar.j1.getLayoutManager()).v0(qb6Var);
+                    taa taaVar = (taa) callback;
+                    taaVar.Z1 = true;
+                    sb6 sb6Var = new sb6(taaVar.getContext(), 2);
+                    sb6Var.a = 1;
+                    sb6Var.p = (a.getCurrentActionBarHeight() + bm.m) - bm.M(1.0f);
+                    ((qb6) taaVar.j1.getLayoutManager()).v0(sb6Var);
                     return;
                 }
                 return;

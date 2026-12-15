@@ -1,68 +1,93 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.view.View;
-public final class m48 extends eg9 implements ov7 {
-    private Path g3;
-    public fw2 h3;
+import android.graphics.Typeface;
+import android.graphics.fonts.Font;
+import java.io.RandomAccessFile;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import org.telegram.messenger.Utilities;
+public final class m48 {
+    public static final m48 e;
+    public static final List f;
+    public static final List g;
+    public static ArrayList h;
+    public static boolean i;
+    public final String a;
+    public final String b;
+    public final String c;
+    public final yt4 d;
 
-    public m48(Context context) {
-        super(context, null);
-        this.g3 = new Path();
-        setWillNotDraw(false);
-        setLayoutManager(new ob6());
-        setAdapter(new jg9());
-        setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
-        setClipToPadding(false);
+    static {
+        m48 m48Var = new m48("roboto", "PhotoEditorTypefaceRoboto", new yt4((k48) new ss7((byte) 17)));
+        e = m48Var;
+        f = Arrays.asList(m48Var, new m48("italic", "PhotoEditorTypefaceItalic", new yt4((k48) new ss7((byte) 18))), new m48("serif", "PhotoEditorTypefaceSerif", new yt4((k48) new ss7((byte) 19))), new m48("condensed", "PhotoEditorTypefaceCondensed", new yt4((k48) new ss7((byte) 20))), new m48("mono", "PhotoEditorTypefaceMono", new yt4((k48) new ss7((byte) 21))), new m48("mw_bold", "PhotoEditorTypefaceMerriweather", new yt4((k48) new ss7((byte) 22))));
+        g = Arrays.asList("Google Sans", "Dancing Script", "Carrois Gothic SC", "Cutive Mono", "Droid Sans Mono", "Coming Soon");
     }
 
-    @Override
-    public final Integer c1(int i) {
-        return 285212671;
+    public m48(final Font font, String str) {
+        this.a = str;
+        this.c = str;
+        this.b = null;
+        this.d = new yt4(new k48() {
+            @Override
+            public final Typeface a() {
+                Typeface createFromFile;
+                createFromFile = Typeface.createFromFile(font.getFile());
+                return createFromFile;
+            }
+        });
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == sv7.H5) {
-            getAdapter().f();
+    public static List a() {
+        ArrayList arrayList = h;
+        if (arrayList == null) {
+            if (arrayList == null && !i) {
+                i = true;
+                Utilities.i.b(new nn6((byte) 11));
+            }
+            return f;
         }
+        return arrayList;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        fw2 fw2Var = this.h3;
-        if (fw2Var != null) {
-            fw2Var.accept(this.g3);
-            canvas.save();
-            canvas.clipPath(this.g3);
+    public static void c() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m48.c():void");
+    }
+
+    public static String e(RandomAccessFile randomAccessFile, int i2, l48 l48Var) {
+        Charset charset;
+        if (l48Var == null) {
+            return null;
         }
-        super.draw(canvas);
-        if (this.h3 != null) {
-            canvas.restore();
+        randomAccessFile.seek(i2 + l48Var.d);
+        byte[] bArr = new byte[l48Var.c];
+        randomAccessFile.read(bArr);
+        if (l48Var.a == 1) {
+            charset = StandardCharsets.UTF_16BE;
+        } else {
+            charset = StandardCharsets.UTF_8;
         }
+        return new String(bArr, charset);
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        sv7.e().b(this, sv7.H5);
+    public final Typeface b() {
+        yt4 yt4Var = this.d;
+        Typeface typeface = (Typeface) yt4Var.c;
+        if (typeface == null) {
+            Typeface a = ((k48) yt4Var.b).a();
+            yt4Var.c = a;
+            return a;
+        }
+        return typeface;
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        sv7.e().n(this, sv7.H5);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(16.0f) + (bm.M(48.0f) * Math.min(k48.a().size(), 6)), 1073741824));
-    }
-
-    public void setMaskProvider(fw2 fw2Var) {
-        this.h3 = fw2Var;
-        invalidate();
+    public m48(String str, String str2, yt4 yt4Var) {
+        this.a = str;
+        this.b = str2;
+        this.c = null;
+        this.d = yt4Var;
     }
 }

@@ -2,50 +2,50 @@ package defpackage;
 
 import android.content.Context;
 import android.widget.TextView;
-public final class f62 extends qj6 {
+public final class f62 extends sj6 {
     public final byte E = 0;
-    public final ov7 F;
+    public final qv7 F;
 
-    public f62(oj6 oj6Var, Context context, ayb aybVar, boolean z) {
-        super(aybVar, context, false, z);
-        this.F = oj6Var;
+    public f62(qj6 qj6Var, Context context, cyb cybVar, boolean z) {
+        super(cybVar, context, false, z);
+        this.F = qj6Var;
     }
 
     @Override
     public final void f() {
         byte b = this.E;
-        ov7 ov7Var = this.F;
+        qv7 qv7Var = this.F;
         switch (b) {
             case 0:
-                i62 i62Var = (i62) ov7Var;
+                i62 i62Var = (i62) qv7Var;
                 f62 f62Var = i62Var.i0;
-                jva jvaVar = i62Var.N;
-                if (jvaVar != null) {
-                    jvaVar.setShowSearchProgress(f62Var.w);
+                lva lvaVar = i62Var.N;
+                if (lvaVar != null) {
+                    lvaVar.setShowSearchProgress(f62Var.w);
                 }
                 TextView textView = i62Var.M;
                 if (textView != null) {
-                    textView.setText(ii6.a0(null, null, 2131747811, f62Var.h));
+                    textView.setText(ki6.a0(null, null, 2131747811, f62Var.h));
                 }
                 super.f();
                 return;
             default:
-                oj6 oj6Var = (oj6) ov7Var;
-                jva jvaVar2 = oj6Var.r;
-                if (jvaVar2 != null) {
-                    jvaVar2.setShowSearchProgress(oj6Var.T.w);
+                qj6 qj6Var = (qj6) qv7Var;
+                lva lvaVar2 = qj6Var.r;
+                if (lvaVar2 != null) {
+                    lvaVar2.setShowSearchProgress(qj6Var.T.w);
                 }
-                TextView textView2 = oj6Var.n;
+                TextView textView2 = qj6Var.n;
                 if (textView2 != null) {
-                    textView2.setText(ii6.a0(null, null, 2131747811, oj6Var.T.h));
+                    textView2.setText(ki6.a0(null, null, 2131747811, qj6Var.T.h));
                 }
                 super.f();
                 return;
         }
     }
 
-    public f62(i62 i62Var, Context context, ayb aybVar, boolean z) {
-        super(aybVar, context, z, false);
+    public f62(i62 i62Var, Context context, cyb cybVar, boolean z) {
+        super(cybVar, context, z, false);
         this.F = i62Var;
     }
 }

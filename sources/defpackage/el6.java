@@ -1,37 +1,63 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class el6 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final lo6 b;
+import android.os.Build;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.Locale;
+public final class el6 {
+    public final String a;
+    public final boolean b;
+    public final String c;
 
-    public el6(lo6 lo6Var, byte b) {
-        this.a = b;
-        this.b = lo6Var;
+    public el6(String str, String str2) {
+        boolean z;
+        String x;
+        n7f.g(str, "The log tag cannot be null or empty.");
+        this.a = str;
+        if (str.length() <= 23) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.b = z;
+        if (TextUtils.isEmpty(str2)) {
+            x = null;
+        } else {
+            x = jo4.x("[", str2, "] ");
+        }
+        this.c = x;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        lo6 lo6Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lo6Var.c.setAlpha(floatValue);
-                lo6Var.c.setTranslationY((1.0f - floatValue) * bm.M(230.0f));
-                return;
-            case 1:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lo6Var.c.setAlpha(floatValue2);
-                lo6Var.c.setTranslationY((1.0f - floatValue2) * bm.M(230.0f));
-                return;
-            default:
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f = (0.9f * floatValue3) + 0.1f;
-                lo6Var.W.setScaleX(f);
-                lo6Var.W.setScaleY(f);
-                lo6Var.W.setAlpha(floatValue3);
-                return;
+    public final void a(Exception exc, String str, Object... objArr) {
+        if (!Build.TYPE.equals("user") && this.b) {
+            String str2 = this.a;
+            if (Log.isLoggable(str2, 3)) {
+                Log.d(str2, d(str, objArr), exc);
+            }
         }
+    }
+
+    public final void b(String str, Object... objArr) {
+        if (!Build.TYPE.equals("user") && this.b) {
+            String str2 = this.a;
+            if (Log.isLoggable(str2, 3)) {
+                Log.d(str2, d(str, objArr));
+            }
+        }
+    }
+
+    public final void c(Object... objArr) {
+        Log.e(this.a, d("Bundle is null", objArr));
+    }
+
+    public final String d(String str, Object... objArr) {
+        if (objArr.length != 0) {
+            str = String.format(Locale.ROOT, str, objArr);
+        }
+        String str2 = this.c;
+        if (!TextUtils.isEmpty(str2)) {
+            return String.valueOf(str2).concat(str);
+        }
+        return str;
     }
 }

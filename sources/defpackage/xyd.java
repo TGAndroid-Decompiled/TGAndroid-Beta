@@ -1,8 +1,17 @@
 package defpackage;
-public interface xyd {
-    public static final int D = 0;
+public final class xyd implements iz7 {
+    public static final xyd a = new Object();
 
     static {
-        kyd.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", vze.PURCHASES_UPDATED_ACTION, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", vze.LOCAL_PURCHASES_UPDATED_ACTION, "com.android.vending.billing.ALTERNATIVE_BILLING", vze.ALTERNATIVE_BILLING_ACTION}, null);
+        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

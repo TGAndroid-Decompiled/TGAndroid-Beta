@@ -110,7 +110,7 @@ public final class te0 implements fu4 {
         if (!this.r) {
             if (iu4.K(2)) {
                 Log.v("FragmentManager", "Commit: " + this);
-                PrintWriter printWriter = new PrintWriter(new al6());
+                PrintWriter printWriter = new PrintWriter(new cl6());
                 g("  ", printWriter, true);
                 printWriter.close();
             }
@@ -127,7 +127,7 @@ public final class te0 implements fu4 {
             }
             return this.s;
         }
-        trb.b("commit already called");
+        vrb.b("commit already called");
         return 0;
     }
 
@@ -145,7 +145,7 @@ public final class te0 implements fu4 {
                     StringBuilder sb = new StringBuilder("Can't change tag of fragment ");
                     sb.append(et4Var);
                     sb.append(": was ");
-                    trb.b(e37.o(et4Var.Q, " now ", str, sb));
+                    vrb.b(g37.o(et4Var.Q, " now ", str, sb));
                     return;
                 }
                 et4Var.Q = str;

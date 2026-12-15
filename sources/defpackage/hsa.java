@@ -1,100 +1,183 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.text.StaticLayout;
-import android.text.TextPaint;
 import android.util.SparseArray;
 import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.HashSet;
-public abstract class hsa extends kra {
-    public final HashSet l3;
-    public final ArrayList m3;
-    public final ArrayList n3;
-    public final ArrayList o3;
-    public TextPaint p3;
-    public StaticLayout q3;
-    public float r3;
-    public float s3;
-    public qlc t3;
-    public int u3;
-    public final ArrayList v3;
+public final class hsa extends bg9 {
+    public final Context r;
+    public final tsa s;
 
-    public hsa(Context context) {
-        super(context, null);
-        this.l3 = new HashSet();
-        this.m3 = new ArrayList();
-        this.n3 = new ArrayList();
-        this.o3 = new ArrayList();
-        this.v3 = new ArrayList();
-    }
-
-    public abstract boolean H1();
-
-    public boolean I1() {
-        return true;
-    }
-
-    public boolean J1() {
-        return true;
+    public hsa(tsa tsaVar, Context context) {
+        this.s = tsaVar;
+        this.r = context;
     }
 
     @Override
-    public void dispatchDraw(android.graphics.Canvas r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hsa.dispatchDraw(android.graphics.Canvas):void");
+    public final String F(int i) {
+        return null;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        mf9 movingAdapter = getMovingAdapter();
-        if (J1() && getAdapter() == movingAdapter && H1() && (view instanceof usa)) {
+    public final void G(gg9 gg9Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
+    }
+
+    @Override
+    public final int M(int i) {
+        isa[] isaVarArr = this.s.w1;
+        int i2 = 1;
+        if ((isaVarArr[3].c.size() == 0 && !isaVarArr[3].g) || i >= isaVarArr[3].c.size()) {
+            return 1;
+        }
+        isa isaVar = isaVarArr[3];
+        int size = ((ArrayList) isaVar.d.get(isaVar.c.get(i))).size();
+        if (i == 0) {
+            i2 = 0;
+        }
+        return size + i2;
+    }
+
+    @Override
+    public final Object O(int i, int i2) {
+        return null;
+    }
+
+    @Override
+    public final int P(int i, int i2) {
+        isa[] isaVarArr = this.s.w1;
+        if (isaVarArr[3].c.size() == 0 && !isaVarArr[3].g) {
+            return 5;
+        }
+        if (i < isaVarArr[3].c.size()) {
+            if (i != 0 && i2 == 0) {
+                return 3;
+            }
+            return 4;
+        }
+        return 6;
+    }
+
+    @Override
+    public final int R() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hsa.R():int");
+    }
+
+    @Override
+    public final View T(int i, View view) {
+        tsa tsaVar = this.s;
+        isa[] isaVarArr = tsaVar.w1;
+        if (view == null) {
+            view = new yb5(28, tsaVar.I1, this.r);
+        }
+        if (i == 0) {
+            view.setAlpha(0.0f);
+            return view;
+        }
+        if (i < isaVarArr[3].c.size()) {
+            view.setAlpha(1.0f);
+            ((yb5) view).setText(ki6.e0(((db7) ((ArrayList) isaVarArr[3].d.get((String) isaVarArr[3].c.get(i))).get(0)).k.date, false));
+        }
+        return view;
+    }
+
+    @Override
+    public final boolean V(int i, int i2, hh9 hh9Var) {
+        isa[] isaVarArr = this.s.w1;
+        if (isaVarArr[3].c.size() != 0 || isaVarArr[3].g) {
+            if (i != 0 && i2 == 0) {
+                return false;
+            }
             return true;
         }
-        return super.drawChild(canvas, view, j);
+        return false;
     }
 
-    public int getAnimateToColumnsCount() {
-        return 3;
+    @Override
+    public final void W(int i, int i2, hh9 hh9Var) {
+        boolean z;
+        char c;
+        tsa tsaVar = this.s;
+        isa[] isaVarArr = tsaVar.w1;
+        int i3 = hh9Var.f;
+        View view = hh9Var.a;
+        if (i3 != 6 && i3 != 5) {
+            ArrayList arrayList = (ArrayList) isaVarArr[3].d.get((String) isaVarArr[3].c.get(i));
+            int i4 = hh9Var.f;
+            boolean z2 = false;
+            if (i4 != 3) {
+                if (i4 == 4) {
+                    if (i != 0) {
+                        i2--;
+                    }
+                    if ((view instanceof ooa) && i2 >= 0 && i2 < arrayList.size()) {
+                        ooa ooaVar = (ooa) view;
+                        db7 db7Var = (db7) arrayList.get(i2);
+                        if (i2 == arrayList.size() - 1 && (i != isaVarArr[3].c.size() - 1 || !isaVarArr[3].g)) {
+                            z = false;
+                        } else {
+                            z = true;
+                        }
+                        ooaVar.E = z;
+                        ooaVar.e();
+                        ooaVar.c0 = db7Var;
+                        ooaVar.requestLayout();
+                        if (tsaVar.F1) {
+                            SparseArray[] sparseArrayArr = tsaVar.c1;
+                            if (db7.B0(db7Var.k) == tsaVar.m1) {
+                                c = 0;
+                            } else {
+                                c = 1;
+                            }
+                            if (sparseArrayArr[c].indexOfKey(db7Var.f1()) >= 0) {
+                                z2 = true;
+                            }
+                            ooaVar.f(z2, !tsaVar.e1);
+                            return;
+                        }
+                        ooaVar.f(false, !tsaVar.e1);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            }
+            db7 db7Var2 = (db7) arrayList.get(0);
+            if (view instanceof yb5) {
+                ((yb5) view).setText(ki6.e0(db7Var2.k.date, false));
+            }
+        }
     }
 
-    public float getChangeColumnsProgress() {
-        return 0.0f;
-    }
-
-    public int getColumnsCount() {
-        return 3;
-    }
-
-    public SparseArray<Float> getMessageAlphaEnter() {
-        return null;
-    }
-
-    public mf9 getMovingAdapter() {
-        return null;
-    }
-
-    public int getPinchCenterPosition() {
-        return 0;
-    }
-
-    public mf9 getSupportingAdapter() {
-        return null;
-    }
-
-    public kra getSupportingListView() {
-        return null;
-    }
-
-    public void G1(usa usaVar) {
-    }
-
-    public hsa(Context context, ayb aybVar) {
-        super(context, aybVar);
-        this.l3 = new HashSet();
-        this.m3 = new ArrayList();
-        this.n3 = new ArrayList();
-        this.o3 = new ArrayList();
-        this.v3 = new ArrayList();
+    @Override
+    public final hh9 x(ViewGroup viewGroup, int i) {
+        yb5 yb5Var;
+        tsa tsaVar = this.s;
+        cyb cybVar = tsaVar.I1;
+        Context context = this.r;
+        if (i != 3) {
+            if (i != 4) {
+                if (i != 5) {
+                    ro4 ro4Var = new ro4(context, cybVar);
+                    ro4Var.setIsSingleCell(true);
+                    ro4Var.x = false;
+                    ro4Var.setViewType(5);
+                    yb5Var = ro4Var;
+                } else {
+                    wi H = tsa.H(3, tsaVar.m1, cybVar, context);
+                    H.setLayoutParams(new tg9(-1, -1));
+                    return new hh9(H);
+                }
+            } else {
+                ooa ooaVar = new ooa(0, cybVar, context);
+                ooaVar.setDelegate(tsaVar.Y1);
+                yb5Var = ooaVar;
+            }
+        } else {
+            yb5Var = new yb5(28, cybVar, context);
+        }
+        return g37.h(yb5Var, yb5Var, -1, -2);
     }
 }

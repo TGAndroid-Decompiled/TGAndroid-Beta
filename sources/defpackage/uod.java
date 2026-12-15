@@ -1,386 +1,109 @@
 package defpackage;
+public abstract class uod {
+    public static final int[] a = {4, 6, 6, 8, 8, 8, 8, 8, 8, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12};
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import android.util.Log;
-import com.google.android.gms.cast.MediaError;
-import com.google.android.gms.cast.MediaInfo;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.concurrent.atomic.AtomicLong;
-import java.util.regex.Pattern;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class uod {
-    public static final String v;
-    public final cl6 a;
-    public final String b;
-    public cn9 c;
-    public final List d;
-    public long e;
-    public o67 f;
-    public Long g;
-    public s89 h;
-    public int i;
-    public final qpd j;
-    public final qpd k;
-    public final qpd l;
-    public final qpd m;
-    public final qpd n;
-    public final qpd o;
-    public final qpd p;
-    public final qpd q;
-    public final qpd r;
-    public final qpd s;
-    public final qpd t;
-    public final qpd u;
-
-    static {
-        Pattern pattern = ef1.a;
-        v = "urn:x-cast:com.google.cast.media";
-    }
-
-    public uod() {
-        String str = v;
-        ef1.b(str);
-        this.b = str;
-        this.a = new cl6("MediaControlChannel", null);
-        this.d = DesugarCollections.synchronizedList(new ArrayList());
-        this.i = -1;
-        qpd qpdVar = new qpd(86400000L, "load");
-        this.j = qpdVar;
-        qpd qpdVar2 = new qpd(86400000L, "pause");
-        this.k = qpdVar2;
-        qpd qpdVar3 = new qpd(86400000L, "play");
-        this.l = qpdVar3;
-        qpd qpdVar4 = new qpd(86400000L, "stop");
-        qpd qpdVar5 = new qpd(10000L, "seek");
-        this.m = qpdVar5;
-        qpd qpdVar6 = new qpd(86400000L, "volume");
-        this.n = qpdVar6;
-        qpd qpdVar7 = new qpd(86400000L, "mute");
-        this.o = qpdVar7;
-        qpd qpdVar8 = new qpd(86400000L, "status");
-        this.p = qpdVar8;
-        qpd qpdVar9 = new qpd(86400000L, "activeTracks");
-        qpd qpdVar10 = new qpd(86400000L, "trackStyle");
-        qpd qpdVar11 = new qpd(86400000L, "queueInsert");
-        qpd qpdVar12 = new qpd(86400000L, "queueUpdate");
-        this.q = qpdVar12;
-        qpd qpdVar13 = new qpd(86400000L, "queueRemove");
-        qpd qpdVar14 = new qpd(86400000L, "queueReorder");
-        qpd qpdVar15 = new qpd(86400000L, "queueFetchItemIds");
-        this.r = qpdVar15;
-        qpd qpdVar16 = new qpd(86400000L, "queueFetchItemRange");
-        this.t = qpdVar16;
-        this.s = new qpd(86400000L, "queueFetchItems");
-        qpd qpdVar17 = new qpd(86400000L, "setPlaybackRate");
-        this.u = qpdVar17;
-        qpd qpdVar18 = new qpd(86400000L, "skipAd");
-        k(qpdVar);
-        k(qpdVar2);
-        k(qpdVar3);
-        k(qpdVar4);
-        k(qpdVar5);
-        k(qpdVar6);
-        k(qpdVar7);
-        k(qpdVar8);
-        k(qpdVar9);
-        k(qpdVar10);
-        k(qpdVar11);
-        k(qpdVar12);
-        k(qpdVar13);
-        k(qpdVar14);
-        k(qpdVar15);
-        k(qpdVar16);
-        k(qpdVar16);
-        k(qpdVar17);
-        k(qpdVar18);
-        d();
-    }
-
-    public static mod c(JSONObject jSONObject) {
-        MediaError.b(jSONObject);
-        ?? obj = new Object();
-        Pattern pattern = ef1.a;
-        if (jSONObject.has("customData")) {
-            jSONObject.optJSONObject("customData");
-        }
-        return obj;
-    }
-
-    public static int[] j(JSONArray jSONArray) {
-        if (jSONArray == null) {
-            return null;
-        }
-        int[] iArr = new int[jSONArray.length()];
-        for (int i = 0; i < jSONArray.length(); i++) {
-            iArr[i] = jSONArray.getInt(i);
-        }
-        return iArr;
-    }
-
-    public final void a(bpd bpdVar, int i, Integer num) {
-        JSONObject jSONObject = new JSONObject();
-        long l = l();
-        try {
-            jSONObject.put("requestId", l);
-            jSONObject.put("type", "QUEUE_UPDATE");
-            jSONObject.put("mediaSessionId", p());
-            if (i != 0) {
-                jSONObject.put("jump", i);
-            }
-            String b = s4f.b(num);
-            if (b != null) {
-                jSONObject.put("repeatMode", b);
-            }
-            int i2 = this.i;
-            if (i2 != -1) {
-                jSONObject.put("sequenceNumber", i2);
-            }
-        } catch (JSONException unused) {
-        }
-        n(l, jSONObject.toString());
-        this.q.a(l, new fza(this, bpdVar, false, (byte) 14));
-    }
-
-    public final long b(double d, long j, long j2) {
-        long elapsedRealtime = SystemClock.elapsedRealtime() - this.e;
-        if (elapsedRealtime < 0) {
-            elapsedRealtime = 0;
-        }
-        if (elapsedRealtime == 0) {
-            return j;
-        }
-        long j3 = j + ((long) (elapsedRealtime * d));
-        if (j2 > 0 && j3 > j2) {
-            return j2;
-        }
-        if (j3 < 0) {
-            return 0L;
-        }
-        return j3;
-    }
-
-    public final void d() {
-        this.e = 0L;
-        this.f = null;
-        for (qpd qpdVar : this.d) {
-            qpdVar.f(2002);
-        }
-    }
-
-    public final void e(String str, JSONObject jSONObject) {
-        if (jSONObject.has("sequenceNumber")) {
-            this.i = jSONObject.optInt("sequenceNumber", -1);
-            return;
-        }
-        cl6 cl6Var = this.a;
-        Log.w(cl6Var.a, cl6Var.d(str.concat(" message is missing a sequence number."), new Object[0]));
-    }
-
-    public final void f() {
-        s89 s89Var = this.h;
-        if (s89Var != null) {
-            vi9 vi9Var = (vi9) s89Var.b;
-            Iterator it = vi9Var.h.iterator();
-            if (!it.hasNext()) {
-                Iterator it2 = vi9Var.i.iterator();
-                while (it2.hasNext()) {
-                    ((ui9) it2.next()).c();
+    public static void a(bl0 bl0Var, int i, int i2) {
+        for (int i3 = 0; i3 < i2; i3 += 2) {
+            int i4 = i - i3;
+            int i5 = i4;
+            while (true) {
+                int i6 = i + i3;
+                if (i5 <= i6) {
+                    bl0Var.c(i5, i4);
+                    bl0Var.c(i5, i6);
+                    bl0Var.c(i4, i5);
+                    bl0Var.c(i6, i5);
+                    i5++;
                 }
-                return;
             }
-            throw e37.l(it);
         }
+        int i7 = i - i2;
+        bl0Var.c(i7, i7);
+        int i8 = i7 + 1;
+        bl0Var.c(i8, i7);
+        bl0Var.c(i7, i8);
+        int i9 = i + i2;
+        bl0Var.c(i9, i7);
+        bl0Var.c(i9, i8);
+        bl0Var.c(i9, i9 - 1);
     }
 
-    public final void g() {
-        s89 s89Var = this.h;
-        if (s89Var != null) {
-            vi9 vi9Var = (vi9) s89Var.b;
-            Iterator it = vi9Var.h.iterator();
-            if (!it.hasNext()) {
-                Iterator it2 = vi9Var.i.iterator();
-                while (it2.hasNext()) {
-                    ((ui9) it2.next()).d();
-                }
-                return;
-            }
-            throw e37.l(it);
-        }
-    }
-
-    public final void h() {
-        s89 s89Var = this.h;
-        if (s89Var != null) {
-            vi9 vi9Var = (vi9) s89Var.b;
-            Iterator it = vi9Var.h.iterator();
-            if (!it.hasNext()) {
-                Iterator it2 = vi9Var.i.iterator();
-                while (it2.hasNext()) {
-                    ((ui9) it2.next()).e();
-                }
-                return;
-            }
-            throw e37.l(it);
-        }
-    }
-
-    public final void i() {
-        s89 s89Var = this.h;
-        if (s89Var != null) {
-            vi9 vi9Var = (vi9) s89Var.b;
-            Iterator it = vi9Var.j.values().iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    if (!vi9Var.h()) {
-                        if (!vi9Var.h()) {
-                            throw null;
+    public static al0 b(al0 al0Var, int i, int i2) {
+        ez4 ez4Var;
+        int i3;
+        int i4 = al0Var.b / i2;
+        if (i2 != 4) {
+            if (i2 != 6) {
+                if (i2 != 8) {
+                    if (i2 != 10) {
+                        if (i2 == 12) {
+                            ez4Var = ez4.h;
+                        } else {
+                            ji6.j(ss9.j(i2, "Unsupported word size "));
+                            return null;
                         }
-                        throw null;
+                    } else {
+                        ez4Var = ez4.i;
                     }
-                    throw null;
+                } else {
+                    ez4Var = ez4.m;
                 }
-                pfc.e();
-                return;
+            } else {
+                ez4Var = ez4.j;
             }
-            Iterator it2 = vi9Var.h.iterator();
-            if (!it2.hasNext()) {
-                Iterator it3 = vi9Var.i.iterator();
-                while (it3.hasNext()) {
-                    ((ui9) it3.next()).g();
-                }
-                return;
-            }
-            throw e37.l(it2);
-        }
-    }
-
-    public final void k(qpd qpdVar) {
-        this.d.add(qpdVar);
-    }
-
-    public final long l() {
-        cn9 cn9Var = this.c;
-        if (cn9Var == null) {
-            cl6 cl6Var = this.a;
-            Log.e(cl6Var.a, cl6Var.d("Attempt to generate requestId without a sink", new Object[0]));
-            return 0L;
-        }
-        return ((AtomicLong) cn9Var.c).getAndIncrement();
-    }
-
-    public final void m() {
-        synchronized (this.d) {
-            for (qpd qpdVar : this.d) {
-                qpdVar.f(2002);
-            }
-        }
-        d();
-    }
-
-    public final void n(long j, String str) {
-        cn9 cn9Var = this.c;
-        if (cn9Var == null) {
-            cl6 cl6Var = this.a;
-            Log.e(cl6Var.a, cl6Var.d("Attempt to send text message without a sink", new Object[0]));
-            return;
-        }
-        uud uudVar = (uud) cn9Var.b;
-        if (uudVar != null) {
-            String str2 = this.b;
-            ef1.b(str2);
-            if (!TextUtils.isEmpty(str)) {
-                if (str.length() <= 524288) {
-                    aub b = bub.b();
-                    b.a = new bsd(uudVar, str2, str, (byte) 1);
-                    b.d = (char) 8405;
-                    uudVar.e(1, b.a()).addOnFailureListener(new jj2(cn9Var, j, (byte) 10));
-                    return;
-                }
-                cl6 cl6Var2 = uud.H;
-                Log.w(cl6Var2.a, cl6Var2.d("Message send failed. Message exceeds maximum size", new Object[0]));
-                hi6.j("Message exceeds maximum size524288");
-                return;
-            }
-            hi6.j("The message payload cannot be null or empty");
-            return;
-        }
-        trb.b("Device is not connected");
-    }
-
-    public final long o() {
-        MediaInfo mediaInfo;
-        MediaInfo mediaInfo2;
-        long j;
-        oz6 oz6Var;
-        o67 o67Var = this.f;
-        MediaInfo mediaInfo3 = null;
-        if (o67Var == null) {
-            mediaInfo = null;
         } else {
-            mediaInfo = o67Var.a;
+            ez4Var = ez4.k;
         }
-        long j2 = 0;
-        if (mediaInfo != null && o67Var != null) {
-            Long l = this.g;
-            if (l != null) {
-                if (l.equals(4294967296000L)) {
-                    o67 o67Var2 = this.f;
-                    if (o67Var2.L != null) {
-                        long longValue = l.longValue();
-                        o67 o67Var3 = this.f;
-                        if (o67Var3 != null && (oz6Var = o67Var3.L) != null) {
-                            long j3 = oz6Var.b;
-                            j2 = !oz6Var.d ? b(1.0d, j3, -1L) : j3;
-                        }
-                        return Math.min(longValue, j2);
-                    }
-                    if (o67Var2 == null) {
-                        mediaInfo2 = null;
-                    } else {
-                        mediaInfo2 = o67Var2.a;
-                    }
-                    if (mediaInfo2 != null) {
-                        j = mediaInfo2.e;
-                    } else {
-                        j = 0;
-                    }
-                    if (j >= 0) {
-                        long longValue2 = l.longValue();
-                        o67 o67Var4 = this.f;
-                        if (o67Var4 != null) {
-                            mediaInfo3 = o67Var4.a;
-                        }
-                        if (mediaInfo3 != null) {
-                            j2 = mediaInfo3.e;
-                        }
-                        return Math.min(longValue2, j2);
-                    }
+        rq4 rq4Var = new rq4(ez4Var);
+        int i5 = i / i2;
+        int[] iArr = new int[i5];
+        int i6 = al0Var.b / i2;
+        for (int i7 = 0; i7 < i6; i7++) {
+            int i8 = 0;
+            for (int i9 = 0; i9 < i2; i9++) {
+                if (al0Var.d((i7 * i2) + i9)) {
+                    i3 = 1 << ((i2 - i9) - 1);
+                } else {
+                    i3 = 0;
                 }
-                return l.longValue();
-            } else if (this.e != 0) {
-                double d = o67Var.d;
-                long j4 = o67Var.h;
-                int i = o67Var.e;
-                if (d != 0.0d && i == 2) {
-                    return b(d, j4, mediaInfo.e);
-                }
-                return j4;
+                i8 |= i3;
             }
+            iArr[i7] = i8;
         }
-        return 0L;
+        rq4Var.q(iArr, i5 - i4);
+        al0 al0Var2 = new al0();
+        al0Var2.b(0, i % i2);
+        for (int i10 = 0; i10 < i5; i10++) {
+            al0Var2.b(iArr[i10], i2);
+        }
+        return al0Var2;
     }
 
-    public final long p() {
-        o67 o67Var = this.f;
-        if (o67Var != null) {
-            return o67Var.b;
+    public static al0 c(al0 al0Var, int i) {
+        al0 al0Var2 = new al0();
+        int i2 = al0Var.b;
+        int i3 = (1 << i) - 2;
+        int i4 = 0;
+        while (i4 < i2) {
+            int i5 = 0;
+            for (int i6 = 0; i6 < i; i6++) {
+                int i7 = i4 + i6;
+                if (i7 >= i2 || al0Var.d(i7)) {
+                    i5 |= 1 << ((i - 1) - i6);
+                }
+            }
+            int i8 = i5 & i3;
+            if (i8 == i3) {
+                al0Var2.b(i8, i);
+            } else if (i8 == 0) {
+                al0Var2.b(i5 | 1, i);
+            } else {
+                al0Var2.b(i5, i);
+                i4 += i;
+            }
+            i4--;
+            i4 += i;
         }
-        throw new Exception();
+        return al0Var2;
     }
 }

@@ -1,185 +1,160 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.util.Base64;
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
+import android.os.Build;
+import android.os.SystemClock;
+import android.telephony.SubscriptionManager;
+import android.text.TextUtils;
+import java.util.Locale;
+import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.tl.TL_account;
-public final class vua {
-    public final int a;
-    public final ArrayList b = new ArrayList();
-    public boolean c;
-    public boolean d;
-    public int e;
-    public int f;
-    public boolean g;
-    public boolean h;
-    public TL_account.inputSimBindDiagnosticEvent i;
+public final class vua extends zg0 {
+    public static final vua[] e = new vua[4];
+    public static volatile long f;
+    public static volatile boolean h;
+    public final xua a;
+    public volatile TL_account.simBindState b;
+    public int c;
+    public tua d;
 
     public vua(int i) {
-        this.a = i;
+        super(i);
+        this.a = new xua(i);
     }
 
-    public final void a() {
-        this.b.clear();
-        this.h = false;
-        this.c = true;
-        g().edit().remove("queue").remove("flush").apply();
-    }
-
-    public final void b() {
-        long currentTimeMillis = System.currentTimeMillis();
-        ArrayList arrayList = this.b;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            long j = currentTimeMillis - ((uua) arrayList.get(size)).a;
-            if (j > 2592000000L || j < -2592000000L) {
-                arrayList.remove(size);
-            }
-        }
-    }
-
-    public final void c(TL_account.inputSimBindDiagnosticEvent inputsimbinddiagnosticevent) {
-        String str;
-        d();
-        b();
-        uua uuaVar = new uua(System.currentTimeMillis(), inputsimbinddiagnosticevent);
-        ArrayList arrayList = this.b;
-        arrayList.add(uuaVar);
-        while (arrayList.size() > 20) {
-            arrayList.remove(0);
-        }
-        String str2 = inputsimbinddiagnosticevent.trigger;
-        if (!"foreground".equals(str2) && !"resume".equals(str2) && !"background".equals(str2)) {
-            this.h = true;
-        }
-        h();
-        StringBuilder sb = new StringBuilder("queued ");
-        sb.append(inputsimbinddiagnosticevent.trigger);
-        String str3 = "";
-        if (inputsimbinddiagnosticevent.ui_event == null) {
-            str = "";
-        } else {
-            str = "/" + inputsimbinddiagnosticevent.ui_event;
-        }
-        sb.append(str);
-        if (inputsimbinddiagnosticevent.reason != null) {
-            str3 = " reason=" + inputsimbinddiagnosticevent.reason;
-        }
-        sb.append(str3);
-        sb.append(", pending ");
-        sb.append(arrayList.size());
-        f(sb.toString());
-    }
-
-    public final void d() {
-        ArrayList arrayList = this.b;
-        if (!this.c) {
-            this.c = true;
-            this.h = g().getBoolean("flush", false);
-            SerializedData serializedData = null;
-            String string = g().getString("queue", null);
-            if (string == null) {
-                return;
-            }
-            try {
-                SerializedData serializedData2 = new SerializedData(Base64.decode(string, 0));
-                try {
-                    int readInt32 = serializedData2.readInt32(true);
-                    for (int i = 0; i < readInt32; i++) {
-                        long readInt64 = serializedData2.readInt64(true);
-                        TL_account.inputSimBindDiagnosticEvent TLdeserialize = TL_account.inputSimBindDiagnosticEvent.TLdeserialize(serializedData2, serializedData2.readInt32(true), true);
-                        if (TLdeserialize != null) {
-                            arrayList.add(new uua(readInt64, TLdeserialize));
-                        }
-                    }
-                    serializedData2.cleanup();
-                } catch (Throwable th) {
-                    th = th;
-                    serializedData = serializedData2;
-                    try {
-                        cg4.g(th, true);
-                        arrayList.clear();
-                        b();
-                    } finally {
-                        if (serializedData != null) {
-                            serializedData.cleanup();
-                        }
-                    }
+    public static vua b(int i) {
+        vua vuaVar;
+        vua[] vuaVarArr = e;
+        vua vuaVar2 = vuaVarArr[i];
+        if (vuaVar2 == null) {
+            synchronized (vua.class) {
+                vuaVar = vuaVarArr[i];
+                if (vuaVar == null) {
+                    vuaVar = new vua(i);
+                    vuaVarArr[i] = vuaVar;
                 }
-            } catch (Throwable th2) {
-                th = th2;
             }
-            b();
+            return vuaVar;
+        }
+        return vuaVar2;
+    }
+
+    public static void c() {
+        boolean z;
+        if (!h) {
+            h = true;
+            Context context = a.b;
+            try {
+                z = context.getPackageManager().hasSystemFeature("android.hardware.telephony");
+            } catch (Exception unused) {
+                z = false;
+            }
+            if (z) {
+                try {
+                    td.o(context, new ss((byte) 4), new IntentFilter("android.intent.action.SIM_STATE_CHANGED"), 4);
+                } catch (Throwable th) {
+                    cg4.g(th, true);
+                }
+                try {
+                    SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+                    if (subscriptionManager != 0) {
+                        ?? onSubscriptionsChangedListener = new SubscriptionManager.OnSubscriptionsChangedListener();
+                        onSubscriptionsChangedListener.a = true;
+                        if (Build.VERSION.SDK_INT >= 30) {
+                            subscriptionManager.addOnSubscriptionsChangedListener(context.getMainExecutor(), onSubscriptionsChangedListener);
+                        } else {
+                            subscriptionManager.addOnSubscriptionsChangedListener(onSubscriptionsChangedListener);
+                        }
+                    }
+                } catch (Throwable th2) {
+                    cg4.g(th2, true);
+                }
+            }
         }
     }
 
-    public final boolean e() {
-        return mj7.s1(this.a).n4.A.f;
-    }
-
-    public final void f(String str) {
-        if (o21.a) {
-            cg4.b("simbind" + this.a + " diag: " + str);
+    public final TL_account.inputSimBindDiagnosticEvent a(String str) {
+        boolean z;
+        int i;
+        Network network;
+        NetworkCapabilities networkCapabilities;
+        Context context = a.b;
+        TL_account.inputSimBindDiagnosticEvent inputsimbinddiagnosticevent = new TL_account.inputSimBindDiagnosticEvent();
+        inputsimbinddiagnosticevent.event_id = String.format(Locale.US, "%016x", Long.valueOf(Utilities.b.nextLong()));
+        inputsimbinddiagnosticevent.trigger = str;
+        String str2 = "other";
+        TL_account.inputSimInfo inputsiminfo = null;
+        try {
+            ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService("connectivity");
+            if (connectivityManager != null) {
+                network = connectivityManager.getActiveNetwork();
+            } else {
+                network = null;
+            }
+            if (network != null) {
+                networkCapabilities = connectivityManager.getNetworkCapabilities(network);
+            } else {
+                networkCapabilities = null;
+            }
+            if (networkCapabilities == null) {
+                str2 = "offline";
+            } else if (!networkCapabilities.hasTransport(1) && !networkCapabilities.hasTransport(3)) {
+                if (networkCapabilities.hasTransport(0)) {
+                    str2 = "cellular";
+                }
+            } else {
+                str2 = "wifi";
+            }
+        } catch (Throwable unused) {
         }
+        inputsimbinddiagnosticevent.network = str2;
+        inputsimbinddiagnosticevent.client_date = (int) (System.currentTimeMillis() / 1000);
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        l68 d = yua.d(context);
+        int[] iArr = new int[1];
+        inputsimbinddiagnosticevent.subscriptions = yua.e(context, iArr);
+        inputsimbinddiagnosticevent.check_duration_ms = (int) Math.min(3600000L, SystemClock.elapsedRealtime() - elapsedRealtime);
+        inputsimbinddiagnosticevent.active_subscription_count = iArr[0];
+        inputsimbinddiagnosticevent.flags |= 10;
+        byte b = d.b;
+        if (b == 1) {
+            z = true;
+        } else {
+            z = false;
+        }
+        inputsimbinddiagnosticevent.sim_present = z;
+        if (b == 1) {
+            TL_account.inputSimInfo inputsiminfo2 = new TL_account.inputSimInfo();
+            int[] iArr2 = (int[]) d.c;
+            if (iArr2.length == 1) {
+                inputsiminfo2.subscription_id = iArr2[0];
+                inputsiminfo2.flags |= 1;
+            } else if (iArr2.length > 1) {
+                inputsiminfo2.ambiguous = true;
+            }
+            String str3 = (String) d.e;
+            inputsiminfo2.carrier = str3;
+            if ((inputsiminfo2.flags & 1) != 0 || inputsiminfo2.ambiguous || !TextUtils.isEmpty(str3)) {
+                inputsiminfo = inputsiminfo2;
+            }
+            inputsimbinddiagnosticevent.sim = inputsiminfo;
+        }
+        if (this.b != null && (i = this.c) > 0) {
+            inputsimbinddiagnosticevent.cached_state_age_seconds = Math.max(0, Math.min(31536000, inputsimbinddiagnosticevent.client_date - i));
+            inputsimbinddiagnosticevent.flags |= 512;
+        }
+        return inputsimbinddiagnosticevent;
     }
 
-    public final SharedPreferences g() {
-        return ds1.o(new StringBuilder("simbind_diag"), this.a, a.b, 0);
-    }
-
-    public final void h() {
-        ArrayList arrayList = this.b;
-        int i = 0;
-        if (arrayList.isEmpty()) {
-            this.h = false;
-            g().edit().remove("queue").remove("flush").apply();
+    public final void d(TL_account.updateSimBindState updatesimbindstate) {
+        if (updatesimbindstate.state == null) {
             return;
         }
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(arrayList.size());
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            uua uuaVar = (uua) obj;
-            serializedData.writeInt64(uuaVar.a);
-            uuaVar.b.serializeToStream(serializedData);
-        }
-        g().edit().putString("queue", Base64.encodeToString(serializedData.toByteArray(), 2)).putBoolean("flush", this.h).apply();
-        serializedData.cleanup();
-    }
-
-    public final boolean i(fq9 fq9Var) {
-        b();
-        ArrayList arrayList = this.b;
-        if (arrayList.isEmpty()) {
-            return false;
-        }
-        TL_account.reportSimBindDiagnostics reportsimbinddiagnostics = new TL_account.reportSimBindDiagnostics();
-        HashSet hashSet = new HashSet();
-        for (int i = 0; i < arrayList.size() && i < 20; i++) {
-            reportsimbinddiagnostics.events.add(((uua) arrayList.get(i)).b);
-            hashSet.add(((uua) arrayList.get(i)).b.event_id);
-        }
-        this.d = true;
-        f("upload " + reportsimbinddiagnostics.events.size());
-        ConnectionsManager.getInstance(this.a).sendRequest(reportsimbinddiagnostics, new iw8(this, hashSet, fq9Var, (byte) 16), 2);
-        return true;
-    }
-
-    public final void j() {
-        int currentTime;
-        if (!this.d && !this.g && e()) {
-            d();
-            ArrayList arrayList = this.b;
-            if (!arrayList.isEmpty() && (currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime()) >= this.f && currentTime >= this.e) {
-                if (this.h || arrayList.size() >= 20 || System.currentTimeMillis() - ((uua) arrayList.get(0)).a >= 86400000) {
-                    i(null);
-                }
-            }
-        }
+        Utilities.d.b(new dra(this, updatesimbindstate, (byte) 3));
     }
 }

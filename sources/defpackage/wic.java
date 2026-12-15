@@ -1,4 +1,4 @@
 package defpackage;
-public abstract class wic extends g03 {
-    public static final int c = 0;
+public final class wic extends hab {
+    public static final wic b = new hab(-1);
 }

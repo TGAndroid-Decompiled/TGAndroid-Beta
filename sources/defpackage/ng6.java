@@ -1,51 +1,72 @@
 package defpackage;
+public abstract class ng6 {
+    public final lz7 a;
+    public boolean b;
+    public int c = -1;
+    public final fq7 d;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ng6 implements RequestDelegate {
-    public final byte a;
-    public final qg6 b;
-
-    public ng6(qg6 qg6Var, byte b) {
-        this.a = b;
-        this.b = qg6Var;
+    public ng6(fq7 fq7Var, lz7 lz7Var) {
+        this.d = fq7Var;
+        this.a = lz7Var;
     }
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        qg6 qg6Var = this.b;
-        switch (b) {
-            case 0:
-                if (tLObject instanceof TLRPC.Updates) {
-                    mj7.s1(qg6Var.e).Z3((TLRPC.Updates) tLObject, false);
-                    return;
+    public final void a(boolean z) {
+        int i;
+        boolean z2;
+        boolean z3;
+        if (z != this.b) {
+            this.b = z;
+            if (z) {
+                i = 1;
+            } else {
+                i = -1;
+            }
+            fq7 fq7Var = this.d;
+            int i2 = fq7Var.c;
+            fq7Var.c = i + i2;
+            if (!fq7Var.d) {
+                fq7Var.d = true;
+                while (true) {
+                    try {
+                        int i3 = fq7Var.c;
+                        if (i2 == i3) {
+                            break;
+                        }
+                        if (i2 == 0 && i3 > 0) {
+                            z2 = true;
+                        } else {
+                            z2 = false;
+                        }
+                        if (i2 > 0 && i3 == 0) {
+                            z3 = true;
+                        } else {
+                            z3 = false;
+                        }
+                        if (z2) {
+                            fq7Var.e();
+                        } else if (z3) {
+                            fq7Var.f();
+                        }
+                        i2 = i3;
+                    } finally {
+                        fq7Var.d = false;
+                    }
                 }
-                return;
-            case 1:
-                bm.f3(new sz5(qg6Var, tLObject, tL_error, (byte) 16));
-                return;
-            case 2:
-                int i = qg6Var.e;
-                if (tLObject instanceof TLRPC.Updates) {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    mj7.s1(i).k4(updates.users, false);
-                    mj7.s1(i).d4(updates.chats, false);
-                    mj7.s1(i).Z3(updates, false);
-                    return;
-                } else if (tL_error != null && "GROUPCALL_ALREADY_DISCARDED".equalsIgnoreCase(tL_error.text)) {
-                    bm.f3(new og6(qg6Var, (byte) 7));
-                    return;
-                } else {
-                    return;
-                }
-            default:
-                if (tLObject instanceof TLRPC.Updates) {
-                    mj7.s1(qg6Var.e).Z3((TLRPC.Updates) tLObject, false);
-                    return;
-                }
-                return;
+            }
+            if (this.b) {
+                fq7Var.c(this);
+            }
         }
+    }
+
+    public boolean d(aa6 aa6Var) {
+        return false;
+    }
+
+    public boolean e() {
+        return true;
+    }
+
+    public void c() {
     }
 }

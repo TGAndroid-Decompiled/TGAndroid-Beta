@@ -1,4 +1,6 @@
 package defpackage;
-public abstract class q1a {
-    public static final ap a = new ap("SafetyNet.API", new by5((byte) 21), new Object());
+
+import android.os.Parcelable;
+public interface q1a extends Parcelable {
+    public static final String NULL = "SAFE_PARCELABLE_NULL_STRING";
 }

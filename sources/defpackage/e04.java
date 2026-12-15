@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.ArrayList;
-public final class e04 extends hve {
+public final class e04 extends jve {
     public final nk a;
 
     public e04(nk nkVar) {
@@ -14,10 +14,10 @@ public final class e04 extends hve {
     }
 
     @Override
-    public final void b(q9d q9dVar) {
+    public final void b(s9d s9dVar) {
         nk nkVar = this.a;
-        nkVar.c = q9dVar;
-        nkVar.a = new vj2((q9d) nkVar.c, new bm2((byte) 19), ((i04) nkVar.b).h);
+        nkVar.c = s9dVar;
+        nkVar.a = new vj2((s9d) nkVar.c, new bm2((byte) 19), ((i04) nkVar.b).h);
         i04 i04Var = (i04) nkVar.b;
         ArrayList arrayList = new ArrayList();
         i04Var.a.writeLock().lock();

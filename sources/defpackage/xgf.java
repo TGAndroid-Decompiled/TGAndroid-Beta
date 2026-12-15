@@ -1,47 +1,28 @@
 package defpackage;
-
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
 public final class xgf {
-    public static cvf j;
-    public static final sxf k;
     public final String a;
     public final String b;
-    public final ogf c;
-    public final wsa d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
+    public final String c;
+    public final String d;
+    public final dvd e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        k = new sxf(objArr);
-    }
-
-    public xgf(Context context, wsa wsaVar, ogf ogfVar) {
-        int i;
-        this.a = context.getPackageName();
-        this.b = tp2.a(context);
-        this.d = wsaVar;
-        this.c = ogfVar;
-        aif.M3();
-        this.g = "vision-common";
-        yi9.O();
-        this.e = yi9.T(new jn7(this, (byte) 6));
-        yi9.O();
-        wsaVar.getClass();
-        this.f = yi9.T(new adf(wsaVar, (byte) 1));
-        sxf sxfVar = k;
-        if (sxfVar.containsKey("vision-common")) {
-            i = wv3.d(context, (String) sxfVar.get("vision-common"), false);
-        } else {
-            i = -1;
-        }
-        this.h = i;
+    public xgf(j8f j8fVar) {
+        this.a = j8fVar.a;
+        this.b = j8fVar.b;
+        this.c = j8fVar.c;
+        this.d = j8fVar.d;
+        this.e = (dvd) j8fVar.k;
+        this.f = j8fVar.e;
+        this.g = j8fVar.f;
+        this.h = j8fVar.g;
+        this.i = j8fVar.h;
+        this.j = j8fVar.i;
+        this.k = j8fVar.j;
     }
 }

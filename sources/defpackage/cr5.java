@@ -1,19 +1,17 @@
 package defpackage;
 
+import android.app.Activity;
 import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-public interface cr5 {
-    void a(float f);
+public final class cr5 extends ActionBarLayout {
+    public final m0 z1;
 
-    void b(ActionBarLayout actionBarLayout, boolean z);
+    public cr5(Activity activity, m0 m0Var) {
+        super(activity, false);
+        this.z1 = m0Var;
+    }
 
-    void e(int[] iArr);
-
-    boolean h(e eVar, ActionBarLayout actionBarLayout);
-
-    boolean j();
-
-    boolean k(ActionBarLayout actionBarLayout);
-
-    boolean l(ActionBarLayout actionBarLayout, dr5 dr5Var);
+    @Override
+    public final vy0 getBottomSheet() {
+        return ((vy0[]) this.z1.b)[0];
+    }
 }

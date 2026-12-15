@@ -33,12 +33,12 @@ public final class m13 implements Callable {
             return Tasks.forResult(null);
         }
         o13Var.c.v();
-        mja mjaVar = o13Var.m;
+        oja ojaVar = o13Var.m;
         String concat = "Persisting fatal event for session ".concat(e);
         if (Log.isLoggable("FirebaseCrashlytics", 2)) {
             Log.v("FirebaseCrashlytics", concat, null);
         }
-        mjaVar.g(this.b, this.c, "crash", new f84(e, j2, z54.a), true);
+        ojaVar.g(this.b, this.c, "crash", new f84(e, j2, z54.a), true);
         try {
             hh4 hh4Var = o13Var.g;
             if (!new File((File) hh4Var.c, ".ae" + j).createNewFile()) {
@@ -53,6 +53,6 @@ public final class m13 implements Callable {
         if (!o13Var.b.a()) {
             return Tasks.forResult(null);
         }
-        return ((TaskCompletionSource) ((AtomicReference) ud1Var.h).get()).getTask().onSuccessTask((y23) o13Var.e.b, new zv9(this, e));
+        return ((TaskCompletionSource) ((AtomicReference) ud1Var.h).get()).getTask().onSuccessTask((y23) o13Var.e.b, new bw9(this, e));
     }
 }

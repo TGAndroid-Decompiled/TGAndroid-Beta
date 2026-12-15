@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class li4 implements vd, uf9 {
+public final class li4 implements vd, wf9 {
     public final byte a;
     public final nj4 b;
 
@@ -15,9 +15,9 @@ public final class li4 implements vd, uf9 {
     public final boolean c(int i, View view) {
         nj4 nj4Var = this.b;
         ej4 ej4Var = (ej4) nj4Var.Q.get(i);
-        if (ej4Var != null && (view instanceof clc)) {
-            clc clcVar = (clc) view;
-            nj4Var.C0(ej4Var, clcVar.getName(), clcVar.getCurrentObject(), ej4Var.g);
+        if (ej4Var != null && (view instanceof elc)) {
+            elc elcVar = (elc) view;
+            nj4Var.C0(ej4Var, elcVar.getName(), elcVar.getCurrentObject(), ej4Var.g);
             return true;
         }
         return false;

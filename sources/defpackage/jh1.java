@@ -29,19 +29,19 @@ public final class jh1 implements Runnable {
         Context context = this.b;
         switch (b) {
             case 0:
-                v11.u(context, ii6.M0(2131752475, null));
+                v11.u(context, ki6.M0(2131752475, null));
                 return;
             case 1:
-                eyb.G(context, false);
+                gyb.G(context, false);
                 return;
             case 2:
-                new hk5(context).show();
+                new jk5(context).show();
                 return;
             case 3:
-                dh5.k(context);
+                fh5.k(context);
                 return;
             case 4:
-                v11.u(context, ii6.M0(2131744526, null));
+                v11.u(context, ki6.M0(2131744526, null));
                 return;
             case 5:
                 Activity X = bm.X(context);
@@ -55,7 +55,7 @@ public final class jh1 implements Runnable {
                 return;
             case 6:
                 if (Build.VERSION.SDK_INT >= 28) {
-                    handler = u39.a(Looper.getMainLooper());
+                    handler = w39.a(Looper.getMainLooper());
                 } else {
                     handler = new Handler(Looper.getMainLooper());
                 }
@@ -65,7 +65,7 @@ public final class jh1 implements Runnable {
                 new ThreadPoolExecutor(0, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue()).execute(new jh1(context, (byte) 8));
                 return;
             case 8:
-                esd.b(context, new tc((byte) 1), esd.a, false);
+                gsd.b(context, new tc((byte) 1), gsd.a, false);
                 return;
             case 9:
                 v11.u(context, "https://promote.telegram.org/guidelines");
@@ -86,54 +86,54 @@ public final class jh1 implements Runnable {
                 v11.u(context, "https://promote.telegram.org/guidelines");
                 return;
             case 15:
-                new hk5(context).show();
+                new jk5(context).show();
                 return;
             case 16:
-                v11.u(context, ii6.M0(2131744526, null));
+                v11.u(context, ki6.M0(2131744526, null));
                 return;
             case 17:
-                v11.u(context, ii6.M0(2131744526, null));
+                v11.u(context, ki6.M0(2131744526, null));
                 return;
             case 18:
-                v11.u(context, ii6.M0(2131747376, null));
+                v11.u(context, ki6.M0(2131747376, null));
                 return;
             case 19:
-                v11.u(context, ii6.M0(2131744579, null));
+                v11.u(context, ki6.M0(2131744579, null));
                 return;
             case 20:
-                v11.u(context, ii6.M0(2131744526, null));
+                v11.u(context, ki6.M0(2131744526, null));
                 return;
             case 21:
-                v11.u(context, ii6.M0(2131744604, null));
+                v11.u(context, ki6.M0(2131744604, null));
                 return;
             case 22:
                 Activity X2 = bm.X(context);
                 if (X2 instanceof LaunchActivity) {
-                    ((LaunchActivity) X2).t0(new PremiumPreviewFragment(0, cb6.g1(10)));
+                    ((LaunchActivity) X2).t0(new PremiumPreviewFragment(0, eb6.g1(10)));
                     return;
                 }
                 return;
             case 23:
                 Activity X3 = bm.X(context);
                 if (X3 instanceof LaunchActivity) {
-                    ((LaunchActivity) X3).t0(new PremiumPreviewFragment(0, cb6.g1(9)));
+                    ((LaunchActivity) X3).t0(new PremiumPreviewFragment(0, eb6.g1(9)));
                     return;
                 }
                 return;
             case 24:
-                new hk5(context).show();
+                new jk5(context).show();
                 return;
             case 25:
-                v11.w(context, ii6.M0(2131743752, null), false);
+                v11.w(context, ki6.M0(2131743752, null), false);
                 return;
             case 26:
-                v11.w(context, ii6.M0(2131743752, null), false);
+                v11.w(context, ki6.M0(2131743752, null), false);
                 return;
             case 27:
-                new m1d(context.getApplicationContext(), 2131232846, 46, new vc((byte) 10));
+                new o1d(context.getApplicationContext(), 2131232846, 46, new vc((byte) 10));
                 return;
             case 28:
-                v11.u(context, ii6.M0(2131742400, null));
+                v11.u(context, ki6.M0(2131742400, null));
                 return;
             default:
                 z.d(context);

@@ -1,43 +1,32 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class h99 {
-    public TLRPC.Document A;
-    public TL_stars.TL_starGiftUnique B;
-    public long C;
-    public Bitmap D;
-    public long E;
-    public i89 F;
-    public boolean G;
-    public byte a;
-    public Drawable[] b;
-    public qm c;
-    public qm d;
-    public Bitmap e;
-    public Bitmap f;
-    public long g;
-    public boolean h;
-    public int j;
-    public Bitmap k;
-    public Bitmap l;
-    public Bitmap m;
-    public Bitmap n;
-    public int o;
-    public int p;
-    public int r;
-    public PorterDuffColorFilter u;
-    public long[] w;
-    public boolean[] x;
-    public long[] y;
-    public TLRPC.Document z;
-    public final Paint i = new Paint(2);
-    public int q = -1;
-    public int s = -1;
-    public int t = -1;
-    public final Paint v = new Paint(2);
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+public final class h99 implements SensorEventListener {
+    public final m99 a;
+
+    public h99(m99 m99Var) {
+        this.a = m99Var;
+    }
+
+    @Override
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        float[] fArr = sensorEvent.values;
+        float f = fArr[0];
+        m99 m99Var = this.a;
+        m99Var.I6 = f;
+        float f2 = fArr[1];
+        m99Var.J6 = f2;
+        float f3 = fArr[2];
+        if (!m99Var.M6) {
+            m99Var.K6 = f;
+            m99Var.L6 = f2;
+            m99Var.M6 = true;
+        }
+    }
+
+    @Override
+    public final void onAccuracyChanged(Sensor sensor, int i) {
+    }
 }

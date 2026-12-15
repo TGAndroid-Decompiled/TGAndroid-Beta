@@ -33,7 +33,7 @@ public final class ea1 implements ValueAnimator.AnimatorUpdateListener {
         switch (b) {
             case 0:
                 FrameLayout frameLayout = (FrameLayout) view;
-                gd6 gd6Var = (gd6) obj2;
+                id6 id6Var = (id6) obj2;
                 String str = (String) obj;
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 float abs = (Math.abs(floatValue - 0.5f) / 5.0f) + 0.9f;
@@ -41,14 +41,14 @@ public final class ea1 implements ValueAnimator.AnimatorUpdateListener {
                 frameLayout.setScaleY(abs);
                 if (floatValue >= 0.5f && !atomicBoolean.get()) {
                     atomicBoolean.set(true);
-                    gd6Var.setText(str);
+                    id6Var.setText(str);
                     return;
                 }
                 return;
             default:
                 ImageView imageView = (ImageView) view;
                 boolean[] zArr = (boolean[]) obj2;
-                ayb aybVar = (ayb) obj;
+                cyb cybVar = (cyb) obj;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 float abs2 = ((Math.abs(floatValue2 - 0.5f) / 0.5f) * 0.25f) + 0.75f;
                 imageView.setScaleX(abs2);
@@ -56,11 +56,11 @@ public final class ea1 implements ValueAnimator.AnimatorUpdateListener {
                 if (floatValue2 >= 0.5f && !atomicBoolean.get()) {
                     atomicBoolean.set(true);
                     if (zArr[0]) {
-                        i = eyb.xi;
+                        i = gyb.xi;
                     } else {
-                        i = eyb.t6;
+                        i = gyb.t6;
                     }
-                    gzb.s(imageView, i, aybVar, PorterDuff.Mode.SRC_IN);
+                    izb.s(imageView, i, cybVar, PorterDuff.Mode.SRC_IN);
                     if (zArr[0]) {
                         i2 = 2131232847;
                     } else {

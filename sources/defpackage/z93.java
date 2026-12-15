@@ -10,11 +10,11 @@ public final class z93 implements View.OnClickListener {
     public final Object d;
     public final Object e;
 
-    public z93(t06 t06Var, boolean z, iu7 iu7Var, String str) {
+    public z93(v06 v06Var, boolean z, ku7 ku7Var, String str) {
         this.a = (byte) 1;
-        this.d = t06Var;
+        this.d = v06Var;
         this.b = z;
-        this.e = iu7Var;
+        this.e = ku7Var;
         this.c = str;
     }
 
@@ -23,20 +23,20 @@ public final class z93 implements View.OnClickListener {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.z93.onClick(android.view.View):void");
     }
 
-    public z93(s98 s98Var, ArrayList arrayList, TLRPC.TL_secureRequiredType tL_secureRequiredType, boolean z) {
+    public z93(u98 u98Var, ArrayList arrayList, TLRPC.TL_secureRequiredType tL_secureRequiredType, boolean z) {
         this.a = (byte) 2;
-        this.d = s98Var;
+        this.d = u98Var;
         this.c = arrayList;
         this.e = tL_secureRequiredType;
         this.b = z;
     }
 
-    public z93(ccb ccbVar, TLRPC.User user, int i, ayb aybVar) {
+    public z93(ecb ecbVar, TLRPC.User user, int i, cyb cybVar) {
         this.a = (byte) 7;
-        this.d = ccbVar;
+        this.d = ecbVar;
         this.c = user;
         this.b = i;
-        this.e = aybVar;
+        this.e = cybVar;
     }
 
     public z93(Object obj, Object obj2, boolean z, Object obj3, byte b) {

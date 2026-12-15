@@ -1,61 +1,9 @@
 package defpackage;
+public final class i28 extends y9d {
+    public final bp5 b;
 
-import java.util.Calendar;
-import java.util.Locale;
-public final class i28 {
-    public int a;
-    public int b;
-
-    public i28(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
-
-    public static String a(int i) {
-        String str;
-        String str2;
-        int i2 = i % 60;
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(0, 0, 0, ((i - i2) / 60) % 24, i2);
-        ii6 D0 = ii6.D0();
-        if (D0.c == null) {
-            synchronized (D0) {
-                if (D0.c == null) {
-                    Locale locale = D0.y;
-                    if (locale == null) {
-                        locale = Locale.getDefault();
-                    }
-                    String language = locale.getLanguage();
-                    if (language == null) {
-                        language = "en";
-                    }
-                    String lowerCase = language.toLowerCase();
-                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
-                        locale = Locale.US;
-                    }
-                    boolean z = ii6.c0;
-                    if (z) {
-                        str = "HH:mm";
-                    } else {
-                        str = "h:mm a";
-                    }
-                    if (z) {
-                        str2 = "HH:mm";
-                    } else {
-                        str2 = "h:mm a";
-                    }
-                    D0.c = ii6.k(str, str2, locale);
-                }
-            }
-        }
-        String format = D0.c.format(calendar.getTime());
-        if (i > 1440) {
-            return ii6.a0(null, null, 2131752723, format);
-        }
-        return format;
-    }
-
-    public final String toString() {
-        return a(this.a) + " - " + a(this.b);
+    public i28(int i, String str, bp5 bp5Var) {
+        super(i, str);
+        this.b = bp5Var;
     }
 }

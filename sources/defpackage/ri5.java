@@ -1,34 +1,46 @@
 package defpackage;
 
-import org.telegram.ui.PremiumPreviewFragment;
-public final class ri5 implements Runnable {
+import android.view.View;
+public final class ri5 implements qu4, vd, yz7 {
     public final byte a;
-    public final cj5 b;
+    public final ej5 b;
 
-    public ri5(cj5 cj5Var, byte b) {
+    public ri5(ej5 ej5Var, byte b) {
         this.a = b;
-        this.b = cj5Var;
+        this.b = ej5Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(int i) {
+        ej5 ej5Var = this.b;
+        ej5Var.b.a(Math.min(i, ej5Var.d0));
+    }
+
+    @Override
+    public final void o(de deVar, int i) {
         byte b = this.a;
-        cj5 cj5Var = this.b;
+        ej5 ej5Var = this.b;
         switch (b) {
-            case 0:
-                cj5Var.finishFragment();
-                return;
             case 1:
-                cj5Var.l0();
-                cj5Var.h0();
-                return;
-            case 2:
-                cj5Var.getClass();
-                cj5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                ej5Var.t0();
                 return;
             default:
-                cj5Var.n.postOnAnimation(new ri5(cj5Var, (byte) 1));
+                ej5Var.finishFragment();
                 return;
         }
+    }
+
+    @Override
+    public final rdd r1(View view, rdd rddVar) {
+        int i = bm.I0(rddVar, false).d;
+        ej5 ej5Var = this.b;
+        ej5Var.n0 = i;
+        p91 p91Var = ej5Var.G;
+        if (p91Var != null) {
+            p91Var.setPadding(0, 0, 0, i);
+        }
+        ej5Var.m0();
+        ej5Var.k0();
+        return rdd.b;
     }
 }

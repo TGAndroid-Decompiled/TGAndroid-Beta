@@ -2,7 +2,7 @@ package org.telegram.ui.Components;
 
 import android.content.Context;
 import org.telegram.ui.Components.ThemeEditorView;
-public final class v extends eg9 {
+public final class v extends gg9 {
     public final ThemeEditorView.EditorAlert g3;
 
     public v(ThemeEditorView.EditorAlert editorAlert, Context context) {

@@ -2,36 +2,31 @@ package defpackage;
 
 import org.telegram.ui.Wallet.WalletEngine2;
 public final class x2d implements Runnable {
-    public final byte a = 0;
+    public final byte a;
     public final WalletEngine2 b;
-    public final zmc c;
-    public final String d;
+    public final vmc c;
 
-    public x2d(WalletEngine2 walletEngine2, zmc zmcVar, String str) {
+    public x2d(WalletEngine2 walletEngine2, vmc vmcVar, byte b) {
+        this.a = b;
         this.b = walletEngine2;
-        this.c = zmcVar;
-        this.d = str;
+        this.c = vmcVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        String str = this.d;
-        zmc zmcVar = this.c;
+        vmc vmcVar = this.c;
         WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                walletEngine2.lambda$getTransactionByHash$42(str, zmcVar);
+                walletEngine2.lambda$emulateRotateKey$33(vmcVar);
+                return;
+            case 1:
+                walletEngine2.lambda$prepareSendNFT$27(vmcVar);
                 return;
             default:
-                walletEngine2.lambda$previewSignMessage$10(zmcVar, str);
+                walletEngine2.lambda$balance$17(vmcVar);
                 return;
         }
-    }
-
-    public x2d(WalletEngine2 walletEngine2, String str, zmc zmcVar) {
-        this.b = walletEngine2;
-        this.d = str;
-        this.c = zmcVar;
     }
 }

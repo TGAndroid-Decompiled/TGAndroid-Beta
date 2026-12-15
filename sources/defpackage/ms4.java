@@ -13,10 +13,10 @@ import android.util.SparseArray;
 import android.view.View;
 import java.util.ArrayList;
 public final class ms4 extends Drawable {
-    public static lqb j;
+    public static nqb j;
     public static final int[] k = {7322096, 16766590, 13338331, 9367192, 16749490, 16478047};
     public static final SparseArray l;
-    public final lqb a;
+    public final nqb a;
     public LinearGradient b;
     public int e;
     public final Paint f;
@@ -38,12 +38,12 @@ public final class ms4 extends Drawable {
     }
 
     public ms4(int i) {
-        lqb lqbVar = j;
-        if (lqbVar == null) {
-            lqbVar = mqb.g(2131624292, -1);
-            j = lqbVar;
+        nqb nqbVar = j;
+        if (nqbVar == null) {
+            nqbVar = oqb.g(2131624292, -1);
+            j = nqbVar;
         }
-        lqb clone = lqbVar.clone();
+        nqb clone = nqbVar.clone();
         SparseArray sparseArray = clone.r;
         this.a = clone;
         ArrayList arrayList = clone.a;
@@ -82,7 +82,7 @@ public final class ms4 extends Drawable {
             }
         }
         int[] iArr3 = (int[]) l.get(iArr2[this.e]);
-        if (eyb.I.o()) {
+        if (gyb.I.o()) {
             iArr = new int[]{hp2.f(0.2f, iArr3[0], -1), hp2.f(0.2f, iArr3[1], -1)};
         } else {
             iArr = iArr3;
@@ -105,9 +105,9 @@ public final class ms4 extends Drawable {
         matrix.setScale(1.0f, getBounds().height() / 100.0f);
         this.b.setLocalMatrix(matrix);
         Rect bounds = getBounds();
-        lqb lqbVar = this.a;
-        lqbVar.setBounds(bounds);
-        lqbVar.draw(canvas);
+        nqb nqbVar = this.a;
+        nqbVar.setBounds(bounds);
+        nqbVar.draw(canvas);
     }
 
     @Override

@@ -1,5 +1,5 @@
 package defpackage;
-public final class p60 implements gz7 {
+public final class p60 implements iz7 {
     public static final p60 a = new Object();
     public static final se4 b = se4.c("sdkVersion");
     public static final se4 c = se4.c("model");
@@ -17,19 +17,19 @@ public final class p60 implements gz7 {
     @Override
     public final void a(Object obj, Object obj2) {
         wk wkVar = (wk) obj;
-        hz7 hz7Var = (hz7) obj2;
-        hz7Var.a(b, ((f90) wkVar).a);
+        jz7 jz7Var = (jz7) obj2;
+        jz7Var.a(b, ((f90) wkVar).a);
         f90 f90Var = (f90) wkVar;
-        hz7Var.a(c, f90Var.b);
-        hz7Var.a(d, f90Var.c);
-        hz7Var.a(e, f90Var.d);
-        hz7Var.a(f, f90Var.e);
-        hz7Var.a(g, f90Var.f);
-        hz7Var.a(h, f90Var.g);
-        hz7Var.a(i, f90Var.h);
-        hz7Var.a(j, f90Var.i);
-        hz7Var.a(k, f90Var.j);
-        hz7Var.a(l, f90Var.k);
-        hz7Var.a(m, f90Var.l);
+        jz7Var.a(c, f90Var.b);
+        jz7Var.a(d, f90Var.c);
+        jz7Var.a(e, f90Var.d);
+        jz7Var.a(f, f90Var.e);
+        jz7Var.a(g, f90Var.f);
+        jz7Var.a(h, f90Var.g);
+        jz7Var.a(i, f90Var.h);
+        jz7Var.a(j, f90Var.i);
+        jz7Var.a(k, f90Var.j);
+        jz7Var.a(l, f90Var.k);
+        jz7Var.a(m, f90Var.l);
     }
 }

@@ -31,65 +31,65 @@ public final class bz3 extends FrameLayout {
     public Object s;
     public final Object w;
 
-    public bz3(coa coaVar, Activity activity, ayb aybVar) {
+    public bz3(eoa eoaVar, Activity activity, cyb cybVar) {
         super(activity);
-        this.w = coaVar;
+        this.w = eoaVar;
         LinearLayout linearLayout = new LinearLayout(activity);
         this.b = linearLayout;
         linearLayout.setOrientation(0);
-        linearLayout.setBackground(eyb.X(eyb.u0(eyb.c6, aybVar), 20, 20, 6, 6));
-        t9f.b(linearLayout, 0.02f, 1.2f);
-        addView(linearLayout, j3f.d(-1, -1.0f, 119, 4.0f, 4.0f, 4.0f, 4.0f));
+        linearLayout.setBackground(gyb.X(gyb.u0(gyb.c6, cybVar), 20, 20, 6, 6));
+        v9f.b(linearLayout, 0.02f, 1.2f);
+        addView(linearLayout, l3f.d(-1, -1.0f, 119, 4.0f, 4.0f, 4.0f, 4.0f));
         ImageView imageView = new ImageView(activity);
         this.c = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        gzb.s(imageView, eyb.ef, aybVar, PorterDuff.Mode.MULTIPLY);
-        linearLayout.addView(imageView, j3f.r(40, 38, 51));
+        izb.s(imageView, gyb.ef, cybVar, PorterDuff.Mode.MULTIPLY);
+        linearLayout.addView(imageView, l3f.r(40, 38, 51));
         FrameLayout frameLayout = new FrameLayout(activity);
         this.h = frameLayout;
-        linearLayout.addView(frameLayout, j3f.t(-2, -1, 115, 6, 0, 0, 0));
+        linearLayout.addView(frameLayout, l3f.t(-2, -1, 115, 6, 0, 0, 0));
         this.n = new mf0[3];
         for (int i = 2; i >= 0; i--) {
             ((mf0[]) this.n)[i] = new mf0(activity);
             ((mf0[]) this.n)[i].setRoundRadius(bm.M(6.0f));
             ((mf0[]) this.n)[i].setVisibility(8);
             int i2 = 32 - (i << 2);
-            ((FrameLayout) this.h).addView(((mf0[]) this.n)[i], j3f.d(i2, i2, 19, i * 12, 0.0f, 0.0f, 0.0f));
+            ((FrameLayout) this.h).addView(((mf0[]) this.n)[i], l3f.d(i2, i2, 19, i * 12, 0.0f, 0.0f, 0.0f));
         }
         mf0 mf0Var = new mf0(activity);
         this.r = mf0Var;
         mf0Var.setRoundRadius(bm.M(4.0f));
         mf0Var.setVisibility(8);
-        ((LinearLayout) this.b).addView(mf0Var, j3f.t(34, 34, 19, 6, 0, 0, 0));
+        ((LinearLayout) this.b).addView(mf0Var, l3f.t(34, 34, 19, 6, 0, 0, 0));
         FrameLayout frameLayout2 = new FrameLayout(activity);
-        ((LinearLayout) this.b).addView(frameLayout2, j3f.p(0, -1, 1.0f, 119));
-        wva wvaVar = new wva(activity);
-        this.d = wvaVar;
-        wvaVar.setTextSize(14);
-        wvaVar.setTypeface(bm.o());
-        gzb.W(wvaVar, eyb.gf, aybVar);
-        frameLayout2.addView(wvaVar, j3f.d(-1, 18.0f, 51, 8.0f, 2.0f, 8.0f, 0.0f));
-        wva wvaVar2 = new wva(activity);
-        this.e = wvaVar2;
-        wvaVar2.setTextSize(14);
-        int i3 = eyb.Gl;
-        gzb.W(wvaVar2, i3, aybVar);
-        frameLayout2.addView(wvaVar2, j3f.d(-1, 18.0f, 51, 8.0f, 20.0f, 8.0f, 0.0f));
-        wva wvaVar3 = new wva(activity);
-        this.f = wvaVar3;
-        wvaVar3.setTextSize(14);
-        gzb.W(wvaVar3, i3, aybVar);
-        wvaVar3.setAlpha(0.0f);
-        frameLayout2.addView(wvaVar3, j3f.d(-1, 18.0f, 51, 8.0f, 20.0f, 8.0f, 0.0f));
+        ((LinearLayout) this.b).addView(frameLayout2, l3f.p(0, -1, 1.0f, 119));
+        yva yvaVar = new yva(activity);
+        this.d = yvaVar;
+        yvaVar.setTextSize(14);
+        yvaVar.setTypeface(bm.o());
+        izb.W(yvaVar, gyb.gf, cybVar);
+        frameLayout2.addView(yvaVar, l3f.d(-1, 18.0f, 51, 8.0f, 2.0f, 8.0f, 0.0f));
+        yva yvaVar2 = new yva(activity);
+        this.e = yvaVar2;
+        yvaVar2.setTextSize(14);
+        int i3 = gyb.Gl;
+        izb.W(yvaVar2, i3, cybVar);
+        frameLayout2.addView(yvaVar2, l3f.d(-1, 18.0f, 51, 8.0f, 20.0f, 8.0f, 0.0f));
+        yva yvaVar3 = new yva(activity);
+        this.f = yvaVar3;
+        yvaVar3.setTextSize(14);
+        izb.W(yvaVar3, i3, cybVar);
+        yvaVar3.setAlpha(0.0f);
+        frameLayout2.addView(yvaVar3, l3f.d(-1, 18.0f, 51, 8.0f, 20.0f, 8.0f, 0.0f));
         ImageView imageView2 = new ImageView(activity);
         this.s = imageView2;
         imageView2.setScaleType(ImageView.ScaleType.CENTER);
         imageView2.setImageResource(2131231506);
-        gzb.s(imageView2, eyb.Fl, aybVar, PorterDuff.Mode.MULTIPLY);
-        imageView2.setBackground(eyb.c0(eyb.u0(eyb.c6, aybVar), 1, bm.M(18.0f)));
+        izb.s(imageView2, gyb.Fl, cybVar, PorterDuff.Mode.MULTIPLY);
+        imageView2.setBackground(gyb.c0(gyb.u0(gyb.c6, cybVar), 1, bm.M(18.0f)));
         imageView2.setVisibility(8);
-        imageView2.setOnClickListener(new qu8(this, (byte) 28));
-        ((LinearLayout) this.b).addView(imageView2, j3f.t(36, 36, 21, 0, 0, 4, 0));
+        imageView2.setOnClickListener(new su8(this, (byte) 28));
+        ((LinearLayout) this.b).addView(imageView2, l3f.t(36, 36, 21, 0, 0, 4, 0));
     }
 
     @Override
@@ -102,10 +102,10 @@ public final class bz3 extends FrameLayout {
                 RectF rectF = (RectF) this.r;
                 Paint paint = (Paint) this.d;
                 Paint paint2 = (Paint) this.b;
-                int i = eyb.b5;
+                int i = gyb.b5;
                 b04 b04Var = (b04) this.w;
                 rs1 rs1Var = b04Var.l1;
-                paint2.setColor(eyb.u0(i, b04Var.H0));
+                paint2.setColor(gyb.u0(i, b04Var.H0));
                 if (((Bitmap) this.e) == null) {
                     f = 1.0f;
                 } else {
@@ -214,18 +214,18 @@ public final class bz3 extends FrameLayout {
                 super.onLayout(z, i, i2, i3, i4);
                 b04 b04Var = (b04) this.w;
                 if (((Bitmap) this.e) == null) {
-                    ayb aybVar = b04Var.H0;
-                    if (aybVar == null) {
-                        if (!eyb.I.o()) {
+                    cyb cybVar = b04Var.H0;
+                    if (cybVar == null) {
+                        if (!gyb.I.o()) {
                             return;
                         }
-                    } else if (!aybVar.a()) {
+                    } else if (!cybVar.a()) {
                         return;
                     }
-                    if (b04Var.s1 != null && hoa.o() > 0 && !ze6.f()) {
+                    if (b04Var.s1 != null && joa.o() > 0 && !bf6.f()) {
                         Point point = bm.q;
                         Bitmap createBitmap = Bitmap.createBitmap(point.x / 16, point.y / 16, Bitmap.Config.ARGB_8888);
-                        ((wlb) b04Var.s1.b).R(16.0f, createBitmap);
+                        ((ylb) b04Var.s1.b).R(16.0f, createBitmap);
                         Utilities.stackBlurBitmap(createBitmap, 8);
                         this.e = createBitmap;
                         Shader.TileMode tileMode = Shader.TileMode.CLAMP;

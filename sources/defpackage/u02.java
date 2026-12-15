@@ -6,12 +6,12 @@ import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class u02 extends gmc {
+public final class u02 extends jmc {
     public final int J1;
-    public final z67 K1;
+    public final b77 K1;
     public final ro4 L1;
-    public final xcb M1;
-    public final xcb N1;
+    public final zcb M1;
+    public final zcb N1;
     public float O1;
     public boolean P1;
     public int Q1;
@@ -21,44 +21,44 @@ public final class u02 extends gmc {
         super(eVar.getCurrentAccount(), eVar.getResourceProvider(), eVar.getParentActivity());
         this.R1 = w02Var;
         this.J1 = ViewConfiguration.get(getContext()).getScaledTouchSlop();
-        int i = eyb.U6;
-        o0(eyb.u0(i, this.H0));
+        int i = gyb.U6;
+        o0(gyb.u0(i, this.H0));
         this.B1 = i;
         this.A1 = i;
         C0(0.0f);
         I(i);
         this.w1 = false;
         this.x1 = false;
-        z67 z67Var = new z67(this, eVar, this.c, j);
-        this.K1 = z67Var;
-        z67Var.B = false;
+        b77 b77Var = new b77(this, eVar, this.c, j);
+        this.K1 = b77Var;
+        b77Var.B = false;
         this.o0 = (byte) 75;
-        this.r1.L.setHint(ii6.M0(2131745398, null));
-        d77 d77Var = z67Var.f;
-        this.l1 = d77Var;
-        this.k1 = d77Var;
-        this.j1.setAdapter(d77Var);
+        this.r1.L.setHint(ki6.M0(2131745398, null));
+        f77 f77Var = b77Var.f;
+        this.l1 = f77Var;
+        this.k1 = f77Var;
+        this.j1.setAdapter(f77Var);
         this.j1.y1();
-        xc9 xc9Var = this.j1;
-        z67Var.p = xc9Var;
-        xc9Var.setOnItemClickListener(new al4(z67Var, (byte) 11));
-        vg9 onScrollListener = xc9Var.getOnScrollListener();
+        zc9 zc9Var = this.j1;
+        b77Var.p = zc9Var;
+        zc9Var.setOnItemClickListener(new al4(b77Var, (byte) 11));
+        xg9 onScrollListener = zc9Var.getOnScrollListener();
         if (onScrollListener == null) {
-            xc9Var.setOnScrollListener(z67Var.D);
+            zc9Var.setOnScrollListener(b77Var.D);
         } else {
-            xc9Var.setOnScrollListener(new ok1(z67Var, onScrollListener, (byte) 5));
+            zc9Var.setOnScrollListener(new ok1(b77Var, onScrollListener, (byte) 5));
         }
         int indexOfChild = ((ViewGroup) this.j1.getParent()).indexOfChild(this.j1);
-        ro4 b = z67Var.b();
+        ro4 b = b77Var.b();
         this.L1 = b;
-        this.b.addView(b, indexOfChild, j3f.c(-1.0f, -1));
-        xcb a = z67Var.a();
+        this.b.addView(b, indexOfChild, l3f.c(-1.0f, -1));
+        zcb a = b77Var.a();
         this.M1 = a;
-        this.b.addView(a, indexOfChild, j3f.c(-1.0f, -1));
-        xcb c = z67Var.c();
+        this.b.addView(a, indexOfChild, l3f.c(-1.0f, -1));
+        zcb c = b77Var.c();
         this.N1 = c;
-        this.b.addView(c, indexOfChild, j3f.c(-1.0f, -1));
-        z67Var.e();
+        this.b.addView(c, indexOfChild, l3f.c(-1.0f, -1));
+        b77Var.e();
     }
 
     @Override
@@ -78,10 +78,10 @@ public final class u02 extends gmc {
     @Override
     public final void G0() {
         int i;
-        xc9 xc9Var = this.j1;
-        if (xc9Var.getChildCount() <= 0) {
-            if (xc9Var.getVisibility() == 0) {
-                i = xc9Var.getPaddingTop() - bm.M(8.0f);
+        zc9 zc9Var = this.j1;
+        if (zc9Var.getChildCount() <= 0) {
+            if (zc9Var.getVisibility() == 0) {
+                i = zc9Var.getPaddingTop() - bm.M(8.0f);
             } else {
                 i = 0;
             }
@@ -108,7 +108,7 @@ public final class u02 extends gmc {
     @Override
     public final void l0() {
         super.l0();
-        int u0 = eyb.u0(eyb.U6, this.H0);
+        int u0 = gyb.u0(gyb.U6, this.H0);
         if (u0 != this.Q1) {
             this.Q1 = u0;
             o0(u0);
@@ -117,9 +117,9 @@ public final class u02 extends gmc {
 
     @Override
     public final void onBackPressed() {
-        j77 j77Var = this.K1.s;
-        if (j77Var != null) {
-            j77Var.e(false);
+        l77 l77Var = this.K1.s;
+        if (l77Var != null) {
+            l77Var.e(false);
         } else {
             super.onBackPressed();
         }
@@ -127,12 +127,12 @@ public final class u02 extends gmc {
 
     @Override
     public final void show() {
-        z67 z67Var = this.K1;
-        if (z67Var.b && this.t1 == 0) {
+        b77 b77Var = this.K1;
+        if (b77Var.b && this.t1 == 0) {
             this.t1 = bm.M(8.0f);
         }
         super.show();
-        z67Var.b = false;
+        b77Var.b = false;
     }
 
     @Override
@@ -140,10 +140,10 @@ public final class u02 extends gmc {
         e eVar;
         long j;
         int action = motionEvent.getAction();
-        z67 z67Var = this.K1;
+        b77 b77Var = this.K1;
         if (action == 0) {
             this.O1 = this.t1;
-            z67Var.i(false);
+            b77Var.i(false);
         } else if (motionEvent.getAction() == 1 && Math.abs(this.t1 - this.O1) < this.J1 && !this.P1) {
             Activity X = bm.X(getContext());
             if (X instanceof LaunchActivity) {
@@ -155,23 +155,23 @@ public final class u02 extends gmc {
             if (eVar instanceof gw1) {
                 boolean ba = ((gw1) eVar).ba();
                 this.P1 = true;
-                oo6 oo6Var = new oo6(this, n7Var, (byte) 19);
+                qo6 qo6Var = new qo6(this, n7Var, (byte) 19);
                 if (ba) {
                     j = 200;
                 } else {
                     j = 0;
                 }
-                bm.g3(oo6Var, j);
+                bm.g3(qo6Var, j);
             } else {
                 this.P1 = true;
                 r0(true);
                 n7Var.requestFocus();
-                bm.f3(new nz5(n7Var, (byte) 2));
+                bm.f3(new pz5(n7Var, (byte) 2));
             }
         }
         if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
             return;
         }
-        z67Var.i(true);
+        b77Var.i(true);
     }
 }

@@ -1,10 +1,6 @@
 package defpackage;
+
+import org.json.JSONObject;
 public interface hla {
-    Object a(qz2 qz2Var);
-
-    Boolean b();
-
-    cv3 c();
-
-    Double d();
+    qka h0(cff cffVar, JSONObject jSONObject);
 }

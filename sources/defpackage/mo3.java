@@ -54,7 +54,7 @@ public final class mo3 {
                 } else {
                     str = strArr[i3] + "Vertex";
                 }
-                this.a[i3] = xte.a(context, j(context, str), j(context, strArr[i3] + "Fragment"));
+                this.a[i3] = zte.a(context, j(context, str), j(context, strArr[i3] + "Fragment"));
             }
             float[] a = a(context, "frames");
             this.m = a;
@@ -153,7 +153,7 @@ public final class mo3 {
 
     public static float i(float f) {
         float max = Math.max(0.0f, Math.min(1.0f, f));
-        return l4c.z(max, 2.0f, 3.0f, max * max);
+        return n4c.z(max, 2.0f, 3.0f, max * max);
     }
 
     public static String j(Context context, String str) {
@@ -258,11 +258,11 @@ public final class mo3 {
                     i4 = i16;
                     GLES20.glFramebufferTexture2D(i17, 36064, 3553, iArr3[i16], i4);
                     if (GLES20.glCheckFramebufferStatus(i17) != 36053) {
-                        trb.b("Incomplete diamond framebuffer");
+                        vrb.b("Incomplete diamond framebuffer");
                         return;
                     }
                 } else {
-                    trb.b("Incomplete diamond framebuffer");
+                    vrb.b("Incomplete diamond framebuffer");
                     return;
                 }
             }

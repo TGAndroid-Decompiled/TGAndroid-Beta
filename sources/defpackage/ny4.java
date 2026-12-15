@@ -1,22 +1,31 @@
 package defpackage;
+public final class ny4 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final jj2 e;
 
-import java.lang.ref.WeakReference;
-public final class ny4 implements py4 {
-    public final WeakReference a;
-    public final oy4 b;
-
-    public ny4(WeakReference weakReference, oy4 oy4Var) {
-        this.a = weakReference;
-        this.b = oy4Var;
+    public ny4(String str, String str2, String str3, String str4, jj2 jj2Var) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = jj2Var;
     }
 
-    @Override
-    public final void a(my4 my4Var, int[] iArr) {
-        Object obj = this.a.get();
-        if (obj == null) {
-            qy4.a().c(this);
-        } else {
-            this.b.c(obj, my4Var, iArr);
+    public final boolean equals(Object obj) {
+        if (obj instanceof ny4) {
+            ny4 ny4Var = (ny4) obj;
+            if (this.a.equals(ny4Var.a) && this.b.equals(ny4Var.b) && this.c.equals(ny4Var.c) && this.d.equals(ny4Var.d) && this.e == ny4Var.e) {
+                return true;
+            }
+            return false;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

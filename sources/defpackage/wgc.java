@@ -1,8 +1,10 @@
 package defpackage;
-public interface wgc {
-    void a(int i, t68 t68Var);
+public final class wgc {
+    public final String a;
+    public final byte[] b;
 
-    void c(e3c e3cVar, eb4 eb4Var, vgc vgcVar);
-
-    void d();
+    public wgc(String str, byte[] bArr) {
+        this.a = str;
+        this.b = bArr;
+    }
 }

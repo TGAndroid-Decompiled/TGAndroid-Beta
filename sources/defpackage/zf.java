@@ -10,11 +10,11 @@ public final class zf implements DialogInterface.OnCancelListener {
     public final Object c;
     public final Object d;
 
-    public zf(int i, int[] iArr, sj5 sj5Var) {
+    public zf(int i, int[] iArr, uj5 uj5Var) {
         this.a = (byte) 1;
         this.b = i;
         this.c = iArr;
-        this.d = sj5Var;
+        this.d = uj5Var;
     }
 
     @Override
@@ -38,16 +38,16 @@ public final class zf implements DialogInterface.OnCancelListener {
                 }
                 return;
             case 1:
-                sj5 sj5Var = (sj5) obj;
+                uj5 uj5Var = (uj5) obj;
                 String str = LaunchActivity.D1;
                 ConnectionsManager.getInstance(i).cancelRequest(((int[]) obj2)[0], true);
-                if (sj5Var != null) {
-                    sj5Var.run();
+                if (uj5Var != null) {
+                    uj5Var.run();
                     return;
                 }
                 return;
             default:
-                ((mj7) obj2).getConnectionsManager().cancelRequest(i, true);
+                ((oj7) obj2).getConnectionsManager().cancelRequest(i, true);
                 ((e) obj).setVisibleDialog(null);
                 return;
         }

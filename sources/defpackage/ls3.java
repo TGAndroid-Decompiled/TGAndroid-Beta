@@ -5,44 +5,44 @@ import android.graphics.Path;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 public abstract class ls3 {
-    public static lqb a(int i) {
+    public static nqb a(int i) {
         try {
-            lqb lqbVar = new lqb();
-            eqb eqbVar = new eqb(256.0f, 256.0f, 204.8f);
-            lqbVar.a.add(eqbVar);
-            lqbVar.b.put(eqbVar, new Paint(1));
-            lqbVar.e = 512;
-            lqbVar.f = 512;
-            lqbVar.e(i, null, 0.65f, false);
-            return lqbVar;
+            nqb nqbVar = new nqb();
+            gqb gqbVar = new gqb(256.0f, 256.0f, 204.8f);
+            nqbVar.a.add(gqbVar);
+            nqbVar.b.put(gqbVar, new Paint(1));
+            nqbVar.e = 512;
+            nqbVar.f = 512;
+            nqbVar.e(i, null, 0.65f, false);
+            return nqbVar;
         } catch (Exception e) {
             cg4.g(e, true);
             return null;
         }
     }
 
-    public static lqb b(int i) {
+    public static nqb b(int i) {
         Path path = new Path();
         path.addRect(0.0f, 0.0f, 512.0f, 512.0f, Path.Direction.CW);
         path.close();
-        lqb lqbVar = new lqb();
-        lqbVar.a.add(path);
-        lqbVar.b.put(path, new Paint(1));
-        lqbVar.e = 512;
-        lqbVar.f = 512;
-        lqbVar.e(i, null, 1.0f, false);
-        return lqbVar;
+        nqb nqbVar = new nqb();
+        nqbVar.a.add(path);
+        nqbVar.b.put(path, new Paint(1));
+        nqbVar.e = 512;
+        nqbVar.f = 512;
+        nqbVar.e(i, null, 1.0f, false);
+        return nqbVar;
     }
 
-    public static lqb c(float f, int i) {
-        lqb g = mqb.g(2131624086, -65536);
+    public static nqb c(float f, int i) {
+        nqb g = oqb.g(2131624086, -65536);
         if (g != null) {
             g.e(i, null, f, false);
         }
         return g;
     }
 
-    public static lqb d(ArrayList arrayList, int i, float f, boolean z) {
+    public static nqb d(ArrayList arrayList, int i, float f, boolean z) {
         int size = arrayList.size();
         int i2 = 512;
         int i3 = 512;
@@ -59,18 +59,18 @@ public abstract class ls3 {
         if (tL_photoPathSize == null || i2 == 0 || i3 == 0) {
             return null;
         }
-        lqb i5 = mqb.i(i2, i3, tL_photoPathSize.svgPath);
+        nqb i5 = oqb.i(i2, i3, tL_photoPathSize.svgPath);
         if (i5 != null) {
             i5.e(i, null, f, false);
         }
         return i5;
     }
 
-    public static lqb e(TLRPC.Document document, int i, float f) {
+    public static nqb e(TLRPC.Document document, int i, float f) {
         return f(document, i, f, null);
     }
 
-    public static lqb f(TLRPC.Document document, int i, float f, ayb aybVar) {
+    public static nqb f(TLRPC.Document document, int i, float f, cyb cybVar) {
         int i2;
         int i3;
         if (document != null) {
@@ -90,9 +90,9 @@ public abstract class ls3 {
                     i2 = 512;
                     i3 = 512;
                     if (i2 != 0 && i3 != 0) {
-                        lqb i6 = mqb.i((int) (i2 * 1.0f), (int) (i3 * 1.0f), ((TLRPC.TL_photoPathSize) photoSize).svgPath);
+                        nqb i6 = oqb.i((int) (i2 * 1.0f), (int) (i3 * 1.0f), ((TLRPC.TL_photoPathSize) photoSize).svgPath);
                         if (i6 != null) {
-                            i6.e(i, aybVar, f, false);
+                            i6.e(i, cybVar, f, false);
                         }
                         return i6;
                     }

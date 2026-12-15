@@ -1,17 +1,9 @@
 package defpackage;
-public final class b8f implements gz7 {
-    public static final b8f a = new Object();
-
-    static {
-        l4c.y(l4c.p(zxd.class, new uvd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+public abstract class b8f {
+    public static void a(Object obj, String str) {
+        if (obj != null) {
+            return;
         }
-        throw new ClassCastException();
+        bbd.f(str);
     }
 }

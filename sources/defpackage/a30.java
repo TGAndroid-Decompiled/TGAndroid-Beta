@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.ViewGroup;
-public final class a30 extends wm5 {
+public final class a30 extends ym5 {
     @Override
     public final void setVisibility(int i) {
         super.setVisibility(i);

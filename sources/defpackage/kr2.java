@@ -17,19 +17,19 @@ import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
-public final class kr2 implements zmc {
+public final class kr2 implements cnc {
     public final byte a;
     public final int b;
     public final Object c;
     public final Object d;
     public final Object e;
 
-    public kr2(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, String str, q1b q1bVar) {
+    public kr2(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, String str, s1b s1bVar) {
         this.a = (byte) 4;
         this.b = i;
         this.c = tL_starGiftUnique;
         this.d = str;
-        this.e = q1bVar;
+        this.e = s1bVar;
     }
 
     @Override
@@ -51,11 +51,11 @@ public final class kr2 implements zmc {
                 if (!T) {
                     de deVar = new de(3, null, eVar.getContext());
                     deVar.r(250L);
-                    mj7.s1(i2).R(eVar.getParentActivity(), chat.id, eVar, new lr2(deVar, eVar, i2, j, booleanValue), null);
+                    oj7.s1(i2).R(eVar.getParentActivity(), chat.id, eVar, new lr2(deVar, eVar, i2, j, booleanValue), null);
                     return;
                 }
                 long j2 = chat.id;
-                mj7.s1(i2).Z2(-j2, j, false, booleanValue, new tz(eVar, j2, (byte) 1));
+                oj7.s1(i2).Z2(-j2, j, false, booleanValue, new tz(eVar, j2, (byte) 1));
                 return;
             case 1:
                 m14 m14Var = (m14) obj4;
@@ -68,36 +68,36 @@ public final class kr2 implements zmc {
                 }
                 if (iArr[0] == i && iArr[1] > 0) {
                     m14Var.dismiss();
-                    e41.g(eVar2, new kdb(eVar2.getFragmentView().getContext(), (TLObject) arrayList.get(0), iArr[1], 2, null, eVar2.getResourceProvider()), 1500).j();
+                    e41.g(eVar2, new mdb(eVar2.getFragmentView().getContext(), (TLObject) arrayList.get(0), iArr[1], 2, null, eVar2.getResourceProvider()), 1500).j();
                     return;
                 }
                 return;
             case 2:
                 e eVar3 = (e) obj4;
-                k18 k18Var = (k18) obj2;
-                ((zmc) obj3).a(Boolean.FALSE);
+                m18 m18Var = (m18) obj2;
+                ((cnc) obj3).a(Boolean.FALSE);
                 if (!((Boolean) obj).booleanValue()) {
-                    e41 Q = m41.Y().Q(2131624012, 36, ii6.M0(2131749247, null));
+                    e41 Q = m41.Y().Q(2131624012, 36, ki6.M0(2131749247, null));
                     Q.j = 5000;
                     Q.j();
                     return;
-                } else if (LaunchActivity.S() == eVar3 && glc.t0 == i) {
-                    k18Var.run();
+                } else if (LaunchActivity.S() == eVar3 && ilc.t0 == i) {
+                    m18Var.run();
                     return;
                 } else {
-                    e41 Q2 = m41.Y().Q(2131623990, 36, ii6.M0(2131749248, null));
+                    e41 Q2 = m41.Y().Q(2131623990, 36, ki6.M0(2131749248, null));
                     Q2.j = 5000;
                     Q2.j();
                     return;
                 }
             case 3:
                 LaunchActivity launchActivity = (LaunchActivity) obj4;
-                a86 a86Var = (a86) obj3;
+                d86 d86Var = (d86) obj3;
                 Long l = (Long) obj2;
                 TL_stories.TL_storyAlbum tL_storyAlbum = (TL_stories.TL_storyAlbum) obj;
                 String str = LaunchActivity.D1;
                 try {
-                    a86Var.run();
+                    d86Var.run();
                 } catch (Exception e) {
                     cg4.g(e, true);
                 }
@@ -113,7 +113,7 @@ public final class kr2 implements zmc {
                 Bundle bundle = new Bundle();
                 if (l.longValue() > 0) {
                     bundle.putLong("user_id", l.longValue());
-                    if (l.longValue() == glc.h(launchActivity.P).e()) {
+                    if (l.longValue() == ilc.h(launchActivity.P).e()) {
                         z = true;
                     }
                     bundle.putBoolean("my_profile", z);
@@ -126,25 +126,25 @@ public final class kr2 implements zmc {
             case 4:
                 TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj4;
                 String str2 = (String) obj3;
-                q1b q1bVar = (q1b) obj2;
+                s1b s1bVar = (s1b) obj2;
                 if (!((Boolean) obj).booleanValue()) {
-                    w18.q(i, tL_starGiftUnique.slug, false);
-                    w18.x(tL_starGiftUnique, ii6.a0(null, null, 2131749551, str2), null);
+                    y18.q(i, tL_starGiftUnique.slug, false);
+                    y18.x(tL_starGiftUnique, ki6.a0(null, null, 2131749551, str2), null);
                     return;
                 }
-                e7b.v(i, false).O(tL_starGiftUnique.slug);
-                q1bVar.run();
-                w18.x(tL_starGiftUnique, ii6.a0(null, null, 2131749351, str2), null);
+                g7b.v(i, false).O(tL_starGiftUnique.slug);
+                s1bVar.run();
+                y18.x(tL_starGiftUnique, ki6.a0(null, null, 2131749351, str2), null);
                 return;
             case 5:
                 PhotoViewer photoViewer = (PhotoViewer) obj4;
-                jfc jfcVar = (jfc) obj3;
-                bb7 bb7Var = (bb7) obj2;
+                lfc lfcVar = (lfc) obj3;
+                db7 db7Var = (db7) obj2;
                 String str3 = (String) obj;
                 Drawable[] drawableArr = PhotoViewer.f9;
                 if (i == photoViewer.P4) {
                     photoViewer.n5 = str3;
-                    if (jfcVar.s() && jfcVar.b(bb7Var, photoViewer.n5)) {
+                    if (lfcVar.s() && lfcVar.b(db7Var, photoViewer.n5)) {
                         boolean z2 = photoViewer.m5;
                         t7 t7Var = photoViewer.p0;
                         if (z2) {
@@ -162,12 +162,12 @@ public final class kr2 implements zmc {
                 }
                 return;
             case 6:
-                gv9 gv9Var = (gv9) obj4;
+                jv9 jv9Var = (jv9) obj4;
                 wl0 wl0Var = (wl0) obj3;
                 String str4 = (String) obj2;
                 SpannableString spannableString = (SpannableString) obj;
-                if (i == gv9Var.J && gv9Var.y == wl0Var) {
-                    Editable text = gv9Var.f.getText();
+                if (i == jv9Var.J && jv9Var.y == wl0Var) {
+                    Editable text = jv9Var.f.getText();
                     if (TextUtils.equals(str4, text)) {
                         for (qm2 qm2Var : (qm2[]) text.getSpans(0, text.length(), qm2.class)) {
                             text.removeSpan(qm2Var);
@@ -181,7 +181,7 @@ public final class kr2 implements zmc {
                                 text.setSpan(qm2VarArr[i3], spanStart, spanEnd, 33);
                             }
                         }
-                        gv9Var.I = str4;
+                        jv9Var.I = str4;
                         return;
                     }
                     return;
@@ -190,18 +190,18 @@ public final class kr2 implements zmc {
             case 7:
                 k61 k61Var = (k61) obj4;
                 Context context = (Context) obj3;
-                ayb aybVar = (ayb) obj2;
+                cyb cybVar = (cyb) obj2;
                 TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
                 if (savedStarGift != null) {
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(k61Var.getText());
-                    spannableStringBuilder.append((CharSequence) " ").append((CharSequence) l61.b(ii6.M0(2131744779, null), new qla(this.b, context, aybVar, savedStarGift, (byte) 7), aybVar, null));
+                    spannableStringBuilder.append((CharSequence) " ").append((CharSequence) l61.b(ki6.M0(2131744779, null), new sla(this.b, context, cybVar, savedStarGift, (byte) 7), cybVar, null));
                     k61Var.setText(spannableStringBuilder);
                     return;
                 }
                 return;
             default:
                 DictationAsr.u0((String) obj4, ((String[]) obj3)[((Integer) obj).intValue()]);
-                ((zmc) obj2).a(Integer.valueOf(i));
+                ((cnc) obj2).a(Integer.valueOf(i));
                 return;
         }
     }
@@ -214,12 +214,12 @@ public final class kr2 implements zmc {
         this.e = arrayList;
     }
 
-    public kr2(zmc zmcVar, e eVar, int i, k18 k18Var) {
+    public kr2(cnc cncVar, e eVar, int i, m18 m18Var) {
         this.a = (byte) 2;
-        this.d = zmcVar;
+        this.d = cncVar;
         this.c = eVar;
         this.b = i;
-        this.e = k18Var;
+        this.e = m18Var;
     }
 
     public kr2(Object obj, int i, Object obj2, Object obj3, byte b) {

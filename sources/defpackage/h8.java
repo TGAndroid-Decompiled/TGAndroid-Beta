@@ -31,7 +31,7 @@ public final class h8 implements View.OnTouchListener {
         int i4;
         int i5;
         int i6;
-        z06 z06Var;
+        b16 b16Var;
         byte b = this.a;
         boolean z = false;
         Object obj = this.c;
@@ -61,10 +61,10 @@ public final class h8 implements View.OnTouchListener {
                 return false;
             case 2:
                 rx3 rx3Var = (rx3) obj2;
-                kj5 kj5Var = (kj5) obj;
+                mj5 mj5Var = (mj5) obj;
                 if (motionEvent.getAction() == 0) {
                     ux3 ux3Var = rx3Var.f;
-                    ux3Var.c.s(ux3Var.b.V(kj5Var));
+                    ux3Var.c.s(ux3Var.b.V(mj5Var));
                 }
                 return false;
             case 3:
@@ -87,9 +87,9 @@ public final class h8 implements View.OnTouchListener {
                 }
                 return false;
             case 6:
-                s98 s98Var = (s98) obj2;
+                u98 u98Var = (u98) obj2;
                 Context context = (Context) obj;
-                if (s98Var.getParentActivity() == null) {
+                if (u98Var.getParentActivity() == null) {
                     return false;
                 }
                 if (motionEvent.getAction() != 1) {
@@ -104,13 +104,13 @@ public final class h8 implements View.OnTouchListener {
                     int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
                     if (intValue == 8) {
                         i2 = 0;
-                        M0 = ii6.M0(2131747109, null);
+                        M0 = ki6.M0(2131747109, null);
                         i3 = 20;
                         i = 0;
                     } else {
                         i = -120;
                         i2 = -18;
-                        M0 = ii6.M0(2131747110, null);
+                        M0 = ki6.M0(2131747110, null);
                         i3 = 0;
                     }
                     String[] split = editTextBoldCursor.getText().toString().split("\\.");
@@ -126,25 +126,25 @@ public final class h8 implements View.OnTouchListener {
                     if (intValue == 8) {
                         z = true;
                     }
-                    AlertDialog$Builder w = dk.w(context, i, i3, i2, i4, i6, i5, M0, z, new wf(s98Var, intValue, editTextBoldCursor, (byte) 13));
+                    AlertDialog$Builder w = dk.w(context, i, i3, i2, i4, i6, i5, M0, z, new wf(u98Var, intValue, editTextBoldCursor, (byte) 13));
                     if (intValue == 8) {
-                        w.g(ii6.M0(2131747107, null), new ht6(s98Var, editTextBoldCursor, (byte) 15));
+                        w.g(ki6.M0(2131747107, null), new jt6(u98Var, editTextBoldCursor, (byte) 15));
                     }
-                    s98Var.showDialog(w.a);
+                    u98Var.showDialog(w.a);
                     return true;
                 } catch (Exception e2) {
                     cg4.g(e2, true);
                     return true;
                 }
             case 7:
-                yjc yjcVar = (yjc) obj2;
-                odb odbVar = (odb) obj;
-                if (motionEvent.getAction() == 0 && (z06Var = yjcVar.i3) != null) {
-                    z06Var.s(yjcVar.V(odbVar));
+                akc akcVar = (akc) obj2;
+                qdb qdbVar = (qdb) obj;
+                if (motionEvent.getAction() == 0 && (b16Var = akcVar.i3) != null) {
+                    b16Var.s(akcVar.V(qdbVar));
                 }
                 return false;
             default:
-                return ((fpb) obj2).g((hc9) obj, motionEvent);
+                return ((hpb) obj2).g((jc9) obj, motionEvent);
         }
     }
 }

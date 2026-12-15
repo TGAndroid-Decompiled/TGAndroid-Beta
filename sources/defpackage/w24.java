@@ -39,7 +39,7 @@ public final class w24 implements Runnable {
                     k54Var.K = j54Var.n;
                     k54Var.L = new ArrayList(arrayList);
                     p54Var.H0.d(false);
-                    jg9 adapter = p54Var.E0.getAdapter();
+                    lg9 adapter = p54Var.E0.getAdapter();
                     k54 k54Var2 = p54Var.A0;
                     if (adapter != k54Var2) {
                         p54Var.E0.setAdapter(k54Var2);

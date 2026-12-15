@@ -14,7 +14,7 @@ public final class el implements qv3 {
     }
 
     @Override
-    public final void a(nza nzaVar, boolean z, float f, float f2) {
+    public final void a(pza pzaVar, boolean z, float f, float f2) {
         byte b = this.a;
         Object obj = this.d;
         float f3 = this.b;
@@ -31,16 +31,16 @@ public final class el implements qv3 {
                 view.setTag(2131296666, null);
                 return;
             default:
-                jy4 jy4Var = (jy4) obj2;
-                gy4 gy4Var = (gy4) obj;
-                iy4 iy4Var = jy4Var.h1;
+                ly4 ly4Var = (ly4) obj2;
+                iy4 iy4Var = (iy4) obj;
+                ky4 ky4Var = ly4Var.h1;
                 if (!z) {
-                    iy4Var.setTranslationY(f3);
-                    iy4Var.L = false;
-                    jy4Var.j1 = null;
-                    jy4Var.k1 = null;
-                    if (gy4Var != null) {
-                        gy4Var.run();
+                    ky4Var.setTranslationY(f3);
+                    ky4Var.L = false;
+                    ly4Var.j1 = null;
+                    ly4Var.k1 = null;
+                    if (iy4Var != null) {
+                        iy4Var.run();
                         return;
                     }
                     return;
@@ -49,9 +49,9 @@ public final class el implements qv3 {
         }
     }
 
-    public el(jy4 jy4Var, float f, gy4 gy4Var) {
-        this.c = jy4Var;
+    public el(ly4 ly4Var, float f, iy4 iy4Var) {
+        this.c = ly4Var;
         this.b = f;
-        this.d = gy4Var;
+        this.d = iy4Var;
     }
 }

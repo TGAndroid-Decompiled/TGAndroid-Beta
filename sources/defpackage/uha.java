@@ -1,4 +1,3 @@
 package defpackage;
-public final class uha {
-    public final wha a;
+public abstract class uha extends IllegalArgumentException {
 }

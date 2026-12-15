@@ -1,8 +1,13 @@
 package defpackage;
 
-import android.view.View;
+import android.opengl.GLES20;
+import android.opengl.GLUtils;
+import android.util.Log;
 public abstract class ydf {
-    public static void a(View view, float f, float f2, float f3, float f4) {
-        view.setPadding(bm.M(f), bm.M(f2), bm.M(f3), bm.M(f4));
+    public static void a() {
+        int glGetError = GLES20.glGetError();
+        if (glGetError != 0) {
+            Log.d("Paint", GLUtils.getEGLErrorString(glGetError));
+        }
     }
 }

@@ -1,20 +1,18 @@
 package defpackage;
-public final class v0a extends rz2 {
-    public aia a;
-    public kq7 b;
-    public Object c;
-    public final aia d;
-    public int e;
+public final class v0a {
+    public static final String c;
+    public static final String d;
+    public final String a;
+    public final int b;
 
-    public v0a(aia aiaVar, rz2 rz2Var) {
-        super(rz2Var);
-        this.d = aiaVar;
+    static {
+        String str = smc.a;
+        c = "0";
+        d = "1";
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.a0(this);
+    public v0a(String str, int i) {
+        this.a = str;
+        this.b = i;
     }
 }

@@ -10,7 +10,7 @@ import android.widget.FrameLayout;
 import org.telegram.messenger.ImageReceiver;
 public final class v91 extends FrameLayout {
     public static final int E = 0;
-    public final wva a;
+    public final yva a;
     public int b;
     public int c;
     public int d;
@@ -32,22 +32,22 @@ public final class v91 extends FrameLayout {
         this.w = new SparseArray();
         this.x = new SparseArray();
         setWillNotDraw(false);
-        wva wvaVar = new wva(context);
-        this.a = wvaVar;
+        yva yvaVar = new yva(context);
+        this.a = yvaVar;
         if (y91Var.f0 == 0 && y91Var.e0) {
-            wvaVar.setOnLongClickListener(new yt(this, (byte) 1));
-            wvaVar.setOnClickListener(new h6(this, (byte) 2));
+            yvaVar.setOnLongClickListener(new yt(this, (byte) 1));
+            yvaVar.setOnClickListener(new h6(this, (byte) 2));
         }
-        int i = eyb.c6;
-        xv9 c0 = eyb.c0(eyb.v0(null, i, false), 2, -1);
-        czb M = gzb.M(i);
-        wvaVar.setBackground(c0);
-        gzb.j(wvaVar, c0, null, M, null);
-        wvaVar.setTextSize(15);
-        wvaVar.setTypeface(bm.o());
-        wvaVar.setGravity(17);
-        gzb.W(wvaVar, eyb.A6, null);
-        addView(wvaVar, j3f.d(-1, 28.0f, 0, 0.0f, 12.0f, 0.0f, 4.0f));
+        int i = gyb.c6;
+        zv9 c0 = gyb.c0(gyb.v0(null, i, false), 2, -1);
+        ezb M = izb.M(i);
+        yvaVar.setBackground(c0);
+        izb.j(yvaVar, c0, null, M, null);
+        yvaVar.setTextSize(15);
+        yvaVar.setTypeface(bm.o());
+        yvaVar.setGravity(17);
+        izb.W(yvaVar, gyb.A6, null);
+        addView(yvaVar, l3f.d(-1, 28.0f, 0, 0.0f, 12.0f, 0.0f, 4.0f));
         xl4 xl4Var = new xl4(context, new t91(this, context));
         this.s = xl4Var;
         ((GestureDetector) xl4Var.b).setIsLongpressEnabled(y91Var.f0 == 0);

@@ -1,19 +1,19 @@
 package defpackage;
-public class zd0 implements y7a {
+public class zd0 implements a8a {
     public final byte a;
     public final long b;
     public final Object c;
 
     public zd0(long j, long j2) {
-        a8a a8aVar;
+        c8a c8aVar;
         this.a = (byte) 2;
         this.b = j;
         if (j2 == 0) {
-            a8aVar = a8a.c;
+            c8aVar = c8a.c;
         } else {
-            a8aVar = new a8a(0L, j2);
+            c8aVar = new c8a(0L, j2);
         }
-        this.c = new x7a(a8aVar, a8aVar);
+        this.c = new z7a(c8aVar, c8aVar);
     }
 
     @Override
@@ -34,7 +34,7 @@ public class zd0 implements y7a {
     }
 
     @Override
-    public final x7a f(long j) {
+    public final z7a f(long j) {
         long j2;
         long j3;
         byte b = this.a;
@@ -43,11 +43,11 @@ public class zd0 implements y7a {
         switch (b) {
             case 0:
                 be0 be0Var = (be0) obj;
-                x7a b2 = be0Var.i[0].b(j);
+                z7a b2 = be0Var.i[0].b(j);
                 while (true) {
                     ek2[] ek2VarArr = be0Var.i;
                     if (i < ek2VarArr.length) {
-                        x7a b3 = ek2VarArr[i].b(j);
+                        z7a b3 = ek2VarArr[i].b(j);
                         if (b3.a.b < b2.a.b) {
                             b2 = b3;
                         }
@@ -59,10 +59,10 @@ public class zd0 implements y7a {
             case 1:
                 eo4 eo4Var = (eo4) obj;
                 eo4Var.k.getClass();
-                v37 v37Var = eo4Var.k;
-                long[] jArr = (long[]) v37Var.b;
-                long[] jArr2 = (long[]) v37Var.c;
-                int f = pmc.f(jArr, pmc.j((eo4Var.e * j) / 1000000, 0L, eo4Var.j - 1), false);
+                x37 x37Var = eo4Var.k;
+                long[] jArr = (long[]) x37Var.b;
+                long[] jArr2 = (long[]) x37Var.c;
+                int f = smc.f(jArr, smc.j((eo4Var.e * j) / 1000000, 0L, eo4Var.j - 1), false);
                 if (f == -1) {
                     j3 = 0;
                     j2 = 0;
@@ -73,14 +73,14 @@ public class zd0 implements y7a {
                 int i2 = eo4Var.e;
                 long j4 = (j2 * 1000000) / i2;
                 long j5 = this.b;
-                a8a a8aVar = new a8a(j4, j3 + j5);
+                c8a c8aVar = new c8a(j4, j3 + j5);
                 if (j4 != j && f != jArr.length - 1) {
                     int i3 = f + 1;
-                    return new x7a(a8aVar, new a8a((jArr[i3] * 1000000) / i2, j5 + jArr2[i3]));
+                    return new z7a(c8aVar, new c8a((jArr[i3] * 1000000) / i2, j5 + jArr2[i3]));
                 }
-                return new x7a(a8aVar, a8aVar);
+                return new z7a(c8aVar, c8aVar);
             default:
-                return (x7a) obj;
+                return (z7a) obj;
         }
     }
 

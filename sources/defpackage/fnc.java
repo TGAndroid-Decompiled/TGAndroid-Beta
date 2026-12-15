@@ -1,4 +1,6 @@
 package defpackage;
-public final class fnc {
-    public static final fnc a = new Object();
+
+import org.telegram.tgnet.TLObject;
+public interface fnc {
+    void b(int i, TLObject tLObject);
 }

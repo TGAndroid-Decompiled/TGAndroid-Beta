@@ -1,65 +1,96 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
-public final class s3b extends View {
-    public final g4b a;
-    public final ImageReceiver b;
-    public final Drawable c;
+public final class s3b extends Drawable {
+    public Drawable g;
+    public int h;
+    public int i;
+    public final Paint b = new Paint(1);
+    public final Shader[] c = new Shader[2];
+    public final Matrix d = new Matrix();
+    public final gn e = new gn(1.0f, new bfa(this, (byte) 26), 0, 420, f73.h);
+    public final RectF f = new RectF();
+    public final boolean a = true;
 
-    public s3b(Context context, TL_stars.StarGift starGift, TLObject tLObject) {
-        super(context);
-        g4b g4bVar = new g4b(this, starGift, 60, 0.27f);
-        this.a = g4bVar;
-        g4bVar.L = (byte) 3;
-        ad0 ad0Var = new ad0((ayb) null);
-        ad0Var.k(tLObject);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.b = imageReceiver;
-        imageReceiver.q0(bm.M(30.0f));
-        imageReceiver.U(tLObject, ad0Var, null);
-        Drawable mutate = context.getDrawable(2131231006).mutate();
-        this.c = mutate;
-        gzb.x(this, mutate, eyb.t6, null, PorterDuff.Mode.MULTIPLY);
-        mutate.setBounds(bm.M(-12.0f), bm.M(-12.0f), bm.M(12.0f), bm.M(12.0f));
+    public final void a(int i, int i2) {
+        if (this.h == i && this.i == i2) {
+            return;
+        }
+        Shader[] shaderArr = this.c;
+        shaderArr[0] = shaderArr[1];
+        if (!this.a) {
+            this.h = i;
+            this.i = i2;
+            shaderArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        } else {
+            this.h = i;
+            this.i = i2;
+            shaderArr[1] = new RadialGradient(0.0f, 0.0f, bm.M(340.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        }
+        this.e.e(true, 0.0f);
+        invalidateSelf();
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.b.I();
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.f;
+        rectF.set(bounds);
+        rectF.right = rectF.width() + rectF.left;
+        int i = 0;
+        float e = this.e.e(false, 1.0f);
+        while (true) {
+            Shader[] shaderArr = this.c;
+            if (i >= shaderArr.length) {
+                break;
+            }
+            if (shaderArr[i] != null) {
+                float pow = (float) Math.pow(1.0f - Math.abs(i - e), 0.25d);
+                if (pow > 0.0f) {
+                    Matrix matrix = this.d;
+                    matrix.reset();
+                    if (this.a) {
+                        matrix.postTranslate(rectF.centerX(), bm.M(145.0f));
+                    } else {
+                        matrix.postScale(getBounds().width() / 100.0f, 1.0f);
+                    }
+                    shaderArr[i].setLocalMatrix(matrix);
+                    Shader shader = shaderArr[i];
+                    Paint paint = this.b;
+                    paint.setShader(shader);
+                    paint.setAlpha((int) (pow * 255.0f));
+                    canvas.drawRoundRect(rectF, 0.0f, 0.0f, paint);
+                }
+            }
+            i++;
+        }
+        if (this.g != null) {
+            canvas.save();
+            canvas.translate(rectF.centerX(), bm.M(145.0f));
+            r0b.a(canvas, 0, this.g, rectF.width(), bm.M(290.0f), 2.0f, 1.0f);
+            canvas.restore();
+        }
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.b.K();
+    public final int getOpacity() {
+        return -2;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int width = (getWidth() / 2) - (bm.M(156.0f) / 2);
-        int height = (getHeight() / 2) - bm.M(30.0f);
-        g4b g4bVar = this.a;
-        g4bVar.setBounds(width, height, bm.M(60.0f) + width, bm.M(60.0f) + height);
-        g4bVar.draw(canvas);
-        canvas.save();
-        canvas.translate(getWidth() / 2.0f, getHeight() / 2.0f);
-        this.c.draw(canvas);
-        canvas.restore();
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.i0(bm.M(96.0f) + width, height, bm.M(60.0f), bm.M(60.0f));
-        imageReceiver.h(canvas, null);
+    public final void setAlpha(int i) {
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(100.0f), 1073741824));
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

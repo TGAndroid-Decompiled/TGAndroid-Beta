@@ -23,7 +23,7 @@ public final class ga3 extends InputStream {
 
     @Override
     public final int read(byte[] bArr, int i, int i2) {
-        m7f.p(!this.e);
+        o7f.p(!this.e);
         boolean z = this.d;
         ca3 ca3Var = this.a;
         if (!z) {

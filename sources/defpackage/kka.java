@@ -1,214 +1,34 @@
 package defpackage;
+public final class kka {
+    public final jla a;
+    public final jla b;
 
-import java.util.AbstractCollection;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.RandomAccess;
-import java.util.Set;
-public class kka extends AbstractCollection implements Set {
-    public final Set a;
-    public final ks8 b;
-
-    public kka(Set set, ks8 ks8Var) {
-        this.a = set;
-        this.b = ks8Var;
+    public kka(jla jlaVar, jla jlaVar2) {
+        jlaVar.getClass();
+        jlaVar2.getClass();
+        this.a = jlaVar;
+        this.b = jlaVar2;
     }
 
-    @Override
-    public final boolean add(Object obj) {
-        m7f.f(this.b.apply(obj));
-        return this.a.add(obj);
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        for (Object obj : collection) {
-            m7f.f(this.b.apply(obj));
-        }
-        return this.a.addAll(collection);
-    }
-
-    @Override
-    public final void clear() {
-        Set set = this.a;
-        boolean z = set instanceof RandomAccess;
-        ks8 ks8Var = this.b;
-        if (z && (set instanceof List)) {
-            List list = (List) set;
-            ks8Var.getClass();
-            int i = 0;
-            for (int i2 = 0; i2 < list.size(); i2++) {
-                Object obj = list.get(i2);
-                if (!ks8Var.apply(obj)) {
-                    if (i2 > i) {
-                        try {
-                            list.set(i, obj);
-                        } catch (IllegalArgumentException unused) {
-                            n1f.c(list, ks8Var, i, i2);
-                            return;
-                        } catch (UnsupportedOperationException unused2) {
-                            n1f.c(list, ks8Var, i, i2);
-                            return;
-                        }
-                    }
-                    i++;
-                }
-            }
-            list.subList(i, list.size()).clear();
-            return;
-        }
-        Iterator it = set.iterator();
-        ks8Var.getClass();
-        while (it.hasNext()) {
-            if (ks8Var.apply(it.next())) {
-                it.remove();
+    public final double a() {
+        Double d = this.a.d();
+        if (d != null) {
+            double doubleValue = d.doubleValue();
+            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
+                return doubleValue;
             }
         }
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        boolean z;
-        Set set = this.a;
-        set.getClass();
-        try {
-            z = set.contains(obj);
-        } catch (ClassCastException | NullPointerException unused) {
-            z = false;
-        }
-        if (!z) {
-            return false;
-        }
-        return this.b.apply(obj);
-    }
-
-    @Override
-    public final boolean containsAll(Collection collection) {
-        for (Object obj : collection) {
-            if (!contains(obj)) {
-                return false;
+        Double d2 = this.b.d();
+        if (d2 != null) {
+            double doubleValue2 = d2.doubleValue();
+            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
+                return doubleValue2;
             }
         }
-        return true;
+        return 1.0d;
     }
 
-    @Override
-    public final boolean equals(Object obj) {
-        return baf.a(this, obj);
-    }
-
-    @Override
-    public final int hashCode() {
-        return baf.c(this);
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        Iterator it = this.a.iterator();
-        ks8 ks8Var = this.b;
-        m7f.l(ks8Var, "predicate");
-        boolean z = false;
-        int i = 0;
-        while (true) {
-            if (it.hasNext()) {
-                if (ks8Var.apply(it.next())) {
-                    break;
-                }
-                i++;
-            } else {
-                i = -1;
-                break;
-            }
-        }
-        if (i != -1) {
-            z = true;
-        }
-        return !z;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        ks8 ks8Var = this.b;
-        ks8Var.getClass();
-        return new a16(it, ks8Var);
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        if (contains(obj) && this.a.remove(obj)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        Iterator it = this.a.iterator();
-        boolean z = false;
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (this.b.apply(next) && collection.contains(next)) {
-                it.remove();
-                z = true;
-            }
-        }
-        return z;
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        Iterator it = this.a.iterator();
-        boolean z = false;
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (this.b.apply(next) && !collection.contains(next)) {
-                it.remove();
-                z = true;
-            }
-        }
-        return z;
-    }
-
-    @Override
-    public final int size() {
-        int i = 0;
-        for (Object obj : this.a) {
-            if (this.b.apply(obj)) {
-                i++;
-            }
-        }
-        return i;
-    }
-
-    @Override
-    public final Object[] toArray() {
-        Iterator it = iterator();
-        ArrayList arrayList = new ArrayList();
-        while (true) {
-            a16 a16Var = (a16) it;
-            if (a16Var.hasNext()) {
-                arrayList.add(a16Var.next());
-            } else {
-                return arrayList.toArray();
-            }
-        }
-    }
-
-    @Override
-    public final Object[] toArray(Object[] objArr) {
-        Iterator it = iterator();
-        ArrayList arrayList = new ArrayList();
-        while (true) {
-            a16 a16Var = (a16) it;
-            if (a16Var.hasNext()) {
-                arrayList.add(a16Var.next());
-            } else {
-                return arrayList.toArray(objArr);
-            }
-        }
+    public final java.lang.Object b(defpackage.rz2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kka.b(rz2):java.lang.Object");
     }
 }

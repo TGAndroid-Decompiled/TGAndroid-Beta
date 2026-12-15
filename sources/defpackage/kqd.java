@@ -1,8 +1,15 @@
 package defpackage;
-public final class kqd {
-    public final nqd a;
 
-    public kqd(nqd nqdVar) {
-        this.a = nqdVar;
+import android.os.SystemClock;
+public final class kqd {
+    public final byte a;
+
+    public final long a() {
+        switch (this.a) {
+            case 0:
+                return SystemClock.elapsedRealtimeNanos();
+            default:
+                return SystemClock.elapsedRealtime() * 1000000;
+        }
     }
 }

@@ -1,17 +1,30 @@
 package defpackage;
-public final class fqe implements gz7 {
-    public static final fqe a = new Object();
+public abstract class fqe {
+    public static lta a;
 
-    static {
-        l4c.y(l4c.q(e0e.class, new wyd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
+    public static final void a() {
+        try {
+            lta ltaVar = a;
+            if (ltaVar == null) {
+                ltaVar = (lta) ((o83) ((jn4) jm4.c().b(jn4.class))).o.mo22get();
+                ltaVar.getClass();
+                a = ltaVar;
+            }
+            if (ltaVar != null) {
+                if (ltaVar.i) {
+                    if (ltaVar != null) {
+                        ltaVar.a();
+                        return;
+                    } else {
+                        gy5.e("sharedSessionRepository");
+                        throw null;
+                    }
+                }
+                return;
+            }
+            gy5.e("sharedSessionRepository");
             throw null;
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
     }
 }

@@ -1,18 +1,4 @@
 package defpackage;
-
-import android.os.SystemClock;
 public abstract class wqd {
-    public static final iqd a;
-
-    static {
-        iqd iqdVar;
-        try {
-            SystemClock.elapsedRealtimeNanos();
-            iqdVar = new iqd((byte) 0);
-        } catch (Throwable unused) {
-            SystemClock.elapsedRealtime();
-            iqdVar = new iqd((byte) 1);
-        }
-        a = iqdVar;
-    }
+    public static final bl9 a = new bl9("NO_OWNER", (byte) 1);
 }

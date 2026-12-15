@@ -1,12 +1,12 @@
 package defpackage;
-public interface pqc {
-    public static final uuf C = new uuf((byte) 28);
+public final class pqc {
+    public final double a;
+    public final int b;
+    public final int c;
 
-    void b(sqc sqcVar);
-
-    void onFirstFrameRendered();
-
-    void q();
-
-    void t();
+    public pqc(int i, int i2, double d) {
+        this.a = d;
+        this.b = i;
+        this.c = i2;
+    }
 }

@@ -9,7 +9,7 @@ import android.view.View;
 import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import java.util.HashSet;
-public class RadialProgressView extends View implements xxb {
+public class RadialProgressView extends View implements zxb {
     public float E;
     public float F;
     public int G;
@@ -17,7 +17,7 @@ public class RadialProgressView extends View implements xxb {
     public boolean I;
     public float J;
     public boolean K;
-    public final ayb L;
+    public final cyb L;
     public int M;
     public int N;
     public long a;
@@ -34,15 +34,15 @@ public class RadialProgressView extends View implements xxb {
     public final Paint x;
     public int y;
 
-    public RadialProgressView(Context context, ayb aybVar) {
+    public RadialProgressView(Context context, cyb cybVar) {
         super(context);
         this.f = new RectF();
         this.K = true;
-        int i = eyb.b6;
+        int i = gyb.b6;
         this.M = i;
-        this.L = aybVar;
+        this.L = cybVar;
         this.y = bm.M(40.0f);
-        this.r = eyb.u0(i, aybVar);
+        this.r = gyb.u0(i, cybVar);
         this.s = new DecelerateInterpolator();
         this.w = new AccelerateInterpolator();
         Paint paint = new Paint(1);
@@ -221,7 +221,7 @@ public class RadialProgressView extends View implements xxb {
 
     public void setProgressColorKey(int i) {
         this.M = i;
-        setProgressColor(eyb.u0(i, this.L));
+        setProgressColor(gyb.u0(i, this.L));
         this.N = this.r;
     }
 
@@ -244,7 +244,7 @@ public class RadialProgressView extends View implements xxb {
         if (paint != null) {
             try {
                 if (this.r == this.N) {
-                    int u0 = eyb.u0(this.M, this.L);
+                    int u0 = gyb.u0(this.M, this.L);
                     this.N = u0;
                     if (u0 != this.r) {
                         int alpha = paint.getAlpha();

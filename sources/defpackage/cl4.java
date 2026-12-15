@@ -24,7 +24,7 @@ public final class cl4 implements Runnable {
                 filtersSetupActivity.a.j1(new hx3(filtersSetupActivity, (byte) 20));
                 return;
             case 2:
-                filtersSetupActivity.showDialog(new st8((e) filtersSetupActivity, 9, true));
+                filtersSetupActivity.showDialog(new ut8((e) filtersSetupActivity, 9, true));
                 return;
             default:
                 filtersSetupActivity.getMessagesController().k3(true, null);

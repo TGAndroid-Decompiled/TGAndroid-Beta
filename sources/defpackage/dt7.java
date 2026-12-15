@@ -1,34 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
+import android.view.MotionEvent;
 import android.view.View;
-public final class dt7 extends View implements r06 {
-    public final Paint a;
-    public int b;
-    public int c;
-    public final nt7 d;
-
-    public dt7(nt7 nt7Var, Context context) {
-        super(context);
-        this.d = nt7Var;
-        this.a = new Paint();
+public final class dt7 extends gk4 {
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int themedColor = this.d.getThemedColor(eyb.X5);
-        Paint paint = this.a;
-        if (paint.getShader() == null || this.b != themedColor || this.c != getHeight()) {
-            this.b = themedColor;
-            this.c = getHeight();
-            int alpha = Color.alpha(themedColor);
-            paint.setShader(new LinearGradient(0.0f, o40.d(60.0f, getHeight(), 0), 0.0f, getHeight(), new int[]{hp2.o(themedColor, (alpha * 232) / 285), hp2.o(themedColor, (alpha * 176) / 285), hp2.o(themedColor, (alpha * 96) / 285), hp2.o(themedColor, 0)}, (float[]) null, Shader.TileMode.CLAMP));
+    public final void onMeasure(int i, int i2) {
+        ck4 ck4Var;
+        int paddingRight = getPaddingRight() + getPaddingLeft() + (bm.M(11.5f) << 1);
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 0; i5 < getTabsCount(); i5++) {
+            if (i5 >= 0 && i5 < getTabsCount()) {
+                ck4Var = (ck4) this.h.get(i5);
+            } else {
+                ck4Var = null;
+            }
+            i4 = ss9.v(24.0f, ck4Var.a(false), i4);
         }
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        if (getTabsCount() > 0) {
+            i3 = Math.round((i4 * 0.25f) / getTabsCount());
+        }
+        setExtraTabWidth(i3);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * i3) + i4 + paddingRight, 1073741824), i2);
     }
 }

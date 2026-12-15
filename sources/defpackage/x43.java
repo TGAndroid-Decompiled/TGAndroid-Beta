@@ -64,7 +64,7 @@ public abstract class x43 {
         this.a = bundle;
     }
 
-    public x43(v9d v9dVar, String str, am5 am5Var) {
-        this.a = v9dVar;
+    public x43(x9d x9dVar, String str, cm5 cm5Var) {
+        this.a = x9dVar;
     }
 }

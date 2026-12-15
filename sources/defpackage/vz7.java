@@ -1,78 +1,72 @@
 package defpackage;
 
-import java.security.cert.CertificateParsingException;
-import java.security.cert.X509Certificate;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
-import java.util.Locale;
-import java.util.regex.Pattern;
-import javax.net.ssl.HostnameVerifier;
-import javax.net.ssl.SSLException;
-import javax.net.ssl.SSLSession;
-public final class vz7 implements HostnameVerifier {
-    public static final vz7 a = new Object();
-    public static final Pattern b = Pattern.compile("([0-9a-fA-F]*:[0-9a-fA-F:.]*)|([\\d.]+)");
+import java.io.EOFException;
+public final class vz7 {
+    public short a;
+    public long b;
+    public short c;
+    public int d;
+    public int e;
+    public final int[] f = new int[255];
+    public final v68 g = new v68(255);
 
-    public static List a(X509Certificate x509Certificate, int i) {
-        Integer num;
-        String str;
-        ArrayList arrayList = new ArrayList();
+    public final boolean a(yd3 yd3Var, boolean z) {
+        boolean z2;
+        boolean z3;
+        this.a = (short) 0;
+        this.b = 0L;
+        this.c = (short) 0;
+        this.d = 0;
+        this.e = 0;
+        v68 v68Var = this.g;
+        v68Var.K(27);
         try {
-            Collection<List<?>> subjectAlternativeNames = x509Certificate.getSubjectAlternativeNames();
-            if (subjectAlternativeNames == null) {
-                return Collections.EMPTY_LIST;
+            z2 = yd3Var.f(v68Var.a, 0, 27, z);
+        } catch (EOFException e) {
+            if (z) {
+                z2 = false;
+            } else {
+                throw e;
             }
-            for (List<?> list : subjectAlternativeNames) {
-                if (list != null && list.size() >= 2 && (num = (Integer) list.get(0)) != null && num.intValue() == i && (str = (String) list.get(1)) != null) {
-                    arrayList.add(str);
-                }
-            }
-            return arrayList;
-        } catch (CertificateParsingException unused) {
-            return Collections.EMPTY_LIST;
         }
-    }
-
-    public static boolean b(java.lang.String r18, java.security.cert.X509Certificate r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vz7.b(java.lang.String, java.security.cert.X509Certificate):boolean");
-    }
-
-    public static boolean c(String str, String str2) {
-        if (str != null && str.length() != 0 && !str.startsWith(".") && !str.endsWith("..") && str2 != null && str2.length() != 0 && !str2.startsWith(".") && !str2.endsWith("..")) {
-            if (!str.endsWith(".")) {
-                str = str.concat(".");
-            }
-            if (!str2.endsWith(".")) {
-                str2 = str2.concat(".");
-            }
-            String lowerCase = str2.toLowerCase(Locale.US);
-            if (!lowerCase.contains("*")) {
-                return str.equals(lowerCase);
-            }
-            if (lowerCase.startsWith("*.") && lowerCase.indexOf(42, 1) == -1 && str.length() >= lowerCase.length() && !"*.".equals(lowerCase)) {
-                String substring = lowerCase.substring(1);
-                if (str.endsWith(substring)) {
-                    int length = str.length() - substring.length();
-                    if (length <= 0 || str.lastIndexOf(46, length - 1) == -1) {
-                        return true;
-                    }
-                    return false;
+        if (z2 && v68Var.C() == 1332176723) {
+            if (v68Var.A() != 0) {
+                if (!z) {
+                    throw y68.d("unsupported bit stream revision");
                 }
-                return false;
+            } else {
+                this.a = v68Var.A();
+                this.b = v68Var.p();
+                v68Var.r();
+                v68Var.r();
+                v68Var.r();
+                ?? A = v68Var.A();
+                this.c = A;
+                this.d = A + 27;
+                v68Var.K(A);
+                try {
+                    z3 = yd3Var.f(v68Var.a, 0, this.c, z);
+                } catch (EOFException e2) {
+                    if (z) {
+                        z3 = false;
+                    } else {
+                        throw e2;
+                    }
+                }
+                if (z3) {
+                    for (int i = 0; i < this.c; i++) {
+                        int A2 = v68Var.A();
+                        this.f[i] = A2;
+                        this.e += A2;
+                    }
+                    return true;
+                }
             }
-            return false;
         }
         return false;
     }
 
-    @Override
-    public final boolean verify(String str, SSLSession sSLSession) {
-        try {
-            return b(str, (X509Certificate) sSLSession.getPeerCertificates()[0]);
-        } catch (SSLException unused) {
-            return false;
-        }
+    public final boolean b(defpackage.yd3 r9, long r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vz7.b(yd3, long):boolean");
     }
 }

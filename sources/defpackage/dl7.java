@@ -1,59 +1,114 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
 public final class dl7 implements Runnable {
-    public final int E;
-    public final boolean F;
-    public final int G;
-    public final long H;
-    public final int I;
-    public final boolean J;
-    public final int K;
-    public final boolean L;
-    public final boolean M;
-    public final a3c N;
-    public final am7 a;
-    public final TLRPC.TL_messages_messages b;
-    public final int c;
-    public final long d;
-    public final long e;
-    public final int f;
-    public final int h;
-    public final int n;
-    public final int r;
-    public final int s;
-    public final int w;
-    public final int x;
-    public final int y;
+    public final byte a;
+    public final cm7 b;
+    public final long c;
+    public final vl7 d;
 
-    public dl7(am7 am7Var, TLRPC.TL_messages_messages tL_messages_messages, int i, long j, long j2, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, boolean z, int i11, long j3, int i12, boolean z2, int i13, boolean z3, boolean z4, a3c a3cVar) {
-        this.a = am7Var;
-        this.b = tL_messages_messages;
-        this.c = i;
-        this.d = j;
-        this.e = j2;
-        this.f = i2;
-        this.h = i3;
-        this.n = i4;
-        this.r = i5;
-        this.s = i6;
-        this.w = i7;
-        this.x = i8;
-        this.y = i9;
-        this.E = i10;
-        this.F = z;
-        this.G = i11;
-        this.H = j3;
-        this.I = i12;
-        this.J = z2;
-        this.K = i13;
-        this.L = z3;
-        this.M = z4;
-        this.N = a3cVar;
+    public dl7(cm7 cm7Var, long j, vl7 vl7Var, byte b) {
+        this.a = b;
+        this.b = cm7Var;
+        this.c = j;
+        this.d = vl7Var;
     }
 
     @Override
     public final void run() {
-        this.a.getMessagesController().V3(this.b, this.c, this.d, this.e, this.f, this.h, this.n, true, this.r, this.s, this.w, this.x, this.y, this.E, this.F, this.G, this.H, this.I, this.J, this.K, this.L, this.M, this.N);
+        byte b = this.a;
+        SQLiteCursor sQLiteCursor = null;
+        final vl7 vl7Var = this.d;
+        long j = this.c;
+        cm7 cm7Var = this.b;
+        final int i = 0;
+        switch (b) {
+            case 0:
+                try {
+                    try {
+                        SQLiteDatabase sQLiteDatabase = cm7Var.b;
+                        Locale locale = Locale.US;
+                        sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT COUNT(mid) FROM messages_v2 WHERE uid = " + j, new Object[0]);
+                        if (sQLiteCursor.next()) {
+                            i = sQLiteCursor.intValue(0);
+                        }
+                        sQLiteCursor.dispose();
+                        bm.f3(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r3;
+                                int i2 = i;
+                                vl7 vl7Var2 = vl7Var;
+                                switch (b2) {
+                                    case 0:
+                                        vl7Var2.a(i2);
+                                        return;
+                                    default:
+                                        vl7Var2.a(i2);
+                                        return;
+                                }
+                            }
+                        });
+                    } catch (Exception e) {
+                        cm7Var.p(e, true);
+                        if (sQLiteCursor == null) {
+                            return;
+                        }
+                    }
+                    sQLiteCursor.dispose();
+                    return;
+                } catch (Throwable th) {
+                    if (sQLiteCursor != null) {
+                        sQLiteCursor.dispose();
+                    }
+                    throw th;
+                }
+            default:
+                try {
+                    try {
+                        final int i2 = -1;
+                        if (cm7Var.K.f(j) == null) {
+                            sQLiteCursor = cm7Var.b.queryFinalized("SELECT folder_id FROM dialogs WHERE did = ?", Long.valueOf(j));
+                            if (sQLiteCursor.next()) {
+                                i2 = sQLiteCursor.intValue(0);
+                            }
+                            sQLiteCursor.dispose();
+                        }
+                        bm.f3(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r3;
+                                int i22 = i2;
+                                vl7 vl7Var2 = vl7Var;
+                                switch (b2) {
+                                    case 0:
+                                        vl7Var2.a(i22);
+                                        return;
+                                    default:
+                                        vl7Var2.a(i22);
+                                        return;
+                                }
+                            }
+                        });
+                        if (sQLiteCursor == null) {
+                            return;
+                        }
+                    } catch (Exception e2) {
+                        cm7Var.p(e2, true);
+                        if (sQLiteCursor == null) {
+                            return;
+                        }
+                    }
+                    sQLiteCursor.dispose();
+                    return;
+                } catch (Throwable th2) {
+                    if (sQLiteCursor != null) {
+                        sQLiteCursor.dispose();
+                    }
+                    throw th2;
+                }
+        }
     }
 }

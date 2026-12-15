@@ -27,16 +27,15 @@ public final class xf3 implements Runnable {
 
     @Override
     public final void run() {
-        dya dyaVar;
+        fya fyaVar;
         ba4 ba4Var;
-        int i;
         on0 on0Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
                 hg3 hg3Var = (hg3) obj;
-                if (hg3Var.g.A0 && Build.VERSION.SDK_INT >= 32 && (dyaVar = hg3Var.i) != null && dyaVar.b && (ba4Var = hg3Var.a) != null) {
+                if (hg3Var.g.A0 && Build.VERSION.SDK_INT >= 32 && (fyaVar = hg3Var.i) != null && fyaVar.b && (ba4Var = hg3Var.a) != null) {
                     ba4Var.h.c(10, null).b();
                     return;
                 }
@@ -61,7 +60,7 @@ public final class xf3 implements Runnable {
                 ((mn3) obj).updateColors();
                 return;
             case 5:
-                ((ejc) obj).updateColors();
+                ((gjc) obj).updateColors();
                 return;
             case 6:
                 ((o9) obj).updateColors();
@@ -72,14 +71,13 @@ public final class xf3 implements Runnable {
             case 8:
                 Bundle bundle = new Bundle();
                 om3 om3Var = ((zl3) obj).a;
-                i = ((e) om3Var).currentAccount;
-                bundle.putLong("user_id", glc.h(i).e());
+                bundle.putLong("user_id", ilc.h(((e) om3Var).currentAccount).e());
                 bundle.putBoolean("my_profile", true);
                 om3Var.presentFragment(new ProfileActivity(bundle, null));
                 return;
             case 9:
                 om3 om3Var2 = ((cm3) obj).I0;
-                om3Var2.showDialog(new st8((e) om3Var2, 9, true));
+                om3Var2.showDialog(new ut8((e) om3Var2, 9, true));
                 om3Var2.A0.setIsEditing(false);
                 om3Var2.e5(false);
                 return;
@@ -94,13 +92,13 @@ public final class xf3 implements Runnable {
                 bm.g3(pm3Var.f, 3000L);
                 return;
             case 12:
-                ((f6a) obj).W(false);
+                ((h6a) obj).W(false);
                 return;
             case 13:
-                d6a d6aVar = (d6a) obj;
-                pk4 pk4Var = d6aVar.B0;
+                f6a f6aVar = (f6a) obj;
+                pk4 pk4Var = f6aVar.B0;
                 if (pk4Var != null) {
-                    ((tj3) pk4Var).i(false, null, d6aVar.z0, d6aVar.A0);
+                    ((tj3) pk4Var).i(false, null, f6aVar.z0, f6aVar.A0);
                     return;
                 }
                 return;
@@ -108,8 +106,8 @@ public final class xf3 implements Runnable {
                 lo3 lo3Var = (lo3) obj;
                 lo3Var.c = io3.d;
                 lo3Var.J.clear();
-                int i2 = lo3Var.G0;
-                if (i2 >= 0 && i2 < lo3Var.b()) {
+                int i = lo3Var.G0;
+                if (i >= 0 && i < lo3Var.b()) {
                     lo3Var.g(lo3Var.G0);
                 }
                 lo3Var.P();
@@ -120,10 +118,10 @@ public final class xf3 implements Runnable {
                 ro3Var.w = null;
                 Choreographer.getInstance().removeFrameCallback(ro3Var);
                 ro3Var.G = 0L;
-                p2d p2dVar = (p2d) ro3Var;
-                q2d q2dVar = p2dVar.M;
-                if (q2dVar.d == p2dVar) {
-                    q2dVar.h();
+                s2d s2dVar = (s2d) ro3Var;
+                t2d t2dVar = s2dVar.M;
+                if (t2dVar.d == s2dVar) {
+                    t2dVar.h();
                     return;
                 }
                 return;
@@ -140,7 +138,7 @@ public final class xf3 implements Runnable {
                 ((iw3) obj).a();
                 return;
             case 20:
-                bm.w1(((uda) obj).b.getEditText());
+                bm.w1(((wda) obj).b.getEditText());
                 return;
             case 21:
                 ((mx3) obj).e();
@@ -184,11 +182,11 @@ public final class xf3 implements Runnable {
                     try {
                         jSONObject.put("v", 1);
                         JSONArray jSONArray = new JSONArray();
-                        for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
                             JSONObject jSONObject2 = new JSONObject();
-                            jSONObject2.put("i", ((Integer) arrayList.get(i3)).intValue() + 1);
-                            jSONObject2.put("t", ((float) ((Long) arrayList2.get(i3)).longValue()) / 1000.0f);
-                            jSONArray.put(i3, jSONObject2);
+                            jSONObject2.put("i", ((Integer) arrayList.get(i2)).intValue() + 1);
+                            jSONObject2.put("t", ((float) ((Long) arrayList2.get(i2)).longValue()) / 1000.0f);
+                            jSONArray.put(i2, jSONObject2);
                         }
                         jSONObject.put("a", jSONArray);
                         tL_sendMessageEmojiInteraction.interaction.data = jSONObject.toString();
@@ -199,7 +197,7 @@ public final class xf3 implements Runnable {
                             tL_messages_setTyping.flags |= 1;
                         }
                         tL_messages_setTyping.action = tL_sendMessageEmojiInteraction;
-                        tL_messages_setTyping.peer = mj7.s1(vy3Var.b).j1(vy3Var.J);
+                        tL_messages_setTyping.peer = oj7.s1(vy3Var.b).j1(vy3Var.J);
                         ConnectionsManager.getInstance(vy3Var.b).sendRequest(tL_messages_setTyping, null);
                         vy3Var.r = 0;
                         vy3Var.w = null;

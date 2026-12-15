@@ -8,12 +8,12 @@ import java.util.Collections;
 import java.util.Timer;
 import org.telegram.tgnet.TLRPC;
 public final class yz3 extends vz3 {
-    public sc9 i;
-    public sc9 j;
+    public uc9 i;
+    public uc9 j;
     public int k;
     public final gn l;
     public Timer m;
-    public final ekb n;
+    public final gkb n;
     public final ArrayList o;
     public final zz3 p;
 
@@ -21,17 +21,17 @@ public final class yz3 extends vz3 {
         super(zz3Var);
         ArrayList arrayList;
         this.p = zz3Var;
-        this.i = new sc9(zz3Var);
-        this.j = new sc9(zz3Var);
+        this.i = new uc9(zz3Var);
+        this.j = new uc9(zz3Var);
         this.l = new gn(zz3Var);
-        this.n = new ekb(zz3Var);
+        this.n = new gkb(zz3Var);
         this.o = new ArrayList();
         this.a = (byte) 3;
         this.b = bm.M(44.0f);
         this.c = bm.M(36.0f);
         b04 b04Var = zz3Var.f;
         int i = b04.y1;
-        ArrayList arrayList2 = qy6.d0(b04Var.a).h;
+        ArrayList arrayList2 = sy6.d0(b04Var.a).h;
         int i2 = 0;
         while (true) {
             int min = Math.min(arrayList2.size(), 8);
@@ -39,12 +39,12 @@ public final class yz3 extends vz3 {
             if (i2 >= min) {
                 break;
             }
-            arrayList.add(yd9.c((TLRPC.TL_availableReaction) arrayList2.get(i2)));
+            arrayList.add(ae9.c((TLRPC.TL_availableReaction) arrayList2.get(i2)));
             i2++;
         }
         Collections.sort(arrayList, new v23((byte) 15));
         if (!this.o.isEmpty()) {
-            this.i.e((yd9) this.o.get(this.k));
+            this.i.e((ae9) this.o.get(this.k));
         }
         this.l.e(true, 1.0f);
     }
@@ -58,9 +58,9 @@ public final class yz3 extends vz3 {
         float a = this.g.a(0.05f);
         canvas.save();
         canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        ekb ekbVar = this.n;
-        ekbVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        ekbVar.draw(canvas);
+        gkb gkbVar = this.n;
+        gkbVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+        gkbVar.draw(canvas);
         Rect rect = bm.Q;
         float M2 = bm.M(30.0f) / 2.0f;
         rect.set((int) (rectF.centerX() - M2), (int) (rectF.centerY() - M2), (int) (rectF.centerX() + M2), (int) (rectF.centerY() + M2));
@@ -73,15 +73,15 @@ public final class yz3 extends vz3 {
             canvas.save();
             float f4 = 1.0f - e;
             canvas.scale(f4, f4, rectF.centerX(), rectF.top);
-            sc9 sc9Var = this.j;
-            sc9Var.h = f4;
-            sc9Var.a(canvas);
+            uc9 uc9Var = this.j;
+            uc9Var.h = f4;
+            uc9Var.a(canvas);
             canvas.restore();
             canvas.save();
             canvas.scale(e, e, rectF.centerX(), rectF.bottom);
-            sc9 sc9Var2 = this.i;
-            sc9Var2.h = e;
-            sc9Var2.a(canvas);
+            uc9 uc9Var2 = this.i;
+            uc9Var2.h = e;
+            uc9Var2.a(canvas);
             canvas.restore();
         }
         canvas.restore();

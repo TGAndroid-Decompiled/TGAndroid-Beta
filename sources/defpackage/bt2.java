@@ -4,13 +4,13 @@ import java.util.Set;
 public interface bt2 {
     Object a(Class cls);
 
-    Set c(n99 n99Var);
+    Set c(p99 p99Var);
 
-    b69 e(Class cls);
+    d69 e(Class cls);
 
-    o28 f(n99 n99Var);
+    r28 f(p99 p99Var);
 
-    b69 i(n99 n99Var);
+    d69 i(p99 p99Var);
 
-    Object l(n99 n99Var);
+    Object l(p99 p99Var);
 }

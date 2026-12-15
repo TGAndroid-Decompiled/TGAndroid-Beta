@@ -28,9 +28,9 @@ public final class r8 implements vd {
                     return;
                 }
             default:
-                lo6 lo6Var = new lo6();
-                lo6Var.G = (byte) 2;
-                x8Var.presentFragment(lo6Var, true);
+                no6 no6Var = new no6();
+                no6Var.G = (byte) 2;
+                x8Var.presentFragment(no6Var, true);
                 return;
         }
     }

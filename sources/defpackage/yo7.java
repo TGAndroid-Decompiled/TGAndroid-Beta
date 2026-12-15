@@ -1,61 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-public final class yo7 extends aca {
-    public final byte L;
-    public boolean M;
-    public final wz0 N;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public final class yo7 implements View.OnClickListener {
+    public final byte a;
+    public final ep7 b;
 
-    public yo7(wz0 wz0Var, Context context, ayb aybVar, byte b) {
-        super(context, aybVar);
-        this.L = b;
-        this.N = wz0Var;
+    public yo7(ep7 ep7Var, byte b) {
+        this.a = b;
+        this.b = ep7Var;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        byte b = this.L;
-        wz0 wz0Var = this.N;
+    public final void onClick(View view) {
+        byte b = this.a;
+        ep7 ep7Var = this.b;
         switch (b) {
             case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                cp7 cp7Var = (cp7) wz0Var;
-                cp7Var.c2 = bm.M(64.0f) + getMeasuredHeight();
-                cp7Var.b2.G();
-                boolean z2 = this.M;
-                boolean z3 = cp7Var.d;
-                if (z2 != z3) {
-                    this.M = z3;
-                    if (z3) {
-                        eg9 eg9Var = cp7Var.j1;
-                        qb6 qb6Var = new qb6(cp7Var.getContext(), 2, 0.6f);
-                        qb6Var.a = 1;
-                        qb6Var.p = bm.M(36.0f);
-                        eg9Var.getLayoutManager().v0(qb6Var);
-                        return;
+                dp7 dp7Var = ep7Var.h2;
+                HashSet hashSet = ep7Var.U1;
+                if (hashSet.size() != 0 && dp7Var != null) {
+                    ArrayList arrayList = new ArrayList();
+                    for (TLRPC.User user : ep7Var.Z1.values()) {
+                        if (hashSet.contains(Long.valueOf(user.id))) {
+                            arrayList.add(Long.valueOf(user.id));
+                        }
                     }
+                    dp7Var.a(arrayList);
+                    ep7Var.dismiss();
                     return;
                 }
                 return;
             default:
-                super.onLayout(z, i, i2, i3, i4);
-                amc amcVar = (amc) wz0Var;
-                amcVar.g2 = bm.M(64.0f) + getMeasuredHeight();
-                amcVar.f2.G();
-                boolean z4 = this.M;
-                boolean z5 = amcVar.d;
-                if (z4 != z5) {
-                    this.M = z5;
-                    if (z5) {
-                        eg9 eg9Var2 = amcVar.j1;
-                        qb6 qb6Var2 = new qb6(amcVar.getContext(), 2, 0.6f);
-                        qb6Var2.a = 1;
-                        qb6Var2.p = bm.M(36.0f);
-                        eg9Var2.getLayoutManager().v0(qb6Var2);
-                        return;
-                    }
-                    return;
-                }
+                ep7Var.U1.clear();
+                ep7Var.P1.d.b(true);
+                ep7Var.W0(true, false);
                 return;
         }
     }

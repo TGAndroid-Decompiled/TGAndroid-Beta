@@ -1,6 +1,6 @@
 package defpackage;
 public interface kh3 {
-    void a(wub wubVar, wub wubVar2, int i);
+    void a(yub yubVar, yub yubVar2, int i);
 
     char b();
 

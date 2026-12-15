@@ -1,16 +1,27 @@
 package defpackage;
 
+import android.os.Build;
 import android.text.TextUtils;
-import j$.util.Objects;
-public class z47 {
-    public final String a;
-    public final int b;
-    public final int c;
+public final class z47 {
+    public d57 a;
 
     public z47(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
+        if (str != null) {
+            if (!TextUtils.isEmpty(str)) {
+                if (Build.VERSION.SDK_INT >= 28) {
+                    d57 d57Var = new d57(str, i, i2);
+                    t95.b(i, i2, str);
+                    this.a = d57Var;
+                    return;
+                }
+                this.a = new d57(str, i, i2);
+                return;
+            }
+            ji6.j("packageName should be nonempty");
+            throw null;
+        }
+        bbd.f("package shouldn't be null");
+        throw null;
     }
 
     public final boolean equals(Object obj) {
@@ -20,26 +31,10 @@ public class z47 {
         if (!(obj instanceof z47)) {
             return false;
         }
-        z47 z47Var = (z47) obj;
-        int i = z47Var.c;
-        String str = z47Var.a;
-        int i2 = z47Var.b;
-        int i3 = this.c;
-        String str2 = this.a;
-        int i4 = this.b;
-        if (i4 >= 0 && i2 >= 0) {
-            if (TextUtils.equals(str2, str) && i4 == i2 && i3 == i) {
-                return true;
-            }
-            return false;
-        } else if (TextUtils.equals(str2, str) && i3 == i) {
-            return true;
-        } else {
-            return false;
-        }
+        return this.a.equals(((z47) obj).a);
     }
 
     public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.c));
+        return this.a.hashCode();
     }
 }

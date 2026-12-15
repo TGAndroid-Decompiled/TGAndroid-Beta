@@ -9,16 +9,16 @@ import android.text.style.ClickableSpan;
 import android.view.MotionEvent;
 import android.view.ViewConfiguration;
 import android.widget.TextView;
-public final class wx3 extends lza {
-    public final dd6 V;
-    public hd6 W;
+public final class wx3 extends nza {
+    public final fd6 V;
+    public jd6 W;
     public boolean a0;
     public boolean b0;
     public boolean c0;
 
     public wx3(Context context) {
         super(null, context, true);
-        this.V = new dd6(this);
+        this.V = new fd6(this);
     }
 
     @Override
@@ -68,27 +68,27 @@ public final class wx3 extends lza {
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         CharacterStyle characterStyle;
-        dd6 dd6Var = this.V;
-        if (dd6Var != null) {
+        fd6 fd6Var = this.V;
+        if (fd6Var != null) {
             Layout layout = getLayout();
             ClickableSpan a = a((int) motionEvent.getX(), (int) motionEvent.getY());
             if (a != null && motionEvent.getAction() == 0) {
-                hd6 hd6Var = new hd6(a, null, motionEvent.getX(), motionEvent.getY(), 0);
-                this.W = hd6Var;
-                dd6Var.a(hd6Var, null);
+                jd6 jd6Var = new jd6(a, null, motionEvent.getX(), motionEvent.getY(), 0);
+                this.W = jd6Var;
+                fd6Var.a(jd6Var, null);
                 SpannableString spannableString = new SpannableString(layout.getText());
                 int spanStart = spannableString.getSpanStart(this.W.i);
                 int spanEnd = spannableString.getSpanEnd(this.W.i);
-                wc6 b = this.W.b();
+                yc6 b = this.W.b();
                 b.d(layout, spanStart, getPaddingTop());
                 layout.getSelectionPath(spanStart, spanEnd, b);
-                bm.g3(new fp3(this, hd6Var, a, (byte) 2), ViewConfiguration.getLongPressTimeout());
+                bm.g3(new fp3(this, jd6Var, a, (byte) 2), ViewConfiguration.getLongPressTimeout());
                 return true;
             }
             if (motionEvent.getAction() == 1) {
-                dd6Var.e(true);
-                hd6 hd6Var2 = this.W;
-                if (hd6Var2 != null && (characterStyle = hd6Var2.i) == a) {
+                fd6Var.e(true);
+                jd6 jd6Var2 = this.W;
+                if (jd6Var2 != null && (characterStyle = jd6Var2.i) == a) {
                     if (characterStyle != null) {
                         ((ClickableSpan) characterStyle).onClick(this);
                     }
@@ -98,7 +98,7 @@ public final class wx3 extends lza {
                 this.W = null;
             }
             if (motionEvent.getAction() == 3) {
-                dd6Var.e(true);
+                fd6Var.e(true);
                 this.W = null;
             }
         }

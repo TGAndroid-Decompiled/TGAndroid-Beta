@@ -1,17 +1,31 @@
 package defpackage;
-public final class nef implements gz7 {
-    public static final nef a = new Object();
 
-    static {
-        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)));
+import android.content.Context;
+public final class nef implements jdf {
+    public final a96 a;
+    public final bcf b;
+
+    public nef(Context context, bcf bcfVar) {
+        this.b = bcfVar;
+        c71 c71Var = c71.e;
+        tfc.b(context);
+        qfc c = tfc.a().c(c71Var);
+        if (c71.d.contains(new o64("json"))) {
+            new a96(new def(c, (byte) 0));
+        }
+        this.a = new a96(new def(c, (byte) 1));
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+    public final void a(oy oyVar) {
+        ya0 ya0Var;
+        this.b.getClass();
+        sfc sfcVar = (sfc) this.a.get();
+        if (oyVar.b) {
+            ya0Var = ya0.a(oyVar.k());
+        } else {
+            ya0Var = new ya0(null, oyVar.k(), pv8.b, null);
         }
-        throw new ClassCastException();
+        sfcVar.a(ya0Var, new rfc((byte) 0));
     }
 }

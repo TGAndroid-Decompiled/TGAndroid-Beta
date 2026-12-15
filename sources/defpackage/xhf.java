@@ -1,6 +1,13 @@
 package defpackage;
 public abstract class xhf {
-    public static int a(int i) {
-        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
+    public final byte a = 1;
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return ((jsf) this).b.toString();
+            default:
+                return super.toString();
+        }
     }
 }

@@ -1,34 +1,29 @@
 package defpackage;
 
-import org.webrtc.MediaConstraints;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.PeerConnection;
-import org.webrtc.SdpObserver;
 public final class dd8 implements NativeLifecycleLock.NativeRunnable {
     public final byte a;
     public final PeerConnection b;
-    public final SdpObserver c;
-    public final MediaConstraints d;
+    public final boolean c;
 
-    public dd8(PeerConnection peerConnection, SdpObserver sdpObserver, MediaConstraints mediaConstraints, byte b) {
+    public dd8(PeerConnection peerConnection, boolean z, byte b) {
         this.a = b;
         this.b = peerConnection;
-        this.c = sdpObserver;
-        this.d = mediaConstraints;
+        this.c = z;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        MediaConstraints mediaConstraints = this.d;
-        SdpObserver sdpObserver = this.c;
+        boolean z = this.c;
         PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                peerConnection.lambda$createOffer$4(sdpObserver, mediaConstraints);
+                peerConnection.lambda$setAudioRecording$11(z);
                 return;
             default:
-                peerConnection.lambda$createAnswer$5(sdpObserver, mediaConstraints);
+                peerConnection.lambda$setAudioPlayout$10(z);
                 return;
         }
     }

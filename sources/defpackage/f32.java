@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import java.io.Serializable;
-public final class f32 implements y22, xmc, ymc {
+public final class f32 implements y22, anc, bnc {
     public final l32 a;
 
     public f32(l32 l32Var) {
@@ -21,8 +21,8 @@ public final class f32 implements y22, xmc, ymc {
     }
 
     @Override
-    public final Boolean i(iic iicVar, View view, Integer num, Float f, Float f2) {
-        this.a.e0(iicVar, view);
+    public final Boolean i(kic kicVar, View view, Integer num, Float f, Float f2) {
+        this.a.e0(kicVar, view);
         return Boolean.TRUE;
     }
 
@@ -31,6 +31,6 @@ public final class f32 implements y22, xmc, ymc {
         Integer num = (Integer) number;
         Float f = (Float) serializable;
         Float f2 = (Float) serializable2;
-        this.a.e0((iic) obj, (View) obj2);
+        this.a.e0((kic) obj, (View) obj2);
     }
 }

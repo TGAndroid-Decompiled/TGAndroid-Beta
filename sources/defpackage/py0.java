@@ -17,36 +17,36 @@ public final class py0 extends FrameLayout {
     public boolean e;
     public boolean f;
 
-    public py0(int i, ayb aybVar, Context context) {
+    public py0(int i, cyb cybVar, Context context) {
         super(context);
         int i2;
         int i3;
         this.f = false;
         this.d = i;
         if (i != 4) {
-            setBackgroundDrawable(eyb.J0(aybVar, false));
+            setBackgroundDrawable(gyb.J0(cybVar, false));
         }
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
-        gzb.s(imageView, eyb.D5, aybVar, PorterDuff.Mode.MULTIPLY);
-        if (ii6.a0) {
+        izb.s(imageView, gyb.D5, cybVar, PorterDuff.Mode.MULTIPLY);
+        if (ki6.a0) {
             i2 = 5;
         } else {
             i2 = 3;
         }
-        addView(imageView, j3f.e(56, 48, i2 | 16));
+        addView(imageView, l3f.e(56, 48, i2 | 16));
         ImageView imageView2 = new ImageView(context);
         this.c = imageView2;
         imageView2.setScaleType(scaleType);
-        gzb.s(imageView2, eyb.b7, aybVar, PorterDuff.Mode.SRC_IN);
-        if (ii6.a0) {
+        izb.s(imageView2, gyb.b7, cybVar, PorterDuff.Mode.SRC_IN);
+        if (ki6.a0) {
             i3 = 3;
         } else {
             i3 = 5;
         }
-        addView(imageView2, j3f.e(56, 48, i3 | 16));
+        addView(imageView2, l3f.e(56, 48, i3 | 16));
         an anVar = new an(context);
         this.a = anVar;
         anVar.setLines(1);
@@ -56,26 +56,26 @@ public final class py0 extends FrameLayout {
         if (i != 0 && i != 4) {
             if (i == 1) {
                 anVar.setGravity(17);
-                gzb.X(anVar, eyb.d5, aybVar);
+                izb.X(anVar, gyb.d5, cybVar);
                 anVar.setTextSize(1, 14.0f);
                 anVar.setTypeface(bm.o());
-                addView(anVar, j3f.c(-1.0f, -1));
+                addView(anVar, l3f.c(-1.0f, -1));
                 return;
             } else if (i == 2) {
                 anVar.setGravity(17);
-                gzb.X(anVar, eyb.Bi, aybVar);
+                izb.X(anVar, gyb.Bi, cybVar);
                 anVar.setTextSize(1, 14.0f);
                 anVar.setTypeface(bm.o());
-                anVar.setBackground(wxb.e(eyb.u0(eyb.xi, aybVar), 6.0f));
-                addView(anVar, j3f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+                anVar.setBackground(yxb.e(gyb.u0(gyb.xi, cybVar), 6.0f));
+                addView(anVar, l3f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
                 return;
             } else {
                 return;
             }
         }
-        gzb.X(anVar, eyb.d5, aybVar);
+        izb.X(anVar, gyb.d5, cybVar);
         anVar.setTextSize(1, 16.0f);
-        addView(anVar, j3f.e(-2, -2, (ii6.a0 ? 5 : 3) | 16));
+        addView(anVar, l3f.e(-2, -2, (ki6.a0 ? 5 : 3) | 16));
     }
 
     public final void a(CharSequence charSequence, int i, Drawable drawable, boolean z) {
@@ -109,7 +109,7 @@ public final class py0 extends FrameLayout {
             imageView.setImageResource(i);
         }
         imageView.setVisibility(0);
-        boolean z2 = ii6.a0;
+        boolean z2 = ki6.a0;
         if (z) {
             if (z2) {
                 f2 = 21.0f;
@@ -117,16 +117,16 @@ public final class py0 extends FrameLayout {
                 f2 = 72.0f;
             }
             int M3 = bm.M(f2);
-            if (ii6.a0) {
+            if (ki6.a0) {
                 f5 = 72.0f;
             }
             anVar.setPadding(M3, 0, bm.M(f5), 0);
-            if (ii6.a0) {
+            if (ki6.a0) {
                 M = 0;
             } else {
                 M = bm.M(5.0f);
             }
-            if (ii6.a0) {
+            if (ki6.a0) {
                 i2 = bm.M(5.0f);
             } else {
                 i2 = 5;
@@ -140,7 +140,7 @@ public final class py0 extends FrameLayout {
             f = 72.0f;
         }
         int M4 = bm.M(f);
-        if (ii6.a0) {
+        if (ki6.a0) {
             f4 = 72.0f;
         }
         anVar.setPadding(M4, 0, bm.M(f4), 0);

@@ -3,7 +3,7 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
-public class p02 extends hb9 {
+public class p02 extends jb9 {
     public final gn E;
     public final m02 F;
     public n02 r;

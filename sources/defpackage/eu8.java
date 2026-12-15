@@ -1,73 +1,17 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.b0;
-public final class eu8 extends tt8 {
-    public final byte r = 1;
-    public final dg9 s;
+import java.util.ArrayList;
+public final class eu8 extends m14 {
+    public final hu8 M1;
 
-    public eu8(b0 b0Var, Context context) {
-        super(context, null);
-        this.s = b0Var;
+    public eu8(hu8 hu8Var, zv0 zv0Var, Context context, cyb cybVar, ArrayList arrayList) {
+        super(zv0Var, context, cybVar, arrayList);
+        this.M1 = hu8Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        ayb aybVar;
-        boolean o;
-        ayb aybVar2;
-        byte b = this.r;
-        dg9 dg9Var = this.s;
-        ImageView imageView = this.c;
-        switch (b) {
-            case 0:
-                RectF rectF = bm.P;
-                rectF.set(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
-                fu8 fu8Var = (fu8) ((wy0) dg9Var).d;
-                fu8Var.g2.d(0, 0.0f, 0, getMeasuredWidth(), -this.f.e, fu8Var.V1);
-                canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), fu8Var.g2.f);
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                float M = bm.M(10.0f);
-                RectF rectF2 = bm.P;
-                rectF2.set(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
-                PremiumPreviewFragment premiumPreviewFragment = ((b0) dg9Var).c;
-                premiumPreviewFragment.T.reset();
-                premiumPreviewFragment.T.postScale(1.0f, premiumPreviewFragment.O / 100.0f, 0.0f, 0.0f);
-                premiumPreviewFragment.T.postTranslate(0.0f, -this.f.e);
-                premiumPreviewFragment.S.setLocalMatrix(premiumPreviewFragment.T);
-                canvas.drawRoundRect(rectF2, M, M, premiumPreviewFragment.U);
-                aybVar = ((e) premiumPreviewFragment).resourceProvider;
-                if (aybVar != null) {
-                    aybVar2 = ((e) premiumPreviewFragment).resourceProvider;
-                    o = aybVar2.a();
-                } else {
-                    o = eyb.I.o();
-                }
-                if (o) {
-                    float M2 = bm.M(1.0f);
-                    premiumPreviewFragment.R.setStrokeWidth(M2);
-                    canvas.save();
-                    canvas.translate(rectF2.left, rectF2.top);
-                    rectF2.offset(-rectF2.left, -rectF2.top);
-                    float f = M2 / 2.0f;
-                    rectF2.inset(f, f);
-                    canvas.drawRoundRect(rectF2, M, M, premiumPreviewFragment.R);
-                    canvas.restore();
-                }
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    public eu8(wy0 wy0Var, Context context, ayb aybVar) {
-        super(context, aybVar);
-        this.s = wy0Var;
+    public final void B0() {
+        this.M1.dismiss();
     }
 }

@@ -1,76 +1,92 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.widget.FrameLayout;
-public final class dna extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final una c;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
+public final class dna implements qv7 {
+    public final TLRPC.Dialog a;
+    public final AtomicReference b;
+    public final View c;
+    public final wna d;
 
-    public dna(una unaVar, boolean z, byte b) {
-        this.a = b;
-        this.c = unaVar;
-        this.b = z;
+    public dna(wna wnaVar, TLRPC.Dialog dialog, AtomicReference atomicReference, View view) {
+        this.d = wnaVar;
+        this.a = dialog;
+        this.b = atomicReference;
+        this.c = view;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        una unaVar = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet[] animatorSetArr = unaVar.K1;
-                AnimatorSet animatorSet = animatorSetArr[0];
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    animatorSetArr[0] = null;
-                    return;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        boolean z;
+        float f;
+        wna wnaVar = this.d;
+        gg9 gg9Var = wnaVar.v1;
+        una unaVar = wnaVar.C1;
+        a aVar = wnaVar.q2;
+        long longValue = ((Long) objArr[0]).longValue();
+        TLRPC.Dialog dialog = this.a;
+        if (longValue == (-dialog.id)) {
+            ArrayList arrayList = unaVar.f;
+            AtomicReference atomicReference = this.b;
+            if ((arrayList == null && oj7.s1(wnaVar.a).j4.l(-dialog.id) != null) || atomicReference.get() == null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            unaVar.f = oj7.s1(wnaVar.a).j4.l(-dialog.id);
+            unaVar.d = wlc.w(oj7.s1(wnaVar.a).X1(Long.valueOf(dialog.id)));
+            unaVar.e = wlc.x(oj7.s1(wnaVar.a).X1(Long.valueOf(dialog.id)));
+            if (z) {
+                unaVar.f();
+            }
+            if (unaVar.f != null) {
+                uv7.f(wnaVar.a).n(this, uv7.v5);
+            }
+            if (z) {
+                gg9Var.setVisibility(0);
+                gg9Var.setAlpha(0.0f);
+                aVar.setVisibility(0);
+                aVar.setAlpha(0.0f);
+                if (wlc.w(oj7.s1(wnaVar.a).X1(Long.valueOf(dialog.id)))) {
+                    aVar.setTitle(si3.t(oj7.s1(wnaVar.a).X1(Long.valueOf(dialog.id))));
+                    aVar.setSubtitle(ki6.M0(2131745303, null));
+                } else if (bf2.o0(wnaVar.a, dialog.id)) {
+                    int i3 = wnaVar.a;
+                    aVar.setTitle(ps4.i(i3, oj7.s1(i3).M0(Long.valueOf(-dialog.id)), false));
+                    aVar.setSubtitle(ki6.M0(2131745303, null));
+                } else {
+                    aVar.setTitle(oj7.s1(wnaVar.a).M0(Long.valueOf(-dialog.id)).title);
+                    aVar.setSubtitle(ki6.M0(2131745283, null));
                 }
-                return;
-            default:
-                if (animator.equals(unaVar.u1)) {
-                    unaVar.u1 = null;
-                    return;
+                wnaVar.D2 = wnaVar.C2;
+                pza pzaVar = wnaVar.s2;
+                if (pzaVar != null) {
+                    pzaVar.d();
                 }
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        una unaVar = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet[] animatorSetArr = unaVar.K1;
-                AnimatorSet animatorSet = animatorSetArr[0];
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    if (!z) {
-                        unaVar.J1[0].setVisibility(4);
-                    }
-                    animatorSetArr[0] = null;
-                    return;
+                int[] iArr = new int[2];
+                pza pzaVar2 = new pza(new vo4(0.0f));
+                qza qzaVar = new qza(1000.0f);
+                gw1 gw1Var = wnaVar.W1;
+                if (gw1Var != null && gw1Var.b) {
+                    f = 10.0f;
+                } else {
+                    f = 800.0f;
                 }
-                return;
-            default:
-                FrameLayout frameLayout = unaVar.m1;
-                if (animator.equals(unaVar.u1)) {
-                    if (!z) {
-                        unaVar.i1.setVisibility(4);
-                        FrameLayout frameLayout2 = unaVar.T1;
-                        if (frameLayout2 != null && frameLayout == null) {
-                            frameLayout2.setVisibility(4);
-                        }
-                        unaVar.l1.setVisibility(4);
-                    } else if (frameLayout != null) {
-                        frameLayout.setVisibility(4);
-                    }
-                    unaVar.u1 = null;
-                    return;
+                qzaVar.b(f);
+                qzaVar.a(1.0f);
+                pzaVar2.m = qzaVar;
+                wnaVar.s2 = pzaVar2;
+                pzaVar2.b(new oma(this, this.c, iArr, (byte) 1));
+                wnaVar.s2.a(new qx0(this, (byte) 12));
+                wnaVar.s2.h();
+                if (atomicReference.get() != null) {
+                    bm.r((Runnable) atomicReference.get());
+                    atomicReference.set(null);
                 }
-                return;
+            }
         }
     }
 }

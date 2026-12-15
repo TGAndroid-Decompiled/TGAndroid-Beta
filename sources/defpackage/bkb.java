@@ -1,654 +1,344 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.drawable.BitmapDrawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class bkb extends vy0 implements ov7 {
-    public static final int T1 = 0;
-    public boolean A1;
-    public boolean B1;
-    public int C1;
-    public int D1;
-    public boolean E1;
-    public HashMap F1;
-    public int G1;
-    public final Paint H1;
-    public ArrayList I1;
-    public jjb J1;
-    public zmc K1;
-    public njb L1;
-    public zmc M1;
-    public hkb N1;
-    public final boolean O1;
-    public boolean P1;
-    public boolean Q1;
-    public BitmapDrawable R1;
-    public gkb S1;
-    public rs1 h1;
-    public TLRPC.InputPeer i1;
-    public final ArrayList j1;
-    public final HashMap k1;
-    public int l1;
-    public final ArrayList m1;
-    public final ArrayList n1;
-    public final HashMap o1;
-    public int p1;
-    public final HashSet q1;
-    public boolean r1;
-    public boolean s1;
-    public boolean t1;
-    public boolean u1;
-    public boolean v1;
-    public boolean w1;
-    public int x1;
-    public int y1;
-    public final ArrayList z1;
+public final class bkb {
+    public final int a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final HashMap d;
+    public final ArrayList e;
+    public final ArrayList f;
 
-    public bkb(Context context, int i, s83 s83Var) {
-        super(1, (ayb) s83Var, context, true);
-        boolean z;
-        char c;
-        boolean z2 = true;
-        ArrayList arrayList = new ArrayList();
-        this.j1 = arrayList;
-        HashMap hashMap = new HashMap();
-        this.k1 = hashMap;
-        char c2 = 0;
-        this.l1 = 0;
+    public bkb(int i, ArrayList arrayList) {
         ArrayList arrayList2 = new ArrayList();
-        this.m1 = arrayList2;
-        ArrayList arrayList3 = new ArrayList();
-        this.n1 = arrayList3;
-        HashMap hashMap2 = new HashMap();
-        this.o1 = hashMap2;
-        this.p1 = 0;
-        this.q1 = new HashSet();
-        this.r1 = true;
-        this.s1 = true;
-        this.t1 = false;
-        this.u1 = true;
-        this.v1 = true;
-        this.w1 = false;
-        this.x1 = 0;
-        this.y1 = 1;
-        this.z1 = new ArrayList();
-        this.C1 = 1;
-        this.D1 = 4;
-        this.F1 = new HashMap();
-        this.G1 = 86400;
-        this.H1 = new Paint(1);
-        this.O1 = true;
-        this.P1 = false;
-        this.G1 = i;
-        String string = mj7.s1(this.a).a4.getString("story_prv_contacts", null);
-        if (string != null) {
-            String[] split = string.split(",");
-            arrayList3.clear();
-            for (String str : split) {
-                try {
-                    arrayList3.add(Long.valueOf(Long.parseLong(str)));
-                } catch (Exception unused) {
-                }
-            }
-        }
-        String string2 = mj7.s1(this.a).a4.getString("story_prv_grpcontacts", null);
-        if (string2 != null) {
-            String[] split2 = string2.split(";");
-            hashMap2.clear();
-            int i2 = 0;
-            while (i2 < split2.length) {
-                String[] split3 = split2[i2].split(",");
-                if (split3.length > 0) {
-                    try {
-                        long parseLong = Long.parseLong(split3[c2]);
-                        z = z2;
-                        ArrayList arrayList4 = new ArrayList();
-                        c = c2;
-                        for (int i3 = z; i3 < split3.length; i3++) {
-                            arrayList4.add(Long.valueOf(Long.parseLong(split3[i3])));
-                        }
-                        hashMap2.put(Long.valueOf(parseLong), arrayList4);
-                    } catch (Exception unused2) {
+        this.b = arrayList2;
+        this.c = new ArrayList();
+        this.d = new HashMap();
+        this.e = new ArrayList();
+        this.f = new ArrayList();
+        int i2 = 0;
+        if (a(arrayList, TLRPC.TL_privacyValueAllowAll.class) != null) {
+            this.a = 4;
+            arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowAll());
+            TLRPC.TL_privacyValueDisallowUsers tL_privacyValueDisallowUsers = (TLRPC.TL_privacyValueDisallowUsers) a(arrayList, TLRPC.TL_privacyValueDisallowUsers.class);
+            if (tL_privacyValueDisallowUsers != null) {
+                TLRPC.TL_inputPrivacyValueDisallowUsers tL_inputPrivacyValueDisallowUsers = new TLRPC.TL_inputPrivacyValueDisallowUsers();
+                oj7 s1 = oj7.s1(i);
+                while (i2 < tL_privacyValueDisallowUsers.users.size()) {
+                    Long l = tL_privacyValueDisallowUsers.users.get(i2);
+                    l.getClass();
+                    TLRPC.InputUser q1 = s1.q1(s1.X1(l));
+                    if (!(q1 instanceof TLRPC.TL_inputUserEmpty)) {
+                        tL_inputPrivacyValueDisallowUsers.users.add(q1);
+                        this.c.add(l);
+                        this.e.add(q1);
                     }
                     i2++;
-                    c2 = c;
-                    z2 = z;
                 }
-                z = z2;
-                c = c2;
-                i2++;
-                c2 = c;
-                z2 = z;
+                this.b.add(tL_inputPrivacyValueDisallowUsers);
             }
-        }
-        boolean z3 = z2;
-        ?? r23 = c2;
-        String string3 = mj7.s1(this.a).a4.getString("story_prv_everyoneexcept", null);
-        if (string3 != null) {
-            String[] split4 = string3.split(",");
-            arrayList.clear();
-            for (int i4 = r23 == true ? 1 : 0; i4 < split4.length; i4++) {
-                try {
-                    arrayList.add(Long.valueOf(Long.parseLong(split4[i4])));
-                } catch (Exception unused3) {
-                }
-            }
-        }
-        String string4 = mj7.s1(this.a).a4.getString("story_prv_grpeveryoneexcept", null);
-        if (string4 != null) {
-            String[] split5 = string4.split(";");
-            hashMap.clear();
-            for (int i5 = r23 == true ? 1 : 0; i5 < split5.length; i5++) {
-                String[] split6 = split5[i5].split(",");
-                if (split6.length > 0) {
-                    try {
-                        long parseLong2 = Long.parseLong(split6[r23 == true ? 1 : 0]);
-                        ArrayList arrayList5 = new ArrayList();
-                        for (int i6 = z3; i6 < split6.length; i6++) {
-                            arrayList5.add(Long.valueOf(Long.parseLong(split6[i6])));
-                        }
-                        hashMap.put(Long.valueOf(parseLong2), arrayList5);
-                    } catch (Exception unused4) {
-                    }
-                }
-            }
-        }
-        String string5 = mj7.s1(this.a).a4.getString("story_prv_excluded", null);
-        if (string5 != null) {
-            String[] split7 = string5.split(",");
-            arrayList2.clear();
-            for (int i7 = r23 == true ? 1 : 0; i7 < split7.length; i7++) {
-                try {
-                    arrayList2.add(Long.valueOf(Long.parseLong(split7[i7])));
-                } catch (Exception unused5) {
-                }
-            }
-        }
-        this.p1 = H0(arrayList3, hashMap2).size();
-        this.l1 = H0(arrayList, hashMap).size();
-        this.s1 = !mj7.s1(this.a).a4.getBoolean("story_noforwards", r23);
-        this.t1 = mj7.s1(this.a).a4.getBoolean("story_keep", z3);
-        F0(context);
-        this.h1.setAdapter(new cjb(this, context, (byte) 0));
-        am7 a0 = am7.a0(this.a);
-        a0.a.b(new teb(this, a0, (byte) 24));
-        mj7.s1(this.a).O1().R();
-        mj7.s1(this.a).O1().T();
-    }
-
-    public static HashSet H0(ArrayList arrayList, HashMap hashMap) {
-        HashSet hashSet = new HashSet();
-        if (arrayList != null) {
-            hashSet.addAll(arrayList);
-        }
-        if (hashMap != null) {
-            for (ArrayList arrayList2 : hashMap.values()) {
-                hashSet.addAll(arrayList2);
-            }
-        }
-        return hashSet;
-    }
-
-    @Override
-    public final boolean A() {
-        View currentView = this.h1.getCurrentView();
-        if (currentView instanceof vjb) {
-            return ((vjb) currentView).T;
-        }
-        return true;
-    }
-
-    public final void A0() {
-        View[] viewPages;
-        pjb pjbVar;
-        for (View view : this.h1.getViewPages()) {
-            if ((view instanceof vjb) && (pjbVar = ((vjb) view).y) != null) {
-                bm.w1(pjbVar.b);
-            }
-        }
-    }
-
-    public final void B0(zjb zjbVar, Runnable runnable, boolean z) {
-        ArrayList arrayList = new ArrayList();
-        if (this.I1 != null) {
-            mj7 s1 = mj7.s1(this.a);
-            for (int i = 0; i < this.I1.size(); i++) {
-                String str = (String) this.I1.get(i);
-                TLObject c2 = s1.c2(str);
-                if (c2 instanceof TLRPC.User) {
-                    TLRPC.User user = (TLRPC.User) c2;
-                    TLRPC.User X1 = s1.X1(Long.valueOf(user.id));
-                    if (X1 != null) {
-                        user = X1;
-                    }
-                    if (!user.bot && !zjbVar.b(user)) {
-                        arrayList.add(str);
-                    }
-                }
-            }
-        }
-        o61 o61Var = null;
-        if (!arrayList.isEmpty() && !z) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            for (int i2 = 0; i2 < Math.min(2, arrayList.size()); i2++) {
-                if (i2 > 0) {
-                    spannableStringBuilder.append((CharSequence) ", ");
-                }
-                SpannableString spannableString = new SpannableString("@" + ((String) arrayList.get(i2)));
-                spannableString.setSpan(new fic(bm.o()), 0, spannableString.length(), 33);
-                spannableStringBuilder.append((CharSequence) spannableString);
-            }
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.H0, getContext());
-            String M0 = ii6.M0(2131744046, null);
-            de deVar = alertDialog$Builder.a;
-            deVar.S = M0;
-            deVar.U = bm.J2(ii6.M0(2131744045, null), spannableStringBuilder, "%s");
-            alertDialog$Builder.j(ii6.M0(2131746387, null), new fd8(this, zjbVar, runnable, (byte) 16));
-            dt8.z(null, 2131752564, alertDialog$Builder, null);
-            return;
-        }
-        View view = this.h1.getViewPages()[0];
-        if (view instanceof vjb) {
-            o61Var = ((vjb) view).w;
-        }
-        if (o61Var != null) {
-            o61Var.setLoading(true);
-        }
-        jjb jjbVar = this.J1;
-        if (jjbVar != null) {
-            jjbVar.c(zjbVar, this.r1, this.s1, this.t1, this.w1, this.i1, this.x1, new teb(o61Var, runnable, (byte) 26), new y8b(o61Var, (byte) 18));
+        } else if (a(arrayList, TLRPC.TL_privacyValueAllowCloseFriends.class) != null) {
+            this.a = 1;
+            arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowCloseFriends());
         } else {
-            runnable.run();
-        }
-    }
-
-    public final ArrayList C0() {
-        ArrayList D0 = D0();
-        int i = 0;
-        while (i < D0.size()) {
-            TLObject tLObject = (TLObject) D0.get(i);
-            if ((tLObject instanceof TLRPC.User) && !((TLRPC.User) tLObject).close_friend) {
-                D0.remove(i);
-                i--;
-            }
-            i++;
-        }
-        return D0;
-    }
-
-    public final ArrayList D0() {
-        TLRPC.User X1;
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = by2.r(this.a).f0;
-        if (arrayList2 == null || arrayList2.isEmpty()) {
-            by2.r(this.a).A(0L, false);
-        }
-        mj7 s1 = mj7.s1(this.a);
-        if (arrayList2 != null) {
-            for (int i = 0; i < arrayList2.size(); i++) {
-                TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) arrayList2.get(i);
-                if (tL_contact != null && (X1 = s1.X1(Long.valueOf(tL_contact.user_id))) != null && !tlc.D(X1) && !X1.bot && X1.id != 777000) {
-                    arrayList.add(X1);
-                }
-            }
-        }
-        return arrayList;
-    }
-
-    public final int E0(TLRPC.Chat chat) {
-        Integer num;
-        int i;
-        TLRPC.ChatFull N0 = mj7.s1(this.a).N0(chat.id);
-        if (N0 != null && (i = N0.participants_count) > 0) {
-            return i;
-        }
-        HashMap hashMap = this.F1;
-        if (hashMap != null && (num = (Integer) hashMap.get(Long.valueOf(chat.id))) != null) {
-            return num.intValue();
-        }
-        return chat.participants_count;
-    }
-
-    @Override
-    public final void F() {
-        sv7.f(this.a).n(this, sv7.N);
-        sv7.f(this.a).n(this, sv7.d3);
-        sv7.f(this.a).n(this, sv7.f3);
-        super.F();
-    }
-
-    public final void F0(Context context) {
-        e41.a(this.c, new zz((byte) 14));
-        sv7.f(this.a).b(this, sv7.N);
-        sv7.f(this.a).b(this, sv7.d3);
-        sv7.f(this.a).b(this, sv7.f3);
-        int i = eyb.b5;
-        this.H1.setColor(eyb.u0(i, this.H0));
-        I(i);
-        this.b = new ijb(this, context);
-        rs1 rs1Var = new rs1((byte) 8, context, this);
-        this.h1 = rs1Var;
-        int i2 = this.s0;
-        rs1Var.setPadding(i2, 0, i2, 0);
-        this.b.addView(this.h1, j3f.e(-1, -1, 119));
-    }
-
-    public final void G0(boolean z) {
-        View[] viewPages;
-        this.P1 = z;
-        rs1 rs1Var = this.h1;
-        if (rs1Var != null) {
-            for (View view : rs1Var.getViewPages()) {
-                if (view instanceof vjb) {
-                    vjb vjbVar = (vjb) view;
-                    vjbVar.h(false);
-                    vjbVar.f(false);
-                }
-            }
-        }
-    }
-
-    public final void I0(int i) {
-        View[] viewPages;
-        this.y1 = i;
-        rs1 rs1Var = this.h1;
-        if (rs1Var != null) {
-            for (View view : rs1Var.getViewPages()) {
-                if (view instanceof vjb) {
-                    ((vjb) view).f(false);
-                }
-            }
-        }
-    }
-
-    public final void J0(Bitmap bitmap) {
-        BitmapDrawable bitmapDrawable;
-        View[] viewPages;
-        if (bitmap == null) {
-            bitmapDrawable = null;
-        } else {
-            bitmapDrawable = new BitmapDrawable(bitmap);
-        }
-        this.R1 = bitmapDrawable;
-        rs1 rs1Var = this.h1;
-        if (rs1Var != null) {
-            for (View view : rs1Var.getViewPages()) {
-                if (view instanceof vjb) {
-                    vjb vjbVar = (vjb) view;
-                    vjbVar.h(false);
-                    vjbVar.f(false);
-                }
-            }
-        }
-    }
-
-    public final void K0() {
-        this.A1 = true;
-        View[] viewPages = this.h1.getViewPages();
-        View view = viewPages[0];
-        if (view instanceof vjb) {
-            vjb vjbVar = (vjb) view;
-            vjbVar.b(vjbVar.a);
-        }
-        View view2 = viewPages[1];
-        if (view2 instanceof vjb) {
-            vjb vjbVar2 = (vjb) view2;
-            vjbVar2.b(vjbVar2.a);
-        }
-    }
-
-    public final void L0(TLRPC.InputPeer inputPeer) {
-        this.i1 = inputPeer;
-        this.q1.clear();
-        View[] viewPages = this.h1.getViewPages();
-        View view = viewPages[0];
-        if (view instanceof vjb) {
-            vjb vjbVar = (vjb) view;
-            vjbVar.b(vjbVar.a);
-        }
-        View view2 = viewPages[1];
-        if (view2 instanceof vjb) {
-            vjb vjbVar2 = (vjb) view2;
-            vjbVar2.b(vjbVar2.a);
-        }
-    }
-
-    public final void M0(zjb zjbVar) {
-        if (zjbVar != null) {
-            HashMap hashMap = zjbVar.d;
-            int i = zjbVar.a;
-            ArrayList arrayList = zjbVar.c;
-            this.D1 = i;
-            if (i == 2) {
-                ArrayList arrayList2 = this.m1;
-                arrayList2.clear();
-                arrayList2.addAll(arrayList);
-            } else if (i == 3) {
-                ArrayList arrayList3 = this.n1;
-                arrayList3.clear();
-                arrayList3.addAll(arrayList);
-                HashMap hashMap2 = this.o1;
-                hashMap2.clear();
-                hashMap2.putAll(hashMap);
-                this.p1 = H0(arrayList3, hashMap2).size();
-            } else if (i == 4) {
-                ArrayList arrayList4 = this.j1;
-                arrayList4.clear();
-                arrayList4.addAll(arrayList);
-                HashMap hashMap3 = this.k1;
-                hashMap3.clear();
-                hashMap3.putAll(hashMap);
-                this.l1 = H0(arrayList4, hashMap3).size();
-            }
-            if (i == 5) {
-                this.E1 = true;
-                this.C1 = 5;
-                ArrayList arrayList5 = this.z1;
-                arrayList5.clear();
-                arrayList5.addAll(zjbVar.f);
-                this.h1.setPosition(1);
-            }
-            View[] viewPages = this.h1.getViewPages();
-            View view = viewPages[0];
-            if (view instanceof vjb) {
-                vjb vjbVar = (vjb) view;
-                vjbVar.b(vjbVar.a);
-            }
-            View view2 = viewPages[1];
-            if (view2 instanceof vjb) {
-                vjb vjbVar2 = (vjb) view2;
-                vjbVar2.b(vjbVar2.a);
-            }
-        }
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        rs1 rs1Var = this.h1;
-        if (rs1Var != null) {
-            int i3 = 0;
-            if (i == sv7.N) {
-                View[] viewPages = rs1Var.getViewPages();
-                View view = viewPages[0];
-                if (view instanceof vjb) {
-                    ((vjb) view).h(true);
-                }
-                View view2 = viewPages[1];
-                if (view2 instanceof vjb) {
-                    ((vjb) view2).h(true);
-                }
-            } else if (i == sv7.d3) {
-                View[] viewPages2 = rs1Var.getViewPages();
-                while (i3 < viewPages2.length) {
-                    View view3 = viewPages2[i3];
-                    if (view3 instanceof vjb) {
-                        vjb vjbVar = (vjb) view3;
-                        int i4 = vjbVar.a;
-                        if (i4 == 6) {
-                            vjbVar.a(true);
-                        } else if (i4 == 0) {
-                            vjbVar.h(true);
-                        }
+            TLRPC.TL_privacyValueAllowUsers tL_privacyValueAllowUsers = (TLRPC.TL_privacyValueAllowUsers) a(arrayList, TLRPC.TL_privacyValueAllowUsers.class);
+            if (tL_privacyValueAllowUsers != null) {
+                this.a = 3;
+                TLRPC.TL_inputPrivacyValueAllowUsers tL_inputPrivacyValueAllowUsers = new TLRPC.TL_inputPrivacyValueAllowUsers();
+                oj7 s12 = oj7.s1(i);
+                while (i2 < tL_privacyValueAllowUsers.users.size()) {
+                    Long l2 = tL_privacyValueAllowUsers.users.get(i2);
+                    l2.getClass();
+                    TLRPC.InputUser q12 = s12.q1(s12.X1(l2));
+                    if (!(q12 instanceof TLRPC.TL_inputUserEmpty)) {
+                        tL_inputPrivacyValueAllowUsers.users.add(q12);
+                        this.c.add(l2);
+                        this.e.add(q12);
                     }
-                    i3++;
+                    i2++;
                 }
-            } else if (i == sv7.f3) {
-                View[] viewPages3 = rs1Var.getViewPages();
-                while (i3 < viewPages3.length) {
-                    View view4 = viewPages3[i3];
-                    if (view4 instanceof vjb) {
-                        vjb vjbVar2 = (vjb) view4;
-                        if (vjbVar2.a == 0) {
-                            vjbVar2.h(true);
+                this.b.add(tL_inputPrivacyValueAllowUsers);
+            } else if (a(arrayList, TLRPC.TL_privacyValueAllowContacts.class) != null) {
+                this.a = 2;
+                arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowContacts());
+                TLRPC.TL_privacyValueDisallowUsers tL_privacyValueDisallowUsers2 = (TLRPC.TL_privacyValueDisallowUsers) a(arrayList, TLRPC.TL_privacyValueDisallowUsers.class);
+                if (tL_privacyValueDisallowUsers2 != null) {
+                    TLRPC.TL_inputPrivacyValueDisallowUsers tL_inputPrivacyValueDisallowUsers2 = new TLRPC.TL_inputPrivacyValueDisallowUsers();
+                    oj7 s13 = oj7.s1(i);
+                    while (i2 < tL_privacyValueDisallowUsers2.users.size()) {
+                        Long l3 = tL_privacyValueDisallowUsers2.users.get(i2);
+                        l3.getClass();
+                        TLRPC.InputUser q13 = s13.q1(s13.X1(l3));
+                        if (!(q13 instanceof TLRPC.TL_inputUserEmpty)) {
+                            tL_inputPrivacyValueDisallowUsers2.users.add(q13);
+                            this.c.add(l3);
+                            this.e.add(q13);
                         }
+                        i2++;
                     }
-                    i3++;
+                    this.b.add(tL_inputPrivacyValueDisallowUsers2);
                 }
-            }
-        }
-    }
-
-    @Override
-    public final void dismiss() {
-        zjb zjbVar;
-        zjb zjbVar2;
-        zmc zmcVar = this.K1;
-        ArrayList arrayList = this.m1;
-        HashMap hashMap = this.k1;
-        ArrayList arrayList2 = this.j1;
-        HashMap hashMap2 = this.o1;
-        ArrayList arrayList3 = this.n1;
-        if (zmcVar != null) {
-            int i = this.D1;
-            if (i == 3) {
-                zjbVar2 = new zjb(this.D1, this.a, new ArrayList(H0(arrayList3, hashMap2)));
-                ArrayList arrayList4 = zjbVar2.c;
-                arrayList4.clear();
-                arrayList4.addAll(arrayList3);
-                HashMap hashMap3 = zjbVar2.d;
-                hashMap3.clear();
-                hashMap3.putAll(hashMap2);
-            } else if (i == 4) {
-                zjbVar2 = new zjb(this.D1, this.a, new ArrayList(H0(arrayList2, hashMap)));
-                ArrayList arrayList5 = zjbVar2.c;
-                arrayList5.clear();
-                arrayList5.addAll(arrayList2);
-                HashMap hashMap4 = zjbVar2.d;
-                hashMap4.clear();
-                hashMap4.putAll(hashMap);
             } else {
-                int i2 = this.a;
-                if (i == 2) {
-                    zjbVar = new zjb(i, i2, arrayList);
+                this.a = 4;
+            }
+        }
+    }
+
+    public static TLRPC.PrivacyRule a(ArrayList arrayList, Class cls) {
+        for (int i = 0; i < arrayList.size(); i++) {
+            TLRPC.PrivacyRule privacyRule = (TLRPC.PrivacyRule) arrayList.get(i);
+            if (cls.isInstance(privacyRule)) {
+                return privacyRule;
+            }
+        }
+        return null;
+    }
+
+    public final boolean b(TLRPC.User user) {
+        if (user == null) {
+            return false;
+        }
+        ArrayList arrayList = this.c;
+        int i = this.a;
+        if (i == 4) {
+            return !arrayList.contains(Long.valueOf(user.id));
+        }
+        if (i == 2) {
+            if (arrayList.contains(Long.valueOf(user.id)) || !user.contact) {
+                return false;
+            }
+            return true;
+        } else if (i == 1) {
+            return user.close_friend;
+        } else {
+            if (i == 3) {
+                if (arrayList.contains(Long.valueOf(user.id))) {
+                    return true;
+                }
+                for (ArrayList arrayList2 : this.d.values()) {
+                    if (arrayList2.contains(Long.valueOf(user.id))) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+    }
+
+    public final String toString() {
+        TLRPC.InputPrivacyRule inputPrivacyRule;
+        TLRPC.InputPrivacyRule inputPrivacyRule2;
+        int size;
+        ArrayList arrayList = this.f;
+        if (!arrayList.isEmpty()) {
+            return ki6.G(arrayList.size(), "StoryPrivacyRecipients", new Object[0]);
+        }
+        ArrayList arrayList2 = this.b;
+        if (arrayList2.isEmpty()) {
+            return ki6.M0(2131744090, null);
+        }
+        TLRPC.InputPrivacyRule inputPrivacyRule3 = (TLRPC.InputPrivacyRule) arrayList2.get(0);
+        int i = this.a;
+        if (i == 4) {
+            if (arrayList2.size() >= 2) {
+                inputPrivacyRule2 = (TLRPC.InputPrivacyRule) arrayList2.get(1);
+            } else {
+                inputPrivacyRule2 = null;
+            }
+            if ((inputPrivacyRule2 instanceof TLRPC.TL_inputPrivacyValueDisallowUsers) && (size = ((TLRPC.TL_inputPrivacyValueDisallowUsers) inputPrivacyRule2).users.size()) > 0) {
+                return ki6.G(size, "StoryPrivacyEveryoneExclude", new Object[0]);
+            }
+            return ki6.M0(2131744102, null);
+        } else if (i == 1) {
+            return ki6.M0(2131744109, null);
+        } else {
+            if (i == 3 && (inputPrivacyRule3 instanceof TLRPC.TL_inputPrivacyValueAllowUsers)) {
+                return ki6.G(((TLRPC.TL_inputPrivacyValueAllowUsers) inputPrivacyRule3).users.size(), "StoryPrivacyContacts", new Object[0]);
+            }
+            if (i == 2) {
+                if (arrayList2.size() >= 2) {
+                    inputPrivacyRule = (TLRPC.InputPrivacyRule) arrayList2.get(1);
                 } else {
-                    zjbVar = new zjb(i, i2, (ArrayList) null);
+                    inputPrivacyRule = null;
                 }
-                zjbVar2 = zjbVar;
+                if (inputPrivacyRule instanceof TLRPC.TL_inputPrivacyValueDisallowUsers) {
+                    int size2 = ((TLRPC.TL_inputPrivacyValueDisallowUsers) inputPrivacyRule).users.size();
+                    if (size2 > 0) {
+                        return ki6.G(size2, "StoryPrivacyContactsExclude", new Object[0]);
+                    }
+                    return ki6.M0(2131744117, null);
+                }
+                return ki6.M0(2131744117, null);
+            } else if (i == 0) {
+                if (inputPrivacyRule3 instanceof TLRPC.TL_inputPrivacyValueAllowUsers) {
+                    int size3 = ((TLRPC.TL_inputPrivacyValueAllowUsers) inputPrivacyRule3).users.size();
+                    if (size3 <= 0) {
+                        return ki6.M0(2131744090, null);
+                    }
+                    return ki6.G(size3, "StoryPrivacyContacts", new Object[0]);
+                }
+                return ki6.M0(2131744090, null);
+            } else {
+                return ki6.M0(2131744090, null);
             }
-            this.K1.a(zjbVar2);
-            this.K1 = null;
-        }
-        e41.h(this.c);
-        StringBuilder sb = new StringBuilder();
-        for (Map.Entry entry : hashMap2.entrySet()) {
-            if (sb.length() > 0) {
-                sb.append(";");
-            }
-            sb.append(entry.getKey());
-            sb.append(",");
-            sb.append(TextUtils.join(",", (Iterable) entry.getValue()));
-        }
-        StringBuilder sb2 = new StringBuilder();
-        for (Map.Entry entry2 : hashMap.entrySet()) {
-            if (sb2.length() > 0) {
-                sb2.append(";");
-            }
-            sb2.append(entry2.getKey());
-            sb2.append(",");
-            sb2.append(TextUtils.join(",", (Iterable) entry2.getValue()));
-        }
-        mj7.s1(this.a).a4.edit().putString("story_prv_everyoneexcept", TextUtils.join(",", arrayList2)).putString("story_prv_grpeveryoneexcept", sb2.toString()).putString("story_prv_contacts", TextUtils.join(",", arrayList3)).putString("story_prv_grpcontacts", sb.toString()).putString("story_prv_excluded", TextUtils.join(",", arrayList)).putBoolean("story_noforwards", !this.s1).putBoolean("story_keep", this.t1).apply();
-        super.dismiss();
-    }
-
-    @Override
-    public final void l0() {
-        super.l0();
-        try {
-            this.H1.setColor(eyb.u0(eyb.b5, this.H0));
-            ViewGroup viewGroup = this.b;
-            if (viewGroup != null) {
-                viewGroup.invalidate();
-            }
-        } catch (Exception e) {
-            cg4.g(e, true);
         }
     }
 
-    @Override
-    public final void onBackPressed() {
-        if (this.h1.getCurrentPosition() > 0) {
-            A0();
-            rs1 rs1Var = this.h1;
-            rs1Var.E(rs1Var.getCurrentPosition() - 1);
-            return;
-        }
-        super.onBackPressed();
+    public bkb() {
+        ArrayList arrayList = new ArrayList();
+        this.b = arrayList;
+        this.c = new ArrayList();
+        this.d = new HashMap();
+        this.e = new ArrayList();
+        this.f = new ArrayList();
+        this.a = 4;
+        arrayList.add(new TLRPC.TL_inputPrivacyValueAllowAll());
     }
 
-    public final void z0(boolean z) {
-        View[] viewPages;
-        this.u1 = z;
-        rs1 rs1Var = this.h1;
-        if (rs1Var != null) {
-            for (View view : rs1Var.getViewPages()) {
-                if (view instanceof vjb) {
-                    ((vjb) view).f(false);
+    public bkb(int i, int i2, ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList();
+        this.b = arrayList2;
+        this.c = new ArrayList();
+        this.d = new HashMap();
+        this.e = new ArrayList();
+        ArrayList arrayList3 = new ArrayList();
+        this.f = arrayList3;
+        this.a = i;
+        int i3 = 0;
+        if (i == 4) {
+            arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowAll());
+            if (i2 < 0 || arrayList == null || arrayList.isEmpty()) {
+                return;
+            }
+            TLRPC.TL_inputPrivacyValueDisallowUsers tL_inputPrivacyValueDisallowUsers = new TLRPC.TL_inputPrivacyValueDisallowUsers();
+            while (i3 < arrayList.size()) {
+                Long l = (Long) arrayList.get(i3);
+                l.longValue();
+                this.c.add(l);
+                oj7 s1 = oj7.s1(i2);
+                TLRPC.InputUser q1 = s1.q1(s1.X1(l));
+                if (!(q1 instanceof TLRPC.TL_inputUserEmpty)) {
+                    tL_inputPrivacyValueDisallowUsers.users.add(q1);
+                    this.e.add(q1);
+                }
+                i3++;
+            }
+            this.b.add(tL_inputPrivacyValueDisallowUsers);
+        } else if (i == 1) {
+            arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowCloseFriends());
+        } else if (i == 2) {
+            arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowContacts());
+            if (i2 < 0 || arrayList == null || arrayList.isEmpty()) {
+                return;
+            }
+            TLRPC.TL_inputPrivacyValueDisallowUsers tL_inputPrivacyValueDisallowUsers2 = new TLRPC.TL_inputPrivacyValueDisallowUsers();
+            while (i3 < arrayList.size()) {
+                Long l2 = (Long) arrayList.get(i3);
+                l2.longValue();
+                this.c.add(l2);
+                oj7 s12 = oj7.s1(i2);
+                TLRPC.InputUser q12 = s12.q1(s12.X1(l2));
+                if (!(q12 instanceof TLRPC.TL_inputUserEmpty)) {
+                    tL_inputPrivacyValueDisallowUsers2.users.add(q12);
+                    this.e.add(q12);
+                }
+                i3++;
+            }
+            this.b.add(tL_inputPrivacyValueDisallowUsers2);
+        } else if (i != 3) {
+            if (i != 5 || arrayList == null) {
+                return;
+            }
+            arrayList3.addAll(arrayList);
+        } else {
+            TLRPC.TL_inputPrivacyValueAllowUsers tL_inputPrivacyValueAllowUsers = new TLRPC.TL_inputPrivacyValueAllowUsers();
+            if (i2 >= 0 && arrayList != null && !arrayList.isEmpty()) {
+                while (i3 < arrayList.size()) {
+                    Long l3 = (Long) arrayList.get(i3);
+                    l3.longValue();
+                    this.c.add(l3);
+                    oj7 s13 = oj7.s1(i2);
+                    TLRPC.InputUser q13 = s13.q1(s13.X1(l3));
+                    if (!(q13 instanceof TLRPC.TL_inputUserEmpty)) {
+                        tL_inputPrivacyValueAllowUsers.users.add(q13);
+                        this.e.add(q13);
+                    }
+                    i3++;
                 }
             }
+            this.b.add(tL_inputPrivacyValueAllowUsers);
         }
     }
 
-    public bkb(Context context, ayb aybVar) {
-        super(1, aybVar, context, true);
-        this.j1 = new ArrayList();
-        this.k1 = new HashMap();
-        this.l1 = 0;
-        this.m1 = new ArrayList();
-        this.n1 = new ArrayList();
-        this.o1 = new HashMap();
-        this.p1 = 0;
-        this.q1 = new HashSet();
-        this.r1 = true;
-        this.s1 = true;
-        this.t1 = false;
-        this.u1 = true;
-        this.v1 = true;
-        this.w1 = false;
-        this.x1 = 0;
-        this.y1 = 1;
-        this.z1 = new ArrayList();
-        this.C1 = 1;
-        this.D1 = 4;
-        this.F1 = new HashMap();
-        this.G1 = 86400;
-        this.H1 = new Paint(1);
-        this.O1 = true;
-        this.P1 = false;
-        F0(context);
-        this.h1.setAdapter(new cjb(this, context, (byte) 1));
+    public bkb(int i, ArrayList arrayList, int i2) {
+        ArrayList arrayList2 = new ArrayList();
+        this.b = arrayList2;
+        this.c = new ArrayList();
+        this.d = new HashMap();
+        this.e = new ArrayList();
+        this.f = new ArrayList();
+        this.a = i;
+        int i3 = 0;
+        if (i == 4) {
+            arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowAll());
+            if (arrayList.isEmpty()) {
+                return;
+            }
+            TLRPC.TL_inputPrivacyValueDisallowUsers tL_inputPrivacyValueDisallowUsers = new TLRPC.TL_inputPrivacyValueDisallowUsers();
+            while (i3 < arrayList.size()) {
+                TLRPC.InputUser inputUser = (TLRPC.InputUser) arrayList.get(i3);
+                if (inputUser != null) {
+                    tL_inputPrivacyValueDisallowUsers.users.add(inputUser);
+                    this.c.add(Long.valueOf(inputUser.user_id));
+                    this.e.add(inputUser);
+                }
+                i3++;
+            }
+            this.b.add(tL_inputPrivacyValueDisallowUsers);
+        } else if (i == 1) {
+            arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowCloseFriends());
+        } else if (i == 2) {
+            arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowContacts());
+            if (arrayList.isEmpty()) {
+                return;
+            }
+            TLRPC.TL_inputPrivacyValueDisallowUsers tL_inputPrivacyValueDisallowUsers2 = new TLRPC.TL_inputPrivacyValueDisallowUsers();
+            while (i3 < arrayList.size()) {
+                TLRPC.InputUser inputUser2 = (TLRPC.InputUser) arrayList.get(i3);
+                if (inputUser2 != null) {
+                    tL_inputPrivacyValueDisallowUsers2.users.add(inputUser2);
+                    this.c.add(Long.valueOf(inputUser2.user_id));
+                    this.e.add(inputUser2);
+                }
+                i3++;
+            }
+            this.b.add(tL_inputPrivacyValueDisallowUsers2);
+        } else if (i != 3) {
+            if (i == 5) {
+                while (i3 < arrayList.size()) {
+                    TLRPC.InputUser inputUser3 = (TLRPC.InputUser) arrayList.get(i3);
+                    if (inputUser3 != null) {
+                        this.f.add(Long.valueOf(inputUser3.user_id));
+                    }
+                    i3++;
+                }
+            }
+        } else {
+            TLRPC.TL_inputPrivacyValueAllowUsers tL_inputPrivacyValueAllowUsers = new TLRPC.TL_inputPrivacyValueAllowUsers();
+            if (!arrayList.isEmpty()) {
+                while (i3 < arrayList.size()) {
+                    TLRPC.InputUser inputUser4 = (TLRPC.InputUser) arrayList.get(i3);
+                    if (inputUser4 != null) {
+                        tL_inputPrivacyValueAllowUsers.users.add(inputUser4);
+                        this.c.add(Long.valueOf(inputUser4.user_id));
+                        this.e.add(inputUser4);
+                    }
+                    i3++;
+                }
+            }
+            this.b.add(tL_inputPrivacyValueAllowUsers);
+        }
     }
 }

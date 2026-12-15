@@ -1,60 +1,94 @@
 package defpackage;
 
+import android.os.Bundle;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class sab extends xsc {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final FrameLayout d;
-    public final tbb e;
+public final class sab implements wf9, qb4 {
+    public final vbb a;
 
-    public sab(tbb tbbVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
-        this.e = tbbVar;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = frameLayout;
+    public sab(vbb vbbVar) {
+        this.a = vbbVar;
     }
 
     @Override
-    public final View d(int i) {
-        tbb tbbVar = this.e;
-        if (tbbVar.o0) {
-            return tbbVar.j0;
-        }
-        if (this.a) {
-            if (i != 0) {
-                i--;
+    public final boolean c(int i, View view) {
+        final vbb vbbVar = this.a;
+        de[] deVarArr = vbbVar.h0;
+        abb abbVar = vbbVar.X;
+        int i2 = abbVar.J;
+        if (i >= i2 && i <= abbVar.K) {
+            final db7 db7Var = ((sbb) vbbVar.z0.get(i - i2)).b;
+            if (!db7Var.y4()) {
+                v06 K = v06.K(vbbVar, view);
+                K.b(2131232388, ki6.M0(2131743104, null), new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b = r3;
+                        db7 db7Var2 = db7Var;
+                        vbb vbbVar2 = vbbVar;
+                        switch (b) {
+                            case 0:
+                                vbbVar2.presentFragment(new od7(db7Var2));
+                                return;
+                            default:
+                                Bundle bundle = new Bundle();
+                                bundle.putLong("chat_id", vbbVar2.b);
+                                bundle.putInt("message_id", db7Var2.f1());
+                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
+                                vbbVar2.presentFragment(new gw1(bundle), false);
+                                return;
+                        }
+                    }
+                }, false);
+                K.b(2131232265, ki6.M0(2131743105, null), new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b = r3;
+                        db7 db7Var2 = db7Var;
+                        vbb vbbVar2 = vbbVar;
+                        switch (b) {
+                            case 0:
+                                vbbVar2.presentFragment(new od7(db7Var2));
+                                return;
+                            default:
+                                Bundle bundle = new Bundle();
+                                bundle.putLong("chat_id", vbbVar2.b);
+                                bundle.putInt("message_id", db7Var2.f1());
+                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
+                                vbbVar2.presentFragment(new gw1(bundle), false);
+                                return;
+                        }
+                    }
+                }, false);
+                K.Z(vbbVar.T.b1(view, false));
+                K.c0();
+                return true;
             }
-            return this.d;
-        }
-        if (this.b) {
-            if (i == 0) {
-                return tbbVar.j0;
+        } else {
+            int i3 = abbVar.V;
+            if (i >= i3 && i <= abbVar.W) {
+                ((obb) vbbVar.R.get(i - i3)).c(vbbVar.a, vbbVar, deVarArr, true);
+                return true;
             }
-            i--;
+            int i4 = abbVar.S;
+            if (i >= i4 && i <= abbVar.T) {
+                ((obb) vbbVar.P.get(i - i4)).c(vbbVar.a, vbbVar, deVarArr, true);
+                return true;
+            }
+            int i5 = abbVar.Y;
+            if (i >= i5 && i <= abbVar.Z) {
+                ((obb) vbbVar.Q.get(i - i5)).c(vbbVar.a, vbbVar, deVarArr, true);
+                return true;
+            }
         }
-        if (this.c && i == 0) {
-            return tbbVar.k0;
-        }
-        return this.d;
+        return false;
     }
 
     @Override
-    public final int e() {
-        if (this.e.o0) {
-            return 1;
-        }
-        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
+    public final void u(int i, float f, float f2, rb4 rb4Var) {
+        this.a.u0();
     }
 
     @Override
-    public final int h(int i) {
-        return i;
-    }
-
-    @Override
-    public final void b(View view, int i, int i2) {
+    public final void E(float f, int i) {
     }
 }

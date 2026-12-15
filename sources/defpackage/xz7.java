@@ -1,106 +1,78 @@
 package defpackage;
 
-import android.util.Log;
+import java.security.cert.CertificateParsingException;
+import java.security.cert.X509Certificate;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
-import java.util.Iterator;
 import java.util.List;
-import java.util.ListIterator;
-public final class xz7 extends o56 implements tv4 {
-    public final byte b;
-    public final e08 c;
+import java.util.Locale;
+import java.util.regex.Pattern;
+import javax.net.ssl.HostnameVerifier;
+import javax.net.ssl.SSLException;
+import javax.net.ssl.SSLSession;
+public final class xz7 implements HostnameVerifier {
+    public static final xz7 a = new Object();
+    public static final Pattern b = Pattern.compile("([0-9a-fA-F]*:[0-9a-fA-F:.]*)|([\\d.]+)");
 
-    public xz7(e08 e08Var, byte b) {
-        super(1);
-        this.b = b;
-        this.c = e08Var;
+    public static List a(X509Certificate x509Certificate, int i) {
+        Integer num;
+        String str;
+        ArrayList arrayList = new ArrayList();
+        try {
+            Collection<List<?>> subjectAlternativeNames = x509Certificate.getSubjectAlternativeNames();
+            if (subjectAlternativeNames == null) {
+                return Collections.EMPTY_LIST;
+            }
+            for (List<?> list : subjectAlternativeNames) {
+                if (list != null && list.size() >= 2 && (num = (Integer) list.get(0)) != null && num.intValue() == i && (str = (String) list.get(1)) != null) {
+                    arrayList.add(str);
+                }
+            }
+            return arrayList;
+        } catch (CertificateParsingException unused) {
+            return Collections.EMPTY_LIST;
+        }
+    }
+
+    public static boolean b(java.lang.String r18, java.security.cert.X509Certificate r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xz7.b(java.lang.String, java.security.cert.X509Certificate):boolean");
+    }
+
+    public static boolean c(String str, String str2) {
+        if (str != null && str.length() != 0 && !str.startsWith(".") && !str.endsWith("..") && str2 != null && str2.length() != 0 && !str2.startsWith(".") && !str2.endsWith("..")) {
+            if (!str.endsWith(".")) {
+                str = str.concat(".");
+            }
+            if (!str2.endsWith(".")) {
+                str2 = str2.concat(".");
+            }
+            String lowerCase = str2.toLowerCase(Locale.US);
+            if (!lowerCase.contains("*")) {
+                return str.equals(lowerCase);
+            }
+            if (lowerCase.startsWith("*.") && lowerCase.indexOf(42, 1) == -1 && str.length() >= lowerCase.length() && !"*.".equals(lowerCase)) {
+                String substring = lowerCase.substring(1);
+                if (str.endsWith(substring)) {
+                    int length = str.length() - substring.length();
+                    if (length <= 0 || str.lastIndexOf(46, length - 1) == -1) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
+        }
+        return false;
     }
 
     @Override
-    public final Object invoke(Object obj) {
-        Object obj2;
-        byte b = this.b;
-        ojc ojcVar = ojc.a;
-        e08 e08Var = this.c;
-        Object obj3 = null;
-        switch (b) {
-            case 0:
-                ((qe0) obj).getClass();
-                kt ktVar = e08Var.b;
-                ListIterator listIterator = ktVar.listIterator(ktVar.c);
-                while (true) {
-                    if (listIterator.hasPrevious()) {
-                        Object previous = listIterator.previous();
-                        if (((au4) previous).a) {
-                            obj3 = previous;
-                        }
-                    }
-                }
-                au4 au4Var = (au4) obj3;
-                e08Var.c = au4Var;
-                if (au4Var != null) {
-                    iu4 iu4Var = au4Var.d;
-                    if (iu4.K(3)) {
-                        Log.d("FragmentManager", "handleOnBackStarted. PREDICTIVE_BACK = true fragment manager " + iu4Var);
-                    }
-                    iu4Var.x();
-                    iu4Var.y(new hu4(iu4Var), false);
-                }
-                return ojcVar;
-            default:
-                qe0 qe0Var = (qe0) obj;
-                qe0Var.getClass();
-                au4 au4Var2 = e08Var.c;
-                if (au4Var2 == null) {
-                    kt ktVar2 = e08Var.b;
-                    ListIterator listIterator2 = ktVar2.listIterator(ktVar2.c);
-                    while (true) {
-                        if (listIterator2.hasPrevious()) {
-                            obj2 = listIterator2.previous();
-                            if (((au4) obj2).a) {
-                            }
-                        } else {
-                            obj2 = null;
-                        }
-                    }
-                    au4Var2 = (au4) obj2;
-                }
-                if (au4Var2 != null) {
-                    iu4 iu4Var2 = au4Var2.d;
-                    if (iu4.K(2)) {
-                        Log.v("FragmentManager", "handleOnBackProgressed. PREDICTIVE_BACK = true fragment manager " + iu4Var2);
-                    }
-                    if (iu4Var2.h != null) {
-                        Iterator it = iu4Var2.f(0, 1, new ArrayList(Collections.singletonList(iu4Var2.h))).iterator();
-                        while (it.hasNext()) {
-                            of3 of3Var = (of3) it.next();
-                            of3Var.getClass();
-                            if (iu4.K(2)) {
-                                Log.v("FragmentManager", "SpecialEffectsController: Processing Progress " + qe0Var.c);
-                            }
-                            ArrayList arrayList = of3Var.c;
-                            ArrayList arrayList2 = new ArrayList();
-                            int size = arrayList.size();
-                            int i = 0;
-                            while (i < size) {
-                                Object obj4 = arrayList.get(i);
-                                i++;
-                                ((gya) obj4).getClass();
-                                ko2.d(null, arrayList2);
-                            }
-                            List k = eo2.k(eo2.m(arrayList2));
-                            int size2 = k.size();
-                            for (int i2 = 0; i2 < size2; i2++) {
-                                ((fya) k.get(i2)).b(qe0Var, of3Var.a);
-                            }
-                        }
-                        Iterator it2 = iu4Var2.n.iterator();
-                        if (it2.hasNext()) {
-                            throw e37.l(it2);
-                        }
-                    }
-                }
-                return ojcVar;
+    public final boolean verify(String str, SSLSession sSLSession) {
+        try {
+            return b(str, (X509Certificate) sSLSession.getPeerCertificates()[0]);
+        } catch (SSLException unused) {
+            return false;
         }
     }
 }

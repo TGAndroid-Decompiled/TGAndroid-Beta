@@ -1,73 +1,18 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.os.Build;
 import android.view.View;
 import android.view.WindowInsets;
 public abstract class lrc {
-    public static void a(WindowInsets windowInsets, View view) {
-        View.OnApplyWindowInsetsListener onApplyWindowInsetsListener = (View.OnApplyWindowInsetsListener) view.getTag(2131296700);
-        if (onApplyWindowInsetsListener != null) {
-            onApplyWindowInsetsListener.onApplyWindowInsets(view, windowInsets);
-        }
+    public static WindowInsets a(View view, WindowInsets windowInsets) {
+        int i = xrc.a;
+        return view.dispatchApplyWindowInsets(windowInsets);
     }
 
-    public static pdd b(View view, pdd pddVar, Rect rect) {
-        WindowInsets g = pddVar.g();
-        if (g != null) {
-            return pdd.h(view, view.computeSystemWindowInsets(g, rect));
-        }
-        rect.setEmpty();
-        return pddVar;
+    public static WindowInsets b(View view, WindowInsets windowInsets) {
+        return view.onApplyWindowInsets(windowInsets);
     }
 
-    public static ColorStateList c(View view) {
-        return view.getBackgroundTintList();
-    }
-
-    public static PorterDuff.Mode d(View view) {
-        return view.getBackgroundTintMode();
-    }
-
-    public static float e(View view) {
-        return view.getElevation();
-    }
-
-    public static void f(View view, ColorStateList colorStateList) {
-        view.setBackgroundTintList(colorStateList);
-    }
-
-    public static void g(View view, PorterDuff.Mode mode) {
-        view.setBackgroundTintMode(mode);
-    }
-
-    public static void h(View view, float f) {
-        view.setElevation(f);
-    }
-
-    public static void i(View view, wz7 wz7Var) {
-        View.OnApplyWindowInsetsListener onApplyWindowInsetsListener;
-        if (wz7Var != null) {
-            onApplyWindowInsetsListener = new krc(view, wz7Var);
-        } else {
-            onApplyWindowInsetsListener = null;
-        }
-        if (Build.VERSION.SDK_INT < 30) {
-            view.setTag(2131296689, onApplyWindowInsetsListener);
-        }
-        if (view.getTag(2131296688) != null) {
-            return;
-        }
-        if (onApplyWindowInsetsListener != null) {
-            view.setOnApplyWindowInsetsListener(onApplyWindowInsetsListener);
-        } else {
-            view.setOnApplyWindowInsetsListener((View.OnApplyWindowInsetsListener) view.getTag(2131296700));
-        }
-    }
-
-    public static void j(View view) {
-        view.stopNestedScroll();
+    public static void c(View view) {
+        view.requestApplyInsets();
     }
 }

@@ -7,7 +7,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.regex.Pattern;
 import org.telegram.tgnet.TLRPC;
-public final class c14 extends dg9 {
+public final class c14 extends fg9 {
     public final m14 c;
 
     public c14(m14 m14Var) {
@@ -15,8 +15,8 @@ public final class c14 extends dg9 {
     }
 
     @Override
-    public final boolean D(fh9 fh9Var) {
-        if (fh9Var.f == 1) {
+    public final boolean D(hh9 hh9Var) {
+        if (hh9Var.f == 1) {
             return true;
         }
         return false;
@@ -55,7 +55,7 @@ public final class c14 extends dg9 {
         ArrayList arrayList;
         m14 m14Var = this.c;
         y04 y04Var = m14Var.k1;
-        if (!glc.h(m14Var.a).p() && (arrayList = y04Var.b) != null && arrayList.size() == 1 && bb7.W3((TLRPC.TL_messages_stickerSet) y04Var.b.get(0))) {
+        if (!ilc.h(m14Var.a).p() && (arrayList = y04Var.b) != null && arrayList.size() == 1 && db7.W3((TLRPC.TL_messages_stickerSet) y04Var.b.get(0))) {
             r1 = 1;
         } else {
             r1 = 0;
@@ -127,12 +127,12 @@ public final class c14 extends dg9 {
     }
 
     @Override
-    public final void t(defpackage.fh9 r17, int r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c14.t(fh9, int):void");
+    public final void t(defpackage.hh9 r17, int r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c14.t(hh9, int):void");
     }
 
     @Override
-    public final fh9 x(ViewGroup viewGroup, int i) {
+    public final hh9 x(ViewGroup viewGroup, int i) {
         View view;
         View view2;
         m14 m14Var = this.c;
@@ -142,7 +142,7 @@ public final class c14 extends dg9 {
             boolean z = true;
             if (i == 1) {
                 ?? view3 = new View(m14Var.getContext());
-                view3.a = new vt5[2];
+                view3.a = new xt5[2];
                 view = view3;
             } else {
                 if (i == 2) {
@@ -155,18 +155,18 @@ public final class c14 extends dg9 {
                     view2 = new TextView(m14Var.getContext());
                 } else if (i == 4) {
                     view2 = new View(m14Var.getContext());
-                    int i2 = eyb.wf;
+                    int i2 = gyb.wf;
                     Pattern pattern = m14.L1;
-                    gzb.h(i2, m14Var.H0, view2);
-                    rg9 rg9Var = new rg9(-1, bm.h1());
-                    ((ViewGroup.MarginLayoutParams) rg9Var).topMargin = bm.M(14.0f);
-                    view2.setLayoutParams(rg9Var);
+                    izb.h(i2, m14Var.H0, view2);
+                    tg9 tg9Var = new tg9(-1, bm.h1());
+                    ((ViewGroup.MarginLayoutParams) tg9Var).topMargin = bm.M(14.0f);
+                    view2.setLayoutParams(tg9Var);
                 } else {
                     view = null;
                 }
                 view = view2;
             }
         }
-        return new fh9(view);
+        return new hh9(view);
     }
 }

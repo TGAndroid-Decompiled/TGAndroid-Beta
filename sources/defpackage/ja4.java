@@ -6,10 +6,10 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 public final class ja4 extends LinearLayout {
     public final ImageView a;
-    public final gd6 b;
-    public final gd6 c;
+    public final id6 b;
+    public final id6 c;
 
-    public ja4(int i, ayb aybVar, Context context) {
+    public ja4(int i, cyb cybVar, Context context) {
         super(context);
         float f;
         float f2;
@@ -29,27 +29,27 @@ public final class ja4 extends LinearLayout {
         setPadding(M, 0, M2, bm.M(f2));
         ImageView imageView = new ImageView(context);
         this.a = imageView;
-        int i2 = eyb.A6;
-        gzb.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
+        int i2 = gyb.A6;
+        izb.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, j3f.t(24, 24, 51, 0, 6, 16, 0));
+        addView(imageView, l3f.t(24, 24, 51, 0, 6, 16, 0));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        gd6 gd6Var = new gd6(context, null);
-        this.b = gd6Var;
-        gd6Var.setTypeface(bm.o());
-        gd6Var.setTextSize(1, 14.0f);
-        gzb.X(gd6Var, i2, aybVar);
-        int i3 = eyb.Rc;
-        gzb.G(gd6Var, i3, aybVar);
-        linearLayout.addView(gd6Var, j3f.t(-1, -2, 7, 0, 0, 0, 3));
-        gd6 gd6Var2 = new gd6(context, null);
-        this.c = gd6Var2;
-        gd6Var2.setTextSize(1, 14.0f);
-        gzb.X(gd6Var2, eyb.t6, aybVar);
-        gzb.G(gd6Var2, i3, aybVar);
-        linearLayout.addView(gd6Var2, j3f.r(-1, -2, 7));
-        addView(linearLayout, j3f.q(-1, -2, 1.0f, 55, 0, 0, 0, 0));
+        id6 id6Var = new id6(context, null);
+        this.b = id6Var;
+        id6Var.setTypeface(bm.o());
+        id6Var.setTextSize(1, 14.0f);
+        izb.X(id6Var, i2, cybVar);
+        int i3 = gyb.Rc;
+        izb.G(id6Var, i3, cybVar);
+        linearLayout.addView(id6Var, l3f.t(-1, -2, 7, 0, 0, 0, 3));
+        id6 id6Var2 = new id6(context, null);
+        this.c = id6Var2;
+        id6Var2.setTextSize(1, 14.0f);
+        izb.X(id6Var2, gyb.t6, cybVar);
+        izb.G(id6Var2, i3, cybVar);
+        linearLayout.addView(id6Var2, l3f.r(-1, -2, 7));
+        addView(linearLayout, l3f.q(-1, -2, 1.0f, 55, 0, 0, 0, 0));
     }
 
     public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {

@@ -1,3 +1,8 @@
 package defpackage;
-public abstract class v39 extends bh0 {
+
+import android.view.Choreographer;
+public abstract class v39 {
+    public static void a(Runnable runnable) {
+        Choreographer.getInstance().postFrameCallback(new kv4(runnable, (byte) 2));
+    }
 }

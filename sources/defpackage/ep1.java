@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.ActionBar.e;
-public final class ep1 implements zmc {
+public final class ep1 implements cnc {
     public final byte a;
     public final long b;
     public final long c;
@@ -29,7 +29,7 @@ public final class ep1 implements zmc {
                 Boolean bool = (Boolean) obj;
                 i = ((e) ((wr1) obj2).b).currentAccount;
                 boolean z = false;
-                e7b v = e7b.v(i, false);
+                g7b v = g7b.v(i, false);
                 if (this.d.longValue() > 0 && bool.booleanValue()) {
                     z = true;
                 }

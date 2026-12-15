@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import android.widget.FrameLayout;
 public final class fl4 extends FrameLayout {
-    public hb9 a;
+    public jb9 a;
 
     @Override
     public final void onMeasure(int i, int i2) {

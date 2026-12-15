@@ -6,8 +6,8 @@ import org.telegram.ui.ActionBar.e;
 public final class yr1 extends aa2 {
     public final gw1 B0;
 
-    public yr1(gw1 gw1Var, Context context, gw1 gw1Var2, boolean z, ayb aybVar) {
-        super(context, gw1Var2, z, aybVar);
+    public yr1(gw1 gw1Var, Context context, gw1 gw1Var2, boolean z, cyb cybVar) {
+        super(context, gw1Var2, z, cybVar);
         this.B0 = gw1Var;
     }
 
@@ -18,7 +18,7 @@ public final class yr1 extends aa2 {
         if (!gw1Var.rb && !gw1Var.isInPreviewMode()) {
             z = ((e) gw1Var).inBubbleMode;
             if (!z && gw1Var.k0 != null && !gw1Var.H3) {
-                if ((!gw1Var.g8() || gw1Var.x4) && !tlc.B(gw1Var.f)) {
+                if ((!gw1Var.g8() || gw1Var.x4) && !wlc.B(gw1Var.f)) {
                     return true;
                 }
                 return false;

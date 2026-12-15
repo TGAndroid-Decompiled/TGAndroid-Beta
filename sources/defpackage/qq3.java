@@ -45,7 +45,7 @@ public final class qq3 {
     public float y;
     public float z;
     public long a = 900;
-    public final i5b c = new i5b(2600);
+    public final k5b c = new k5b(2600);
     public float[] i = new float[0];
     public float[] j = new float[0];
     public final Paint o = new Paint(2);
@@ -89,7 +89,7 @@ public final class qq3 {
                 int[] iArr = this.A;
                 az1Var.getLocationInWindow(iArr);
                 float totalPaddingTop = (az1Var.getTotalPaddingTop() + iArr[1]) - this.w;
-                if (dt8.B(az1Var)) {
+                if (ft8.B(az1Var)) {
                     f3 = az1Var.getOffsetY();
                 } else {
                     f3 = 0.0f;
@@ -103,11 +103,11 @@ public final class qq3 {
                     this.v = i;
                     paint.setColorFilter(new PorterDuffColorFilter(this.v, PorterDuff.Mode.SRC_IN));
                 }
-                i5b i5bVar = this.c;
-                i5bVar.a();
-                i5bVar.e(z);
-                i5bVar.b = dq3.k(z);
-                i5bVar.R = bm.M(10.0f);
+                k5b k5bVar = this.c;
+                k5bVar.a();
+                k5bVar.e(z);
+                k5bVar.b = dq3.k(z);
+                k5bVar.R = bm.M(10.0f);
                 return true;
             } catch (Throwable unused) {
                 return false;
@@ -198,13 +198,13 @@ public final class qq3 {
                             }
                         }
                     }
-                    i5b i5bVar = this.c;
-                    if (i5bVar.d() <= f) {
+                    k5b k5bVar = this.c;
+                    if (k5bVar.d() <= f) {
                         int i11 = i8 + 1;
                         if (i11 * 3 <= fArr.length) {
                             float f2 = max;
-                            float d = ((i5bVar.d() - 0.5f) * f2) + i9;
-                            float d2 = ((i5bVar.d() - 0.5f) * f2) + i7;
+                            float d = ((k5bVar.d() - 0.5f) * f2) + i9;
+                            float d2 = ((k5bVar.d() - 0.5f) * f2) + i7;
                             int i12 = i8 * 3;
                             fArr[i12] = d;
                             fArr[i12 + 1] = d2;

@@ -1,5 +1,5 @@
 package defpackage;
-public final class zg2 implements smc {
+public final class zg2 implements vmc {
     public final byte a;
     public final boolean b;
     public final Object c;

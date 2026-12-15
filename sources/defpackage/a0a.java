@@ -1,62 +1,27 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-public final class a0a implements e55, sm0 {
-    public final RenderNode a;
-    public final un9 b;
-    public boolean c;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
+public final class a0a extends wna {
+    public final f0a Q2;
 
-    public a0a(un9 un9Var) {
-        RenderNode renderNode = new RenderNode("rtmpStreamGlass");
-        this.a = renderNode;
-        this.b = un9Var;
-        float max = Math.max(0.0f, ((((bm.O(9.0f) * 0.57735f) + 0.5f) / 5.0f) - 0.5f) / 0.57735f);
-        renderNode.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
-        renderNode.setPivotX(0.0f);
-        renderNode.setPivotY(0.0f);
-        renderNode.setScaleX(5.0f);
-        renderNode.setScaleY(5.0f);
+    public a0a(f0a f0aVar, Context context, String str, String str2) {
+        super(context, null, str, null, false, str2, null, true);
+        this.Q2 = f0aVar;
     }
 
     @Override
-    public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(f, f2, f3, f4);
-        if (m45.f().a && canvas.isHardwareAccelerated()) {
-            canvas.drawRenderNode(this.a);
+    public final void G0(wo6 wo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (!z) {
+            return;
+        }
+        int m = wo6Var.m();
+        UndoView undoView = this.Q2.J;
+        if (m == 1) {
+            undoView.m(((TLRPC.Dialog) wo6Var.n(0)).id, Integer.valueOf(i), 41);
         } else {
-            canvas.drawColor(-14933463);
+            undoView.k(0L, 41, Integer.valueOf(i), Integer.valueOf(wo6Var.m()), null, null);
         }
-        canvas.restore();
-    }
-
-    public final void a(int i, int i2) {
-        if (!this.c && i > 0 && i2 > 0 && m45.f().a) {
-            int i3 = (i + 4) / 5;
-            int i4 = (i2 + 4) / 5;
-            this.a.setPosition(0, 0, i3, i4);
-            this.c = true;
-            RecordingCanvas beginRecording = this.a.beginRecording(i3, i4);
-            try {
-                beginRecording.scale(0.2f, 0.2f);
-                this.b.k(beginRecording);
-            } finally {
-                this.a.endRecording();
-                this.c = false;
-            }
-        }
-    }
-
-    @Override
-    public final rm0 b() {
-        return new zz9(this);
-    }
-
-    @Override
-    public final void c(rm0 rm0Var) {
     }
 }

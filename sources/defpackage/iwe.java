@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class iwe {
-    public static float a(float f) {
-        return 1.0f - o4f.a(f, 0.0f, 1.0f);
+public final class iwe implements iz7 {
+    public static final iwe a = new Object();
+
+    static {
+        n4c.y(n4c.q(g0e.class, new yyd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

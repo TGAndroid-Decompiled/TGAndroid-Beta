@@ -24,7 +24,7 @@ public final class in3 implements ViewSwitcher.ViewFactory {
         switch (b) {
             case 0:
                 TextView textView = new TextView((Context) obj);
-                gzb.X(textView, eyb.a9, null);
+                izb.X(textView, gyb.a9, null);
                 textView.setTextSize(1, 14.0f);
                 textView.setGravity(17);
                 textView.setLineSpacing(bm.M(2.0f), 1.0f);
@@ -33,12 +33,12 @@ public final class in3 implements ViewSwitcher.ViewFactory {
                 TextView textView2 = new TextView((Context) obj);
                 textView2.setPadding(bm.M(16.0f), bm.M(12.0f), bm.M(16.0f), bm.M(12.0f));
                 textView2.setTextSize(1, 16.0f);
-                gzb.X(textView2, eyb.A6, null);
-                gzb.D(textView2, eyb.B6, null);
+                izb.X(textView2, gyb.A6, null);
+                izb.D(textView2, gyb.B6, null);
                 textView2.setMaxLines(1);
                 textView2.setSingleLine(true);
                 textView2.setEllipsize(TextUtils.TruncateAt.END);
-                if (ii6.a0) {
+                if (ki6.a0) {
                     i = 5;
                 } else {
                     i = 3;
@@ -47,7 +47,7 @@ public final class in3 implements ViewSwitcher.ViewFactory {
                 return textView2;
             case 2:
                 TextView textView3 = new TextView((Context) obj);
-                gzb.X(textView3, eyb.x6, null);
+                izb.X(textView3, gyb.x6, null);
                 textView3.setGravity(1);
                 textView3.setLineSpacing(bm.M(2.0f), 1.0f);
                 textView3.setTextSize(1, 15.0f);
@@ -55,7 +55,7 @@ public final class in3 implements ViewSwitcher.ViewFactory {
             default:
                 PhotoViewer photoViewer = (PhotoViewer) obj;
                 Drawable[] drawableArr = PhotoViewer.f9;
-                return new pl8(photoViewer.F, photoViewer.U1, photoViewer.R, new xi8(photoViewer, (byte) 0), new eo6(photoViewer, (byte) 1));
+                return new rl8(photoViewer.F, photoViewer.U1, photoViewer.R, new zi8(photoViewer, (byte) 0), new go6(photoViewer, (byte) 1));
         }
     }
 }

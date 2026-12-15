@@ -1,35 +1,40 @@
 package defpackage;
-public enum t6c extends c7c {
+public enum t6c extends e7c {
     public t6c() {
-        super("DoctypeSystemIdentifier_doubleQuoted", 62);
+        super("AfterDoctypeSystemKeyword", 60);
     }
 
     @Override
-    public final void c(m4c m4cVar, ul1 ul1Var) {
-        c4c c4cVar = m4cVar.m;
+    public final void c(o4c o4cVar, ul1 ul1Var) {
         char d = ul1Var.d();
-        if (d != 0) {
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
             if (d != '\"') {
-                x4c x4cVar = c7c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        c4cVar.g.append(d);
+                if (d != '\'') {
+                    z4c z4cVar = e7c.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            o4cVar.m(this);
+                            o4cVar.j();
+                            return;
+                        }
+                        o4cVar.l(this);
+                        o4cVar.j();
+                        o4cVar.c = z4cVar;
                         return;
                     }
-                    m4cVar.l(this);
-                    m4cVar.j();
-                    m4cVar.c = x4cVar;
+                    o4cVar.m(this);
+                    o4cVar.j();
+                    o4cVar.c = z4cVar;
                     return;
                 }
-                m4cVar.m(this);
-                m4cVar.j();
-                m4cVar.c = x4cVar;
+                o4cVar.m(this);
+                o4cVar.c = e7c.B0;
                 return;
             }
-            m4cVar.c = c7c.C0;
+            o4cVar.m(this);
+            o4cVar.c = e7c.A0;
             return;
         }
-        m4cVar.m(this);
-        c4cVar.g.append((char) 65533);
+        o4cVar.c = e7c.z0;
     }
 }

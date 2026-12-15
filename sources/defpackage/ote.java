@@ -1,28 +1,17 @@
 package defpackage;
+public final class ote implements iz7 {
+    public static final ote a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class ote extends c4 {
-    public static final Parcelable.Creator<ote> CREATOR = new jee((byte) 28);
-    public final int a;
-    public final long b;
-    public final ArrayList c;
-
-    public ote(int i, long j, ArrayList arrayList) {
-        this.a = i;
-        this.b = j;
-        this.c = arrayList;
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        o9f.q(parcel, 3, 8);
-        parcel.writeLong(this.b);
-        o9f.p(parcel, 4, this.c);
-        o9f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

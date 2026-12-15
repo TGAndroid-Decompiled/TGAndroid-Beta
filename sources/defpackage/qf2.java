@@ -43,7 +43,7 @@ public final class qf2 implements Runnable {
                             String str = user.first_name;
                             l31 l31Var = new l31(gw1Var.getParentActivity(), gw1Var.Ga);
                             l31Var.h(2131624050, "Shield");
-                            qs9.q("UserAddedAsAdminHint", null, 2131743326, new Object[]{str}, l31Var.b);
+                            ss9.q("UserAddedAsAdminHint", null, 2131743326, new Object[]{str}, l31Var.b);
                             e41.g(gw1Var, l31Var, 1500).j();
                             return;
                         }

@@ -5,13 +5,13 @@ public final class it3 implements Runnable {
     public final byte a;
     public final lt3 b;
     public final TLRPC.Document c;
-    public final bb7 d;
+    public final db7 d;
 
-    public it3(lt3 lt3Var, TLRPC.Document document, bb7 bb7Var, byte b) {
+    public it3(lt3 lt3Var, TLRPC.Document document, db7 db7Var, byte b) {
         this.a = b;
         this.b = lt3Var;
         this.c = document;
-        this.d = bb7Var;
+        this.d = db7Var;
     }
 
     @Override

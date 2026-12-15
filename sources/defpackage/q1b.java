@@ -1,32 +1,33 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_stars;
-public final class q1b implements Runnable {
+public final class q1b implements cnc {
     public final byte a;
-    public final w6b b;
-    public final TL_stars.TL_starGiftUnique c;
+    public final v4b b;
+    public final d25 c;
 
-    public q1b(w6b w6bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
+    public q1b(v4b v4bVar, d25 d25Var, byte b) {
         this.a = b;
-        this.b = w6bVar;
-        this.c = tL_starGiftUnique;
+        this.b = v4bVar;
+        this.c = d25Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        w6b w6bVar = this.b;
+        d25 d25Var = this.c;
+        v4b v4bVar = this.b;
+        Boolean bool = (Boolean) obj;
         switch (b) {
             case 0:
-                if (w6bVar instanceof yl9) {
-                    ((yl9) w6bVar).s(tL_starGiftUnique);
+                v4bVar.b2.setLoading(bool.booleanValue());
+                if (d25Var != null) {
+                    d25Var.z0(bool.booleanValue());
                     return;
                 }
                 return;
             default:
-                if (w6bVar instanceof yl9) {
-                    ((yl9) w6bVar).s(tL_starGiftUnique);
+                v4bVar.b2.setLoading(bool.booleanValue());
+                if (d25Var != null) {
+                    d25Var.z0(bool.booleanValue());
                     return;
                 }
                 return;

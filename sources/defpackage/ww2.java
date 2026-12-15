@@ -48,7 +48,7 @@ import org.webrtc.RtpReceiver;
 import org.webrtc.RtpSender;
 import org.webrtc.RtpTransceiver;
 import org.webrtc.StatsObserver;
-public final class ww2 implements vd, Continuation, OnFailureListener, xqb, eg3, cnc, nq3, ny6, SuccessContinuation, tf9, ky, ew2, NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativeRunnable {
+public final class ww2 implements vd, Continuation, OnFailureListener, zqb, eg3, fnc, nq3, py6, SuccessContinuation, vf9, ky, ew2, NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativeRunnable {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -86,34 +86,34 @@ public final class ww2 implements vd, Continuation, OnFailureListener, xqb, eg3,
 
     @Override
     public final void accept(Object obj) {
-        ((e67) obj).k(((kq) this.b).b, (a67) this.c, (pz6) this.d);
+        ((g67) obj).k(((kq) this.b).b, (c67) this.c, (rz6) this.d);
     }
 
     @Override
-    public final oe6 apply(Object obj) {
+    public final qe6 apply(Object obj) {
         byte b = this.a;
         Object obj2 = this.d;
         Object obj3 = this.c;
         Object obj4 = this.b;
         switch (b) {
             case 16:
-                e47 e47Var = (e47) obj4;
-                Handler handler = e47Var.l;
-                oo6 oo6Var = new oo6(e47Var, (b37) obj3, new un6(e47Var, (j57) obj2, (c37) obj, (byte) 13));
-                nja njaVar = new nja(0);
-                String str = pmc.a;
+                g47 g47Var = (g47) obj4;
+                Handler handler = g47Var.l;
+                qo6 qo6Var = new qo6(g47Var, (d37) obj3, new wn6(g47Var, (l57) obj2, (e37) obj, (byte) 13));
+                pja pjaVar = new pja(0);
+                String str = smc.a;
                 ?? obj5 = new Object();
-                pmc.X(handler, new hub(obj5, oo6Var, njaVar, (byte) 14));
+                smc.X(handler, new jub(obj5, qo6Var, pjaVar, (byte) 14));
                 return obj5;
             default:
-                e47 e47Var2 = (e47) obj4;
-                b37 b37Var = (b37) obj3;
-                Handler handler2 = e47Var2.l;
-                oo6 oo6Var2 = new oo6(e47Var2, b37Var, new y37(e47Var2, (s57) obj2, b37Var, (List) obj, (byte) 2));
-                nja njaVar2 = new nja(0);
-                String str2 = pmc.a;
+                g47 g47Var2 = (g47) obj4;
+                d37 d37Var = (d37) obj3;
+                Handler handler2 = g47Var2.l;
+                qo6 qo6Var2 = new qo6(g47Var2, d37Var, new a47(g47Var2, (u57) obj2, d37Var, (List) obj, (byte) 2));
+                pja pjaVar2 = new pja(0);
+                String str2 = smc.a;
                 ?? obj6 = new Object();
-                pmc.X(handler2, new hub(obj6, oo6Var2, njaVar2, (byte) 14));
+                smc.X(handler2, new jub(obj6, qo6Var2, pjaVar2, (byte) 14));
                 return obj6;
         }
     }
@@ -127,22 +127,22 @@ public final class ww2 implements vd, Continuation, OnFailureListener, xqb, eg3,
         int size = arrayList.size();
         int i2 = 0;
         for (int i3 = 0; i3 < size; i3++) {
-            mj7.s1(hh3Var.a).f0(-hh3Var.P1.id, ((Integer) arrayList.get(i3)).intValue(), d);
+            oj7.s1(hh3Var.a).f0(-hh3Var.P1.id, ((Integer) arrayList.get(i3)).intValue(), d);
         }
         int size2 = arrayList2.size();
         while (i2 < size2) {
             Object obj = arrayList2.get(i2);
             i2++;
-            mj7.s1(hh3Var.a).f0(hh3Var.T1, ((Integer) obj).intValue(), d);
+            oj7.s1(hh3Var.a).f0(hh3Var.T1, ((Integer) obj).intValue(), d);
         }
     }
 
     public final boolean c(TLRPC.Message message) {
         p pVar = (p) this.b;
-        gr5 gr5Var = (gr5) this.c;
+        ir5 ir5Var = (ir5) this.c;
         Activity activity = (Activity) this.d;
-        if (bb7.C1(message.peer_id) == pVar.m0.id && (message.action instanceof TLRPC.TL_messageActionPaymentSent)) {
-            bm.f3(new y37(pVar, gr5Var, activity, message, (byte) 17));
+        if (db7.C1(message.peer_id) == pVar.m0.id && (message.action instanceof TLRPC.TL_messageActionPaymentSent)) {
+            bm.f3(new a47(pVar, ir5Var, activity, message, (byte) 17));
             return true;
         }
         return false;
@@ -183,7 +183,7 @@ public final class ww2 implements vd, Continuation, OnFailureListener, xqb, eg3,
 
     @Override
     public final void g(float f, float f2, int i, View view) {
-        ((vf5) this.b).e1((LaunchActivity) this.c, (ze2) this.d, view, i);
+        ((xf5) this.b).e1((LaunchActivity) this.c, (ze2) this.d, view, i);
     }
 
     @Override
@@ -204,7 +204,7 @@ public final class ww2 implements vd, Continuation, OnFailureListener, xqb, eg3,
         switch (b) {
             case 8:
                 pz3 pz3Var = (pz3) obj3;
-                qy6 qy6Var = (qy6) obj;
+                sy6 sy6Var = (sy6) obj;
                 ArrayList arrayList6 = pz3Var.h;
                 SparseIntArray sparseIntArray = pz3Var.E;
                 ArrayList arrayList7 = pz3Var.n;
@@ -234,9 +234,9 @@ public final class ww2 implements vd, Continuation, OnFailureListener, xqb, eg3,
                     if (qz3Var.a == 0) {
                         hashSet.clear();
                         for (int i7 = 0; i7 < arrayList5.size(); i7++) {
-                            my6 my6Var = (my6) arrayList5.get(i7);
-                            String str2 = my6Var.a;
-                            if (str2 != null && !str2.startsWith("animated_") && (arrayList4 = (ArrayList) pz3Var.d.get(my6Var.a)) != null) {
+                            oy6 oy6Var = (oy6) arrayList5.get(i7);
+                            String str2 = oy6Var.a;
+                            if (str2 != null && !str2.startsWith("animated_") && (arrayList4 = (ArrayList) pz3Var.d.get(oy6Var.a)) != null) {
                                 hashSet.addAll(arrayList4);
                             }
                         }
@@ -248,13 +248,13 @@ public final class ww2 implements vd, Continuation, OnFailureListener, xqb, eg3,
                         i = 0;
                         i2 = 1;
                     } else {
-                        HashMap hashMap = qy6Var.e0;
+                        HashMap hashMap = sy6Var.e0;
                         int i9 = 0;
                         while (i9 < arrayList5.size()) {
-                            my6 my6Var2 = (my6) arrayList5.get(i9);
+                            oy6 oy6Var2 = (oy6) arrayList5.get(i9);
                             int i10 = i4;
-                            String str3 = my6Var2.a;
-                            if (str3 != null && !str3.startsWith("animated_") && (arrayList3 = (ArrayList) hashMap.get(my6Var2.a)) != null && !arrayList3.isEmpty()) {
+                            String str3 = oy6Var2.a;
+                            if (str3 != null && !str3.startsWith("animated_") && (arrayList3 = (ArrayList) hashMap.get(oy6Var2.a)) != null && !arrayList3.isEmpty()) {
                                 i3 = i6;
                                 for (int i11 = i10; i11 < arrayList3.size(); i11++) {
                                     TLRPC.Document document = (TLRPC.Document) arrayList3.get(i11);
@@ -272,11 +272,11 @@ public final class ww2 implements vd, Continuation, OnFailureListener, xqb, eg3,
                         }
                         i = i4;
                         i2 = i6;
-                        ArrayList arrayList10 = qy6Var.t0[i];
+                        ArrayList arrayList10 = sy6Var.t0[i];
                         int i12 = i;
                         while (i12 < arrayList5.size()) {
-                            my6 my6Var3 = (my6) arrayList5.get(i12);
-                            String str4 = my6Var3.a;
+                            oy6 oy6Var3 = (oy6) arrayList5.get(i12);
+                            String str4 = oy6Var3.a;
                             if (str4 != null && !str4.startsWith("animated_")) {
                                 for (int i13 = i; i13 < arrayList10.size(); i13++) {
                                     TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList10.get(i13);
@@ -290,8 +290,8 @@ public final class ww2 implements vd, Continuation, OnFailureListener, xqb, eg3,
                                         arrayList2 = arrayList11;
                                     }
                                     for (int i14 = i; i14 < arrayList2.size(); i14++) {
-                                        String V = bb7.V(arrayList2.get(i14), null, null);
-                                        if (V != null && V.contains(my6Var3.a)) {
+                                        String V = db7.V(arrayList2.get(i14), null, null);
+                                        if (V != null && V.contains(oy6Var3.a)) {
                                             arrayList9.add(arrayList2.get(i14));
                                             pz3Var.y++;
                                         }
@@ -359,7 +359,7 @@ public final class ww2 implements vd, Continuation, OnFailureListener, xqb, eg3,
                 if (j54Var.x.N == j54Var.b) {
                     int size2 = arrayList5.size();
                     while (i4 < size2) {
-                        String str5 = ((my6) arrayList5.get(i4)).a;
+                        String str5 = ((oy6) arrayList5.get(i4)).a;
                         ArrayList arrayList12 = (ArrayList) hashMap2.get(str5);
                         if (arrayList12 != null && !arrayList12.isEmpty() && !hashMap3.containsKey(arrayList12)) {
                             hashMap3.put(arrayList12, str5);
@@ -379,16 +379,16 @@ public final class ww2 implements vd, Continuation, OnFailureListener, xqb, eg3,
         nf3 nf3Var = (nf3) this.b;
         cc0 cc0Var = (cc0) this.c;
         ab0 ab0Var = (ab0) this.d;
-        b1a b1aVar = nf3Var.d;
-        b1aVar.getClass();
-        nv8 nv8Var = cc0Var.c;
+        d1a d1aVar = nf3Var.d;
+        d1aVar.getClass();
+        pv8 pv8Var = cc0Var.c;
         String str = ab0Var.a;
         String str2 = cc0Var.a;
-        String c = b4f.c("SQLiteEventStore");
+        String c = d4f.c("SQLiteEventStore");
         if (Log.isLoggable(c, 3)) {
-            Log.d(c, "Storing event with priority=" + nv8Var + ", name=" + str + " for destination " + str2);
+            Log.d(c, "Storing event with priority=" + pv8Var + ", name=" + str + " for destination " + str2);
         }
-        ((Long) b1aVar.c(new fd8(b1aVar, ab0Var, cc0Var, (byte) 8))).getClass();
+        ((Long) d1aVar.c(new hd8(d1aVar, ab0Var, cc0Var, (byte) 8))).getClass();
         nf3Var.a.C(cc0Var, 1, false);
         return null;
     }
@@ -415,11 +415,11 @@ public final class ww2 implements vd, Continuation, OnFailureListener, xqb, eg3,
             case 3:
                 DataSettingsActivity dataSettingsActivity = (DataSettingsActivity) obj3;
                 dataSettingsActivity.getClass();
-                hoa.d0 = (String) obj2;
-                hoa.x();
-                hoa.a = false;
+                joa.d0 = (String) obj2;
+                joa.x();
+                joa.a = false;
                 dataSettingsActivity.t0(dataSettingsActivity.n);
-                st5.z().e(new w93(dataSettingsActivity, (byte) 2));
+                ut5.z().e(new w93(dataSettingsActivity, (byte) 2));
                 ((AlertDialog$Builder) obj).a.J0.run();
                 return;
             case 11:
@@ -443,36 +443,36 @@ public final class ww2 implements vd, Continuation, OnFailureListener, xqb, eg3,
                 tL_chatlists_editExportedInvite.flags |= 2;
                 tL_chatlists_editExportedInvite.title = tL_exportedChatlistInvite.title;
                 ki4Var.F = ki4Var.getConnectionsManager().sendRequest(tL_chatlists_editExportedInvite, new vh4(ki4Var, (byte) 0));
-                zmc zmcVar = ki4Var.y;
-                if (zmcVar != null) {
-                    zmcVar.a(tL_exportedChatlistInvite);
+                cnc cncVar = ki4Var.y;
+                if (cncVar != null) {
+                    cncVar.a(tL_exportedChatlistInvite);
                     return;
                 }
                 return;
             case 14:
                 EditTextBoldCursor editTextBoldCursor3 = (EditTextBoldCursor) obj;
                 bm.w1(editTextBoldCursor3);
-                ((xe5) obj3).b.P2.z(editTextBoldCursor3.getText().toString());
+                ((ze5) obj3).b.P2.z(editTextBoldCursor3.getText().toString());
                 ((AlertDialog$Builder) obj2).a.J0.run();
                 return;
             case 15:
-                cb6 cb6Var = (cb6) obj3;
+                eb6 eb6Var = (eb6) obj3;
                 ArrayList arrayList = (ArrayList) obj;
                 TLRPC.User user2 = (TLRPC.User) obj2;
-                cb6Var.dismiss();
+                eb6Var.dismiss();
                 for (int i2 = 0; i2 < arrayList.size(); i2++) {
                     TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i2);
-                    mj7.s1(cb6Var.a).b4(chat, false);
-                    mj7.s1(cb6Var.a).d0(chat.id, user2);
+                    oj7.s1(eb6Var.a).b4(chat, false);
+                    oj7.s1(eb6Var.a).d0(chat.id, user2);
                 }
                 return;
             case 19:
-                x77 x77Var = (x77) obj3;
+                z77 z77Var = (z77) obj3;
                 TLRPC.User user3 = (TLRPC.User) obj2;
                 ((boolean[]) obj)[0] = true;
                 if (user3 != null) {
-                    mj7.s1(x77Var.f).Z3.edit().putBoolean("inlinegeo_" + user3.id, true).commit();
-                    x77Var.G();
+                    oj7.s1(z77Var.f).Z3.edit().putBoolean("inlinegeo_" + user3.id, true).commit();
+                    z77Var.G();
                     return;
                 }
                 return;
@@ -486,7 +486,7 @@ public final class ww2 implements vd, Continuation, OnFailureListener, xqb, eg3,
 
     @Override
     public final void onFailure(Exception exc) {
-        pz4 oz4Var;
+        rz4 qz4Var;
         CancellationSignal cancellationSignal = (CancellationSignal) this.b;
         Executor executor = (Executor) this.c;
         a53 a53Var = (a53) this.d;
@@ -494,30 +494,30 @@ public final class ww2 implements vd, Continuation, OnFailureListener, xqb, eg3,
         if (exc instanceof bp) {
             int statusCode = ((bp) exc).getStatusCode();
             if (statusCode == 16) {
-                oz4Var = new mz4(exc.getMessage());
+                qz4Var = new oz4(exc.getMessage());
             } else if (k53.b.contains(Integer.valueOf(statusCode))) {
-                oz4Var = new qz4(exc.getMessage());
+                qz4Var = new sz4(exc.getMessage());
             } else {
-                oz4Var = new oz4("Get digital credential failed, failure: " + exc, (byte) 2);
+                qz4Var = new qz4("Get digital credential failed, failure: " + exc, (byte) 2);
             }
         } else {
-            oz4Var = new oz4("Get digital credential failed, failure: " + exc, (byte) 2);
+            qz4Var = new qz4("Get digital credential failed, failure: " + exc, (byte) 2);
         }
         CredentialProviderPlayServicesImpl.Companion.getClass();
         if (y53.a(cancellationSignal)) {
             return;
         }
-        executor.execute(new u53(a53Var, oz4Var, (byte) 0));
+        executor.execute(new u53(a53Var, qz4Var, (byte) 0));
     }
 
     @Override
-    public final ji9 q(int i, bcc bccVar, int[] iArr) {
+    public final li9 q(int i, dcc dccVar, int[] iArr) {
         cg3 cg3Var = (cg3) this.b;
         String str = (String) this.c;
         String str2 = (String) this.d;
-        wu5 p = zu5.p();
-        for (int i2 = 0; i2 < bccVar.a; i2++) {
-            p.c(new dg3(i, bccVar, i2, cg3Var, iArr[i2], str, str2));
+        yu5 p = bv5.p();
+        for (int i2 = 0; i2 < dccVar.a; i2++) {
+            p.c(new dg3(i, dccVar, i2, cg3Var, iArr[i2], str, str2));
         }
         return p.f();
     }
@@ -548,7 +548,7 @@ public final class ww2 implements vd, Continuation, OnFailureListener, xqb, eg3,
         String str = (String) this.c;
         t30 t30Var = (t30) this.d;
         String str2 = (String) obj;
-        a09 c = FirebaseMessaging.c(firebaseMessaging.b);
+        c09 c = FirebaseMessaging.c(firebaseMessaging.b);
         jm4 jm4Var = firebaseMessaging.a;
         jm4Var.a();
         if ("[DEFAULT]".equals(jm4Var.b)) {
@@ -584,7 +584,7 @@ public final class ww2 implements vd, Continuation, OnFailureListener, xqb, eg3,
                 } else {
                     intent.setAction("com.google.firebase.messaging.NEW_TOKEN");
                 }
-                new v37(firebaseMessaging.b, (byte) 1).N(intent);
+                new x37(firebaseMessaging.b, (byte) 1).N(intent);
             }
         }
         return Tasks.forResult(str2);

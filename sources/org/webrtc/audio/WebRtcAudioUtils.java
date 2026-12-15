@@ -28,7 +28,7 @@ public final class WebRtcAudioUtils {
                 case 9:
                     return "MP3";
                 default:
-                    return qs9.j(i, "Invalid encoding: ");
+                    return ss9.j(i, "Invalid encoding: ");
             }
         }
         return "INVALID";

@@ -41,39 +41,39 @@ public final class f64 implements ValueAnimator.AnimatorUpdateListener {
                 h64Var.a();
                 return;
             case 1:
-                z05 z05Var = (z05) obj2;
+                b15 b15Var = (b15) obj2;
                 int[] iArr = (int[]) obj;
                 int round = Math.round(((Float) valueAnimator.getAnimatedValue()).floatValue() * i);
                 int i3 = iArr[0];
                 if (round != i3) {
-                    z05Var.q1.scrollBy(0, round - i3);
+                    b15Var.q1.scrollBy(0, round - i3);
                     iArr[0] = round;
                     return;
                 }
                 return;
             case 2:
-                k56 k56Var = (k56) obj2;
+                m56 m56Var = (m56) obj2;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                k56Var.l1.a = hp2.f(floatValue2, ((Integer) obj).intValue(), i);
-                g56 g56Var = k56Var.D0;
-                if (g56Var != null) {
-                    g56Var.invalidate();
+                m56Var.l1.a = hp2.f(floatValue2, ((Integer) obj).intValue(), i);
+                i56 i56Var = m56Var.D0;
+                if (i56Var != null) {
+                    i56Var.invalidate();
                     return;
                 }
                 return;
             case 3:
-                s58 s58Var = (s58) obj2;
+                u58 u58Var = (u58) obj2;
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                s58Var.b1.a = hp2.f(floatValue3, ((Integer) obj).intValue(), i);
-                o58 o58Var = s58Var.u0;
-                if (o58Var != null) {
-                    o58Var.invalidate();
+                u58Var.b1.a = hp2.f(floatValue3, ((Integer) obj).intValue(), i);
+                q58 q58Var = u58Var.u0;
+                if (q58Var != null) {
+                    q58Var.invalidate();
                     return;
                 }
                 return;
             default:
-                ((rqa) obj2).e.U1.put(i, (Float) valueAnimator.getAnimatedValue());
-                ((upa) obj).invalidate();
+                ((tqa) obj2).e.U1.put(i, (Float) valueAnimator.getAnimatedValue());
+                ((wpa) obj).invalidate();
                 return;
         }
     }

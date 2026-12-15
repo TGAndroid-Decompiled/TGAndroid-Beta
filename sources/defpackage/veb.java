@@ -1,28 +1,25 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.NumberTextView;
-public final class veb implements TextWatcher {
-    public final NumberTextView a;
-    public final ueb b;
+import org.telegram.tgnet.TLObject;
+public final class veb implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public veb(NumberTextView numberTextView, ueb uebVar) {
-        this.a = numberTextView;
-        this.b = uebVar;
+    public veb(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        this.a.a(50 - Character.codePointCount(editable, 0, editable.length()), true);
-        this.b.setErrorText(null);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.veb.run():void");
     }
 
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public veb(Object obj, TLObject tLObject, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = tLObject;
     }
 }

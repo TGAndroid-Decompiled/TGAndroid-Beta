@@ -25,28 +25,28 @@ public final class hq3 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.hq3.run():void");
     }
 
-    public hq3(am7 am7Var, long j, List list, boolean z, int i) {
-        this.e = am7Var;
+    public hq3(cm7 cm7Var, long j, List list, boolean z, int i) {
+        this.e = cm7Var;
         this.c = j;
         this.f = list;
         this.d = z;
         this.b = i;
     }
 
-    public hq3(am7 am7Var, boolean z, String str, long j, int i, String str2) {
-        this.e = am7Var;
+    public hq3(cm7 cm7Var, boolean z, String str, long j, int i, String str2) {
+        this.e = cm7Var;
         this.d = z;
         this.f = str;
         this.c = j;
         this.b = i;
     }
 
-    public hq3(TLRPC.TL_error tL_error, boolean z, int i, long j, zmc zmcVar) {
+    public hq3(TLRPC.TL_error tL_error, boolean z, int i, long j, cnc cncVar) {
         this.e = tL_error;
         this.d = z;
         this.b = i;
         this.c = j;
-        this.f = zmcVar;
+        this.f = cncVar;
     }
 
     public hq3(LaunchActivity launchActivity, TLObject tLObject, int i, long j, boolean z) {

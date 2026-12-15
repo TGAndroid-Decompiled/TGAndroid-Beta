@@ -7,8 +7,8 @@ import android.telephony.SubscriptionManager;
 public abstract class dn4 {
     public static zm4 a;
 
-    public static defpackage.vi0 a(android.content.Context r8, defpackage.foc r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dn4.a(android.content.Context, foc):vi0");
+    public static defpackage.vi0 a(android.content.Context r8, defpackage.ioc r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dn4.a(android.content.Context, ioc):vi0");
     }
 
     public static int b(Context context, int i) {

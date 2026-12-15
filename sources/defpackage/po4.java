@@ -79,9 +79,9 @@ public final class po4 {
         }
     }
 
-    public final void c(wkb wkbVar) {
+    public final void c(ykb ykbVar) {
         h(this.p);
-        e(1.0f, 320L, wkbVar);
+        e(1.0f, 320L, ykbVar);
     }
 
     public final void d() {

@@ -14,7 +14,7 @@ public final class a14 extends yp {
         TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
         TLRPC.StickerSet stickerSet;
         m14 m14Var = this.c;
-        bc5 bc5Var = m14Var.t1;
+        dc5 dc5Var = m14Var.t1;
         y04 y04Var = m14Var.k1;
         ex exVar = m14Var.m1;
         if (exVar.getAdapter() != null && exVar.getAdapter().d(i) == 1) {
@@ -27,7 +27,7 @@ public final class a14 extends yp {
                 }
                 int size = arrayListArr[i2].size();
                 if (y04Var.c.length > 1) {
-                    size = Math.min(bc5Var.J << 1, size);
+                    size = Math.min(dc5Var.J << 1, size);
                 }
                 i3 += size + 2;
                 if (i < i3) {
@@ -46,6 +46,6 @@ public final class a14 extends yp {
             }
             return 5;
         }
-        return bc5Var.J;
+        return dc5Var.J;
     }
 }

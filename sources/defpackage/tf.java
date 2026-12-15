@@ -41,21 +41,21 @@ public final class tf implements RequestDelegate {
             case 0:
                 k5 k5Var = (k5) obj;
                 if (tLObject instanceof TLRPC.Updates) {
-                    mj7.s1(k5Var.a).Z3((TLRPC.Updates) tLObject, false);
+                    oj7.s1(k5Var.a).Z3((TLRPC.Updates) tLObject, false);
                     return;
                 }
                 return;
             case 1:
-                bm.f3(new jy6((gt) obj, tL_error, tLObject, (byte) 9));
+                bm.f3(new ly6((gt) obj, tL_error, tLObject, (byte) 9));
                 return;
             case 2:
-                bm.f3(new jy6((me0) obj, tL_error, tLObject, (byte) 14));
+                bm.f3(new ly6((me0) obj, tL_error, tLObject, (byte) 14));
                 return;
             case 3:
                 bm.f3(new d40((zk0) obj, tLObject, (byte) 8));
                 return;
             case 4:
-                qba qbaVar = (qba) obj;
+                sba sbaVar = (sba) obj;
                 if (tLObject != null) {
                     TLRPC.TL_help_countriesList tL_help_countriesList = (TLRPC.TL_help_countriesList) tLObject;
                     HashMap hashMap = new HashMap();
@@ -78,8 +78,8 @@ public final class tf implements RequestDelegate {
                         }
                     }
                     if (Build.VERSION.SDK_INT >= 24) {
-                        if (ii6.D0().y != null) {
-                            locale = ii6.D0().y;
+                        if (ki6.D0().y != null) {
+                            locale = ki6.D0().y;
                         } else {
                             locale = Locale.getDefault();
                         }
@@ -93,7 +93,7 @@ public final class tf implements RequestDelegate {
                     for (List list2 : hashMap.values()) {
                         Collections.sort(list2, new uo0(waVar, (byte) 0));
                     }
-                    bm.f3(new jy6(qbaVar, hashMap, arrayList, (byte) 20));
+                    bm.f3(new ly6(sbaVar, hashMap, arrayList, (byte) 20));
                     return;
                 }
                 return;
@@ -112,7 +112,7 @@ public final class tf implements RequestDelegate {
                         }
                         if (!tL_help_country2.hidden || equalsIgnoreCase) {
                             if (equalsIgnoreCase) {
-                                String M0 = ii6.M0(2131750475, null);
+                                String M0 = ki6.M0(2131750475, null);
                                 tL_help_country2.default_name = M0;
                                 tL_help_country2.name = M0;
                             }
@@ -127,8 +127,8 @@ public final class tf implements RequestDelegate {
                         }
                     }
                     if (Build.VERSION.SDK_INT >= 24) {
-                        if (ii6.D0().y != null) {
-                            locale2 = ii6.D0().y;
+                        if (ki6.D0().y != null) {
+                            locale2 = ki6.D0().y;
                         } else {
                             locale2 = Locale.getDefault();
                         }
@@ -142,7 +142,7 @@ public final class tf implements RequestDelegate {
                     for (List list4 : hashMap2.values()) {
                         Collections.sort(list4, new uo0(waVar2, (byte) 1));
                     }
-                    bm.f3(new jy6(ah2Var, hashMap2, arrayList2, (byte) 22));
+                    bm.f3(new ly6(ah2Var, hashMap2, arrayList2, (byte) 22));
                     return;
                 }
                 return;
@@ -201,9 +201,9 @@ public final class tf implements RequestDelegate {
                 bm.f3(new vj3((en3) obj, tLObject, (byte) 6));
                 return;
             case 19:
-                d6a d6aVar = (d6a) obj;
-                d6aVar.getClass();
-                bm.f3(new vj3(d6aVar, tLObject, (byte) 8));
+                f6a f6aVar = (f6a) obj;
+                f6aVar.getClass();
+                bm.f3(new vj3(f6aVar, tLObject, (byte) 8));
                 return;
             case 20:
                 CountDownLatch countDownLatch = (CountDownLatch) obj;
@@ -235,7 +235,7 @@ public final class tf implements RequestDelegate {
                     } else {
                         str = null;
                     }
-                    qs9.r(str, sb);
+                    ss9.r(str, sb);
                 }
                 synchronized (oq3.class) {
                     oq3.c = null;
@@ -347,7 +347,7 @@ public final class tf implements RequestDelegate {
                 }
                 return;
             default:
-                bm.f3(new xv2((smc) obj, tLObject, tL_error, (byte) 1));
+                bm.f3(new xv2((vmc) obj, tLObject, tL_error, (byte) 1));
                 return;
         }
     }

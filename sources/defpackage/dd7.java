@@ -1,96 +1,54 @@
 package defpackage;
-public final class dd7 implements d3a {
-    public final az4 a;
-    public final bkc b;
-    public final va4 c;
 
-    public dd7(bkc bkcVar, va4 va4Var, az4 az4Var) {
-        this.b = bkcVar;
-        va4Var.getClass();
-        this.c = va4Var;
-        this.a = az4Var;
+import android.content.Context;
+public final class dd7 extends yd2 {
+    public int je;
+    public int ke;
+    public int le;
+    public final ed7 me;
+
+    public dd7(ed7 ed7Var, Context context, int i, cyb cybVar) {
+        super(context, i, true, null, cybVar);
+        this.me = ed7Var;
+        this.je = Integer.MAX_VALUE;
+        this.ke = Integer.MAX_VALUE;
+        this.le = -1;
     }
 
     @Override
-    public final az4 a() {
-        az4 az4Var = this.a;
-        if (dt8.B(az4Var)) {
-            return az4Var.i();
+    public final eza Z2() {
+        return eza.d(1, this, this.me.F);
+    }
+
+    @Override
+    public final boolean isPressed() {
+        return false;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int f1;
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.Ab.x0 && i2 != 0 && this.je != Integer.MAX_VALUE && i4 != 0 && this.ke != Integer.MAX_VALUE) {
+            int i5 = this.le;
+            int i6 = 0;
+            if (getMessageObject() == null) {
+                f1 = 0;
+            } else {
+                f1 = getMessageObject().f1();
+            }
+            if (i5 == f1) {
+                if (!this.me.A0) {
+                    setTranslationY(-(i2 - this.je));
+                    animate().translationY(0.0f).setDuration(320L).setInterpolator(f73.h).start();
+                }
+                this.je = getTop();
+                this.ke = getBottom();
+                if (getMessageObject() != null) {
+                    i6 = getMessageObject().f1();
+                }
+                this.le = i6;
+            }
         }
-        return ((yy4) az4Var.c(5)).b();
-    }
-
-    @Override
-    public final void b(Object obj, Object obj2) {
-        g3a.k(this.b, obj, obj2);
-    }
-
-    @Override
-    public final void c(Object obj) {
-        this.b.getClass();
-        akc akcVar = ((az4) obj).unknownFields;
-        if (akcVar.e) {
-            akcVar.e = false;
-        }
-        this.c.getClass();
-        zu2.t(obj);
-        throw null;
-    }
-
-    @Override
-    public final boolean d(Object obj) {
-        this.c.getClass();
-        zu2.t(obj);
-        throw null;
-    }
-
-    @Override
-    public final boolean e(az4 az4Var, az4 az4Var2) {
-        this.b.getClass();
-        if (!az4Var.unknownFields.equals(az4Var2.unknownFields)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int f(az4 az4Var) {
-        this.b.getClass();
-        return az4Var.unknownFields.hashCode();
-    }
-
-    @Override
-    public final int g(az4 az4Var) {
-        this.b.getClass();
-        akc akcVar = az4Var.unknownFields;
-        int i = akcVar.d;
-        if (i != -1) {
-            return i;
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < akcVar.a; i3++) {
-            int h = jn2.h(akcVar.b[i3] >>> 3) + jn2.g(2);
-            int g = jn2.g(3);
-            int size = ((z61) akcVar.c[i3]).size();
-            i2 += jn2.h(size) + size + g + h + (jn2.g(1) << 1);
-        }
-        akcVar.d = i2;
-        return i2;
-    }
-
-    @Override
-    public final void h(Object obj, lg0 lg0Var, ua4 ua4Var) {
-        this.b.getClass();
-        bkc.a(obj);
-        this.c.getClass();
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override
-    public final void i(Object obj, yi9 yi9Var) {
-        this.c.getClass();
-        zu2.t(obj);
-        throw null;
     }
 }

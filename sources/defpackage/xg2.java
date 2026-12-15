@@ -5,32 +5,32 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.tgnet.tl.TL_update;
 import org.telegram.ui.Wallet.c;
-public final class xg2 implements smc {
+public final class xg2 implements vmc {
     public final byte a;
     public final Object b;
     public final Object c;
 
-    public xg2(c cVar, String str, zmc zmcVar) {
+    public xg2(c cVar, String str, cnc cncVar) {
         this.a = (byte) 15;
         this.b = str;
-        this.c = zmcVar;
+        this.c = cncVar;
     }
 
     private final void b(Object obj, Object obj2) {
         boolean z;
-        td8 td8Var = (td8) this.b;
+        vd8 vd8Var = (vd8) this.b;
         TL_phone.getGroupCallStars getgroupcallstars = (TL_phone.getGroupCallStars) this.c;
         TL_phone.groupCallStars groupcallstars = (TL_phone.groupCallStars) obj;
         TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-        rf6 rf6Var = td8Var.W;
-        int i = td8Var.O;
+        tf6 tf6Var = vd8Var.W;
+        int i = vd8Var.O;
         boolean z2 = false;
-        td8Var.V = false;
-        TLRPC.InputGroupCall inputGroupCall = td8Var.P;
+        vd8Var.V = false;
+        TLRPC.InputGroupCall inputGroupCall = vd8Var.P;
         if (inputGroupCall != null && inputGroupCall.id == getgroupcallstars.call.id) {
             if (groupcallstars != null) {
-                mj7.s1(i).k4(groupcallstars.users, false);
-                mj7.s1(i).d4(groupcallstars.chats, false);
+                oj7.s1(i).k4(groupcallstars.users, false);
+                oj7.s1(i).d4(groupcallstars.chats, false);
                 int i2 = 0;
                 while (true) {
                     if (i2 >= groupcallstars.top_donors.size()) {
@@ -45,27 +45,27 @@ public final class xg2 implements smc {
                 }
                 z = false;
                 long j = groupcallstars.total_stars;
-                if (j != td8Var.R || td8Var.T != z) {
+                if (j != vd8Var.R || vd8Var.T != z) {
                     z2 = true;
                 }
-                td8Var.R = j;
-                td8Var.U = groupcallstars.top_donors;
-                td8Var.T = z;
+                vd8Var.R = j;
+                vd8Var.U = groupcallstars.top_donors;
+                vd8Var.T = z;
                 if (z2) {
-                    td8Var.i();
+                    vd8Var.i();
                 }
-                td8Var.s();
+                vd8Var.s();
             }
-            if (td8Var.isAttachedToWindow()) {
-                bm.r(rf6Var);
-                bm.g3(rf6Var, 5000L);
+            if (vd8Var.isAttachedToWindow()) {
+                bm.r(tf6Var);
+                bm.g3(tf6Var, 5000L);
             }
         }
     }
 
     private final void c(Object obj, Object obj2) {
         int i;
-        mj7 mj7Var = (mj7) this.b;
+        oj7 oj7Var = (oj7) this.b;
         zq2 zq2Var = (zq2) this.c;
         TLRPC.Updates updates = (TLRPC.Updates) obj;
         TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
@@ -93,10 +93,10 @@ public final class xg2 implements smc {
                     break;
                 }
             }
-            mj7Var.Z3(updates, false);
-            bm.f3(new sf4(mj7Var, zq2Var, i, (byte) 10));
+            oj7Var.Z3(updates, false);
+            bm.f3(new sf4(oj7Var, zq2Var, i, (byte) 10));
         } else if (zq2Var != null) {
-            bm.f3(new bf7(zq2Var, tL_error, (byte) 11));
+            bm.f3(new df7(zq2Var, tL_error, (byte) 11));
         }
     }
 

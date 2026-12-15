@@ -1,97 +1,56 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class j79 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final l79 b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class j79 extends c4 {
+    public static final Parcelable.Creator<j79> CREATOR = new hpd((byte) 2);
+    public final kqe a;
+    public final String b;
+    public final String c;
+    public final String d;
 
-    public j79(l79 l79Var, byte b) {
-        this.a = b;
-        this.b = l79Var;
+    public j79(String str, byte[] bArr, String str2, String str3) {
+        n7f.h(bArr);
+        this.a = kqe.o(bArr.length, bArr);
+        n7f.h(str);
+        this.b = str;
+        this.c = str2;
+        n7f.h(str3);
+        this.d = str3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof j79) {
+            j79 j79Var = (j79) obj;
+            if (l6f.a(this.a, j79Var.a) && l6f.a(this.b, j79Var.b) && l6f.a(this.c, j79Var.c) && l6f.a(this.d, j79Var.d)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d});
+    }
+
+    public final String toString() {
+        StringBuilder p = ft8.p("PublicKeyCredentialUserEntity{\n id=", w3e.b(this.a.p()), ", \n name='");
+        p.append(this.b);
+        p.append("', \n icon='");
+        p.append(this.c);
+        p.append("', \n displayName='");
+        return o40.l(p, this.d, "'}");
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        l79 l79Var = this.b;
-        switch (b) {
-            case 0:
-                l79Var.p = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ki3 ki3Var = l79Var.H;
-                if (ki3Var != null) {
-                    ki3Var.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                l79Var.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ki3 ki3Var2 = l79Var.H;
-                if (ki3Var2 != null) {
-                    ki3Var2.invalidate();
-                    return;
-                }
-                return;
-            case 2:
-                l79Var.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ki3 ki3Var3 = l79Var.H;
-                if (ki3Var3 != null) {
-                    ki3Var3.invalidate();
-                    return;
-                }
-                return;
-            case 3:
-                l79Var.getClass();
-                l79Var.e(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                ki3 ki3Var4 = l79Var.H;
-                if (ki3Var4 != null) {
-                    ki3Var4.invalidate();
-                    return;
-                }
-                return;
-            case 4:
-                l79Var.getClass();
-                l79Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                l79Var.F = true;
-                ki3 ki3Var5 = l79Var.H;
-                if (ki3Var5 != null) {
-                    ki3Var5.invalidate();
-                    return;
-                }
-                return;
-            case 5:
-                l79Var.getClass();
-                l79Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                l79Var.F = false;
-                ki3 ki3Var6 = l79Var.H;
-                if (ki3Var6 != null) {
-                    ki3Var6.invalidate();
-                    return;
-                }
-                return;
-            case 6:
-                l79Var.v = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ki3 ki3Var7 = l79Var.H;
-                if (ki3Var7 != null) {
-                    ki3Var7.invalidate();
-                }
-                bn0 bn0Var = l79Var.I;
-                if (bn0Var != null) {
-                    bn0Var.invalidate();
-                    return;
-                }
-                return;
-            default:
-                l79Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ki3 ki3Var8 = l79Var.H;
-                if (ki3Var8 != null) {
-                    ki3Var8.invalidate();
-                }
-                bn0 bn0Var2 = l79Var.I;
-                if (bn0Var2 != null) {
-                    bn0Var2.invalidate();
-                    return;
-                }
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.c(parcel, 2, this.a.p());
+        q9f.l(parcel, 3, this.b);
+        q9f.l(parcel, 4, this.c);
+        q9f.l(parcel, 5, this.d);
+        q9f.s(parcel, r);
     }
 }

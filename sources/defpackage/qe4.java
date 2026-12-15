@@ -11,50 +11,50 @@ import com.google.android.gms.location.LocationRequest;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
 import java.util.Arrays;
-public final class qe4 extends d65 implements me9 {
-    public static final ap l = new ap("Fido.FIDO2_API", new by5((byte) 22), new Object());
-    public static final ap m = new ap("IdentityCredentials.API", new by5((byte) 0), new Object());
-    public static final ap n = new ap("ClientNotification.API", new by5((byte) 5), new Object());
-    public static final ap o = new ap("ClientTelemetry.API", new by5((byte) 6), new Object());
-    public static final ap p = new ap("ModuleInstall.API", new by5((byte) 4), new Object());
-    public static final ap q = new ap("SmsRetriever.API", new by5((byte) 11), new Object());
-    public static final ap r = new ap("LocationServices.API", new by5((byte) 14), new Object());
-    public static final ap s = new ap("RecaptchaBase.API", new by5((byte) 19), new Object());
-    public static final ap t = new ap("CloudMessaging.API", new by5((byte) 17), new Object());
-    public static final ap u = new ap("CastApi.API", new by5((byte) 20), new Object());
+public final class qe4 extends f65 implements oe9 {
+    public static final ap l = new ap("Fido.FIDO2_API", new dy5((byte) 22), new Object());
+    public static final ap m = new ap("IdentityCredentials.API", new dy5((byte) 0), new Object());
+    public static final ap n = new ap("ClientNotification.API", new dy5((byte) 5), new Object());
+    public static final ap o = new ap("ClientTelemetry.API", new dy5((byte) 6), new Object());
+    public static final ap p = new ap("ModuleInstall.API", new dy5((byte) 4), new Object());
+    public static final ap q = new ap("SmsRetriever.API", new dy5((byte) 11), new Object());
+    public static final ap r = new ap("LocationServices.API", new dy5((byte) 14), new Object());
+    public static final ap s = new ap("RecaptchaBase.API", new dy5((byte) 19), new Object());
+    public static final ap t = new ap("CloudMessaging.API", new dy5((byte) 17), new Object());
+    public static final ap u = new ap("CastApi.API", new dy5((byte) 20), new Object());
     public static byte v = 1;
 
-    public qe4(Context context, c65 c65Var) {
-        super(context, r7d.a, q7d.a, c65Var);
+    public qe4(Context context, e65 e65Var) {
+        super(context, t7d.a, s7d.a, e65Var);
     }
 
-    public final Task f(m28... m28VarArr) {
+    public final Task f(p28... p28VarArr) {
         boolean z;
-        if (m28VarArr.length > 0) {
+        if (p28VarArr.length > 0) {
             z = true;
         } else {
             z = false;
         }
-        l7f.a("Please provide at least one OptionalModuleApi.", z);
-        for (m28 m28Var : m28VarArr) {
-            l7f.i(m28Var, "Requested API must not be null.");
+        n7f.a("Please provide at least one OptionalModuleApi.", z);
+        for (p28 p28Var : p28VarArr) {
+            n7f.i(p28Var, "Requested API must not be null.");
         }
-        fp b = fp.b(Arrays.asList(m28VarArr), false);
+        fp b = fp.b(Arrays.asList(p28VarArr), false);
         if (b.a.isEmpty()) {
-            return Tasks.forResult(new ln7(0, true));
+            return Tasks.forResult(new nn7(0, true));
         }
-        aub b2 = bub.b();
-        b2.c = new yb4[]{vtd.a};
+        dub b2 = eub.b();
+        b2.c = new yb4[]{xtd.a};
         b2.d = (char) 27301;
         b2.b = false;
-        b2.a = new sgc(this, b, false, (byte) 9);
+        b2.a = new ugc(this, b, false, (byte) 9);
         return e(0, b2.a());
     }
 
     public final Task g(GetCredentialRequest getCredentialRequest) {
-        aub b = bub.b();
-        b.c = new yb4[]{kud.a};
-        b.a = new cjd(getCredentialRequest, (byte) 10);
+        dub b = eub.b();
+        b.c = new yb4[]{mud.a};
+        b.a = new ejd(getCredentialRequest, (byte) 10);
         b.d = (char) 32701;
         Task e = e(0, b.a());
         e.getClass();
@@ -69,40 +69,40 @@ public final class qe4 extends d65 implements me9 {
             Context context = this.a;
             if (i != 2) {
                 if (i != 3) {
-                    bkd.a.a("getNoImplementationSignInIntent()", new Object[0]);
-                    Intent a = bkd.a(context, (GoogleSignInOptions) xoVar);
+                    dkd.a.a("getNoImplementationSignInIntent()", new Object[0]);
+                    Intent a = dkd.a(context, (GoogleSignInOptions) xoVar);
                     a.setAction("com.google.android.gms.auth.NO_IMPL");
                     return a;
                 }
-                return bkd.a(context, (GoogleSignInOptions) xoVar);
+                return dkd.a(context, (GoogleSignInOptions) xoVar);
             }
-            bkd.a.a("getFallbackSignInIntent()", new Object[0]);
-            Intent a2 = bkd.a(context, (GoogleSignInOptions) xoVar);
+            dkd.a.a("getFallbackSignInIntent()", new Object[0]);
+            Intent a2 = dkd.a(context, (GoogleSignInOptions) xoVar);
             a2.setAction("com.google.android.gms.auth.APPAUTH_SIGN_IN");
             return a2;
         }
         throw null;
     }
 
-    public final Task i(oub oubVar) {
-        aub b = bub.b();
-        b.c = new yb4[]{utd.a};
+    public final Task i(qub qubVar) {
+        dub b = eub.b();
+        b.c = new yb4[]{wtd.a};
         b.b = false;
-        b.a = new a09(oubVar, (byte) 25);
+        b.a = new c09(qubVar, (byte) 25);
         return e(2, b.a());
     }
 
-    public final void j(LocationRequest locationRequest, n65 n65Var, Looper looper) {
+    public final void j(LocationRequest locationRequest, p65 p65Var, Looper looper) {
         if (looper == null) {
             looper = Looper.myLooper();
-            l7f.i(looper, "invalid null looper");
+            n7f.i(looper, "invalid null looper");
         }
-        re6 j0 = w64.j0(looper, n65Var, n65.class.getSimpleName());
+        te6 j0 = w64.j0(looper, p65Var, p65.class.getSimpleName());
         oy oyVar = new oy(this, j0);
-        sgc sgcVar = new sgc(oyVar, locationRequest, false, (byte) 12);
+        ugc ugcVar = new ugc(oyVar, locationRequest, false, (byte) 12);
         ?? obj = new Object();
         obj.e = true;
-        obj.a = sgcVar;
+        obj.a = ugcVar;
         obj.b = oyVar;
         obj.c = j0;
         obj.f = (short) 2436;
@@ -117,19 +117,19 @@ public final class qe4 extends d65 implements me9 {
         } else {
             z = false;
         }
-        bkd.a.a("Signing out", new Object[0]);
-        bkd.b(this.a);
-        phd phdVar = this.i;
+        dkd.a.a("Signing out", new Object[0]);
+        dkd.b(this.a);
+        rhd rhdVar = this.i;
         if (z) {
-            BasePendingResult bcbVar = new bcb(phdVar, (byte) 0);
-            bcbVar.a(Status.e);
-            basePendingResult = bcbVar;
+            BasePendingResult dcbVar = new dcb(rhdVar, (byte) 0);
+            dcbVar.a(Status.e);
+            basePendingResult = dcbVar;
         } else {
-            zjd zjdVar = new zjd(phdVar, (byte) 0);
-            phdVar.b.d(1, zjdVar);
-            basePendingResult = zjdVar;
+            bkd bkdVar = new bkd(rhdVar, (byte) 0);
+            rhdVar.b.d(1, bkdVar);
+            basePendingResult = bkdVar;
         }
-        return wrd.a(basePendingResult, new wtf((byte) 29));
+        return yrd.a(basePendingResult, new ytf((byte) 29));
     }
 
     public final synchronized int l() {
@@ -137,12 +137,12 @@ public final class qe4 extends d65 implements me9 {
         b = v;
         if (b == 1) {
             Context context = this.a;
-            e65 e65Var = e65.e;
-            int c = e65Var.c(context, 12451000);
+            g65 g65Var = g65.e;
+            int c = g65Var.c(context, 12451000);
             if (c == 0) {
                 b = 4;
                 v = (byte) 4;
-            } else if (e65Var.a(c, context, null) == null && wv3.a(context, "com.google.android.gms.auth.api.fallback") != 0) {
+            } else if (g65Var.a(c, context, null) == null && wv3.a(context, "com.google.android.gms.auth.api.fallback") != 0) {
                 b = 3;
                 v = (byte) 3;
             } else {
@@ -154,9 +154,9 @@ public final class qe4 extends d65 implements me9 {
     }
 
     public final Task m(String[] strArr) {
-        aub b = bub.b();
-        b.a = new cjd(this, strArr);
-        b.c = new yb4[]{fud.b};
+        dub b = eub.b();
+        b.a = new ejd(this, strArr);
+        b.c = new yb4[]{hud.b};
         b.b = false;
         b.d = (char) 8425;
         return e(0, b.a());

@@ -5,20 +5,20 @@ import android.graphics.Canvas;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 public abstract class xp0 extends View {
-    public final yha a;
+    public final aia a;
     public final yp0 b;
-    public final m8c c;
+    public final o8c c;
     public int d;
     public float e;
 
-    public xp0(int i, ayb aybVar, Context context) {
+    public xp0(int i, cyb cybVar, Context context) {
         super(context);
-        yha yhaVar = new yha(aybVar);
-        this.a = yhaVar;
-        this.b = new yp0(context, i, aybVar, yhaVar);
-        m8c m8cVar = new m8c(i, this, aybVar, yhaVar, true);
-        this.c = m8cVar;
-        m8cVar.f = new vub("", 14.0f, bm.o());
+        aia aiaVar = new aia(cybVar);
+        this.a = aiaVar;
+        this.b = new yp0(context, i, cybVar, aiaVar);
+        o8c o8cVar = new o8c(i, this, cybVar, aiaVar, true);
+        this.c = o8cVar;
+        o8cVar.f = new xub("", 14.0f, bm.o());
     }
 
     public final void a(float f, int i) {
@@ -52,22 +52,22 @@ public abstract class xp0 extends View {
 
     public void setDialogId(long j) {
         yp0 yp0Var = this.b;
-        vub vubVar = yp0Var.e;
-        TLRPC.User X1 = mj7.s1(yp0Var.b).X1(Long.valueOf(j));
-        vub vubVar2 = yp0Var.f;
-        vubVar2.l(1);
-        vubVar2.o(9999.0f);
-        vubVar2.p(ii6.a0(null, null, 2131753057, tlc.r(X1)));
-        float b = (vubVar2.b() / 2.0f) * 1.2f;
-        vubVar2.l(4);
+        xub xubVar = yp0Var.e;
+        TLRPC.User X1 = oj7.s1(yp0Var.b).X1(Long.valueOf(j));
+        xub xubVar2 = yp0Var.f;
+        xubVar2.l(1);
+        xubVar2.o(9999.0f);
+        xubVar2.p(ki6.a0(null, null, 2131753057, wlc.r(X1)));
+        float b = (xubVar2.b() / 2.0f) * 1.2f;
+        xubVar2.l(4);
         float f = (int) (bm.q.x * 0.95f);
-        vubVar2.o(Math.min(f, b));
-        if (vubVar2.b.getLineCount() > 2) {
-            vubVar2.o(Math.min(f, b * 1.2f));
+        xubVar2.o(Math.min(f, b));
+        if (xubVar2.b.getLineCount() > 2) {
+            xubVar2.o(Math.min(f, b * 1.2f));
         }
-        float min = Math.min(Math.max(Math.max(0.0f, vubVar2.b()), vubVar.b()) + bm.M(32.0f), f);
-        float h = vubVar.h();
-        float h2 = vubVar2.h();
+        float min = Math.min(Math.max(Math.max(0.0f, xubVar2.b()), xubVar.b()) + bm.M(32.0f), f);
+        float h = xubVar.h();
+        float h2 = xubVar2.h();
         yp0Var.i = (int) min;
         yp0Var.j = (int) (h2 + h + bm.M(17.0f) + 0.0f + bm.M(70.0f) + bm.M(14.0f) + bm.M(4.0f) + bm.M(2.0f) + bm.M(20.0f) + bm.M(5.0f));
     }

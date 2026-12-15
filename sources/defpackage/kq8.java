@@ -1,30 +1,25 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class kq8 extends AnimatorListenerAdapter {
+import android.animation.ValueAnimator;
+public final class kq8 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final rq8 b;
+    public final tq8 b;
 
-    public kq8(rq8 rq8Var, byte b) {
+    public kq8(tq8 tq8Var, byte b) {
         this.a = b;
-        this.b = rq8Var;
+        this.b = tq8Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        rq8 rq8Var = this.b;
+        tq8 tq8Var = this.b;
         switch (b) {
             case 0:
-                rq8Var.S.setTranslationY(0.0f);
-                return;
-            case 1:
-                rq8Var.S.setTranslationY(0.0f);
+                tq8Var.S.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             default:
-                rq8Var.S.setTranslationY(0.0f);
-                rq8Var.o0();
+                tq8Var.S.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
         }
     }

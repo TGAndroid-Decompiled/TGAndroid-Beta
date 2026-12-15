@@ -1,204 +1,365 @@
 package defpackage;
 
-import java.io.IOException;
-import java.lang.reflect.Array;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
-import java.util.List;
-public final class o97 extends st2 {
-    public static final lz6 s;
-    public final bi0[] k;
-    public final ArrayList l;
-    public final j2c[] m;
-    public final ArrayList n;
-    public final in7 o;
-    public int p;
-    public long[][] q;
-    public in2 r;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+public final class o97 implements f07, e07 {
+    public final f07[] a;
+    public final boolean[] b;
+    public final IdentityHashMap c;
+    public final ArrayList d = new ArrayList();
+    public final HashMap e = new HashMap();
+    public e07 f;
+    public ecc h;
+    public f07[] n;
+    public ut2 r;
 
-    static {
-        yy6 yy6Var = new yy6();
-        yy6Var.a = "MergingMediaSource";
-        s = yy6Var.a();
-    }
-
-    public o97(bi0... bi0VarArr) {
-        in7 in7Var = new in7((byte) 17);
-        this.k = bi0VarArr;
-        this.o = in7Var;
-        this.n = new ArrayList(Arrays.asList(bi0VarArr));
-        this.p = -1;
-        this.l = new ArrayList(bi0VarArr.length);
-        for (int i = 0; i < bi0VarArr.length; i++) {
-            this.l.add(new ArrayList());
+    public o97(kn7 kn7Var, long[] jArr, f07... f07VarArr) {
+        this.a = f07VarArr;
+        zu5 zu5Var = bv5.b;
+        li9 li9Var = li9.e;
+        this.r = new ut2(li9Var, li9Var);
+        this.c = new IdentityHashMap();
+        this.n = new f07[0];
+        this.b = new boolean[f07VarArr.length];
+        for (int i = 0; i < f07VarArr.length; i++) {
+            long j = jArr[i];
+            if (j != 0) {
+                this.b[i] = true;
+                this.a[i] = new c2c(f07VarArr[i], j);
+            }
         }
-        this.m = new j2c[bi0VarArr.length];
-        this.q = new long[0];
-        u7e.b(8, "expectedKeys");
-        u7e.b(2, "expectedValuesPerKey");
-        wr2 c = wr2.c(8);
-        ?? obj = new Object();
-        u7e.b(2, "expectedValuesPerKey");
-        new sp7(c).h = obj;
     }
 
     @Override
-    public final boolean a(lz6 lz6Var) {
-        bi0[] bi0VarArr = this.k;
-        if (bi0VarArr.length <= 0 || !bi0VarArr[0].a(lz6Var)) {
-            return false;
+    public final void a(f07 f07Var) {
+        ArrayList arrayList = this.d;
+        arrayList.remove(f07Var);
+        if (!arrayList.isEmpty()) {
+            return;
         }
-        return true;
+        f07[] f07VarArr = this.a;
+        int i = 0;
+        for (f07 f07Var2 : f07VarArr) {
+            i += f07Var2.s().a;
+        }
+        dcc[] dccVarArr = new dcc[i];
+        int i2 = 0;
+        for (int i3 = 0; i3 < f07VarArr.length; i3++) {
+            ecc s = f07VarArr[i3].s();
+            int i4 = s.a;
+            int i5 = 0;
+            while (i5 < i4) {
+                dcc a = s.a(i5);
+                int i6 = a.a;
+                is4[] is4VarArr = new is4[i6];
+                int i7 = 0;
+                while (i7 < i6) {
+                    is4 is4Var = a.d[i7];
+                    hs4 a2 = is4Var.a();
+                    String str = is4Var.n;
+                    f07[] f07VarArr2 = f07VarArr;
+                    StringBuilder sb = new StringBuilder();
+                    sb.append(i3);
+                    sb.append(":");
+                    String str2 = is4Var.a;
+                    if (str2 == null) {
+                        str2 = "";
+                    }
+                    sb.append(str2);
+                    a2.a = sb.toString();
+                    if (str != null) {
+                        a2.m = i3 + ":" + str;
+                    }
+                    is4VarArr[i7] = new is4(a2);
+                    i7++;
+                    f07VarArr = f07VarArr2;
+                }
+                f07[] f07VarArr3 = f07VarArr;
+                dcc dccVar = new dcc(i3 + ":" + a.b, is4VarArr);
+                this.e.put(dccVar, a);
+                dccVarArr[i2] = dccVar;
+                i5++;
+                i2++;
+                f07VarArr = f07VarArr3;
+            }
+        }
+        this.h = new ecc(dccVarArr);
+        e07 e07Var = this.f;
+        e07Var.getClass();
+        e07Var.a(this);
     }
 
     @Override
-    public final d07 c(a67 a67Var, w37 w37Var, long j) {
-        bi0[] bi0VarArr = this.k;
-        int length = bi0VarArr.length;
-        d07[] d07VarArr = new d07[length];
-        j2c[] j2cVarArr = this.m;
-        int b = j2cVarArr[0].b(a67Var.a);
-        for (int i = 0; i < length; i++) {
-            a67 a = a67Var.a(j2cVarArr[i].l(b));
-            d07VarArr[i] = bi0VarArr[i].c(a, w37Var, j - this.q[b][i]);
-            ((List) this.l.get(i)).add(new n97(a, d07VarArr[i]));
-        }
-        return new m97(this.o, this.q[b], d07VarArr);
+    public final void c(lha lhaVar) {
+        f07 f07Var = (f07) lhaVar;
+        e07 e07Var = this.f;
+        e07Var.getClass();
+        e07Var.c(this);
     }
 
     @Override
-    public final lz6 i() {
-        bi0[] bi0VarArr = this.k;
-        if (bi0VarArr.length > 0) {
-            return bi0VarArr[0].i();
+    public final boolean d() {
+        return this.r.d();
+    }
+
+    @Override
+    public final long e(da4[] da4VarArr, boolean[] zArr, a2a[] a2aVarArr, boolean[] zArr2, long j) {
+        IdentityHashMap identityHashMap;
+        a2a a2aVar;
+        int[] iArr;
+        Integer num;
+        int intValue;
+        int[] iArr2 = new int[da4VarArr.length];
+        int[] iArr3 = new int[da4VarArr.length];
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            int length = da4VarArr.length;
+            identityHashMap = this.c;
+            if (i2 >= length) {
+                break;
+            }
+            a2a a2aVar2 = a2aVarArr[i2];
+            if (a2aVar2 == null) {
+                num = null;
+            } else {
+                num = (Integer) identityHashMap.get(a2aVar2);
+            }
+            if (num == null) {
+                intValue = -1;
+            } else {
+                intValue = num.intValue();
+            }
+            iArr2[i2] = intValue;
+            da4 da4Var = da4VarArr[i2];
+            if (da4Var != null) {
+                String str = da4Var.c().b;
+                iArr3[i2] = Integer.parseInt(str.substring(0, str.indexOf(":")));
+            } else {
+                iArr3[i2] = -1;
+            }
+            i2++;
         }
-        return s;
+        identityHashMap.clear();
+        int length2 = da4VarArr.length;
+        a2a[] a2aVarArr2 = new a2a[length2];
+        a2a[] a2aVarArr3 = new a2a[da4VarArr.length];
+        da4[] da4VarArr2 = new da4[da4VarArr.length];
+        f07[] f07VarArr = this.a;
+        ArrayList arrayList = new ArrayList(f07VarArr.length);
+        long j2 = j;
+        int i3 = 0;
+        while (i3 < f07VarArr.length) {
+            int i4 = i;
+            while (i4 < da4VarArr.length) {
+                if (iArr2[i4] == i3) {
+                    a2aVar = a2aVarArr[i4];
+                } else {
+                    a2aVar = null;
+                }
+                a2aVarArr3[i4] = a2aVar;
+                if (iArr3[i4] == i3) {
+                    da4 da4Var2 = da4VarArr[i4];
+                    da4Var2.getClass();
+                    iArr = iArr2;
+                    dcc dccVar = (dcc) this.e.get(da4Var2.c());
+                    dccVar.getClass();
+                    da4VarArr2[i4] = new n97(da4Var2, dccVar);
+                } else {
+                    iArr = iArr2;
+                    da4VarArr2[i4] = null;
+                }
+                i4++;
+                iArr2 = iArr;
+            }
+            int[] iArr4 = iArr2;
+            f07[] f07VarArr2 = f07VarArr;
+            int i5 = i3;
+            long e = f07VarArr2[i3].e(da4VarArr2, zArr, a2aVarArr3, zArr2, j2);
+            if (i5 == 0) {
+                j2 = e;
+            } else if (e != j2) {
+                vrb.b("Children enabled at different positions.");
+                return 0L;
+            }
+            boolean z = false;
+            for (int i6 = 0; i6 < da4VarArr.length; i6++) {
+                boolean z2 = true;
+                if (iArr3[i6] == i5) {
+                    a2a a2aVar3 = a2aVarArr3[i6];
+                    a2aVar3.getClass();
+                    a2aVarArr2[i6] = a2aVarArr3[i6];
+                    identityHashMap.put(a2aVar3, Integer.valueOf(i5));
+                    z = true;
+                } else if (iArr4[i6] == i5) {
+                    if (a2aVarArr3[i6] != null) {
+                        z2 = false;
+                    }
+                    o7f.p(z2);
+                }
+            }
+            if (z) {
+                arrayList.add(f07VarArr2[i5]);
+            }
+            i3 = i5 + 1;
+            f07VarArr = f07VarArr2;
+            iArr2 = iArr4;
+            i = 0;
+        }
+        int i7 = i;
+        System.arraycopy(a2aVarArr2, i7, a2aVarArr, i7, length2);
+        this.n = (f07[]) arrayList.toArray(new f07[i7]);
+        this.r = new ut2(arrayList, c4f.b(arrayList, new y41((byte) 16)));
+        return j2;
+    }
+
+    @Override
+    public final void f() {
+        for (f07 f07Var : this.a) {
+            f07Var.f();
+        }
+    }
+
+    @Override
+    public final long g() {
+        return this.r.g();
+    }
+
+    @Override
+    public final long h(long j, b8a b8aVar) {
+        f07 f07Var;
+        f07[] f07VarArr = this.n;
+        if (f07VarArr.length > 0) {
+            f07Var = f07VarArr[0];
+        } else {
+            f07Var = this.a[0];
+        }
+        return f07Var.h(j, b8aVar);
     }
 
     @Override
     public final void k() {
-        in2 in2Var = this.r;
-        if (in2Var == null) {
-            super.k();
-            return;
+        for (f07 f07Var : this.a) {
+            f07Var.k();
         }
-        throw in2Var;
     }
 
     @Override
-    public final void m(ddc ddcVar) {
-        this.j = pmc.q(null);
-        int i = 0;
+    public final long m(long j) {
+        long m = this.n[0].m(j);
+        int i = 1;
         while (true) {
-            bi0[] bi0VarArr = this.k;
-            if (i < bi0VarArr.length) {
-                y(Integer.valueOf(i), bi0VarArr[i]);
-                i++;
+            f07[] f07VarArr = this.n;
+            if (i < f07VarArr.length) {
+                if (f07VarArr[i].m(m) == m) {
+                    i++;
+                } else {
+                    vrb.b("Unexpected child seekToUs result.");
+                    return 0L;
+                }
             } else {
-                return;
+                return m;
             }
         }
     }
 
     @Override
-    public final void o(d07 d07Var) {
-        d07 d07Var2;
-        d07 d07Var3;
-        m97 m97Var = (m97) d07Var;
+    public final void n(long j) {
+        for (f07 f07Var : this.n) {
+            f07Var.n(j);
+        }
+    }
+
+    @Override
+    public final long p() {
+        long j;
+        f07 f07Var;
+        f07[] f07VarArr = this.n;
+        int length = f07VarArr.length;
+        long j2 = -9223372036854775807L;
+        long j3 = -9223372036854775807L;
         int i = 0;
-        while (true) {
-            bi0[] bi0VarArr = this.k;
-            if (i < bi0VarArr.length) {
-                List list = (List) this.l.get(i);
-                boolean[] zArr = m97Var.b;
-                d07[] d07VarArr = m97Var.a;
-                if (zArr[i]) {
-                    d07Var2 = ((a2c) d07VarArr[i]).a;
+        while (i < length) {
+            f07 f07Var2 = f07VarArr[i];
+            long p = f07Var2.p();
+            if (p != j2) {
+                if (j3 == j2) {
+                    f07[] f07VarArr2 = this.n;
+                    int length2 = f07VarArr2.length;
+                    int i2 = 0;
+                    while (true) {
+                        j = j2;
+                        if (i2 >= length2 || (f07Var = f07VarArr2[i2]) == f07Var2) {
+                            break;
+                        } else if (f07Var.m(p) == p) {
+                            i2++;
+                            j2 = j;
+                        } else {
+                            vrb.b("Unexpected child seekToUs result.");
+                            return 0L;
+                        }
+                    }
+                    j3 = p;
                 } else {
-                    d07Var2 = d07VarArr[i];
-                }
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= list.size()) {
-                        break;
-                    } else if (((n97) list.get(i2)).b.equals(d07Var2)) {
-                        list.remove(i2);
-                        break;
-                    } else {
-                        i2++;
+                    j = j2;
+                    if (p != j3) {
+                        vrb.b("Conflicting discontinuities.");
+                        return 0L;
                     }
                 }
-                bi0 bi0Var = bi0VarArr[i];
-                if (m97Var.b[i]) {
-                    d07Var3 = ((a2c) d07VarArr[i]).a;
-                } else {
-                    d07Var3 = d07VarArr[i];
-                }
-                bi0Var.o(d07Var3);
-                i++;
             } else {
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final void q() {
-        super.q();
-        Arrays.fill(this.m, (Object) null);
-        this.p = -1;
-        this.r = null;
-        ArrayList arrayList = this.n;
-        arrayList.clear();
-        Collections.addAll(arrayList, this.k);
-    }
-
-    @Override
-    public final void t(lz6 lz6Var) {
-        this.k[0].t(lz6Var);
-    }
-
-    @Override
-    public final a67 u(Integer num, a67 a67Var) {
-        int intValue = num.intValue();
-        ArrayList arrayList = this.l;
-        List list = (List) arrayList.get(intValue);
-        for (int i = 0; i < list.size(); i++) {
-            if (((n97) list.get(i)).a.equals(a67Var)) {
-                return ((n97) ((List) arrayList.get(0)).get(i)).a;
-            }
-        }
-        return null;
-    }
-
-    @Override
-    public final void x(Integer num, bi0 bi0Var, j2c j2cVar) {
-        int i;
-        if (this.r == null) {
-            if (this.p == -1) {
-                i = j2cVar.h();
-                this.p = i;
-            } else {
-                int h = j2cVar.h();
-                int i2 = this.p;
-                if (h != i2) {
-                    this.r = new IOException();
-                    return;
+                j = j2;
+                if (j3 != j && f07Var2.m(j3) != j3) {
+                    vrb.b("Unexpected child seekToUs result.");
+                    return 0L;
                 }
-                i = i2;
             }
-            int length = this.q.length;
-            j2c[] j2cVarArr = this.m;
-            if (length == 0) {
-                this.q = (long[][]) Array.newInstance(Long.TYPE, i, j2cVarArr.length);
-            }
-            ArrayList arrayList = this.n;
-            arrayList.remove(bi0Var);
-            j2cVarArr[num.intValue()] = j2cVar;
-            if (arrayList.isEmpty()) {
-                n(j2cVarArr[0]);
-            }
+            i++;
+            j2 = j;
         }
+        return j3;
+    }
+
+    @Override
+    public final void q(e07 e07Var, long j) {
+        this.f = e07Var;
+        ArrayList arrayList = this.d;
+        f07[] f07VarArr = this.a;
+        Collections.addAll(arrayList, f07VarArr);
+        for (f07 f07Var : f07VarArr) {
+            f07Var.q(this, j);
+        }
+    }
+
+    @Override
+    public final ecc s() {
+        ecc eccVar = this.h;
+        eccVar.getClass();
+        return eccVar;
+    }
+
+    @Override
+    public final boolean u(sh6 sh6Var) {
+        ArrayList arrayList = this.d;
+        if (!arrayList.isEmpty()) {
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                ((f07) arrayList.get(i)).u(sh6Var);
+            }
+            return false;
+        }
+        return this.r.u(sh6Var);
+    }
+
+    @Override
+    public final long v() {
+        return this.r.v();
+    }
+
+    @Override
+    public final void w(long j) {
+        this.r.w(j);
     }
 }

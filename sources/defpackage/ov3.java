@@ -14,23 +14,23 @@ public final class ov3 implements cy3 {
     public ov3(List list) {
         this.a = (byte) 0;
         this.f = list;
-        this.g = new fcc[list.size()];
+        this.g = new hcc[list.size()];
         this.c = -9223372036854775807L;
     }
 
     @Override
-    public final void b(t68 t68Var) {
-        fcc[] fccVarArr;
+    public final void b(v68 v68Var) {
+        hcc[] hccVarArr;
         boolean z;
         boolean z2;
         switch (this.a) {
             case 0:
                 if (this.b) {
                     if (this.d == 2) {
-                        if (t68Var.a() == 0) {
+                        if (v68Var.a() == 0) {
                             z2 = false;
                         } else {
-                            if (t68Var.A() != 32) {
+                            if (v68Var.A() != 32) {
                                 this.b = false;
                             }
                             this.d--;
@@ -41,10 +41,10 @@ public final class ov3 implements cy3 {
                         }
                     }
                     if (this.d == 1) {
-                        if (t68Var.a() == 0) {
+                        if (v68Var.a() == 0) {
                             z = false;
                         } else {
-                            if (t68Var.A() != 0) {
+                            if (v68Var.A() != 0) {
                                 this.b = false;
                             }
                             this.d--;
@@ -54,39 +54,39 @@ public final class ov3 implements cy3 {
                             return;
                         }
                     }
-                    int i = t68Var.b;
-                    int a = t68Var.a();
-                    for (fcc fccVar : (fcc[]) this.g) {
-                        t68Var.N(i);
-                        fccVar.e(a, t68Var);
+                    int i = v68Var.b;
+                    int a = v68Var.a();
+                    for (hcc hccVar : (hcc[]) this.g) {
+                        v68Var.N(i);
+                        hccVar.e(a, v68Var);
                     }
                     this.e += a;
                     return;
                 }
                 return;
             default:
-                t68 t68Var2 = (t68) this.f;
-                ((fcc) this.g).getClass();
+                v68 v68Var2 = (v68) this.f;
+                ((hcc) this.g).getClass();
                 if (this.b) {
-                    int a2 = t68Var.a();
+                    int a2 = v68Var.a();
                     int i2 = this.e;
                     if (i2 < 10) {
                         int min = Math.min(a2, 10 - i2);
-                        System.arraycopy(t68Var.a, t68Var.b, t68Var2.a, this.e, min);
+                        System.arraycopy(v68Var.a, v68Var.b, v68Var2.a, this.e, min);
                         if (this.e + min == 10) {
-                            t68Var2.N(0);
-                            if (73 == t68Var2.A() && 68 == t68Var2.A() && 51 == t68Var2.A()) {
-                                t68Var2.O(3);
-                                this.d = t68Var2.z() + 10;
+                            v68Var2.N(0);
+                            if (73 == v68Var2.A() && 68 == v68Var2.A() && 51 == v68Var2.A()) {
+                                v68Var2.O(3);
+                                this.d = v68Var2.z() + 10;
                             } else {
-                                lqd.f("Id3Reader", "Discarding invalid ID3 tag");
+                                nqd.f("Id3Reader", "Discarding invalid ID3 tag");
                                 this.b = false;
                                 return;
                             }
                         }
                     }
                     int min2 = Math.min(a2, this.d - this.e);
-                    ((fcc) this.g).e(min2, t68Var);
+                    ((hcc) this.g).e(min2, v68Var);
                     this.e += min2;
                     return;
                 }
@@ -118,22 +118,22 @@ public final class ov3 implements cy3 {
                     if (this.c == -9223372036854775807L) {
                         z = false;
                     }
-                    m7f.p(z);
-                    for (fcc fccVar : (fcc[]) this.g) {
-                        fccVar.a(this.c, 1, this.e, 0, null);
+                    o7f.p(z);
+                    for (hcc hccVar : (hcc[]) this.g) {
+                        hccVar.a(this.c, 1, this.e, 0, null);
                     }
                     this.b = false;
                     return;
                 }
                 return;
             default:
-                ((fcc) this.g).getClass();
+                ((hcc) this.g).getClass();
                 if (this.b && (i = this.d) != 0 && this.e == i) {
                     if (this.c == -9223372036854775807L) {
                         z = false;
                     }
-                    m7f.p(z);
-                    ((fcc) this.g).a(this.c, 1, this.d, 0, null);
+                    o7f.p(z);
+                    ((hcc) this.g).a(this.c, 1, this.d, 0, null);
                     this.b = false;
                     return;
                 }
@@ -172,37 +172,37 @@ public final class ov3 implements cy3 {
     }
 
     @Override
-    public final void h(eb4 eb4Var, vgc vgcVar) {
+    public final void h(eb4 eb4Var, xgc xgcVar) {
         switch (this.a) {
             case 0:
-                fcc[] fccVarArr = (fcc[]) this.g;
-                for (int i = 0; i < fccVarArr.length; i++) {
-                    ugc ugcVar = (ugc) ((List) this.f).get(i);
-                    vgcVar.a();
-                    vgcVar.b();
-                    fcc m0 = eb4Var.m0(vgcVar.d, 3);
+                hcc[] hccVarArr = (hcc[]) this.g;
+                for (int i = 0; i < hccVarArr.length; i++) {
+                    wgc wgcVar = (wgc) ((List) this.f).get(i);
+                    xgcVar.a();
+                    xgcVar.b();
+                    hcc m0 = eb4Var.m0(xgcVar.d, 3);
                     hs4 hs4Var = new hs4();
-                    vgcVar.b();
-                    hs4Var.a = vgcVar.e;
-                    hs4Var.r = um7.n("video/mp2t");
-                    hs4Var.s = um7.n("application/dvbsubs");
-                    hs4Var.v = Collections.singletonList(ugcVar.b);
-                    hs4Var.d = ugcVar.a;
-                    l4c.v(hs4Var, m0);
-                    fccVarArr[i] = m0;
+                    xgcVar.b();
+                    hs4Var.a = xgcVar.e;
+                    hs4Var.r = wm7.n("video/mp2t");
+                    hs4Var.s = wm7.n("application/dvbsubs");
+                    hs4Var.v = Collections.singletonList(wgcVar.b);
+                    hs4Var.d = wgcVar.a;
+                    n4c.v(hs4Var, m0);
+                    hccVarArr[i] = m0;
                 }
                 return;
             default:
-                vgcVar.a();
-                vgcVar.b();
-                fcc m02 = eb4Var.m0(vgcVar.d, 5);
+                xgcVar.a();
+                xgcVar.b();
+                hcc m02 = eb4Var.m0(xgcVar.d, 5);
                 this.g = m02;
                 hs4 hs4Var2 = new hs4();
-                vgcVar.b();
-                hs4Var2.a = vgcVar.e;
-                hs4Var2.r = um7.n("video/mp2t");
-                hs4Var2.s = um7.n("application/id3");
-                l4c.v(hs4Var2, m02);
+                xgcVar.b();
+                hs4Var2.a = xgcVar.e;
+                hs4Var2.r = wm7.n("video/mp2t");
+                hs4Var2.s = wm7.n("application/id3");
+                n4c.v(hs4Var2, m02);
                 return;
         }
     }
@@ -215,7 +215,7 @@ public final class ov3 implements cy3 {
 
     public ov3() {
         this.a = (byte) 1;
-        this.f = new t68(10);
+        this.f = new v68(10);
         this.c = -9223372036854775807L;
     }
 }

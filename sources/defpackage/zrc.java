@@ -1,20 +1,15 @@
 package defpackage;
-
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 public final class zrc {
-    public final am5 a = new am5((byte) 27);
-    public final LinkedHashMap b = new LinkedHashMap();
-    public final LinkedHashSet c = new LinkedHashSet();
-    public volatile boolean d;
+    public static final qd d = new qd(20, (byte) 11);
+    public int a;
+    public r99 b;
+    public r99 c;
 
-    public static void a(AutoCloseable autoCloseable) {
-        if (autoCloseable != null) {
-            try {
-                l4c.w(autoCloseable);
-            } catch (Exception e) {
-                trb.c(e);
-            }
+    public static zrc a() {
+        zrc zrcVar = (zrc) d.U();
+        if (zrcVar == null) {
+            return new Object();
         }
+        return zrcVar;
     }
 }

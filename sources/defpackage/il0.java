@@ -1,6 +1,6 @@
 package defpackage;
 public interface il0 {
-    oe6 H(tz6 tz6Var);
+    qe6 H(vz6 vz6Var);
 
-    oe6 N(byte[] bArr);
+    qe6 N(byte[] bArr);
 }

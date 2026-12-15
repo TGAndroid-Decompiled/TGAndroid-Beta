@@ -1,298 +1,142 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.util.Log;
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.OutputStreamWriter;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.concurrent.atomic.AtomicMarkableReference;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
+import android.text.TextUtils;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_update;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class b2b implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Wallet.c;
+public final class b2b implements cnc {
+    public final v4b a;
+    public final long b;
+    public final u11 c;
+    public final long d;
+    public final TL_stars.TL_starGiftUnique e;
+    public final TL_wallet.nftItem f;
+    public final w25 g;
+    public final boolean h;
+    public final String i;
 
-    public b2b(r3b r3bVar, TL_stars.StarGift starGift, ArrayList arrayList, Runnable runnable) {
-        this.a = (byte) 2;
-        this.b = r3bVar;
-        this.e = starGift;
-        this.d = arrayList;
-        this.c = runnable;
-    }
-
-    private final void a() {
-        TLObject tLObject = (TLObject) this.c;
-        String str = (String) this.d;
-        de deVar = (de) this.e;
-        h8c h8cVar = ((d8c) this.b).a;
-        if (tLObject != null) {
-            TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-            for (int i = 0; i < updates.updates.size(); i++) {
-                if (updates.updates.get(i) instanceof TL_update.TL_updateMessageID) {
-                    TL_update.TL_updateMessageID tL_updateMessageID = (TL_update.TL_updateMessageID) updates.updates.get(i);
-                    TLRPC.TL_messageActionTopicCreate tL_messageActionTopicCreate = new TLRPC.TL_messageActionTopicCreate();
-                    tL_messageActionTopicCreate.title = str;
-                    TLRPC.TL_messageService tL_messageService = new TLRPC.TL_messageService();
-                    tL_messageService.action = tL_messageActionTopicCreate;
-                    tL_messageService.peer_id = h8cVar.getMessagesController().y1(h8cVar.a);
-                    tL_messageService.dialog_id = h8cVar.a;
-                    tL_messageService.id = tL_updateMessageID.id;
-                    tL_messageService.date = (int) (System.currentTimeMillis() / 1000);
-                    ArrayList arrayList = new ArrayList();
-                    arrayList.add(new bb7(h8c.d0(h8cVar), tL_messageService, false, false));
-                    TLRPC.Chat M0 = h8cVar.getMessagesController().M0(Long.valueOf(-h8cVar.a));
-                    TLRPC.TL_forumTopic tL_forumTopic = new TLRPC.TL_forumTopic();
-                    tL_forumTopic.id = tL_updateMessageID.id;
-                    long j = h8cVar.b;
-                    if (j != 0) {
-                        tL_forumTopic.icon_emoji_id = j;
-                        tL_forumTopic.flags |= 1;
-                    }
-                    tL_forumTopic.my = true;
-                    tL_forumTopic.flags |= 2;
-                    tL_forumTopic.topicStartMessage = tL_messageService;
-                    tL_forumTopic.title = str;
-                    tL_forumTopic.top_message = tL_messageService.id;
-                    tL_forumTopic.topMessage = tL_messageService;
-                    tL_forumTopic.from_id = h8cVar.getMessagesController().y1(h8cVar.getUserConfig().n);
-                    tL_forumTopic.notify_settings = new TLRPC.TL_peerNotifySettings();
-                    tL_forumTopic.icon_color = h8cVar.F;
-                    gw1 gw1Var = h8cVar.E;
-                    if (gw1Var != null) {
-                        gw1Var.db();
-                        gw1Var.hb();
-                        gw1Var.Nb(arrayList, M0, tL_messageService.id, 1, 1, tL_forumTopic);
-                        gw1Var.c = true;
-                        gw1Var.M6();
-                        gw1Var.xd(true);
-                        gw1Var.p1.n(true);
-                        gw1Var.Dd();
-                        gw1Var.g2.setCurrentTopic(gw1Var.c());
-                        gw1Var.Ad(true);
-                        gw1Var.Oc(true);
-                        gw1Var.A7(true);
-                        gw1Var.G4(true, true);
-                        gw1Var.Wa();
-                        h8cVar.getMessagesController().j4.q(h8cVar.a, tL_forumTopic, true);
-                        h8cVar.finishFragment();
-                    } else {
-                        Bundle bundle = new Bundle();
-                        bundle.putLong("chat_id", -h8cVar.a);
-                        bundle.putInt("message_id", 1);
-                        bundle.putInt("unread_count", 0);
-                        bundle.putBoolean("historyPreloaded", false);
-                        gw1 gw1Var2 = new gw1(bundle);
-                        gw1Var2.Nb(arrayList, M0, tL_messageService.id, 1, 1, tL_forumTopic);
-                        gw1Var2.c = true;
-                        h8cVar.getMessagesController().j4.q(h8cVar.a, tL_forumTopic, true);
-                        h8cVar.presentFragment(gw1Var2);
-                    }
-                }
-            }
-        }
-        deVar.dismiss();
-    }
-
-    private final void b() {
-        String G;
-        vhc vhcVar = (vhc) this.b;
-        String str = (String) this.d;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.e;
-        if (((TLObject) this.c) instanceof TLRPC.TL_boolTrue) {
-            vhcVar.e0(new apb(vhcVar, str, (byte) 26));
-        } else if (tL_error != null && !tL_error.text.startsWith("CODE_INVALID")) {
-            if (tL_error.text.startsWith("FLOOD_WAIT")) {
-                int intValue = Utilities.z(tL_error.text).intValue();
-                if (intValue < 60) {
-                    G = ii6.G(intValue, "Seconds", new Object[0]);
-                } else {
-                    G = ii6.G(intValue / 60, "Minutes", new Object[0]);
-                }
-                vhcVar.H0(ii6.M0(2131743489, null), ii6.a0("FloodWaitTime", null, 2131750640, G));
-                return;
-            }
-            vhcVar.H0(ii6.M0(2131743489, null), tL_error.text);
-        } else {
-            vhcVar.z0();
-        }
-    }
-
-    private final void c() {
-        bjc bjcVar = (bjc) this.b;
-        HashSet hashSet = (HashSet) this.c;
-        ArrayList arrayList = (ArrayList) this.e;
-        int i = bjcVar.a;
-        mj7.s1(i).k4((ArrayList) this.d, true);
-        ArrayList arrayList2 = bjcVar.b;
-        boolean isEmpty = arrayList2.isEmpty();
-        int i2 = 0;
-        while (i2 < arrayList2.size()) {
-            ajc ajcVar = (ajc) arrayList2.get(i2);
-            if (ajcVar == null || ajcVar.a() <= 0 || hashSet.contains(Long.valueOf(ajcVar.b))) {
-                arrayList2.remove(i2);
-                i2--;
-            }
-            i2++;
-        }
-        arrayList2.addAll(arrayList);
-        boolean isEmpty2 = arrayList2.isEmpty();
-        bjcVar.c = true;
-        bjcVar.d = false;
-        if (isEmpty != isEmpty2) {
-            sv7.f(i).k(sv7.g3, new Object[0]);
-        }
-        bjcVar.e();
-        if (bjcVar.e) {
-            bjcVar.e = false;
-            bjcVar.d();
-        }
-    }
-
-    private final void d() {
-        String e;
-        BufferedWriter bufferedWriter;
-        it2 it2Var = (it2) this.b;
-        String str = (String) this.c;
-        Map map = (Map) this.d;
-        List list = (List) this.e;
-        hm7 hm7Var = (hm7) it2Var.a;
-        AtomicMarkableReference atomicMarkableReference = (AtomicMarkableReference) it2Var.h;
-        if (((String) atomicMarkableReference.getReference()) != null) {
-            hm7Var.i(str, (String) atomicMarkableReference.getReference());
-        }
-        if (!map.isEmpty()) {
-            hm7Var.h(str, map, false);
-        }
-        if (!list.isEmpty()) {
-            File b = hm7Var.a.b(str, "rollouts-state");
-            if (list.isEmpty()) {
-                hm7.g(b, "Rollout state is empty for session: " + str);
-                return;
-            }
-            BufferedWriter bufferedWriter2 = null;
-            try {
-                try {
-                    e = hm7.e(list);
-                    bufferedWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(b), hm7.b));
-                } catch (Throwable th) {
-                    th = th;
-                }
-            } catch (Exception e2) {
-                e = e2;
-            }
-            try {
-                bufferedWriter.write(e);
-                bufferedWriter.flush();
-                up2.b(bufferedWriter, "Failed to close rollouts state file.");
-            } catch (Exception e3) {
-                e = e3;
-                bufferedWriter2 = bufferedWriter;
-                Log.w("FirebaseCrashlytics", "Error serializing rollouts state.", e);
-                hm7.f(b);
-                up2.b(bufferedWriter2, "Failed to close rollouts state file.");
-            } catch (Throwable th2) {
-                th = th2;
-                bufferedWriter2 = bufferedWriter;
-                up2.b(bufferedWriter2, "Failed to close rollouts state file.");
-                throw th;
-            }
-        }
-    }
-
-    private final void e() {
-        e Q;
-        slc slcVar = (slc) this.b;
-        String str = (String) this.c;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.d;
-        TLObject tLObject = (TLObject) this.e;
-        int i = slcVar.a;
-        ArrayList arrayList = (ArrayList) slcVar.c.remove(str);
-        if (arrayList != null) {
-            int i2 = 0;
-            if (tL_error != null) {
-                String str2 = tL_error.text;
-                if (str2 != null && "STARREF_EXPIRED".equals(str2)) {
-                    while (i2 < arrayList.size()) {
-                        ((zmc) arrayList.get(i2)).a(Long.MAX_VALUE);
-                        i2++;
-                    }
-                    return;
-                }
-                while (i2 < arrayList.size()) {
-                    ((zmc) arrayList.get(i2)).a(null);
-                    i2++;
-                }
-                String str3 = tL_error.text;
-                if (str3 != null && str3.contains("FLOOD_WAIT") && (Q = LaunchActivity.Q()) != null) {
-                    l4c.x(null, 2131750641, m41.b0(Q), null);
-                    return;
-                }
-                return;
-            }
-            TLRPC.TL_contacts_resolvedPeer tL_contacts_resolvedPeer = (TLRPC.TL_contacts_resolvedPeer) tLObject;
-            mj7.s1(i).k4(tL_contacts_resolvedPeer.users, false);
-            mj7.s1(i).d4(tL_contacts_resolvedPeer.chats, false);
-            am7.a0(i).q1(tL_contacts_resolvedPeer.users, tL_contacts_resolvedPeer.chats, false, true);
-            long C1 = bb7.C1(tL_contacts_resolvedPeer.peer);
-            slcVar.b.put(str, new rlc(C1));
-            while (i2 < arrayList.size()) {
-                ((zmc) arrayList.get(i2)).a(Long.valueOf(C1));
-                i2++;
-            }
-        }
-    }
-
-    private final void f() {
-        VoIPPreNotificationService.lambda$acknowledge$2((TLObject) this.b, (TLRPC.TL_error) this.c, (Context) this.d, (Runnable) this.e);
-    }
-
-    private final void g() {
-        ((VoIPService) this.b).lambda$startGroupCheckShortpoll$66((TLRPC.TL_error) this.c, (TLObject) this.d, (TL_phone.checkGroupCall) this.e);
-    }
-
-    private final void h() {
-        ((VoIPService) this.b).lambda$startConferenceGroupCall$34((TLObject) this.c, (k5) this.d, (TLRPC.TL_error) this.e);
-    }
-
-    private final void i() {
-        ((VoIPService) this.b).lambda$startOutgoingCall$9((TLRPC.TL_error) this.c, (TLObject) this.d, (byte[]) this.e);
+    public b2b(v4b v4bVar, long j, u11 u11Var, long j2, TL_stars.TL_starGiftUnique tL_starGiftUnique, TL_wallet.nftItem nftitem, w25 w25Var, boolean z, String str) {
+        this.a = v4bVar;
+        this.b = j;
+        this.c = u11Var;
+        this.d = j2;
+        this.e = tL_starGiftUnique;
+        this.f = nftitem;
+        this.g = w25Var;
+        this.h = z;
+        this.i = str;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b2b.run():void");
-    }
-
-    public b2b(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-    }
-
-    public b2b(Object obj, ArrayList arrayList, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = arrayList;
-        this.c = obj2;
-        this.e = obj3;
+    public final void a(Object obj) {
+        TLRPC.User user;
+        cnc cncVar;
+        String message;
+        TL_stars.starGiftDepositPayload stargiftdepositpayload = (TL_stars.starGiftDepositPayload) obj;
+        long max = Math.max(0L, this.b) + stargiftdepositpayload.amount;
+        v4b v4bVar = this.a;
+        int i = (c.D(v4bVar.a).A() > max ? 1 : (c.D(v4bVar.a).A() == max ? 0 : -1));
+        u11 u11Var = this.c;
+        ux1 ux1Var = null;
+        if (i < 0) {
+            u11Var.b();
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, v4bVar.H0, v4bVar.getContext());
+            String M0 = ki6.M0(2131742618, null);
+            de deVar = alertDialog$Builder.a;
+            deVar.S = M0;
+            deVar.U = ki6.V(null, null, 2131742617, c.r(max, false));
+            alertDialog$Builder.g(ki6.M0(2131742616, null), null);
+            alertDialog$Builder.j(ki6.M0(2131742461, null), new t1b(v4bVar, (byte) 1));
+            alertDialog$Builder.o();
+            return;
+        }
+        final long j = this.d;
+        if (j > 0) {
+            user = oj7.s1(v4bVar.a).X1(Long.valueOf(j));
+        } else {
+            user = null;
+        }
+        final long e = ilc.h(v4bVar.a).e();
+        final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.e;
+        final TLRPC.Document document = tL_starGiftUnique.getDocument();
+        final int i2 = v4bVar.a;
+        c D = c.D(i2);
+        au7 au7Var = new au7(v4bVar, u11Var, this.g, (byte) 11);
+        int i3 = (j > e ? 1 : (j == e ? 0 : -1));
+        final boolean z = this.h;
+        final String str = this.i;
+        if (i3 != 0) {
+            if (z) {
+                cncVar = null;
+            } else {
+                cncVar = new cnc() {
+                    @Override
+                    public final void a(Object obj2) {
+                        Object a0;
+                        Boolean bool = (Boolean) obj2;
+                        if (bool.booleanValue()) {
+                            g7b.v(i2, false).M(e);
+                        }
+                        boolean booleanValue = bool.booleanValue();
+                        String str2 = str;
+                        if (booleanValue) {
+                            a0 = bm.V2(ki6.a0(null, null, 2131749835, str2, si3.s(j)));
+                        } else {
+                            a0 = ki6.a0(null, null, 2131749551, str2);
+                        }
+                        bm.f3(new mza((Object) null, document, a0, (byte) 6));
+                    }
+                };
+            }
+        } else {
+            cncVar = new cnc() {
+                @Override
+                public final void a(Object obj2) {
+                    boolean booleanValue = ((Boolean) obj2).booleanValue();
+                    TLRPC.Document document2 = document;
+                    if (!booleanValue) {
+                        if (!z) {
+                            bm.f3(new mza((Object) null, document2, ki6.a0(null, null, 2131749551, str), (byte) 6));
+                            return;
+                        }
+                        return;
+                    }
+                    int i4 = i2;
+                    g7b v = g7b.v(i4, false);
+                    long j2 = e;
+                    v.M(j2);
+                    String str2 = tL_starGiftUnique.slug;
+                    HashMap hashMap = y18.a;
+                    if (!TextUtils.isEmpty(str2)) {
+                        bm.g3(new up1(i4, 0, str2, false), y18.c[0]);
+                    }
+                    bm.f3(new mza(new a67((byte) 3, j2), document2, ki6.M0(2131750051, null), (byte) 6));
+                }
+            };
+        }
+        try {
+            int indexOf = stargiftdepositpayload.nft_address.indexOf(58);
+            String str2 = stargiftdepositpayload.nft_address;
+            if (indexOf >= 0) {
+                str2 = c.i0(str2, true);
+            }
+            String str3 = str2;
+            hb5 i4 = c.i(stargiftdepositpayload);
+            if (cncVar != null) {
+                ux1Var = new ux1(D, cncVar, (byte) 28);
+            }
+            D.s0(user, str3, 0L, null, null, this.f, null, au7Var, ux1Var, i4, null, null);
+        } catch (Exception e2) {
+            c.n("depositNFT: invalid payload", e2);
+            if (e2.getMessage() == null) {
+                message = "NULL_ERROR";
+            } else {
+                message = e2.getMessage();
+            }
+            au7Var.a(message);
+        }
     }
 }

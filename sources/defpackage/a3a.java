@@ -1,21 +1,41 @@
 package defpackage;
 
+import android.os.Bundle;
 import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public abstract class a3a {
-    public final String a;
+import org.telegram.ui.ProfileActivity;
+public final class a3a extends c3a {
+    public final TLRPC.User b;
 
-    public a3a(String str) {
-        this.a = str;
+    public a3a(String str, TLRPC.User user) {
+        super(str);
+        this.b = user;
     }
 
-    public String a() {
-        return ii6.M0(2131743101, null);
+    @Override
+    public final String b() {
+        return wlc.r(this.b);
     }
 
-    public abstract String b();
+    @Override
+    public final void c(e eVar) {
+        TLRPC.User user = this.b;
+        if (user.id == ilc.h(ilc.t0).e()) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("user_id", user.id);
+            bundle.putBoolean("my_profile", true);
+            eVar.presentFragment(new ProfileActivity(bundle, null));
+            return;
+        }
+        eVar.presentFragment(ProfileActivity.b3(user.id));
+    }
 
-    public abstract void c(e eVar);
-
-    public abstract void d(ImageReceiver imageReceiver);
+    @Override
+    public final void d(ImageReceiver imageReceiver) {
+        ad0 ad0Var = new ad0((cyb) null);
+        TLRPC.User user = this.b;
+        ad0Var.q(user);
+        imageReceiver.U(user, ad0Var, null);
+    }
 }

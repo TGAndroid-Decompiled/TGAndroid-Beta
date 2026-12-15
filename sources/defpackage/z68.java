@@ -1,14 +1,6 @@
 package defpackage;
-public final class z68 extends qg0 {
-    public static final int w = 0;
-    public byte s;
 
-    @Override
-    public final boolean b() {
-        return true;
-    }
-
-    public int getSelectedType() {
-        return this.s;
-    }
+import android.net.Uri;
+public interface z68 {
+    Object s(Uri uri, ga3 ga3Var);
 }

@@ -1,34 +1,31 @@
 package defpackage;
-public enum v5c extends c7c {
+public enum v5c extends e7c {
     public v5c() {
-        super("AfterAttributeValue_quoted", 40);
+        super("Rcdata", 2);
     }
 
     @Override
-    public final void c(m4c m4cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        n5c n5cVar = c7c.X;
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '/') {
-                x4c x4cVar = c7c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        m4cVar.m(this);
-                        ul1Var.q();
-                        m4cVar.c = n5cVar;
+    public final void c(o4c o4cVar, ul1 ul1Var) {
+        char i = ul1Var.i();
+        if (i != 0) {
+            if (i != '&') {
+                if (i != '<') {
+                    if (i != 65535) {
+                        o4cVar.h(ul1Var.g('&', '<', 0));
+                        return;
+                    } else {
+                        o4cVar.g(new f4c());
                         return;
                     }
-                    m4cVar.l(this);
-                    m4cVar.c = x4cVar;
-                    return;
                 }
-                m4cVar.k();
-                m4cVar.c = x4cVar;
+                o4cVar.a(e7c.s);
                 return;
             }
-            m4cVar.c = c7c.f0;
+            o4cVar.a(e7c.d);
             return;
         }
-        m4cVar.c = n5cVar;
+        o4cVar.m(this);
+        ul1Var.a();
+        o4cVar.f((char) 65533);
     }
 }

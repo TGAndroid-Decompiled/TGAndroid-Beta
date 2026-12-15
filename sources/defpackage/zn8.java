@@ -1,55 +1,212 @@
 package defpackage;
-public final class zn8 extends fp6 {
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
 
-    public zn8(int i, int i2, int i3, int i4, int i5, int i6) {
-        super(i5, i6);
-        if (i5 + i3 <= i && i6 + i4 <= i2) {
-            this.c = i;
-            this.d = i2;
-            this.e = i3;
-            this.f = i4;
+import android.graphics.SurfaceTexture;
+import android.opengl.EGL14;
+import android.opengl.EGLConfig;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+import android.opengl.GLES20;
+import android.opengl.GLU;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.Message;
+import java.util.Arrays;
+import java.util.Locale;
+public final class zn8 extends HandlerThread implements Handler.Callback {
+    public aw3 a;
+    public Handler b;
+    public Error c;
+    public RuntimeException d;
+    public ao8 e;
+
+    public final void a(int i) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        EGLSurface eglCreatePbufferSurface;
+        boolean z4;
+        this.a.getClass();
+        aw3 aw3Var = this.a;
+        int[] iArr = aw3Var.b;
+        boolean z5 = false;
+        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
+        if (eglGetDisplay != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        eze.a("eglGetDisplay failed", z);
+        int[] iArr2 = new int[2];
+        eze.a("eglInitialize failed", EGL14.eglInitialize(eglGetDisplay, iArr2, 0, iArr2, 1));
+        aw3Var.c = eglGetDisplay;
+        EGLConfig[] eGLConfigArr = new EGLConfig[1];
+        int[] iArr3 = new int[1];
+        boolean eglChooseConfig = EGL14.eglChooseConfig(eglGetDisplay, aw3.h, 0, eGLConfigArr, 0, 1, iArr3, 0);
+        if (eglChooseConfig && iArr3[0] > 0 && eGLConfigArr[0] != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        Object[] objArr = {Boolean.valueOf(eglChooseConfig), Integer.valueOf(iArr3[0]), eGLConfigArr[0]};
+        String str = smc.a;
+        eze.a(String.format(Locale.US, "eglChooseConfig failed: success=%b, numConfigs[0]=%d, configs[0]=%s", objArr), z2);
+        EGLConfig eGLConfig = eGLConfigArr[0];
+        EGLContext eglCreateContext = EGL14.eglCreateContext(aw3Var.c, eGLConfig, EGL14.EGL_NO_CONTEXT, i == 0 ? new int[]{12440, 2, 12344} : new int[]{12440, 2, 12992, 1, 12344}, 0);
+        if (eglCreateContext != null) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        eze.a("eglCreateContext failed", z3);
+        aw3Var.d = eglCreateContext;
+        EGLDisplay eGLDisplay = aw3Var.c;
+        if (i == 1) {
+            eglCreatePbufferSurface = EGL14.EGL_NO_SURFACE;
+        } else {
+            eglCreatePbufferSurface = EGL14.eglCreatePbufferSurface(eGLDisplay, eGLConfig, i == 2 ? new int[]{12375, 1, 12374, 1, 12992, 1, 12344} : new int[]{12375, 1, 12374, 1, 12344}, 0);
+            if (eglCreatePbufferSurface != null) {
+                z4 = true;
+            } else {
+                z4 = false;
+            }
+            eze.a("eglCreatePbufferSurface failed", z4);
+        }
+        eze.a("eglMakeCurrent failed", EGL14.eglMakeCurrent(eGLDisplay, eglCreatePbufferSurface, eglCreatePbufferSurface, eglCreateContext));
+        aw3Var.e = eglCreatePbufferSurface;
+        GLES20.glGenTextures(1, iArr, 0);
+        StringBuilder sb = new StringBuilder();
+        w7e.b(4, "initialCapacity");
+        Object[] objArr2 = new Object[4];
+        boolean z6 = false;
+        int i2 = 0;
+        while (true) {
+            int glGetError = GLES20.glGetError();
+            if (glGetError == 0) {
+                break;
+            }
+            if (z6) {
+                sb.append('\n');
+            }
+            String gluErrorString = GLU.gluErrorString(glGetError);
+            if (gluErrorString == null) {
+                gluErrorString = "error code: 0x" + Integer.toHexString(glGetError);
+            }
+            sb.append("glError: ");
+            sb.append(gluErrorString);
+            Integer valueOf = Integer.valueOf(glGetError);
+            int i3 = i2 + 1;
+            int b = uu5.b(objArr2.length, i3);
+            if (b > objArr2.length) {
+                objArr2 = Arrays.copyOf(objArr2, b);
+            }
+            objArr2[i2] = valueOf;
+            i2 = i3;
+            z6 = true;
+        }
+        if (!z6) {
+            SurfaceTexture surfaceTexture = new SurfaceTexture(iArr[0]);
+            aw3Var.f = surfaceTexture;
+            surfaceTexture.setOnFrameAvailableListener(aw3Var);
+            SurfaceTexture surfaceTexture2 = this.a.f;
+            surfaceTexture2.getClass();
+            if (i != 0) {
+                z5 = true;
+            }
+            this.e = new ao8(this, surfaceTexture2, z5);
             return;
         }
-        hi6.j("Crop rectangle does not fit within image data.");
-        throw null;
+        throw new a45(sb.toString(), bv5.o(i2, objArr2));
+    }
+
+    public final void b() {
+        this.a.getClass();
+        aw3 aw3Var = this.a;
+        aw3Var.a.removeCallbacks(aw3Var);
+        try {
+            SurfaceTexture surfaceTexture = aw3Var.f;
+            if (surfaceTexture != null) {
+                surfaceTexture.release();
+                GLES20.glDeleteTextures(1, aw3Var.b, 0);
+            }
+        } finally {
+            EGLDisplay eGLDisplay = aw3Var.c;
+            if (eGLDisplay != null && !eGLDisplay.equals(EGL14.EGL_NO_DISPLAY)) {
+                EGLDisplay eGLDisplay2 = aw3Var.c;
+                EGLSurface eGLSurface = EGL14.EGL_NO_SURFACE;
+                EGL14.eglMakeCurrent(eGLDisplay2, eGLSurface, eGLSurface, EGL14.EGL_NO_CONTEXT);
+            }
+            EGLSurface eGLSurface2 = aw3Var.e;
+            if (eGLSurface2 != null && !eGLSurface2.equals(EGL14.EGL_NO_SURFACE)) {
+                EGL14.eglDestroySurface(aw3Var.c, aw3Var.e);
+            }
+            EGLContext eGLContext = aw3Var.d;
+            if (eGLContext != null) {
+                EGL14.eglDestroyContext(aw3Var.c, eGLContext);
+            }
+            EGL14.eglReleaseThread();
+            EGLDisplay eGLDisplay3 = aw3Var.c;
+            if (eGLDisplay3 != null && !eGLDisplay3.equals(EGL14.EGL_NO_DISPLAY)) {
+                EGL14.eglTerminate(aw3Var.c);
+            }
+            aw3Var.c = null;
+            aw3Var.d = null;
+            aw3Var.e = null;
+            aw3Var.f = null;
+        }
     }
 
     @Override
-    public final byte[] a() {
-        int i = this.a;
-        int i2 = this.b;
-        int i3 = this.c;
-        if (i == i3 && i2 == this.d) {
-            return null;
-        }
-        int i4 = i * i2;
-        byte[] bArr = new byte[i4];
-        int i5 = (this.f * i3) + this.e;
-        if (i != i3) {
-            if (i2 <= 0) {
-                return bArr;
+    public final boolean handleMessage(Message message) {
+        int i = message.what;
+        try {
+            if (i != 1) {
+                if (i == 2) {
+                    try {
+                        b();
+                    } finally {
+                        try {
+                            return true;
+                        } finally {
+                        }
+                    }
+                    return true;
+                }
+            } else {
+                try {
+                    try {
+                        a(message.arg1);
+                        synchronized (this) {
+                            notify();
+                        }
+                        return true;
+                    } catch (RuntimeException e) {
+                        nqd.d("PlaceholderSurface", "Failed to initialize placeholder surface", e);
+                        this.d = e;
+                        synchronized (this) {
+                            notify();
+                        }
+                    }
+                } catch (a45 e2) {
+                    nqd.d("PlaceholderSurface", "Failed to initialize placeholder surface", e2);
+                    this.d = new IllegalStateException(e2);
+                    synchronized (this) {
+                        notify();
+                    }
+                } catch (Error e3) {
+                    nqd.d("PlaceholderSurface", "Failed to initialize placeholder surface", e3);
+                    this.c = e3;
+                    synchronized (this) {
+                        notify();
+                    }
+                }
             }
-            System.arraycopy(null, i5, bArr, 0, i);
-            throw null;
-        }
-        System.arraycopy(null, i5, bArr, 0, i4);
-        throw null;
-    }
-
-    @Override
-    public final byte[] b(int i, byte[] bArr) {
-        if (i >= 0 && i < this.b) {
-            int i2 = this.a;
-            if (bArr == null || bArr.length < i2) {
-                bArr = new byte[i2];
+            return true;
+        } catch (Throwable th) {
+            synchronized (this) {
+                notify();
+                throw th;
             }
-            System.arraycopy(null, ((i + this.f) * this.c) + this.e, bArr, 0, i2);
-            throw null;
         }
-        throw new IllegalArgumentException(qs9.j(i, "Requested row is outside the image: "));
     }
 }

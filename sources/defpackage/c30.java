@@ -11,10 +11,10 @@ public final class c30 extends so {
     public final byte b;
     public final Object c;
 
-    public c30(e6d e6dVar) {
+    public c30(g6d g6dVar) {
         super("progress", (byte) 0);
         this.b = (byte) 5;
-        this.c = e6dVar;
+        this.c = g6dVar;
     }
 
     @Override
@@ -27,7 +27,7 @@ public final class c30 extends so {
                 a aVar = (a) obj;
                 p30 p30Var = (p30) obj2;
                 p30Var.G2 = f;
-                wva titleTextView = aVar.getTitleTextView();
+                yva titleTextView = aVar.getTitleTextView();
                 ImageView backButton = aVar.getBackButton();
                 float f3 = 1.0f - f;
                 titleTextView.setTranslationX(bm.M(-52.0f) * f3);
@@ -75,8 +75,8 @@ public final class c30 extends so {
                 gk4 gk4Var = (gk4) obj2;
                 gk4Var.y0 = f;
                 int i = gk4Var.W;
-                ayb aybVar = gk4Var.a;
-                gk4Var.V.setColor(hp2.f(f, eyb.u0(i, aybVar), eyb.u0(gk4Var.e0, aybVar)));
+                cyb cybVar = gk4Var.a;
+                gk4Var.V.setColor(hp2.f(f, gyb.u0(i, cybVar), gyb.u0(gk4Var.e0, cybVar)));
                 cv cvVar = gk4Var.G;
                 cvVar.m1();
                 cvVar.invalidate();
@@ -84,27 +84,27 @@ public final class c30 extends so {
                 return;
             case 4:
                 ((View) obj).setAlpha(f);
-                bh8 bh8Var = ((PhotoViewer) obj2).D1;
-                if (bh8Var != null) {
-                    bh8Var.setVideoThumbFlashAlpha(f);
+                dh8 dh8Var = ((PhotoViewer) obj2).D1;
+                if (dh8Var != null) {
+                    dh8Var.setVideoThumbFlashAlpha(f);
                     return;
                 }
                 return;
             case 5:
-                e6d e6dVar = (e6d) obj;
-                e6d e6dVar2 = (e6d) obj2;
-                e6dVar2.E = f;
-                e6dVar2.invalidate();
+                g6d g6dVar = (g6d) obj;
+                g6d g6dVar2 = (g6d) obj2;
+                g6dVar2.E = f;
+                g6dVar2.invalidate();
                 return;
             default:
-                sed sedVar = (sed) obj;
-                sed sedVar2 = (sed) obj2;
-                sedVar2.F = f;
-                red redVar = sedVar2.M;
-                if (redVar != null) {
-                    redVar.b(f);
+                ued uedVar = (ued) obj;
+                ued uedVar2 = (ued) obj2;
+                uedVar2.F = f;
+                ted tedVar = uedVar2.M;
+                if (tedVar != null) {
+                    tedVar.b(f);
                 }
-                sedVar2.invalidate();
+                uedVar2.invalidate();
                 return;
         }
     }
@@ -128,11 +128,11 @@ public final class c30 extends so {
             case 4:
                 return Float.valueOf(((View) obj).getAlpha());
             case 5:
-                e6d e6dVar = (e6d) obj;
-                return Float.valueOf(((e6d) obj2).E);
+                g6d g6dVar = (g6d) obj;
+                return Float.valueOf(((g6d) obj2).E);
             default:
-                sed sedVar = (sed) obj;
-                return Float.valueOf(((sed) obj2).F);
+                ued uedVar = (ued) obj;
+                return Float.valueOf(((ued) obj2).F);
         }
     }
 
@@ -142,10 +142,10 @@ public final class c30 extends so {
         this.c = frameLayout;
     }
 
-    public c30(sed sedVar) {
+    public c30(ued uedVar) {
         super("clipProgress", (byte) 0);
         this.b = (byte) 6;
-        this.c = sedVar;
+        this.c = uedVar;
     }
 
     public c30(PhotoViewer photoViewer) {

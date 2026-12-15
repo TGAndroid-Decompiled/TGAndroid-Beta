@@ -1,4 +1,3 @@
 package defpackage;
-public abstract class apd extends ved implements jpd {
-    public static final int b = 0;
+public final class apd extends yed implements lpd {
 }

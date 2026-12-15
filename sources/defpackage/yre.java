@@ -1,14 +1,10 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-public final class yre {
-    public static final yre d = new yre(null, null);
-    public final Runnable a;
-    public final Executor b;
-    public yre c;
+import java.util.logging.Logger;
+public abstract class yre {
+    public static final int a = 0;
 
-    public yre(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    static {
+        Logger.getLogger(yre.class.getName());
     }
 }

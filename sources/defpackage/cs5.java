@@ -1,96 +1,107 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class cs5 implements jm7 {
-    public final int a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final boolean e;
-    public final int f;
+import android.net.Uri;
+import java.util.Map;
+public final class cs5 implements ca3 {
+    public final ca3 a;
+    public final int b;
+    public final h59 c;
+    public final byte[] d;
+    public int e;
 
-    public cs5(int i, String str, String str2, String str3, boolean z, int i2) {
-        boolean z2;
-        if (i2 != -1 && i2 <= 0) {
-            z2 = false;
+    public cs5(ca3 ca3Var, int i, h59 h59Var) {
+        boolean z;
+        if (i > 0) {
+            z = true;
         } else {
-            z2 = true;
+            z = false;
         }
-        m7f.f(z2);
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-        this.e = z;
-        this.f = i2;
-    }
-
-    public static defpackage.cs5 d(java.util.Map r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cs5.d(java.util.Map):cs5");
+        o7f.f(z);
+        this.a = ca3Var;
+        this.b = i;
+        this.c = h59Var;
+        this.d = new byte[1];
+        this.e = i;
     }
 
     @Override
-    public final is4 a() {
-        return null;
+    public final void addTransferListener(fdc fdcVar) {
+        fdcVar.getClass();
+        this.a.addTransferListener(fdcVar);
     }
 
     @Override
-    public final void b(rz6 rz6Var) {
-        String str = this.c;
-        if (str != null) {
-            rz6Var.H = str;
-        }
-        String str2 = this.b;
-        if (str2 != null) {
-            rz6Var.F = str2;
-        }
+    public final void close() {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final byte[] c() {
-        return null;
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && cs5.class == obj.getClass()) {
-            cs5 cs5Var = (cs5) obj;
-            if (this.a == cs5Var.a && Objects.equals(this.b, cs5Var.b) && Objects.equals(this.c, cs5Var.c) && Objects.equals(this.d, cs5Var.d) && this.e == cs5Var.e && this.f == cs5Var.f) {
-                return true;
+    @Override
+    public final Uri getUri() {
+        return this.a.getUri();
+    }
+
+    @Override
+    public final long open(ia3 ia3Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        long max;
+        int i3 = this.e;
+        ca3 ca3Var = this.a;
+        if (i3 == 0) {
+            byte[] bArr2 = this.d;
+            int i4 = 0;
+            if (ca3Var.read(bArr2, 0, 1) != -1) {
+                int i5 = (bArr2[0] & 255) << 4;
+                if (i5 != 0) {
+                    byte[] bArr3 = new byte[i5];
+                    int i6 = i5;
+                    while (i6 > 0) {
+                        int read = ca3Var.read(bArr3, i4, i6);
+                        if (read != -1) {
+                            i4 += read;
+                            i6 -= read;
+                        }
+                    }
+                    while (true) {
+                        if (i5 <= 0) {
+                            break;
+                        } else if (bArr3[i5 - 1] == 0) {
+                            i5--;
+                        } else {
+                            v68 v68Var = new v68(i5, bArr3);
+                            h59 h59Var = this.c;
+                            if (!h59Var.y) {
+                                max = h59Var.s;
+                            } else {
+                                max = Math.max(h59Var.E.o(true), h59Var.s);
+                            }
+                            long j = max;
+                            int a = v68Var.a();
+                            hcc hccVar = h59Var.x;
+                            hccVar.getClass();
+                            hccVar.e(a, v68Var);
+                            hccVar.a(j, 1, a, 0, null);
+                            h59Var.y = true;
+                        }
+                    }
+                }
+                i3 = this.b;
+                this.e = i3;
             }
+            return -1;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i;
-        int i2;
-        int i3 = (527 + this.a) * 31;
-        int i4 = 0;
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
+        int read2 = ca3Var.read(bArr, i, Math.min(i3, i2));
+        if (read2 != -1) {
+            this.e -= read2;
         }
-        int i5 = (i3 + i) * 31;
-        String str2 = this.c;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        } else {
-            i2 = 0;
-        }
-        int i6 = (i5 + i2) * 31;
-        String str3 = this.d;
-        if (str3 != null) {
-            i4 = str3.hashCode();
-        }
-        return ((((i6 + i4) * 31) + (this.e ? 1 : 0)) * 31) + this.f;
-    }
-
-    public final String toString() {
-        return "IcyHeaders: name=\"" + this.c + "\", genre=\"" + this.b + "\", bitrate=" + this.a + ", metadataInterval=" + this.f;
+        return read2;
     }
 }

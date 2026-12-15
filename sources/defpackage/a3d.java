@@ -1,31 +1,37 @@
 package defpackage;
 
-import java.util.concurrent.FutureTask;
-import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.ui.Wallet.WalletEngine2;
 public final class a3d implements Runnable {
-    public final byte a;
-    public final AtomicBoolean b;
-    public final FutureTask c;
+    public final byte a = 1;
+    public final WalletEngine2 b;
+    public final cnc c;
+    public final String d;
 
-    public a3d(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
-        this.a = b;
-        this.b = atomicBoolean;
-        this.c = futureTask;
+    public a3d(WalletEngine2 walletEngine2, cnc cncVar, String str) {
+        this.b = walletEngine2;
+        this.c = cncVar;
+        this.d = str;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        FutureTask futureTask = this.c;
-        AtomicBoolean atomicBoolean = this.b;
+        String str = this.d;
+        cnc cncVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                WalletEngine2.R(atomicBoolean, futureTask);
+                walletEngine2.lambda$getTransactionByHash$42(str, cncVar);
                 return;
             default:
-                WalletEngine2.D(atomicBoolean, futureTask);
+                walletEngine2.lambda$previewSignMessage$10(cncVar, str);
                 return;
         }
+    }
+
+    public a3d(WalletEngine2 walletEngine2, String str, cnc cncVar) {
+        this.b = walletEngine2;
+        this.d = str;
+        this.c = cncVar;
     }
 }

@@ -1,10 +1,29 @@
 package defpackage;
 
-import android.app.Notification;
-import android.app.PendingIntent;
-import android.graphics.drawable.Icon;
+import android.os.Bundle;
 public abstract class qw7 {
-    public static Notification.Action.Builder a(Icon icon, CharSequence charSequence, PendingIntent pendingIntent) {
-        return new Notification.Action.Builder(icon, charSequence, pendingIntent);
+    public hw7 a;
+    public CharSequence b;
+    public CharSequence c;
+    public boolean d = false;
+
+    public void a(Bundle bundle) {
+        if (this.d) {
+            bundle.putCharSequence("android.summaryText", this.c);
+        }
+        CharSequence charSequence = this.b;
+        if (charSequence != null) {
+            bundle.putCharSequence("android.title.big", charSequence);
+        }
+        String c = c();
+        if (c != null) {
+            bundle.putString("androidx.core.app.extra.COMPAT_TEMPLATE", c);
+        }
+    }
+
+    public abstract void b(z41 z41Var);
+
+    public String c() {
+        return null;
     }
 }

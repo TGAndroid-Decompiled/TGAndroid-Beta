@@ -1,18 +1,42 @@
 package defpackage;
-public final class ws9 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
 
-    public ws9(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
+public final class ws9 extends jic {
+    public static final int b = 0;
+
+    static {
+        jic.h(new jic());
+    }
+
+    @Override
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
+        xs9 xs9Var = (xs9) view;
+        xs9Var.set((TL_iv.RichMessage) kicVar.H);
+        xs9Var.setTranslationLoading(kicVar.e);
+    }
+
+    @Override
+    public final boolean c(kic kicVar, kic kicVar2) {
+        if (kicVar.d == kicVar2.d && kicVar.H == kicVar2.H && kicVar.e == kicVar2.e) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        xs9 xs9Var = new xs9(i, cybVar, context);
+        xs9Var.setPadding(bm.M(20.0f), 0, bm.M(20.0f), bm.M(16.0f));
+        return xs9Var;
+    }
+
+    @Override
+    public final boolean e(kic kicVar, kic kicVar2) {
+        if (kicVar.d == kicVar2.d) {
+            return true;
+        }
+        return false;
     }
 }

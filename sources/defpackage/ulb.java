@@ -1,163 +1,94 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.MotionEvent;
-public final class ulb extends kz4 {
-    public final wlb a;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+import org.telegram.messenger.ImageReceiver;
+public abstract class ulb {
+    public float b;
+    public yna d;
+    public ImageReceiver e;
+    public ne8 f;
+    public boolean a = false;
+    public final RectF c = new RectF();
 
-    public ulb(wlb wlbVar) {
-        this.a = wlbVar;
+    public static slb b(zna znaVar) {
+        if (znaVar == null) {
+            return null;
+        }
+        mf0 imageView = znaVar.getImageView();
+        slb slbVar = new slb(imageView, (byte) 2);
+        int[] iArr = new int[2];
+        imageView.getLocationOnScreen(iArr);
+        int i = iArr[0];
+        float height = imageView.getHeight() + iArr[1];
+        RectF rectF = slbVar.c;
+        rectF.set(i, iArr[1], imageView.getWidth() + i, height);
+        slbVar.d = new yna(imageView.getContext(), null, false, 2131231622, znaVar.E);
+        slbVar.b = Math.max(rectF.width(), rectF.height()) / 2.0f;
+        return slbVar;
     }
 
-    @Override
-    public final boolean a() {
-        clb clbVar;
-        xlb xlbVar = this.a.f0;
-        if (xlbVar.g0 == 0 && (clbVar = xlbVar.C0) != null && !xlbVar.T1 && clbVar.isInited() && !xlbVar.Q1 && !xlbVar.P0.y0) {
-            b3a b3aVar = xlbVar.E0;
-            if ((b3aVar == null || (!b3aVar.y.i && !b3aVar.M)) && !xlbVar.I() && xlbVar.q2 == null) {
-                return true;
+    public static tlb c(kj3 kj3Var) {
+        if (kj3Var != null) {
+            ImageReceiver imageReceiver = kj3Var.r;
+            if (kj3Var.getRootView() != null) {
+                float f = imageReceiver.N0;
+                tlb tlbVar = new tlb(kj3Var, f / 2.0f);
+                int[] iArr = new int[2];
+                float[] fArr = new float[2];
+                kj3Var.getRootView().getLocationOnScreen(iArr);
+                bm.s1(kj3Var, (ViewGroup) kj3Var.getRootView(), fArr);
+                float f2 = iArr[0] + fArr[0] + imageReceiver.L0;
+                float f3 = iArr[1] + fArr[1] + imageReceiver.M0;
+                RectF rectF = tlbVar.c;
+                rectF.set(f2, f3, f2 + f, f + f3);
+                tlbVar.e = imageReceiver;
+                tlbVar.b = Math.max(rectF.width(), rectF.height()) / 2.0f;
+                return tlbVar;
             }
-            return false;
+            return null;
         }
-        return false;
+        return null;
     }
 
-    @Override
-    public final boolean onDoubleTap(MotionEvent motionEvent) {
-        xlb xlbVar = this.a.f0;
-        clb clbVar = xlbVar.C0;
-        if (clbVar != null && !xlbVar.T1 && !xlbVar.Q1 && clbVar.isInited() && xlbVar.g0 == 0 && xlbVar.P1 != -1) {
-            xlbVar.C0.switchCamera();
-            xlbVar.P0.d(180.0f);
-            mj7.e1().edit().putBoolean("stories_camera", xlbVar.C0.isFrontface()).apply();
-            if (xlbVar.q0()) {
-                xlbVar.s.c(null);
-                return true;
-            }
-            xlbVar.s.d();
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean onDoubleTapEvent(MotionEvent motionEvent) {
-        clb clbVar = this.a.f0.C0;
-        if (clbVar != null) {
-            clbVar.O = null;
-            clbVar.L = -1L;
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        wlb wlbVar = this.a;
-        wlbVar.d0 = 0.0f;
-        wlbVar.e0 = 0.0f;
-        return false;
-    }
-
-    @Override
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        b3a b3aVar;
-        clb clbVar;
-        sed sedVar;
-        llb llbVar;
-        boolean z;
-        boolean z2;
-        wlb wlbVar = this.a;
-        xlb xlbVar = wlbVar.f0;
-        ValueAnimator valueAnimator = xlbVar.F;
-        if ((valueAnimator != null && valueAnimator.isRunning()) || (((b3aVar = xlbVar.E0) != null && (b3aVar.y.i || b3aVar.M)) || xlbVar.P0.y0 || (((clbVar = xlbVar.C0) != null && clbVar.s) || wlbVar.b0 || (((sedVar = xlbVar.W0) != null && (sedVar.G || sedVar.H)) || xlbVar.H())))) {
-            return false;
-        }
-        boolean z3 = true;
-        wlbVar.W = true;
-        if (xlbVar.X) {
-            if (Math.abs(xlbVar.r.a) >= bm.M(1.0f)) {
-                if ((f2 > 0.0f && Math.abs(f2) > 2000.0f && Math.abs(f2) > Math.abs(f)) || xlbVar.L > 0.4f) {
-                    xlbVar.p(true);
+    public static slb d(smb smbVar) {
+        hf8 currentPeerView;
+        ne8 ne8Var;
+        float x;
+        if (smbVar != null) {
+            slb slbVar = new slb(smbVar, (byte) 1);
+            imb imbVar = smbVar.o0;
+            if (imbVar != null && (currentPeerView = imbVar.getCurrentPeerView()) != null && (ne8Var = currentPeerView.D0) != null) {
+                gmb gmbVar = smbVar.s;
+                float f = 0.0f;
+                if (gmbVar == null) {
+                    x = 0.0f;
                 } else {
-                    xlbVar.c();
+                    x = gmbVar.getX();
                 }
-            } else if (xlbVar.N0 != null && !xlbVar.M0 && xlbVar.P1 != -1) {
-                if (Math.abs(f2) > 200.0f && (!xlbVar.N0.d.canScrollVertically(-1) || !xlbVar.L0)) {
-                    if (!xlbVar.R1 && f2 < 0.0f) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    xlbVar.d(z2);
-                } else {
-                    if (!xlbVar.R1 && xlbVar.N0.getTranslationY() < xlbVar.N0.getPadding()) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    xlbVar.d(z);
+                gmb gmbVar2 = smbVar.s;
+                if (gmbVar2 != null) {
+                    f = gmbVar2.getY();
                 }
+                slbVar.c.set(ne8Var.getX() + currentPeerView.getX() + smbVar.Y + x + smbVar.w.getLeft(), ne8Var.getY() + currentPeerView.getY() + smbVar.X + f + smbVar.w.getTop(), (((x + smbVar.Y) + smbVar.w.getRight()) - (smbVar.w.getWidth() - currentPeerView.getRight())) - (currentPeerView.getWidth() - ne8Var.getRight()), (((f + smbVar.X) + smbVar.w.getBottom()) - (smbVar.w.getHeight() - currentPeerView.getBottom())) - (currentPeerView.getHeight() - ne8Var.getBottom()));
+                slbVar.a = true;
+                slbVar.b = bm.M(8.0f);
+                hf8 w = smbVar.w();
+                if (w != null) {
+                    slbVar.f = w.D0;
+                }
+                return slbVar;
             }
-            xlbVar.M0 = false;
-            xlbVar.X = false;
-            xlbVar.Y = false;
-            if (z3 && (llbVar = xlbVar.B0) != null) {
-                llbVar.a();
-            }
-            return z3;
+            return null;
         }
-        z3 = false;
-        xlbVar.M0 = false;
-        xlbVar.X = false;
-        xlbVar.Y = false;
-        if (z3) {
-            llbVar.a();
-        }
-        return z3;
+        return null;
     }
 
-    @Override
-    public final boolean onScroll(android.view.MotionEvent r6, android.view.MotionEvent r7, float r8, float r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ulb.onScroll(android.view.MotionEvent, android.view.MotionEvent, float, float):boolean");
-    }
+    public abstract void e();
 
-    @Override
-    public final boolean onSingleTapConfirmed(MotionEvent motionEvent) {
-        clb clbVar = this.a.f0.C0;
-        if (clbVar != null) {
-            av3 av3Var = clbVar.O;
-            if (av3Var != null) {
-                av3Var.run();
-                clbVar.O = null;
-                return true;
-            }
-            return true;
-        }
-        return false;
-    }
+    public abstract void f(boolean z);
 
-    @Override
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        xlb xlbVar = this.a.f0;
-        xlbVar.X = false;
-        xlbVar.Y = false;
-        if (!a() && onSingleTapConfirmed(motionEvent)) {
-            return true;
-        }
-        if (!xlbVar.I() || motionEvent.getY() >= xlbVar.N0.h()) {
-            return false;
-        }
-        xlbVar.d(false);
-        return true;
-    }
-
-    @Override
-    public final void onLongPress(MotionEvent motionEvent) {
-    }
-
-    @Override
-    public final void onShowPress(MotionEvent motionEvent) {
+    public void a(Canvas canvas, float f) {
     }
 }

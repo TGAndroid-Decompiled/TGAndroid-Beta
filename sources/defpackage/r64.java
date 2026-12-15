@@ -11,7 +11,7 @@ import android.graphics.drawable.Drawable;
 import android.view.MotionEvent;
 import android.view.View;
 public final class r64 extends View {
-    public xv9 a;
+    public zv9 a;
     public final Paint b;
     public final Paint c;
     public final Paint d;
@@ -50,7 +50,7 @@ public final class r64 extends View {
         paint2.setColor(-16777216);
         setLayerType(2, null);
         setClickable(true);
-        this.h = ii6.M0(2131752000, null);
+        this.h = ki6.M0(2131752000, null);
     }
 
     @Override
@@ -64,18 +64,18 @@ public final class r64 extends View {
     @Override
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        xv9 xv9Var = this.a;
-        if (xv9Var != null) {
-            xv9Var.setState(getDrawableState());
+        zv9 zv9Var = this.a;
+        if (zv9Var != null) {
+            zv9Var.setState(getDrawableState());
         }
     }
 
     @Override
     public final void jumpDrawablesToCurrentState() {
         super.jumpDrawablesToCurrentState();
-        xv9 xv9Var = this.a;
-        if (xv9Var != null) {
-            xv9Var.jumpToCurrentState();
+        zv9 zv9Var = this.a;
+        if (zv9Var != null) {
+            zv9Var.jumpToCurrentState();
         }
     }
 
@@ -103,7 +103,7 @@ public final class r64 extends View {
         canvas.drawText(str, width, bm.M(6.0f) + height, paint2);
         canvas.drawText(str, width, height + bm.M(6.0f), paint3);
         if (this.a == null) {
-            xv9 V = eyb.V(eyb.v0(null, eyb.c6, false), 8, 8);
+            zv9 V = gyb.V(gyb.v0(null, gyb.c6, false), 8, 8);
             this.a = V;
             V.setCallback(this);
         }

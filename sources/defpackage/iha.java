@@ -1,4 +1,6 @@
 package defpackage;
+
+import java.util.Iterator;
 public interface iha {
-    void c(jha jhaVar);
+    Iterator iterator();
 }

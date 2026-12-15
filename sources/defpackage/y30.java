@@ -28,21 +28,21 @@ public final class y30 implements DialogInterface.OnClickListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                jy9 jy9Var = (jy9) obj;
-                k74 k74Var = usd.a;
+                ly9 ly9Var = (ly9) obj;
+                k74 k74Var = wsd.a;
                 if (i == 0) {
                     m40Var = m40.a;
                 } else {
                     m40Var = m40.b;
                 }
                 k74Var.b(m40Var);
-                ((z30) jy9Var.c).g(1);
+                ((z30) ly9Var.c).g(1);
                 return;
             case 1:
                 om3 om3Var = (om3) obj;
                 if (i == 0) {
-                    am7 messagesStorage = om3Var.getMessagesStorage();
-                    messagesStorage.a.b(new tj7(messagesStorage, 1, (byte) 2));
+                    cm7 messagesStorage = om3Var.getMessagesStorage();
+                    messagesStorage.a.b(new vj7(messagesStorage, 1, (byte) 2));
                     return;
                 } else if (i != 1 || om3Var.f0 == null) {
                     return;
@@ -65,11 +65,11 @@ public final class y30 implements DialogInterface.OnClickListener {
                 }
                 break;
             case 2:
-                ko6 ko6Var = (ko6) obj;
+                mo6 mo6Var = (mo6) obj;
                 if (i == 0) {
                     o21.a = !o21.a;
                     a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("logsEnabled", o21.a).commit();
-                    m41 b0 = m41.b0(ko6Var.h0);
+                    m41 b0 = m41.b0(mo6Var.h0);
                     if (o21.a) {
                         str = "Logs enabled.";
                     } else {
@@ -77,7 +77,7 @@ public final class y30 implements DialogInterface.OnClickListener {
                     }
                     b0.Q(2131623982, 36, str).j();
                     if (o21.a) {
-                        dt8.r(a.s, new StringBuilder("app start time = "));
+                        ft8.r(a.s, new StringBuilder("app start time = "));
                         try {
                             cg4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
                             return;
@@ -88,17 +88,17 @@ public final class y30 implements DialogInterface.OnClickListener {
                     }
                     return;
                 }
-                ProfileActivity.x3(ko6Var.h0.getParentActivity(), false);
+                ProfileActivity.x3(mo6Var.h0.getParentActivity(), false);
                 return;
             case 3:
-                s98 s98Var = (s98) obj;
+                u98 u98Var = (u98) obj;
                 if (i == 0) {
-                    s98Var.x = "male";
-                    s98Var.Z[4].setText(ii6.M0(2131747150, null));
+                    u98Var.x = "male";
+                    u98Var.Z[4].setText(ki6.M0(2131747150, null));
                     return;
                 } else if (i == 1) {
-                    s98Var.x = "female";
-                    s98Var.Z[4].setText(ii6.M0(2131747211, null));
+                    u98Var.x = "female";
+                    u98Var.Z[4].setText(ki6.M0(2131747211, null));
                     return;
                 } else {
                     return;
@@ -108,7 +108,7 @@ public final class y30 implements DialogInterface.OnClickListener {
                 return;
             default:
                 mo2 mo2Var = (mo2) obj;
-                t6d t6dVar = (t6d) mo2Var.e;
+                v6d v6dVar = (v6d) mo2Var.e;
                 Activity activity = (Activity) mo2Var.c;
                 try {
                     if (i == 0) {
@@ -136,10 +136,10 @@ public final class y30 implements DialogInterface.OnClickListener {
                         mo2Var.C();
                         return;
                     } else if (i == 2) {
-                        t6dVar.a();
+                        v6dVar.a();
                         return;
                     } else if (i == 3) {
-                        t6dVar.b(null, null, false);
+                        v6dVar.b(null, null, false);
                         return;
                     } else {
                         return;

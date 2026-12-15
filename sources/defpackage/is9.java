@@ -1,40 +1,44 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public abstract class is9 {
-    public static final HashMap a = new HashMap();
-    public static final HashMap b = new HashMap();
+import android.content.Context;
+import android.view.View;
+public final class is9 extends jic {
+    public static final int b = 0;
 
-    public static synchronized void a(ArrayList arrayList, ArrayList arrayList2) {
-        synchronized (is9.class) {
-            a.clear();
-            b.clear();
-            int i = 0;
-            if (arrayList != null) {
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    TLRPC.Photo photo = (TLRPC.Photo) obj;
-                    if (photo != null) {
-                        a.put(Long.valueOf(photo.id), photo);
-                    }
-                }
-            }
-            if (arrayList2 != null) {
-                int size2 = arrayList2.size();
-                while (i < size2) {
-                    Object obj2 = arrayList2.get(i);
-                    i++;
-                    TLRPC.Document document = (TLRPC.Document) obj2;
-                    if (document != null) {
-                        b.put(Long.valueOf(document.id), document);
-                    }
-                }
-            }
+    static {
+        jic.h(new jic());
+    }
+
+    @Override
+    public final void b(android.view.View r1, defpackage.kic r2, boolean r3, defpackage.vjc r4, defpackage.akc r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.is9.b(android.view.View, kic, boolean, vjc, akc):void");
+    }
+
+    @Override
+    public final boolean c(kic kicVar, kic kicVar2) {
+        if (kicVar.d == kicVar2.d) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        js9 js9Var = new js9(context, cybVar);
+        js9Var.setBackground(new tp9(gyb.u0(gyb.X5, cybVar)));
+        return js9Var;
+    }
+
+    @Override
+    public final boolean e(kic kicVar, kic kicVar2) {
+        if (kicVar.d == kicVar2.d) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

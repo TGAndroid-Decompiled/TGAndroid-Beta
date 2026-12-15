@@ -1,35 +1,22 @@
 package defpackage;
-
-import android.media.session.MediaSession;
-import android.os.Bundle;
 public final class rja {
-    public static final String b;
-    public static final String c;
-    public final sja a;
+    public static final rja a;
+    public static final rja b;
+    public static final rja[] c;
 
     static {
-        mz6.a("media3.session");
-        String str = pmc.a;
-        b = "0";
-        c = "1";
+        ?? r0 = new Enum("CRASHLYTICS", 0);
+        a = r0;
+        ?? r1 = new Enum("PERFORMANCE", 1);
+        b = r1;
+        c = new rja[]{r0, r1, new Enum("MATT_SAYS_HI", 2)};
     }
 
-    public rja(int i, String str, x57 x57Var, Bundle bundle, MediaSession.Token token) {
-        this.a = new sja(i, str, x57Var, bundle, token);
+    public static rja valueOf(String str) {
+        return (rja) Enum.valueOf(rja.class, str);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof rja)) {
-            return false;
-        }
-        return this.a.equals(((rja) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    public static rja[] values() {
+        return (rja[]) c.clone();
     }
 }

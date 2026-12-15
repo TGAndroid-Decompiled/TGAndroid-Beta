@@ -1,16 +1,17 @@
 package defpackage;
-public abstract class oze {
-    public static int a(int i) {
-        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
+public final class oze implements iz7 {
+    public static final oze a = new Object();
+
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)));
     }
 
-    public static int b(Object obj) {
-        int hashCode;
+    @Override
+    public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        return a(hashCode);
+        throw new ClassCastException();
     }
 }

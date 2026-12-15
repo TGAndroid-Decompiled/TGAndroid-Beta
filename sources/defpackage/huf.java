@@ -1,14 +1,26 @@
 package defpackage;
-public abstract class huf {
-    public static final guf a = new Object();
-    public static final guf b;
 
-    static {
-        guf gufVar = null;
-        try {
-            gufVar = (guf) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+import android.content.Context;
+import java.util.ArrayList;
+public final class huf implements guf {
+    public final ArrayList a;
+
+    public huf(Context context, auf aufVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        aufVar.getClass();
+        arrayList.add(new ruf(context, aufVar));
+    }
+
+    @Override
+    public final void a(oy oyVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((guf) obj).a(oyVar);
         }
-        b = gufVar;
     }
 }

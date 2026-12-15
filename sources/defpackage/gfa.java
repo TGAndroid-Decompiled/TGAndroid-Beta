@@ -1,89 +1,46 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class gfa implements Runnable {
-    public final bea E;
-    public final long F;
-    public final long G;
-    public final long H;
-    public final qd7 I;
-    public final boolean J;
-    public final Object K;
-    public final Object L;
-    public final Object M;
-    public final Object N;
-    public final Object O;
-    public final byte a = 1;
-    public final String b;
-    public final long c;
-    public final int d;
-    public final k5 e;
-    public final bb7 f;
-    public final boolean h;
-    public final bb7 n;
-    public final bb7 r;
-    public final boolean s;
-    public final int w;
-    public final TL_stories.StoryItem x;
-    public final vv1 y;
+public final class gfa implements RequestDelegate {
+    public final byte a;
+    public final tga b;
+    public final TLRPC.InputMedia c;
+    public final fga d;
 
-    public gfa(int i, int i2, long j, long j2, long j3, long j4, k5 k5Var, vv1 vv1Var, bb7 bb7Var, bb7 bb7Var2, bb7 bb7Var3, qd7 qd7Var, bea beaVar, zoc zocVar, CharSequence charSequence, String str, String str2, ArrayList arrayList, TLRPC.Photo photo, TL_stories.StoryItem storyItem, boolean z, boolean z2, boolean z3) {
-        this.K = zocVar;
-        this.b = str;
-        this.c = j;
-        this.d = i;
-        this.e = k5Var;
-        this.L = str2;
-        this.M = photo;
-        this.N = charSequence;
-        this.f = bb7Var;
-        this.h = z;
-        this.n = bb7Var2;
-        this.r = bb7Var3;
-        this.O = arrayList;
-        this.s = z2;
-        this.w = i2;
-        this.x = storyItem;
-        this.y = vv1Var;
-        this.E = beaVar;
-        this.F = j2;
-        this.G = j3;
-        this.H = j4;
-        this.I = qd7Var;
-        this.J = z3;
+    public gfa(tga tgaVar, TLRPC.InputMedia inputMedia, fga fgaVar, byte b) {
+        this.a = b;
+        this.b = tgaVar;
+        this.c = inputMedia;
+        this.d = fgaVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gfa.run():void");
-    }
-
-    public gfa(bb7 bb7Var, TLRPC.TL_inputPollAnswer tL_inputPollAnswer, k5 k5Var, TLRPC.TL_document tL_document, String str, HashMap hashMap, qga qgaVar, long j, bb7 bb7Var2, bb7 bb7Var3, boolean z, int i, int i2, TL_stories.StoryItem storyItem, vv1 vv1Var, bea beaVar, boolean z2, long j2, boolean z3, long j3, long j4, qd7 qd7Var, fr8 fr8Var) {
-        this.f = bb7Var;
-        this.K = tL_inputPollAnswer;
-        this.e = k5Var;
-        this.L = tL_document;
-        this.b = str;
-        this.M = hashMap;
-        this.N = qgaVar;
-        this.c = j;
-        this.n = bb7Var2;
-        this.r = bb7Var3;
-        this.h = z;
-        this.d = i;
-        this.w = i2;
-        this.x = storyItem;
-        this.y = vv1Var;
-        this.E = beaVar;
-        this.s = z2;
-        this.F = j2;
-        this.J = z3;
-        this.G = j3;
-        this.H = j4;
-        this.I = qd7Var;
-        this.O = fr8Var;
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                final tga tgaVar = this.b;
+                final TLRPC.InputMedia inputMedia = this.c;
+                final fga fgaVar = this.d;
+                bm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        throw new UnsupportedOperationException("Method not decompiled: defpackage.ufa.run():void");
+                    }
+                });
+                return;
+            default:
+                final tga tgaVar2 = this.b;
+                final TLRPC.InputMedia inputMedia2 = this.c;
+                final fga fgaVar2 = this.d;
+                bm.f3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        throw new UnsupportedOperationException("Method not decompiled: defpackage.ufa.run():void");
+                    }
+                });
+                return;
+        }
     }
 }

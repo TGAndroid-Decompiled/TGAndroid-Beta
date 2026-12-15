@@ -1,83 +1,79 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class gpd extends dkc implements ListIterator {
-    public final int b;
+import java.util.Map;
+public final class gpd extends n3 {
+    public final Object b;
     public int c;
-    public final wpd d;
+    public final wr2 d;
 
-    public gpd(wpd wpdVar, int i) {
-        super((byte) 7);
-        int size = wpdVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = wpdVar;
-            return;
+    public gpd(wr2 wr2Var, int i) {
+        super((byte) 1, false);
+        this.d = wr2Var;
+        Object[] objArr = wr2Var.d;
+        objArr.getClass();
+        this.b = objArr[i];
+        this.c = i;
+    }
+
+    public final void a() {
+        int i = this.c;
+        Object obj = this.b;
+        wr2 wr2Var = this.d;
+        if (i != -1 && i < wr2Var.size()) {
+            int i2 = this.c;
+            Object[] objArr = wr2Var.d;
+            objArr.getClass();
+            if (ikf.a(obj, objArr[i2])) {
+                return;
+            }
         }
-        wu3.g(xif.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+        Object obj2 = wr2.w;
+        this.c = wr2Var.x(obj);
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    public final Object getKey() {
+        return this.b;
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+    public final Object getValue() {
+        wr2 wr2Var = this.d;
+        Map n = wr2Var.n();
+        if (n != null) {
+            return n.get(this.b);
         }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
+        a();
+        int i = this.c;
+        if (i == -1) {
+            return null;
         }
-        return false;
+        Object[] objArr = wr2Var.e;
+        objArr.getClass();
+        return objArr[i];
     }
 
     @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
+    public final Object setValue(Object obj) {
+        wr2 wr2Var = this.d;
+        Map n = wr2Var.n();
+        Object obj2 = this.b;
+        if (n != null) {
+            return n.put(obj2, obj);
         }
-        h95.p();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
+        a();
+        int i = this.c;
+        if (i == -1) {
+            wr2Var.put(obj2, obj);
+            return null;
         }
-        h95.p();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        Object[] objArr = wr2Var.e;
+        objArr.getClass();
+        Object obj3 = objArr[i];
+        int i2 = this.c;
+        Object[] objArr2 = wr2Var.e;
+        objArr2.getClass();
+        objArr2[i2] = obj;
+        return obj3;
     }
 }

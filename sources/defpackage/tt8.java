@@ -2,139 +2,110 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-public class tt8 extends FrameLayout {
-    public final wva a;
+public final class tt8 extends LinearLayout {
+    public int a;
     public final TextView b;
-    public final ImageView c;
-    public final ImageView d;
-    public boolean e;
-    public ou8 f;
-    public om h;
-    public Drawable n;
+    public final id6 c;
+    public LinearLayout d;
+    public final l38 e;
+    public final ViewGroup f;
+    public boolean h;
+    public final ut8 n;
 
-    public tt8(Context context, ayb aybVar) {
+    public tt8(ut8 ut8Var, Context context, int i) {
         super(context);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        setClipChildren(false);
-        linearLayout.setClipChildren(false);
-        wva wvaVar = new wva(context);
-        this.a = wvaVar;
-        wvaVar.setTypeface(bm.o());
-        wvaVar.setTextSize(15);
-        gzb.W(wvaVar, eyb.A6, aybVar);
-        linearLayout.addView(wvaVar, j3f.o(-1, -2));
+        int i2;
+        kc4 kc4Var;
+        this.n = ut8Var;
+        setOrientation(1);
+        qu8 qu8Var = (qu8) ut8Var.j1.get(i);
+        byte b = qu8Var.a;
+        if (b == 0) {
+            ?? vh0Var = new vh0(context, ut8Var.H0);
+            vh0Var.b.setOnScrollListener(new nt8(ut8Var, (byte) 1));
+            kc4Var = vh0Var;
+        } else if (b != 14 && b != 28) {
+            if (b == 5) {
+                kc4Var = new cv8(context, ut8Var.a);
+            } else if (b == 10) {
+                kc4Var = new it8(context, ut8Var.H0);
+            } else {
+                kc4Var = new mqc(context, ut8Var.s1, ut8Var.a, qu8Var.a, ut8Var.H0);
+            }
+        } else {
+            if (b == 28) {
+                i2 = 1;
+            } else {
+                i2 = 0;
+            }
+            kc4 kc4Var2 = new kc4(i2, ut8Var.H0, context);
+            kc4Var2.b.setOnScrollListener(new nt8(ut8Var, (byte) 0));
+            kc4Var = kc4Var2;
+        }
+        this.f = kc4Var;
+        addView(kc4Var);
+        this.e = kc4Var;
         TextView textView = new TextView(context);
         this.b = textView;
-        textView.setTextSize(1, 14.0f);
-        gzb.X(textView, eyb.s6, aybVar);
-        textView.setLineSpacing(bm.M(2.0f), 1.0f);
-        linearLayout.addView(textView, j3f.q(-1, -2, 0.0f, 0, 0, 1, 0, 0));
-        addView(linearLayout, j3f.d(-1, -2.0f, 0, 62.0f, 8.0f, 48.0f, 9.0f));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER_INSIDE;
-        imageView.setScaleType(scaleType);
-        addView(imageView, j3f.d(28, 28.0f, 0, 18.0f, 12.0f, 0.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.d = imageView2;
-        imageView2.setScaleType(scaleType);
-        imageView2.setImageResource(2131232069);
-        gzb.s(imageView2, eyb.G6, aybVar, PorterDuff.Mode.SRC_ATOP);
-        addView(imageView2, j3f.d(24, 24.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
-    }
-
-    public final void a(ou8 ou8Var, boolean z) {
-        long longValue;
-        boolean p = glc.h(glc.t0).p();
-        ImageView imageView = this.d;
-        if (p && ou8Var.a == 12 && ou8Var.b == 2131231155) {
-            imageView.setVisibility(8);
-            if (this.h == null) {
-                this.h = new om(bm.M(24.0f), 13, this, false);
-                if (isAttachedToWindow()) {
-                    this.h.a();
-                }
-            }
-            Long i = tlc.i(glc.h(glc.t0).f());
-            if (i == null) {
-                longValue = 0;
-            } else {
-                longValue = i.longValue();
-            }
-            b(longValue, false);
-        } else {
-            imageView.setVisibility(0);
-            om omVar = this.h;
-            if (omVar != null) {
-                omVar.b();
-                this.h = null;
-            }
+        textView.setGravity(1);
+        int i3 = gyb.d5;
+        zu2.s(textView, i3, ut8Var.H0, 1, 20.0f);
+        addView(textView, l3f.d(-1, -2.0f, 0, 21.0f, 20.0f, 21.0f, 0.0f));
+        id6 id6Var = new id6(context, null);
+        this.c = id6Var;
+        id6Var.setGravity(1);
+        id6Var.setTextSize(1, 15.0f);
+        izb.X(id6Var, i3, ut8Var.H0);
+        if (!ut8Var.u1) {
+            id6Var.setLines(2);
         }
-        this.f = ou8Var;
-        this.a.l(ou8Var.c, false);
-        this.b.setText(ou8Var.d);
-        this.c.setImageResource(ou8Var.b);
-        this.e = z;
-    }
-
-    public final void b(long j, boolean z) {
-        if (this.h == null) {
-            this.h = new om(bm.M(24.0f), 13, this, false);
-            if (isAttachedToWindow()) {
-                this.h.a();
-            }
-        }
-        if (j == 0) {
-            if (this.n == null) {
-                Drawable mutate = getContext().getResources().getDrawable(2131232320).mutate();
-                this.n = mutate;
-                gzb.x(this, mutate, eyb.p6, null, PorterDuff.Mode.SRC_IN);
-            }
-            this.h.g(this.n, z);
-            return;
-        }
-        this.h.j(j, z);
-    }
-
-    public final void c() {
-        this.h.setBounds((getWidth() - this.h.s) - bm.M(21.0f), (getHeight() - this.h.s) / 2, getWidth() - bm.M(21.0f), (getHeight() + this.h.s) / 2);
+        addView(id6Var, l3f.t(-1, -2, 1, 21, 10, 21, 16));
+        setImportantForAccessibility(2);
+        setClipChildren(false);
     }
 
     @Override
-    public void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.h != null) {
-            c();
-            this.h.k(Integer.valueOf(eyb.v0(null, eyb.p6, false)));
-            this.h.draw(canvas);
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.f) {
+            if (view instanceof vh0) {
+                setTranslationY(0.0f);
+                return super.drawChild(canvas, view, j);
+            }
+            setTranslationY(this.n.B1);
+            canvas.save();
+            canvas.clipRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
         }
-        if (this.e) {
-            canvas.drawRect(bm.M(62.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), eyb.h0);
-        }
+        return super.drawChild(canvas, view, j);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        om omVar = this.h;
-        if (omVar != null) {
-            omVar.a();
+    public final void onMeasure(int i, int i2) {
+        TextView textView = this.b;
+        textView.setVisibility(0);
+        ViewGroup viewGroup = this.f;
+        boolean z = viewGroup instanceof vh0;
+        ut8 ut8Var = this.n;
+        if (z) {
+            ((vh0) viewGroup).setTopOffset(ut8Var.B1);
         }
-        super.onAttachedToWindow();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        om omVar = this.h;
-        if (omVar != null) {
-            omVar.b();
+        viewGroup.getLayoutParams().height = ut8Var.p1;
+        id6 id6Var = this.c;
+        id6Var.setVisibility(0);
+        ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = 0;
+        super.onMeasure(i, i2);
+        if (this.h) {
+            viewGroup.getLayoutParams().height = getMeasuredHeight() - bm.M(16.0f);
+            ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = bm.M(16.0f);
+            textView.setVisibility(8);
+            id6Var.setVisibility(8);
+            super.onMeasure(i, i2);
         }
-        super.onDetachedFromWindow();
     }
 }

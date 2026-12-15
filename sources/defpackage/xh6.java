@@ -1,34 +1,28 @@
 package defpackage;
 public final class xh6 implements Runnable {
     public final byte a;
-    public final ii6 b;
-    public final int c;
+    public final uz5 b;
+    public final gi6 c;
 
-    public xh6(ii6 ii6Var, int i, byte b) {
+    public xh6(uz5 uz5Var, gi6 gi6Var, byte b) {
         this.a = b;
-        this.b = ii6Var;
-        this.c = i;
+        this.b = uz5Var;
+        this.c = gi6Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        ii6 ii6Var = this.b;
+        gi6 gi6Var = this.c;
+        uz5 uz5Var = this.b;
         switch (b) {
             case 0:
-                ii6Var.P = false;
-                ii6Var.j(i);
-                return;
-            case 1:
-                ii6Var.P = false;
-                ii6Var.j(i);
-                return;
-            case 2:
-                ii6Var.Z0(i, null, true, null);
+                uz5Var.run();
+                gi6Var.a();
                 return;
             default:
-                ii6Var.Z0(i, null, true, null);
+                uz5Var.run();
+                gi6Var.a();
                 return;
         }
     }

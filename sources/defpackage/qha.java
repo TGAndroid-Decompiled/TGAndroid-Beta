@@ -1,108 +1,62 @@
 package defpackage;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-public final class qha implements pha, k91 {
-    public final pha a;
-    public final String b;
-    public final Set c;
+import java.util.ArrayDeque;
+import java.util.concurrent.Executor;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.logging.Logger;
+public final class qha implements Executor {
+    public static final Logger f = Logger.getLogger(qha.class.getName());
+    public final Executor a;
+    public final ArrayDeque b = new ArrayDeque();
+    public int c = 1;
+    public long d = 0;
+    public final yw4 e = new yw4(this);
 
-    public qha(pha phaVar) {
-        Set set;
-        phaVar.getClass();
-        this.a = phaVar;
-        this.b = phaVar.a() + '?';
-        if (phaVar instanceof k91) {
-            set = ((k91) phaVar).b();
-        } else {
-            HashSet hashSet = new HashSet(phaVar.f());
-            int f = phaVar.f();
-            for (int i = 0; i < f; i++) {
-                hashSet.add(phaVar.g(i));
+    public qha(Executor executor) {
+        n7f.h(executor);
+        this.a = executor;
+    }
+
+    @Override
+    public final void execute(Runnable runnable) {
+        n7f.h(runnable);
+        synchronized (this.b) {
+            int i = this.c;
+            if (i != 4 && i != 3) {
+                long j = this.d;
+                boolean z = true;
+                p1a p1aVar = new p1a(runnable, (byte) 1);
+                this.b.add(p1aVar);
+                this.c = 2;
+                try {
+                    this.a.execute(this.e);
+                    if (this.c == 2) {
+                        synchronized (this.b) {
+                            if (this.d == j && this.c == 2) {
+                                this.c = 3;
+                            }
+                        }
+                        return;
+                    }
+                    return;
+                } catch (Error | RuntimeException e) {
+                    synchronized (this.b) {
+                        int i2 = this.c;
+                        if ((i2 != 1 && i2 != 2) || !this.b.removeLastOccurrence(p1aVar)) {
+                            z = false;
+                        }
+                        if (!(e instanceof RejectedExecutionException) || z) {
+                            throw e;
+                        }
+                    }
+                    return;
+                }
             }
-            set = hashSet;
+            this.b.add(runnable);
         }
-        this.c = set;
-    }
-
-    @Override
-    public final String a() {
-        return this.b;
-    }
-
-    @Override
-    public final Set b() {
-        return this.c;
-    }
-
-    @Override
-    public final boolean c() {
-        return true;
-    }
-
-    @Override
-    public final int d(String str) {
-        str.getClass();
-        return this.a.d(str);
-    }
-
-    @Override
-    public final z9f e() {
-        return this.a.e();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof qha)) {
-            return false;
-        }
-        if (ey5.a(this.a, ((qha) obj).a)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int f() {
-        return this.a.f();
-    }
-
-    @Override
-    public final String g(int i) {
-        return this.a.g(i);
-    }
-
-    @Override
-    public final List getAnnotations() {
-        return this.a.getAnnotations();
-    }
-
-    @Override
-    public final List h(int i) {
-        return this.a.h(i);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() * 31;
-    }
-
-    @Override
-    public final pha i(int i) {
-        return this.a.i(i);
-    }
-
-    @Override
-    public final boolean isInline() {
-        return this.a.isInline();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a);
-        sb.append('?');
-        return sb.toString();
+        return "SequentialExecutor@" + System.identityHashCode(this) + "{" + this.a + "}";
     }
 }

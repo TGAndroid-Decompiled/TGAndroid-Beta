@@ -1,9 +1,17 @@
 package defpackage;
+public final class y0f implements iz7 {
+    public static final y0f a = new Object();
 
-import android.content.Context;
-public abstract class y0f {
-    public static kjd a(Context context) {
-        l7f.h(context);
-        return new kjd(context, new Object());
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

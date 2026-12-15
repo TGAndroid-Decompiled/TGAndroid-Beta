@@ -1,12 +1,22 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public final class vab extends ebb {
+import android.content.Context;
+public final class vab extends gg9 {
+    public int g3;
+    public final vbb h3;
+
+    public vab(vbb vbbVar, Context context) {
+        super(context, null);
+        this.h3 = vbbVar;
+    }
+
     @Override
-    public final void onDraw(Canvas canvas) {
-        if (getTranslationY() != 0.0f) {
-            canvas.drawColor(eyb.v0(null, eyb.X5, false));
+    public final void onMeasure(int i, int i2) {
+        abb abbVar;
+        super.onMeasure(i, i2);
+        if (this.g3 != getMeasuredHeight() && (abbVar = this.h3.X) != null) {
+            abbVar.f();
         }
-        super.onDraw(canvas);
+        this.g3 = getMeasuredHeight();
     }
 }

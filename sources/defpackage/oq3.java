@@ -21,7 +21,7 @@ public abstract class oq3 {
     public static synchronized ArrayList a() {
         synchronized (oq3.class) {
             if (a == null) {
-                String string = mj7.e1().getString("speech_models", null);
+                String string = oj7.e1().getString("speech_models", null);
                 if (string == null) {
                     return null;
                 }
@@ -40,7 +40,7 @@ public abstract class oq3 {
 
     public static boolean b() {
         kt3 n;
-        lt3 q = lt3.q(glc.k());
+        lt3 q = lt3.q(ilc.k());
         int e = a.e();
         if (e == 1) {
             n = q.p();
@@ -62,7 +62,7 @@ public abstract class oq3 {
     public static boolean d() {
         long j;
         ArrayList a2 = a();
-        long currentTimeMillis = System.currentTimeMillis() - mj7.e1().getLong("speech_models_checked", 0L);
+        long currentTimeMillis = System.currentTimeMillis() - oj7.e1().getLong("speech_models_checked", 0L);
         if (a2 != null) {
             if (a2.isEmpty()) {
                 j = 3600000;
@@ -71,7 +71,7 @@ public abstract class oq3 {
             }
             if (currentTimeMillis <= j) {
                 if (!a2.isEmpty() || b != 0) {
-                    if ((o21.c + "/" + DictationAsr.B0()).equals(mj7.e1().getString("speech_models_build", null))) {
+                    if ((o21.c + "/" + DictationAsr.B0()).equals(oj7.e1().getString("speech_models_build", null))) {
                         return false;
                     }
                     return true;
@@ -94,8 +94,8 @@ public abstract class oq3 {
             if (j != 0 && elapsedRealtime - j < 60000) {
                 return null;
             }
-            int k = glc.k();
-            if (!glc.q(k)) {
+            int k = ilc.k();
+            if (!ilc.q(k)) {
                 return null;
             }
             b = elapsedRealtime;
@@ -130,7 +130,7 @@ public abstract class oq3 {
     }
 
     public static void g(File file) {
-        SharedPreferences.Editor edit = mj7.e1().edit();
+        SharedPreferences.Editor edit = oj7.e1().edit();
         edit.remove("speech_doc_" + file.getName()).apply();
     }
 
@@ -160,7 +160,7 @@ public abstract class oq3 {
 
     public static boolean i(TLRPC.TL_transcriptionModel tL_transcriptionModel, File file) {
         if (tL_transcriptionModel != null && file.exists()) {
-            SharedPreferences e1 = mj7.e1();
+            SharedPreferences e1 = oj7.e1();
             if (e1.getLong("speech_doc_" + file.getName(), 0L) != tL_transcriptionModel.document.id) {
                 return true;
             }
@@ -193,7 +193,7 @@ public abstract class oq3 {
             i++;
             ((TLRPC.TL_transcriptionModel) obj).serializeToStream(serializedData);
         }
-        SharedPreferences.Editor putLong = mj7.e1().edit().putString("speech_models", Base64.encodeToString(serializedData.toByteArray(), 2)).putLong("speech_models_checked", System.currentTimeMillis());
+        SharedPreferences.Editor putLong = oj7.e1().edit().putString("speech_models", Base64.encodeToString(serializedData.toByteArray(), 2)).putLong("speech_models_checked", System.currentTimeMillis());
         putLong.putString("speech_models_build", o21.c + "/" + DictationAsr.B0()).apply();
         serializedData.cleanup();
     }

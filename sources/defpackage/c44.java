@@ -13,7 +13,7 @@ import android.view.View;
 import android.view.ViewConfiguration;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public final class c44 extends eg9 {
+public final class c44 extends gg9 {
     public boolean g3;
     public final SparseArray h3;
     public final ArrayList i3;
@@ -133,7 +133,7 @@ public final class c44 extends eg9 {
                 }
                 if (z && childAt != null && RecyclerView.T(childAt) == p54Var.t2 - i4) {
                     z2 = z;
-                    float interpolation = f73.g.getInterpolation(o4f.a(((float) (SystemClock.elapsedRealtime() - p54Var.v2)) / 140.0f, f, 1.0f));
+                    float interpolation = f73.g.getInterpolation(q4f.a(((float) (SystemClock.elapsedRealtime() - p54Var.v2)) / 140.0f, f, 1.0f));
                     if (interpolation < 1.0f && (Build.VERSION.SDK_INT < 30 || !canvas2.quickReject(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom()))) {
                         float f2 = 1.0f - interpolation;
                         i = i5;
@@ -274,7 +274,7 @@ public final class c44 extends eg9 {
                     arrayList4.add((y44) childAt);
                 }
                 if (z && childAt != null && RecyclerView.T(childAt) == p54Var.t2 - 1) {
-                    float interpolation = f73.g.getInterpolation(o4f.a(((float) (SystemClock.elapsedRealtime() - p54Var.v2)) / 140.0f, 0.0f, 1.0f));
+                    float interpolation = f73.g.getInterpolation(q4f.a(((float) (SystemClock.elapsedRealtime() - p54Var.v2)) / 140.0f, 0.0f, 1.0f));
                     if (interpolation < 1.0f) {
                         float f = 1.0f - interpolation;
                         canvas.saveLayerAlpha(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom(), (int) (255.0f * f), 31);

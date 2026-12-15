@@ -1,87 +1,80 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class rb7 extends iwb {
-    public final xb7 w0;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
+public final class rb7 implements View.OnClickListener {
+    public final byte a;
+    public final boolean b;
+    public final FrameLayout c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public rb7(xb7 xb7Var) {
-        this.w0 = xb7Var;
-        this.g0 = xb7Var.d0.G;
+    public rb7(FrameLayout frameLayout, boolean z, Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = frameLayout;
+        this.b = z;
+        this.d = obj;
+        this.e = obj2;
+        this.f = obj3;
     }
 
     @Override
-    public final void H(int i, int i2, bb7 bb7Var) {
-        vv1 vv1Var;
-        bb7 bb7Var2;
-        xb7 xb7Var = this.w0;
-        rb7 rb7Var = xb7Var.e;
-        int i3 = rb7Var.v - rb7Var.u;
-        dc7 dc7Var = xb7Var.d0;
-        if (i3 > mj7.s1(dc7Var.x).n4.W1.f()) {
-            xb7Var.f();
-            return;
+    public final void onClick(View view) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        boolean z = this.b;
+        FrameLayout frameLayout = this.c;
+        switch (b) {
+            case 0:
+                zb7 zb7Var = (zb7) frameLayout;
+                Context context = (Context) obj3;
+                ec7 ec7Var = (ec7) obj2;
+                ec7 ec7Var2 = (ec7) obj;
+                fc7 fc7Var = zb7Var.d0;
+                hb7 hb7Var = fc7Var.d;
+                if (!z) {
+                    new m41(fc7Var, fc7Var.G).Q(2131624214, 36, bm.Q2(ki6.M0(2131750537, null), -1, 0, new pb7(zb7Var, context, (byte) 0), null)).j();
+                    return;
+                }
+                boolean z2 = hb7Var.k;
+                hb7Var.k = !z2;
+                fc7Var.y = false;
+                if (z2) {
+                    hb7Var.l = false;
+                    if (ec7Var != null) {
+                        ec7Var.a(false, true);
+                    }
+                }
+                ec7Var2.a(hb7Var.k, true);
+                zb7Var.i();
+                zb7Var.l(true);
+                return;
+            default:
+                TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) obj3;
+                TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj2;
+                v06 v06Var = (v06) obj;
+                opa opaVar = ((i39) frameLayout).a;
+                if (!z) {
+                    w6b w6bVar = opaVar.e;
+                    int i = tL_starGiftCollection.collection_id;
+                    w6bVar.getClass();
+                    ArrayList arrayList = new ArrayList();
+                    arrayList.add(savedStarGift);
+                    w6bVar.a(i, arrayList);
+                    m41.b0(opaVar.a).R(savedStarGift.gift.getDocument(), bm.V2(ki6.a0(null, null, 2131750344, v4b.p1(savedStarGift.gift), tL_starGiftCollection.title))).j();
+                } else {
+                    opaVar.e.k(tL_starGiftCollection.collection_id, savedStarGift);
+                    m41.b0(opaVar.a).R(savedStarGift.gift.getDocument(), bm.V2(ki6.a0(null, null, 2131749985, v4b.p1(savedStarGift.gift), tL_starGiftCollection.title))).j();
+                }
+                v06Var.v();
+                opaVar.r();
+                return;
         }
-        fb7 fb7Var = dc7Var.d;
-        fb7Var.e = rb7Var.u;
-        fb7Var.f = rb7Var.v;
-        bb7 a = xb7Var.a(bb7Var);
-        if (a != null && ((vv1Var = dc7Var.d.d) == null || vv1Var.m || (bb7Var2 = vv1Var.a) == null || bb7Var2.f1() != a.f1())) {
-            dc7Var.d.d = vv1.b(i, i2, a);
-        }
-        dc7Var.b();
-        dc7Var.a(true);
-    }
-
-    @Override
-    public final boolean a() {
-        bb7 a;
-        TLRPC.Message message;
-        xb7 xb7Var = this.w0;
-        if (xb7Var.a == 0 && (a = xb7Var.a(null)) != null && (message = a.k) != null && message.rich_message != null) {
-            return false;
-        }
-        fb7 fb7Var = xb7Var.d0.d;
-        if (fb7Var != null && fb7Var.s) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        bb7 a;
-        TLRPC.Message message;
-        xb7 xb7Var = this.w0;
-        int i = xb7Var.a;
-        if (i == 0 && !xb7Var.d0.d.i) {
-            if (i != 0 || (a = xb7Var.a(null)) == null || (message = a.k) == null || message.rich_message == null || hu9.c(xb7Var.a(null))) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final ayb p() {
-        return this.g0;
-    }
-
-    @Override
-    public final void v() {
-        super.v();
-        cv cvVar = this.w0.f;
-        if (cvVar != null) {
-            cvVar.invalidate();
-        }
-    }
-
-    @Override
-    public final boolean y(bb7 bb7Var) {
-        xb7 xb7Var = this.w0;
-        if (xb7Var.a == 0 && !xb7Var.d0.d.i && w()) {
-            return true;
-        }
-        return false;
     }
 }

@@ -1,20 +1,17 @@
 package defpackage;
-public interface tqe {
-    void a(Object obj, byte[] bArr, int i, int i2, is6 is6Var);
+public final class tqe implements iz7 {
+    public static final tqe a = new Object();
 
-    boolean b(vhe vheVar, vhe vheVar2);
+    static {
+        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)));
+    }
 
-    int c(vhe vheVar);
-
-    boolean d(Object obj);
-
-    int e(vhe vheVar);
-
-    void f(Object obj, s89 s89Var);
-
-    vhe zze();
-
-    void zzf(Object obj);
-
-    void zzg(Object obj, Object obj2);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

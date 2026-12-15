@@ -1,53 +1,41 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.text.TextUtils;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
-public final class cq8 extends up8 {
-    public final bb7 b;
-    public final RadialProgress2 c;
+import org.telegram.messenger.ImageReceiver;
+public final class cq8 implements View.OnAttachStateChangeListener {
+    public final byte a;
+    public final ImageReceiver b;
 
-    public cq8(bb7 bb7Var) {
-        this.b = bb7Var;
-        RadialProgress2 radialProgress2 = new RadialProgress2(null, null);
-        this.c = radialProgress2;
-        TLRPC.Document F0 = bb7Var.F0();
-        if (bb7.Y2(F0)) {
-            TLRPC.PhotoSize x = xf4.x(F0.thumbs, bm.M(22.0f), true, null, false);
-            radialProgress2.i(xf4.x(F0.thumbs, bm.M(44.0f), true, x, true), x, F0, bb7Var);
-        } else {
-            String t0 = bb7.t0(F0, true);
-            if (!TextUtils.isEmpty(t0)) {
-                radialProgress2.g(t0);
-            } else {
-                radialProgress2.h(null, null, null);
-            }
+    public cq8(ImageReceiver imageReceiver, byte b) {
+        this.a = b;
+        this.b = imageReceiver;
+    }
+
+    @Override
+    public final void onViewAttachedToWindow(View view) {
+        byte b = this.a;
+        ImageReceiver imageReceiver = this.b;
+        switch (b) {
+            case 0:
+                imageReceiver.I();
+                return;
+            default:
+                imageReceiver.I();
+                return;
         }
-        radialProgress2.f(eyb.Te, eyb.Ue, eyb.fd, eyb.gd);
     }
 
     @Override
-    public final void a(View view) {
-        super.a(view);
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.l(view);
-        radialProgress2.d();
-        radialProgress2.setIcon(0, false, false);
-    }
-
-    @Override
-    public final void b() {
-        super.b();
-        this.c.e();
-    }
-
-    @Override
-    public final void c(Canvas canvas, int i, int i2) {
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.setCircleRadius(i / 2);
-        radialProgress2.o(0, 0, i, i2);
-        radialProgress2.draw(canvas);
+    public final void onViewDetachedFromWindow(View view) {
+        byte b = this.a;
+        ImageReceiver imageReceiver = this.b;
+        switch (b) {
+            case 0:
+                imageReceiver.K();
+                return;
+            default:
+                imageReceiver.K();
+                return;
+        }
     }
 }

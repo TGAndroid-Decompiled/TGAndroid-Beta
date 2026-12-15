@@ -1,20 +1,22 @@
 package defpackage;
-public final class ita extends rz2 {
-    public String a;
-    public gta b;
-    public Object c;
-    public final jta d;
-    public int e;
+public final class ita {
+    public static final ita a;
+    public static final ita b;
+    public static final ita[] c;
 
-    public ita(jta jtaVar, qz2 qz2Var) {
-        super(qz2Var);
-        this.d = jtaVar;
+    static {
+        ?? r0 = new Enum("GENERAL", 0);
+        a = r0;
+        ?? r1 = new Enum("FALLBACK", 1);
+        b = r1;
+        c = new ita[]{r0, r1};
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.e(null, null, this);
+    public static ita valueOf(String str) {
+        return (ita) Enum.valueOf(ita.class, str);
+    }
+
+    public static ita[] values() {
+        return (ita[]) c.clone();
     }
 }

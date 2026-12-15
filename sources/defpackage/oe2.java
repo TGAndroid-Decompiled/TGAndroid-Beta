@@ -36,13 +36,13 @@ public final class oe2 implements View.OnClickListener {
         switch (b) {
             case 0:
                 ((se2) obj4).a();
-                dk.D((Context) obj3, (ayb) obj2, new qh(this.b, (re2) obj, (byte) 4));
+                dk.D((Context) obj3, (cyb) obj2, new qh(this.b, (re2) obj, (byte) 4));
                 return;
             case 1:
                 zp3 zp3Var = (zp3) obj4;
                 String str = (String) obj3;
                 uo3 uo3Var = (uo3) obj2;
-                p15 p15Var = (p15) obj;
+                r15 r15Var = (r15) obj;
                 zp3Var.getClass();
                 ArrayList arrayList = new ArrayList();
                 ArrayList arrayList2 = new ArrayList();
@@ -54,28 +54,28 @@ public final class oe2 implements View.OnClickListener {
                     arrayList3.add(str);
                     arrayList4.add(uo3Var.a());
                 }
-                ArrayList o = jfc.o(null);
+                ArrayList o = lfc.o(null);
                 int size = o.size();
                 int i = 0;
                 while (i < size) {
                     Object obj5 = o.get(i);
                     i++;
-                    bfc bfcVar = (bfc) obj5;
-                    if (bfcVar != null && hashSet.add(bfcVar.a)) {
-                        arrayList3.add(bfcVar.a);
-                        arrayList4.add(bfcVar.b);
+                    dfc dfcVar = (dfc) obj5;
+                    if (dfcVar != null && hashSet.add(dfcVar.a)) {
+                        arrayList3.add(dfcVar.a);
+                        arrayList4.add(dfcVar.b);
                     }
                 }
-                ArrayList n = jfc.n();
+                ArrayList n = lfc.n();
                 int size2 = n.size();
                 int i2 = 0;
                 while (i2 < size2) {
                     Object obj6 = n.get(i2);
                     i2++;
-                    bfc bfcVar2 = (bfc) obj6;
-                    if (bfcVar2 != null && hashSet.add(bfcVar2.a)) {
-                        arrayList3.add(bfcVar2.a);
-                        arrayList4.add(bfcVar2.b);
+                    dfc dfcVar2 = (dfc) obj6;
+                    if (dfcVar2 != null && hashSet.add(dfcVar2.a)) {
+                        arrayList3.add(dfcVar2.a);
+                        arrayList4.add(dfcVar2.b);
                     }
                 }
                 uo3 uo3Var2 = zp3Var.K;
@@ -96,7 +96,7 @@ public final class oe2 implements View.OnClickListener {
                     arrayList.add(new m7(context, charSequence, null, this.b, z2));
                     arrayList2.add(new up3(zp3Var, str2, (byte) 1));
                 }
-                p15Var.h(arrayList, arrayList2);
+                r15Var.h(arrayList, arrayList2);
                 return;
             default:
                 yi2 yi2Var = (yi2) obj2;
@@ -104,8 +104,8 @@ public final class oe2 implements View.OnClickListener {
                 ((vy0) obj4).dismiss();
                 Activity X = bm.X((Activity) obj3);
                 if (X != null) {
-                    mj7.e1().edit().putBoolean("callmiconstart", yi2Var.a.q).apply();
-                    jvc.g(X, this.b, tL_inputGroupCallSlug, false, null, null);
+                    oj7.e1().edit().putBoolean("callmiconstart", yi2Var.a.q).apply();
+                    lvc.g(X, this.b, tL_inputGroupCallSlug, false, null, null);
                     return;
                 }
                 return;

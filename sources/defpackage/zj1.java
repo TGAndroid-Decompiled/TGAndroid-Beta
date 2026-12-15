@@ -19,25 +19,25 @@ public final class zj1 implements Runnable {
         vk1 vk1Var = this.b;
         switch (b) {
             case 0:
-                v11.u(vk1Var.getContext(), ii6.M0(2131748115, null));
+                v11.u(vk1Var.getContext(), ki6.M0(2131748115, null));
                 return;
             case 1:
-                v11.u(vk1Var.getContext(), ii6.M0(2131748081, null));
+                v11.u(vk1Var.getContext(), ki6.M0(2131748081, null));
                 return;
             case 2:
-                yjc yjcVar = vk1Var.X0;
-                if (yjcVar != null) {
+                akc akcVar = vk1Var.X0;
+                if (akcVar != null) {
                     boolean z3 = vk1Var.f0;
                     if (vk1Var.R0 != -1) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    tjc tjcVar = yjcVar.h3;
+                    vjc vjcVar = akcVar.h3;
                     if (z == vk1Var.a1.a()) {
                         z2 = true;
                     }
-                    tjcVar.O(z2);
+                    vjcVar.O(z2);
                     if (z3 && vk1Var.R0 != -1) {
                         vk1Var.a();
                         return;
@@ -62,7 +62,7 @@ public final class zj1 implements Runnable {
                 bm.r(vk1Var.s1);
                 if (vk1Var.j1 != vk1Var.k1) {
                     TLRPC.TL_channels_restrictSponsoredMessages tL_channels_restrictSponsoredMessages = new TLRPC.TL_channels_restrictSponsoredMessages();
-                    tL_channels_restrictSponsoredMessages.channel = mj7.s1(i).h1(-vk1Var.p0);
+                    tL_channels_restrictSponsoredMessages.channel = oj7.s1(i).h1(-vk1Var.p0);
                     tL_channels_restrictSponsoredMessages.restricted = vk1Var.j1;
                     ConnectionsManager.getInstance(i).sendRequest(tL_channels_restrictSponsoredMessages, new dk1(vk1Var, (byte) 0));
                     return;

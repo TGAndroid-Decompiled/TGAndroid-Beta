@@ -22,7 +22,7 @@ public final class ds4 {
     }
 
     public static ds4 a(Bundle bundle) {
-        j17 j17Var;
+        l17 l17Var;
         if (bundle == null) {
             return null;
         }
@@ -32,11 +32,11 @@ public final class ds4 {
             for (int i = 0; i < parcelableArrayList.size(); i++) {
                 Bundle bundle2 = (Bundle) parcelableArrayList.get(i);
                 if (bundle2 != null) {
-                    j17Var = new j17(bundle2);
+                    l17Var = new l17(bundle2);
                 } else {
-                    j17Var = null;
+                    l17Var = null;
                 }
-                arrayList.add(j17Var);
+                arrayList.add(l17Var);
             }
         }
         return new ds4(arrayList, bundle.getBoolean("supportsDynamicGroupRoute", false));
@@ -54,8 +54,8 @@ public final class ds4 {
                 int i = 0;
                 while (true) {
                     if (i < size) {
-                        j17 j17Var = (j17) list.get(i);
-                        if (j17Var != null && j17Var.e()) {
+                        l17 l17Var = (l17) list.get(i);
+                        if (l17Var != null && l17Var.e()) {
                             i++;
                         }
                     } else {

@@ -11,24 +11,24 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 public final class c12 extends FrameLayout implements qb4 {
     public static final int[] s = {2131232196, 2131232534, 2131231768, 2131232698, 2131231856, 2131232534, 2131232534};
     public final String[] a;
-    public final ayb b;
+    public final cyb b;
     public final km0 c;
     public final tm0 d;
-    public final w37[] e;
+    public final y37[] e;
     public final b12[] f;
     public i61 h;
     public j61 n;
     public int r;
 
-    public c12(Context context, ayb aybVar, km0 km0Var, tm0 tm0Var) {
+    public c12(Context context, cyb cybVar, km0 km0Var, tm0 tm0Var) {
         super(context);
-        this.a = new String[]{ii6.M0(2131753938, null), ii6.M0(2131754810, null), ii6.M0(2131754837, null), ii6.M0(2131754785, null), ii6.M0(2131754799, null), ii6.M0(2131754773, null), ii6.M0(2131754774, null)};
-        this.e = new w37[7];
+        this.a = new String[]{ki6.M0(2131753938, null), ki6.M0(2131754810, null), ki6.M0(2131754837, null), ki6.M0(2131754785, null), ki6.M0(2131754799, null), ki6.M0(2131754773, null), ki6.M0(2131754774, null)};
+        this.e = new y37[7];
         this.f = new b12[7];
         this.r = 83;
         this.d = tm0Var;
         this.c = km0Var;
-        this.b = aybVar;
+        this.b = cybVar;
     }
 
     public final void a() {
@@ -36,13 +36,13 @@ public final class c12 extends FrameLayout implements qb4 {
         float f = 0.0f;
         int i2 = 0;
         while (true) {
-            w37[] w37VarArr = this.e;
-            if (i2 < w37VarArr.length) {
-                w37 w37Var = w37VarArr[i2];
-                if (w37Var != null) {
-                    kw1 kw1Var = (kw1) w37Var.b;
-                    float f2 = ((on0) w37Var.c).e;
-                    float f3 = ((on0) w37Var.d).e;
+            y37[] y37VarArr = this.e;
+            if (i2 < y37VarArr.length) {
+                y37 y37Var = y37VarArr[i2];
+                if (y37Var != null) {
+                    kw1 kw1Var = (kw1) y37Var.b;
+                    float f2 = ((on0) y37Var.c).e;
+                    float f3 = ((on0) y37Var.d).e;
                     if (f2 > 0.0f) {
                         i = 0;
                     } else {
@@ -79,10 +79,10 @@ public final class c12 extends FrameLayout implements qb4 {
     public final void c(int i, int i2, boolean z) {
         boolean z2;
         b(i).a = i2;
-        w37 w37Var = this.e[i];
-        if (w37Var != null) {
-            ((kw1) w37Var.b).a(i2, z);
-            on0 on0Var = (on0) w37Var.d;
+        y37 y37Var = this.e[i];
+        if (y37Var != null) {
+            ((kw1) y37Var.b).a(i2, z);
+            on0 on0Var = (on0) y37Var.d;
             if (i2 > 0) {
                 z2 = true;
             } else {
@@ -94,9 +94,9 @@ public final class c12 extends FrameLayout implements qb4 {
 
     public final void d(boolean z) {
         b(1).b = z;
-        w37 w37Var = this.e[1];
-        if (w37Var != null) {
-            ((kw1) w37Var.b).c(z, true);
+        y37 y37Var = this.e[1];
+        if (y37Var != null) {
+            ((kw1) y37Var.b).c(z, true);
         }
     }
 
@@ -107,12 +107,12 @@ public final class c12 extends FrameLayout implements qb4 {
         long j2;
         int i2;
         int i3;
-        w37[] w37VarArr = this.e;
-        w37 w37Var = w37VarArr[i];
-        if (w37Var == null && !z) {
+        y37[] y37VarArr = this.e;
+        y37 y37Var = y37VarArr[i];
+        if (y37Var == null && !z) {
             return;
         }
-        if (w37Var == null) {
+        if (y37Var == null) {
             int i4 = i << 16;
             int i5 = i4 | 1;
             if (i == 0) {
@@ -142,13 +142,13 @@ public final class c12 extends FrameLayout implements qb4 {
             int i7 = i3;
             Context context = getContext();
             int i8 = s[i];
-            ayb aybVar = this.b;
-            kw1 kw1Var = new kw1(context, aybVar);
-            jw1 d = jw1.d(context, this.d, this.c, aybVar, i8, i7);
+            cyb cybVar = this.b;
+            kw1 kw1Var = new kw1(context, cybVar);
+            jw1 d = jw1.d(context, this.d, this.c, cybVar, i8, i7);
             kw1Var.b = d;
-            kw1Var.addView(d, j3f.e(i2, i2, 80));
+            kw1Var.addView(d, l3f.e(i2, i2, 80));
             d.setIconPadding(bm.M(2.0f));
-            t9f.b(kw1Var, 0.13f, 2.0f);
+            v9f.b(kw1Var, 0.13f, 2.0f);
             float f = i2 / 2.0f;
             kw1Var.setPivotX(bm.M(f));
             kw1Var.setPivotY(bm.M(f + 8.0f));
@@ -178,19 +178,19 @@ public final class c12 extends FrameLayout implements qb4 {
                             return false;
                         }
                         Activity parentActivity = gw1Var.getParentActivity();
-                        gr5 parentLayout = gw1Var.getParentLayout();
+                        ir5 parentLayout = gw1Var.getParentLayout();
                         uu1 uu1Var = gw1Var.m1;
-                        ayb resourceProvider = gw1Var.getResourceProvider();
+                        cyb resourceProvider = gw1Var.getResourceProvider();
                         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(parentActivity, null);
                         actionBarPopupWindow$ActionBarPopupWindowLayout.setMinimumWidth(bm.M(200.0f));
                         c8 c8Var = new c8(0, resourceProvider, parentActivity, true, true);
                         c8Var.setMinimumWidth(bm.M(200.0f));
                         if (!z3) {
-                            M0 = ii6.M0(2131746014, null);
+                            M0 = ki6.M0(2131746014, null);
                         } else if (z3) {
-                            M0 = ii6.M0(2131746016, null);
+                            M0 = ki6.M0(2131746016, null);
                         } else {
-                            M0 = ii6.M0(2131746015, null);
+                            M0 = ki6.M0(2131746015, null);
                         }
                         c8Var.k(M0, 2131232366, null);
                         c8Var.setOnClickListener(new xn3(on1Var, (byte) 7));
@@ -207,7 +207,7 @@ public final class c12 extends FrameLayout implements qb4 {
                         o8Var.setSoftInputMode(0);
                         o8Var.getContentView().setFocusableInTouchMode(true);
                         PointF pointF = new PointF();
-                        itc.b(view, uu1Var, pointF);
+                        ktc.b(view, uu1Var, pointF);
                         float width = ((pointF.x + view.getWidth()) - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth()) + bm.M(8.0f);
                         float measuredHeight = pointF.y - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight();
                         if (bm.R1()) {
@@ -241,8 +241,8 @@ public final class c12 extends FrameLayout implements qb4 {
                     v03Var.setReverse(true);
                 }
             }
-            addView(kw1Var, j3f.e(i2, i2 + 8, this.r));
-            w37VarArr[i] = new w37(kw1Var, on0Var, on0Var2, false, (byte) 18);
+            addView(kw1Var, l3f.e(i2, i2 + 8, this.r));
+            y37VarArr[i] = new y37(kw1Var, on0Var, on0Var2, false, (byte) 18);
             b12 b12Var = this.f[i];
             if (b12Var != null) {
                 kw1Var.a(b12Var.a, false);
@@ -256,7 +256,7 @@ public final class c12 extends FrameLayout implements qb4 {
             }
             a();
         }
-        ((on0) w37VarArr[i].c).a(z, z2);
+        ((on0) y37VarArr[i].c).a(z, z2);
     }
 
     @Override
@@ -281,8 +281,8 @@ public final class c12 extends FrameLayout implements qb4 {
         int i2 = i >> 16;
         int i3 = i & 65535;
         if (i2 >= 0) {
-            w37[] w37VarArr = this.e;
-            if (i2 < w37VarArr.length && w37VarArr[i2] != null) {
+            y37[] y37VarArr = this.e;
+            if (i2 < y37VarArr.length && y37VarArr[i2] != null) {
                 if (i3 == 1 || i3 == 2) {
                     a();
                 }

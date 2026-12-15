@@ -4,11 +4,11 @@ import android.view.View;
 import android.view.ViewPropertyAnimator;
 public final class ml4 extends ve3 {
     @Override
-    public final void D(fh9 fh9Var) {
-        View view = fh9Var.a;
+    public final void D(hh9 hh9Var) {
+        View view = hh9Var.a;
         ViewPropertyAnimator animate = view.animate();
-        this.A.add(fh9Var);
-        animate.setDuration(this.d).alpha(0.0f).scaleX(0.0f).scaleY(0.0f).setListener(new g22(this, fh9Var, animate, view, (byte) 3)).start();
+        this.A.add(hh9Var);
+        animate.setDuration(this.d).alpha(0.0f).scaleX(0.0f).scaleY(0.0f).setListener(new g22(this, hh9Var, animate, view, (byte) 3)).start();
     }
 
     @Override
@@ -32,9 +32,9 @@ public final class ml4 extends ve3 {
     }
 
     @Override
-    public final void p(fh9 fh9Var) {
-        super.p(fh9Var);
-        View view = fh9Var.a;
+    public final void p(hh9 hh9Var) {
+        super.p(hh9Var);
+        View view = hh9Var.a;
         view.setScaleX(0.0f);
         view.setScaleY(0.0f);
     }

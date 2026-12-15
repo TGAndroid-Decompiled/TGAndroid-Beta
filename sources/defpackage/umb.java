@@ -1,78 +1,102 @@
 package defpackage;
 
 import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.view.View;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.tl.TL_stories;
-public final class umb extends rmb {
-    public final tmb a;
-    public final TL_stories.TL_mediaAreaWeather b;
-    public View c;
-    public final vmb d;
+public final class umb extends tmb {
+    public final gkb a;
+    public final TL_stories.TL_mediaAreaSuggestedReaction b;
+    public final uc9 c;
+    public final xmb d;
 
-    public umb(vmb vmbVar, TL_stories.TL_mediaAreaWeather tL_mediaAreaWeather) {
-        this.d = vmbVar;
-        this.b = tL_mediaAreaWeather;
-        ?? tLObject = new TLObject();
-        tLObject.c = tL_mediaAreaWeather.emoji;
-        tLObject.d = (float) tL_mediaAreaWeather.temperature_c;
-        tmb tmbVar = new tmb(this, a.b, bm.p);
-        this.a = tmbVar;
-        tmbVar.setMaxWidth(bm.q.x);
-        tmbVar.setIsVideo(false);
-        tmbVar.d(glc.t0, tLObject.c);
-        tmbVar.setText(tLObject.a());
-        tmbVar.e(3, tL_mediaAreaWeather.color);
-        tmbVar.f();
+    public umb(xmb xmbVar, TL_stories.TL_mediaAreaSuggestedReaction tL_mediaAreaSuggestedReaction) {
+        this.d = xmbVar;
+        gkb gkbVar = new gkb(null);
+        this.a = gkbVar;
+        uc9 uc9Var = new uc9(null);
+        this.c = uc9Var;
+        this.b = tL_mediaAreaSuggestedReaction;
+        if (tL_mediaAreaSuggestedReaction.flipped) {
+            gkbVar.b(true, false);
+        }
+        if (tL_mediaAreaSuggestedReaction.dark) {
+            gkbVar.a();
+        }
+        uc9Var.i = true;
+        uc9Var.e(ae9.d(tL_mediaAreaSuggestedReaction.reaction));
     }
 
     @Override
     public final void a(Canvas canvas, float f) {
-        int widthInternal;
-        int heightInternal;
-        vmb vmbVar = this.d;
-        double d = vmbVar.d;
-        TL_stories.TL_mediaAreaWeather tL_mediaAreaWeather = this.b;
-        TL_stories.MediaAreaCoordinates mediaAreaCoordinates = tL_mediaAreaWeather.coordinates;
-        double d2 = (mediaAreaCoordinates.x * d) / 100.0d;
-        double d3 = vmbVar.e;
-        double d4 = (mediaAreaCoordinates.y * d3) / 100.0d;
-        float f2 = (float) ((d * mediaAreaCoordinates.w) / 100.0d);
-        canvas.save();
-        canvas.translate((float) (d2 + vmbVar.b), (float) (d4 + vmbVar.c));
-        tmb tmbVar = this.a;
-        float min = Math.min(f2 / ((tmbVar.getWidthInternal() - tmbVar.getPaddingLeft()) - tmbVar.getPaddingRight()), ((float) ((d3 * mediaAreaCoordinates.h) / 100.0d)) / ((tmbVar.getHeightInternal() - tmbVar.getPaddingTop()) - tmbVar.getPaddingBottom()));
-        canvas.scale(min, min);
-        double d5 = tL_mediaAreaWeather.coordinates.rotation;
-        if (d5 != 0.0d) {
-            canvas.rotate((float) d5);
+        ImageReceiver imageReceiver;
+        int i;
+        uc9 uc9Var = this.c;
+        qm qmVar = uc9Var.b;
+        if (qmVar != null) {
+            imageReceiver = qmVar.k;
+        } else {
+            imageReceiver = uc9Var.a;
         }
-        canvas.translate(((-widthInternal) / 2.0f) - tmbVar.getPaddingLeft(), ((-heightInternal) / 2.0f) - tmbVar.getPaddingTop());
-        tmbVar.a(canvas);
-        canvas.restore();
+        if (imageReceiver != null && imageReceiver.D() && imageReceiver.C()) {
+            gb9 y = imageReceiver.y();
+            if (y != null && y.u()) {
+                return;
+            }
+            xmb xmbVar = this.d;
+            double d = xmbVar.d;
+            TL_stories.TL_mediaAreaSuggestedReaction tL_mediaAreaSuggestedReaction = this.b;
+            TL_stories.MediaAreaCoordinates mediaAreaCoordinates = tL_mediaAreaSuggestedReaction.coordinates;
+            float f2 = (float) (((mediaAreaCoordinates.x * d) / 100.0d) + xmbVar.b);
+            double d2 = xmbVar.c;
+            double d3 = xmbVar.e;
+            float f3 = (float) (((mediaAreaCoordinates.y * d3) / 100.0d) + d2);
+            float f4 = ((float) ((d * mediaAreaCoordinates.w) / 100.0d)) / 2.0f;
+            float f5 = ((float) ((d3 * mediaAreaCoordinates.h) / 100.0d)) / 2.0f;
+            gkb gkbVar = this.a;
+            gkbVar.setBounds((int) (f2 - f4), (int) (f3 - f5), (int) (f4 + f2), (int) (f5 + f3));
+            gkbVar.e = (int) (255.0f * f);
+            canvas.save();
+            double d4 = tL_mediaAreaSuggestedReaction.coordinates.rotation;
+            if (d4 != 0.0d) {
+                canvas.rotate((float) d4, f2, f3);
+            }
+            Rect rect = bm.Q;
+            float height = (gkbVar.getBounds().height() * 0.61f) / 2.0f;
+            rect.set((int) (gkbVar.getBounds().centerX() - height), (int) (gkbVar.getBounds().centerY() - height), (int) (gkbVar.getBounds().centerX() + height), (int) (gkbVar.getBounds().centerY() + height));
+            gkbVar.c(1.0f);
+            gkbVar.draw(canvas);
+            uc9Var.c(rect);
+            uc9Var.h = f;
+            if (gkbVar.a == 1) {
+                i = -1;
+            } else {
+                i = -16777216;
+            }
+            uc9Var.d(i);
+            uc9Var.a(canvas);
+            canvas.restore();
+        }
     }
 
     @Override
     public final void b(boolean z) {
-        tmb tmbVar = this.a;
-        if (z) {
-            tmbVar.L = true;
-            if (tmbVar.M) {
-                tmbVar.s.I();
-                return;
-            } else {
-                tmbVar.r.I();
-                return;
-            }
-        }
-        tmbVar.L = false;
-        tmbVar.r.K();
-        tmbVar.s.K();
+        this.c.b(z);
     }
 
     @Override
     public final void c(View view) {
-        this.c = view;
+        uc9 uc9Var = this.c;
+        if (uc9Var.f == view) {
+            return;
+        }
+        if (uc9Var.g) {
+            uc9Var.b(false);
+            uc9Var.f = view;
+            uc9Var.b(true);
+            return;
+        }
+        uc9Var.f = view;
     }
 }

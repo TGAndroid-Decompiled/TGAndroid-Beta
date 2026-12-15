@@ -21,7 +21,7 @@ public abstract class dn2 {
             c2 = 'L';
         }
         Object[] objArr = {str, valueOf, valueOf2, Character.valueOf(c2), Integer.valueOf(i4)};
-        String str2 = pmc.a;
+        String str2 = smc.a;
         StringBuilder sb = new StringBuilder(String.format(Locale.US, "hvc1.%s%d.%X.%c%d", objArr));
         int length = iArr.length;
         while (length > 0 && iArr[length - 1] == 0) {
@@ -37,9 +37,9 @@ public abstract class dn2 {
         boolean z;
         cn2 d2 = d(is4Var);
         if (d2 != null && (z = d2.c)) {
-            m7f.p(z);
+            o7f.p(z);
             Integer valueOf = Integer.valueOf(d2.a);
-            m7f.p(z);
+            o7f.p(z);
             return new Pair(valueOf, Integer.valueOf(d2.b));
         }
         return null;

@@ -15,10 +15,10 @@ public class e61 {
     public boolean i;
     public float j;
 
-    public e61(r58 r58Var) {
+    public e61(t58 t58Var) {
         this.e = (byte) 0;
         this.h = 1.0f;
-        this.a = r58Var;
+        this.a = t58Var;
         this.b = 1.5f;
         this.c = 1.0f;
         this.d = 2.0f;

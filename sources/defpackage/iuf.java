@@ -1,4 +1,3 @@
 package defpackage;
-public interface iuf {
-    oy zza();
+public final class iuf {
 }

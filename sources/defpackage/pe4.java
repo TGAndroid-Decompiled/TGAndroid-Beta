@@ -5,12 +5,12 @@ public final class pe4 extends y1 {
     public final StringBuilder c;
 
     public pe4(char c, int i, int i2) {
-        ?? sp6Var = new sp6();
-        this.a = sp6Var;
+        ?? up6Var = new up6();
+        this.a = up6Var;
         this.c = new StringBuilder();
-        sp6Var.g = c;
-        sp6Var.h = i;
-        sp6Var.i = i2;
+        up6Var.g = c;
+        up6Var.h = i;
+        up6Var.i = i2;
     }
 
     @Override
@@ -47,8 +47,8 @@ public final class pe4 extends y1 {
         if (i3 < 4) {
             char c = oe4Var.g;
             int i4 = oe4Var.h;
-            int b = t6f.b(c, str, i, str.length()) - i;
-            if (b >= i4 && t6f.c(i + b, str.length(), str) == str.length()) {
+            int b = v6f.b(c, str, i, str.length()) - i;
+            if (b >= i4 && v6f.c(i + b, str.length(), str) == str.length()) {
                 return new cn2(-1, -1, true);
             }
         }

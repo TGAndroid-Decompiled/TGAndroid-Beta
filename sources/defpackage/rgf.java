@@ -1,6 +1,6 @@
 package defpackage;
-public final class rgf extends IllegalArgumentException {
-    public rgf(int r3, int r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rgf.<init>(int, int):void");
+public abstract class rgf {
+    public static int a(int i) {
+        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
     }
 }

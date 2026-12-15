@@ -309,19 +309,19 @@ public final class yg4 extends zg0 {
         TLRPC.Message message;
         TLRPC.MessageFwdHeader messageFwdHeader;
         TLRPC.Peer peer;
-        if (obj instanceof ofb) {
-            ofb ofbVar = (ofb) obj;
-            if (ofbVar.a == null) {
+        if (obj instanceof qfb) {
+            qfb qfbVar = (qfb) obj;
+            if (qfbVar.a == null) {
                 cg4.b("failed request reference can't find list in botpreview");
                 return null;
             }
-            TLRPC.MessageMedia messageMedia = ofbVar.media;
+            TLRPC.MessageMedia messageMedia = qfbVar.media;
             if (messageMedia.document != null) {
-                return "botstory_doc_" + ofbVar.media.document.id;
+                return "botstory_doc_" + qfbVar.media.document.id;
             } else if (messageMedia.photo != null) {
-                return "botstory_photo_" + ofbVar.media.photo.id;
+                return "botstory_photo_" + qfbVar.media.photo.id;
             } else {
-                return "botstory_" + ofbVar.id;
+                return "botstory_" + qfbVar.id;
             }
         }
         long j = 0;
@@ -340,15 +340,15 @@ public final class yg4 extends zg0 {
             } else if (obj instanceof TL_bots.BotInfo) {
                 return "bot_info_" + ((TL_bots.BotInfo) obj).user_id;
             } else if (obj instanceof TLRPC.TL_attachMenuBot) {
-                return e37.n(((TLRPC.TL_attachMenuBot) obj).bot_id, "attach_menu_bot_");
+                return g37.n(((TLRPC.TL_attachMenuBot) obj).bot_id, "attach_menu_bot_");
             } else {
-                if (obj instanceof bb7) {
-                    bb7 bb7Var = (bb7) obj;
-                    long v0 = bb7.v0(bb7Var.k);
-                    if (bb7Var.D == 29 && (message = bb7Var.k) != null && (messageFwdHeader = message.fwd_from) != null && (peer = messageFwdHeader.from_id) != null) {
+                if (obj instanceof db7) {
+                    db7 db7Var = (db7) obj;
+                    long v0 = db7.v0(db7Var.k);
+                    if (db7Var.D == 29 && (message = db7Var.k) != null && (messageFwdHeader = message.fwd_from) != null && (peer = messageFwdHeader.from_id) != null) {
                         v0 = si3.n(peer);
                     }
-                    return "message" + bb7Var.M1() + "_" + v0 + "_" + bb7Var.r1 + "_" + bb7.J1(bb7Var.k);
+                    return "message" + db7Var.M1() + "_" + v0 + "_" + db7Var.r1 + "_" + db7.J1(db7Var.k);
                 } else if (obj instanceof TLRPC.Message) {
                     TLRPC.Message message2 = (TLRPC.Message) obj;
                     TLRPC.Peer peer2 = message2.peer_id;
@@ -401,20 +401,20 @@ public final class yg4 extends zg0 {
         if (z2 && (((TL_ephemeral.TL_sendMessage) obj2).media instanceof TLRPC.TL_inputMediaPoll) && (obj instanceof ArrayList)) {
             return null;
         }
-        if (obj2 instanceof ofb) {
-            ofb ofbVar = (ofb) obj2;
-            TLRPC.MessageMedia messageMedia = ofbVar.media;
+        if (obj2 instanceof qfb) {
+            qfb qfbVar = (qfb) obj2;
+            TLRPC.MessageMedia messageMedia = qfbVar.media;
             if (messageMedia.document != null) {
                 TLRPC.TL_inputDocumentFileLocation tL_inputDocumentFileLocation = new TLRPC.TL_inputDocumentFileLocation();
-                tL_inputDocumentFileLocation.id = ofbVar.media.document.id;
-                return new Pair(tL_inputDocumentFileLocation, "botstory_doc_" + ofbVar.media.document.id);
+                tL_inputDocumentFileLocation.id = qfbVar.media.document.id;
+                return new Pair(tL_inputDocumentFileLocation, "botstory_doc_" + qfbVar.media.document.id);
             } else if (messageMedia.photo != null) {
                 TLRPC.TL_inputPhotoFileLocation tL_inputPhotoFileLocation = new TLRPC.TL_inputPhotoFileLocation();
-                tL_inputPhotoFileLocation.id = ofbVar.media.photo.id;
-                return new Pair(tL_inputPhotoFileLocation, "botstory_photo_" + ofbVar.media.photo.id);
+                tL_inputPhotoFileLocation.id = qfbVar.media.photo.id;
+                return new Pair(tL_inputPhotoFileLocation, "botstory_photo_" + qfbVar.media.photo.id);
             } else {
                 TLRPC.TL_inputDocumentFileLocation tL_inputDocumentFileLocation2 = new TLRPC.TL_inputDocumentFileLocation();
-                return new Pair(tL_inputDocumentFileLocation2, "botstory_" + ofbVar.id);
+                return new Pair(tL_inputDocumentFileLocation2, "botstory_" + qfbVar.id);
             }
         } else if (obj2 instanceof TL_stories.TL_storyItem) {
             TL_stories.TL_storyItem tL_storyItem = (TL_stories.TL_storyItem) obj2;

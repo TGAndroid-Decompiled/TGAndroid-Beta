@@ -17,10 +17,10 @@ public final class vp1 implements Runnable {
                 bm.H3(a00Var);
                 return;
             default:
-                sp8 sp8Var = (sp8) a00Var.g2;
-                yd2 yd2Var = sp8Var.n;
+                up8 up8Var = (up8) a00Var.g2;
+                yd2 yd2Var = up8Var.n;
                 if (yd2Var != null && yd2Var.getDelegate() != null) {
-                    sp8Var.n.getDelegate().D1(sp8Var.n, false);
+                    up8Var.n.getDelegate().D1(up8Var.n, false);
                     return;
                 }
                 return;

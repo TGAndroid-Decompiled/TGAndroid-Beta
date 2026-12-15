@@ -1,17 +1,16 @@
 package defpackage;
-public final class qae implements gz7 {
-    public static final qae a = new Object();
+public interface qae {
+    Object a();
 
-    static {
-        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)), 3)));
-    }
+    void b(Object obj);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, qqd qqdVar);
+
+    void d(ryd rydVar, ryd rydVar2);
+
+    int e(ryd rydVar);
+
+    boolean f(ryd rydVar, ryd rydVar2);
+
+    boolean g(Object obj);
 }

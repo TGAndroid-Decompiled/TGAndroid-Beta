@@ -1,7 +1,14 @@
 package defpackage;
+public abstract class sud {
+    public static final yb4 a;
+    public static final yb4 b;
+    public static final yb4[] c;
 
-import java.util.Collection;
-import java.util.Set;
-public interface sud extends Collection {
-    Set zza();
+    static {
+        yb4 yb4Var = new yb4("EXECUTE", 1L);
+        a = yb4Var;
+        yb4 yb4Var2 = new yb4("INIT", 1L);
+        b = yb4Var2;
+        c = new yb4[]{yb4Var, yb4Var2};
+    }
 }

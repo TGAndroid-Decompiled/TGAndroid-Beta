@@ -1,26 +1,20 @@
 package defpackage;
+public interface rcf {
+    boolean a(Object obj);
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class rcf implements hdf {
-    public final ArrayList a;
+    void b(Object obj);
 
-    public rcf(Context context, zbf zbfVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        zbfVar.getClass();
-        arrayList.add(new lef(context, zbfVar));
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, qqd qqdVar);
 
-    @Override
-    public final void a(oy oyVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((hdf) obj).a(oyVar);
-        }
-    }
+    void d(h3f h3fVar, h3f h3fVar2);
+
+    void e(Object obj, zid zidVar);
+
+    boolean f(h3f h3fVar, h3f h3fVar2);
+
+    int g(h3f h3fVar);
+
+    Object zza();
+
+    int zzb(Object obj);
 }

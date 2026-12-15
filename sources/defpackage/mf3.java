@@ -4,10 +4,10 @@ public final class mf3 extends n84 {
     public k03 c;
 
     static {
-        int i = dub.c;
-        int i2 = dub.d;
-        long j = dub.e;
-        String str = dub.a;
+        int i = gub.c;
+        int i2 = gub.d;
+        long j = gub.e;
+        String str = gub.a;
         ?? g03Var = new g03();
         g03Var.c = new k03(i, j, str, i2);
         d = g03Var;

@@ -1,51 +1,48 @@
 package defpackage;
+public final class lwa {
+    public static final lwa c = new lwa(-1, -1);
+    public final int a;
+    public final int b;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-public final class lwa extends FrameLayout {
-    public final kwa a;
-    public float b;
-    public float c;
-    public boolean d;
-    public final nwa e;
-
-    public lwa(nwa nwaVar, Context context) {
-        super(context);
-        this.e = nwaVar;
-        setVisibility(4);
-        kwa kwaVar = new kwa(nwaVar, context, (byte) 1);
-        this.a = kwaVar;
-        addView(kwaVar, new FrameLayout.LayoutParams(0, 0, 51));
+    static {
+        new lwa(0, 0);
+        String str = smc.a;
     }
 
-    public final void a() {
-        nwa nwaVar = this.e;
-        kwa kwaVar = nwaVar.M;
-        if (kwaVar == null) {
-            return;
-        }
-        setTranslationX((kwaVar.getLeft() + this.b) - ((getWidth() / 2.0f) + getLeft()));
-        setTranslationY((nwaVar.M.getTop() + this.c) - ((getHeight() / 2.0f) + getTop()));
-    }
-
-    public final void b() {
-        int i;
-        kwa kwaVar;
-        int i2 = 4;
-        if (this.d && (kwaVar = this.e.M) != null) {
-            i = kwaVar.getVisibility();
+    public lwa(int i, int i2) {
+        boolean z;
+        if ((i != -1 && i < 0) || (i2 != -1 && i2 < 0)) {
+            z = false;
         } else {
-            i = 4;
+            z = true;
         }
-        if (i == 0) {
-            i2 = 0;
-        }
-        setVisibility(i2);
+        o7f.f(z);
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a();
+    public final boolean equals(Object obj) {
+        if (obj == null) {
+            return false;
+        }
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof lwa) {
+            lwa lwaVar = (lwa) obj;
+            if (this.a == lwaVar.a && this.b == lwaVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        return this.b ^ ((i << 16) | (i >>> 16));
+    }
+
+    public final String toString() {
+        return this.a + "x" + this.b;
     }
 }

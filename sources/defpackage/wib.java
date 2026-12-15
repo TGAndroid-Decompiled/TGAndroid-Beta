@@ -2,179 +2,91 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.SpannableString;
 import android.view.View;
-import android.view.animation.LinearInterpolator;
 import android.widget.FrameLayout;
-import j$.util.Objects;
-import org.telegram.tgnet.tl.TL_stories;
-public class wib extends View {
-    public final boolean E;
-    public boolean F;
-    public long G;
-    private final Path H;
-    public final y8b I;
-    public final gn a;
-    public final TL_stories.MediaArea b;
-    public final Paint c;
-    public final Paint d;
-    public LinearGradient e;
-    public LinearGradient f;
-    public final Matrix h;
-    public final xv9 n;
-    public final e61 r;
-    public final boolean s;
-    public final boolean w;
-    public final boolean x;
-    public final boolean y;
+import android.widget.ImageView;
+public final class wib extends FrameLayout {
+    public final Paint a;
+    public final ImageView b;
+    public final ImageView c;
+    public final jo d;
+    public final jo e;
+    public final ImageView f;
+    public final SpannableString h;
+    public final SpannableString n;
 
-    public wib(Context context, FrameLayout frameLayout, TL_stories.MediaArea mediaArea) {
+    public wib(Context context) {
         super(context);
-        boolean z;
-        boolean z2;
-        boolean z3 = true;
-        this.c = new Paint(1);
         Paint paint = new Paint(1);
-        this.d = paint;
-        this.h = new Matrix();
-        xv9 c0 = eyb.c0(1174405119, 2, -1);
-        this.n = c0;
-        this.r = new e61(this);
-        this.s = false;
-        this.w = false;
-        this.F = false;
-        this.H = new Path();
-        this.I = new y8b(this, (byte) 17);
-        this.b = mediaArea;
-        boolean z4 = mediaArea instanceof TL_stories.TL_mediaAreaGeoPoint;
-        if (!z4 && !(mediaArea instanceof TL_stories.TL_mediaAreaVenue) && !(mediaArea instanceof TL_stories.TL_mediaAreaUrl)) {
-            z = false;
-        } else {
-            z = true;
-        }
-        this.s = z;
-        if (!z4 && !(mediaArea instanceof TL_stories.TL_mediaAreaVenue)) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        this.w = z2;
-        if (!z4 && !(mediaArea instanceof TL_stories.TL_mediaAreaVenue) && (mediaArea.coordinates.flags & 1) == 0) {
-            z3 = false;
-        }
-        this.x = z3;
-        this.E = z3;
-        this.y = z3;
-        this.a = new gn(frameLayout, 0L, 120L, new LinearInterpolator());
-        paint.setStyle(Paint.Style.STROKE);
-        c0.setCallback(this);
-    }
-
-    public final void b(Canvas canvas) {
-        if (!this.E) {
-            return;
-        }
-        float innerRadius = getInnerRadius();
-        RectF rectF = bm.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.H.rewind();
-        this.H.addRoundRect(rectF, innerRadius, innerRadius, Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.H);
-        int width = getWidth();
-        int height = getHeight();
-        xv9 xv9Var = this.n;
-        xv9Var.setBounds(0, 0, width, height);
-        xv9Var.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int action = motionEvent.getAction();
-        xv9 xv9Var = this.n;
-        e61 e61Var = this.r;
-        if (action == 0) {
-            if (getParent() instanceof View) {
-                View view = (View) getParent();
-                Objects.requireNonNull(view);
-                e61Var.f = new gd(view, (byte) 5);
-            }
-            e61Var.c(true);
-            xv9Var.setHotspot(motionEvent.getX(), motionEvent.getY());
-            xv9Var.setState(new int[]{16842919, 16842910});
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            e61Var.c(false);
-            xv9Var.setState(new int[0]);
-        }
-        super.dispatchTouchEvent(motionEvent);
-        return true;
-    }
-
-    public float getInnerRadius() {
-        TL_stories.MediaArea mediaArea;
-        TL_stories.MediaAreaCoordinates mediaAreaCoordinates;
-        if ((getParent() instanceof View) && (mediaArea = this.b) != null && (mediaAreaCoordinates = mediaArea.coordinates) != null) {
-            if ((mediaAreaCoordinates.flags & 1) != 0) {
-                return (float) (((mediaAreaCoordinates.radius / 100.0d) * getWidth()) / getScaleX());
-            }
-            return getMeasuredHeight() * 0.2f;
-        }
-        return getMeasuredHeight() * 0.2f;
+        this.a = paint;
+        setWillNotDraw(false);
+        paint.setColor(-16777216);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        imageView.setImageResource(2131231133);
+        imageView.setColorFilter(new PorterDuffColorFilter(-15033089, PorterDuff.Mode.SRC_IN));
+        addView(imageView, l3f.d(48, 48.0f, 19, 9.0f, 0.0f, 0.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        imageView2.setBackground(new vi2(bm.M(20.0f), bm.M(2.4f), -15033089));
+        addView(imageView2, l3f.d(48, 48.0f, 19, 9.0f, 0.0f, 0.0f, 0.0f));
+        jo joVar = new jo(context, false, false, false);
+        this.d = joVar;
+        joVar.setTextColor(-15033089);
+        joVar.setTextSize(bm.M(14.21f));
+        joVar.setTypeface(bm.o());
+        joVar.setEllipsizeByGradient(true);
+        io drawable = joVar.getDrawable();
+        Point point = bm.q;
+        drawable.N = point.x;
+        addView(joVar, l3f.d(-1, 24.0f, 55, 57.0f, 2.33f, 48.0f, 0.0f));
+        jo joVar2 = new jo(context, false, false, false);
+        this.e = joVar2;
+        joVar2.setTextColor(-8355712);
+        joVar2.setTextSize(bm.M(14.21f));
+        joVar2.setEllipsizeByGradient(true);
+        joVar2.getDrawable().N = point.x;
+        addView(joVar2, l3f.d(-1, 24.0f, 55, 57.0f, 20.66f, 48.0f, 0.0f));
+        int textColor = joVar.getTextColor();
+        SpannableString spannableString = new SpannableString("x");
+        this.h = spannableString;
+        th6 th6Var = new th6(bm.M(200.0f), joVar);
+        th6Var.e = 0.8f;
+        th6Var.a(gyb.p1(0.4f, textColor), gyb.p1(0.08f, textColor));
+        spannableString.setSpan(th6Var, 0, spannableString.length(), 33);
+        int textColor2 = joVar2.getTextColor();
+        SpannableString spannableString2 = new SpannableString("x");
+        this.n = spannableString2;
+        th6 th6Var2 = new th6(bm.M(140.0f), joVar2);
+        th6Var2.e = 0.8f;
+        th6Var2.a(gyb.p1(0.4f, textColor2), gyb.p1(0.08f, textColor2));
+        spannableString2.setSpan(th6Var2, 0, spannableString2.length(), 33);
+        ImageView imageView3 = new ImageView(context);
+        this.f = imageView3;
+        imageView3.setColorFilter(new PorterDuffColorFilter(1694498815, PorterDuff.Mode.MULTIPLY));
+        imageView3.setImageResource(2131231506);
+        imageView3.setScaleType(scaleType);
+        imageView3.setBackground(gyb.c0(436207615, 1, bm.M(18.0f)));
+        addView(imageView3, l3f.d(48, 48.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        float innerRadius = getInnerRadius();
-        b(canvas);
-        if (this.w && this.F && this.e != null) {
-            float measuredWidth = getMeasuredWidth() * 0.7f;
-            float currentTimeMillis = ((float) (System.currentTimeMillis() - this.G)) / 600.0f;
-            float measuredWidth2 = ((getMeasuredWidth() + measuredWidth) * currentTimeMillis) - measuredWidth;
-            if (currentTimeMillis >= 1.0f) {
-                this.F = false;
-                return;
-            }
-            Matrix matrix = this.h;
-            matrix.reset();
-            matrix.postScale(measuredWidth / 40.0f, 1.0f);
-            matrix.postTranslate(measuredWidth2, 0.0f);
-            this.e.setLocalMatrix(matrix);
-            LinearGradient linearGradient = this.e;
-            Paint paint = this.c;
-            paint.setShader(linearGradient);
-            RectF rectF = bm.P;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas.drawRoundRect(rectF, innerRadius, innerRadius, paint);
-            this.f.setLocalMatrix(matrix);
-            LinearGradient linearGradient2 = this.f;
-            Paint paint2 = this.d;
-            paint2.setShader(linearGradient2);
-            float O = bm.O(1.5f);
-            paint2.setStrokeWidth(O);
-            float f = O / 2.0f;
-            rectF.inset(f, f);
-            float f2 = innerRadius - f;
-            canvas.drawRoundRect(rectF, f2, f2, paint2);
-            invalidate();
-        }
+        Paint paint = this.a;
+        canvas.drawRect(0.0f, 0.0f, getWidth(), bm.h1(), paint);
+        canvas.drawRect(0.0f, getHeight() - bm.h1(), getWidth(), getHeight(), paint);
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.n && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
-    }
-
-    public void a(Canvas canvas) {
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), 1073741824));
     }
 }

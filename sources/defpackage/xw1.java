@@ -7,14 +7,14 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class xw1 implements bp7, im3 {
+public final class xw1 implements dp7, im3 {
     public final ChatActivityEnterView a;
-    public final bb7 b;
+    public final db7 b;
     public final TL_keyboard.TL_buttonTypeRequestPeer c;
 
-    public xw1(ChatActivityEnterView chatActivityEnterView, bb7 bb7Var, TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer) {
+    public xw1(ChatActivityEnterView chatActivityEnterView, db7 db7Var, TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer) {
         this.a = chatActivityEnterView;
-        this.b = bb7Var;
+        this.b = db7Var;
         this.c = tL_buttonTypeRequestPeer;
     }
 
@@ -29,34 +29,34 @@ public final class xw1 implements bp7, im3 {
         if (!arrayList.isEmpty()) {
             TLRPC.TL_messages_sendBotRequestedPeer tL_messages_sendBotRequestedPeer = new TLRPC.TL_messages_sendBotRequestedPeer();
             ChatActivityEnterView chatActivityEnterView = this.a;
-            mj7 s1 = mj7.s1(chatActivityEnterView.R);
-            bb7 bb7Var = this.b;
-            tL_messages_sendBotRequestedPeer.peer = s1.m1(bb7Var.k.peer_id);
+            oj7 s1 = oj7.s1(chatActivityEnterView.R);
+            db7 db7Var = this.b;
+            tL_messages_sendBotRequestedPeer.peer = s1.m1(db7Var.k.peer_id);
             tL_messages_sendBotRequestedPeer.flags |= 1;
-            tL_messages_sendBotRequestedPeer.msg_id = bb7Var.f1();
+            tL_messages_sendBotRequestedPeer.msg_id = db7Var.f1();
             tL_messages_sendBotRequestedPeer.button_id = this.c.button_id;
             int size = arrayList.size();
             int i2 = 0;
             while (i2 < size) {
                 Object obj = arrayList.get(i2);
                 i2++;
-                tL_messages_sendBotRequestedPeer.requested_peers.add(mj7.s1(chatActivityEnterView.R).j1(((Long) obj).longValue()));
+                tL_messages_sendBotRequestedPeer.requested_peers.add(oj7.s1(chatActivityEnterView.R).j1(((Long) obj).longValue()));
             }
             ConnectionsManager.getInstance(chatActivityEnterView.R).sendRequest(tL_messages_sendBotRequestedPeer, null);
         }
     }
 
     @Override
-    public final boolean r(om3 om3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, bac bacVar) {
+    public final boolean r(om3 om3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, dac dacVar) {
         int i3 = ChatActivityEnterView.U7;
         if (!arrayList.isEmpty()) {
             TLRPC.TL_messages_sendBotRequestedPeer tL_messages_sendBotRequestedPeer = new TLRPC.TL_messages_sendBotRequestedPeer();
             ChatActivityEnterView chatActivityEnterView = this.a;
-            mj7 s1 = mj7.s1(chatActivityEnterView.R);
-            bb7 bb7Var = this.b;
-            tL_messages_sendBotRequestedPeer.peer = s1.m1(bb7Var.k.peer_id);
+            oj7 s1 = oj7.s1(chatActivityEnterView.R);
+            db7 db7Var = this.b;
+            tL_messages_sendBotRequestedPeer.peer = s1.m1(db7Var.k.peer_id);
             tL_messages_sendBotRequestedPeer.flags |= 1;
-            tL_messages_sendBotRequestedPeer.msg_id = bb7Var.f1();
+            tL_messages_sendBotRequestedPeer.msg_id = db7Var.f1();
             tL_messages_sendBotRequestedPeer.button_id = this.c.button_id;
             HashSet hashSet = new HashSet();
             int size = arrayList.size();
@@ -64,11 +64,11 @@ public final class xw1 implements bp7, im3 {
             while (i4 < size) {
                 Object obj = arrayList.get(i4);
                 i4++;
-                hashSet.add(Long.valueOf(((zl7) obj).a));
+                hashSet.add(Long.valueOf(((bm7) obj).a));
             }
             Iterator it = hashSet.iterator();
             while (it.hasNext()) {
-                tL_messages_sendBotRequestedPeer.requested_peers.add(mj7.s1(chatActivityEnterView.R).j1(((Long) it.next()).longValue()));
+                tL_messages_sendBotRequestedPeer.requested_peers.add(oj7.s1(chatActivityEnterView.R).j1(((Long) it.next()).longValue()));
             }
             ConnectionsManager.getInstance(chatActivityEnterView.R).sendRequest(tL_messages_sendBotRequestedPeer, null);
         }

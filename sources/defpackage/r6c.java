@@ -1,40 +1,11 @@
 package defpackage;
-public enum r6c extends c7c {
+public enum r6c extends e7c {
     public r6c() {
-        super("AfterDoctypeSystemKeyword", 60);
+        super("Rawtext", 4);
     }
 
     @Override
-    public final void c(m4c m4cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    x4c x4cVar = c7c.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            m4cVar.m(this);
-                            m4cVar.j();
-                            return;
-                        }
-                        m4cVar.l(this);
-                        m4cVar.j();
-                        m4cVar.c = x4cVar;
-                        return;
-                    }
-                    m4cVar.m(this);
-                    m4cVar.j();
-                    m4cVar.c = x4cVar;
-                    return;
-                }
-                m4cVar.m(this);
-                m4cVar.c = c7c.B0;
-                return;
-            }
-            m4cVar.m(this);
-            m4cVar.c = c7c.A0;
-            return;
-        }
-        m4cVar.c = c7c.z0;
+    public final void c(o4c o4cVar, ul1 ul1Var) {
+        e7c.d(o4cVar, ul1Var, this, e7c.y);
     }
 }

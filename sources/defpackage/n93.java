@@ -1,5 +1,5 @@
 package defpackage;
-public enum n93 implements ry7 {
+public enum n93 implements ty7 {
     COLLECTION_UNKNOWN(0),
     COLLECTION_SDK_NOT_INSTALLED(1),
     COLLECTION_ENABLED(2),

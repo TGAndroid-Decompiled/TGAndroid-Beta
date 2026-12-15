@@ -1,58 +1,39 @@
 package defpackage;
 
-import android.content.Intent;
+import android.text.Editable;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class mp9 implements x42 {
-    public final b32 a;
-    public final up9 b;
+import org.telegram.tgnet.tl.TL_iv;
+public final class mp9 implements g62, i32 {
+    public final wp9 a;
+    public final b32 b;
 
-    public mp9(up9 up9Var, b32 b32Var) {
-        this.b = up9Var;
-        this.a = b32Var;
+    public mp9(wp9 wp9Var, b32 b32Var) {
+        this.a = wp9Var;
+        this.b = b32Var;
     }
 
     @Override
-    public final void A() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.b.startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            cg4.g(e, true);
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        b32 b32Var = this.b;
+        if (messageMedia != null && messageMedia.geo != null) {
+            TL_iv.pageBlockMap pageblockmap = new TL_iv.pageBlockMap();
+            pageblockmap.geo = messageMedia.geo;
+            pageblockmap.zoom = 15;
+            pageblockmap.w = 600;
+            pageblockmap.h = 400;
+            this.a.Q.U1(pageblockmap);
+            b32Var.W(true);
+            return;
         }
+        b32Var.W(true);
     }
 
     @Override
-    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        String str2;
-        boolean isEmpty = arrayList.isEmpty();
-        up9 up9Var = this.b;
-        if (!isEmpty) {
-            up9Var.Q.e2((String) arrayList.get(0));
-        } else if (!arrayList3.isEmpty()) {
-            kr9 kr9Var = up9Var.Q;
-            bb7 bb7Var = (bb7) arrayList3.get(0);
-            kr9Var.getClass();
-            if (bb7Var != null && bb7Var.F0() != null) {
-                TLRPC.Document F0 = bb7Var.F0();
-                TLRPC.Message message = bb7Var.k;
-                if (message != null) {
-                    str2 = message.attachPath;
-                } else {
-                    str2 = null;
-                }
-                kr9Var.f2(F0, str2);
-            }
+    public final void f(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+        if (!arrayList.isEmpty()) {
+            this.a.Q.d2((db7) arrayList.get(0));
         }
-        this.a.W(true);
-    }
-
-    @Override
-    public final void T() {
-    }
-
-    @Override
-    public final void n(ArrayList arrayList, boolean z, int i, long j) {
+        this.b.W(true);
     }
 }

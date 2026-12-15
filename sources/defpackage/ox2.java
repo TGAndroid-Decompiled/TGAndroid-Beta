@@ -22,10 +22,10 @@ public final class ox2 implements Comparator {
         switch (b) {
             case 0:
                 by2 by2Var = (by2) obj3;
-                return collator.compare(tlc.k(by2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj).user_id)), true), tlc.k(by2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj2).user_id)), true));
+                return collator.compare(wlc.k(by2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj).user_id)), true), wlc.k(by2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj2).user_id)), true));
             default:
-                uo6 uo6Var = (uo6) obj3;
-                return collator.compare(tlc.k((TLRPC.User) uo6Var.f(((TLRPC.TL_contact) obj).user_id), true), tlc.k((TLRPC.User) uo6Var.f(((TLRPC.TL_contact) obj2).user_id), true));
+                wo6 wo6Var = (wo6) obj3;
+                return collator.compare(wlc.k((TLRPC.User) wo6Var.f(((TLRPC.TL_contact) obj).user_id), true), wlc.k((TLRPC.User) wo6Var.f(((TLRPC.TL_contact) obj2).user_id), true));
         }
     }
 }

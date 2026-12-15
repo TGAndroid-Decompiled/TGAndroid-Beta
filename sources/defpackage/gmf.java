@@ -1,20 +1,20 @@
 package defpackage;
-public final class gmf extends nuf {
+public final class gmf extends puf {
     private static final gmf zzb;
     private int zzd;
     private int zze;
     private int zzf;
     private int zzg;
-    private vuf zzh = jwf.d;
+    private int zzh;
 
     static {
-        gmf gmfVar = new gmf();
-        zzb = gmfVar;
-        nuf.e(gmf.class, gmfVar);
+        ?? pufVar = new puf();
+        zzb = pufVar;
+        puf.e(gmf.class, pufVar);
     }
 
     @Override
-    public final Object h(int i, nuf nufVar) {
+    public final Object h(int i, puf pufVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -25,11 +25,11 @@ public final class gmf extends nuf {
                         }
                         return zzb;
                     }
-                    return new muf(zzb);
+                    return new ouf(zzb);
                 }
-                return new gmf();
+                return new puf();
             }
-            return new kwf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0001\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002\u0004\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", emf.class});
+            return new mwf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh"});
         }
         return (byte) 1;
     }

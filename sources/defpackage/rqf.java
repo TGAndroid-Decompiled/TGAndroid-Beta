@@ -1,10 +1,10 @@
 package defpackage;
+public final class rqf {
+    public final glf a;
+    public final isf b;
 
-import java.util.logging.Logger;
-public abstract class rqf {
-    public static final int a = 0;
-
-    static {
-        Logger.getLogger(rqf.class.getName());
+    public rqf(hza hzaVar) {
+        this.a = (glf) hzaVar.b;
+        this.b = (isf) hzaVar.c;
     }
 }

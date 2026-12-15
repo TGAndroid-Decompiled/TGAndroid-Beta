@@ -1,20 +1,20 @@
 package defpackage;
-public final class ose implements gz7 {
-    public static final ose a = new Object();
-    public static final se4 b = new se4("detectorOptions", o40.o(l4c.q(e0e.class, new wyd(1))));
-    public static final se4 c = new se4("errorCodes", o40.o(l4c.q(e0e.class, new wyd(2))));
-    public static final se4 d = new se4("totalInitializationMs", o40.o(l4c.q(e0e.class, new wyd(3))));
-    public static final se4 e = new se4("loggingInitializationMs", o40.o(l4c.q(e0e.class, new wyd(4))));
-    public static final se4 f = new se4("otherErrors", o40.o(l4c.q(e0e.class, new wyd(5))));
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        tcf tcfVar = (tcf) obj;
-        hz7 hz7Var = (hz7) obj2;
-        hz7Var.a(b, tcfVar.a);
-        hz7Var.a(c, tcfVar.b);
-        hz7Var.a(d, null);
-        hz7Var.a(e, null);
-        hz7Var.a(f, null);
+import android.net.Uri;
+import java.util.Collections;
+import java.util.Map;
+public abstract class ose {
+    public static ia3 a(yk9 yk9Var, String str, sb9 sb9Var, int i) {
+        Map map = Collections.EMPTY_MAP;
+        Uri d = sdf.d(str, sb9Var.c);
+        long j = sb9Var.a;
+        long j2 = sb9Var.b;
+        String a = yk9Var.a();
+        if (a == null) {
+            a = sdf.d(((gi0) yk9Var.b.get(0)).a, sb9Var.c).toString();
+        }
+        String str2 = a;
+        o7f.l(d, "The uri must be set.");
+        return new ia3(d, 1, null, qi9.h, j, j2, str2, i);
     }
 }

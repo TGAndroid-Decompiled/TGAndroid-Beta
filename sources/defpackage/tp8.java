@@ -3,93 +3,102 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class tp8 extends View {
-    public final Drawable a;
-    public final on0 b;
-    public final byte c;
-    public up8 d;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+public final class tp8 extends iq8 implements qb4 {
+    public final on0 d;
+    public final int[] e;
+    public final Drawable f;
+    public final TextPaint h;
+    public StaticLayout n;
+    public int r;
+    public int s;
 
-    public tp8(Context context, int i) {
-        super(context);
-        this.b = new on0(380L, this, f73.h);
-        this.c = i;
-        Drawable e = o40.e(context, 2131232515);
-        this.a = e;
-        gzb.x(this, e, eyb.i7, null, PorterDuff.Mode.SRC_IN);
-    }
-
-    public final void a(up8 up8Var, boolean z) {
-        boolean z2;
-        up8 up8Var2;
-        up8 up8Var3;
-        if (up8Var != null) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public tp8(Context context, cyb cybVar) {
+        super(cybVar);
+        this.d = new on0(0, this, f73.h, 320L, false);
+        this.e = new int[]{16842910, 16842919};
+        this.f = o40.e(context, 2131232514);
+        this.h = new TextPaint(gyb.J2);
+        int u0 = gyb.u0(gyb.c6, cybVar);
+        if (this.b != u0) {
+            gyb.F1(this.a, u0, false);
+            this.b = u0;
         }
-        this.b.a(z2, z);
-        if (isAttachedToWindow() && (up8Var3 = this.d) != null) {
-            up8Var3.b();
-        }
-        this.d = up8Var;
-        if (isAttachedToWindow() && (up8Var2 = this.d) != null) {
-            up8Var2.a(this);
-        }
+        b();
+        c();
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        up8 up8Var = this.d;
-        if (up8Var != null) {
-            up8Var.a(this);
-        }
+    public final void a(int i) {
+        this.a.setAlpha(i);
+        b();
+        c();
+    }
+
+    public final void b() {
+        Drawable drawable = this.f;
+        drawable.setAlpha((int) ((1.0f - this.d.e) * this.c));
+    }
+
+    public final void c() {
+        TextPaint textPaint = this.h;
+        textPaint.setAlpha((int) ((1.0f - this.d.e) * this.c));
+    }
+
+    public final void d(boolean z, boolean z2) {
+        this.d.a(z, z2);
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        up8 up8Var = this.d;
-        if (up8Var != null) {
-            up8Var.b();
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float f = this.b.e;
-        if (f < 1.0f) {
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        this.a.draw(canvas);
+        bu3.b(canvas, this.f, 1.0f - this.d.e);
+        if (this.n != null) {
             canvas.save();
-            float f2 = 1.0f - f;
-            canvas.scale(f2, f2, width, height);
-            this.a.draw(canvas);
-            canvas.restore();
-        }
-        if (f > 0.0f) {
-            float f3 = this.c;
-            int M = bm.M(f3);
-            canvas.save();
-            canvas.translate((getWidth() - M) / 2, (getHeight() - M) / 2);
-            canvas.scale(f, f, bm.M(f3) / 2.0f, bm.M(f3) / 2.0f);
-            up8 up8Var = this.d;
-            if (up8Var != null) {
-                up8Var.c(canvas, bm.M(f3), bm.M(f3));
-            }
+            canvas.translate(bm.M(44.0f) + bounds.left, bm.M(13.66f) + bounds.top);
+            this.n.draw(canvas);
             canvas.restore();
         }
     }
 
+    public final void e(int i) {
+        if (this.s != i) {
+            this.s = i;
+            this.h.setColor(i);
+            this.f.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+            c();
+        }
+    }
+
     @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        int M = bm.M(24.0f);
-        int i5 = (i - M) / 2;
-        int i6 = (i2 - M) / 2;
-        this.a.setBounds(i5, i6, i5 + M, M + i6);
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        float exactCenterY = rect.exactCenterY();
+        float M = bm.M(22.33f) + rect.left;
+        bm.M(27.0f);
+        bu3.d(this.f, M, exactCenterY, 17);
+        int width = rect.width() - bm.M(56.0f);
+        if (this.n != null && this.r == width) {
+            return;
+        }
+        this.r = width;
+        this.n = new StaticLayout(ki6.M0(2131746826, null), this.h, width, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+    }
+
+    @Override
+    public final void u(int i, float f, float f2, rb4 rb4Var) {
+        b();
+        c();
+        invalidateSelf();
+    }
+
+    @Override
+    public final void E(float f, int i) {
     }
 }

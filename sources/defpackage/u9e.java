@@ -1,17 +1,63 @@
 package defpackage;
-public final class u9e implements gz7 {
-    public static final u9e a = new Object();
+
+import java.util.AbstractList;
+import java.util.ArrayList;
+public final class u9e extends bqd {
+    public static final u9e c;
+    public final ArrayList b;
 
     static {
-        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+        u9e u9eVar = new u9e(new ArrayList(10));
+        c = u9eVar;
+        u9eVar.a = false;
+    }
+
+    public u9e(ArrayList arrayList) {
+        this.b = arrayList;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+    public final void add(int i, Object obj) {
+        h();
+        this.b.add(i, obj);
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override
+    public final i0e f(int i) {
+        ArrayList arrayList = this.b;
+        if (i >= arrayList.size()) {
+            ArrayList arrayList2 = new ArrayList(i);
+            arrayList2.addAll(arrayList);
+            return new u9e(arrayList2);
         }
-        throw new ClassCastException();
+        ld8.h();
+        return null;
+    }
+
+    @Override
+    public final Object get(int i) {
+        return this.b.get(i);
+    }
+
+    @Override
+    public final Object remove(int i) {
+        h();
+        Object remove = this.b.remove(i);
+        ((AbstractList) this).modCount++;
+        return remove;
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        h();
+        Object obj2 = this.b.set(i, obj);
+        ((AbstractList) this).modCount++;
+        return obj2;
+    }
+
+    @Override
+    public final int size() {
+        return this.b.size();
     }
 }

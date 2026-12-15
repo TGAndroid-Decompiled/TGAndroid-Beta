@@ -16,19 +16,19 @@ public final class dc3 implements DialogInterface.OnClickListener {
             case 0:
                 int i2 = 2 - i;
                 if (i2 == this.b) {
-                    hoa.v(-1);
+                    joa.v(-1);
                     return;
                 } else {
-                    hoa.v(i2);
+                    joa.v(i2);
                     return;
                 }
             default:
                 int i3 = 2 - i;
                 if (i3 == this.b) {
-                    hoa.v(-1);
+                    joa.v(-1);
                     return;
                 } else {
-                    hoa.v(i3);
+                    joa.v(i3);
                     return;
                 }
         }

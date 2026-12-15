@@ -1,269 +1,152 @@
 package defpackage;
 
-import android.util.Pair;
-import java.util.HashMap;
-public final class mp8 extends j2c {
-    public static final int n = 0;
-    public final int e;
-    public final aua f;
-    public final int g;
-    public final int h;
-    public final int[] i;
-    public final int[] j;
-    public final j2c[] k;
-    public final Object[] l;
-    public final HashMap m;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+public final class mp8 extends ccb {
+    public boolean a = false;
+    public final Paint b = new Paint(1);
+    public final int c = ilc.t0;
+    public long d = 0;
+    public boolean e = false;
+    public final RectF f = new RectF();
+    public float g;
+    public final boolean h;
+    public final cyb i;
 
-    public mp8(j2c[] j2cVarArr, Object[] objArr, aua auaVar) {
-        this.f = auaVar;
-        this.e = auaVar.c();
-        int length = j2cVarArr.length;
-        this.k = j2cVarArr;
-        this.i = new int[length];
-        this.j = new int[length];
-        this.l = objArr;
-        this.m = new HashMap();
-        int length2 = j2cVarArr.length;
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 0;
-        while (i < length2) {
-            j2c j2cVar = j2cVarArr[i];
-            this.k[i4] = j2cVar;
-            this.j[i4] = i2;
-            this.i[i4] = i3;
-            i2 += j2cVar.o();
-            i3 += this.k[i4].h();
-            this.m.put(objArr[i4], Integer.valueOf(i4));
-            i++;
-            i4++;
-        }
-        this.g = i2;
-        this.h = i3;
+    public mp8(cyb cybVar, boolean z) {
+        this.h = z;
+        this.i = cybVar;
     }
 
     @Override
-    public final int a(boolean z) {
-        if (this.e == 0) {
-            return -1;
-        }
-        int i = 0;
-        if (z) {
-            int[] iArr = this.f.b;
-            if (iArr.length > 0) {
-                i = iArr[0];
-            } else {
-                i = -1;
-            }
-        }
-        while (x(i).p()) {
-            i = w(i, z);
-            if (i == -1) {
-                return -1;
-            }
-        }
-        return x(i).a(z) + v(i);
+    public final void c(boolean z) {
+        this.a = z;
     }
 
     @Override
-    public final int b(Object obj) {
-        int b;
-        if (!(obj instanceof Pair)) {
-            return -1;
-        }
-        Pair pair = (Pair) obj;
-        Object obj2 = pair.first;
-        Object obj3 = pair.second;
-        int q = q(obj2);
-        if (q == -1 || (b = x(q).b(obj3)) == -1) {
-            return -1;
-        }
-        return u(q) + b;
+    public final void d() {
+        this.d = System.currentTimeMillis();
+        this.e = true;
+        invalidateSelf();
     }
 
     @Override
-    public final int c(boolean z) {
+    public final void draw(Canvas canvas) {
         int i;
-        int i2 = this.e;
-        if (i2 == 0) {
-            return -1;
+        float f;
+        int i2;
+        int M = bm.M(10.0f);
+        int M2 = ((bm.M(18.0f) - M) / 2) + getBounds().top;
+        if (!this.a) {
+            M2 += bm.M(1.0f);
         }
-        aua auaVar = this.f;
+        int i3 = M2;
+        boolean z = this.h;
         if (z) {
-            int[] iArr = auaVar.b;
-            if (iArr.length > 0) {
-                i = iArr[iArr.length - 1];
-            } else {
-                i = -1;
-            }
+            i = gyb.j9;
         } else {
-            i = i2 - 1;
+            i = gyb.ja;
         }
-        while (x(i).p()) {
-            if (z) {
-                i = auaVar.d(i);
-                continue;
-            } else if (i > 0) {
-                i--;
-                continue;
-            } else {
-                i = -1;
-                continue;
-            }
-            if (i == -1) {
-                return -1;
-            }
-        }
-        return x(i).c(z) + v(i);
-    }
-
-    @Override
-    public final int e(int i, int i2, boolean z) {
-        int i3;
-        int s = s(i);
-        int v = v(s);
-        j2c x = x(s);
-        int i4 = i - v;
-        if (i2 == 2) {
-            i3 = 0;
+        int u0 = gyb.u0(i, this.i);
+        Paint paint = this.b;
+        paint.setColor(u0);
+        RectF rectF = this.f;
+        rectF.set(0.0f, i3, M, i3 + M);
+        float f2 = this.g;
+        float f3 = 0.5f;
+        if (f2 < 0.5f) {
+            f = ss9.e(f2, 0.5f, 1.0f, 35.0f);
         } else {
-            i3 = i2;
+            f = ((f2 - 0.5f) * 35.0f) / 0.5f;
         }
-        int e = x.e(i4, i3, z);
-        if (e != -1) {
-            return v + e;
-        }
-        int w = w(s, z);
-        while (w != -1) {
-            if (x(w).p()) {
-                w = w(w, z);
+        int i4 = (int) f;
+        int i5 = 0;
+        while (i5 < 3) {
+            int M3 = bm.M(9.2f);
+            float f4 = f3;
+            float f5 = this.g;
+            float M4 = (M3 + (bm.M(5.0f) * i5)) - (bm.M(5.0f) * f5);
+            if (i5 == 2) {
+                paint.setAlpha(Math.min(255, (int) ((f5 * 255.0f) / f4)));
+            } else if (i5 == 0) {
+                if (f5 > f4) {
+                    paint.setAlpha((int) ((1.0f - ((f5 - f4) / f4)) * 255.0f));
+                } else {
+                    paint.setAlpha(255);
+                }
             } else {
-                return x(w).a(z) + v(w);
+                paint.setAlpha(255);
             }
+            canvas.drawCircle(M4, (M / 2) + i3, bm.M(1.2f), paint);
+            i5++;
+            f3 = f4;
         }
-        if (i2 != 2) {
-            return -1;
-        }
-        return a(z);
-    }
-
-    @Override
-    public final g2c f(int i, g2c g2cVar, boolean z) {
-        int r = r(i);
-        int v = v(r);
-        x(r).f(i - u(r), g2cVar, z);
-        g2cVar.c += v;
+        paint.setAlpha(255);
+        canvas.drawArc(rectF, i4, 360 - (i4 << 1), true, paint);
         if (z) {
-            Object t = t(r);
-            Object obj = g2cVar.b;
-            obj.getClass();
-            g2cVar.b = Pair.create(t, obj);
-        }
-        return g2cVar;
-    }
-
-    @Override
-    public final g2c g(Object obj, g2c g2cVar) {
-        Pair pair = (Pair) obj;
-        Object obj2 = pair.first;
-        Object obj3 = pair.second;
-        int q = q(obj2);
-        int v = v(q);
-        x(q).g(obj3, g2cVar);
-        g2cVar.c += v;
-        g2cVar.b = obj;
-        return g2cVar;
-    }
-
-    @Override
-    public final int h() {
-        return this.h;
-    }
-
-    @Override
-    public final int k(int r6, int r7, boolean r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mp8.k(int, int, boolean):int");
-    }
-
-    @Override
-    public final Object l(int i) {
-        int r = r(i);
-        return Pair.create(t(r), x(r).l(i - u(r)));
-    }
-
-    @Override
-    public final i2c m(int i, i2c i2cVar, long j) {
-        int s = s(i);
-        int v = v(s);
-        int u = u(s);
-        x(s).m(i - v, i2cVar, j);
-        Object t = t(s);
-        Object obj = i2c.p;
-        Object obj2 = i2cVar.a;
-        if (obj != obj2) {
-            t = Pair.create(t, obj2);
-        }
-        i2cVar.a = t;
-        i2cVar.m += u;
-        i2cVar.n += u;
-        return i2cVar;
-    }
-
-    @Override
-    public final int o() {
-        return this.g;
-    }
-
-    public final int q(Object obj) {
-        Integer num = (Integer) this.m.get(obj);
-        if (num == null) {
-            return -1;
-        }
-        return num.intValue();
-    }
-
-    public final int r(int i) {
-        return pmc.e(this.i, i + 1, false, false);
-    }
-
-    public final int s(int i) {
-        return pmc.e(this.j, i + 1, false, false);
-    }
-
-    public final Object t(int i) {
-        return this.l[i];
-    }
-
-    public final int u(int i) {
-        return this.i[i];
-    }
-
-    public final int v(int i) {
-        return this.j[i];
-    }
-
-    public final int w(int i, boolean z) {
-        if (z) {
-            aua auaVar = this.f;
-            int i2 = auaVar.c[i] + 1;
-            int[] iArr = auaVar.b;
-            if (i2 >= iArr.length) {
-                return -1;
-            }
-            return iArr[i2];
-        } else if (i >= this.e - 1) {
-            return -1;
+            i2 = gyb.X5;
         } else {
-            return i + 1;
+            i2 = gyb.m8;
+        }
+        paint.setColor(gyb.v0(null, i2, false));
+        canvas.drawCircle(bm.M(4.0f), ((M / 2) + i3) - bm.M(2.0f), bm.M(1.0f), paint);
+        f();
+    }
+
+    @Override
+    public final void e() {
+        this.g = 0.0f;
+        this.e = false;
+    }
+
+    public final void f() {
+        if (this.e) {
+            if (!uv7.f(this.c).g()) {
+                long currentTimeMillis = System.currentTimeMillis();
+                long j = currentTimeMillis - this.d;
+                this.d = currentTimeMillis;
+                if (j > 50) {
+                    j = 50;
+                }
+                float f = this.g;
+                if (f >= 1.0f) {
+                    f = 0.0f;
+                    this.g = 0.0f;
+                }
+                float f2 = (((float) j) / 300.0f) + f;
+                this.g = f2;
+                if (f2 > 1.0f) {
+                    this.g = 1.0f;
+                }
+                a();
+                return;
+            }
+            bm.g3(new il8(this, (byte) 12), 100L);
         }
     }
 
-    public final j2c x(int i) {
-        return this.k[i];
+    @Override
+    public final int getIntrinsicHeight() {
+        return bm.M(18.0f);
     }
 
-    public mp8(java.util.ArrayList r8, defpackage.aua r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mp8.<init>(java.util.ArrayList, aua):void");
+    @Override
+    public final int getIntrinsicWidth() {
+        return bm.M(20.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

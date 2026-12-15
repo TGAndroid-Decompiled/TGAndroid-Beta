@@ -1,18 +1,17 @@
 package defpackage;
-public final class nu7 implements s56, r56 {
-    public final tv0 a;
 
-    public nu7(tv0 tv0Var) {
-        this.a = tv0Var;
+import android.app.Activity;
+public final class nu7 extends gec {
+    public final ou7 x;
+
+    public nu7(ou7 ou7Var, Activity activity, cyb cybVar) {
+        super(activity, cybVar);
+        this.x = ou7Var;
     }
 
     @Override
-    public final void a(String str) {
-        bm.f3(new gl7(this.a, str, (byte) 17));
-    }
-
-    @Override
-    public final void k(Exception exc) {
-        bm.f3(new da7(this.a, (byte) 21));
+    public final void updateColors() {
+        super.updateColors();
+        this.c.setTextColor(gyb.u0(gyb.F6, this.x.getResourceProvider()));
     }
 }

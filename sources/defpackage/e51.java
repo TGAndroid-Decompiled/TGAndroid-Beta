@@ -260,7 +260,7 @@ public abstract class e51 {
                     c51Var2.close();
                     return obj;
                 case 10:
-                    obj = sf8.a(bundle);
+                    obj = uf8.a(bundle);
                     c51Var2.close();
                     return obj;
                 default:
@@ -481,8 +481,8 @@ public abstract class e51 {
                             bundle.putInt("tag_class_type", 8);
                             bundle.putString("tag_value", ((Class) obj).getName());
                         } else if (!obj.getClass().isArray()) {
-                            if (obj instanceof sf8) {
-                                n = ((sf8) obj).b();
+                            if (obj instanceof uf8) {
+                                n = ((uf8) obj).b();
                                 n.putInt("tag_class_type", 10);
                             } else {
                                 n = m(obj, c51Var2);

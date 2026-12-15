@@ -8,16 +8,16 @@ import java.nio.ByteBuffer;
 import java.util.HashSet;
 public final class ib4 extends x43 {
     public final vj2 b;
-    public final frd c;
+    public final hrd c;
     public final Object d;
     public boolean e;
 
-    public ib4(frd frdVar) {
+    public ib4(hrd hrdVar) {
         super((byte) 2);
         this.b = new vj2((byte) 3);
         this.d = new Object();
         this.e = true;
-        this.c = frdVar;
+        this.c = hrdVar;
     }
 
     @Override
@@ -77,9 +77,9 @@ public final class ib4 extends x43 {
         }
         synchronized (this.d) {
             if (this.e) {
-                frd frdVar = this.c;
-                l7f.h(u);
-                n = frdVar.n(u, nsf.b(lp3Var));
+                hrd hrdVar = this.c;
+                n7f.h(u);
+                n = hrdVar.n(u, psf.b(lp3Var));
             } else {
                 throw new IllegalStateException("Cannot use detector after release()");
             }

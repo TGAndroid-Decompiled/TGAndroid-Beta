@@ -1,17 +1,28 @@
 package defpackage;
-public final class ucf implements gz7 {
-    public static final ucf a = new Object();
 
-    static {
-        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+import android.os.Build;
+import android.text.TextUtils;
+import android.view.View;
+public abstract class ucf {
+    public static void a(View view, CharSequence charSequence) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            y7c.a(view, charSequence);
+            return;
         }
-        throw new ClassCastException();
+        a8c a8cVar = a8c.w;
+        if (a8cVar != null && a8cVar.a == view) {
+            a8c.b(null);
+        }
+        if (TextUtils.isEmpty(charSequence)) {
+            a8c a8cVar2 = a8c.x;
+            if (a8cVar2 != null && a8cVar2.a == view) {
+                a8cVar2.a();
+            }
+            view.setOnLongClickListener(null);
+            view.setLongClickable(false);
+            view.setOnHoverListener(null);
+            return;
+        }
+        new a8c(view, charSequence);
     }
 }

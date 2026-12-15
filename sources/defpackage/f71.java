@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 public final class f71 implements Parcelable {
-    public static final Parcelable.Creator<f71> CREATOR = new uff((byte) 15);
+    public static final Parcelable.Creator<f71> CREATOR = new wff((byte) 15);
     public final ek a;
 
     public f71(ek ekVar) {
@@ -13,32 +13,32 @@ public final class f71 implements Parcelable {
 
     public static f71 a(int i) {
         xv3[] values;
-        ib9 ib9Var;
+        kb9 kb9Var;
         if (i == -262) {
-            ib9Var = ib9.RS1;
+            kb9Var = kb9.RS1;
         } else {
-            ib9[] values2 = ib9.values();
+            kb9[] values2 = kb9.values();
             int length = values2.length;
             int i2 = 0;
             while (true) {
                 if (i2 < length) {
-                    ib9 ib9Var2 = values2[i2];
-                    if (ib9Var2.a == i) {
-                        ib9Var = ib9Var2;
+                    kb9 kb9Var2 = values2[i2];
+                    if (kb9Var2.a == i) {
+                        kb9Var = kb9Var2;
                         break;
                     }
                     i2++;
                 } else {
                     for (xv3 xv3Var : xv3.values()) {
                         if (xv3Var.a == i) {
-                            ib9Var = xv3Var;
+                            kb9Var = xv3Var;
                         }
                     }
                     throw new Exception(jo4.n(i, "Algorithm with COSE value ", " not supported"));
                 }
             }
         }
-        return new f71(ib9Var);
+        return new f71(kb9Var);
     }
 
     @Override

@@ -1,5 +1,5 @@
 package defpackage;
-public final class mz1 extends bb7 {
+public final class mz1 extends db7 {
     @Override
     public final boolean Q3() {
         return true;

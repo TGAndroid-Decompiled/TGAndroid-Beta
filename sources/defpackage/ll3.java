@@ -4,7 +4,7 @@ import android.os.Bundle;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class ll3 implements gj5 {
+public final class ll3 implements ij5 {
     public final de a;
     public final om3 b;
 
@@ -14,9 +14,9 @@ public final class ll3 implements gj5 {
     }
 
     @Override
-    public final void a(hj5 hj5Var, final long j) {
-        final e[] eVarArr = {hj5Var, null};
-        zmc zmcVar = new zmc(this) {
+    public final void a(jj5 jj5Var, final long j) {
+        final e[] eVarArr = {jj5Var, null};
+        cnc cncVar = new cnc(this) {
             public final ll3 b;
 
             {
@@ -54,7 +54,7 @@ public final class ll3 implements gj5 {
                 }
             }
         };
-        zmc zmcVar2 = new zmc(this) {
+        cnc cncVar2 = new cnc(this) {
             public final ll3 b;
 
             {
@@ -93,7 +93,7 @@ public final class ll3 implements gj5 {
             }
         };
         de deVar = this.a;
-        Utilities.u(0, zmcVar, zmcVar2, new xec(this, deVar, j, (byte) 2), new zmc(this) {
+        Utilities.u(0, cncVar, cncVar2, new zec(this, deVar, j, (byte) 2), new cnc(this) {
             public final ll3 b;
 
             {
@@ -111,7 +111,7 @@ public final class ll3 implements gj5 {
                         om3 om3Var = ll3Var.b;
                         if (om3Var.H.bot_admin_rights != null) {
                             TLRPC.User X1 = om3Var.getMessagesController().X1(Long.valueOf(om3Var.I));
-                            mj7 messagesController = om3Var.getMessagesController();
+                            oj7 messagesController = om3Var.getMessagesController();
                             TLRPC.RequestPeerType requestPeerType = om3Var.H;
                             TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.bot_admin_rights;
                             Boolean bool = requestPeerType.bot_participant;
@@ -130,16 +130,16 @@ public final class ll3 implements gj5 {
                         Runnable runnable2 = (Runnable) obj;
                         om3 om3Var2 = ll3Var.b;
                         if (om3Var2.H.user_admin_rights != null) {
-                            mj7 messagesController2 = om3Var2.getMessagesController();
+                            oj7 messagesController2 = om3Var2.getMessagesController();
                             long j2 = j;
-                            om3Var2.getMessagesController().e5(j2, glc.h(om3Var2.getAccountInstance().a).f(), xf2.q0(messagesController2.M0(Long.valueOf(j2)).admin_rights, om3Var2.H.user_admin_rights), null, false, om3Var2, false, true, null, runnable2, new oe(runnable2, (byte) 13));
+                            om3Var2.getMessagesController().e5(j2, ilc.h(om3Var2.getAccountInstance().a).f(), xf2.q0(messagesController2.M0(Long.valueOf(j2)).admin_rights, om3Var2.H.user_admin_rights), null, false, om3Var2, false, true, null, runnable2, new oe(runnable2, (byte) 13));
                             return;
                         }
                         runnable2.run();
                         return;
                 }
             }
-        }, new zmc(this) {
+        }, new cnc(this) {
             public final ll3 b;
 
             {
@@ -157,7 +157,7 @@ public final class ll3 implements gj5 {
                         om3 om3Var = ll3Var.b;
                         if (om3Var.H.bot_admin_rights != null) {
                             TLRPC.User X1 = om3Var.getMessagesController().X1(Long.valueOf(om3Var.I));
-                            mj7 messagesController = om3Var.getMessagesController();
+                            oj7 messagesController = om3Var.getMessagesController();
                             TLRPC.RequestPeerType requestPeerType = om3Var.H;
                             TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.bot_admin_rights;
                             Boolean bool = requestPeerType.bot_participant;
@@ -176,15 +176,15 @@ public final class ll3 implements gj5 {
                         Runnable runnable2 = (Runnable) obj;
                         om3 om3Var2 = ll3Var.b;
                         if (om3Var2.H.user_admin_rights != null) {
-                            mj7 messagesController2 = om3Var2.getMessagesController();
+                            oj7 messagesController2 = om3Var2.getMessagesController();
                             long j2 = j;
-                            om3Var2.getMessagesController().e5(j2, glc.h(om3Var2.getAccountInstance().a).f(), xf2.q0(messagesController2.M0(Long.valueOf(j2)).admin_rights, om3Var2.H.user_admin_rights), null, false, om3Var2, false, true, null, runnable2, new oe(runnable2, (byte) 13));
+                            om3Var2.getMessagesController().e5(j2, ilc.h(om3Var2.getAccountInstance().a).f(), xf2.q0(messagesController2.M0(Long.valueOf(j2)).admin_rights, om3Var2.H.user_admin_rights), null, false, om3Var2, false, true, null, runnable2, new oe(runnable2, (byte) 13));
                             return;
                         }
                         runnable2.run();
                         return;
                 }
             }
-        }, new zec(this, deVar, j, eVarArr, (byte) 3));
+        }, new bfc(this, deVar, j, eVarArr, (byte) 3));
     }
 }

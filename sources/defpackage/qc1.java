@@ -70,13 +70,13 @@ public final class qc1 extends Drawable {
         if (i != 0) {
             if (i != 1) {
                 if (i != 3) {
-                    return eyb.v0(null, eyb.Kh, false);
+                    return gyb.v0(null, gyb.Kh, false);
                 }
-                return hp2.f(0.5f, hp2.f(0.5f, eyb.v0(null, eyb.Rh, false), eyb.v0(null, eyb.Sh, false)), eyb.v0(null, eyb.Th, false));
+                return hp2.f(0.5f, hp2.f(0.5f, gyb.v0(null, gyb.Rh, false), gyb.v0(null, gyb.Sh, false)), gyb.v0(null, gyb.Th, false));
             }
-            return hp2.f(0.5f, eyb.v0(null, eyb.Ih, false), eyb.v0(null, eyb.Jh, false));
+            return hp2.f(0.5f, gyb.v0(null, gyb.Ih, false), gyb.v0(null, gyb.Jh, false));
         }
-        return hp2.f(0.5f, eyb.v0(null, eyb.Gh, false), eyb.v0(null, eyb.Hh, false));
+        return hp2.f(0.5f, gyb.v0(null, gyb.Gh, false), gyb.v0(null, gyb.Hh, false));
     }
 
     public final void a(int i) {
@@ -114,7 +114,7 @@ public final class qc1 extends Drawable {
         float f6 = ((pc1Var.d - f4) * f5) + f4;
         float f7 = 1.0f;
         float f8 = 0.0f;
-        float f9 = l4c.f(f5, 1.0f, 0.0f, this.d * pc1Var.e);
+        float f9 = n4c.f(f5, 1.0f, 0.0f, this.d * pc1Var.e);
         float[] fArr = pc1Var.u;
         float[] fArr2 = pc1Var.v;
         float[] fArr3 = pc1Var.w;
@@ -291,7 +291,7 @@ public final class qc1 extends Drawable {
                 min = Math.min(40L, Math.max(0L, elapsedRealtime - this.t));
             }
             this.t = elapsedRealtime;
-            boolean e = ze6.e(512);
+            boolean e = bf6.e(512);
             pc1 pc1Var = this.r;
             pc1 pc1Var2 = this.q;
             if (e && min > 0) {
@@ -334,8 +334,8 @@ public final class qc1 extends Drawable {
             float f7 = 1.0f - (this.v * 0.7f);
             float f8 = pc1Var2.f;
             float f9 = this.e;
-            float f10 = l4c.f((float) Math.sin(this.s), 0.5f, 0.5f, f8 * f9 * f7);
-            float f11 = l4c.f((float) Math.sin(this.s + pc1Var.b), 0.5f, 0.5f, f9 * pc1Var.f * f7);
+            float f10 = n4c.f((float) Math.sin(this.s), 0.5f, 0.5f, f8 * f9 * f7);
+            float f11 = n4c.f((float) Math.sin(this.s + pc1Var.b), 0.5f, 0.5f, f9 * pc1Var.f * f7);
             c(canvas, this.q, exactCenterX, exactCenterY, f10);
             c(canvas, this.r, exactCenterX, exactCenterY, f11);
             if (this.E < 1.0f) {
@@ -347,7 +347,7 @@ public final class qc1 extends Drawable {
     public final void f(float f) {
         float f2;
         this.w = f;
-        if (!ze6.e(512)) {
+        if (!bf6.e(512)) {
             return;
         }
         float f3 = this.w - this.v;
@@ -365,7 +365,7 @@ public final class qc1 extends Drawable {
         }
         this.A = i;
         int e = e(i);
-        if (z && this.B != 0 && ze6.e(512)) {
+        if (z && this.B != 0 && bf6.e(512)) {
             this.C = this.B;
             this.D = e;
             this.E = 0.0f;

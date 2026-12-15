@@ -1,11 +1,23 @@
 package defpackage;
+public enum uje {
+    VOID(Void.class),
+    INT(Integer.class),
+    LONG(Long.class),
+    FLOAT(Float.class),
+    DOUBLE(Double.class),
+    BOOLEAN(Boolean.class),
+    STRING(String.class),
+    BYTE_STRING(uae.class),
+    ENUM(Integer.class),
+    MESSAGE(Object.class);
+    
+    public final Class a;
 
-import java.io.Serializable;
-public final class uje extends zje implements Serializable {
-    public final byte[] b;
+    static {
+        uae uaeVar = uae.c;
+    }
 
-    public uje(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
+    uje(Class cls) {
+        this.a = cls;
     }
 }

@@ -1,8 +1,14 @@
 package defpackage;
 public interface qd6 {
-    int b(boolean z);
+    void C();
 
-    int getHeight();
+    void e();
 
-    int getWidth();
+    void i(boolean z);
+
+    boolean j();
+
+    boolean p(float f);
+
+    void r();
 }

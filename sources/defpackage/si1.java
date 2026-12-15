@@ -68,9 +68,9 @@ public final class si1 extends View {
                 return;
             case 1:
                 super.onDraw(canvas);
-                yc8 yc8Var = (yc8) eVar;
-                boolean z2 = yc8Var.T;
-                float f7 = yc8Var.Z;
+                ad8 ad8Var = (ad8) eVar;
+                boolean z2 = ad8Var.T;
+                float f7 = ad8Var.Z;
                 if (z2) {
                     if (f7 > 0.0f) {
                         canvas2.drawCircle(f3, f4, f5 * f7, paint);
@@ -81,14 +81,14 @@ public final class si1 extends View {
                 }
                 canvas.save();
                 canvas.translate(f2, f);
-                yc8Var.L.draw(canvas);
+                ad8Var.L.draw(canvas);
                 canvas.restore();
                 return;
             default:
                 super.onDraw(canvas);
-                y0c y0cVar = (y0c) eVar;
-                boolean a = y0cVar.a.a();
-                float f8 = y0cVar.k2;
+                a1c a1cVar = (a1c) eVar;
+                boolean a = a1cVar.a.a();
+                float f8 = a1cVar.k2;
                 if (a) {
                     if (f8 > 0.0f) {
                         canvas2.drawCircle(f3, f4, f5 * f8, paint);
@@ -99,7 +99,7 @@ public final class si1 extends View {
                 }
                 canvas.save();
                 canvas.translate(f2, f);
-                y0cVar.Q1.draw(canvas);
+                a1cVar.Q1.draw(canvas);
                 canvas.restore();
                 return;
         }

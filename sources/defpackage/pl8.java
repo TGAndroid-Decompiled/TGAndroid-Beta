@@ -2,156 +2,275 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.style.ClickableSpan;
-import java.util.ArrayList;
-public final class pl8 extends lza {
-    public final qwb V;
-    public ArrayList W;
-    public boolean a0;
-    public Layout b0;
-    public xm c0;
-    public boolean d0;
-    public oh6 e0;
-    public Layout f0;
-    private Path g0;
+import android.graphics.Paint;
+import android.graphics.Point;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.OverScroller;
+import androidx.core.widget.NestedScrollView;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import org.telegram.ui.ActionBar.a;
+public abstract class pl8 extends NestedScrollView {
+    public final Paint W;
+    public final pza a0;
+    public boolean b0;
+    public float c0;
+    public float d0;
+    public float e0;
+    public final Method f0;
+    public final OverScroller g0;
+    public boolean h0;
+    public int i0;
+    public int j0;
+    public float k0;
+    public boolean l0;
+    public int m0;
+    public final sl8 n0;
+    public final FrameLayout o0;
 
-    public pl8(Context context, nl8 nl8Var, qwb qwbVar, final smc smcVar, final umc umcVar) {
+    public pl8(Context context, sl8 sl8Var, FrameLayout frameLayout) {
         super(context);
-        setClearLinkOnLongPress(false);
-        setDisablePaddingsOffsetY(false);
-        this.G = new fd6(this) {
-            public final pl8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void a(ClickableSpan clickableSpan) {
-                byte b = r3;
-                Object obj = smcVar;
-                pl8 pl8Var = this.b;
-                switch (b) {
-                    case 0:
-                        ((smc) obj).a(clickableSpan, pl8Var);
-                        return;
-                    default:
-                        ((umc) obj).a(clickableSpan, pl8Var, new hl8(pl8Var, (byte) 1));
-                        return;
-                }
-            }
-        };
-        this.H = new fd6(this) {
-            public final pl8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void a(ClickableSpan clickableSpan) {
-                byte b = r3;
-                Object obj = umcVar;
-                pl8 pl8Var = this.b;
-                switch (b) {
-                    case 0:
-                        ((smc) obj).a(clickableSpan, pl8Var);
-                        return;
-                    default:
-                        ((umc) obj).a(clickableSpan, pl8Var, new hl8(pl8Var, (byte) 1));
-                        return;
-                }
-            }
-        };
-        this.V = qwbVar;
-        ydf.a(this, 16.0f, 8.0f, 16.0f, 8.0f);
-        setLinkTextColor(-8796932);
-        setTextColor(-1);
-        setHighlightColor(872415231);
-        setGravity(j3f.y() | 16);
-        setTextSize(1, 16.0f);
-        setOnClickListener(new ec7(nl8Var, (byte) 19));
-    }
-
-    @Override
-    public final void dispatchDraw(android.graphics.Canvas r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pl8.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        bn.release(this, this.c0);
-        this.W = ua9.g(null, this.W);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        qwb qwbVar = this.V;
-        if (qwbVar != null && qwbVar.w()) {
-            canvas.save();
-            canvas.translate(getPaddingLeft(), getPaddingTop());
-            if (getStaticTextLayout() != null && qwbVar.p0 == this) {
-                qwbVar.V(canvas);
-            }
-            canvas.restore();
+        Paint paint = new Paint(1);
+        this.W = paint;
+        this.k0 = 1.0f;
+        this.m0 = -1;
+        this.n0 = sl8Var;
+        this.o0 = frameLayout;
+        setClipChildren(false);
+        setOverScrollMode(2);
+        paint.setColor(-16777216);
+        setFadingEdgeLength(bm.M(12.0f));
+        setVerticalFadingEdgeEnabled(true);
+        setWillNotDraw(false);
+        pza pzaVar = new pza((Object) sl8Var, (to4) pza.p, 0.0f);
+        this.a0 = pzaVar;
+        pzaVar.m.b(100.0f);
+        pzaVar.f(1.0f);
+        pzaVar.b(new p20(this, (byte) 11));
+        pzaVar.a(new qx0(this, (byte) 8));
+        pzaVar.m.a(1.0f);
+        try {
+            Method declaredMethod = NestedScrollView.class.getDeclaredMethod("a", null);
+            this.f0 = declaredMethod;
+            declaredMethod.setAccessible(true);
+        } catch (Exception e) {
+            this.f0 = null;
+            cg4.g(e, true);
         }
-        super.onDraw(canvas);
-        if (this.b0 != getLayout()) {
-            boolean z = true;
-            int i = 0;
-            this.c0 = bn.update(0, this, this.c0, getLayout());
-            this.W = ua9.g(getLayout(), this.W);
-            if (getLayout() == null || !(getLayout().getText() instanceof Spanned) || ((ta9[]) ((Spanned) getLayout().getText()).getSpans(0, getLayout().getText().length(), ta9.class)).length <= 0) {
-                z = false;
-            }
-            this.a0 = z;
-            if (z) {
-                i = 32;
-            }
-            ydf.a(this, 16.0f, 8.0f, i + 16, 8.0f);
-            this.b0 = getLayout();
+        try {
+            Field declaredField = NestedScrollView.class.getDeclaredField("d");
+            declaredField.setAccessible(true);
+            this.g0 = (OverScroller) declaredField.get(this);
+        } catch (Exception e2) {
+            this.g0 = null;
+            cg4.g(e2, true);
         }
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        this.c0 = bn.update(0, this, this.c0, getLayout());
-        this.W = ua9.g(getLayout(), this.W);
-    }
-
-    public void setLoading(boolean z) {
-        if (this.d0 == z) {
-            return;
-        }
-        this.d0 = z;
-        invalidate();
-    }
-
-    @Override
-    public void setPressed(boolean z) {
-        boolean z2;
-        if (z != isPressed()) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        super.setPressed(z);
-        if (z2) {
-            invalidate();
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.e0 && !super.verifyDrawable(drawable)) {
-            return false;
+    public final boolean A(int i, int i2) {
+        if (i2 == 0) {
+            this.a0.d();
+            this.b0 = true;
+            this.c0 = this.n0.getTranslationY();
+            F();
         }
         return true;
+    }
+
+    @Override
+    public final void C(int i) {
+        OverScroller overScroller;
+        if (this.b0 && i == 0) {
+            this.b0 = false;
+            if (this.c0 != 0.0f && (overScroller = this.g0) != null && overScroller.isFinished()) {
+                float f = this.e0;
+                pza pzaVar = this.a0;
+                if (!pzaVar.f) {
+                    pzaVar.a = f;
+                    pzaVar.h();
+                }
+            }
+            E();
+        }
+    }
+
+    public boolean D() {
+        return true;
+    }
+
+    public final void H(int r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pl8.H(int, int):void");
+    }
+
+    @Override
+    public final void computeScroll() {
+        OverScroller overScroller;
+        super.computeScroll();
+        if (!this.b0 && this.c0 != 0.0f && (overScroller = this.g0) != null && overScroller.isFinished()) {
+            pza pzaVar = this.a0;
+            if (!pzaVar.f) {
+                pzaVar.a = 0.0f;
+                pzaVar.h();
+            }
+        }
+        G();
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        int width = getWidth();
+        int height = getHeight();
+        int scrollY = getScrollY();
+        int save = canvas.save();
+        int i = height + scrollY;
+        canvas.clipRect(0, scrollY, width, i);
+        Paint paint = this.W;
+        paint.setAlpha((int) (this.k0 * 127.0f));
+        canvas.drawRect(0.0f, this.n0.getTranslationY() + this.o0.getTop(), width, i, paint);
+        super.draw(canvas);
+        canvas.restoreToCount(save);
+    }
+
+    @Override
+    public final boolean f(int i, int i2, int i3, int[] iArr, int[] iArr2) {
+        float f;
+        int i4;
+        iArr[1] = 0;
+        if (!this.b0 || (((this.c0) <= 0.0f || i2 <= 0) && (f >= 0.0f || i2 >= 0))) {
+            return false;
+        }
+        float f2 = i2;
+        float f3 = f - f2;
+        if (i4 > 0) {
+            if (f3 < 0.0f) {
+                this.c0 = 0.0f;
+                iArr[1] = (int) (f2 + f3 + 0.0f);
+            } else {
+                this.c0 = f3;
+                iArr[1] = i2;
+            }
+        } else if (f3 > 0.0f) {
+            this.c0 = 0.0f;
+            iArr[1] = (int) (f2 + f3 + 0.0f);
+        } else {
+            this.c0 = f3;
+            iArr[1] = i2;
+        }
+        G();
+        this.n0.setTranslationY(this.c0);
+        return true;
+    }
+
+    @Override
+    public final void g(int i, int i2, int i3, int i4, int[] iArr, int i5, int[] iArr2) {
+        int i6;
+        float f;
+        float f2;
+        float f3;
+        if (i4 != 0) {
+            if (D()) {
+                i6 = bm.m;
+            } else {
+                i6 = 0;
+            }
+            int currentActionBarHeight = a.getCurrentActionBarHeight() + i6;
+            int round = Math.round((1.0f - Math.abs((-this.c0) / (this.o0.getTop() - currentActionBarHeight))) * i4);
+            if (round != 0) {
+                boolean z = this.b0;
+                sl8 sl8Var = this.n0;
+                if (!z) {
+                    pza pzaVar = this.a0;
+                    if (!pzaVar.f) {
+                        OverScroller overScroller = this.g0;
+                        if (overScroller != null) {
+                            f = overScroller.getCurrVelocity();
+                        } else {
+                            f = Float.NaN;
+                        }
+                        if (!Float.isNaN(f)) {
+                            Point point = bm.q;
+                            if (point.x > point.y) {
+                                f3 = 3000.0f;
+                            } else {
+                                f3 = 5000.0f;
+                            }
+                            float min = Math.min(f3, f);
+                            round = (int) ((round * min) / f);
+                            f2 = min * (-this.d0);
+                        } else {
+                            f2 = 0.0f;
+                        }
+                        if (round != 0) {
+                            float f4 = this.c0 - round;
+                            this.c0 = f4;
+                            sl8Var.setTranslationY(f4);
+                        }
+                        if (!pzaVar.f) {
+                            pzaVar.a = f2;
+                            pzaVar.h();
+                        }
+                    }
+                } else {
+                    float f5 = this.c0 - round;
+                    this.c0 = f5;
+                    sl8Var.setTranslationY(f5);
+                }
+            }
+            G();
+        }
+    }
+
+    @Override
+    public float getBottomFadingEdgeStrength() {
+        return 1.0f;
+    }
+
+    public int getPendingMarginTopDiff() {
+        int i = this.m0;
+        if (i >= 0) {
+            return i - ((ViewGroup.MarginLayoutParams) this.o0.getLayoutParams()).topMargin;
+        }
+        return 0;
+    }
+
+    @Override
+    public float getTopFadingEdgeStrength() {
+        return 1.0f;
+    }
+
+    @Override
+    public final void i(int i) {
+        super.i(i);
+        this.d0 = Math.signum(i);
+        this.e0 = 0.0f;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        H(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            if (motionEvent.getY() < this.n0.getTranslationY() + (this.o0.getTop() - getScrollY())) {
+                return false;
+            }
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    public void E() {
+    }
+
+    public void F() {
+    }
+
+    public void G() {
     }
 }

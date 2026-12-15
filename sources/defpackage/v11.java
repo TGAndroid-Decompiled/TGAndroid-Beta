@@ -21,9 +21,9 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 public abstract class v11 {
-    public static v37 a;
+    public static x37 a;
     public static vj2 b;
-    public static xha c;
+    public static zha c;
     public static String d;
     public static WeakReference e;
     public static Pattern f;
@@ -179,23 +179,23 @@ public abstract class v11 {
         }
     }
 
-    public static v37 e() {
+    public static x37 e() {
         vj2 vj2Var = b;
-        v37 v37Var = null;
+        x37 x37Var = null;
         if (vj2Var == null) {
             a = null;
         } else if (a == null) {
-            aff affVar = new aff((byte) 14);
-            lp5 lp5Var = (lp5) vj2Var.b;
-            k83 k83Var = new k83(affVar);
+            cff cffVar = new cff((byte) 14);
+            np5 np5Var = (np5) vj2Var.b;
+            k83 k83Var = new k83(cffVar);
             try {
-                if (((jp5) lp5Var).a(k83Var)) {
-                    v37Var = new v37(k83Var, (ComponentName) vj2Var.c, false, (byte) 18);
+                if (((lp5) np5Var).a(k83Var)) {
+                    x37Var = new x37(k83Var, (ComponentName) vj2Var.c, false, (byte) 18);
                 }
             } catch (RemoteException unused) {
             }
-            a = v37Var;
-            new WeakReference(v37Var);
+            a = x37Var;
+            new WeakReference(x37Var);
         }
         return a;
     }
@@ -221,7 +221,7 @@ public abstract class v11 {
         } else {
             str = K0.toLowerCase();
         }
-        if (mj7.s1(glc.t0).n4.K3.f.contains(str)) {
+        if (oj7.s1(ilc.t0).n4.K3.f.contains(str)) {
             if (zArr != null) {
                 zArr[0] = true;
                 return false;
@@ -303,7 +303,7 @@ public abstract class v11 {
 
     public static boolean i(String str) {
         try {
-            return TextUtils.equals(bm.K0(str, false), mj7.s1(glc.t0).P2);
+            return TextUtils.equals(bm.K0(str, false), oj7.s1(ilc.t0).P2);
         } catch (Exception e2) {
             cg4.g(e2, true);
             return false;

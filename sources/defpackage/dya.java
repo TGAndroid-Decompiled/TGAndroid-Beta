@@ -1,128 +1,138 @@
 package defpackage;
 
-import android.content.Context;
-import android.media.AudioFormat;
-import android.media.AudioManager;
-import android.media.Spatializer;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import j$.util.Objects;
-import java.util.List;
-public final class dya {
-    public final Spatializer a;
-    public final boolean b;
-    public final Handler c;
-    public final cya d;
+import java.util.Arrays;
+public final class dya implements Cloneable {
+    public int[] a;
+    public Object[] b;
+    public int c;
 
-    public dya(Context context, Runnable runnable, Boolean bool) {
-        AudioManager e;
-        boolean z;
-        if (context == null) {
-            e = null;
-        } else {
-            e = q10.e(context);
-        }
-        if (e != null && (bool == null || !bool.booleanValue())) {
-            Spatializer spatializer = e.getSpatializer();
-            this.a = spatializer;
-            if (spatializer.getImmersiveAudioLevel() != 0) {
-                z = true;
-            } else {
-                z = false;
+    public dya() {
+        int i;
+        int i2 = 4;
+        while (true) {
+            i = 40;
+            if (i2 >= 32) {
+                break;
             }
-            this.b = z;
-            Looper myLooper = Looper.myLooper();
-            myLooper.getClass();
-            Handler handler = new Handler(myLooper);
-            this.c = handler;
-            cya cyaVar = new cya(runnable);
-            this.d = cyaVar;
-            spatializer.addOnSpatializerStateChangedListener(new q50(handler, (byte) 0), cyaVar);
+            int i3 = (1 << i2) - 12;
+            if (40 <= i3) {
+                i = i3;
+                break;
+            }
+            i2++;
+        }
+        int i4 = i / 4;
+        this.a = new int[i4];
+        this.b = new Object[i4];
+    }
+
+    public final void a(int i, Object obj) {
+        int i2 = this.c;
+        if (i2 != 0 && i <= this.a[i2 - 1]) {
+            c(i, obj);
             return;
         }
-        this.a = null;
-        this.b = false;
-        this.c = null;
-        this.d = null;
-    }
-
-    public final boolean a(y00 y00Var, is4 is4Var) {
-        int i;
-        if (this.a == null || !this.b || !c() || !d()) {
-            return false;
-        }
-        String str = is4Var.t;
-        int i2 = is4Var.N;
-        if (Objects.equals(str, "audio/eac3-joc")) {
-            if (i2 == 16) {
-                i = 12;
+        if (i2 >= this.a.length) {
+            int i3 = (i2 + 1) << 2;
+            int i4 = 4;
+            while (true) {
+                if (i4 >= 32) {
+                    break;
+                }
+                int i5 = (1 << i4) - 12;
+                if (i3 <= i5) {
+                    i3 = i5;
+                    break;
+                }
+                i4++;
             }
-            i = i2;
-        } else if (Objects.equals(str, "audio/iamf")) {
-            if (i2 == -1) {
-                i = 6;
+            int i6 = i3 / 4;
+            this.a = Arrays.copyOf(this.a, i6);
+            this.b = Arrays.copyOf(this.b, i6);
+        }
+        this.a[i2] = i;
+        this.b[i2] = obj;
+        this.c = i2 + 1;
+    }
+
+    public final dya clone() {
+        Object clone = super.clone();
+        clone.getClass();
+        dya dyaVar = (dya) clone;
+        dyaVar.a = (int[]) this.a.clone();
+        dyaVar.b = (Object[]) this.b.clone();
+        return dyaVar;
+    }
+
+    public final void c(int i, Object obj) {
+        int a = pt3.a(this.c, i, this.a);
+        if (a >= 0) {
+            this.b[a] = obj;
+            return;
+        }
+        int i2 = ~a;
+        int i3 = this.c;
+        if (i2 < i3) {
+            Object[] objArr = this.b;
+            if (objArr[i2] == ctd.a) {
+                this.a[i2] = i;
+                objArr[i2] = obj;
+                return;
             }
-            i = i2;
-        } else {
-            if (Objects.equals(str, "audio/ac4") && (i2 == 18 || i2 == 21)) {
-                i = 24;
+        }
+        if (i3 >= this.a.length) {
+            int i4 = (i3 + 1) << 2;
+            int i5 = 4;
+            while (true) {
+                if (i5 >= 32) {
+                    break;
+                }
+                int i6 = (1 << i5) - 12;
+                if (i4 <= i6) {
+                    i4 = i6;
+                    break;
+                }
+                i5++;
             }
-            i = i2;
+            int i7 = i4 / 4;
+            this.a = Arrays.copyOf(this.a, i7);
+            this.b = Arrays.copyOf(this.b, i7);
         }
-        int i3 = is4Var.O;
-        if (i3 == -1 || i2 != i) {
-            i3 = pmc.t(i);
+        int i8 = this.c;
+        if (i8 - i2 != 0) {
+            int[] iArr = this.a;
+            int i9 = i2 + 1;
+            st.b(i9, i2, i8, iArr, iArr);
+            Object[] objArr2 = this.b;
+            st.c(i9, i2, this.c, objArr2, objArr2);
         }
-        if (i3 == 0) {
-            return false;
-        }
-        AudioFormat.Builder channelMask = new AudioFormat.Builder().setEncoding(2).setChannelMask(i3);
-        int i4 = is4Var.P;
-        if (i4 != -1) {
-            channelMask.setSampleRate(i4);
-        }
-        Spatializer spatializer = this.a;
-        spatializer.getClass();
-        return spatializer.canBeSpatialized(y00Var.b(), channelMask.build());
+        this.a[i2] = i;
+        this.b[i2] = obj;
+        this.c++;
     }
 
-    public final List b() {
-        if (this.a != null && this.b && c() && d()) {
-            if (Build.VERSION.SDK_INT >= 36) {
-                Spatializer spatializer = this.a;
-                spatializer.getClass();
-                return spatializer.getSpatializedChannelMasks();
+    public final String toString() {
+        int i = this.c;
+        if (i <= 0) {
+            return "{}";
+        }
+        StringBuilder sb = new StringBuilder(i * 28);
+        sb.append('{');
+        int i2 = this.c;
+        for (int i3 = 0; i3 < i2; i3++) {
+            if (i3 > 0) {
+                sb.append(", ");
             }
-            return zu5.u(252);
+            sb.append(this.a[i3]);
+            sb.append('=');
+            Object obj = this.b[i3];
+            if (obj != this) {
+                sb.append(obj);
+            } else {
+                sb.append("(this Map)");
+            }
         }
-        xu5 xu5Var = zu5.b;
-        return ji9.e;
-    }
-
-    public final boolean c() {
-        Spatializer spatializer = this.a;
-        if (spatializer != null && spatializer.isAvailable()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean d() {
-        Spatializer spatializer = this.a;
-        if (spatializer != null && spatializer.isEnabled()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void e() {
-        cya cyaVar;
-        Handler handler;
-        Spatializer spatializer = this.a;
-        if (spatializer != null && (cyaVar = this.d) != null && (handler = this.c) != null) {
-            spatializer.removeOnSpatializerStateChangedListener(cyaVar);
-            handler.removeCallbacksAndMessages(null);
-        }
+        sb.append('}');
+        return sb.toString();
     }
 }

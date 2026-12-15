@@ -29,11 +29,11 @@ public abstract class zd1 {
                 }
                 throw new IllegalStateException("Unrecognized Car API level: " + readLine);
             } catch (IOException unused) {
-                trb.b("Unable to read Car API level file");
+                vrb.b("Unable to read Car API level file");
                 return 0;
             }
         }
-        trb.b("Car API level file car-app-api.level not found");
+        vrb.b("Car API level file car-app-api.level not found");
         return 0;
     }
 }

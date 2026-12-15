@@ -39,7 +39,7 @@ public final class si4 implements Runnable {
 
     @Override
     public final void run() {
-        g15 g15Var;
+        i15 i15Var;
         TL_stars.StarsTransaction starsTransaction;
         TL_stars.StarsAmount starsAmount;
         String str;
@@ -55,11 +55,11 @@ public final class si4 implements Runnable {
                 return;
             case 1:
                 sj4 sj4Var = (sj4) obj2;
-                fib fibVar = (fib) obj;
+                hib hibVar = (hib) obj;
                 sj4Var.a();
-                sj4Var.e(fibVar);
+                sj4Var.e(hibVar);
                 vj4 vj4Var = sj4Var.K;
-                vj4Var.h1 = fibVar;
+                vj4Var.h1 = hibVar;
                 vj4Var.j();
                 return;
             case 2:
@@ -93,18 +93,18 @@ public final class si4 implements Runnable {
                 return;
             case 7:
                 up4 up4Var = (up4) obj2;
-                in8 in8Var = (in8) obj;
-                en8 en8Var = up4Var.b;
-                if (up4Var.l == in8Var) {
+                kn8 kn8Var = (kn8) obj;
+                gn8 gn8Var = up4Var.b;
+                if (up4Var.l == kn8Var) {
                     ImageView imageView = up4Var.n;
                     if (imageView != null && imageView.getVisibility() == 0) {
-                        in8Var.setFirstFrameCallback(new lp4(up4Var, (byte) 4));
+                        kn8Var.setFirstFrameCallback(new lp4(up4Var, (byte) 4));
                     }
-                    if (en8Var.g1()) {
-                        en8Var.l();
+                    if (gn8Var.g1()) {
+                        gn8Var.l();
                         return;
-                    } else if (!en8Var.k()) {
-                        en8Var.g(en8Var.n());
+                    } else if (!gn8Var.k()) {
+                        gn8Var.g(gn8Var.n());
                         return;
                     } else {
                         return;
@@ -113,17 +113,17 @@ public final class si4 implements Runnable {
                 return;
             case 8:
                 up4 up4Var2 = (up4) obj2;
-                zmc zmcVar = (zmc) obj;
+                cnc cncVar = (cnc) obj;
                 up4Var2.m();
-                in8 in8Var2 = up4Var2.l;
+                kn8 kn8Var2 = up4Var2.l;
                 up4Var2.l = null;
-                if (in8Var2 != null) {
-                    bm.E2(in8Var2);
-                    SurfaceTexture surfaceTexture2 = in8Var2.a;
-                    in8Var2.a = null;
+                if (kn8Var2 != null) {
+                    bm.E2(kn8Var2);
+                    SurfaceTexture surfaceTexture2 = kn8Var2.a;
+                    kn8Var2.a = null;
                     surfaceTexture = surfaceTexture2;
                 }
-                zmcVar.a(surfaceTexture);
+                cncVar.a(surfaceTexture);
                 return;
             case 9:
                 ((nr4) obj2).q2 = -1;
@@ -136,36 +136,36 @@ public final class si4 implements Runnable {
                 v11.u((Activity) obj2, ((TL_fragment.TL_collectibleInfo) obj).url);
                 return;
             case 12:
-                q9d q9dVar = (q9d) obj2;
-                ek9 ek9Var = (ek9) obj;
-                if (q9dVar != null && (g15Var = (g15) q9dVar.d) != null) {
-                    g15Var.b(false);
+                s9d s9dVar = (s9d) obj2;
+                gk9 gk9Var = (gk9) obj;
+                if (s9dVar != null && (i15Var = (i15) s9dVar.d) != null) {
+                    i15Var.b(false);
                 }
-                ek9Var.run();
+                gk9Var.run();
                 return;
             case 13:
-                ((s15) obj2).getOverlay().remove((View) obj);
+                ((u15) obj2).getOverlay().remove((View) obj);
                 return;
             case 14:
-                ((e35) obj2).j().g0((TLRPC.TL_error) obj, false);
+                ((g35) obj2).j().g0((TLRPC.TL_error) obj, false);
                 return;
             case 15:
-                k35 k35Var = (k35) obj2;
-                k35Var.getClass();
+                m35 m35Var = (m35) obj2;
+                m35Var.getClass();
                 if (!((TL_stars.SavedStarGift) obj).unsaved) {
-                    k35Var.G.setVisibility(8);
+                    m35Var.G.setVisibility(8);
                     return;
                 }
                 return;
             case 16:
-                u75 u75Var = (u75) obj2;
+                w75 w75Var = (w75) obj2;
                 TLObject tLObject = (TLObject) obj;
-                int i = u75Var.a;
-                if (v75.b[i] == u75Var) {
+                int i = w75Var.a;
+                if (x75.b[i] == w75Var) {
                     if (tLObject instanceof TL_stars.StarsStatus) {
                         TL_stars.StarsStatus starsStatus = (TL_stars.StarsStatus) tLObject;
-                        mj7.s1(i).k4(starsStatus.users, false);
-                        mj7.s1(i).d4(starsStatus.chats, false);
+                        oj7.s1(i).k4(starsStatus.users, false);
+                        oj7.s1(i).d4(starsStatus.chats, false);
                         ArrayList<TL_stars.StarsTransaction> arrayList = starsStatus.history;
                         int size = arrayList.size();
                         int i2 = 0;
@@ -174,21 +174,21 @@ public final class si4 implements Runnable {
                                 TL_stars.StarsTransaction starsTransaction2 = arrayList.get(i2);
                                 i2++;
                                 starsTransaction = starsTransaction2;
-                                String str2 = u75Var.g;
+                                String str2 = w75Var.g;
                                 if (str2 != null) {
                                     if (str2.equals(starsTransaction.id)) {
                                     }
-                                } else if (starsTransaction != null && starsTransaction.id != null && (starsTransaction.peer instanceof TL_stars.TL_starsTransactionPeerFragment) && (starsAmount = starsTransaction.amount) != null && starsAmount.amount < 0 && starsTransaction.date >= u75Var.d - 120 && !v75.e(i).contains(starsTransaction.id)) {
+                                } else if (starsTransaction != null && starsTransaction.id != null && (starsTransaction.peer instanceof TL_stars.TL_starsTransactionPeerFragment) && (starsAmount = starsTransaction.amount) != null && starsAmount.amount < 0 && starsTransaction.date >= w75Var.d - 120 && !x75.e(i).contains(starsTransaction.id)) {
                                 }
                             } else {
                                 starsTransaction = null;
                             }
                         }
                         if (starsTransaction != null) {
-                            if (u75Var.g == null) {
+                            if (w75Var.g == null) {
                                 String str3 = starsTransaction.id;
-                                u75Var.g = str3;
-                                HashSet e2 = v75.e(i);
+                                w75Var.g = str3;
+                                HashSet e2 = x75.e(i);
                                 if (e2.add(str3)) {
                                     if (e2.size() > 100) {
                                         Iterator it = e2.iterator();
@@ -198,10 +198,10 @@ public final class si4 implements Runnable {
                                             }
                                         }
                                     }
-                                    mj7.s1(i).a4.edit().putStringSet("gram_earnings_wallet_withdraws", new HashSet(e2)).apply();
+                                    oj7.s1(i).a4.edit().putStringSet("gram_earnings_wallet_withdraws", new HashSet(e2)).apply();
                                 }
                             }
-                            e7b v = e7b.v(i, true);
+                            g7b v = g7b.v(i, true);
                             int[] iArr = {0, 2};
                             for (int i3 = 0; i3 < 2; i3++) {
                                 ArrayList arrayList2 = v.q[iArr[i3]];
@@ -218,21 +218,21 @@ public final class si4 implements Runnable {
                                     }
                                 }
                             }
-                            sv7.f(i).k(226, new Object[0]);
+                            uv7.f(i).k(226, new Object[0]);
                             if (!starsTransaction.pending) {
-                                u75Var.h = true;
-                                e7b.v(i, true).L();
-                                tu0.g(i).j(glc.h(i).e(), true);
+                                w75Var.h = true;
+                                g7b.v(i, true).L();
+                                tu0.g(i).j(ilc.h(i).e(), true);
                                 c.D(i).M();
-                                e eVar = (e) u75Var.f.get();
+                                e eVar = (e) w75Var.f.get();
                                 if (eVar != null && eVar.getParentActivity() != null && LaunchActivity.Q() == eVar) {
-                                    long j = u75Var.c;
+                                    long j = w75Var.c;
                                     m41 b0 = m41.b0(eVar);
-                                    String a0 = ii6.a0(null, null, 2131749238, c.w(j, false));
-                                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ii6.M0(2131749237, null));
-                                    v75.f(spannableStringBuilder, "⚙", 2131232370, -1);
-                                    v75.f(spannableStringBuilder, "💎", 2131231964, eyb.p6);
-                                    e41 L = b0.L(2131623990, a0, spannableStringBuilder, ii6.M0(2131747459, null), new hh0(eVar, (byte) 3));
+                                    String a0 = ki6.a0(null, null, 2131749238, c.w(j, false));
+                                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ki6.M0(2131749237, null));
+                                    x75.f(spannableStringBuilder, "⚙", 2131232370, -1);
+                                    x75.f(spannableStringBuilder, "💎", 2131231964, gyb.p6);
+                                    e41 L = b0.L(2131623990, a0, spannableStringBuilder, ki6.M0(2131747459, null), new hh0(eVar, (byte) 3));
                                     L.j = 5000;
                                     L.j();
                                     return;
@@ -241,17 +241,17 @@ public final class si4 implements Runnable {
                             }
                         }
                     }
-                    bm.g3(new q75(u75Var, (byte) 1), 4000L);
+                    bm.g3(new s75(w75Var, (byte) 1), 4000L);
                     return;
                 }
                 return;
             case 17:
                 c cVar = (c) obj2;
                 c.S("enable backup: ready! getting secret phrase...");
-                cVar.F(false, true, false, new xg2(cVar, (u3d) obj, (byte) 16));
+                cVar.F(false, true, false, new xg2(cVar, (w3d) obj, (byte) 16));
                 return;
             case 18:
-                mj7.s1(((c) obj2).a).Z3((TLRPC.Updates) obj, false);
+                oj7.s1(((c) obj2).a).Z3((TLRPC.Updates) obj, false);
                 return;
             case 19:
                 c cVar2 = (c) obj2;
@@ -267,29 +267,29 @@ public final class si4 implements Runnable {
                     pVar.a(null, "NULL_ENGINE");
                     return;
                 }
-                walletEngine2.emulateRotateKey(new hy4(cVar2, pVar));
+                walletEngine2.emulateRotateKey(new jy4(cVar2, pVar));
                 return;
             case 20:
                 boolean[] zArr = (boolean[]) obj2;
-                z75 z75Var = (z75) obj;
+                b85 b85Var = (b85) obj;
                 if (!zArr[0]) {
                     zArr[0] = true;
-                    z75Var.run();
+                    b85Var.run();
                     return;
                 }
                 return;
             case 21:
-                ((m95) obj2).h((TL_wallet.walletStakingInfo) obj);
+                ((o95) obj2).h((TL_wallet.walletStakingInfo) obj);
                 return;
             case 22:
-                mj7.s1(((fb5) obj2).a).Z3((TLRPC.Updates) obj, false);
+                oj7.s1(((ib5) obj2).a).Z3((TLRPC.Updates) obj, false);
                 return;
             case 23:
-                tb5 tb5Var = (tb5) obj2;
-                hr7 hr7Var = (hr7) obj;
-                if (!tb5Var.e) {
-                    hr7Var.c0 = true;
-                    Runnable runnable = tb5Var.g;
+                wb5 wb5Var = (wb5) obj2;
+                jr7 jr7Var = (jr7) obj;
+                if (!wb5Var.e) {
+                    jr7Var.c0 = true;
+                    Runnable runnable = wb5Var.g;
                     if (runnable != null) {
                         runnable.run();
                         return;
@@ -299,10 +299,10 @@ public final class si4 implements Runnable {
                 return;
             case 24:
                 ArrayList arrayList3 = (ArrayList) obj;
-                ArrayList arrayList4 = ((vf5) obj2).N3;
+                ArrayList arrayList4 = ((xf5) obj2).N3;
                 for (int i5 = 0; i5 < arrayList4.size(); i5++) {
-                    if (((wg5) arrayList4.get(i5)).x != null) {
-                        arrayList3.remove(((wg5) arrayList4.get(i5)).x);
+                    if (((yg5) arrayList4.get(i5)).x != null) {
+                        arrayList3.remove(((yg5) arrayList4.get(i5)).x);
                     }
                 }
                 for (int i6 = 0; i6 < arrayList3.size(); i6++) {
@@ -317,18 +317,18 @@ public final class si4 implements Runnable {
                 }
                 return;
             case 25:
-                vf5 vf5Var = (vf5) obj2;
-                sv7.f(vf5Var.j1.a).k(78, 6, ((TLRPC.TL_error) obj).text);
-                vf5Var.dismiss();
+                xf5 xf5Var = (xf5) obj2;
+                uv7.f(xf5Var.j1.a).k(78, 6, ((TLRPC.TL_error) obj).text);
+                xf5Var.dismiss();
                 return;
             case 26:
                 ((GroupCallMessagesController) obj2).lambda$sendCallMessage$5((String) obj);
                 return;
             case 27:
-                wg5 wg5Var = (wg5) obj2;
+                yg5 yg5Var = (yg5) obj2;
                 Bitmap bitmap = (Bitmap) obj;
-                HashMap hashMap = wg5Var.G.h;
-                af2 af2Var2 = wg5Var.x;
+                HashMap hashMap = yg5Var.G.h;
+                af2 af2Var2 = yg5Var.x;
                 boolean z = af2Var2.b;
                 TLRPC.GroupCallParticipant groupCallParticipant = af2Var2.a;
                 if (z) {
@@ -339,12 +339,12 @@ public final class si4 implements Runnable {
                 hashMap.put(str, bitmap);
                 return;
             case 28:
-                wg5 wg5Var2 = (wg5) obj;
-                ((xh5) obj2).getClass();
-                wg5Var2.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).setListener(new ug5(wg5Var2, (byte) 4)).setDuration(150L).start();
+                yg5 yg5Var2 = (yg5) obj;
+                ((zh5) obj2).getClass();
+                yg5Var2.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).setListener(new wg5(yg5Var2, (byte) 4)).setDuration(150L).start();
                 return;
             default:
-                ((xj5) obj2).h0((TLRPC.TL_error) obj);
+                ((zj5) obj2).h0((TLRPC.TL_error) obj);
                 return;
         }
     }

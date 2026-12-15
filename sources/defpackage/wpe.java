@@ -1,8 +1,17 @@
 package defpackage;
-public abstract class wpe {
-    public static final int a = 0;
+public final class wpe implements iz7 {
+    public static final wpe a = new Object();
 
     static {
-        bqe bqeVar = bqe.c;
+        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

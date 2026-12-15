@@ -25,7 +25,7 @@ public final class oj4 implements Runnable {
                 if (sj4Var.X != i2 || sj4Var.Y != i3) {
                     sj4Var.X = i2;
                     sj4Var.Y = i3;
-                    int o = hoa.o();
+                    int o = joa.o();
                     int i4 = 1920;
                     if (o != 1) {
                         if (o != 2) {
@@ -35,7 +35,7 @@ public final class oj4 implements Runnable {
                             i4 = Math.min(1920, Math.max(point.x, point.y));
                         }
                     }
-                    if (hoa.o() == 0 && ((i = sj4Var.X) > 1280 || sj4Var.Y > 1280)) {
+                    if (joa.o() == 0 && ((i = sj4Var.X) > 1280 || sj4Var.Y > 1280)) {
                         sj4Var.X = i / 2;
                         sj4Var.Y /= 2;
                     }

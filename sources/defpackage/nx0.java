@@ -27,21 +27,21 @@ public final class nx0 implements RequestDelegate {
                 return;
             case 1:
                 String str = LaunchActivity.D1;
-                bm.f3(new o76(tLObject, i, (byte) 0));
+                bm.f3(new r76(tLObject, i, (byte) 0));
                 return;
             case 2:
                 String str2 = LaunchActivity.D1;
-                bm.f3(new o76(tLObject, i, (byte) 1));
+                bm.f3(new r76(tLObject, i, (byte) 1));
                 return;
             case 3:
                 if (tLObject instanceof TL_feed.FeedSettings) {
-                    fu7.a(i, (TL_feed.FeedSettings) tLObject);
+                    hu7.a(i, (TL_feed.FeedSettings) tLObject);
                     return;
                 }
                 return;
             case 4:
                 if (tLObject instanceof TL_feed.FeedSettings) {
-                    fu7.a(i, (TL_feed.FeedSettings) tLObject);
+                    hu7.a(i, (TL_feed.FeedSettings) tLObject);
                     return;
                 }
                 return;
@@ -49,14 +49,14 @@ public final class nx0 implements RequestDelegate {
                 OpusDred.lambda$download$8(i, tLObject, tL_error);
                 return;
             case 6:
-                bm.f3(new o76(i, tLObject));
+                bm.f3(new r76(i, tLObject));
                 return;
             case 7:
                 VoIPGroupNotification.lambda$decline$3(i, tLObject, tL_error);
                 return;
             case 8:
                 if (tLObject instanceof TLRPC.TL_updates) {
-                    mj7.s1(i).Z3((TLRPC.TL_updates) tLObject, false);
+                    oj7.s1(i).Z3((TLRPC.TL_updates) tLObject, false);
                     return;
                 }
                 return;

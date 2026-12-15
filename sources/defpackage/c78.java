@@ -1,23 +1,66 @@
 package defpackage;
+
+import org.telegram.ui.PasscodeActivity;
 public final class c78 implements Runnable {
     public final byte a;
-    public final zm2 b;
+    public final PasscodeActivity b;
 
-    public c78(zm2 zm2Var, byte b) {
+    public c78(PasscodeActivity passcodeActivity, byte b) {
         this.a = b;
-        this.b = zm2Var;
+        this.b = passcodeActivity;
     }
 
     @Override
     public final void run() {
+        long j;
         byte b = this.a;
-        zm2 zm2Var = this.b;
+        PasscodeActivity passcodeActivity = this.b;
         switch (b) {
             case 0:
-                zm2Var.E(1.0f);
+                passcodeActivity.n.postDelayed(passcodeActivity.T, 3000L);
+                passcodeActivity.S = true;
+                return;
+            case 1:
+                si4 si4Var = passcodeActivity.W;
+                if (si4Var != null) {
+                    bm.f3(si4Var);
+                    passcodeActivity.W = null;
+                }
+                passcodeActivity.finishFragment();
+                return;
+            case 2:
+                passcodeActivity.presentFragment(new PasscodeActivity(0), true);
+                qc6 qc6Var = passcodeActivity.V;
+                if (qc6Var != null) {
+                    bm.f3(qc6Var);
+                    passcodeActivity.V = null;
+                    return;
+                }
+                return;
+            case 3:
+                c78 c78Var = new c78(passcodeActivity, (byte) 4);
+                if (passcodeActivity.r0()) {
+                    j = 150;
+                } else {
+                    j = 1000;
+                }
+                bm.g3(c78Var, j);
+                return;
+            case 4:
+                if (passcodeActivity.r0()) {
+                    for (zm2 zm2Var : passcodeActivity.n.f) {
+                        zm2Var.B(0.0f);
+                    }
+                    return;
+                }
+                passcodeActivity.f.a(0.0f);
+                return;
+            case 5:
+                passcodeActivity.S = false;
+                bm.U3(passcodeActivity.r, false);
                 return;
             default:
-                zm2Var.E(1.0f);
+                passcodeActivity.y0();
                 return;
         }
     }

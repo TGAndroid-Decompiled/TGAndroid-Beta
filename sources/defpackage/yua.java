@@ -1,240 +1,198 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class yua extends View implements qb4 {
-    public final byte a = 1;
-    public Object b;
-    public Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-
-    public yua(Context context, ayb aybVar) {
-        super(context);
-        this.h = aybVar;
-        this.b = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{-1135603, -404714}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.c = new Matrix();
-        this.d = new Paint(1);
-        this.e = new Paint(1);
-        this.f = new vub(ii6.M0(2131744596, null), 14.16f, bm.o());
-    }
-
-    public static void a(Canvas canvas, Drawable drawable, float f, float f2, float f3, float f4) {
-        int intrinsicWidth = drawable.getIntrinsicWidth();
-        int intrinsicHeight = drawable.getIntrinsicHeight();
-        if (intrinsicWidth <= 0 || intrinsicHeight <= 0) {
-            intrinsicWidth = bm.M(24.0f);
-            intrinsicHeight = intrinsicWidth;
-        }
-        drawable.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
-        drawable.setAlpha((int) (255.0f * f3));
-        canvas.save();
-        canvas.rotate(f4, f, f2);
-        float U1 = bm.U1(0.6f, 1.0f, f3);
-        canvas.scale(U1, U1, f, f2);
-        qs9.m(intrinsicHeight, 2.0f, f2, f - (intrinsicWidth / 2.0f), canvas);
-        drawable.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void E(float f, int i) {
-        if (i == 1 && f == 1.0f) {
-            this.c = null;
-        }
-    }
-
-    public final void b(boolean z, boolean z2) {
-        float f;
-        on0 on0Var = (on0) this.e;
-        Drawable drawable = (Drawable) this.b;
-        if (drawable == null) {
-            if (z) {
-                on0Var.a(true, false);
+import android.os.Build;
+import android.telephony.SubscriptionInfo;
+import android.telephony.SubscriptionManager;
+import android.telephony.TelephonyManager;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.tl.TL_account;
+public abstract class yua {
+    public static String a(TelephonyManager telephonyManager, int i) {
+        try {
+            if (Build.VERSION.SDK_INT >= 24) {
+                String simOperatorName = telephonyManager.createForSubscriptionId(i).getSimOperatorName();
+                if (TextUtils.isEmpty(simOperatorName)) {
+                    return null;
+                }
+                return simOperatorName;
             }
-        } else if (drawable instanceof pe0) {
-            pe0 pe0Var = (pe0) drawable;
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
+            String simOperatorName2 = telephonyManager.getSimOperatorName();
+            if (TextUtils.isEmpty(simOperatorName2)) {
+                return null;
             }
-            pe0Var.c(z2, f);
-        } else {
-            on0Var.a(z, z2);
+            return simOperatorName2;
+        } catch (Throwable unused) {
+            return null;
         }
     }
 
-    public final void c(Drawable drawable) {
-        rb4 rb4Var = (rb4) this.f;
-        rb4Var.b();
-        rb4Var.c(1.0f);
-        this.c = null;
-        Drawable drawable2 = (Drawable) this.b;
-        if (drawable2 != null) {
-            drawable2.setCallback(null);
+    public static TL_account.inputSimBindDiagnosticSubscription b(TelephonyManager telephonyManager, int i, int i2, int i3) {
+        TL_account.inputSimBindDiagnosticSubscription inputsimbinddiagnosticsubscription = new TL_account.inputSimBindDiagnosticSubscription();
+        inputsimbinddiagnosticsubscription.subscription_id = i;
+        if (i2 >= 0 && i2 <= 7) {
+            inputsimbinddiagnosticsubscription.slot_index = i2;
+            inputsimbinddiagnosticsubscription.flags |= 1;
         }
-        this.b = drawable;
-        if (drawable != null) {
-            drawable.setCallback(this);
-            if (!((cva) this.h).O) {
-                ((on0) this.e).a(false, false);
+        if (i3 >= 0) {
+            inputsimbinddiagnosticsubscription.sim_state = i3;
+            inputsimbinddiagnosticsubscription.flags |= 2;
+        }
+        if (Build.VERSION.SDK_INT >= 24) {
+            try {
+                String simOperator = telephonyManager.createForSubscriptionId(i).getSimOperator();
+                if (simOperator != null && simOperator.matches("[0-9]{5,6}")) {
+                    inputsimbinddiagnosticsubscription.home_mcc_mnc = simOperator;
+                }
+            } catch (Throwable unused) {
             }
         }
-        d();
-        invalidate();
+        return inputsimbinddiagnosticsubscription;
     }
 
-    public final void d() {
-        cva cvaVar = (cva) this.h;
-        setBackground(eyb.c0(cvaVar.t0, 1, -1));
-        Drawable drawable = (Drawable) this.b;
-        if (drawable instanceof pe0) {
-            ((pe0) drawable).a(cvaVar.r0);
-            ((pe0) ((Drawable) this.b)).b(cvaVar.s0);
-        } else if (drawable instanceof n87) {
-            ((n87) drawable).j = cvaVar.r0;
-        } else if (drawable != null) {
-            drawable.setColorFilter(new PorterDuffColorFilter(cvaVar.r0, PorterDuff.Mode.SRC_IN));
-        }
-        ((Drawable) this.d).setColorFilter(new PorterDuffColorFilter(cvaVar.s0, PorterDuff.Mode.SRC_IN));
-        invalidate();
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                Matrix matrix = (Matrix) this.c;
-                matrix.reset();
-                matrix.postTranslate(bm.M(14.0f), 0.0f);
-                matrix.postScale((getWidth() - bm.M(28.0f)) / 255.0f, 1.0f);
-                LinearGradient linearGradient = (LinearGradient) this.b;
-                linearGradient.setLocalMatrix(matrix);
-                Paint paint = (Paint) this.d;
-                paint.setShader(linearGradient);
-                Object obj = this.f;
-                vub vubVar = (vub) obj;
-                float M = vubVar.c + bm.M(30.0f);
-                Paint paint2 = (Paint) this.e;
-                paint2.setColor(eyb.u0(eyb.X6, (ayb) this.h));
-                canvas.drawRect(bm.M(24.0f), (getHeight() / 2.0f) - 1.0f, ((getWidth() - M) / 2.0f) - bm.M(8.0f), getHeight() / 2.0f, paint2);
-                canvas.drawRect(bm.M(8.0f) + ((getWidth() + M) / 2.0f), (getHeight() / 2.0f) - 1.0f, getWidth() - bm.M(24.0f), getHeight() / 2.0f, paint2);
-                RectF rectF = bm.P;
-                rectF.set((getWidth() - M) / 2.0f, 0.0f, (getWidth() + M) / 2.0f, getHeight());
-                canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, paint);
-                ((vub) obj).c((getWidth() - vubVar.c) / 2.0f, getHeight() / 2.0f, 1.0f, -1, canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float f;
-        switch (this.a) {
-            case 0:
-                float width = getWidth() / 2.0f;
-                float height = getHeight() / 2.0f;
-                float f2 = ((on0) this.e).e;
-                float f3 = ((rb4) this.f).f;
-                Drawable drawable = (Drawable) this.c;
-                if (drawable != null && f3 < 0.5f) {
-                    float z = l4c.z(f3, 2.0f, 1.0f, 1.0f - f2);
-                    canvas2 = canvas;
-                    a(canvas2, drawable, width, height, z, 0.0f);
+    public static void c(Context context, TelephonyManager telephonyManager, ArrayList arrayList, ArrayList arrayList2) {
+        List<SubscriptionInfo> list;
+        String a;
+        if (context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
+            try {
+                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+                if (subscriptionManager != null) {
+                    list = subscriptionManager.getActiveSubscriptionInfoList();
                 } else {
-                    Drawable drawable2 = (Drawable) this.b;
-                    if (drawable2 != null && f2 < 1.0f) {
-                        float f4 = 1.0f - f2;
-                        float f5 = (f3 - 0.5f) * 2.0f;
-                        if (drawable == null) {
-                            f = 1.0f;
-                        } else {
-                            f = 0.0f;
+                    list = null;
+                }
+                if (list != null) {
+                    for (SubscriptionInfo subscriptionInfo : list) {
+                        int subscriptionId = subscriptionInfo.getSubscriptionId();
+                        if (!arrayList.contains(Integer.valueOf(subscriptionId))) {
+                            arrayList.add(Integer.valueOf(subscriptionId));
+                            CharSequence carrierName = subscriptionInfo.getCarrierName();
+                            if (carrierName != null) {
+                                a = carrierName.toString();
+                                if (TextUtils.isEmpty(a)) {
+                                    a = null;
+                                }
+                            } else {
+                                a = a(telephonyManager, subscriptionId);
+                            }
+                            arrayList2.add(a);
                         }
-                        canvas2 = canvas;
-                        a(canvas2, drawable2, width, height, Math.min(1.0f, f5 + f) * f4, (-90.0f) * f2);
-                    } else {
-                        canvas2 = canvas;
                     }
                 }
-                if (f2 > 0.0f) {
-                    a(canvas2, (Drawable) this.d, width, height, f2, (1.0f - f2) * 90.0f);
-                    return;
+            } catch (Throwable th) {
+                cg4.g(th, true);
+            }
+        }
+    }
+
+    public static defpackage.l68 d(android.content.Context r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yua.d(android.content.Context):l68");
+    }
+
+    public static ArrayList e(Context context, int[] iArr) {
+        boolean z;
+        int phoneCount;
+        List<SubscriptionInfo> list;
+        int i;
+        int simState;
+        iArr[0] = 0;
+        ArrayList arrayList = new ArrayList();
+        try {
+            z = context.getPackageManager().hasSystemFeature("android.hardware.telephony");
+        } catch (Exception unused) {
+            z = false;
+        }
+        if (z) {
+            try {
+                TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService("phone");
+                if (telephonyManager != null) {
+                    if (Build.VERSION.SDK_INT >= 30) {
+                        phoneCount = telephonyManager.getActiveModemCount();
+                    } else {
+                        phoneCount = telephonyManager.getPhoneCount();
+                    }
+                    int i2 = 0;
+                    boolean z2 = false;
+                    while (true) {
+                        int i3 = -1;
+                        if (i2 >= Math.max(1, phoneCount)) {
+                            break;
+                        }
+                        int i4 = Build.VERSION.SDK_INT;
+                        if (i4 >= 26) {
+                            simState = telephonyManager.getSimState(i2);
+                        } else {
+                            if (i2 == 0) {
+                                simState = telephonyManager.getSimState();
+                            }
+                            z2 = true;
+                            i2++;
+                        }
+                        if (simState == 5) {
+                            iArr[0] = iArr[0] + 1;
+                            if (i4 >= 29) {
+                                i3 = f(context, i2);
+                            }
+                            if (i3 >= 0) {
+                                arrayList.add(b(telephonyManager, i3, i2, simState));
+                            }
+                            z2 = true;
+                        }
+                        i2++;
+                    }
+                    if (z2 && context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
+                        SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+                        if (subscriptionManager != null) {
+                            list = subscriptionManager.getActiveSubscriptionInfoList();
+                        } else {
+                            list = null;
+                        }
+                        if (list != null) {
+                            arrayList.clear();
+                            for (SubscriptionInfo subscriptionInfo : list) {
+                                int simSlotIndex = subscriptionInfo.getSimSlotIndex();
+                                if (Build.VERSION.SDK_INT >= 26 && simSlotIndex >= 0) {
+                                    i = telephonyManager.getSimState(simSlotIndex);
+                                } else {
+                                    i = -1;
+                                }
+                                arrayList.add(b(telephonyManager, subscriptionInfo.getSubscriptionId(), simSlotIndex, i));
+                            }
+                            iArr[0] = Math.max(iArr[0], arrayList.size());
+                            z2 = false;
+                        }
+                    }
+                    while (arrayList.size() > 8) {
+                        arrayList.remove(arrayList.size() - 1);
+                    }
+                    iArr[0] = Math.min(iArr[0], 8);
+                    if (z2) {
+                    }
                 }
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+                return null;
+            } catch (Throwable th) {
+                cg4.g(th, true);
+                return null;
+            }
         }
+        return arrayList;
     }
 
-    @Override
-    public final void setAlpha(float f) {
-        switch (this.a) {
-            case 0:
-                super.setAlpha(f);
-                ((cva) this.h).invalidate();
-                return;
-            default:
-                super.setAlpha(f);
-                return;
+    public static int f(Context context, int i) {
+        int[] subscriptionIds;
+        if (Build.VERSION.SDK_INT >= 34) {
+            int subscriptionId = SubscriptionManager.getSubscriptionId(i);
+            if (!SubscriptionManager.isValidSubscriptionId(subscriptionId)) {
+                return -1;
+            }
+            return subscriptionId;
         }
-    }
-
-    @Override
-    public final void setTranslationX(float f) {
-        switch (this.a) {
-            case 0:
-                super.setTranslationX(f);
-                ((cva) this.h).invalidate();
-                return;
-            default:
-                super.setTranslationX(f);
-                return;
+        SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+        if (subscriptionManager != null && (subscriptionIds = subscriptionManager.getSubscriptionIds(i)) != null && subscriptionIds.length > 0) {
+            return subscriptionIds[0];
         }
-    }
-
-    @Override
-    public final void u(int i, float f, float f2, rb4 rb4Var) {
-        invalidate();
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.a) {
-            case 0:
-                if (drawable != ((Drawable) this.b) && drawable != ((Drawable) this.c) && !super.verifyDrawable(drawable)) {
-                    return false;
-                }
-                return true;
-            default:
-                return super.verifyDrawable(drawable);
-        }
-    }
-
-    public yua(cva cvaVar, Context context) {
-        super(context);
-        this.h = cvaVar;
-        f73 f73Var = f73.h;
-        this.e = new on0(0, this, f73Var, 380L, false);
-        this.f = new rb4(1, this, f73Var, 380L, 1.0f);
-        this.d = context.getDrawable(2131231247).mutate();
-        d();
+        return -1;
     }
 }

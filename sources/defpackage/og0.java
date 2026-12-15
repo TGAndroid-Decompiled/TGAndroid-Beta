@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class og0 extends wva {
+public final class og0 extends yva {
     public final byte O0;
 
     public og0(Context context, byte b) {

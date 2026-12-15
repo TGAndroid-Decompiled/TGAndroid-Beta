@@ -1,93 +1,69 @@
 package defpackage;
+public final class h66 implements cy3 {
+    public final String a;
+    public final int b;
+    public final v68 c;
+    public final nf1 d;
+    public hcc e;
+    public String f;
+    public is4 g;
+    public byte h;
+    public int i;
+    public int j;
+    public short k;
+    public long l;
+    public boolean m;
+    public int n;
+    public int o;
+    public int p;
+    public boolean q;
+    public long r;
+    public int s;
+    public long t;
+    public int u;
+    public String v;
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.LaunchActivity;
-public final class h66 implements im3 {
-    public final byte a = 0;
-    public final LaunchActivity b;
-    public final TLRPC.User c;
-    public final String d;
-    public final int e;
-
-    public h66(LaunchActivity launchActivity, String str, int i, TLRPC.User user) {
-        this.b = launchActivity;
-        this.d = str;
-        this.e = i;
-        this.c = user;
+    public h66(String str, int i) {
+        this.a = str;
+        this.b = i;
+        v68 v68Var = new v68(1024);
+        this.c = v68Var;
+        byte[] bArr = v68Var.a;
+        this.d = new nf1(bArr.length, bArr);
+        this.l = -9223372036854775807L;
     }
 
     @Override
-    public final boolean G() {
-        byte b = this.a;
-        return false;
+    public final void b(defpackage.v68 r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h66.b(v68):void");
     }
 
     @Override
-    public final boolean r(om3 om3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, bac bacVar) {
-        byte b = this.a;
-        int i3 = this.e;
-        String str = this.d;
-        TLRPC.User user = this.c;
-        LaunchActivity launchActivity = this.b;
-        switch (b) {
-            case 0:
-                String str2 = LaunchActivity.D1;
-                long j = ((zl7) arrayList.get(0)).a;
-                TLRPC.TL_inputMediaGame tL_inputMediaGame = new TLRPC.TL_inputMediaGame();
-                TLRPC.TL_inputGameShortName tL_inputGameShortName = new TLRPC.TL_inputGameShortName();
-                tL_inputMediaGame.id = tL_inputGameShortName;
-                tL_inputGameShortName.short_name = str;
-                tL_inputGameShortName.bot_id = mj7.s1(i3).q1(user);
-                rga.B(i3).o0(mj7.s1(i3).j1(j), tL_inputMediaGame, 0L, 0L);
-                Bundle j2 = zu2.j("scrollToTopOnResume", true);
-                if (si3.B(j)) {
-                    j2.putInt("enc_id", (int) (j & 4294967295L));
-                } else if (si3.D(j)) {
-                    j2.putLong("user_id", j);
-                } else {
-                    j2.putLong("chat_id", -j);
-                }
-                if (mj7.s1(i3).C(j2, om3Var, null, null)) {
-                    sv7.f(i3).k(4, new Object[0]);
-                    ((ActionBarLayout) launchActivity.N()).T(new gw1(j2), true, false);
-                }
-                return true;
-            default:
-                String str3 = LaunchActivity.D1;
-                long j3 = ((zl7) arrayList.get(0)).a;
-                Bundle j4 = zu2.j("scrollToTopOnResume", true);
-                if (si3.B(j3)) {
-                    j4.putInt("enc_id", (int) (j3 & 4294967295L));
-                } else if (si3.D(j3)) {
-                    j4.putLong("user_id", j3);
-                } else {
-                    j4.putLong("chat_id", -j3);
-                }
-                j4.putString("attach_bot", tlc.p(user));
-                if (str != null) {
-                    j4.putString("attach_bot_start_command", str);
-                }
-                if (mj7.s1(i3).C(j4, om3Var, null, null)) {
-                    sv7.f(i3).k(4, new Object[0]);
-                    ((ActionBarLayout) launchActivity.N()).T(new gw1(j4), true, false);
-                }
-                return true;
-        }
+    public final void d() {
+        this.h = (byte) 0;
+        this.l = -9223372036854775807L;
+        this.m = false;
     }
 
     @Override
-    public final boolean v(om3 om3Var) {
-        byte b = this.a;
-        return false;
+    public final void g(int i, long j) {
+        this.l = j;
     }
 
-    public h66(LaunchActivity launchActivity, TLRPC.User user, String str, int i) {
-        this.b = launchActivity;
-        this.c = user;
-        this.d = str;
-        this.e = i;
+    @Override
+    public final void h(eb4 eb4Var, xgc xgcVar) {
+        xgcVar.a();
+        xgcVar.b();
+        this.e = eb4Var.m0(xgcVar.d, 1);
+        xgcVar.b();
+        this.f = xgcVar.e;
+    }
+
+    @Override
+    public final void e() {
+    }
+
+    @Override
+    public final void f() {
     }
 }

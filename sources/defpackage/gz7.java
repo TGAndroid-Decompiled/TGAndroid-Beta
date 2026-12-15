@@ -1,3 +1,3 @@
 package defpackage;
-public interface gz7 extends m64 {
+public abstract class gz7 extends bh0 {
 }

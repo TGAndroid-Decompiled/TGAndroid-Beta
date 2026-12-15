@@ -3,7 +3,7 @@ package defpackage;
 import android.graphics.Canvas;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class rx1 implements zmc {
+public final class rx1 implements cnc {
     public final byte a;
     public final ChatActivityEnterView b;
 

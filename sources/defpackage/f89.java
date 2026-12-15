@@ -1,97 +1,40 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class f89 extends View {
-    public final qm a;
-    public final Drawable b;
-    public float c;
-    public boolean d;
+import android.graphics.drawable.GradientDrawable;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class f89 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final w89 c;
 
-    public f89(u89 u89Var, Context context, int i, TLRPC.Document document) {
+    public f89(w89 w89Var, Context context) {
         super(context);
-        int i2;
-        if (document != null) {
-            this.a = qm.l(u89Var.a, 5, document);
-            this.b = null;
-            return;
-        }
-        this.a = null;
-        if (i == 0) {
-            i2 = 2131231069;
-        } else {
-            i2 = 2131232135;
-        }
-        Drawable mutate = context.getDrawable(i2).mutate();
-        this.b = mutate;
-        mutate.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        qm qmVar = this.a;
-        if (qmVar != null) {
-            qmVar.b(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        qm qmVar = this.a;
-        if (qmVar != null) {
-            qmVar.o(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        if (this.d) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        float f2 = this.c;
-        if (f2 != f) {
-            if (Math.abs(f2 - f) >= 0.02f) {
-                float f3 = this.c;
-                f = jo4.z(f, f3, 0.35f, f3);
-            }
-            this.c = f;
-            invalidate();
-        }
-        float interpolation = (1.0f - (f73.g.getInterpolation(this.c) * 0.15f)) * bm.M(26.0f);
-        float f4 = interpolation / 2.0f;
-        int width = (int) ((getWidth() / 2.0f) - f4);
-        int height = (int) ((getHeight() / 2.0f) - f4);
-        Drawable drawable = this.a;
-        if (drawable == null) {
-            drawable = this.b;
-        }
-        if (drawable != null) {
-            drawable.setBounds(width, height, (int) (width + interpolation), (int) (height + interpolation));
-            h89.b(canvas, drawable);
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            this.d = true;
-            invalidate();
-        } else if (actionMasked == 1 || actionMasked == 3) {
-            this.d = false;
-            invalidate();
-        }
-        return super.onTouchEvent(motionEvent);
+        this.c = w89Var;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextColor(w89Var.y);
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(bm.o());
+        textView.setSingleLine();
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity(16);
+        addView(textView, l3f.d(-1, -1.0f, 51, 15.0f, 8.0f, 15.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextColor(-1);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setTypeface(bm.o());
+        textView2.setGravity(17);
+        textView2.setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
+        textView2.setText(ki6.M0(2131743434, null));
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        gradientDrawable.setColor(620756991);
+        gradientDrawable.setCornerRadius(bm.M(13.0f));
+        textView2.setBackground(gradientDrawable);
+        textView2.setOnClickListener(new su8(this, (byte) 9));
+        addView(textView2, l3f.d(-2, 26.0f, 21, 0.0f, 4.0f, 12.0f, 0.0f));
     }
 }

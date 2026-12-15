@@ -9,9 +9,9 @@ public final class yk3 extends i02 {
     public final Object A0;
     public final byte z0 = 0;
 
-    public yk3(pr9 pr9Var, Context context, ayb aybVar) {
-        super(2131232720, aybVar, context, true);
-        this.A0 = pr9Var;
+    public yk3(rr9 rr9Var, Context context, cyb cybVar) {
+        super(2131232720, cybVar, context, true);
+        this.A0 = rr9Var;
     }
 
     @Override
@@ -21,7 +21,7 @@ public final class yk3 extends i02 {
             case 1:
                 return false;
             case 2:
-                return ((up9) this.A0).j0();
+                return ((wp9) this.A0).j0();
             default:
                 return super.b();
         }
@@ -36,12 +36,12 @@ public final class yk3 extends i02 {
             case 1:
                 return true;
             case 2:
-                if (!((up9) obj).M0 && this.w <= 0) {
+                if (!((wp9) obj).M0 && this.w <= 0) {
                     return false;
                 }
                 return true;
             case 3:
-                if (!((pr9) obj).a0 && this.w <= 0) {
+                if (!((rr9) obj).a0 && this.w <= 0) {
                     return false;
                 }
                 return true;
@@ -56,11 +56,11 @@ public final class yk3 extends i02 {
         Object obj = this.A0;
         switch (b) {
             case 1:
-                int i = eyb.ig;
+                int i = gyb.ig;
                 Drawable[] drawableArr = PhotoViewer.f9;
                 return ((PhotoViewer) obj).y0(i);
             case 4:
-                return eyb.u0(eyb.M5, ((una) obj).H0);
+                return gyb.u0(gyb.M5, ((wna) obj).H0);
             default:
                 return super.getFillColor();
         }
@@ -85,7 +85,7 @@ public final class yk3 extends i02 {
         switch (this.z0) {
             case 0:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(ii6.G(((om3) this.A0).K2.size(), "AccDescrShareInChats", new Object[0]));
+                accessibilityNodeInfo.setText(ki6.G(((om3) this.A0).K2.size(), "AccDescrShareInChats", new Object[0]));
                 accessibilityNodeInfo.setClassName(Button.class.getName());
                 accessibilityNodeInfo.setLongClickable(true);
                 accessibilityNodeInfo.setClickable(true);
@@ -96,23 +96,23 @@ public final class yk3 extends i02 {
         }
     }
 
-    public yk3(up9 up9Var, Context context, int i, ayb aybVar) {
-        super(i, aybVar, context, true);
-        this.A0 = up9Var;
+    public yk3(wp9 wp9Var, Context context, int i, cyb cybVar) {
+        super(i, cybVar, context, true);
+        this.A0 = wp9Var;
     }
 
-    public yk3(una unaVar, Context context, ayb aybVar) {
-        super(2131232720, aybVar, context, false);
-        this.A0 = unaVar;
+    public yk3(wna wnaVar, Context context, cyb cybVar) {
+        super(2131232720, cybVar, context, false);
+        this.A0 = wnaVar;
     }
 
-    public yk3(om3 om3Var, Context context, ayb aybVar) {
-        super(2131232720, aybVar, context, false);
+    public yk3(om3 om3Var, Context context, cyb cybVar) {
+        super(2131232720, cybVar, context, false);
         this.A0 = om3Var;
     }
 
-    public yk3(PhotoViewer photoViewer, Context context, ayb aybVar) {
-        super(2131232720, aybVar, context, false);
+    public yk3(PhotoViewer photoViewer, Context context, cyb cybVar) {
+        super(2131232720, cybVar, context, false);
         this.A0 = photoViewer;
     }
 }

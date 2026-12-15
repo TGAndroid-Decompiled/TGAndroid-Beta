@@ -1,26 +1,14 @@
 package defpackage;
+public final class mha extends u2 {
+    public final int n;
+    public final pja r;
 
-import java.util.Iterator;
-public final class mha implements gha {
-    public final byte a;
-    public final Object b;
-
-    public mha(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public mha(int i, pja pjaVar) {
+        this.n = i;
+        this.r = pjaVar;
     }
 
-    @Override
-    public final Iterator iterator() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ?? obj2 = new Object();
-                obj2.c = ((c26) obj).create(obj2, obj2);
-                return obj2;
-            default:
-                return (Iterator) obj;
-        }
+    public final void o() {
+        super.l(this.r);
     }
 }

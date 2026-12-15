@@ -1,273 +1,304 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.os.Build;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.style.ImageSpan;
 import android.view.View;
 import android.view.ViewPropertyAnimator;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.HashSet;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-public final class hf6 extends e {
-    public FrameLayout a;
-    public eg9 b;
-    public ob6 c;
-    public qb3 d;
-    public e41 e;
-    public int f;
-    public final bi3 h;
-    public final boolean[] n;
-    public final ArrayList r;
-    public final ArrayList s;
+public final class hf6 extends FrameLayout implements zxb {
+    public final jf6 E;
+    public final mi0 a;
+    public final SpannableStringBuilder b;
+    public final bj2 c;
+    public final TextView d;
+    public final bj2 e;
+    public final TextView f;
+    public final v7a h;
+    public final ff6 n;
+    public boolean r;
+    public float s;
+    public ValueAnimator w;
+    public float x;
+    public ValueAnimator y;
 
-    public hf6() {
-        super(null);
-        this.h = new bi3(this, (byte) 25);
-        this.n = new boolean[3];
-        this.r = new ArrayList();
-        this.s = new ArrayList();
+    public hf6(jf6 jf6Var, Context context) {
+        super(context);
+        int i;
+        int i2;
+        this.E = jf6Var;
+        LinearLayout linearLayout = new LinearLayout(context);
+        if (ki6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        linearLayout.setGravity(i);
+        linearLayout.setImportantForAccessibility(4);
+        TextView textView = new TextView(context);
+        zu2.r(textView, 1, 15.0f);
+        int i3 = gyb.F6;
+        izb.X(textView, i3, null);
+        if (ki6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        textView.setGravity(i2);
+        textView.setText(ki6.N0("LiteBatteryTitle"));
+        linearLayout.addView(textView, l3f.r(-2, -2, 16));
+        bj2 bj2Var = new bj2(context, true, false, false);
+        bj2Var.w = gyb.Y(bm.M(4.0f), gyb.p1(0.15f, gyb.v0(null, i3, false)));
+        this.c = bj2Var;
+        bj2Var.setTypeface(bm.o());
+        bj2Var.setPadding(bm.M(5.33f), bm.M(2.0f), bm.M(5.33f), bm.M(2.0f));
+        bj2Var.setTextSize(bm.M(12.0f));
+        izb.U(bj2Var, i3, null);
+        linearLayout.addView(bj2Var, l3f.t(-2, 17, 16, 6, 1, 0, 0));
+        addView(linearLayout, l3f.d(-1, -2.0f, 55, 21.0f, 17.0f, 21.0f, 0.0f));
+        v7a v7aVar = new v7a(null, context, true);
+        this.h = v7aVar;
+        v7aVar.setReportChanges(true);
+        v7aVar.setDelegate(new pd3(this, (byte) 18));
+        v7aVar.setProgress(bf6.c() / 100.0f);
+        v7aVar.setImportantForAccessibility(2);
+        addView(v7aVar, l3f.d(-1, 44.0f, 48, 6.0f, 68.0f, 6.0f, 0.0f));
+        FrameLayout frameLayout = new FrameLayout(context);
+        frameLayout.setImportantForAccessibility(4);
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 13.0f);
+        int i4 = gyb.s6;
+        textView2.setTextColor(gyb.v0(null, i4, false));
+        textView2.setGravity(3);
+        textView2.setText(ki6.M0(2131748592, null));
+        frameLayout.addView(textView2, l3f.e(-2, -2, 19));
+        bj2 bj2Var2 = new bj2(this, context);
+        this.e = bj2Var2;
+        bj2Var2.b(0.45f, 240L, f73.h);
+        bj2Var2.setGravity(1);
+        bj2Var2.setTextSize(bm.M(13.0f));
+        izb.U(bj2Var2, gyb.h6, null);
+        frameLayout.addView(bj2Var2, l3f.e(-2, -2, 17));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("b");
+        this.b = spannableStringBuilder;
+        mi0 mi0Var = new mi0();
+        this.a = mi0Var;
+        mi0Var.a = bj2Var2.getPaint();
+        mi0Var.f = bm.M(1.5f);
+        mi0Var.setBounds(bm.M(3.0f), bm.M(-20.0f), bm.M(23.0f), 0);
+        spannableStringBuilder.setSpan(new ImageSpan(mi0Var, 0), 0, spannableStringBuilder.length(), 33);
+        TextView textView3 = new TextView(context);
+        this.f = textView3;
+        textView3.setTextSize(1, 13.0f);
+        textView3.setTextColor(gyb.v0(null, i4, false));
+        textView3.setGravity(5);
+        textView3.setText(ki6.M0(2131748591, null));
+        frameLayout.addView(textView3, l3f.e(-2, -2, 21));
+        addView(frameLayout, l3f.d(-1, -2.0f, 55, 21.0f, 52.0f, 21.0f, 0.0f));
+        this.n = new ff6(this, (byte) 0);
+        a();
     }
 
-    public final int a0(int i) {
-        if (i == 3) {
-            return 0;
+    public final void a() {
+        int i;
+        boolean z;
+        float f;
+        float f2;
+        int c = bf6.c();
+        bj2 bj2Var = this.e;
+        bj2Var.a();
+        if (c <= 0) {
+            bj2Var.c(ki6.M0(2131748594, null), !ki6.a0, true);
+        } else if (c >= 100) {
+            bj2Var.c(ki6.M0(2131748593, null), !ki6.a0, true);
+        } else {
+            float f3 = c;
+            this.a.a(true, f3 / 100.0f);
+            bj2Var.c(bm.J2(ki6.M0(2131748585, null), TextUtils.concat(String.format("%d%% ", Integer.valueOf(Math.round(f3))), this.b), "%s"), !ki6.a0, true);
         }
-        if (i == 28700) {
-            return 1;
+        if (bf6.f()) {
+            i = 2131748591;
+        } else {
+            i = 2131748592;
         }
-        if (i == this.f) {
-            return 2;
+        String upperCase = ki6.M0(i, null).toUpperCase();
+        bj2 bj2Var2 = this.c;
+        bj2Var2.setText(upperCase);
+        if (c > 0 && c < 100) {
+            z = true;
+        } else {
+            z = false;
         }
-        return -1;
-    }
-
-    public final void b0(int i) {
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.s;
-            if (i2 < arrayList.size()) {
-                if (((bf6) arrayList.get(i2)).e == i) {
-                    this.b.j1(new qh(this, i2, (byte) 10));
-                    return;
-                }
-                i2++;
+        float f4 = 0.0f;
+        if (z != this.r) {
+            this.r = z;
+            bj2Var2.clearAnimation();
+            ViewPropertyAnimator animate = bj2Var2.animate();
+            if (z) {
+                f2 = 1.0f;
             } else {
+                f2 = 0.0f;
+            }
+            ft8.u(animate.alpha(f2), f73.h, 220L);
+        }
+        if (c >= 100) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        if (this.s != f) {
+            this.s = f;
+            ValueAnimator valueAnimator = this.w;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.w = null;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.s, f);
+            this.w = ofFloat;
+            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                public final hf6 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                    byte b = r2;
+                    hf6 hf6Var = this.b;
+                    switch (b) {
+                        case 0:
+                            TextView textView = hf6Var.f;
+                            int v0 = gyb.v0(null, gyb.s6, false);
+                            int v02 = gyb.v0(null, gyb.h6, false);
+                            float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                            hf6Var.s = floatValue;
+                            textView.setTextColor(hp2.f(floatValue, v0, v02));
+                            return;
+                        default:
+                            TextView textView2 = hf6Var.d;
+                            int v03 = gyb.v0(null, gyb.s6, false);
+                            int v04 = gyb.v0(null, gyb.h6, false);
+                            float floatValue2 = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                            hf6Var.x = floatValue2;
+                            textView2.setTextColor(hp2.f(floatValue2, v03, v04));
+                            return;
+                    }
+                }
+            });
+            this.w.addListener(new gf6(this, f, (byte) 0));
+            this.w.setInterpolator(f73.h);
+            this.w.setDuration(320L);
+            this.w.start();
+        }
+        if (c <= 0) {
+            f4 = 1.0f;
+        }
+        if (this.x != f4) {
+            this.x = f4;
+            ValueAnimator valueAnimator2 = this.y;
+            if (valueAnimator2 != null) {
+                valueAnimator2.cancel();
+                this.y = null;
+            }
+            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(this.x, f4);
+            this.y = ofFloat2;
+            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                public final hf6 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void onAnimationUpdate(ValueAnimator valueAnimator22) {
+                    byte b = r2;
+                    hf6 hf6Var = this.b;
+                    switch (b) {
+                        case 0:
+                            TextView textView = hf6Var.f;
+                            int v0 = gyb.v0(null, gyb.s6, false);
+                            int v02 = gyb.v0(null, gyb.h6, false);
+                            float floatValue = ((Float) valueAnimator22.getAnimatedValue()).floatValue();
+                            hf6Var.s = floatValue;
+                            textView.setTextColor(hp2.f(floatValue, v0, v02));
+                            return;
+                        default:
+                            TextView textView2 = hf6Var.d;
+                            int v03 = gyb.v0(null, gyb.s6, false);
+                            int v04 = gyb.v0(null, gyb.h6, false);
+                            float floatValue2 = ((Float) valueAnimator22.getAnimatedValue()).floatValue();
+                            hf6Var.x = floatValue2;
+                            textView2.setTextColor(hp2.f(floatValue2, v03, v04));
+                            return;
+                    }
+                }
+            });
+            this.y.addListener(new gf6(this, f4, (byte) 1));
+            this.y.setInterpolator(f73.h);
+            this.y.setDuration(320L);
+            this.y.start();
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(gyb.s6));
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.n.onInitializeAccessibilityNodeInfo(this, accessibilityNodeInfo);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(112.0f), 1073741824));
+    }
+
+    @Override
+    public final void onPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
+        super.onPopulateAccessibilityEvent(accessibilityEvent);
+        this.n.onPopulateAccessibilityEvent(this, accessibilityEvent);
+    }
+
+    @Override
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        return this.n.performAccessibilityAction(this, i, bundle);
+    }
+
+    @Override
+    public final void updateColors() {
+        ValueAnimator valueAnimator;
+        TextView textView = this.f;
+        if (textView != null) {
+            try {
+                ValueAnimator valueAnimator2 = this.w;
+                if (valueAnimator2 == null || !valueAnimator2.isRunning()) {
+                    textView.setTextColor(hp2.f(this.s, gyb.v0(null, gyb.s6, false), gyb.v0(null, gyb.h6, false)));
+                }
+            } catch (Exception e) {
+                cg4.g(e, true);
                 return;
             }
         }
-    }
-
-    public final void c0(int i) {
-        int a0 = a0(i);
-        if (a0 == -1) {
-            return;
+        TextView textView2 = this.d;
+        if (textView2 != null && ((valueAnimator = this.y) == null || !valueAnimator.isRunning())) {
+            textView2.setTextColor(hp2.f(this.x, gyb.v0(null, gyb.s6, false), gyb.v0(null, gyb.h6, false)));
         }
-        this.n[a0] = true;
-        e0();
-        d0();
-    }
-
-    @Override
-    public final View createView(Context context) {
-        int i;
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(ii6.M0(2131746710, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new oy5(this, (byte) 3));
-        gr5 gr5Var = this.parentLayout;
-        if (gr5Var != null && ((ActionBarLayout) gr5Var).U0) {
-            this.simpleActionBar.setBackButtonImage(2131231247);
+        bj2 bj2Var = this.c;
+        if (bj2Var != null) {
+            bj2Var.invalidate();
         }
-        this.a = new FrameLayout(context);
-        eg9 eg9Var = new eg9(context, null);
-        this.b = eg9Var;
-        eg9Var.y1();
-        eg9 eg9Var2 = this.b;
-        ob6 ob6Var = new ob6();
-        this.c = ob6Var;
-        eg9Var2.setLayoutManager(ob6Var);
-        eg9 eg9Var3 = this.b;
-        qb3 qb3Var = new qb3(this, (byte) 1);
-        this.d = qb3Var;
-        eg9Var3.setAdapter(qb3Var);
-        this.b.setSectionsDrawBackground(true);
-        ve3 ve3Var = new ve3();
-        ve3Var.n(350L);
-        ve3Var.o(f73.h);
-        ve3Var.C = false;
-        ve3Var.m = false;
-        this.b.setItemAnimator(ve3Var);
-        this.a.addView(this.b, j3f.c(-1.0f, -1));
-        this.b.setOnItemClickListener(new a65(this, (byte) 25));
-        this.fragmentView = this.a;
-        if (bm.R1()) {
-            i = 360864;
-        } else {
-            i = 360928;
-        }
-        this.f = i;
-        d0();
-        return this.fragmentView;
-    }
-
-    public final void d0() {
-        String a0;
-        ArrayList arrayList = this.r;
-        arrayList.clear();
-        ArrayList arrayList2 = this.s;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        arrayList2.add(new bf6(1, 0, 0, 0, null));
-        if (ze6.c() <= 0) {
-            a0 = ii6.M0(2131748589, null);
-        } else if (ze6.c() >= 100) {
-            a0 = ii6.M0(2131748588, null);
-        } else {
-            a0 = ii6.a0(null, null, 2131748590, String.format("%d%%", Integer.valueOf(ze6.c())));
-        }
-        arrayList2.add(new bf6(2, 0, 0, 0, a0));
-        arrayList2.add(new bf6(0, 0, 0, 0, ii6.M0(2131748566, null)));
-        arrayList2.add(bf6.c(2131232048, 3, ii6.M0(2131748568, null)));
-        boolean[] zArr = this.n;
-        if (zArr[0]) {
-            arrayList2.add(bf6.b(1, ii6.M0(2131748580, null)));
-            arrayList2.add(bf6.b(2, ii6.M0(2131748582, null)));
-        }
-        arrayList2.add(bf6.c(2131232046, 28700, ii6.M0(2131748573, null)));
-        if (zArr[1]) {
-            arrayList2.add(bf6.b(16388, ii6.M0(2131748580, null)));
-            arrayList2.add(bf6.b(8200, ii6.M0(2131748579, null)));
-            arrayList2.add(bf6.b(4112, ii6.M0(2131748582, null)));
-        }
-        arrayList2.add(bf6.c(2131232026, this.f, ii6.M0(2131748574, null)));
-        if (zArr[2]) {
-            arrayList2.add(bf6.b(32, ii6.N0("LiteOptionsBackground")));
-            if (!bm.R1()) {
-                arrayList2.add(bf6.b(64, ii6.N0("LiteOptionsTopics")));
-            }
-            arrayList2.add(bf6.b(128, ii6.N0("LiteOptionsSpoiler")));
-            if (hoa.e()) {
-                arrayList2.add(bf6.b(256, ii6.N0("LiteOptionsBlur2")));
-            }
-            if (Build.VERSION.SDK_INT >= 33) {
-                if (hoa.o() < 1) {
-                    boolean z = o21.a;
-                } else {
-                    arrayList2.add(bf6.b(262144, ii6.N0("LiteOptionsLiquidGlass")));
-                }
-            }
-            arrayList2.add(bf6.b(32768, ii6.N0("LiteOptionsScale")));
-            if (nxb.c()) {
-                arrayList2.add(bf6.b(65536, ii6.N0("LiteOptionsThanos")));
-            }
-        }
-        arrayList2.add(bf6.c(2131232030, 512, ii6.M0(2131748575, null)));
-        arrayList2.add(bf6.c(2131232050, 1024, ii6.M0(2131748578, null)));
-        arrayList2.add(bf6.c(2131232037, 2048, ii6.M0(2131748581, null)));
-        arrayList2.add(bf6.c(2131232553, 131072, ii6.M0(2131748571, null)));
-        arrayList2.add(new bf6(2, 0, 0, 0, ""));
-        arrayList2.add(new bf6(5, 0, 0, 1, ii6.M0(2131748564, null)));
-        arrayList2.add(new bf6(2, 0, 0, 0, ii6.N0("LiteSmoothTransitionsInfo")));
-        this.d.E(arrayList, arrayList2);
-    }
-
-    public final void e0() {
-        boolean z;
-        float f;
-        if (this.b != null) {
-            for (int i = 0; i < this.b.getChildCount(); i++) {
-                View childAt = this.b.getChildAt(i);
-                if (childAt != null) {
-                    this.b.getClass();
-                    int T = RecyclerView.T(childAt);
-                    if (T >= 0) {
-                        ArrayList arrayList = this.s;
-                        if (T < arrayList.size()) {
-                            bf6 bf6Var = (bf6) arrayList.get(T);
-                            int i2 = bf6Var.a;
-                            if (i2 != 3 && i2 != 4) {
-                                if (i2 == 1) {
-                                    ((ff6) childAt).a();
-                                }
-                            } else {
-                                gf6 gf6Var = (gf6) childAt;
-                                ImageView imageView = gf6Var.e;
-                                hf6 hf6Var = gf6Var.E;
-                                int i3 = bf6Var.e;
-                                if (i2 == 3) {
-                                    if (Integer.bitCount(i3) > 1) {
-                                        z = true;
-                                    } else {
-                                        z = false;
-                                    }
-                                    gf6Var.w = z;
-                                    if (z) {
-                                        gf6Var.c(bf6Var, true);
-                                        int a0 = hf6Var.a0(i3);
-                                        imageView.clearAnimation();
-                                        ViewPropertyAnimator animate = imageView.animate();
-                                        if (a0 >= 0 && hf6Var.n[a0]) {
-                                            f = 180.0f;
-                                        } else {
-                                            f = 0.0f;
-                                        }
-                                        dt8.u(animate.rotation(f), f73.h, 240L);
-                                    }
-                                    gf6Var.f.c(ze6.e(i3), true);
-                                } else {
-                                    gf6Var.h.a(ze6.e(i3), true);
-                                }
-                                gf6Var.b(ze6.f(), true);
-                            }
-                        }
-                    }
-                }
-            }
-            if (this.e != null && !ze6.f()) {
-                this.e.b();
-                this.e = null;
-            }
-        }
-    }
-
-    @Override
-    public final eg9 getListViewForSimpleGlass() {
-        return this.b;
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final void onBecomeFullyHidden() {
-        super.onBecomeFullyHidden();
-        HashSet hashSet = ze6.n;
-        if (hashSet != null) {
-            hashSet.remove(this.h);
-        }
-    }
-
-    @Override
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        ze6.a(this.h);
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        ze6.k();
-        qm.t();
-        eyb.s1(true);
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
     }
 }

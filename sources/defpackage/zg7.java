@@ -1,26 +1,28 @@
 package defpackage;
+
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 public final class zg7 implements Runnable {
     public final byte a;
-    public final fw2 b;
-    public final int c;
+    public final oj7 b;
+    public final TLRPC.Updates c;
+    public final boolean d;
 
-    public zg7(fw2 fw2Var, int i, byte b) {
+    public zg7(oj7 oj7Var, TLRPC.Updates updates, boolean z, byte b) {
         this.a = b;
-        this.b = fw2Var;
-        this.c = i;
+        this.b = oj7Var;
+        this.c = updates;
+        this.d = z;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        fw2 fw2Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                fw2Var.accept(Integer.valueOf(i));
+                Utilities.d.b(new zg7(this.b, this.c, this.d, (byte) 1));
                 return;
             default:
-                fw2Var.accept(Integer.valueOf(i));
+                this.b.Z3(this.c, this.d);
                 return;
         }
     }

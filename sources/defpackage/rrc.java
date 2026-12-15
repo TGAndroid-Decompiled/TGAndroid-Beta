@@ -1,23 +1,15 @@
 package defpackage;
 
-import android.view.ContentInfo;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.util.AttributeSet;
 import android.view.View;
-import j$.util.Objects;
 public abstract class rrc {
-    public static String[] a(View view) {
-        return view.getReceiveContentMimeTypes();
+    public static View.AccessibilityDelegate a(View view) {
+        return view.getAccessibilityDelegate();
     }
 
-    public static ry2 b(View view, ry2 ry2Var) {
-        ContentInfo e = ry2Var.a.e();
-        Objects.requireNonNull(e);
-        ContentInfo performReceiveContent = view.performReceiveContent(e);
-        if (performReceiveContent == null) {
-            return null;
-        }
-        if (performReceiveContent == e) {
-            return ry2Var;
-        }
-        return new ry2(new py2(performReceiveContent));
+    public static void b(View view, Context context, int[] iArr, AttributeSet attributeSet, TypedArray typedArray, int i, int i2) {
+        view.saveAttributeDataForStyleable(context, iArr, attributeSet, typedArray, i, i2);
     }
 }

@@ -27,24 +27,24 @@ public final class hw3 {
                 }
                 return;
             case 1:
-                m45 m45Var = (m45) obj;
-                m45Var.h++;
-                int i4 = m45Var.j;
+                o45 o45Var = (o45) obj;
+                o45Var.h++;
+                int i4 = o45Var.j;
                 if (!z) {
                     i2 = -1;
                 }
-                m45Var.j = i4 + i2;
+                o45Var.j = i4 + i2;
                 return;
             case 2:
                 ((Runnable) obj).run();
                 return;
             default:
-                k1d k1dVar = (k1d) obj;
-                bua buaVar = k1dVar.w;
-                if ((i == 1 || i == 3) && (zaVar = k1dVar.a) != null) {
-                    k1dVar.s = z;
-                    zaVar.removeCallbacks(buaVar);
-                    buaVar.run();
+                m1d m1dVar = (m1d) obj;
+                dua duaVar = m1dVar.w;
+                if ((i == 1 || i == 3) && (zaVar = m1dVar.a) != null) {
+                    m1dVar.s = z;
+                    zaVar.removeCallbacks(duaVar);
+                    duaVar.run();
                     return;
                 }
                 return;

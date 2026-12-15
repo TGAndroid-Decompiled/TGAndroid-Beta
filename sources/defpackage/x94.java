@@ -3,12 +3,12 @@ public final class x94 {
     public final int a;
     public final int b;
     public final int c;
-    public final aua d;
+    public final cua d;
 
-    public x94(int i, int i2, int i3, aua auaVar) {
+    public x94(int i, int i2, int i3, cua cuaVar) {
         this.a = i;
         this.b = i2;
         this.c = i3;
-        this.d = auaVar;
+        this.d = cuaVar;
     }
 }

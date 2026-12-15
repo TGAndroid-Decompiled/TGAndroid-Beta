@@ -1,17 +1,28 @@
 package defpackage;
-public final class fge implements gz7 {
-    public static final fge a = new Object();
 
-    static {
-        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)), 4)), 5)));
+import java.lang.ref.WeakReference;
+public final class fge extends WeakReference {
+    public final int a;
+
+    public fge(Exception exc) {
+        super(exc, null);
+        this.a = System.identityHashCode(exc);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj != null && obj.getClass() == fge.class) {
+            if (this == obj) {
+                return true;
+            }
+            fge fgeVar = (fge) obj;
+            if (this.a == fgeVar.a && get() == fgeVar.get()) {
+                return true;
+            }
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
     }
 }

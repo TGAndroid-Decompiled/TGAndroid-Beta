@@ -1,104 +1,282 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-public final class rp8 extends gq8 implements qb4 {
-    public final on0 d;
-    public final int[] e;
-    public final Drawable f;
-    public final TextPaint h;
-    public StaticLayout n;
-    public int r;
-    public int s;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+public final class rp8 implements rha, k91 {
+    public final String a;
+    public final dz4 b;
+    public final byte c;
+    public int d = -1;
+    public final String[] e;
+    public final List[] f;
+    public final boolean[] g;
+    public Map h;
+    public final z86 i;
+    public final z86 j;
+    public final z86 k;
 
-    public rp8(Context context, ayb aybVar) {
-        super(aybVar);
-        this.d = new on0(0, this, f73.h, 320L, false);
-        this.e = new int[]{16842910, 16842919};
-        this.f = o40.e(context, 2131232514);
-        this.h = new TextPaint(eyb.J2);
-        int u0 = eyb.u0(eyb.c6, aybVar);
-        if (this.b != u0) {
-            eyb.F1(this.a, u0, false);
-            this.b = u0;
+    public rp8(String str, dz4 dz4Var, int i) {
+        this.a = str;
+        this.b = dz4Var;
+        this.c = i;
+        String[] strArr = new String[i];
+        for (int i2 = 0; i2 < i; i2++) {
+            strArr[i2] = "[UNINITIALIZED]";
         }
-        b();
-        c();
+        this.e = strArr;
+        int i3 = this.c;
+        this.f = new List[i3];
+        this.g = new boolean[i3];
+        this.h = z54.a;
+        this.i = m3f.a(new tv4(this) {
+            public final rp8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final Object invoke() {
+                boolean z;
+                boolean z2;
+                int i4;
+                byte b = r2;
+                rp8 rp8Var = this.b;
+                switch (b) {
+                    case 0:
+                        return rp8Var.b.a();
+                    default:
+                        rha[] rhaVarArr = (rha[]) rp8Var.j.getValue();
+                        rhaVarArr.getClass();
+                        int hashCode = (rp8Var.a().hashCode() * 31) + Arrays.hashCode(rhaVarArr);
+                        int f = rp8Var.f();
+                        int i5 = 1;
+                        while (true) {
+                            int i6 = 0;
+                            if (f > 0) {
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            if (z) {
+                                int i7 = f - 1;
+                                int i8 = i5 * 31;
+                                String a = rp8Var.i(rp8Var.f() - f).a();
+                                if (a != null) {
+                                    i6 = a.hashCode();
+                                }
+                                i5 = i8 + i6;
+                                f = i7;
+                            } else {
+                                int f2 = rp8Var.f();
+                                int i9 = 1;
+                                while (true) {
+                                    if (f2 > 0) {
+                                        z2 = true;
+                                    } else {
+                                        z2 = false;
+                                    }
+                                    if (z2) {
+                                        int i10 = f2 - 1;
+                                        int i11 = i9 * 31;
+                                        baf e = rp8Var.i(rp8Var.f() - f2).e();
+                                        if (e != null) {
+                                            i4 = e.hashCode();
+                                        } else {
+                                            i4 = 0;
+                                        }
+                                        i9 = i11 + i4;
+                                        f2 = i10;
+                                    } else {
+                                        return Integer.valueOf((((hashCode * 31) + i5) * 31) + i9);
+                                    }
+                                }
+                            }
+                        }
+                }
+            }
+        });
+        this.j = m3f.a(new qp8(this));
+        this.k = m3f.a(new tv4(this) {
+            public final rp8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final Object invoke() {
+                boolean z;
+                boolean z2;
+                int i4;
+                byte b = r2;
+                rp8 rp8Var = this.b;
+                switch (b) {
+                    case 0:
+                        return rp8Var.b.a();
+                    default:
+                        rha[] rhaVarArr = (rha[]) rp8Var.j.getValue();
+                        rhaVarArr.getClass();
+                        int hashCode = (rp8Var.a().hashCode() * 31) + Arrays.hashCode(rhaVarArr);
+                        int f = rp8Var.f();
+                        int i5 = 1;
+                        while (true) {
+                            int i6 = 0;
+                            if (f > 0) {
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            if (z) {
+                                int i7 = f - 1;
+                                int i8 = i5 * 31;
+                                String a = rp8Var.i(rp8Var.f() - f).a();
+                                if (a != null) {
+                                    i6 = a.hashCode();
+                                }
+                                i5 = i8 + i6;
+                                f = i7;
+                            } else {
+                                int f2 = rp8Var.f();
+                                int i9 = 1;
+                                while (true) {
+                                    if (f2 > 0) {
+                                        z2 = true;
+                                    } else {
+                                        z2 = false;
+                                    }
+                                    if (z2) {
+                                        int i10 = f2 - 1;
+                                        int i11 = i9 * 31;
+                                        baf e = rp8Var.i(rp8Var.f() - f2).e();
+                                        if (e != null) {
+                                            i4 = e.hashCode();
+                                        } else {
+                                            i4 = 0;
+                                        }
+                                        i9 = i11 + i4;
+                                        f2 = i10;
+                                    } else {
+                                        return Integer.valueOf((((hashCode * 31) + i5) * 31) + i9);
+                                    }
+                                }
+                            }
+                        }
+                }
+            }
+        });
     }
 
     @Override
-    public final void a(int i) {
-        this.a.setAlpha(i);
-        b();
-        c();
-    }
-
-    public final void b() {
-        Drawable drawable = this.f;
-        drawable.setAlpha((int) ((1.0f - this.d.e) * this.c));
-    }
-
-    public final void c() {
-        TextPaint textPaint = this.h;
-        textPaint.setAlpha((int) ((1.0f - this.d.e) * this.c));
-    }
-
-    public final void d(boolean z, boolean z2) {
-        this.d.a(z, z2);
+    public final String a() {
+        return this.a;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        this.a.draw(canvas);
-        bu3.b(canvas, this.f, 1.0f - this.d.e);
-        if (this.n != null) {
-            canvas.save();
-            canvas.translate(bm.M(44.0f) + bounds.left, bm.M(13.66f) + bounds.top);
-            this.n.draw(canvas);
-            canvas.restore();
+    public final Set b() {
+        return this.h.keySet();
+    }
+
+    @Override
+    public final boolean c() {
+        return false;
+    }
+
+    @Override
+    public final int d(String str) {
+        str.getClass();
+        Integer num = (Integer) this.h.get(str);
+        if (num != null) {
+            return num.intValue();
+        }
+        return -3;
+    }
+
+    @Override
+    public final baf e() {
+        return aob.b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof rp8) {
+                rha rhaVar = (rha) obj;
+                if (this.a.equals(rhaVar.a()) && Arrays.equals((rha[]) this.j.getValue(), (rha[]) ((rp8) obj).j.getValue())) {
+                    int f = rhaVar.f();
+                    byte b = this.c;
+                    if (b == f) {
+                        for (int i = 0; i < b; i++) {
+                            if (gy5.a(i(i).a(), rhaVar.i(i).a()) && gy5.a(i(i).e(), rhaVar.i(i).e())) {
+                            }
+                        }
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int f() {
+        return this.c;
+    }
+
+    @Override
+    public final String g(int i) {
+        return this.e[i];
+    }
+
+    @Override
+    public final List getAnnotations() {
+        return y54.a;
+    }
+
+    @Override
+    public final List h(int i) {
+        List list = this.f[i];
+        if (list == null) {
+            return y54.a;
+        }
+        return list;
+    }
+
+    public final int hashCode() {
+        return ((Number) this.k.getValue()).intValue();
+    }
+
+    @Override
+    public final rha i(int i) {
+        return ((w36[]) this.i.getValue())[i].d();
+    }
+
+    @Override
+    public final boolean isInline() {
+        return false;
+    }
+
+    public final void j(String str, boolean z) {
+        int i = this.d + 1;
+        this.d = i;
+        String[] strArr = this.e;
+        strArr[i] = str;
+        this.g[i] = z;
+        this.f[i] = null;
+        if (i == this.c - 1) {
+            HashMap hashMap = new HashMap();
+            int length = strArr.length;
+            for (int i2 = 0; i2 < length; i2++) {
+                hashMap.put(strArr[i2], Integer.valueOf(i2));
+            }
+            this.h = hashMap;
         }
     }
 
-    public final void e(int i) {
-        if (this.s != i) {
-            this.s = i;
-            this.h.setColor(i);
-            this.f.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-            c();
-        }
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        float exactCenterY = rect.exactCenterY();
-        float M = bm.M(22.33f) + rect.left;
-        bm.M(27.0f);
-        bu3.d(this.f, M, exactCenterY, 17);
-        int width = rect.width() - bm.M(56.0f);
-        if (this.n != null && this.r == width) {
-            return;
-        }
-        this.r = width;
-        this.n = new StaticLayout(ii6.M0(2131746826, null), this.h, width, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-    }
-
-    @Override
-    public final void u(int i, float f, float f2, rb4 rb4Var) {
-        b();
-        c();
-        invalidateSelf();
-    }
-
-    @Override
-    public final void E(float f, int i) {
+    public final String toString() {
+        return eo2.f(r8f.a(0, this.c), ", ", this.a.concat("("), ")", new a2(this, (byte) 7), 24);
     }
 }

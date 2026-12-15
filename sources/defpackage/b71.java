@@ -64,7 +64,7 @@ public final class b71 {
             }
             return j;
         }
-        hi6.j("Can not readByte more then 64 bit");
+        ji6.j("Can not readByte more then 64 bit");
         return 0L;
     }
 

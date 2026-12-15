@@ -17,15 +17,15 @@ public final class sh implements View.OnClickListener {
     public final Object n;
     public final Object r;
 
-    public sh(FrameLayout frameLayout, ayb aybVar, vy0 vy0Var, FrameLayout frameLayout2, int[] iArr, String[] strArr, int[] iArr2, cg7 cg7Var) {
+    public sh(FrameLayout frameLayout, cyb cybVar, vy0 vy0Var, FrameLayout frameLayout2, int[] iArr, String[] strArr, int[] iArr2, eg7 eg7Var) {
         this.c = frameLayout;
-        this.d = aybVar;
+        this.d = cybVar;
         this.e = vy0Var;
         this.f = frameLayout2;
         this.b = iArr;
         this.h = strArr;
         this.n = iArr2;
-        this.r = cg7Var;
+        this.r = eg7Var;
     }
 
     @Override
@@ -42,7 +42,7 @@ public final class sh implements View.OnClickListener {
         switch (b) {
             case 0:
                 xu3 xu3Var = (xu3) obj2;
-                ckd ckdVar = (ckd) obj;
+                ekd ekdVar = (ekd) obj;
                 ((boolean[]) obj5)[0] = false;
                 int i = iArr[0];
                 yw3 yw3Var = (yw3) xu3Var.c;
@@ -54,7 +54,7 @@ public final class sh implements View.OnClickListener {
                 obj6.b = i2;
                 obj6.c = i3;
                 TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate = new TLRPC.TL_messageEntityFormattedDate();
-                tL_messageEntityFormattedDate.date = (int) (dk.c(null, (py7) obj4, (py7) callback, (py7) viewGroup, (py7) obj3) / 1000);
+                tL_messageEntityFormattedDate.date = (int) (dk.c(null, (ry7) obj4, (ry7) callback, (ry7) viewGroup, (ry7) obj3) / 1000);
                 tL_messageEntityFormattedDate.flags = i;
                 tL_messageEntityFormattedDate.applyFlags();
                 try {
@@ -65,23 +65,23 @@ public final class sh implements View.OnClickListener {
                 if (ww3Var != null) {
                     ww3Var.e();
                 }
-                ((vy0) ckdVar.a).w0.run();
+                ((vy0) ekdVar.a).w0.run();
                 return;
             default:
                 FrameLayout frameLayout = (FrameLayout) obj5;
-                ayb aybVar = (ayb) obj4;
+                cyb cybVar = (cyb) obj4;
                 vy0 vy0Var = (vy0) callback;
                 FrameLayout frameLayout2 = (FrameLayout) viewGroup;
                 String[] strArr = (String[]) obj3;
                 int[] iArr2 = (int[]) obj2;
-                cg7 cg7Var = (cg7) obj;
-                if (!glc.h(glc.t0).p()) {
-                    new m41(frameLayout, aybVar).Q(2131624214, 36, bm.Q2(ii6.M0(2131748215, null), -1, 2, new vc((byte) 1), null)).j();
+                eg7 eg7Var = (eg7) obj;
+                if (!ilc.h(ilc.t0).p()) {
+                    new m41(frameLayout, cybVar).Q(2131624214, 36, bm.Q2(ki6.M0(2131748215, null), -1, 2, new vc((byte) 1), null)).j();
                     return;
                 }
-                t06 I = t06.I(vy0Var.c, aybVar, frameLayout2);
+                v06 I = v06.I(vy0Var.c, cybVar, frameLayout2);
                 for (int i4 = 0; i4 < iArr.length; i4++) {
-                    I.b(0, strArr[i4], new ql7(iArr2, iArr[i4], cg7Var, (byte) 2), false);
+                    I.b(0, strArr[i4], new sl7(iArr2, iArr[i4], eg7Var, (byte) 2), false);
                 }
                 I.i = (byte) 1;
                 I.c0();
@@ -89,14 +89,14 @@ public final class sh implements View.OnClickListener {
         }
     }
 
-    public sh(boolean[] zArr, py7 py7Var, py7 py7Var2, py7 py7Var3, py7 py7Var4, xu3 xu3Var, int[] iArr, ckd ckdVar) {
+    public sh(boolean[] zArr, ry7 ry7Var, ry7 ry7Var2, ry7 ry7Var3, ry7 ry7Var4, xu3 xu3Var, int[] iArr, ekd ekdVar) {
         this.c = zArr;
-        this.d = py7Var;
-        this.e = py7Var2;
-        this.f = py7Var3;
-        this.h = py7Var4;
+        this.d = ry7Var;
+        this.e = ry7Var2;
+        this.f = ry7Var3;
+        this.h = ry7Var4;
         this.n = xu3Var;
         this.b = iArr;
-        this.r = ckdVar;
+        this.r = ekdVar;
     }
 }

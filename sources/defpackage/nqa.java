@@ -1,19 +1,31 @@
 package defpackage;
 
-import android.view.View;
-public final class nqa implements View.OnLayoutChangeListener {
-    public final rsa a;
+import android.animation.ValueAnimator;
+public final class nqa implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final nra b;
+    public final tsa c;
 
-    public nqa(rsa rsaVar) {
-        this.a = rsaVar;
+    public nqa(tsa tsaVar, nra nraVar, byte b) {
+        this.a = b;
+        this.c = tsaVar;
+        this.b = nraVar;
     }
 
     @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        t7 t7Var = this.a.q0;
-        if (t7Var == null) {
-            return;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        nra nraVar = this.b;
+        tsa tsaVar = this.c;
+        switch (b) {
+            case 0:
+                tsaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nraVar.h.invalidate();
+                return;
+            default:
+                tsaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nraVar.h.invalidate();
+                return;
         }
-        t7Var.setTranslationX(((View) t7Var.getParent()).getMeasuredWidth() - t7Var.getRight());
     }
 }

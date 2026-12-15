@@ -1,26 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-public final class we5 extends una {
-    public final vf5 Q2;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class we5 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final xf5 b;
 
-    public we5(vf5 vf5Var, Context context, String str, String str2, String str3, String str4) {
-        super(context, null, str, str2, false, str3, str4, true);
-        this.Q2 = vf5Var;
+    public we5(xf5 xf5Var, byte b) {
+        this.a = b;
+        this.b = xf5Var;
     }
 
     @Override
-    public final void G0(uo6 uo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
-            return;
-        }
-        int m = uo6Var.m();
-        vf5 vf5Var = this.Q2;
-        if (m == 1) {
-            vf5Var.X0().m(((TLRPC.Dialog) uo6Var.n(0)).id, Integer.valueOf(i), 41);
-        } else {
-            vf5Var.X0().k(0L, 41, Integer.valueOf(i), Integer.valueOf(uo6Var.m()), null, null);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        xf5 xf5Var = this.b;
+        switch (b) {
+            case 0:
+                xf5Var.K1.setVisibility(4);
+                xf5Var.L1.setVisibility(4);
+                xf5Var.J1.setVisibility(4);
+                return;
+            default:
+                xf5Var.W1 = null;
+                return;
         }
     }
 }

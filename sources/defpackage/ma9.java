@@ -1,91 +1,50 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.res.Configuration;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-public final class ma9 extends View {
-    public final HashMap a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final int d;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
+public abstract class ma9 {
+    public static final DecelerateInterpolator a = new DecelerateInterpolator();
+    public static final LinearInterpolator b;
+    public static final la9 c;
+    public static final la9 d;
+    public static final la9 e;
+    public static final la9 f;
+    public static final la9 g;
+    public static final la9 h;
+    public static final la9 i;
+    public static final la9 j;
+    public static final la9 k;
+    public static final la9 l;
+    public static final la9 m;
+    public static final la9 n;
+    public static final la9 o;
+    public static final la9 p;
+    public static final la9 q;
+    public static final la9 r;
+    public static final la9 s;
+    public static final la9 t;
 
-    public ma9(Activity activity) {
-        super(activity);
-        this.a = new HashMap();
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.d = glc.t0;
-    }
-
-    public static String b(yd2 yd2Var) {
-        bb7 messageObject = yd2Var.getMessageObject();
-        if (messageObject == null) {
-            return null;
-        }
-        return messageObject.x0() + "_" + messageObject.f1();
-    }
-
-    public final boolean a() {
-        for (Map.Entry entry : this.a.entrySet()) {
-            if (!((la9) entry.getValue()).P) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        super.invalidateDrawable(drawable);
-        if (drawable instanceof la9) {
-            invalidate();
-        }
-    }
-
-    @Override
-    public final void onConfigurationChanged(Configuration configuration) {
-        super.onConfigurationChanged(configuration);
-        HashMap hashMap = this.a;
-        for (Map.Entry entry : hashMap.entrySet()) {
-            ((la9) entry.getValue()).e();
-        }
-        hashMap.clear();
-        this.b.clear();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        HashMap hashMap = this.a;
-        for (Map.Entry entry : hashMap.entrySet()) {
-            ((la9) entry.getValue()).draw(canvas);
-        }
-        ArrayList arrayList = this.b;
-        if (!arrayList.isEmpty()) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                la9 la9Var = (la9) hashMap.remove((String) obj);
-                if (la9Var != null) {
-                    la9Var.e();
-                }
-            }
-            arrayList.clear();
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        for (Map.Entry entry : this.a.entrySet()) {
-            ((la9) entry.getValue()).setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-        }
+    static {
+        LinearInterpolator linearInterpolator = new LinearInterpolator();
+        b = linearInterpolator;
+        c = na9.j(new DecelerateInterpolator(), 0, 240, 240, false);
+        d = na9.j(linearInterpolator, 0, 240, 240, false);
+        e = na9.j(new DecelerateInterpolator(), 220, 240, 240, false);
+        f = na9.j(new f73(0.7f, -0.6f, 0.4f, 1.0f), 0, 200, 560, false);
+        g = na9.j(new f73(0.7f, -0.6f, 0.4f, 1.0f), 200, 400, 560, true);
+        h = na9.j(new DecelerateInterpolator(), 0, 150, 560, false);
+        i = na9.j(new DecelerateInterpolator(), 210, 425, 560, false);
+        f73 f73Var = f73.h;
+        j = na9.j(f73Var, 0, 320, 560, false);
+        k = na9.j(f73Var, 40, 320, 560, false);
+        l = na9.j(new DecelerateInterpolator(), 0, 250, 560, false);
+        m = na9.j(f73Var, 0, 460, 560, false);
+        n = na9.j(f73Var, 0, 325, 560, false);
+        o = na9.j(new DecelerateInterpolator(), 150, 250, 560, false);
+        p = na9.j(new DecelerateInterpolator(), 200, 480, 560, false);
+        q = na9.j(f73Var, 60, 320, 560, false);
+        r = na9.j(f73Var, 90, 380, 560, false);
+        s = na9.j(f73Var, 110, 440, 560, false);
+        t = na9.j(new DecelerateInterpolator(), 200, 460, 560, false);
     }
 }

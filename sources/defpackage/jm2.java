@@ -13,16 +13,16 @@ public final class jm2 extends zm2 {
         this.i2 = i;
         this.j2 = i2;
         this.Q1 = 1.0f;
-        this.R1 = new nza(this, zm2.e2);
-        this.S1 = new nza(this, zm2.f2);
-        this.T1 = new nza(this, zm2.g2);
-        this.U1 = new nza(this, zm2.h2);
+        this.R1 = new pza(this, zm2.e2);
+        this.S1 = new pza(this, zm2.f2);
+        this.T1 = new pza(this, zm2.g2);
+        this.U1 = new pza(this, zm2.h2);
         this.V1 = true;
         this.W1 = 1.0f;
         this.X1 = 1.0f;
         this.d2 = false;
         setBackground(null);
-        gzb.X(this, eyb.A6, null);
+        izb.X(this, gyb.A6, null);
         setMovementMethod(null);
         addTextChangedListener(new d7(this, (byte) 13));
     }

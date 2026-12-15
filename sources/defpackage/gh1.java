@@ -5,7 +5,7 @@ import android.graphics.Canvas;
 import android.graphics.RectF;
 import android.os.SystemClock;
 import android.view.View;
-public abstract class gh1 extends nwa {
+public abstract class gh1 extends pwa {
     public final ih1 U;
 
     public gh1(ih1 ih1Var, Context context) {

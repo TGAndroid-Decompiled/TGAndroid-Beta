@@ -50,7 +50,7 @@ public final class fm0 implements Runnable {
             }
             Bitmap[] bitmapArr2 = gm0Var.f;
             if (i3 == 1) {
-                bitmapArr2[i3].eraseColor(eyb.u0(eyb.X5, gm0Var.y));
+                bitmapArr2[i3].eraseColor(gyb.u0(gyb.X5, gm0Var.y));
             } else {
                 bitmapArr2[i3].eraseColor(0);
             }

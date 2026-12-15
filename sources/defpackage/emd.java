@@ -1,46 +1,83 @@
 package defpackage;
-public final class emd extends mmd {
-    public final transient int r;
-    public final transient int s;
-    public final mmd w;
 
-    public emd(mmd mmdVar, int i, int i2) {
-        super((byte) 2);
-        this.w = mmdVar;
-        this.r = i;
-        this.s = i2;
+import java.util.ListIterator;
+public final class emd extends fkc implements ListIterator {
+    public final int b;
+    public int c;
+    public final xmd d;
+
+    public emd(xmd xmdVar, int i) {
+        super((byte) 5);
+        int size = xmdVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = xmdVar;
+            return;
+        }
+        wu3.g(lkf.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final Object get(int i) {
-        rlf.a(i, this.s);
-        return this.w.get(i + this.r);
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final int s() {
-        return this.w.s() + this.r;
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final int size() {
-        return this.s;
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        j95.p();
+        return null;
     }
 
     @Override
-    public final Object[] v() {
-        return this.w.v();
+    public final int nextIndex() {
+        return this.c;
     }
 
     @Override
-    public final mmd subList(int i, int i2) {
-        rlf.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        j95.p();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

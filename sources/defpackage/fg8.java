@@ -1,27 +1,15 @@
 package defpackage;
+public final class fg8 extends d6 {
+    public final kg8 a;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class fg8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final ig8 b;
-
-    public fg8(ig8 ig8Var, byte b) {
-        this.a = b;
-        this.b = ig8Var;
+    public fg8(kg8 kg8Var) {
+        this.a = kg8Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ig8 ig8Var = this.b;
-        switch (b) {
-            case 0:
-                ig8Var.s1 = null;
-                return;
-            default:
-                ig8Var.t1 = null;
-                return;
+    public final void b(int i) {
+        if (i == -1) {
+            this.a.dismiss();
         }
     }
 }

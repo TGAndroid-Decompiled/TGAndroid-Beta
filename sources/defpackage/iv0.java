@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.json.JSONObject;
-public final class iv0 implements zmc {
+public final class iv0 implements cnc {
     public final byte a;
     public final zw0 b;
     public final ww0 c;

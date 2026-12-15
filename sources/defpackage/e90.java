@@ -1,5 +1,5 @@
 package defpackage;
-public final class e90 implements gz7 {
+public final class e90 implements iz7 {
     public static final e90 a = new Object();
     public static final se4 b = se4.c("sessionId");
     public static final se4 c = se4.c("firstSessionId");
@@ -11,14 +11,14 @@ public final class e90 implements gz7 {
 
     @Override
     public final void a(Object obj, Object obj2) {
-        gja gjaVar = (gja) obj;
-        hz7 hz7Var = (hz7) obj2;
-        hz7Var.a(b, gjaVar.a);
-        hz7Var.a(c, gjaVar.b);
-        hz7Var.e(d, gjaVar.c);
-        hz7Var.g(e, gjaVar.d);
-        hz7Var.a(f, gjaVar.e);
-        hz7Var.a(g, gjaVar.f);
-        hz7Var.a(h, gjaVar.g);
+        ija ijaVar = (ija) obj;
+        jz7 jz7Var = (jz7) obj2;
+        jz7Var.a(b, ijaVar.a);
+        jz7Var.a(c, ijaVar.b);
+        jz7Var.e(d, ijaVar.c);
+        jz7Var.g(e, ijaVar.d);
+        jz7Var.a(f, ijaVar.e);
+        jz7Var.a(g, ijaVar.f);
+        jz7Var.a(h, ijaVar.g);
     }
 }

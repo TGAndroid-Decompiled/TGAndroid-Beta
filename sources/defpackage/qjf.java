@@ -1,4 +1,37 @@
 package defpackage;
-public interface qjf {
-    void a(oy oyVar);
+public final class qjf extends puf {
+    private static final qjf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private boolean zzh;
+    private int zzi;
+
+    static {
+        ?? pufVar = new puf();
+        zzb = pufVar;
+        puf.e(qjf.class, pufVar);
+    }
+
+    @Override
+    public final Object h(int i, puf pufVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new ouf(zzb);
+                }
+                return new puf();
+            }
+            return new mwf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", cm5.w, "zzf", wuf.x, "zzg", bm2.w, "zzh", "zzi"});
+        }
+        return (byte) 1;
+    }
 }

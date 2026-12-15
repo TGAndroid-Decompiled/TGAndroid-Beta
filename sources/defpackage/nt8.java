@@ -1,23 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.Scroller;
-public final class nt8 extends Scroller {
-    public final ot8 a;
+import androidx.recyclerview.widget.RecyclerView;
+public final class nt8 extends xg9 {
+    public final byte a;
+    public final ut8 b;
 
-    public nt8(ot8 ot8Var, Context context) {
-        super(context);
-        this.a = ot8Var;
+    public nt8(ut8 ut8Var, byte b) {
+        this.a = b;
+        this.b = ut8Var;
     }
 
     @Override
-    public final void startScroll(int i, int i2, int i3, int i4, int i5) {
-        int i6;
-        if (this.a.y0) {
-            i6 = 3;
-        } else {
-            i6 = 1;
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        ut8 ut8Var = this.b;
+        switch (b) {
+            case 0:
+                ut8Var.b.invalidate();
+                ut8Var.y0();
+                return;
+            default:
+                ut8Var.b.invalidate();
+                ut8Var.y0();
+                return;
         }
-        super.startScroll(i, i2, i3, i4, i5 * i6);
     }
 }

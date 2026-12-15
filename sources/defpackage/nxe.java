@@ -3,27 +3,47 @@ package defpackage;
 import android.os.Parcel;
 import android.os.Parcelable;
 public final class nxe extends c4 {
-    public static final Parcelable.Creator<nxe> CREATOR = new jxe((byte) 13);
-    public final String a;
-    public final String b;
+    public static final Parcelable.Creator<nxe> CREATOR = new lxe((byte) 11);
+    public final byte a;
+    public final byte b;
     public final String c;
 
-    public nxe(String str, String str2, String str3) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
+    public nxe(byte b, byte b2, String str) {
+        this.a = b;
+        this.b = b2;
+        this.c = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || nxe.class != obj.getClass()) {
+            return false;
+        }
+        nxe nxeVar = (nxe) obj;
+        if (this.a == nxeVar.a && this.b == nxeVar.b && this.c.equals(nxeVar.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.c.hashCode() + ((((this.a + 31) * 31) + this.b) * 31);
     }
 
     public final String toString() {
-        return o40.l(l4c.l("DocumentId[packageName=", this.a, ", corpusName=", this.b, ", uri="), this.c, "]");
+        return o40.l(zu2.n("AmsEntityUpdateParcelable{, mEntityId=", this.a, ", mAttributeId=", this.b, ", mValue='"), this.c, "'}");
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.l(parcel, 1, this.a);
-        o9f.l(parcel, 2, this.b);
-        o9f.l(parcel, 3, this.c);
-        o9f.s(parcel, r);
+        int r = q9f.r(parcel, 20293);
+        q9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        q9f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        q9f.l(parcel, 4, this.c);
+        q9f.s(parcel, r);
     }
 }

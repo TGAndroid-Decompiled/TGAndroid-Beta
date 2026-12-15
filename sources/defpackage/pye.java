@@ -1,43 +1,17 @@
 package defpackage;
+public final class pye implements iz7 {
+    public static final pye a = new Object();
 
-import java.util.concurrent.Future;
-public abstract class pye {
-    public static Object a(Future future) {
-        Object obj;
-        boolean z = false;
-        if (future.isDone()) {
-            while (true) {
-                try {
-                    obj = future.get();
-                    break;
-                } catch (InterruptedException unused) {
-                    z = true;
-                } catch (Throwable th) {
-                    if (z) {
-                        Thread.currentThread().interrupt();
-                    }
-                    throw th;
-                }
-            }
-            if (z) {
-                Thread.currentThread().interrupt();
-            }
-            return obj;
-        }
-        trb.b(saf.a("Future was expected to be done: %s", future));
-        return null;
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static mu5 b(RuntimeException runtimeException) {
-        ?? obj = new Object();
-        obj.m(runtimeException);
-        return obj;
-    }
-
-    public static nu5 c(Object obj) {
+    @Override
+    public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            return nu5.b;
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        return new nu5(obj);
+        throw new ClassCastException();
     }
 }

@@ -1,10 +1,17 @@
 package defpackage;
-
-import java.util.logging.Logger;
-public abstract class bee {
-    public static final int a = 0;
+public final class bee implements iz7 {
+    public static final bee a = new Object();
 
     static {
-        Logger.getLogger(bee.class.getName());
+        n4c.y(n4c.q(g0e.class, new yyd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

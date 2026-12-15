@@ -37,10 +37,10 @@ public final class dp2 implements TextWatcher {
         byte b = this.a;
     }
 
-    public dp2(ImageView imageView, uw6 uw6Var, ol3 ol3Var) {
+    public dp2(ImageView imageView, ww6 ww6Var, ol3 ol3Var) {
         this.a = (byte) 1;
         this.b = imageView;
-        this.c = uw6Var;
+        this.c = ww6Var;
         this.d = ol3Var;
     }
 

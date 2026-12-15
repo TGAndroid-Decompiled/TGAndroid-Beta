@@ -1,22 +1,34 @@
 package defpackage;
-public enum d5c extends c7c {
+public enum d5c extends e7c {
     public d5c() {
-        super("ScriptDataEscapedLessthanSign", 24);
+        super("ScriptDataEscapedDash", 22);
     }
 
     @Override
-    public final void c(m4c m4cVar, ul1 ul1Var) {
-        if (ul1Var.o()) {
-            m4cVar.e();
-            m4cVar.h.append(ul1Var.i());
-            m4cVar.h("<" + ul1Var.i());
-            m4cVar.a(c7c.R);
-        } else if (ul1Var.m('/')) {
-            m4cVar.e();
-            m4cVar.a(c7c.P);
-        } else {
-            m4cVar.f('<');
-            m4cVar.c = c7c.L;
+    public final void c(o4c o4cVar, ul1 ul1Var) {
+        if (ul1Var.j()) {
+            o4cVar.l(this);
+            o4cVar.c = e7c.a;
+            return;
         }
+        char d = ul1Var.d();
+        c5c c5cVar = e7c.L;
+        if (d != 0) {
+            if (d != '-') {
+                if (d != '<') {
+                    o4cVar.f(d);
+                    o4cVar.c = c5cVar;
+                    return;
+                }
+                o4cVar.c = e7c.O;
+                return;
+            }
+            o4cVar.f(d);
+            o4cVar.c = e7c.N;
+            return;
+        }
+        o4cVar.m(this);
+        o4cVar.f((char) 65533);
+        o4cVar.c = c5cVar;
     }
 }

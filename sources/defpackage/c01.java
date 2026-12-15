@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.SystemClock;
-public final class c01 implements uz7 {
+public final class c01 implements wz7 {
     public long a;
     public long b;
     public Object c;
@@ -14,15 +14,15 @@ public final class c01 implements uz7 {
         } else {
             z = false;
         }
-        m7f.p(z);
+        o7f.p(z);
         this.a = j;
         this.b = j + i;
     }
 
     @Override
     public final void T(long j) {
-        long[] jArr = (long[]) ((v37) this.d).b;
-        this.b = jArr[pmc.f(jArr, j, true)];
+        long[] jArr = (long[]) ((x37) this.d).b;
+        this.b = jArr[smc.f(jArr, j, true)];
     }
 
     public final fe4 a(int i, long j) {
@@ -97,14 +97,14 @@ public final class c01 implements uz7 {
     }
 
     @Override
-    public final y7a j() {
+    public final a8a j() {
         boolean z;
         if (this.a != -1) {
             z = true;
         } else {
             z = false;
         }
-        m7f.p(z);
+        o7f.p(z);
         return new zd0((eo4) this.c, this.a, (byte) 1);
     }
 

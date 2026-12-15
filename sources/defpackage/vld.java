@@ -1,18 +1,23 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicInteger;
-public final class vld {
-    public final long a;
-    public long b;
-    public long c;
-    public final AtomicInteger d;
-    public final byte e;
+import android.content.Intent;
+import android.os.Bundle;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+public final class vld implements Continuation, idc, tuf {
+    public static final vld a = new Object();
 
-    public vld(l10 l10Var) {
-        this.e = l10Var.a;
-        long currentTimeMillis = System.currentTimeMillis();
-        this.a = currentTimeMillis;
-        this.b = currentTimeMillis;
-        this.d = new AtomicInteger(1);
+    @Override
+    public final Object apply(Object obj) {
+        return ((n4f) obj).a();
+    }
+
+    @Override
+    public final Object then(Task task) {
+        Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
+        if (intent != null) {
+            return new gm2(intent);
+        }
+        return null;
     }
 }

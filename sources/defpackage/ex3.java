@@ -26,29 +26,29 @@ public final class ex3 implements Runnable {
         boolean z2;
         boolean z3;
         MediaController y = MediaController.y();
-        zu6 zu6Var = (zu6) this.b;
-        bb7 bb7Var = zu6Var.a;
-        zoc zocVar = zu6Var.b;
-        if (bb7Var != null && zocVar != null) {
-            String str3 = zocVar.o;
-            long j2 = zocVar.p;
-            long j3 = zocVar.a;
-            long j4 = zocVar.c;
-            long j5 = zocVar.b;
-            int i5 = zocVar.k;
-            int i6 = zocVar.l;
-            int i7 = zocVar.g;
-            int i8 = zocVar.h;
-            int i9 = zocVar.i;
-            int i10 = zocVar.n;
-            int i11 = zocVar.m;
-            int i12 = zocVar.j;
-            if (!si3.B(bb7.B0(bb7Var.k)) && !zocVar.U) {
+        bv6 bv6Var = (bv6) this.b;
+        db7 db7Var = bv6Var.a;
+        bpc bpcVar = bv6Var.b;
+        if (db7Var != null && bpcVar != null) {
+            String str3 = bpcVar.o;
+            long j2 = bpcVar.p;
+            long j3 = bpcVar.a;
+            long j4 = bpcVar.c;
+            long j5 = bpcVar.b;
+            int i5 = bpcVar.k;
+            int i6 = bpcVar.l;
+            int i7 = bpcVar.g;
+            int i8 = bpcVar.h;
+            int i9 = bpcVar.i;
+            int i10 = bpcVar.n;
+            int i11 = bpcVar.m;
+            int i12 = bpcVar.j;
+            if (!si3.B(db7.B0(db7Var.k)) && !bpcVar.U) {
                 z = false;
             } else {
                 z = true;
             }
-            File file2 = new File(bb7Var.k.attachPath);
+            File file2 = new File(db7Var.k.attachPath);
             if (file2.exists()) {
                 file2.delete();
             }
@@ -105,7 +105,7 @@ public final class ex3 implements Runnable {
                     j = j5;
                 } else {
                     i4 = i;
-                    long j6 = zocVar.v;
+                    long j6 = bpcVar.v;
                     if (i13 > 0) {
                         j6 -= j3;
                     }
@@ -121,10 +121,10 @@ public final class ex3 implements Runnable {
                 i6 = i5;
                 i5 = i6;
             }
-            if (!zocVar.Y && i10 > 40 && Math.min(i6, i5) <= 480) {
+            if (!bpcVar.Y && i10 > 40 && Math.min(i6, i5) <= 480) {
                 i10 = 30;
             }
-            if (j4 == -1 && zocVar.H == null && zocVar.G == null && zocVar.B == null && zocVar.A == null && i5 == i8 && i6 == i9 && i7 == 0 && !zocVar.s && j3 == -1 && zocVar.a0.isEmpty()) {
+            if (j4 == -1 && bpcVar.H == null && bpcVar.G == null && bpcVar.B == null && bpcVar.A == null && i5 == i8 && i6 == i9 && i7 == 0 && !bpcVar.s && j3 == -1 && bpcVar.a0.isEmpty()) {
                 z2 = false;
             } else {
                 z2 = true;
@@ -132,16 +132,16 @@ public final class ex3 implements Runnable {
             SharedPreferences sharedPreferences = a.b.getSharedPreferences("videoconvert", 0);
             long currentTimeMillis = System.currentTimeMillis();
             File file3 = file;
-            j80 j80Var = new j80(y, zocVar, file3, zu6Var);
-            zocVar.W = true;
+            j80 j80Var = new j80(y, bpcVar, file3, bv6Var);
+            bpcVar.W = true;
             MediaCodecVideoConvertor mediaCodecVideoConvertor = new MediaCodecVideoConvertor();
-            MediaCodecVideoConvertor.ConvertVideoParams of = MediaCodecVideoConvertor.ConvertVideoParams.of(str2, file3, j2, i7, z, i8, i9, i5, i6, i10, i4, i3, j3, j5, j4, z2, j, j80Var, zocVar);
-            of.soundInfos.addAll(zocVar.a0);
+            MediaCodecVideoConvertor.ConvertVideoParams of = MediaCodecVideoConvertor.ConvertVideoParams.of(str2, file3, j2, i7, z, i8, i9, i5, i6, i10, i4, i3, j3, j5, j4, z2, j, j80Var, bpcVar);
+            of.soundInfos.addAll(bpcVar.a0);
             boolean convertVideo = mediaCodecVideoConvertor.convertVideo(of);
-            boolean z4 = zocVar.V;
+            boolean z4 = bpcVar.V;
             if (!z4) {
                 synchronized (y.b) {
-                    z4 = zocVar.V;
+                    z4 = bpcVar.V;
                 }
             }
             if (o21.a) {
@@ -156,12 +156,12 @@ public final class ex3 implements Runnable {
             } else {
                 z3 = true;
             }
-            zoc zocVar2 = zu6Var.b;
-            boolean z6 = zocVar2.W;
+            bpc bpcVar2 = bv6Var.b;
+            boolean z6 = bpcVar2.W;
             if (z6) {
-                zocVar2.W = false;
+                bpcVar2.W = false;
             }
-            bm.f3(new bu6(y, z3, true, zu6Var, file3, 1.0f, lastFrameTimestamp, z6, length));
+            bm.f3(new du6(y, z3, true, bv6Var, file3, 1.0f, lastFrameTimestamp, z6, length));
         }
     }
 

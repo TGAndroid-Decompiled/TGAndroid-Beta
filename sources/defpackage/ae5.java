@@ -1,8 +1,8 @@
 package defpackage;
-public final class ae5 {
-    public final vf5 a;
+public final class ae5 implements qg5 {
+    public final xf5 a;
 
-    public ae5(vf5 vf5Var) {
-        this.a = vf5Var;
+    public ae5(xf5 xf5Var) {
+        this.a = xf5Var;
     }
 }

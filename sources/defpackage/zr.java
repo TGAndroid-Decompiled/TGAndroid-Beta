@@ -164,7 +164,7 @@ public final class zr {
                 }
             }
         } else {
-            trb.b("No available text sizes to choose from.");
+            vrb.b("No available text sizes to choose from.");
             return 0;
         }
     }

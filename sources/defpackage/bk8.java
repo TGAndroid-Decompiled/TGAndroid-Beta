@@ -1,15 +1,20 @@
 package defpackage;
-public final class bk8 extends qwb {
-    public final byte q0;
 
-    public bk8(ehb ehbVar, s83 s83Var, byte b) {
-        super(ehbVar, s83Var);
-        this.q0 = b;
+import org.telegram.ui.PhotoViewer;
+public final class bk8 implements Runnable {
+    public final PhotoViewer a;
+
+    public bk8(PhotoViewer photoViewer) {
+        this.a = photoViewer;
     }
 
     @Override
-    public final int n() {
-        byte b = this.q0;
-        return 0;
+    public final void run() {
+        PhotoViewer photoViewer = this.a;
+        db7 db7Var = photoViewer.S4;
+        if (db7Var == null) {
+            return;
+        }
+        xf4.H(db7Var.K1).d0(photoViewer.S4.F0(), true, false);
     }
 }

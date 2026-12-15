@@ -1,192 +1,181 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-public final class sc8 extends Drawable {
-    public static final int j = 0;
-    public float a = bm.O(10.6665f);
-    public final boolean b;
-    public Paint c;
-    public final Paint d;
-    public final Paint e;
-    public final Paint f;
-    private final Path g;
-    private final Path h;
-    public final om i;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.e;
+public final class sc8 extends FrameLayout implements zxb {
+    public final TextView a;
+    public xub b;
+    public final om c;
+    public final tc8 d;
 
-    public sc8(int i, int i2, int i3, long j2) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Paint paint2 = new Paint(1);
-        this.e = paint2;
-        Paint paint3 = new Paint(1);
-        this.f = paint3;
-        this.g = new Path();
-        this.h = new Path();
-        this.b = i3 != i;
-        paint.setColor(i);
-        paint2.setColor(i2);
-        paint3.setColor(i3);
-        d();
-        om omVar = new om(bm.M(14.0f), null);
-        this.i = omVar;
-        omVar.j(j2, false);
-    }
-
-    public static sc8 a(int i, int i2) {
-        bj7 bj7Var = null;
-        if (i2 < 7) {
-            int[] iArr = eyb.l8;
-            return new sc8(eyb.v0(null, iArr[i2], false), eyb.v0(null, iArr[i2], false), eyb.v0(null, iArr[i2], false));
-        }
-        cj7 cj7Var = mj7.s1(i).H3;
-        if (cj7Var != null) {
-            bj7Var = cj7Var.d(i2);
-        }
-        return b(bj7Var, false);
-    }
-
-    public static sc8 b(bj7 bj7Var, boolean z) {
-        int g;
+    public sc8(tc8 tc8Var, Context context) {
+        super(context);
         int i;
-        if (bj7Var == null) {
-            return new sc8(0, 0, 0);
-        }
-        int f = bj7Var.f();
-        if (z && !bj7Var.o(eyb.I.o())) {
-            g = bj7Var.f();
-        } else {
-            g = bj7Var.g();
-        }
+        int i2;
+        this.d = tc8Var;
+        int i3 = gyb.X5;
+        ad8 ad8Var = tc8Var.q0;
+        izb.h(i3, ad8Var.getResourceProvider(), this);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextSize(1, 16.0f);
+        izb.X(textView, gyb.A6, ad8Var.getResourceProvider());
+        boolean z = tc8Var.n0;
+        boolean z2 = ad8Var.a;
         if (z) {
-            i = bj7Var.f();
+            if (z2) {
+                i2 = 2131752272;
+            } else {
+                i2 = 2131743288;
+            }
+            textView.setText(ki6.M0(i2, null));
         } else {
-            i = bj7Var.i();
+            if (z2) {
+                i = 2131752285;
+            } else {
+                i = 2131743291;
+            }
+            textView.setText(ki6.M0(i, null));
         }
-        return new sc8(f, g, i);
+        addView(textView, l3f.d(-1, -2.0f, 23, 20.0f, 0.0f, 20.0f, 0.0f));
+        this.c = new om(bm.M(24.0f), 13, this, false);
     }
 
-    public static sc8 c(int i, int i2) {
-        bj7 d;
-        cj7 cj7Var = mj7.s1(i).I3;
-        if (cj7Var == null) {
-            d = null;
+    public final int a() {
+        int i;
+        ej7 ej7Var;
+        dj7 d;
+        int i2;
+        cyb cybVar;
+        cyb cybVar2;
+        cyb cybVar3;
+        cyb cybVar4;
+        tc8 tc8Var = this.d;
+        ad8 ad8Var = tc8Var.q0;
+        int i3 = tc8Var.h;
+        if (i3 < 0) {
+            int i4 = gyb.m8;
+            if (bm.B(ad8Var.getThemedColor(i4)) > 0.8f) {
+                int i5 = gyb.h6;
+                cybVar4 = ((e) ad8Var).resourceProvider;
+                return gyb.u0(i5, cybVar4);
+            } else if (bm.B(ad8Var.getThemedColor(i4)) < 0.2f) {
+                int i6 = gyb.u8;
+                cybVar3 = ((e) ad8Var).resourceProvider;
+                return gyb.p1(0.5f, gyb.u0(i6, cybVar3));
+            } else {
+                int i7 = gyb.X5;
+                cybVar = ((e) ad8Var).resourceProvider;
+                int u0 = gyb.u0(i7, cybVar);
+                cybVar2 = ((e) ad8Var).resourceProvider;
+                return gyb.s(u0, gyb.p1(0.7f, ad8.A0(gyb.u0(i4, cybVar2))));
+            }
+        } else if (i3 < 7) {
+            return ad8Var.getThemedColor(gyb.l8[i3]);
         } else {
-            d = cj7Var.d(i2);
+            if (tc8Var.n0) {
+                i2 = ((e) ad8Var).currentAccount;
+                ej7Var = oj7.s1(i2).H3;
+            } else {
+                i = ((e) ad8Var).currentAccount;
+                ej7Var = oj7.s1(i).I3;
+            }
+            if (ej7Var != null && (d = ej7Var.d(tc8Var.h)) != null) {
+                return d.f();
+            }
+            return ad8Var.getThemedColor(gyb.l8[0]);
         }
-        return b(d, true);
     }
 
-    public final void d() {
-        this.h.rewind();
-        Path path = this.h;
-        float f = this.a;
-        path.addCircle(f, f, f, Path.Direction.CW);
-        this.g.rewind();
-        this.g.moveTo(this.a * 2.0f, 0.0f);
-        Path path2 = this.g;
-        float f2 = this.a;
-        path2.lineTo(f2 * 2.0f, f2 * 2.0f);
-        this.g.lineTo(0.0f, this.a * 2.0f);
-        this.g.close();
+    public final void b(boolean z) {
+        int i;
+        tc8 tc8Var = this.d;
+        long j = tc8Var.n;
+        int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        om omVar = this.c;
+        if (i2 != 0) {
+            omVar.j(j, z);
+            this.b = null;
+            return;
+        }
+        omVar.g(null, z);
+        if (this.b == null) {
+            if (tc8Var.q0.a) {
+                i = 2131752271;
+            } else {
+                i = 2131743287;
+            }
+            this.b = new xub(ki6.M0(i, null), 16.0f, null);
+        }
+    }
+
+    public final void c() {
+        int width;
+        int width2;
+        boolean z = ki6.a0;
+        om omVar = this.c;
+        if (z) {
+            width = bm.M(21.0f);
+        } else {
+            width = (getWidth() - omVar.s) - bm.M(21.0f);
+        }
+        int height = getHeight();
+        int i = omVar.s;
+        int i2 = omVar.s;
+        int i3 = (height - i) / 2;
+        if (ki6.a0) {
+            width2 = bm.M(21.0f) + i2;
+        } else {
+            width2 = getWidth() - bm.M(21.0f);
+        }
+        omVar.setBounds(width, i3, width2, (getHeight() + i2) / 2);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(getBounds().centerX() - this.a, getBounds().centerY() - this.a);
-        Paint paint = this.c;
-        if (paint != null) {
-            float f = this.a;
-            canvas.drawCircle(f, f, f, paint);
-        }
-        canvas.clipPath(this.h);
-        canvas.drawPaint(this.d);
-        canvas.drawPath(this.g, this.e);
-        if (this.b) {
-            RectF rectF = bm.P;
-            rectF.set(this.a - bm.M(3.66f), this.a - bm.M(3.66f), this.a + bm.M(3.66f), this.a + bm.M(3.66f));
-            float f2 = this.a;
-            canvas.rotate(45.0f, f2, f2);
-            canvas.drawRoundRect(rectF, bm.M(2.33f), bm.M(2.33f), this.f);
-        }
-        canvas.restore();
-        om omVar = this.i;
-        if (omVar != null) {
-            int M = bm.M(14.0f) / 2;
-            omVar.setBounds(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        c();
+        Integer valueOf = Integer.valueOf(a());
+        om omVar = this.c;
+        omVar.k(valueOf);
+        xub xubVar = this.b;
+        if (xubVar != null) {
+            xubVar.c((getMeasuredWidth() - this.b.j()) - bm.M(19.0f), getMeasuredHeight() / 2.0f, 1.0f, this.d.q0.getThemedColor(gyb.k6), canvas);
+        } else {
             omVar.draw(canvas);
         }
     }
 
-    public final void e(View view) {
-        om omVar = this.i;
-        if (view == null) {
-            if (omVar != null) {
-                omVar.b();
-                omVar.l(null);
-                return;
-            }
-            return;
-        }
-        if (omVar != null) {
-            omVar.l(view);
-        }
-        view.addOnAttachStateChangeListener(new id(this, (byte) 13));
-    }
-
-    public final void f(float f, int i) {
-        if (this.c == null) {
-            Paint paint = new Paint(1);
-            this.c = paint;
-            paint.setStyle(Paint.Style.STROKE);
-        }
-        this.c.setStrokeWidth(f);
-        this.c.setColor(i);
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.a();
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return (int) (this.a * 2.0f);
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.b();
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return (int) (this.a * 2.0f);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), 1073741824));
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final void updateColors() {
+        ad8 ad8Var = this.d.q0;
+        setBackgroundColor(ad8Var.getThemedColor(gyb.X5));
+        this.a.setTextColor(ad8Var.getThemedColor(gyb.A6));
     }
 
     @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public sc8(int i, int i2, int i3) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Paint paint2 = new Paint(1);
-        this.e = paint2;
-        Paint paint3 = new Paint(1);
-        this.f = paint3;
-        this.g = new Path();
-        this.h = new Path();
-        this.b = i3 != i;
-        paint.setColor(i);
-        paint2.setColor(i2);
-        paint3.setColor(i3);
-        this.i = null;
-        d();
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

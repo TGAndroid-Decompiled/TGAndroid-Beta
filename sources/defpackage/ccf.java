@@ -1,3 +1,5 @@
 package defpackage;
-public final class ccf extends wed {
+
+import android.os.IInterface;
+public interface ccf extends IInterface {
 }

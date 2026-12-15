@@ -1,10 +1,9 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
+import android.view.View;
+import android.view.ViewGroup;
 import org.telegram.ui.ProfileActivity;
-public final class yy8 implements q7, i80 {
+public final class yy8 implements qlb {
     public final ProfileActivity a;
 
     public yy8(ProfileActivity profileActivity) {
@@ -12,44 +11,46 @@ public final class yy8 implements q7, i80 {
     }
 
     @Override
-    public final void B() {
-        RectF rectF = ProfileActivity.s7;
-        k3a.d(new gr8(this.a, (byte) 5));
-    }
-
-    @Override
-    public final void dismiss() {
-        this.a.T0.U(null, null);
-    }
-
-    @Override
-    public final void v(int i, int i2) {
-        int i3;
-        RectF rectF = ProfileActivity.s7;
+    public final ulb a(long j) {
+        float f;
         ProfileActivity profileActivity = this.a;
-        long a = profileActivity.a();
-        profileActivity.getMessagesController().W4(i, a);
-        if (profileActivity.w2 == null && profileActivity.v2 == null) {
-            return;
+        if (j == profileActivity.a()) {
+            profileActivity.f0.setRoundRadiusForExpand((int) bm.U1(profileActivity.w2(), 0.0f, profileActivity.l2));
+            kz8 kz8Var = profileActivity.f0;
+            boolean c0 = bf2.c0(profileActivity.F2);
+            if (kz8Var != null && kz8Var.getRootView() != null) {
+                float scaleX = ((View) kz8Var.getParent()).getScaleX();
+                float f2 = kz8Var.getImageReceiver().N0 * scaleX;
+                if (c0) {
+                    f = 0.32f * f2;
+                } else {
+                    f = f2;
+                }
+                slb slbVar = new slb(kz8Var, (byte) 0);
+                int[] iArr = new int[2];
+                float[] fArr = new float[2];
+                kz8Var.getRootView().getLocationOnScreen(iArr);
+                bm.s1(kz8Var, (ViewGroup) kz8Var.getRootView(), fArr);
+                float f3 = (kz8Var.getImageReceiver().L0 * scaleX) + iArr[0] + fArr[0];
+                float f4 = (kz8Var.getImageReceiver().M0 * scaleX) + iArr[1] + fArr[1];
+                slbVar.c.set(f3, f4, f3 + f2, f2 + f4);
+                slbVar.e = kz8Var.getImageReceiver();
+                slbVar.b = f;
+                return slbVar;
+            }
+            return null;
         }
-        UndoView undoView = profileActivity.M;
-        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(a));
-        TLRPC.UserFull userFull = profileActivity.w2;
-        if (userFull != null) {
-            i3 = userFull.ttl_period;
-        } else {
-            i3 = profileActivity.v2.ttl_period;
-        }
-        undoView.k(a, i2, X1, Integer.valueOf(i3), null, null);
+        return null;
     }
 
     @Override
-    public final void w() {
-        this.a.presentFragment(new f80());
-        dismiss();
-    }
-
-    @Override
-    public final void m() {
+    public final void b(long j, j0b j0bVar) {
+        ProfileActivity profileActivity = this.a;
+        profileActivity.f0.setHasStories(profileActivity.Y2());
+        if (j == profileActivity.a() && profileActivity.p2 && profileActivity.l2 > 0.0f) {
+            profileActivity.c.g1(0, profileActivity.o2() - profileActivity.a.getPaddingTop());
+            profileActivity.a.post(new sc6(profileActivity, (byte) 16));
+        }
+        bm.g3(j0bVar, 30L);
     }
 }

@@ -16,13 +16,13 @@ import android.text.TextPaint;
 import android.text.TextUtils;
 import android.view.View;
 import org.telegram.messenger.ImageReceiver;
-public final class pc4 extends View implements s06 {
+public final class pc4 extends View implements u06 {
     public final RectF E;
     public final Paint F;
     private final Path G;
     public final Drawable H;
     public nc4 I;
-    public ot7 J;
+    public qt7 J;
     public oc4 K;
     public float L;
     public boolean M;
@@ -36,7 +36,7 @@ public final class pc4 extends View implements s06 {
     public StaticLayout U;
     public StaticLayout V;
     public CharSequence W;
-    public final ayb a;
+    public final cyb a;
     public CharSequence[] a0;
     public final ImageReceiver b;
     public float b0;
@@ -58,7 +58,7 @@ public final class pc4 extends View implements s06 {
     public final Paint x;
     public final RectF y;
 
-    public pc4(Context context, ayb aybVar) {
+    public pc4(Context context, cyb cybVar) {
         super(context);
         this.b = new ImageReceiver(this);
         this.c = new ImageReceiver(this);
@@ -92,7 +92,7 @@ public final class pc4 extends View implements s06 {
         this.a0 = new CharSequence[0];
         this.f0 = -1.0f;
         this.h0 = new RectF();
-        this.a = aybVar;
+        this.a = cybVar;
         textPaint.setTypeface(bm.o());
         textPaint.setTextSize(bm.M(15.0f));
         textPaint2.setTextSize(bm.M(12.0f));
@@ -104,7 +104,7 @@ public final class pc4 extends View implements s06 {
         textPaint6.setTextSize(bm.M(14.0f));
         textPaint7.setTextSize(bm.M(14.0f));
         this.H = context.getDrawable(2131231952).mutate();
-        sv7.i(this);
+        uv7.i(this);
     }
 
     public static float b(TextPaint textPaint, float f) {
@@ -114,7 +114,7 @@ public final class pc4 extends View implements s06 {
 
     public static StaticLayout k(CharSequence charSequence, TextPaint textPaint, int i, int i2, int i3) {
         int max = Math.max(1, i);
-        return lab.c(ry3.m(charSequence, textPaint.getFontMetricsInt(), false, null, 0), textPaint, max, Layout.Alignment.ALIGN_NORMAL, Math.max(0.0f, bm.M(i3) - textPaint.getFontSpacing()), TextUtils.TruncateAt.END, max, i2, true);
+        return nab.c(ry3.m(charSequence, textPaint.getFontMetricsInt(), false, null, 0), textPaint, max, Layout.Alignment.ALIGN_NORMAL, Math.max(0.0f, bm.M(i3) - textPaint.getFontSpacing()), TextUtils.TruncateAt.END, max, i2, true);
     }
 
     public static void l(float f, RectF rectF, RectF rectF2, RectF rectF3) {
@@ -234,7 +234,7 @@ public final class pc4 extends View implements s06 {
         rectF.inset(f3, f3);
     }
 
-    public ot7 getAd() {
+    public qt7 getAd() {
         return this.J;
     }
 
@@ -315,7 +315,7 @@ public final class pc4 extends View implements s06 {
                 u = f;
                 f4 = f2;
             } else {
-                u = qs9.u(M, bm.M(8.0f), i % 2, f);
+                u = ss9.u(M, bm.M(8.0f), i % 2, f);
                 f4 = M + u;
             }
             float M2 = bm.M(10.0f) + f3 + (bm.M(48.0f) * i2);
@@ -494,7 +494,7 @@ public final class pc4 extends View implements s06 {
             mc4Var2.k = bm.M(66.0f);
             mc4Var2.l = bm.M(33.0f);
             i3 = size;
-            rectF7.set(e37.x(14.0f, i3, M10), bm.M(8.0f), i3 - bm.M(14.0f), bm.M(8.0f) + M10);
+            rectF7.set(g37.x(14.0f, i3, M10), bm.M(8.0f), i3 - bm.M(14.0f), bm.M(8.0f) + M10);
             float M12 = bm.M(8.0f);
             mc4Var2.o = M12;
             mc4Var2.n = M12;
@@ -599,7 +599,7 @@ public final class pc4 extends View implements s06 {
     public final void p() {
         nc4 nc4Var = this.I;
         if (nc4Var != null) {
-            setProgress(((it7) nc4Var).F3.V.a);
+            setProgress(((kt7) nc4Var).F3.V.a);
         }
     }
 

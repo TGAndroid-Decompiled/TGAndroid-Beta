@@ -14,20 +14,20 @@ public abstract class ea2 extends fa2 {
     public h61 F0;
     public final ImageReceiver G0;
     public final ad0 H0;
-    public final pgb I0;
+    public final rgb I0;
 
-    public ea2(ayb aybVar, Context context, boolean z) {
-        super(aybVar, context, z);
+    public ea2(cyb cybVar, Context context, boolean z) {
+        super(cybVar, context, z);
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.G0 = imageReceiver;
-        this.H0 = new ad0((ayb) null);
-        pgb pgbVar = new pgb(null, false);
-        this.I0 = pgbVar;
+        this.H0 = new ad0((cyb) null);
+        rgb rgbVar = new rgb(null, false);
+        this.I0 = rgbVar;
         imageReceiver.q0(bm.u / 2);
-        pgbVar.a = false;
+        rgbVar.a = false;
         View view = new View(context);
         this.E0 = view;
-        view.setBackground(eyb.c0(eyb.p1(0.1f, -16777216), 7, bm.M(16.0f)));
+        view.setBackground(gyb.c0(gyb.p1(0.1f, -16777216), 7, bm.M(16.0f)));
         view.setVisibility(8);
         addView(view);
     }
@@ -76,7 +76,7 @@ public abstract class ea2 extends fa2 {
         float M;
         h61 m0 = m0();
         if (m0 != null) {
-            bb7 bb7Var = m0.i;
+            db7 db7Var = m0.i;
             if (bm.R1()) {
                 M = bm.R0() * 0.6f;
             } else {
@@ -84,10 +84,10 @@ public abstract class ea2 extends fa2 {
             }
             int z = o40.z(64.0f, (bm.q.y - a.getCurrentActionBarHeight()) - bm.m, (int) M);
             m0.n = z;
-            int w = (int) (m0.w(bb7Var) * z);
+            int w = (int) (m0.w(db7Var) * z);
             m0.n = w;
             m0.o = w - bm.M(106.0f);
-            m0.T(bb7Var);
+            m0.T(db7Var);
             m0.e.q0(m0.u());
         }
     }
@@ -120,7 +120,7 @@ public abstract class ea2 extends fa2 {
     }
 
     @Override
-    public ta7 getCurrentPosition() {
+    public va7 getCurrentPosition() {
         return null;
     }
 
@@ -156,7 +156,7 @@ public abstract class ea2 extends fa2 {
     }
 
     @Override
-    public final q8 j0(bb7 bb7Var, boolean z) {
+    public final q8 j0(db7 db7Var, boolean z) {
         h61 h61Var = this.F0;
         if (h61Var == null) {
             h61 l0 = l0();
@@ -222,12 +222,12 @@ public abstract class ea2 extends fa2 {
     }
 
     @Override
-    public final void w(bb7 bb7Var, boolean z, boolean z2) {
+    public final void w(db7 db7Var, boolean z, boolean z2) {
         int i;
         ImageReceiver imageReceiver = this.G0;
         imageReceiver.N(0);
         imageReceiver.e();
-        super.w(bb7Var, z, z2);
+        super.w(db7Var, z, z2);
         h61 m0 = m0();
         if (m0 != null) {
             i = 0;
@@ -236,11 +236,11 @@ public abstract class ea2 extends fa2 {
         }
         this.E0.setVisibility(i);
         if (m0 != null) {
-            if (m0.i != bb7Var) {
+            if (m0.i != db7Var) {
                 m0.a0 = null;
             }
-            m0.i = bb7Var;
-            m0.j = m0.F(bb7Var);
+            m0.i = db7Var;
+            m0.j = m0.F(db7Var);
             m0.f0 = false;
             g61 g61Var = m0.H;
             if (g61Var != null && z2) {
@@ -248,7 +248,7 @@ public abstract class ea2 extends fa2 {
                 m0.H = null;
                 m0.C = false;
             }
-            m0.P(bb7Var, z2);
+            m0.P(db7Var, z2);
             return;
         }
         imageReceiver.v0 = true;

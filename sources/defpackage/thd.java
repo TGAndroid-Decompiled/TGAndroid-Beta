@@ -1,14 +1,19 @@
 package defpackage;
-public final class thd {
-    public final sm7 a;
-    public final int b;
-    public final long c;
-    public final int d;
 
-    public thd(sm7 sm7Var, int i, long j, int i2) {
-        this.a = sm7Var;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
-    }
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+public interface thd {
+    void a();
+
+    boolean b(rjd rjdVar);
+
+    void c();
+
+    void d(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
+
+    void e();
+
+    boolean f();
+
+    th0 g(th0 th0Var);
 }

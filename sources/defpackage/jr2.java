@@ -28,7 +28,7 @@ public final class jr2 implements DialogInterface.OnCancelListener {
                 return;
             default:
                 ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                ((smc) obj).a(null, "CANCELLED");
+                ((vmc) obj).a(null, "CANCELLED");
                 return;
         }
     }

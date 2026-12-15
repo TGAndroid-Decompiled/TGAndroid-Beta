@@ -4,18 +4,18 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.PhotoViewer;
-public final class vz1 implements yl8 {
+public final class vz1 implements am8 {
     public boolean a;
     public final Object b;
     public final Object c;
-    public final uu6 d;
+    public final wu6 d;
     public final xz1 e;
 
-    public vz1(xz1 xz1Var, Object obj, Object obj2, uu6 uu6Var) {
+    public vz1(xz1 xz1Var, Object obj, Object obj2, wu6 wu6Var) {
         this.e = xz1Var;
         this.b = obj;
         this.c = obj2;
-        this.d = uu6Var;
+        this.d = wu6Var;
     }
 
     @Override
@@ -24,7 +24,7 @@ public final class vz1 implements yl8 {
     }
 
     @Override
-    public final int D(int i, zoc zocVar) {
+    public final int D(int i, bpc bpcVar) {
         return 0;
     }
 
@@ -54,12 +54,12 @@ public final class vz1 implements yl8 {
     }
 
     @Override
-    public final void L(int i, zoc zocVar, boolean z, int i2, int i3, boolean z2) {
+    public final void L(int i, bpc bpcVar, boolean z, int i2, int i3, boolean z2) {
         this.e.B(null, this.b, null, this.c, z, i2, i3, this.d, this.a);
     }
 
     @Override
-    public final zl8 M(bb7 bb7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+    public final bm8 M(db7 db7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
         return null;
     }
 
@@ -104,7 +104,7 @@ public final class vz1 implements yl8 {
     }
 
     @Override
-    public final bb7 V() {
+    public final db7 V() {
         return null;
     }
 
@@ -147,7 +147,7 @@ public final class vz1 implements yl8 {
             fx3Var.requestFocus();
             lx3 lx3Var = xc1Var.Q;
             if (lx3Var != null) {
-                ((b32) ((ckd) lx3Var).a).w(fx3Var);
+                ((b32) ((ekd) lx3Var).a).w(fx3Var);
             } else {
                 bm.H3(fx3Var);
             }
@@ -165,7 +165,7 @@ public final class vz1 implements yl8 {
     }
 
     @Override
-    public final wt5 k(int i) {
+    public final yt5 k(int i) {
         return null;
     }
 
@@ -266,7 +266,7 @@ public final class vz1 implements yl8 {
     }
 
     @Override
-    public final void c(zoc zocVar) {
+    public final void c(bpc bpcVar) {
     }
 
     @Override

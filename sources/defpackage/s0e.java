@@ -1,17 +1,22 @@
 package defpackage;
-public final class s0e implements gz7 {
-    public static final s0e a = new Object();
 
-    static {
-        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)), 4)));
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class s0e extends u2f {
+    public final TaskCompletionSource b;
+    public final a2e c;
+
+    public s0e(TaskCompletionSource taskCompletionSource, a2e a2eVar) {
+        this.b = taskCompletionSource;
+        this.c = a2eVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void t(rle rleVar) {
+        hbf.a(rleVar.a, null, this.b);
+    }
+
+    @Override
+    public final void zze() {
+        this.c.T();
     }
 }

@@ -35,12 +35,12 @@ public abstract class ss4 implements View.OnTouchListener, View.OnAttachStateCha
         }
     }
 
-    public abstract zta b();
+    public abstract bua b();
 
     public abstract boolean c();
 
     public boolean d() {
-        zta b = b();
+        bua b = b();
         if (b != null && b.a()) {
             b.dismiss();
             return true;

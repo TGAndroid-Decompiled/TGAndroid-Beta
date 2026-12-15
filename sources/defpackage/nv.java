@@ -7,7 +7,7 @@ import java.util.HashMap;
 import org.telegram.messenger.a;
 import org.telegram.ui.j;
 import org.telegram.ui.o;
-public final class nv implements j9d {
+public final class nv implements l9d {
     public final j a;
 
     public nv(j jVar) {
@@ -19,11 +19,11 @@ public final class nv implements j9d {
         j jVar = this.a;
         o oVar = jVar.y;
         if (z) {
-            oVar.S.addView(oVar.R, j3f.c(-1.0f, -1));
+            oVar.S.addView(oVar.R, l3f.c(-1.0f, -1));
             oVar.S.setVisibility(0);
             oVar.S.a(f, i);
             oVar.G0 = jVar.b;
-            oVar.Q.addView(view, j3f.c(-1.0f, -1));
+            oVar.Q.addView(view, l3f.c(-1.0f, -1));
             oVar.Q.setVisibility(0);
         } else {
             oVar.S.removeView(oVar.R);
@@ -56,16 +56,16 @@ public final class nv implements j9d {
     }
 
     @Override
-    public final void g(m9d m9dVar, boolean z) {
+    public final void g(o9d o9dVar, boolean z) {
         o oVar = this.a.y;
         if (z) {
-            m9d m9dVar2 = oVar.F0;
-            if (m9dVar2 != null && m9dVar2 != m9dVar) {
-                m9dVar2.a.f0();
-                m9dVar2.n();
-                m9dVar2.g0.d(true, true);
+            o9d o9dVar2 = oVar.F0;
+            if (o9dVar2 != null && o9dVar2 != o9dVar) {
+                o9dVar2.a.f0();
+                o9dVar2.n();
+                o9dVar2.g0.d(true, true);
             }
-            oVar.F0 = m9dVar;
+            oVar.F0 = o9dVar;
             try {
                 oVar.M.getWindow().addFlags(128);
                 return;
@@ -74,7 +74,7 @@ public final class nv implements j9d {
                 return;
             }
         }
-        if (oVar.F0 == m9dVar) {
+        if (oVar.F0 == o9dVar) {
             oVar.F0 = null;
         }
         try {
@@ -99,6 +99,6 @@ public final class nv implements j9d {
     }
 
     @Override
-    public final void a(boolean z, f9d f9dVar, float f, boolean z2) {
+    public final void a(boolean z, h9d h9dVar, float f, boolean z2) {
     }
 }

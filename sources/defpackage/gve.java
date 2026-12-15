@@ -1,20 +1,17 @@
 package defpackage;
+public final class gve implements iz7 {
+    public static final gve a = new Object();
 
-import android.os.Build;
-import android.widget.EdgeEffect;
-public abstract class gve {
-    public static float a(EdgeEffect edgeEffect) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return gw3.b(edgeEffect);
-        }
-        return 0.0f;
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)));
     }
 
-    public static float b(EdgeEffect edgeEffect, float f, float f2) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return gw3.c(edgeEffect, f, f2);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        fw3.a(edgeEffect, f, f2);
-        return f;
+        throw new ClassCastException();
     }
 }

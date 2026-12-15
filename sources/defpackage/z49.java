@@ -1,73 +1,32 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class z49 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+public final class z49 extends View {
+    public final a59 a;
 
-    public z49(String str, String str2, String str3, String str4, String str5) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = str5;
+    public z49(a59 a59Var, Context context) {
+        super(context);
+        this.a = a59Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof z49)) {
-            return false;
-        }
-        z49 z49Var = (z49) obj;
-        if (Objects.equals(this.a, z49Var.a) && Objects.equals(this.b, z49Var.b) && Objects.equals(this.c, z49Var.c) && Objects.equals(this.d, z49Var.d) && Objects.equals(this.e, z49Var.e)) {
-            return true;
-        }
+    @Override
+    public final boolean hasOverlappingRendering() {
         return false;
     }
 
-    public final int hashCode() {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5 = 0;
-        String str = this.a;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        a59 a59Var = this.a;
+        RectF rectF = a59Var.E;
+        Bitmap bitmap = a59Var.H;
+        if (bitmap != null && !bitmap.isRecycled()) {
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas.drawBitmap(a59Var.H, (Rect) null, rectF, a59Var.y);
         }
-        int i6 = (527 + i) * 31;
-        String str2 = this.b;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        } else {
-            i2 = 0;
-        }
-        int i7 = (i6 + i2) * 31;
-        String str3 = this.c;
-        if (str3 != null) {
-            i3 = str3.hashCode();
-        } else {
-            i3 = 0;
-        }
-        int i8 = (i7 + i3) * 31;
-        String str4 = this.d;
-        if (str4 != null) {
-            i4 = str4.hashCode();
-        } else {
-            i4 = 0;
-        }
-        int i9 = (i8 + i4) * 31;
-        String str5 = this.e;
-        if (str5 != null) {
-            i5 = str5.hashCode();
-        }
-        return i9 + i5;
     }
 }

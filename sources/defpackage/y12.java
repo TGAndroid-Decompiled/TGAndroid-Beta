@@ -15,8 +15,8 @@ public final class y12 extends mx3 {
     public ValueAnimator g0;
     public final b32 h0;
 
-    public y12(b32 b32Var, Context context, k22 k22Var, ayb aybVar) {
-        super(context, k22Var, null, 1, true, aybVar);
+    public y12(b32 b32Var, Context context, k22 k22Var, cyb cybVar) {
+        super(context, k22Var, null, 1, true, cybVar);
         this.h0 = b32Var;
     }
 

@@ -1,29 +1,42 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class b56 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final k56 b;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+public final class b56 extends gw1 {
+    public final m56 Yd;
 
-    public b56(k56 k56Var, byte b) {
-        this.a = b;
-        this.b = k56Var;
+    public b56(m56 m56Var) {
+        super(null);
+        this.Yd = m56Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        k56 k56Var = this.b;
-        switch (b) {
-            case 0:
-                k56Var.K1.setTranslationY(0.0f);
-                return;
-            default:
-                k56Var.N1 = false;
-                k56Var.K1.setTranslationY(0.0f);
-                k56Var.d0();
-                return;
-        }
+    public final boolean U7() {
+        return false;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final Activity getParentActivity() {
+        return bm.X(this.Yd.getContext());
+    }
+
+    @Override
+    public final cyb getResourceProvider() {
+        return this.Yd.r1;
+    }
+
+    @Override
+    public final TLRPC.User h() {
+        return ilc.h(this.currentAccount).f();
+    }
+
+    @Override
+    public final boolean isLightStatusBar() {
+        return false;
     }
 }

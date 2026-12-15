@@ -30,7 +30,7 @@ public final class zk0 {
         Exception exc;
         yk0 yk0Var;
         this.a = i;
-        SharedPreferences sharedPreferences = mj7.s1(i).a4;
+        SharedPreferences sharedPreferences = oj7.s1(i).a4;
         this.b = sharedPreferences.getLong("bday_check", 0L);
         yk0 yk0Var2 = null;
         String string = sharedPreferences.getString("bday_contacts", null);
@@ -69,7 +69,7 @@ public final class zk0 {
                 }
                 zk0Var = this;
                 try {
-                    am7.a0(i).a.b(new nv6(zk0Var, i, arrayList, yk0Var, (byte) 6));
+                    cm7.a0(i).a.b(new pv6(zk0Var, i, arrayList, yk0Var, (byte) 6));
                 } catch (Exception e4) {
                     e = e4;
                     exc = e;
@@ -102,7 +102,7 @@ public final class zk0 {
     }
 
     public static boolean d(TLRPC.UserFull userFull) {
-        if (userFull == null || !e(userFull.birthday) || tlc.c(userFull)) {
+        if (userFull == null || !e(userFull.birthday) || wlc.c(userFull)) {
             return false;
         }
         return true;
@@ -134,8 +134,8 @@ public final class zk0 {
         if (xk0Var != null && xk0Var.a(j)) {
             return true;
         }
-        TLRPC.UserFull Y1 = mj7.s1(this.a).Y1(j);
-        if (Y1 != null && e(Y1.birthday) && !tlc.c(Y1)) {
+        TLRPC.UserFull Y1 = oj7.s1(this.a).Y1(j);
+        if (Y1 != null && e(Y1.birthday) && !wlc.c(Y1)) {
             return true;
         }
         return false;

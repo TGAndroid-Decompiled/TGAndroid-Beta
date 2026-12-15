@@ -1,48 +1,43 @@
 package defpackage;
 
-import java.util.Arrays;
 import java.util.Collection;
-public abstract class ru5 extends su5 {
-    public Object[] a;
-    public int b;
-    public boolean c;
-
-    public ru5(int i) {
-        u7e.b(i, "initialCapacity");
-        this.a = new Object[i];
-        this.b = 0;
+import java.util.HashMap;
+import java.util.Set;
+public abstract class ru5 extends fv5 {
+    public static ru5 g(HashMap hashMap) {
+        int i;
+        Set entrySet = hashMap.entrySet();
+        if (entrySet != null) {
+            i = entrySet.size();
+        } else {
+            i = 4;
+        }
+        ?? kqVar = new kq(i);
+        kqVar.E(entrySet);
+        return kqVar.C();
     }
 
-    public final void c(Object obj) {
-        obj.getClass();
-        e(1);
-        Object[] objArr = this.a;
-        int i = this.b;
-        this.b = i + 1;
-        objArr[i] = obj;
+    @Override
+    public final vu5 f() {
+        ki9 ki9Var = ((ki9) this).n;
+        nv5 nv5Var = ki9Var.b;
+        if (nv5Var == null) {
+            oi9 d = ki9Var.d();
+            ki9Var.b = d;
+            return d;
+        }
+        return nv5Var;
     }
 
-    public final void d(Iterable iterable) {
-        if (iterable instanceof Collection) {
-            Collection collection = (Collection) iterable;
-            e(collection.size());
-            if (collection instanceof tu5) {
-                this.b = ((tu5) collection).i(this.b, this.a);
-                return;
-            }
+    @Override
+    public final Collection values() {
+        ki9 ki9Var = ((ki9) this).n;
+        nv5 nv5Var = ki9Var.b;
+        if (nv5Var == null) {
+            oi9 d = ki9Var.d();
+            ki9Var.b = d;
+            return d;
         }
-        for (Object obj : iterable) {
-            a(obj);
-        }
-    }
-
-    public final void e(int i) {
-        Object[] objArr = this.a;
-        int b = su5.b(objArr.length, this.b + i);
-        if (b <= objArr.length && !this.c) {
-            return;
-        }
-        this.a = Arrays.copyOf(this.a, b);
-        this.c = false;
+        return nv5Var;
     }
 }

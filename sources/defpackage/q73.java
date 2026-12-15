@@ -73,8 +73,8 @@ public abstract class q73 extends BaseAdapter implements Filterable {
         if (this.a) {
             this.c.moveToPosition(i);
             if (view == null) {
-                lpb lpbVar = (lpb) this;
-                view = lpbVar.s.inflate(lpbVar.r, viewGroup, false);
+                npb npbVar = (npb) this;
+                view = npbVar.s.inflate(npbVar.r, viewGroup, false);
             }
             a(view, this.c);
             return view;
@@ -118,18 +118,18 @@ public abstract class q73 extends BaseAdapter implements Filterable {
         if (this.a) {
             if (this.c.moveToPosition(i)) {
                 if (view == null) {
-                    lpb lpbVar = (lpb) this;
-                    view = lpbVar.s.inflate(lpbVar.n, viewGroup, false);
-                    view.setTag(new kpb(view));
-                    ((ImageView) view.findViewById(2131296422)).setImageResource(lpbVar.F);
+                    npb npbVar = (npb) this;
+                    view = npbVar.s.inflate(npbVar.n, viewGroup, false);
+                    view.setTag(new mpb(view));
+                    ((ImageView) view.findViewById(2131296422)).setImageResource(npbVar.F);
                 }
                 a(view, this.c);
                 return view;
             }
-            trb.b(qs9.j(i, "couldn't move cursor to position "));
+            vrb.b(ss9.j(i, "couldn't move cursor to position "));
             return null;
         }
-        trb.b("this should only be called when the cursor is valid");
+        vrb.b("this should only be called when the cursor is valid");
         return null;
     }
 }

@@ -29,7 +29,7 @@ public final class ni3 implements DialogInterface.OnDismissListener {
             default:
                 ImageView imageView = ((PhotoViewer) obj).E3;
                 if (imageView != null) {
-                    imageView.animate().alpha(0.0f).withEndAction(new j38(this, (byte) 25)).setDuration(150L).start();
+                    imageView.animate().alpha(0.0f).withEndAction(new j28(this, (byte) 26)).setDuration(150L).start();
                     return;
                 }
                 return;

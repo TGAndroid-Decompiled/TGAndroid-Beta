@@ -11,12 +11,12 @@ public final class kb4 extends yw3 {
     public int g2;
     public final io h2;
     public final int i2;
-    public final ayb j2;
+    public final cyb j2;
 
-    public kb4(Activity activity, ayb aybVar, int i, ayb aybVar2) {
-        super(activity, aybVar);
+    public kb4(Activity activity, cyb cybVar, int i, cyb cybVar2) {
+        super(activity, cybVar);
         this.i2 = i;
-        this.j2 = aybVar2;
+        this.j2 = cybVar2;
         this.f2 = new fm(this);
         io ioVar = new io(false, true, true);
         this.h2 = ioVar;
@@ -31,11 +31,11 @@ public final class kb4 extends yw3 {
         int i;
         super.dispatchDraw(canvas);
         if (this.g2 < 0) {
-            i = eyb.j7;
+            i = gyb.j7;
         } else {
-            i = eyb.J5;
+            i = gyb.J5;
         }
-        int a = this.f2.a(eyb.u0(i, this.j2), false);
+        int a = this.f2.a(gyb.u0(i, this.j2), false);
         io ioVar = this.h2;
         ioVar.u(a);
         ioVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
@@ -48,14 +48,14 @@ public final class kb4 extends yw3 {
             return;
         }
         menu.removeItem(16908341);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ii6.M0(2131753658, null));
-        spannableStringBuilder.setSpan(new fic(bm.o()), 0, spannableStringBuilder.length(), 33);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ki6.M0(2131753658, null));
+        spannableStringBuilder.setSpan(new hic(bm.o()), 0, spannableStringBuilder.length(), 33);
         menu.add(2131296498, 2131296493, 6, spannableStringBuilder);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ii6.M0(2131748808, null));
-        spannableStringBuilder2.setSpan(new fic(bm.q1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ki6.M0(2131748808, null));
+        spannableStringBuilder2.setSpan(new hic(bm.q1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
         menu.add(2131296498, 2131296499, 7, spannableStringBuilder2);
-        menu.add(2131296498, 2131296500, 8, ii6.M0(2131751703, null));
-        menu.add(2131296498, 2131296505, 9, ii6.M0(2131745979, null));
+        menu.add(2131296498, 2131296500, 8, ki6.M0(2131751703, null));
+        menu.add(2131296498, 2131296505, 9, ki6.M0(2131745979, null));
     }
 
     @Override

@@ -18,7 +18,7 @@ import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
-public final class zp0 implements umc {
+public final class zp0 implements xmc {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -36,7 +36,7 @@ public final class zp0 implements umc {
         String str;
         long j;
         long j2;
-        blb blbVar;
+        dlb dlbVar;
         long j3 = 0;
         String str2 = "NULL_ERROR";
         boolean z2 = true;
@@ -44,7 +44,7 @@ public final class zp0 implements umc {
         switch (this.a) {
             case 0:
                 dq0 dq0Var = (dq0) this.b;
-                smc smcVar = (smc) this.c;
+                vmc vmcVar = (vmc) this.c;
                 Boolean bool = (Boolean) obj;
                 qk0 qk0Var = (qk0) obj2;
                 rk0 rk0Var = (rk0) obj3;
@@ -65,7 +65,7 @@ public final class zp0 implements umc {
                         bool = Boolean.FALSE;
                     }
                 }
-                smcVar.a(bool, str3);
+                vmcVar.a(bool, str3);
                 return;
             case 1:
                 fb2 fb2Var = (fb2) this.b;
@@ -92,7 +92,7 @@ public final class zp0 implements umc {
                     vc0Var.y.setDuration(200L);
                     vc0Var.y.start();
                 }
-                ((yub) view).setChecked(fb2Var.F0);
+                ((avb) view).setChecked(fb2Var.F0);
                 fb2Var.v0(false, true);
                 if (!fb2Var.O0) {
                     TLRPC.Chat chat = fb2Var.x0;
@@ -139,7 +139,7 @@ public final class zp0 implements umc {
                 return;
             case 2:
                 final c cVar = (c) this.b;
-                smc smcVar2 = (smc) this.c;
+                vmc vmcVar2 = (vmc) this.c;
                 TL_wallet.secretPhraseParts secretphraseparts = (TL_wallet.secretPhraseParts) obj;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP = (TLRPC.InputCheckPasswordSRP) obj3;
@@ -148,14 +148,14 @@ public final class zp0 implements umc {
                     if (tL_error != null && (str = tL_error.text) != null) {
                         str2 = str;
                     }
-                    smcVar2.a(null, str2);
+                    vmcVar2.a(null, str2);
                     return;
                 }
-                final f85 f85Var = new f85(smcVar2, (byte) 0);
+                final h85 h85Var = new h85(vmcVar2, (byte) 0);
                 ArrayList<Integer> arrayList = secretphraseparts.dcs;
                 if (arrayList.size() <= 0) {
                     c.m("getSecretPhrase: no secret parts, zero dcs");
-                    f85Var.a(null, "WALLET_SECRET_PARTS_EMPTY");
+                    h85Var.a(null, "WALLET_SECRET_PARTS_EMPTY");
                     return;
                 }
                 final de deVar2 = new de(3, null, c.C());
@@ -171,7 +171,7 @@ public final class zp0 implements umc {
                     TL_wallet.fetchEncryptedSecretPhrasePart fetchencryptedsecretphrasepart = new TL_wallet.fetchEncryptedSecretPhrasePart();
                     fetchencryptedsecretphrasepart.token = secretphraseparts.token;
                     fetchencryptedsecretphrasepart.public_key = key_to_public_key;
-                    ConnectionsManager.getInstance(cVar.a).sendRequestTyped(fetchencryptedsecretphrasepart, new tc((byte) 0), new smc() {
+                    ConnectionsManager.getInstance(cVar.a).sendRequestTyped(fetchencryptedsecretphrasepart, new tc((byte) 0), new vmc() {
                         @Override
                         public final void a(Object obj4, Object obj5) {
                             c cVar2 = c.this;
@@ -181,7 +181,7 @@ public final class zp0 implements umc {
                             TLRPC.TL_error[] tL_errorArr2 = tL_errorArr;
                             int i3 = intValue;
                             long j4 = key_generate_temporary_private_key;
-                            f85 f85Var2 = f85Var;
+                            h85 h85Var2 = h85Var;
                             de deVar3 = deVar2;
                             boolean z3 = true;
                             zArr2[i2] = true;
@@ -197,12 +197,12 @@ public final class zp0 implements umc {
                                 return;
                             }
                             c.S("getSecretPhrase: received all parts");
-                            p pVar = new p(cVar2, deVar3, f85Var2, (byte) 19);
+                            p pVar = new p(cVar2, deVar3, h85Var2, (byte) 19);
                             for (int i5 = 0; i5 < encryptedsecretphrasepartArr2.length; i5++) {
                                 TL_wallet.encryptedSecretPhrasePart encryptedsecretphrasepart = encryptedsecretphrasepartArr2[i5];
                                 if (encryptedsecretphrasepart == null) {
                                     TLRPC.TL_error tL_error2 = tL_errorArr2[i5];
-                                    StringBuilder l = qs9.l(i5, "getSecretPhrase: part ", ": ");
+                                    StringBuilder l = ss9.l(i5, "getSecretPhrase: part ", ": ");
                                     String str5 = tL_error2.text;
                                     String str6 = "NULL_ERROR";
                                     if (str5 == null) {
@@ -217,7 +217,7 @@ public final class zp0 implements umc {
                                     pVar.a(null, str6);
                                     return;
                                 } else if (encryptedsecretphrasepart.data.length < 33) {
-                                    StringBuilder l2 = qs9.l(i5, "getSecretPhrase: part ", " length < 33 (len=");
+                                    StringBuilder l2 = ss9.l(i5, "getSecretPhrase: part ", " length < 33 (len=");
                                     l2.append(encryptedsecretphrasepartArr2[i5].data.length);
                                     l2.append(")");
                                     c.m(l2.toString());
@@ -225,14 +225,14 @@ public final class zp0 implements umc {
                                     return;
                                 }
                             }
-                            Utilities.d.b(new sg7(cVar2, encryptedsecretphrasepartArr2, j4, pVar, (byte) 8));
+                            Utilities.d.b(new ug7(cVar2, encryptedsecretphrasepartArr2, j4, pVar, (byte) 8));
                         }
                     }, intValue, 0);
                 }
                 return;
             case 3:
                 c cVar2 = (c) this.b;
-                w3d w3dVar = (w3d) this.c;
+                y3d y3dVar = (y3d) this.c;
                 TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
                 TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP2 = (TLRPC.InputCheckPasswordSRP) obj3;
@@ -246,15 +246,15 @@ public final class zp0 implements umc {
                     if (str6 != null) {
                         str2 = str6;
                     }
-                    w3dVar.a(str2);
+                    y3dVar.a(str2);
                     return;
                 }
                 cVar2.D0(walletState);
-                w3dVar.a(null);
+                y3dVar.a(null);
                 return;
             case 4:
                 c cVar3 = (c) this.b;
-                uo9 uo9Var = (uo9) this.c;
+                wo9 wo9Var = (wo9) this.c;
                 TL_wallet.WalletState walletState2 = (TL_wallet.WalletState) obj;
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
                 TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP3 = (TLRPC.InputCheckPasswordSRP) obj3;
@@ -263,44 +263,44 @@ public final class zp0 implements umc {
                     if (str7 != null) {
                         str2 = str7;
                     }
-                    uo9Var.a(str2);
+                    wo9Var.a(str2);
                     return;
                 }
                 cVar3.D0(walletState2);
                 cVar3.c0();
-                uo9Var.a(null);
+                wo9Var.a(null);
                 return;
             case 5:
-                td8 td8Var = (td8) this.b;
-                gg6 gg6Var = (gg6) this.c;
+                vd8 vd8Var = (vd8) this.b;
+                ig6 ig6Var = (ig6) this.c;
                 Boolean bool2 = (Boolean) obj;
                 Boolean bool3 = (Boolean) obj3;
-                int i2 = td8Var.O;
+                int i2 = vd8Var.O;
                 if (((Boolean) obj2).booleanValue()) {
                     TL_phone.deleteGroupCallParticipantMessages deletegroupcallparticipantmessages = new TL_phone.deleteGroupCallParticipantMessages();
-                    deletegroupcallparticipantmessages.call = td8Var.P;
-                    deletegroupcallparticipantmessages.participant = mj7.s1(i2).j1(gg6Var.c);
+                    deletegroupcallparticipantmessages.call = vd8Var.P;
+                    deletegroupcallparticipantmessages.participant = oj7.s1(i2).j1(ig6Var.c);
                     deletegroupcallparticipantmessages.report_spam = bool2.booleanValue();
                     ConnectionsManager.getInstance(i2).sendRequest(deletegroupcallparticipantmessages, null);
-                    long j4 = gg6Var.c;
-                    ArrayList arrayList2 = td8Var.r;
-                    ArrayList arrayList3 = td8Var.s;
+                    long j4 = ig6Var.c;
+                    ArrayList arrayList2 = vd8Var.r;
+                    ArrayList arrayList3 = vd8Var.s;
                     int i3 = 0;
                     boolean z3 = false;
                     while (i3 < arrayList2.size()) {
-                        if (((gg6) arrayList2.get(i3)).c == j4) {
-                            gg6 gg6Var2 = (gg6) arrayList2.get(i3);
+                        if (((ig6) arrayList2.get(i3)).c == j4) {
+                            ig6 ig6Var2 = (ig6) arrayList2.get(i3);
                             j2 = j3;
                             int i4 = 0;
                             while (true) {
                                 if (i4 < arrayList3.size()) {
-                                    if (((hg6) arrayList3.get(i4)).f.contains(gg6Var2)) {
-                                        ((hg6) arrayList3.get(i4)).f.remove(gg6Var2);
-                                        if (((hg6) arrayList3.get(i4)).f.isEmpty()) {
+                                    if (((jg6) arrayList3.get(i4)).f.contains(ig6Var2)) {
+                                        ((jg6) arrayList3.get(i4)).f.remove(ig6Var2);
+                                        if (((jg6) arrayList3.get(i4)).f.isEmpty()) {
                                             arrayList3.remove(i4);
                                             z3 = true;
                                         } else {
-                                            td8Var.l();
+                                            vd8Var.l();
                                         }
                                     } else {
                                         i4++;
@@ -308,7 +308,7 @@ public final class zp0 implements umc {
                                 }
                             }
                             arrayList2.remove(i3);
-                            td8Var.e.O(true);
+                            vd8Var.e.O(true);
                             i3--;
                         } else {
                             j2 = j3;
@@ -319,65 +319,65 @@ public final class zp0 implements umc {
                     j = j3;
                     if (z3) {
                         ConnectionsManager.getInstance(i2).getCurrentTime();
-                        Collections.sort(arrayList3, new v23(td8Var));
-                        td8Var.n.O(true);
-                        td8Var.s();
+                        Collections.sort(arrayList3, new v23(vd8Var));
+                        vd8Var.n.O(true);
+                        vd8Var.s();
                     }
                 } else {
                     j = 0;
                     TL_phone.deleteGroupCallMessages deletegroupcallmessages = new TL_phone.deleteGroupCallMessages();
-                    deletegroupcallmessages.call = td8Var.P;
-                    deletegroupcallmessages.messages.add(Integer.valueOf(gg6Var.a));
+                    deletegroupcallmessages.call = vd8Var.P;
+                    deletegroupcallmessages.messages.add(Integer.valueOf(ig6Var.a));
                     ConnectionsManager.getInstance(i2).sendRequest(deletegroupcallmessages, null);
-                    td8Var.b(gg6Var.a);
+                    vd8Var.b(ig6Var.a);
                 }
                 if (bool3.booleanValue()) {
-                    if (td8Var.N >= j) {
-                        mj7.s1(i2).u(td8Var.N);
+                    if (vd8Var.N >= j) {
+                        oj7.s1(i2).u(vd8Var.N);
                         return;
                     } else {
-                        mj7.s1(i2).c0(-td8Var.N, mj7.s1(i2).j1(gg6Var.c), true, null);
+                        oj7.s1(i2).c0(-vd8Var.N, oj7.s1(i2).j1(ig6Var.c), true, null);
                         return;
                     }
                 }
                 return;
             default:
-                nlb nlbVar = (nlb) this.b;
+                plb plbVar = (plb) this.b;
                 kd1 kd1Var = (kd1) this.c;
                 File file = (File) obj;
                 String str8 = (String) obj2;
                 Long l = (Long) obj3;
-                xlb xlbVar = nlbVar.S1;
-                mlb mlbVar = xlbVar.Y0;
-                if (mlbVar != null) {
-                    mlbVar.P = false;
-                    mlbVar.b();
-                    mlb mlbVar2 = xlbVar.Y0;
-                    mlbVar2.m(0L);
-                    u2c u2cVar = mlbVar2.G;
-                    if (u2cVar != null) {
-                        u2cVar.setProgress(0L);
+                zlb zlbVar = plbVar.S1;
+                olb olbVar = zlbVar.Y0;
+                if (olbVar != null) {
+                    olbVar.P = false;
+                    olbVar.b();
+                    olb olbVar2 = zlbVar.Y0;
+                    olbVar2.m(0L);
+                    w2c w2cVar = olbVar2.G;
+                    if (w2cVar != null) {
+                        w2cVar.setProgress(0L);
                     }
                 }
-                gib gibVar = xlbVar.L1;
-                if (gibVar != null) {
-                    gibVar.o0 = file;
-                    gibVar.p0 = str8;
-                    gibVar.q0 = l.longValue();
-                    gib gibVar2 = xlbVar.L1;
-                    gibVar2.s0 = 0.0f;
-                    gibVar2.t0 = 1.0f;
-                    gibVar2.r0 = 0L;
-                    gibVar2.u0 = 1.0f;
-                    xlbVar.t();
-                    if (xlbVar.Y0 != null && (blbVar = xlbVar.w1) != null) {
-                        oy9 d0 = blbVar.d0(xlbVar.L1.p0, true);
-                        nlbVar.setHasRoundVideo(true);
-                        xlbVar.Y0.s(xlbVar.L1, d0, true);
+                iib iibVar = zlbVar.L1;
+                if (iibVar != null) {
+                    iibVar.o0 = file;
+                    iibVar.p0 = str8;
+                    iibVar.q0 = l.longValue();
+                    iib iibVar2 = zlbVar.L1;
+                    iibVar2.s0 = 0.0f;
+                    iibVar2.t0 = 1.0f;
+                    iibVar2.r0 = 0L;
+                    iibVar2.u0 = 1.0f;
+                    zlbVar.t();
+                    if (zlbVar.Y0 != null && (dlbVar = zlbVar.w1) != null) {
+                        qy9 d0 = dlbVar.d0(zlbVar.L1.p0, true);
+                        plbVar.setHasRoundVideo(true);
+                        zlbVar.Y0.s(zlbVar.L1, d0, true);
                         bm.r(kd1Var.h);
                         kd1Var.a.destroy(true, null);
                         d0.setDraw(false);
-                        kd1Var.post(new ek9(kd1Var, d0, (byte) 28));
+                        kd1Var.post(new gk9(kd1Var, d0, (byte) 28));
                         return;
                     }
                     kd1Var.a(false);

@@ -27,7 +27,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
-public final class fd4 extends FrameLayout implements s06 {
+public final class fd4 extends FrameLayout implements u06 {
     public static final int R0 = 0;
     public final Rect A0;
     public final ad4[] B0;
@@ -57,7 +57,7 @@ public final class fd4 extends FrameLayout implements s06 {
     public boolean O0;
     public bd4 P;
     public boolean P0;
-    public bb7 Q;
+    public db7 Q;
     public boolean Q0;
     public ArrayList R;
     public ArrayList S;
@@ -67,7 +67,7 @@ public final class fd4 extends FrameLayout implements s06 {
     public boolean W;
     public final int a;
     public int a0;
-    public final ayb b;
+    public final cyb b;
     public boolean b0;
     public final mf0 c;
     public int c0;
@@ -105,7 +105,7 @@ public final class fd4 extends FrameLayout implements s06 {
     public float y0;
     public boolean z0;
 
-    public fd4(int i, ayb aybVar, Context context) {
+    public fd4(int i, cyb cybVar, Context context) {
         super(context);
         this.d = new zc4[3];
         this.e = new TextView[3];
@@ -125,23 +125,23 @@ public final class fd4 extends FrameLayout implements s06 {
         this.L0 = new TextPaint(1);
         this.N0 = new tc4(this, (byte) 0);
         this.a = i;
-        this.b = aybVar;
+        this.b = cybVar;
         setWillNotDraw(false);
         mf0 mf0Var = new mf0(context);
         this.c = mf0Var;
         mf0Var.setRoundRadius(bm.M(8.0f));
         addView(mf0Var);
-        int i3 = eyb.A6;
+        int i3 = gyb.A6;
         TextView textView = new TextView(context);
         z(textView, 15, i3);
         this.h = textView;
-        sv7.i(textView);
+        uv7.i(textView);
         textView.setTypeface(bm.o());
         textView.setSingleLine(true);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView.setEllipsize(truncateAt);
         addView(textView);
-        int i4 = eyb.k9;
+        int i4 = gyb.k9;
         TextView textView2 = new TextView(context);
         z(textView2, 13, i4);
         this.n = textView2;
@@ -154,37 +154,37 @@ public final class fd4 extends FrameLayout implements s06 {
         textView3.setCompoundDrawablePadding(bm.M(3.0f));
         Drawable mutate = context.getDrawable(2131232434).mutate();
         this.H = mutate;
-        mutate.setColorFilter(new PorterDuffColorFilter(eyb.u0(i4, aybVar), PorterDuff.Mode.SRC_IN));
+        mutate.setColorFilter(new PorterDuffColorFilter(gyb.u0(i4, cybVar), PorterDuff.Mode.SRC_IN));
         mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
         textView3.setCompoundDrawables(mutate, null, null, null);
         addView(textView3);
-        ed4 ed4Var = new ed4(i4, aybVar, context);
+        ed4 ed4Var = new ed4(i4, cybVar, context);
         this.x = ed4Var;
         ed4Var.setSingleLine(true);
         ed4Var.setEllipsize(truncateAt);
         addView(ed4Var);
-        ed4 ed4Var2 = new ed4(eyb.s6, aybVar, context);
+        ed4 ed4Var2 = new ed4(gyb.s6, cybVar, context);
         this.y = ed4Var2;
         ed4Var2.setMaxLines(2);
         ed4Var2.setEllipsize(truncateAt);
-        int i5 = eyb.D6;
-        ed4Var2.setLinkTextColor(eyb.u0(i5, aybVar));
+        int i5 = gyb.D6;
+        ed4Var2.setLinkTextColor(gyb.u0(i5, cybVar));
         addView(ed4Var2);
         an anVar = new an(context);
         anVar.setCacheType(26);
-        z(anVar, 15, eyb.a9);
+        z(anVar, 15, gyb.a9);
         this.s = anVar;
-        sv7.i(anVar);
+        uv7.i(anVar);
         anVar.setMaxLines(3);
         anVar.setEllipsize(truncateAt);
         anVar.setGravity(8388659);
         addView(anVar);
         b6 b6Var = new b6(context, (byte) 13);
         this.I = b6Var;
-        final md4 md4Var = new md4(context, aybVar);
+        final md4 md4Var = new md4(context, cybVar);
         this.J = md4Var;
         md4Var.setMonoCopier(new uc4(this));
-        md4Var.setOnLinkPressListener(new fd6(this) {
+        md4Var.setOnLinkPressListener(new hd6(this) {
             public final fd4 b;
 
             {
@@ -193,7 +193,7 @@ public final class fd4 extends FrameLayout implements s06 {
 
             @Override
             public final void a(ClickableSpan clickableSpan) {
-                bb7 bb7Var;
+                db7 db7Var;
                 boolean b;
                 String url;
                 byte b2 = r3;
@@ -201,9 +201,9 @@ public final class fd4 extends FrameLayout implements s06 {
                 switch (b2) {
                     case 0:
                         bd4 bd4Var = fd4Var.P;
-                        if (bd4Var != null && (bb7Var = fd4Var.Q) != null) {
-                            if (!((it7) bd4Var).X1(bb7Var, clickableSpan)) {
-                                ((it7) fd4Var.P).s3.f(md4Var, fd4Var.Q, fd4Var.R, clickableSpan, false);
+                        if (bd4Var != null && (db7Var = fd4Var.Q) != null) {
+                            if (!((kt7) bd4Var).X1(db7Var, clickableSpan)) {
+                                ((kt7) fd4Var.P).s3.f(md4Var, fd4Var.Q, fd4Var.R, clickableSpan, false);
                                 return;
                             }
                             return;
@@ -215,56 +215,56 @@ public final class fd4 extends FrameLayout implements s06 {
                             md4 md4Var2 = md4Var;
                             md4Var2.performHapticFeedback(0);
                             bd4 bd4Var2 = fd4Var.P;
-                            bb7 bb7Var2 = fd4Var.Q;
+                            db7 db7Var2 = fd4Var.Q;
                             ArrayList arrayList = fd4Var.R;
-                            it7 it7Var = (it7) bd4Var2;
-                            nt7 nt7Var = it7Var.F3;
-                            kt7 kt7Var = (kt7) nt7Var.W.get(nt7.D1(it7Var.o3, bb7Var2));
-                            if (kt7Var != null) {
-                                b = kt7Var.b();
+                            kt7 kt7Var = (kt7) bd4Var2;
+                            pt7 pt7Var = kt7Var.F3;
+                            mt7 mt7Var = (mt7) pt7Var.W.get(pt7.D1(kt7Var.o3, db7Var2));
+                            if (mt7Var != null) {
+                                b = mt7Var.b();
                             } else {
-                                b = nt7Var.V.b();
+                                b = pt7Var.V.b();
                             }
                             if (!b) {
-                                cu7 cu7Var = it7Var.s3;
-                                nt7 nt7Var2 = cu7Var.a;
-                                if (clickableSpan != null && nt7Var2.getParentActivity() != null) {
-                                    if (clickableSpan instanceof pic) {
-                                        if (!cu7Var.c(bb7Var2, clickableSpan)) {
-                                            cu7Var.f(md4Var2, bb7Var2, arrayList, clickableSpan, true);
+                                eu7 eu7Var = kt7Var.s3;
+                                pt7 pt7Var2 = eu7Var.a;
+                                if (clickableSpan != null && pt7Var2.getParentActivity() != null) {
+                                    if (clickableSpan instanceof ric) {
+                                        if (!eu7Var.c(db7Var2, clickableSpan)) {
+                                            eu7Var.f(md4Var2, db7Var2, arrayList, clickableSpan, true);
                                             return;
                                         }
                                         return;
                                     } else if (clickableSpan instanceof ls4) {
                                         ls4 ls4Var = (ls4) clickableSpan;
-                                        cu7Var.j(md4Var2, bb7Var2, arrayList, ls4Var, ls4Var.b);
+                                        eu7Var.j(md4Var2, db7Var2, arrayList, ls4Var, ls4Var.b);
                                         return;
-                                    } else if (clickableSpan instanceof mic) {
-                                        String url2 = ((mic) clickableSpan).getURL();
+                                    } else if (clickableSpan instanceof oic) {
+                                        String url2 = ((oic) clickableSpan).getURL();
                                         if (url2 != null) {
                                             if (url2.startsWith("tel:")) {
-                                                cu7Var.l(md4Var2, clickableSpan, url2.substring(4));
+                                                eu7Var.l(md4Var2, clickableSpan, url2.substring(4));
                                                 return;
                                             } else if (url2.startsWith("tonaddress:")) {
-                                                cu7Var.m(md4Var2, clickableSpan, url2.substring(11));
+                                                eu7Var.m(md4Var2, clickableSpan, url2.substring(11));
                                                 return;
                                             } else if (url2.startsWith("card:")) {
-                                                cu7Var.i(md4Var2, clickableSpan, url2.substring(5));
+                                                eu7Var.i(md4Var2, clickableSpan, url2.substring(5));
                                                 return;
                                             } else if (!url2.startsWith("/") && !url2.startsWith("video") && !url2.startsWith("audio")) {
                                                 if (url2.startsWith("@")) {
                                                     String substring = url2.substring(1);
-                                                    hu1 d = cu7Var.d(md4Var2, clickableSpan);
-                                                    TLObject c2 = cu7Var.a().c2(substring);
-                                                    xn1 xn1Var = new xn1(cu7Var, d, md4Var2, substring, clickableSpan, (byte) 7);
-                                                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(nt7Var2.getCurrentAccount());
+                                                    hu1 d = eu7Var.d(md4Var2, clickableSpan);
+                                                    TLObject c2 = eu7Var.a().c2(substring);
+                                                    xn1 xn1Var = new xn1(eu7Var, d, md4Var2, substring, clickableSpan, (byte) 7);
+                                                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(pt7Var2.getCurrentAccount());
                                                     TL_account.checkUsername checkusername = new TL_account.checkUsername();
                                                     checkusername.username = substring;
-                                                    d.b = new rv2(connectionsManager, connectionsManager.sendRequest(checkusername, new vo0(cu7Var, c2, xn1Var, substring, connectionsManager, d, (byte) 3)), (byte) 2);
+                                                    d.b = new rv2(connectionsManager, connectionsManager.sendRequest(checkusername, new vo0(eu7Var, c2, xn1Var, substring, connectionsManager, d, (byte) 3)), (byte) 2);
                                                     d.d();
                                                     return;
                                                 }
-                                                cu7Var.k(md4Var2, bb7Var2, arrayList, clickableSpan, url2);
+                                                eu7Var.k(md4Var2, db7Var2, arrayList, clickableSpan, url2);
                                                 return;
                                             } else {
                                                 return;
@@ -273,10 +273,10 @@ public final class fd4 extends FrameLayout implements s06 {
                                         return;
                                     } else if ((clickableSpan instanceof URLSpan) && (url = ((URLSpan) clickableSpan).getURL()) != null) {
                                         if (url.startsWith("tel:")) {
-                                            cu7Var.l(md4Var2, clickableSpan, url.substring(4));
+                                            eu7Var.l(md4Var2, clickableSpan, url.substring(4));
                                             return;
                                         } else {
-                                            cu7Var.k(md4Var2, bb7Var2, arrayList, clickableSpan, url);
+                                            eu7Var.k(md4Var2, db7Var2, arrayList, clickableSpan, url);
                                             return;
                                         }
                                     } else {
@@ -291,7 +291,7 @@ public final class fd4 extends FrameLayout implements s06 {
                 }
             }
         });
-        md4Var.setOnLinkLongPressListener(new fd6(this) {
+        md4Var.setOnLinkLongPressListener(new hd6(this) {
             public final fd4 b;
 
             {
@@ -300,7 +300,7 @@ public final class fd4 extends FrameLayout implements s06 {
 
             @Override
             public final void a(ClickableSpan clickableSpan) {
-                bb7 bb7Var;
+                db7 db7Var;
                 boolean b;
                 String url;
                 byte b2 = r3;
@@ -308,9 +308,9 @@ public final class fd4 extends FrameLayout implements s06 {
                 switch (b2) {
                     case 0:
                         bd4 bd4Var = fd4Var.P;
-                        if (bd4Var != null && (bb7Var = fd4Var.Q) != null) {
-                            if (!((it7) bd4Var).X1(bb7Var, clickableSpan)) {
-                                ((it7) fd4Var.P).s3.f(md4Var, fd4Var.Q, fd4Var.R, clickableSpan, false);
+                        if (bd4Var != null && (db7Var = fd4Var.Q) != null) {
+                            if (!((kt7) bd4Var).X1(db7Var, clickableSpan)) {
+                                ((kt7) fd4Var.P).s3.f(md4Var, fd4Var.Q, fd4Var.R, clickableSpan, false);
                                 return;
                             }
                             return;
@@ -322,56 +322,56 @@ public final class fd4 extends FrameLayout implements s06 {
                             md4 md4Var2 = md4Var;
                             md4Var2.performHapticFeedback(0);
                             bd4 bd4Var2 = fd4Var.P;
-                            bb7 bb7Var2 = fd4Var.Q;
+                            db7 db7Var2 = fd4Var.Q;
                             ArrayList arrayList = fd4Var.R;
-                            it7 it7Var = (it7) bd4Var2;
-                            nt7 nt7Var = it7Var.F3;
-                            kt7 kt7Var = (kt7) nt7Var.W.get(nt7.D1(it7Var.o3, bb7Var2));
-                            if (kt7Var != null) {
-                                b = kt7Var.b();
+                            kt7 kt7Var = (kt7) bd4Var2;
+                            pt7 pt7Var = kt7Var.F3;
+                            mt7 mt7Var = (mt7) pt7Var.W.get(pt7.D1(kt7Var.o3, db7Var2));
+                            if (mt7Var != null) {
+                                b = mt7Var.b();
                             } else {
-                                b = nt7Var.V.b();
+                                b = pt7Var.V.b();
                             }
                             if (!b) {
-                                cu7 cu7Var = it7Var.s3;
-                                nt7 nt7Var2 = cu7Var.a;
-                                if (clickableSpan != null && nt7Var2.getParentActivity() != null) {
-                                    if (clickableSpan instanceof pic) {
-                                        if (!cu7Var.c(bb7Var2, clickableSpan)) {
-                                            cu7Var.f(md4Var2, bb7Var2, arrayList, clickableSpan, true);
+                                eu7 eu7Var = kt7Var.s3;
+                                pt7 pt7Var2 = eu7Var.a;
+                                if (clickableSpan != null && pt7Var2.getParentActivity() != null) {
+                                    if (clickableSpan instanceof ric) {
+                                        if (!eu7Var.c(db7Var2, clickableSpan)) {
+                                            eu7Var.f(md4Var2, db7Var2, arrayList, clickableSpan, true);
                                             return;
                                         }
                                         return;
                                     } else if (clickableSpan instanceof ls4) {
                                         ls4 ls4Var = (ls4) clickableSpan;
-                                        cu7Var.j(md4Var2, bb7Var2, arrayList, ls4Var, ls4Var.b);
+                                        eu7Var.j(md4Var2, db7Var2, arrayList, ls4Var, ls4Var.b);
                                         return;
-                                    } else if (clickableSpan instanceof mic) {
-                                        String url2 = ((mic) clickableSpan).getURL();
+                                    } else if (clickableSpan instanceof oic) {
+                                        String url2 = ((oic) clickableSpan).getURL();
                                         if (url2 != null) {
                                             if (url2.startsWith("tel:")) {
-                                                cu7Var.l(md4Var2, clickableSpan, url2.substring(4));
+                                                eu7Var.l(md4Var2, clickableSpan, url2.substring(4));
                                                 return;
                                             } else if (url2.startsWith("tonaddress:")) {
-                                                cu7Var.m(md4Var2, clickableSpan, url2.substring(11));
+                                                eu7Var.m(md4Var2, clickableSpan, url2.substring(11));
                                                 return;
                                             } else if (url2.startsWith("card:")) {
-                                                cu7Var.i(md4Var2, clickableSpan, url2.substring(5));
+                                                eu7Var.i(md4Var2, clickableSpan, url2.substring(5));
                                                 return;
                                             } else if (!url2.startsWith("/") && !url2.startsWith("video") && !url2.startsWith("audio")) {
                                                 if (url2.startsWith("@")) {
                                                     String substring = url2.substring(1);
-                                                    hu1 d = cu7Var.d(md4Var2, clickableSpan);
-                                                    TLObject c2 = cu7Var.a().c2(substring);
-                                                    xn1 xn1Var = new xn1(cu7Var, d, md4Var2, substring, clickableSpan, (byte) 7);
-                                                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(nt7Var2.getCurrentAccount());
+                                                    hu1 d = eu7Var.d(md4Var2, clickableSpan);
+                                                    TLObject c2 = eu7Var.a().c2(substring);
+                                                    xn1 xn1Var = new xn1(eu7Var, d, md4Var2, substring, clickableSpan, (byte) 7);
+                                                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(pt7Var2.getCurrentAccount());
                                                     TL_account.checkUsername checkusername = new TL_account.checkUsername();
                                                     checkusername.username = substring;
-                                                    d.b = new rv2(connectionsManager, connectionsManager.sendRequest(checkusername, new vo0(cu7Var, c2, xn1Var, substring, connectionsManager, d, (byte) 3)), (byte) 2);
+                                                    d.b = new rv2(connectionsManager, connectionsManager.sendRequest(checkusername, new vo0(eu7Var, c2, xn1Var, substring, connectionsManager, d, (byte) 3)), (byte) 2);
                                                     d.d();
                                                     return;
                                                 }
-                                                cu7Var.k(md4Var2, bb7Var2, arrayList, clickableSpan, url2);
+                                                eu7Var.k(md4Var2, db7Var2, arrayList, clickableSpan, url2);
                                                 return;
                                             } else {
                                                 return;
@@ -380,10 +380,10 @@ public final class fd4 extends FrameLayout implements s06 {
                                         return;
                                     } else if ((clickableSpan instanceof URLSpan) && (url = ((URLSpan) clickableSpan).getURL()) != null) {
                                         if (url.startsWith("tel:")) {
-                                            cu7Var.l(md4Var2, clickableSpan, url.substring(4));
+                                            eu7Var.l(md4Var2, clickableSpan, url.substring(4));
                                             return;
                                         } else {
-                                            cu7Var.k(md4Var2, bb7Var2, arrayList, clickableSpan, url);
+                                            eu7Var.k(md4Var2, db7Var2, arrayList, clickableSpan, url);
                                             return;
                                         }
                                     } else {
@@ -398,19 +398,19 @@ public final class fd4 extends FrameLayout implements s06 {
                 }
             }
         });
-        md4Var.setTextSize(1, hoa.S0);
-        gzb.X(md4Var, i3, aybVar);
-        md4Var.setLinkTextColor(eyb.u0(i5, aybVar));
+        md4Var.setTextSize(1, joa.S0);
+        izb.X(md4Var, i3, cybVar);
+        md4Var.setLinkTextColor(gyb.u0(i5, cybVar));
         md4Var.setIncludeFontPadding(false);
         md4Var.setGravity(8388659);
-        sv7.i(md4Var);
+        uv7.i(md4Var);
         b6Var.addView(md4Var);
         addView(b6Var);
-        int i6 = eyb.h6;
+        int i6 = gyb.h6;
         TextView textView4 = new TextView(context);
         z(textView4, 15, i6);
         this.w = textView4;
-        textView4.setText(ii6.M0(2131744973, null));
+        textView4.setText(ki6.M0(2131744973, null));
         textView4.setSingleLine(true);
         addView(textView4);
         kd kdVar = new kd((byte) 20, context, this);
@@ -440,7 +440,7 @@ public final class fd4 extends FrameLayout implements s06 {
             TextView[] textViewArr = this.e;
             if (i2 < textViewArr.length) {
                 TextView xc4Var = new xc4(context);
-                z(xc4Var, 12, eyb.A6);
+                z(xc4Var, 12, gyb.A6);
                 xc4Var.setTextColor(-1);
                 xc4Var.setGravity(17);
                 textViewArr[i2] = xc4Var;
@@ -456,9 +456,9 @@ public final class fd4 extends FrameLayout implements s06 {
         }
     }
 
-    public static String E(bb7 bb7Var) {
-        TLRPC.Document F0 = bb7Var.F0();
-        if (bb7.N4(bb7Var.k) && F0 != null) {
+    public static String E(db7 db7Var) {
+        TLRPC.Document F0 = db7Var.F0();
+        if (db7.N4(db7Var.k) && F0 != null) {
             ArrayList<TLRPC.DocumentAttribute> arrayList = F0.attributes;
             int size = arrayList.size();
             int i = 0;
@@ -491,11 +491,11 @@ public final class fd4 extends FrameLayout implements s06 {
         return spannableStringBuilder;
     }
 
-    public static float c(bb7 bb7Var) {
+    public static float c(db7 db7Var) {
         int i;
         int i2;
         ArrayList<TLRPC.PhotoSize> arrayList;
-        TLRPC.Document F0 = bb7Var.F0();
+        TLRPC.Document F0 = db7Var.F0();
         if (F0 != null) {
             ArrayList<TLRPC.DocumentAttribute> arrayList2 = F0.attributes;
             int size = arrayList2.size();
@@ -516,7 +516,7 @@ public final class fd4 extends FrameLayout implements s06 {
             i2 = 0;
         }
         if (i <= 0 || i2 <= 0) {
-            TLRPC.Photo s = s(bb7Var);
+            TLRPC.Photo s = s(db7Var);
             TLRPC.PhotoSize photoSize = null;
             if (s != null) {
                 arrayList = s.sizes;
@@ -540,39 +540,39 @@ public final class fd4 extends FrameLayout implements s06 {
     }
 
     public static int l() {
-        return bm.M(hoa.S0 + 44);
+        return bm.M(joa.S0 + 44);
     }
 
     public static int n() {
-        if (ii6.a0) {
+        if (ki6.a0) {
             return bm.M(14.0f);
         }
         return l();
     }
 
-    public static boolean o(bb7 bb7Var) {
-        if (bb7Var.I1 != null) {
+    public static boolean o(db7 db7Var) {
+        if (db7Var.I1 != null) {
             return true;
         }
-        TLRPC.Photo s = s(bb7Var);
+        TLRPC.Photo s = s(db7Var);
         if (s != null) {
             return !s.sizes.isEmpty();
         }
-        TLRPC.Document F0 = bb7Var.F0();
+        TLRPC.Document F0 = db7Var.F0();
         if (F0 != null && !F0.thumbs.isEmpty()) {
             return true;
         }
         return false;
     }
 
-    public static TLRPC.Photo s(bb7 bb7Var) {
+    public static TLRPC.Photo s(db7 db7Var) {
         TLRPC.Photo photo;
         TLRPC.WebPage webPage;
-        TLRPC.Message message = bb7Var.k;
+        TLRPC.Message message = db7Var.k;
         if (message != null && message.rich_message != null) {
-            return bb7.D1(message);
+            return db7.D1(message);
         }
-        TLRPC.MessageMedia o1 = bb7.o1(message);
+        TLRPC.MessageMedia o1 = db7.o1(message);
         if (o1 != null) {
             photo = o1.photo;
         } else {
@@ -585,15 +585,15 @@ public final class fd4 extends FrameLayout implements s06 {
     }
 
     public static int t() {
-        return Math.max(11, hoa.S0 - 1);
+        return Math.max(11, joa.S0 - 1);
     }
 
     public static float u(float f, float f2, float f3) {
         return Math.max(0.0f, Math.min(1.0f, (f - f2) / (f3 - f2)));
     }
 
-    public static boolean y(defpackage.mf0 r13, defpackage.bb7 r14, int r15, boolean r16, java.lang.String r17, boolean r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fd4.y(mf0, bb7, int, boolean, java.lang.String, boolean):boolean");
+    public static boolean y(defpackage.mf0 r13, defpackage.db7 r14, int r15, boolean r16, java.lang.String r17, boolean r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fd4.y(mf0, db7, int, boolean, java.lang.String, boolean):boolean");
     }
 
     public final float A(float f, float f2) {
@@ -605,22 +605,22 @@ public final class fd4 extends FrameLayout implements s06 {
     }
 
     public final void B() {
-        bb7 bb7Var;
+        db7 db7Var;
         float f;
         boolean z;
         bd4 bd4Var = this.P;
-        if (bd4Var != null && (bb7Var = this.Q) != null) {
-            it7 it7Var = (it7) bd4Var;
-            nt7 nt7Var = it7Var.F3;
-            kt7 kt7Var = (kt7) nt7Var.W.get(nt7.D1(it7Var.o3, bb7Var));
-            if (kt7Var == null) {
-                kt7Var = nt7Var.V;
+        if (bd4Var != null && (db7Var = this.Q) != null) {
+            kt7 kt7Var = (kt7) bd4Var;
+            pt7 pt7Var = kt7Var.F3;
+            mt7 mt7Var = (mt7) pt7Var.W.get(pt7.D1(kt7Var.o3, db7Var));
+            if (mt7Var == null) {
+                mt7Var = pt7Var.V;
             }
-            float f2 = kt7Var.a;
-            it7 it7Var2 = (it7) this.P;
-            kt7 kt7Var2 = (kt7) it7Var2.F3.X.get(nt7.D1(it7Var2.o3, this.Q));
-            if (kt7Var2 != null) {
-                f = kt7Var2.a;
+            float f2 = mt7Var.a;
+            kt7 kt7Var2 = (kt7) this.P;
+            mt7 mt7Var2 = (mt7) kt7Var2.F3.X.get(pt7.D1(kt7Var2.o3, this.Q));
+            if (mt7Var2 != null) {
+                f = mt7Var2.a;
             } else {
                 f = 0.0f;
             }
@@ -646,7 +646,7 @@ public final class fd4 extends FrameLayout implements s06 {
                         if (i >= arrayList2.size()) {
                             break;
                         }
-                        if (bb7.N4(((bb7) arrayList.get(i)).k)) {
+                        if (db7.N4(((db7) arrayList.get(i)).k)) {
                             ImageReceiver imageReceiver = ((mf0) arrayList2.get(i)).getImageReceiver();
                             imageReceiver.u0 = z;
                             if (z) {
@@ -681,7 +681,7 @@ public final class fd4 extends FrameLayout implements s06 {
                 if (i2 >= arrayList2.size()) {
                     break;
                 }
-                if (bb7.N4(((bb7) arrayList.get(i2)).k)) {
+                if (db7.N4(((db7) arrayList.get(i2)).k)) {
                     fn m = ((mf0) arrayList2.get(i2)).getImageReceiver().m();
                     if (m != null && (i = m.d[4]) > 0) {
                         ((xc4) this.N.get(i2)).d(bm.h0(Math.max(0, (i - m.o()) / 1000), false, false));
@@ -809,7 +809,7 @@ public final class fd4 extends FrameLayout implements s06 {
 
     public final void a() {
         int i = this.F0;
-        int i2 = hoa.S0;
+        int i2 = joa.S0;
         if (i == i2) {
             return;
         }
@@ -824,10 +824,10 @@ public final class fd4 extends FrameLayout implements s06 {
         drawable.setBounds(0, 0, Math.round(drawable.getIntrinsicWidth() * f2), Math.round(drawable.getIntrinsicHeight() * f2));
         textView.setCompoundDrawables(drawable, null, null, null);
         this.s.setTextSize(1, t());
-        this.J.setTextSize(1, hoa.S0);
+        this.J.setTextSize(1, joa.S0);
         this.w.setTextSize(1, t());
         this.x.setTextSize(1, f);
-        this.y.setTextSize(1, hoa.S0 - 1);
+        this.y.setTextSize(1, joa.S0 - 1);
     }
 
     public final void b(boolean z) {
@@ -862,7 +862,7 @@ public final class fd4 extends FrameLayout implements s06 {
             j(canvas);
             return;
         }
-        boolean z = ii6.a0;
+        boolean z = ki6.a0;
         int width = getWidth();
         int height = getHeight();
         if (z) {
@@ -873,9 +873,9 @@ public final class fd4 extends FrameLayout implements s06 {
             f = f4;
             f2 = 0.0f;
         }
-        int i = eyb.xi;
-        ayb aybVar = this.b;
-        int u0 = eyb.u0(i, aybVar);
+        int i = gyb.xi;
+        cyb cybVar = this.b;
+        int u0 = gyb.u0(i, cybVar);
         Paint paint = this.K0;
         paint.setColor(u0);
         float f6 = height;
@@ -885,7 +885,7 @@ public final class fd4 extends FrameLayout implements s06 {
             this.M0 = mutate;
             mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
         }
-        String M0 = ii6.M0(2131747954, null);
+        String M0 = ki6.M0(2131747954, null);
         float f7 = 1.0f;
         float min = Math.min(1.0f, f4 / bm.M(88.0f));
         if (z) {
@@ -921,7 +921,7 @@ public final class fd4 extends FrameLayout implements s06 {
             f4 = -f4;
         }
         canvas.translate(f4, 0.0f);
-        paint.setColor(eyb.u0(eyb.X5, aybVar));
+        paint.setColor(gyb.u0(gyb.X5, cybVar));
         canvas.drawRect(0.0f, 0.0f, width, f6, paint);
         super.dispatchDraw(canvas);
         k(canvas);
@@ -949,11 +949,11 @@ public final class fd4 extends FrameLayout implements s06 {
         return new FrameLayout.LayoutParams(-2, -2);
     }
 
-    public ArrayList<bb7> getMedia() {
+    public ArrayList<db7> getMedia() {
         return this.O;
     }
 
-    public bb7 getMessage() {
+    public db7 getMessage() {
         return this.Q;
     }
 
@@ -970,12 +970,12 @@ public final class fd4 extends FrameLayout implements s06 {
         return (textView.getScaleY() * textView.getMeasuredHeight()) + textView.getY();
     }
 
-    public final boolean h(bb7 bb7Var) {
-        if (bb7.N4(bb7Var.k) && !bb7Var.i4()) {
-            boolean z = hoa.a;
-            if (ze6.e(1024) && !bb7Var.z3() && !bb7Var.u2()) {
-                if (!bb7Var.z0 && !bb7Var.y0) {
-                    if (bb7Var.B() && lt3.q(this.a).d(bb7Var)) {
+    public final boolean h(db7 db7Var) {
+        if (db7.N4(db7Var.k) && !db7Var.i4()) {
+            boolean z = joa.a;
+            if (bf6.e(1024) && !db7Var.z3() && !db7Var.u2()) {
+                if (!db7Var.z0 && !db7Var.y0) {
+                    if (db7Var.B() && lt3.q(this.a).d(db7Var)) {
                         return true;
                     }
                     return false;
@@ -1002,10 +1002,10 @@ public final class fd4 extends FrameLayout implements s06 {
     public final void j(Canvas canvas) {
         if (this.b0 && !this.P0) {
             float X1 = bm.X1(this.d0, bm.M(14.0f), l());
-            if (ii6.a0) {
-                canvas.drawLine(0.0f, getHeight() - 1, getWidth() - X1, getHeight() - 1, eyb.h0);
+            if (ki6.a0) {
+                canvas.drawLine(0.0f, getHeight() - 1, getWidth() - X1, getHeight() - 1, gyb.h0);
             } else {
-                canvas.drawLine(X1, getHeight() - 1, getWidth(), getHeight() - 1, eyb.h0);
+                canvas.drawLine(X1, getHeight() - 1, getWidth(), getHeight() - 1, gyb.h0);
             }
         }
     }
@@ -1119,10 +1119,10 @@ public final class fd4 extends FrameLayout implements s06 {
             M3 = bm.M(6.0f) + ed4Var.getMeasuredWidth();
         }
         this.u0 = A(f2, M3);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(Math.max(0, (int) (bm.X1(f, e37.x(Math.round(((((hoa.S0 * 2.0f) + 13.0f) / 3.0f) * 16.0f) / 15.0f) + 12, i9, ceil) - Math.round(this.u0), ((l - ceil) - M2) - bm.M(8.0f)) / bm.U1(0.8666667f, 1.0f, this.d0))), Integer.MIN_VALUE);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(Math.max(0, (int) (bm.X1(f, g37.x(Math.round(((((joa.S0 * 2.0f) + 13.0f) / 3.0f) * 16.0f) / 15.0f) + 12, i9, ceil) - Math.round(this.u0), ((l - ceil) - M2) - bm.M(8.0f)) / bm.U1(0.8666667f, 1.0f, this.d0))), Integer.MIN_VALUE);
         TextView textView3 = this.h;
         textView3.measure(makeMeasureSpec2, 0);
-        this.i0 = bm.M(5.0f) + bm.M(10.0f) + Math.max(bm.M(Math.round(((((hoa.S0 * 2.0f) + 13.0f) / 3.0f) * 16.0f) / 15.0f)), Math.max(textView.getMeasuredHeight(), Math.round(textView3.getMeasuredHeight() * 0.8666667f)));
+        this.i0 = bm.M(5.0f) + bm.M(10.0f) + Math.max(bm.M(Math.round(((((joa.S0 * 2.0f) + 13.0f) / 3.0f) * 16.0f) / 15.0f)), Math.max(textView.getMeasuredHeight(), Math.round(textView3.getMeasuredHeight() * 0.8666667f)));
         this.j0 = bm.M(4.0f) + bm.M(12.0f) + Math.max(bm.M(20.0f), Math.max(textView3.getMeasuredHeight(), Math.max(textView.getMeasuredHeight(), textView2.getMeasuredHeight())));
         int makeMeasureSpec3 = View.MeasureSpec.makeMeasureSpec(l, Integer.MIN_VALUE);
         ed4 ed4Var2 = this.y;
@@ -1141,7 +1141,7 @@ public final class fd4 extends FrameLayout implements s06 {
         int i11 = 1073741824;
         this.s.measure(View.MeasureSpec.makeMeasureSpec(i9, 1073741824), 0);
         this.r0 = A(this.n0, anVar.getMeasuredHeight());
-        int E = dt8.E(2.0f, bm.M(72.0f), 2);
+        int E = ft8.E(2.0f, bm.M(72.0f), 2);
         int M11 = bm.M(11.0f) + Math.round(this.r0) + this.i0;
         if (this.T) {
             i3 = bm.M(94.0f);
@@ -1191,7 +1191,7 @@ public final class fd4 extends FrameLayout implements s06 {
         if (size2 == 0) {
             this.E0 = 0;
         } else if (size2 == 1) {
-            float c = c((bb7) arrayList.get(0));
+            float c = c((db7) arrayList.get(0));
             float f3 = l;
             float min = Math.min(f3 / c, Math.min(bm.M(420.0f), 1.25f * f3));
             this.H0[0] = (int) Math.min(f3, c * min);
@@ -1202,12 +1202,12 @@ public final class fd4 extends FrameLayout implements s06 {
             int i12 = 0;
             int i13 = 0;
             while (i12 < size2) {
-                float c2 = c((bb7) arrayList.get(i12));
+                float c2 = c((db7) arrayList.get(i12));
                 this.G0[i12] = i13;
                 int[] iArr2 = this.H0;
                 float f5 = this.E0;
                 iArr2[i12] = (int) Math.min(f4, Math.max(f5 * 0.5f, Math.min(f5 * 1.6f, f5 * c2)));
-                i13 = qs9.v(4.0f, this.H0[i12], i13);
+                i13 = ss9.v(4.0f, this.H0[i12], i13);
                 i12++;
                 i11 = 1073741824;
             }
@@ -1232,8 +1232,8 @@ public final class fd4 extends FrameLayout implements s06 {
             }
             i16 = M8 + i15 + this.E0;
         }
-        this.h0 = e37.e(12.0f, i16, bm.M(hoa.S0 + 44));
-        int M13 = bm.M(hoa.S0 + 20);
+        this.h0 = g37.e(12.0f, i16, bm.M(joa.S0 + 44));
+        int M13 = bm.M(joa.S0 + 20);
         this.c.measure(View.MeasureSpec.makeMeasureSpec(M13, 1073741824), View.MeasureSpec.makeMeasureSpec(M13, 1073741824));
         int i18 = 0;
         while (true) {
@@ -1303,8 +1303,8 @@ public final class fd4 extends FrameLayout implements s06 {
                     String[] strArr = this.I0;
                     Point point = bm.q;
                     strArr[i] = ((int) (Math.min(point.x, point.y) / bm.p)) + "_" + ((int) (min * 1.34f));
-                    bb7 bb7Var = (bb7) arrayList.get(i);
-                    boolean h = h(bb7Var);
+                    db7 db7Var = (db7) arrayList.get(i);
+                    boolean h = h(db7Var);
                     ArrayList arrayList2 = this.M;
                     if (h) {
                         mf0 mf0Var = (mf0) arrayList2.get(i);
@@ -1314,32 +1314,32 @@ public final class fd4 extends FrameLayout implements s06 {
                         } else {
                             z2 = z3;
                         }
-                        TLRPC.Document F0 = bb7Var.F0();
-                        tt5 tt5Var = null;
+                        TLRPC.Document F0 = db7Var.F0();
+                        vt5 vt5Var = null;
                         TLRPC.PhotoSize x = xf4.x(F0.thumbs, bm.a1(z3), z3, null, r2);
                         TLRPC.PhotoSize x2 = xf4.x(F0.thumbs, 40, z3, null, z3);
                         ImageReceiver imageReceiver = mf0Var.getImageReceiver();
                         imageReceiver.x0 = r2;
                         imageReceiver.u0 = z2;
                         imageReceiver.M(r2);
-                        tt5 b = tt5.b(F0);
-                        tt5 c = tt5.c(x, F0);
+                        vt5 b = vt5.b(F0);
+                        vt5 c = vt5.c(x, F0);
                         if (x2 != null && x2 != x) {
-                            tt5Var = tt5.c(x2, F0);
+                            vt5Var = vt5.c(x2, F0);
                         }
-                        imageReceiver.Y(b, "g", c, str, tt5Var, jo4.o(str, "_b"), bb7Var.I1, F0.size, null, bb7Var, 0);
+                        imageReceiver.Y(b, "g", c, str, vt5Var, jo4.o(str, "_b"), db7Var.I1, F0.size, null, db7Var, 0);
                         if (z2) {
                             imageReceiver.w0(false);
                         }
                     } else {
-                        y((mf0) arrayList2.get(i), bb7Var, bm.a1(z3), false, this.I0[i], false);
+                        y((mf0) arrayList2.get(i), db7Var, bm.a1(z3), false, this.I0[i], false);
                     }
                     i++;
                     r2 = 1;
                     z3 = false;
                 }
                 for (int i2 = 0; i2 < this.a0 && i2 < arrayList.size(); i2++) {
-                    y(this.d[i2], (bb7) arrayList.get(i2), bm.a1(false), false, this.I0[i2], true);
+                    y(this.d[i2], (db7) arrayList.get(i2), bm.a1(false), false, this.I0[i2], true);
                 }
                 if (this.d0 >= 1.0f) {
                     z = true;
@@ -1356,7 +1356,7 @@ public final class fd4 extends FrameLayout implements s06 {
         float f4;
         int measuredWidth = view.getMeasuredWidth();
         int measuredHeight = view.getMeasuredHeight();
-        if (ii6.a0) {
+        if (ki6.a0) {
             f4 = measuredWidth;
         } else {
             f4 = 0.0f;
@@ -1365,7 +1365,7 @@ public final class fd4 extends FrameLayout implements s06 {
         view.setPivotY(0.0f);
         view.setScaleX(f3);
         view.setScaleY(f3);
-        if (ii6.a0) {
+        if (ki6.a0) {
             f = (getMeasuredWidth() - f) - measuredWidth;
         }
         int floor = (int) Math.floor(f);
@@ -1379,8 +1379,8 @@ public final class fd4 extends FrameLayout implements s06 {
         this.P = bd4Var;
     }
 
-    public void setMessage(bb7 bb7Var) {
-        x(bb7Var, null);
+    public void setMessage(db7 db7Var) {
+        x(db7Var, null);
     }
 
     @Override
@@ -1414,11 +1414,11 @@ public final class fd4 extends FrameLayout implements s06 {
         }
     }
 
-    public final void x(bb7 bb7Var, ArrayList arrayList) {
+    public final void x(db7 db7Var, ArrayList arrayList) {
         TLObject X1;
         String str;
         int i;
-        bj7 bj7Var;
+        dj7 dj7Var;
         int u0;
         CharSequence charSequence;
         String P;
@@ -1443,17 +1443,17 @@ public final class fd4 extends FrameLayout implements s06 {
         boolean z5;
         ArrayList arrayList4 = arrayList;
         a();
-        this.Q = bb7Var;
-        TLRPC.Message message = bb7Var.k;
-        long B0 = bb7.B0(message);
+        this.Q = db7Var;
+        TLRPC.Message message = db7Var.k;
+        long B0 = db7.B0(message);
         int i8 = (B0 > 0L ? 1 : (B0 == 0L ? 0 : -1));
         int i9 = this.a;
         if (i8 < 0) {
-            X1 = mj7.s1(i9).M0(Long.valueOf(-B0));
+            X1 = oj7.s1(i9).M0(Long.valueOf(-B0));
         } else {
-            X1 = mj7.s1(i9).X1(Long.valueOf(B0));
+            X1 = oj7.s1(i9).X1(Long.valueOf(B0));
         }
-        ad0 ad0Var = new ad0((ayb) null);
+        ad0 ad0Var = new ad0((cyb) null);
         if (X1 instanceof TLRPC.Chat) {
             TLRPC.Chat chat = (TLRPC.Chat) X1;
             ad0Var.p(chat);
@@ -1462,32 +1462,32 @@ public final class fd4 extends FrameLayout implements s06 {
         } else if (X1 instanceof TLRPC.User) {
             TLRPC.User user = (TLRPC.User) X1;
             ad0Var.q(user);
-            str = tlc.r(user);
-            i = tlc.f(user);
+            str = wlc.r(user);
+            i = wlc.f(user);
         } else {
             str = "";
             i = 0;
         }
-        ayb aybVar = this.b;
+        cyb cybVar = this.b;
         if (i < 7) {
-            u0 = eyb.u0(eyb.l8[i], aybVar);
+            u0 = gyb.u0(gyb.l8[i], cybVar);
         } else {
-            cj7 cj7Var = mj7.s1(i9).H3;
-            if (cj7Var != null) {
-                bj7Var = cj7Var.d(i);
+            ej7 ej7Var = oj7.s1(i9).H3;
+            if (ej7Var != null) {
+                dj7Var = ej7Var.d(i);
             } else {
-                bj7Var = null;
+                dj7Var = null;
             }
-            if (bj7Var != null) {
-                u0 = bj7Var.e(0, aybVar);
+            if (dj7Var != null) {
+                u0 = dj7Var.e(0, cybVar);
             } else {
-                u0 = eyb.u0(eyb.l8[0], aybVar);
+                u0 = gyb.u0(gyb.l8[0], cybVar);
             }
         }
         this.c0 = u0;
         this.c.g(X1, ad0Var);
-        ArrayList arrayList5 = bb7Var.a2;
-        if (arrayList5 == null || arrayList5.isEmpty() || (charSequence = bm.y1(str, arrayList5, aybVar)) == null) {
+        ArrayList arrayList5 = db7Var.a2;
+        if (arrayList5 == null || arrayList5.isEmpty() || (charSequence = bm.y1(str, arrayList5, cybVar)) == null) {
             charSequence = str;
         }
         TextView textView2 = this.h;
@@ -1495,14 +1495,14 @@ public final class fd4 extends FrameLayout implements s06 {
         long j = message.date;
         long currentTimeMillis = (System.currentTimeMillis() / 1000) - j;
         if (currentTimeMillis >= 3600 && currentTimeMillis < 86400) {
-            P = ii6.G((int) (currentTimeMillis / 3600), "ShortHoursAgo", new Object[0]);
+            P = ki6.G((int) (currentTimeMillis / 3600), "ShortHoursAgo", new Object[0]);
         } else {
-            P = ii6.P(j);
+            P = ki6.P(j);
         }
         this.n.setText(P);
         int i10 = message.views;
         if (i10 > 0) {
-            str2 = ii6.S(null, i10);
+            str2 = ki6.S(null, i10);
         } else {
             str2 = null;
         }
@@ -1518,7 +1518,7 @@ public final class fd4 extends FrameLayout implements s06 {
         boolean z6 = true;
         if (arrayList4 == null || arrayList4.size() <= 1) {
             arrayList4 = new ArrayList(1);
-            arrayList4.add(bb7Var);
+            arrayList4.add(db7Var);
         }
         this.R = arrayList4;
         ArrayList arrayList6 = this.O;
@@ -1528,9 +1528,9 @@ public final class fd4 extends FrameLayout implements s06 {
         while (i11 < size) {
             Object obj = arrayList4.get(i11);
             i11++;
-            bb7 bb7Var2 = (bb7) obj;
-            if (o(bb7Var2)) {
-                arrayList6.add(bb7Var2);
+            db7 db7Var2 = (db7) obj;
+            if (o(db7Var2)) {
+                arrayList6.add(db7Var2);
             }
         }
         i();
@@ -1559,9 +1559,9 @@ public final class fd4 extends FrameLayout implements s06 {
             }
             zc4 zc4Var = zc4VarArr[i7];
             zc4Var.setImageDrawable(null);
-            if (y(zc4Var, (bb7) arrayList4.get(i13), bm.M(72.0f), true, "72_72", false)) {
-                textViewArr[this.a0].setText(E((bb7) arrayList4.get(i13)));
-                if (bb7.N4(((bb7) arrayList4.get(i13)).k) && !h((bb7) arrayList4.get(i13))) {
+            if (y(zc4Var, (db7) arrayList4.get(i13), bm.M(72.0f), true, "72_72", false)) {
+                textViewArr[this.a0].setText(E((db7) arrayList4.get(i13)));
+                if (db7.N4(((db7) arrayList4.get(i13)).k) && !h((db7) arrayList4.get(i13))) {
                     z5 = true;
                 } else {
                     z5 = false;
@@ -1627,7 +1627,7 @@ public final class fd4 extends FrameLayout implements s06 {
             kd kdVar = this.L;
             kdVar.addView(zc4Var3);
             xc4 xc4Var2 = new xc4(getContext());
-            z(xc4Var2, 12, eyb.A6);
+            z(xc4Var2, 12, gyb.A6);
             xc4Var2.setTextColor(-1);
             xc4Var2.setGravity(17);
             xc4Var2.setTag(Integer.valueOf(arrayList3.size()));
@@ -1651,7 +1651,7 @@ public final class fd4 extends FrameLayout implements s06 {
             }
             mf0Var.setVisibility(i3);
             if (z3) {
-                str3 = E((bb7) arrayList6.get(i16));
+                str3 = E((db7) arrayList6.get(i16));
             } else {
                 str3 = null;
             }
@@ -1666,7 +1666,7 @@ public final class fd4 extends FrameLayout implements s06 {
             }
             textView5.setVisibility(i4);
             zc4 zc4Var4 = (zc4) mf0Var;
-            if (z3 && bb7.N4(((bb7) arrayList6.get(i16)).k) && !h((bb7) arrayList6.get(i16))) {
+            if (z3 && db7.N4(((db7) arrayList6.get(i16)).k) && !h((db7) arrayList6.get(i16))) {
                 z4 = true;
             } else {
                 z4 = false;
@@ -1682,17 +1682,17 @@ public final class fd4 extends FrameLayout implements s06 {
         setContentDescription(str + ", " + ((Object) textView.getText()) + ", " + ((Object) this.s.getText()));
         bd4 bd4Var = this.P;
         if (bd4Var != null) {
-            it7 it7Var = (it7) bd4Var;
-            nt7 nt7Var = it7Var.F3;
-            kt7 kt7Var = (kt7) nt7Var.W.get(nt7.D1(it7Var.o3, bb7Var));
-            if (kt7Var == null) {
-                kt7Var = nt7Var.V;
+            kt7 kt7Var = (kt7) bd4Var;
+            pt7 pt7Var = kt7Var.F3;
+            mt7 mt7Var = (mt7) pt7Var.W.get(pt7.D1(kt7Var.o3, db7Var));
+            if (mt7Var == null) {
+                mt7Var = pt7Var.V;
             }
-            this.d0 = Math.max(0.0f, Math.min(1.0f, kt7Var.a));
-            it7 it7Var2 = (it7) this.P;
-            kt7 kt7Var2 = (kt7) it7Var2.F3.X.get(nt7.D1(it7Var2.o3, bb7Var));
-            if (kt7Var2 != null) {
-                f = kt7Var2.a;
+            this.d0 = Math.max(0.0f, Math.min(1.0f, mt7Var.a));
+            kt7 kt7Var2 = (kt7) this.P;
+            mt7 mt7Var2 = (mt7) kt7Var2.F3.X.get(pt7.D1(kt7Var2.o3, db7Var));
+            if (mt7Var2 != null) {
+                f = mt7Var2.a;
             } else {
                 f = 0.0f;
             }
@@ -1706,7 +1706,7 @@ public final class fd4 extends FrameLayout implements s06 {
 
     public final void z(TextView textView, int i, int i2) {
         textView.setTextSize(1, i);
-        gzb.X(textView, i2, this.b);
+        izb.X(textView, i2, this.b);
         textView.setIncludeFontPadding(false);
         textView.setElegantTextHeight(false);
         int i3 = Build.VERSION.SDK_INT;

@@ -14,12 +14,12 @@ public final class uk0 extends d60 {
         if (weakReference.get() != null && !((wk0) weakReference.get()).m && ((wk0) weakReference.get()).l) {
             wk0 wk0Var = (wk0) weakReference.get();
             ak0 ak0Var = new ak0(i, charSequence);
-            dq7 dq7Var = wk0Var.q;
-            if (dq7Var == null) {
-                dq7Var = new dq7();
-                wk0Var.q = dq7Var;
+            fq7 fq7Var = wk0Var.q;
+            if (fq7Var == null) {
+                fq7Var = new fq7();
+                wk0Var.q = fq7Var;
             }
-            wk0.f(dq7Var, ak0Var);
+            wk0.f(fq7Var, ak0Var);
         }
     }
 
@@ -31,18 +31,18 @@ public final class uk0 extends d60 {
             if (qk0Var.b == -1) {
                 rk0 rk0Var = qk0Var.a;
                 int c = ((wk0) weakReference.get()).c();
-                if ((c & 32767) != 0 && !n3e.b(c)) {
+                if ((c & 32767) != 0 && !p3e.b(c)) {
                     i = 2;
                 }
                 qk0Var = new qk0(rk0Var, i);
             }
             wk0 wk0Var = (wk0) weakReference.get();
-            dq7 dq7Var = wk0Var.p;
-            if (dq7Var == null) {
-                dq7Var = new dq7();
-                wk0Var.p = dq7Var;
+            fq7 fq7Var = wk0Var.p;
+            if (fq7Var == null) {
+                fq7Var = new fq7();
+                wk0Var.p = fq7Var;
             }
-            wk0.f(dq7Var, qk0Var);
+            wk0.f(fq7Var, qk0Var);
         }
     }
 }

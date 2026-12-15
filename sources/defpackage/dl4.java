@@ -23,11 +23,11 @@ public final class dl4 extends ImageView {
             case 0:
                 super.onDraw(canvas);
                 el4 el4Var = (el4) this.c;
-                oh6 oh6Var = el4Var.s;
+                qh6 qh6Var = el4Var.s;
                 if (el4Var.r) {
                     int i = this.b / 2;
-                    oh6Var.setBounds(i, i, getWidth() - i, getHeight() - i);
-                    oh6Var.draw(canvas);
+                    qh6Var.setBounds(i, i, getWidth() - i, getHeight() - i);
+                    qh6Var.draw(canvas);
                     return;
                 }
                 return;
@@ -43,7 +43,7 @@ public final class dl4 extends ImageView {
             case 1:
                 super.onInitializeAccessibilityEvent(accessibilityEvent);
                 if (accessibilityEvent.getEventType() == 32768) {
-                    ((se5) ((rh5) this.c).d).h1.x(this.b, true);
+                    ((ue5) ((th5) this.c).d).h1.x(this.b, true);
                     return;
                 }
                 return;

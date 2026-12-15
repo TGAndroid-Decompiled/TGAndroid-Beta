@@ -1,103 +1,105 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Matrix;
 import java.nio.ByteBuffer;
-import java.util.ArrayList;
+import java.nio.FloatBuffer;
 import java.util.Arrays;
-import java.util.BitSet;
-public final class vxa implements uxa {
-    public int a;
-    public int b;
-    public int c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object g;
-    public final Object h;
+public final class vxa implements wxa {
+    public final float[] a;
+    public float[] b;
+    public float[] c;
+    public float[] d;
+    public double e;
+    public double f;
+    public double g;
+    public final yxa h;
 
-    public vxa(Canvas canvas) {
-        this.e = new BitSet();
-        this.f = new Matrix();
-        this.g = new ArrayList();
-        this.h = new ArrayList();
-        this.d = canvas;
+    public vxa(yxa yxaVar) {
+        this.h = yxaVar;
+        int i = yxaVar.h;
+        this.a = new float[i];
+        int i2 = i * yxaVar.b;
+        this.b = new float[i2];
+        this.c = new float[i2];
+        this.d = new float[i2];
     }
 
     @Override
     public final void a(int i, ByteBuffer byteBuffer) {
-        wxa wxaVar = (wxa) this.h;
-        byteBuffer.asShortBuffer().get((short[]) this.e, wxaVar.j * wxaVar.b, i / 2);
+        FloatBuffer asFloatBuffer = byteBuffer.asFloatBuffer();
+        float[] fArr = this.b;
+        yxa yxaVar = this.h;
+        asFloatBuffer.get(fArr, yxaVar.j * yxaVar.b, i / 4);
         byteBuffer.position(byteBuffer.position() + i);
     }
 
     @Override
     public final void b(int i, ByteBuffer byteBuffer) {
-        int i2 = ((wxa) this.h).b;
-        byteBuffer.asShortBuffer().put((short[]) this.f, 0, i * i2);
-        byteBuffer.position(((i << 1) * i2) + byteBuffer.position());
+        FloatBuffer asFloatBuffer = byteBuffer.asFloatBuffer();
+        float[] fArr = this.c;
+        int i2 = this.h.b;
+        asFloatBuffer.put(fArr, 0, i * i2);
+        byteBuffer.position(((i << 2) * i2) + byteBuffer.position());
     }
 
     @Override
     public final void c(int i, int i2) {
-        for (int i3 = 0; i3 < ((wxa) this.h).b * i2; i3++) {
-            ((short[]) this.e)[i + i3] = 0;
+        for (int i3 = 0; i3 < this.h.b * i2; i3++) {
+            this.b[i + i3] = 0.0f;
         }
     }
 
     @Override
     public final void d(int i, int i2) {
-        short[] sArr = (short[]) this.e;
-        wxa wxaVar = (wxa) this.h;
-        int i3 = wxaVar.h / i2;
-        int i4 = wxaVar.b;
+        yxa yxaVar = this.h;
+        int i3 = yxaVar.h / i2;
+        int i4 = yxaVar.b;
         int i5 = i2 * i4;
         int i6 = i * i4;
         for (int i7 = 0; i7 < i3; i7++) {
-            int i8 = 0;
-            for (int i9 = 0; i9 < i5; i9++) {
-                i8 += sArr[(i7 * i5) + i6 + i9];
+            double d = 0.0d;
+            for (int i8 = 0; i8 < i5; i8++) {
+                d += this.b[(i7 * i5) + i6 + i8];
             }
-            ((short[]) this.d)[i7] = (short) (i8 / i5);
+            this.a[i7] = (float) (d / i5);
         }
     }
 
     @Override
     public final int e(int i, int i2, int i3) {
-        return s((short[]) this.e, i, i2, i3);
+        return s(i, i2, i3, this.b);
     }
 
     @Override
     public final void f() {
-        this.c = this.a;
+        this.g = this.e;
     }
 
     @Override
     public final void flush() {
-        this.c = 0;
-        this.a = 0;
-        this.b = 0;
+        this.g = 0.0d;
+        this.e = 0.0d;
+        this.f = 0.0d;
     }
 
     @Override
     public final Object g() {
-        return (short[]) this.e;
+        return this.b;
     }
 
     @Override
     public final Object h() {
-        return (short[]) this.f;
+        return this.c;
     }
 
     @Override
     public final void i(int i) {
-        this.f = r((short[]) this.f, ((wxa) this.h).k, i);
+        this.c = r(this.h.k, i, this.c);
     }
 
     @Override
     public final boolean j() {
-        int i = this.a;
-        if (i != 0 && ((wxa) this.h).p != 0 && this.b <= i * 3 && (i << 1) > this.c * 3) {
+        double d = this.e;
+        if (d != 0.0d && this.h.p != 0 && this.f <= d * 3.0d && d * 2.0d > this.g * 3.0d) {
             return true;
         }
         return false;
@@ -107,18 +109,18 @@ public final class vxa implements uxa {
     public final void k(long j, int i, long j2) {
         int i2 = 0;
         while (true) {
-            wxa wxaVar = (wxa) this.h;
-            int i3 = wxaVar.b;
+            yxa yxaVar = this.h;
+            int i3 = yxaVar.b;
             if (i2 < i3) {
-                short[] sArr = (short[]) this.g;
+                float[] fArr = this.d;
                 int i4 = (i * i3) + i2;
-                short s = sArr[i4];
-                short s2 = sArr[i4 + i3];
-                int i5 = wxaVar.m;
+                float f = fArr[i4];
+                float f2 = fArr[i4 + i3];
+                int i5 = yxaVar.m;
                 long j3 = (i5 + 1) * j2;
-                long j4 = j3 - (wxaVar.n * j);
+                long j4 = j3 - (yxaVar.n * j);
                 long j5 = j3 - (i5 * j2);
-                ((short[]) this.f)[(wxaVar.k * i3) + i2] = (short) ((((j5 - j4) * s2) + (s * j4)) / j5);
+                this.c[(yxaVar.k * i3) + i2] = ((((float) (j5 - j4)) * f2) + (((float) j4) * f)) / ((float) j5);
                 i2++;
             } else {
                 return;
@@ -128,19 +130,19 @@ public final class vxa implements uxa {
 
     @Override
     public final Object l() {
-        return (short[]) this.g;
+        return this.d;
     }
 
     @Override
     public final void m(int i, int i2, int i3, int i4, int i5) {
-        short[] sArr = (short[]) this.f;
-        short[] sArr2 = (short[]) this.e;
+        float[] fArr = this.c;
+        float[] fArr2 = this.b;
         for (int i6 = 0; i6 < i2; i6++) {
             int i7 = (i3 * i2) + i6;
             int i8 = (i5 * i2) + i6;
             int i9 = (i4 * i2) + i6;
             for (int i10 = 0; i10 < i; i10++) {
-                sArr[i7] = (short) (((sArr2[i8] * i10) + ((i - i10) * sArr2[i9])) / i);
+                fArr[i7] = ((fArr2[i8] * i10) + (fArr2[i9] * (i - i10))) / i;
                 i7 += i2;
                 i9 += i2;
                 i8 += i2;
@@ -150,87 +152,61 @@ public final class vxa implements uxa {
 
     @Override
     public final void n(int i) {
-        this.g = r((short[]) this.g, ((wxa) this.h).l, i);
+        this.d = r(this.h.l, i, this.d);
     }
 
     @Override
     public final int o() {
-        return 2;
+        return 4;
     }
 
     @Override
     public final void p(int i) {
-        this.e = r((short[]) this.e, ((wxa) this.h).j, i);
+        this.b = r(this.h.j, i, this.b);
     }
 
     @Override
     public final int q(int i, int i2) {
-        return s((short[]) this.d, 0, i, i2);
+        return s(0, i, i2, this.a);
     }
 
-    public final short[] r(short[] sArr, int i, int i2) {
-        int length = sArr.length;
-        int i3 = ((wxa) this.h).b;
+    public final float[] r(int i, int i2, float[] fArr) {
+        int length = fArr.length;
+        int i3 = this.h.b;
         int i4 = length / i3;
         if (i + i2 <= i4) {
-            return sArr;
+            return fArr;
         }
-        return Arrays.copyOf(sArr, (((i4 * 3) / 2) + i2) * i3);
+        return Arrays.copyOf(fArr, (((i4 * 3) / 2) + i2) * i3);
     }
 
-    public final int s(short[] sArr, int i, int i2, int i3) {
-        int i4 = i * ((wxa) this.h).b;
-        int i5 = 255;
-        int i6 = 1;
-        int i7 = 0;
-        int i8 = 0;
-        while (i2 <= i3) {
-            int i9 = 0;
-            for (int i10 = 0; i10 < i2; i10++) {
-                i9 += Math.abs(sArr[i4 + i10] - sArr[(i4 + i2) + i10]);
+    public final int s(int i, int i2, int i3, float[] fArr) {
+        int i4 = this.h.b * i;
+        double d = 1.0d;
+        int i5 = 0;
+        double d2 = 0.0d;
+        int i6 = 255;
+        int i7 = i2;
+        while (i7 <= i3) {
+            double d3 = 0.0d;
+            for (int i8 = 0; i8 < i7; i8++) {
+                d3 += Math.abs(fArr[i4 + i8] - fArr[(i4 + i7) + i8]);
             }
-            if (i9 * i7 < i6 * i2) {
-                i7 = i2;
-                i6 = i9;
+            int i9 = i4;
+            double d4 = i7;
+            if (i5 * d3 < d * d4) {
+                i5 = i7;
+                d = d3;
             }
-            if (i9 * i5 > i8 * i2) {
-                i5 = i2;
-                i8 = i9;
+            if (i6 * d3 > d4 * d2) {
+                i6 = i7;
+                d2 = d3;
             }
-            i2++;
+            i7++;
+            i4 = i9;
         }
-        this.a = i6 / i7;
-        this.b = i8 / i5;
-        return i7;
-    }
-
-    public final void t() {
-        ((Canvas) this.d).restore();
-        ArrayList arrayList = (ArrayList) this.g;
-        ((Matrix) this.f).set((Matrix) jo4.l(1, arrayList));
-        if (((BitSet) this.e).get(arrayList.size())) {
-            this.c--;
-        }
-        this.a--;
-    }
-
-    public final void u(boolean z) {
-        ArrayList arrayList = (ArrayList) this.g;
-        ((BitSet) this.e).set(arrayList.size(), z);
-        if (z) {
-            this.c++;
-        }
-        arrayList.add(new Matrix((Matrix) this.f));
-        this.a++;
-    }
-
-    public vxa(wxa wxaVar) {
-        this.h = wxaVar;
-        int i = wxaVar.h;
-        this.d = new short[i];
-        int i2 = i * wxaVar.b;
-        this.e = new short[i2];
-        this.f = new short[i2];
-        this.g = new short[i2];
+        this.e = d / i5;
+        this.f = d2 / i6;
+        return i5;
     }
 }

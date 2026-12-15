@@ -31,7 +31,7 @@ public final class w93 implements Runnable {
                 DataSettingsActivity dataSettingsActivity2 = this.b;
                 w93 w93Var = new w93(dataSettingsActivity2, (byte) 1);
                 bm.g3(w93Var, 100L);
-                l81.e0(new xec(dataSettingsActivity2, w93Var, System.currentTimeMillis(), (byte) 1));
+                l81.e0(new zec(dataSettingsActivity2, w93Var, System.currentTimeMillis(), (byte) 1));
                 return;
         }
     }

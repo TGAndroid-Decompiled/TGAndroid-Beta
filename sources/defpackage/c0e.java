@@ -1,17 +1,30 @@
 package defpackage;
-public final class c0e implements gz7 {
-    public static final c0e a = new Object();
+public final class c0e extends fkc {
+    public static final Object c = new Object();
+    public Object b;
 
-    static {
-        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)));
+    public c0e(Object obj) {
+        super((byte) 10);
+        this.b = obj;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+    public final boolean hasNext() {
+        if (this.b != c) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        Object obj = this.b;
+        Object obj2 = c;
+        if (obj != obj2) {
+            this.b = obj2;
+            return obj;
+        }
+        j95.p();
+        return null;
     }
 }

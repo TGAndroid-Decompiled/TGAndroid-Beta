@@ -33,7 +33,7 @@ public final class bg implements DialogInterface.OnDismissListener {
         e lastFragment;
         HashMap hashMap;
         HashMap hashMap2;
-        v4d v4dVar;
+        x4d x4dVar;
         byte b = this.a;
         Object obj = this.c;
         Object obj2 = this.b;
@@ -127,7 +127,7 @@ public final class bg implements DialogInterface.OnDismissListener {
                         lastFragment = actionBarLayout.getLastFragment();
                     }
                     try {
-                        String str2 = ii6.D0().B.c;
+                        String str2 = ki6.D0().B.c;
                         if (lastFragment != null) {
                             m41 b0 = m41.b0(lastFragment);
                             if (str2.equals("en")) {
@@ -154,20 +154,20 @@ public final class bg implements DialogInterface.OnDismissListener {
                     }
                     launchActivity.G0 = null;
                 } else if (deVar == launchActivity.E0) {
-                    mj7.e1();
-                    SharedPreferences.Editor edit = mj7.e1().edit();
+                    oj7.e1();
+                    SharedPreferences.Editor edit = oj7.e1().edit();
                     edit.putBoolean("proxy_enabled", false);
                     edit.commit();
                     ConnectionsManager.setProxySettings(false, null);
-                    sv7.e().k(283, new Object[0]);
+                    uv7.e().k(283, new Object[0]);
                     launchActivity.E0 = null;
                 }
                 launchActivity.D0.remove(deVar);
                 return;
             case 11:
-                x77 x77Var = (x77) obj2;
+                z77 z77Var = (z77) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    x77Var.Q();
+                    z77Var.Q();
                     return;
                 }
                 return;
@@ -179,18 +179,18 @@ public final class bg implements DialogInterface.OnDismissListener {
                 }
                 return;
             case 13:
-                vb8 vb8Var = (vb8) obj;
+                xb8 xb8Var = (xb8) obj;
                 if (!((boolean[]) obj2)[0]) {
-                    vb8Var.a(Boolean.FALSE);
+                    xb8Var.a(Boolean.FALSE);
                     return;
                 }
                 return;
             case 14:
-                b9a b9aVar = (b9a) obj2;
+                d9a d9aVar = (d9a) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    b9aVar.a(true);
+                    d9aVar.a(true);
                 }
-                b9aVar.x = null;
+                d9aVar.x = null;
                 return;
             case 15:
                 ((boolean[]) obj2)[0] = true;
@@ -201,16 +201,16 @@ public final class bg implements DialogInterface.OnDismissListener {
                 }
                 return;
             case 16:
-                oda odaVar = (oda) obj2;
+                qda qdaVar = (qda) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    odaVar.a(Boolean.FALSE, null);
+                    qdaVar.a(Boolean.FALSE, null);
                     return;
                 }
                 return;
             case 17:
-                yuc yucVar = (yuc) obj2;
+                avc avcVar = (avc) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    yucVar.u0.b();
+                    avcVar.u0.b();
                     return;
                 }
                 return;
@@ -220,12 +220,12 @@ public final class bg implements DialogInterface.OnDismissListener {
                 e S = LaunchActivity.S();
                 if (S != null) {
                     if (user != null) {
-                        v4dVar = new v4d(user);
+                        x4dVar = new x4d(user);
                     } else {
-                        v4dVar = new v4d(wallettransactionpeeruser.address);
-                        v4dVar.B0(wallettransactionpeeruser.domain);
+                        x4dVar = new x4d(wallettransactionpeeruser.address);
+                        x4dVar.B0(wallettransactionpeeruser.domain);
                     }
-                    S.presentFragment(v4dVar);
+                    S.presentFragment(x4dVar);
                     return;
                 }
                 return;

@@ -1,34 +1,75 @@
 package defpackage;
-public enum gn7 {
-    TERMINATOR(new int[]{0, 0, 0}, 0),
-    NUMERIC(new int[]{10, 12, 14}, 1),
-    ALPHANUMERIC(new int[]{9, 11, 13}, 2),
-    STRUCTURED_APPEND(new int[]{0, 0, 0}, 3),
-    BYTE(new int[]{8, 16, 16}, 4),
-    ECI(new int[]{0, 0, 0}, 7),
-    KANJI(new int[]{8, 10, 12}, 8),
-    FNC1_FIRST_POSITION(new int[]{0, 0, 0}, 5),
-    FNC1_SECOND_POSITION(new int[]{0, 0, 0}, 9),
-    HANZI(new int[]{8, 10, 12}, 13);
-    
-    public final int[] a;
-    public final byte b;
 
-    gn7(int[] iArr, int i) {
-        this.a = iArr;
-        this.b = i;
+import android.util.Pair;
+public final class gn7 implements f8a {
+    public final long[] a;
+    public final long[] b;
+    public final long c;
+
+    public gn7(long j, long[] jArr, long[] jArr2) {
+        this.a = jArr;
+        this.b = jArr2;
+        this.c = j == -9223372036854775807L ? smc.T(jArr2[jArr2.length - 1]) : j;
     }
 
-    public final int a(hoc hocVar) {
-        char c;
-        byte b = hocVar.a;
-        if (b <= 9) {
-            c = 0;
-        } else if (b <= 26) {
-            c = 1;
-        } else {
-            c = 2;
+    public static Pair i(long j, long[] jArr, long[] jArr2) {
+        double d;
+        int f = smc.f(jArr, j, true);
+        long j2 = jArr[f];
+        long j3 = jArr2[f];
+        int i = f + 1;
+        if (i == jArr.length) {
+            return Pair.create(Long.valueOf(j2), Long.valueOf(j3));
         }
-        return this.a[c];
+        long j4 = jArr[i];
+        long j5 = jArr2[i];
+        if (j4 == j2) {
+            d = 0.0d;
+        } else {
+            d = (j - j2) / (j4 - j2);
+        }
+        return Pair.create(Long.valueOf(j), Long.valueOf(((long) (d * (j5 - j3))) + j3));
+    }
+
+    @Override
+    public final long a() {
+        return -1L;
+    }
+
+    @Override
+    public final long b() {
+        return 0L;
+    }
+
+    @Override
+    public final long c(long j) {
+        return smc.T(((Long) i(j, this.a, this.b).second).longValue());
+    }
+
+    @Override
+    public final boolean d() {
+        return true;
+    }
+
+    @Override
+    public final boolean e() {
+        return false;
+    }
+
+    @Override
+    public final z7a f(long j) {
+        Pair i = i(smc.i0(smc.j(j, 0L, this.c)), this.b, this.a);
+        c8a c8aVar = new c8a(smc.T(((Long) i.first).longValue()), ((Long) i.second).longValue());
+        return new z7a(c8aVar, c8aVar);
+    }
+
+    @Override
+    public final int g() {
+        return -2147483647;
+    }
+
+    @Override
+    public final long h() {
+        return this.c;
     }
 }

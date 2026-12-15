@@ -22,9 +22,9 @@ public final class h63 implements ScaleGestureDetector.OnScaleGestureListener {
         int i = (int) (up4Var.i() * up4Var.C);
         layoutParams.width = i;
         up4Var.A = i;
-        en8 en8Var = up4Var.b;
-        int U0 = en8Var.U0();
-        int R1 = en8Var.R1();
+        gn8 gn8Var = up4Var.b;
+        int U0 = gn8Var.U0();
+        int R1 = gn8Var.R1();
         if (U0 > 0 && R1 > 0) {
             f = R1 / U0;
         } else {
@@ -73,11 +73,11 @@ public final class h63 implements ScaleGestureDetector.OnScaleGestureListener {
                 return true;
             default:
                 up4 up4Var = (up4) obj;
-                up4Var.C = o4f.a(scaleGestureDetector.getScaleFactor() * up4Var.C, 0.75f, up4Var.D);
+                up4Var.C = q4f.a(scaleGestureDetector.getScaleFactor() * up4Var.C, 0.75f, up4Var.D);
                 up4Var.A = (int) (up4Var.i() * up4Var.C);
-                en8 en8Var = up4Var.b;
-                int U0 = en8Var.U0();
-                int R1 = en8Var.R1();
+                gn8 gn8Var = up4Var.b;
+                int U0 = gn8Var.U0();
+                int R1 = gn8Var.R1();
                 if (U0 > 0 && R1 > 0) {
                     f = R1 / U0;
                 } else {
@@ -90,27 +90,27 @@ public final class h63 implements ScaleGestureDetector.OnScaleGestureListener {
                 } else {
                     n = up4.n();
                 }
-                nza nzaVar = up4Var.G;
-                if (!nzaVar.f) {
-                    nzaVar.b = up4Var.E;
-                    nzaVar.c = true;
-                    nzaVar.m.i = n;
+                pza pzaVar = up4Var.G;
+                if (!pzaVar.f) {
+                    pzaVar.b = up4Var.E;
+                    pzaVar.c = true;
+                    pzaVar.m.i = n;
                 } else {
-                    nzaVar.m.i = n;
+                    pzaVar.m.i = n;
                 }
-                nzaVar.h();
+                pzaVar.h();
                 float focusY2 = scaleGestureDetector.getFocusY();
                 float f3 = up4Var.B;
                 float e = up4.e(focusY2 - (f3 / 2.0f), f3);
-                nza nzaVar2 = up4Var.H;
-                if (!nzaVar2.f) {
-                    nzaVar2.b = up4Var.F;
-                    nzaVar2.c = true;
-                    nzaVar2.m.i = e;
+                pza pzaVar2 = up4Var.H;
+                if (!pzaVar2.f) {
+                    pzaVar2.b = up4Var.F;
+                    pzaVar2.c = true;
+                    pzaVar2.m.i = e;
                 } else {
-                    nzaVar2.m.i = e;
+                    pzaVar2.m.i = e;
                 }
-                nzaVar2.h();
+                pzaVar2.h();
                 return true;
         }
     }
@@ -124,17 +124,17 @@ public final class h63 implements ScaleGestureDetector.OnScaleGestureListener {
             default:
                 up4 up4Var = (up4) this.b;
                 WindowManager.LayoutParams layoutParams = up4Var.f;
-                en8 en8Var = up4Var.b;
+                gn8 gn8Var = up4Var.b;
                 if (up4Var.u) {
                     up4Var.u = false;
                     up4Var.R = false;
-                    en8Var.P0();
+                    gn8Var.P0();
                     bm.r(up4Var.T);
                 }
                 up4Var.v = true;
                 layoutParams.width = (int) (up4Var.i() * up4Var.D);
-                int U0 = en8Var.U0();
-                int R1 = en8Var.R1();
+                int U0 = gn8Var.U0();
+                int R1 = gn8Var.R1();
                 if (U0 > 0 && R1 > 0) {
                     f = R1 / U0;
                 } else {
@@ -162,18 +162,18 @@ public final class h63 implements ScaleGestureDetector.OnScaleGestureListener {
                 }
                 ArrayList arrayList = new ArrayList();
                 qp4 qp4Var = new qp4(this, arrayList);
-                nza nzaVar = up4Var.G;
-                if (!nzaVar.f) {
-                    arrayList.add(nzaVar);
+                pza pzaVar = up4Var.G;
+                if (!pzaVar.f) {
+                    arrayList.add(pzaVar);
                 } else {
-                    nzaVar.a(qp4Var);
+                    pzaVar.a(qp4Var);
                 }
-                nza nzaVar2 = up4Var.H;
-                if (!nzaVar2.f) {
-                    arrayList.add(nzaVar2);
+                pza pzaVar2 = up4Var.H;
+                if (!pzaVar2.f) {
+                    arrayList.add(pzaVar2);
                     return;
                 } else {
-                    nzaVar2.a(qp4Var);
+                    pzaVar2.a(qp4Var);
                     return;
                 }
         }

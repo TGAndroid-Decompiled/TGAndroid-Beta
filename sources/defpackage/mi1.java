@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
-public final class mi1 implements zmc {
+public final class mi1 implements cnc {
     public final byte a;
     public final ij1 b;
 

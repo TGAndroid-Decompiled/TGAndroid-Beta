@@ -4,7 +4,7 @@ import android.animation.ValueAnimator;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 public final class f14 extends View {
-    public vt5[] a;
+    public xt5[] a;
     public hm b;
     public bn c;
     public ValueAnimator d;
@@ -15,7 +15,7 @@ public final class f14 extends View {
         if (bnVar != null) {
             TLRPC.Document document = bnVar.document;
             if (document == null) {
-                return qm.e(glc.t0, bnVar.getDocumentId());
+                return qm.e(ilc.t0, bnVar.getDocumentId());
             }
             return document;
         }

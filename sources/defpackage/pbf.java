@@ -1,17 +1,7 @@
 package defpackage;
-public final class pbf implements gz7 {
-    public static final pbf a = new Object();
+public abstract class pbf {
+    public abstract void a(boolean z);
 
-    static {
-        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public void b() {
     }
 }

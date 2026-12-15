@@ -22,8 +22,8 @@ public abstract class d02 extends yw3 {
     public nc1 f2;
     public final ChatActivityEnterView g2;
 
-    public d02(ChatActivityEnterView chatActivityEnterView, Context context, ayb aybVar) {
-        super(context, aybVar);
+    public d02(ChatActivityEnterView chatActivityEnterView, Context context, cyb cybVar) {
+        super(context, cybVar);
         this.g2 = chatActivityEnterView;
     }
 
@@ -58,26 +58,26 @@ public abstract class d02 extends yw3 {
         ChatActivityEnterView chatActivityEnterView = this.g2;
         gw1 gw1Var = chatActivityEnterView.E3;
         if (gw1Var != null && gw1Var.getParentActivity() != null) {
-            uu6 uu6Var = (uu6) arrayList.get(0);
+            wu6 wu6Var = (wu6) arrayList.get(0);
             if (chatActivityEnterView.o3) {
                 bm.w1(this);
                 bm.g3(new b02(this, arrayList, file, (byte) 0), 100L);
                 return;
             }
             PhotoViewer.r0().T1(null, gw1Var, chatActivityEnterView.K4);
-            PhotoViewer.r0().o1(arrayList, 0, 2, false, new c02(this, uu6Var, file), chatActivityEnterView.E3);
+            PhotoViewer.r0().o1(arrayList, 0, 2, false, new c02(this, wu6Var, file), chatActivityEnterView.E3);
         }
     }
 
     public final void M(xl4 xl4Var, boolean z, int i, int i2) {
-        bb7 threadMessage;
-        bb7 threadMessage2;
+        db7 threadMessage;
+        db7 threadMessage2;
         ChatActivityEnterView chatActivityEnterView = this.g2;
         gw1 gw1Var = chatActivityEnterView.E3;
-        cd7 cd7Var = chatActivityEnterView.M0;
-        bea beaVar = null;
-        if (cd7Var != null) {
-            cd7Var.f(true);
+        ed7 ed7Var = chatActivityEnterView.M0;
+        dea deaVar = null;
+        if (ed7Var != null) {
+            ed7Var.f(true);
             chatActivityEnterView.M0 = null;
         }
         vv1 vv1Var = chatActivityEnterView.K3;
@@ -85,28 +85,28 @@ public abstract class d02 extends yw3 {
             gw1Var.tc();
             return;
         }
-        sw5 sw5Var = (sw5) xl4Var.b;
-        boolean hasMimeType = sw5Var.getDescription().hasMimeType("image/gif");
+        uw5 uw5Var = (uw5) xl4Var.b;
+        boolean hasMimeType = uw5Var.getDescription().hasMimeType("image/gif");
         k5 k5Var = chatActivityEnterView.S;
         if (hasMimeType) {
-            Uri e = sw5Var.e();
+            Uri e = uw5Var.e();
             long j = chatActivityEnterView.F3;
-            bb7 bb7Var = chatActivityEnterView.I3;
+            db7 db7Var = chatActivityEnterView.I3;
             threadMessage2 = chatActivityEnterView.getThreadMessage();
             vv1 vv1Var2 = chatActivityEnterView.K3;
             if (gw1Var != null) {
-                beaVar = gw1Var.W6();
+                deaVar = gw1Var.W6();
             }
-            rga.S(k5Var, null, null, e, null, "image/gif", j, bb7Var, threadMessage2, null, vv1Var2, z, xl4Var, beaVar);
+            tga.S(k5Var, null, null, e, null, "image/gif", j, db7Var, threadMessage2, null, vv1Var2, z, xl4Var, deaVar);
         } else {
-            Uri e2 = sw5Var.e();
+            Uri e2 = uw5Var.e();
             long j2 = chatActivityEnterView.F3;
-            bb7 bb7Var2 = chatActivityEnterView.I3;
+            db7 db7Var2 = chatActivityEnterView.I3;
             threadMessage = chatActivityEnterView.getThreadMessage();
             if (gw1Var != null) {
-                beaVar = gw1Var.W6();
+                deaVar = gw1Var.W6();
             }
-            rga.X(k5Var, e2, j2, bb7Var2, threadMessage, xl4Var, null, z, 0, beaVar);
+            tga.X(k5Var, e2, j2, db7Var2, threadMessage, xl4Var, null, z, 0, deaVar);
         }
         e02 e02Var = chatActivityEnterView.O3;
         if (e02Var != null) {
@@ -120,7 +120,7 @@ public abstract class d02 extends yw3 {
     }
 
     @Override
-    public final ayb getResourcesProvider() {
+    public final cyb getResourcesProvider() {
         return this.g2.K4;
     }
 
@@ -155,7 +155,7 @@ public abstract class d02 extends yw3 {
             } else {
                 vx3.b(editorInfo, null);
             }
-            return b1f.a(onCreateInputConnection, editorInfo, new ff1(this, (byte) 13));
+            return d1f.a(onCreateInputConnection, editorInfo, new ff1(this, (byte) 13));
         } catch (Throwable th) {
             cg4.g(th, true);
             return onCreateInputConnection;
@@ -204,7 +204,7 @@ public abstract class d02 extends yw3 {
     @Override
     public final void onSelectionChanged(int i, int i2) {
         boolean z;
-        t06 t06Var;
+        v06 v06Var;
         az1 az1Var;
         super.onSelectionChanged(i, i2);
         ChatActivityEnterView chatActivityEnterView = this.g2;
@@ -223,8 +223,8 @@ public abstract class d02 extends yw3 {
                 by1Var.x = z;
                 by1Var.invalidate();
             }
-            if (!z && (t06Var = chatActivityEnterView.u7) != null) {
-                t06Var.v();
+            if (!z && (v06Var = chatActivityEnterView.u7) != null) {
+                v06Var.v();
                 chatActivityEnterView.u7 = null;
             }
         }
@@ -360,9 +360,9 @@ public abstract class d02 extends yw3 {
     @Override
     public void setOffsetY(float f) {
         super.setOffsetY(f);
-        nwa nwaVar = this.g2.b2;
-        if (nwaVar.getForeground() != null) {
-            nwaVar.invalidateDrawable(nwaVar.getForeground());
+        pwa pwaVar = this.g2.b2;
+        if (pwaVar.getForeground() != null) {
+            pwaVar.invalidateDrawable(pwaVar.getForeground());
         }
     }
 }

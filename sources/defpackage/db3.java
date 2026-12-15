@@ -1,5 +1,5 @@
 package defpackage;
-public final class db3 extends dqb implements hw4 {
+public final class db3 extends fqb implements jw4 {
     public final byte a;
     public byte b;
     public boolean c;
@@ -34,15 +34,15 @@ public final class db3 extends dqb implements hw4 {
     @Override
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        ojc ojcVar = ojc.a;
+        qjc qjcVar = qjc.a;
         Boolean bool = (Boolean) obj;
         bool.booleanValue();
         qz2 qz2Var = (qz2) obj2;
         switch (b) {
             case 0:
-                return ((db3) create(bool, qz2Var)).invokeSuspend(ojcVar);
+                return ((db3) create(bool, qz2Var)).invokeSuspend(qjcVar);
             default:
-                return ((db3) create(bool, qz2Var)).invokeSuspend(ojcVar);
+                return ((db3) create(bool, qz2Var)).invokeSuspend(qjcVar);
         }
     }
 

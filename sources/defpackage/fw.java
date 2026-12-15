@@ -13,8 +13,8 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class fw extends View implements gwb {
-    public final hp5 a;
+public final class fw extends View implements iwb {
+    public final jp5 a;
     public final ay b;
     public yw c;
     public yw d;
@@ -27,11 +27,11 @@ public final class fw extends View implements gwb {
     public final int w;
     public int x;
 
-    public fw(Activity activity, hp5 hp5Var, ay ayVar) {
+    public fw(Activity activity, jp5 jp5Var, ay ayVar) {
         super(activity);
         this.s = bm.M(18.0f);
         this.w = bm.M(10.0f);
-        this.a = hp5Var;
+        this.a = jp5Var;
         this.b = ayVar;
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.h = imageReceiver;
@@ -86,10 +86,10 @@ public final class fw extends View implements gwb {
             canvas.save();
             canvas.translate(this.s, bm.M(10.0f));
             yw ywVar = this.c;
-            hp5 hp5Var = this.a;
+            jp5 jp5Var = this.a;
             int i2 = 0;
             if (ywVar != null) {
-                o.s(hp5Var, canvas, this, 0);
+                o.s(jp5Var, canvas, this, 0);
                 this.c.d(canvas, this);
                 i = 1;
             } else {
@@ -98,7 +98,7 @@ public final class fw extends View implements gwb {
             float f = 0.0f;
             if (this.d != null) {
                 canvas.translate(0.0f, this.x);
-                o.s(hp5Var, canvas, this, i);
+                o.s(jp5Var, canvas, this, i);
                 this.d.d(canvas, this);
             }
             canvas.restore();
@@ -128,12 +128,12 @@ public final class fw extends View implements gwb {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         yw ywVar = this.c;
         ay ayVar = this.b;
-        hp5 hp5Var = this.a;
-        if (ywVar != null && (g2 = o.g(hp5Var, ayVar, ywVar)) != null) {
+        jp5 jp5Var = this.a;
+        if (ywVar != null && (g2 = o.g(jp5Var, ayVar, ywVar)) != null) {
             spannableStringBuilder.append(g2);
         }
         yw ywVar2 = this.d;
-        if (ywVar2 != null && (g = o.g(hp5Var, ayVar, ywVar2)) != null) {
+        if (ywVar2 != null && (g = o.g(jp5Var, ayVar, ywVar2)) != null) {
             if (spannableStringBuilder.length() > 0) {
                 spannableStringBuilder.append((CharSequence) ", ");
             }
@@ -142,7 +142,7 @@ public final class fw extends View implements gwb {
         if (spannableStringBuilder.length() == 0) {
             return;
         }
-        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) ii6.M0(2131754853, null));
+        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) ki6.M0(2131754853, null));
         accessibilityNodeInfo.setText(spannableStringBuilder);
     }
 
@@ -170,7 +170,7 @@ public final class fw extends View implements gwb {
         this.e = z;
         wx wxVar2 = this.n;
         TL_iv.pageRelatedArticle pagerelatedarticle = wxVar2.a.articles.get(wxVar2.b);
-        int M2 = bm.M(hoa.V0 - 16);
+        int M2 = bm.M(joa.V0 - 16);
         long j = pagerelatedarticle.photo_id;
         int i8 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
         ay ayVar = this.b;
@@ -191,7 +191,7 @@ public final class fw extends View implements gwb {
             if (x == x2) {
                 x2 = null;
             }
-            imageReceiver2.Z(tt5.i(x, photo), "64_64", tt5.i(x2, photo), "64_64_b", null, x.size, null, this.r, 1);
+            imageReceiver2.Z(vt5.i(x, photo), "64_64", vt5.i(x2, photo), "64_64_b", null, x.size, null, this.r, 1);
             imageReceiver = imageReceiver2;
         } else {
             imageReceiver = imageReceiver2;
@@ -224,7 +224,7 @@ public final class fw extends View implements gwb {
         if (ywVar != null) {
             int lineCount = ywVar.d.getLineCount();
             i6 = 4 - lineCount;
-            this.x = qs9.v(f, this.c.d.getHeight(), M2);
+            this.x = ss9.v(f, this.c.d.getHeight(), M2);
             M6 = this.c.d.getHeight() + M6;
             int i11 = 0;
             while (true) {
@@ -249,18 +249,18 @@ public final class fw extends View implements gwb {
         }
         int i12 = i6;
         if (pagerelatedarticle.published_date != 0 && !TextUtils.isEmpty(pagerelatedarticle.author)) {
-            String format = ii6.D0().h0().format(pagerelatedarticle.published_date * 1000);
+            String format = ki6.D0().h0().format(pagerelatedarticle.published_date * 1000);
             String str3 = pagerelatedarticle.author;
             Object[] objArr = new Object[2];
             objArr[0] = format;
             objArr[i5] = str3;
-            str = ii6.a0(null, null, 2131754025, objArr);
+            str = ki6.a0(null, null, 2131754025, objArr);
         } else if (!TextUtils.isEmpty(pagerelatedarticle.author)) {
             Object[] objArr2 = new Object[i5];
             objArr2[0] = pagerelatedarticle.author;
-            str = ii6.a0(null, null, 2131754041, objArr2);
+            str = ki6.a0(null, null, 2131754041, objArr2);
         } else if (pagerelatedarticle.published_date != 0) {
-            str = ii6.D0().h0().format(pagerelatedarticle.published_date * 1000);
+            str = ki6.D0().h0().format(pagerelatedarticle.published_date * 1000);
         } else if (!TextUtils.isEmpty(pagerelatedarticle.description)) {
             str = pagerelatedarticle.description;
         } else {
@@ -270,7 +270,7 @@ public final class fw extends View implements gwb {
         String str4 = str;
         wx wxVar3 = this.n;
         if ((ayVar != null && ayVar.H) || i7 != 0) {
-            alignment = lab.a();
+            alignment = nab.a();
         } else {
             alignment = Layout.Alignment.ALIGN_NORMAL;
         }
@@ -279,7 +279,7 @@ public final class fw extends View implements gwb {
         if (n != null) {
             int height = n.d.getHeight() + M6;
             if (this.c != null) {
-                height = qs9.v(f, M2, height);
+                height = ss9.v(f, M2, height);
             }
             M6 = height;
             yw ywVar3 = this.d;

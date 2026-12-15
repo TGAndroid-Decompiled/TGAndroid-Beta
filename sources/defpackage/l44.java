@@ -42,17 +42,17 @@ public final class l44 implements View.OnTouchListener {
                 }
                 return false;
             default:
-                je6 je6Var = (je6) obj;
-                he6 he6Var = je6Var.H;
-                Handler handler = je6Var.L;
-                nq nqVar = je6Var.P;
+                le6 le6Var = (le6) obj;
+                je6 je6Var = le6Var.H;
+                Handler handler = le6Var.L;
+                nq nqVar = le6Var.P;
                 int action = motionEvent.getAction();
                 int x = (int) motionEvent.getX();
                 int y = (int) motionEvent.getY();
                 if (action == 0 && nqVar != null && nqVar.isShowing() && x >= 0 && x < nqVar.getWidth() && y >= 0 && y < nqVar.getHeight()) {
-                    handler.postDelayed(he6Var, 250L);
+                    handler.postDelayed(je6Var, 250L);
                 } else if (action == 1) {
-                    handler.removeCallbacks(he6Var);
+                    handler.removeCallbacks(je6Var);
                 }
                 return false;
         }

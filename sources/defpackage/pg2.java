@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class pg2 implements q0c {
+public final class pg2 implements s0c {
     public final vg2 a;
 
     public pg2(vg2 vg2Var) {

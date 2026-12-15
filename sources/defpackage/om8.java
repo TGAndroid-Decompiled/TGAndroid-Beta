@@ -1,8 +1,8 @@
 package defpackage;
+public final class om8 {
+    public final boolean a;
 
-import android.animation.ValueAnimator;
-public final class om8 extends c0b {
-    public float q;
-    public float r;
-    public ValueAnimator s;
+    public om8(boolean z) {
+        this.a = z;
+    }
 }

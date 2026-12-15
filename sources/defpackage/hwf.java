@@ -1,3 +1,3 @@
 package defpackage;
-public interface hwf {
+public final class hwf {
 }

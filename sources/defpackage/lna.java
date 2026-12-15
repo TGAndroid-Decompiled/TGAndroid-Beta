@@ -1,5 +1,6 @@
 package defpackage;
+public interface lna {
+    void S();
 
-import org.telegram.tgnet.TLRPC;
-public final class lna extends TLRPC.Dialog {
+    boolean q0();
 }

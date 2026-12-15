@@ -7,13 +7,13 @@ import android.graphics.RectF;
 import org.telegram.messenger.ImageReceiver;
 public final class mf2 extends mf0 {
     Path H;
-    public final dza I;
+    public final fza I;
     public final nf2 J;
 
-    public mf2(nf2 nf2Var, Context context, dza dzaVar) {
+    public mf2(nf2 nf2Var, Context context, fza fzaVar) {
         super(context);
         this.J = nf2Var;
-        this.I = dzaVar;
+        this.I = fzaVar;
         this.H = new Path();
     }
 
@@ -29,11 +29,11 @@ public final class mf2 extends mf0 {
             canvas.save();
             canvas.clipPath(this.H);
             int o = hp2.o(-1, 82);
-            dza dzaVar = this.I;
-            dzaVar.h(o);
+            fza fzaVar = this.I;
+            fzaVar.h(o);
             ImageReceiver imageReceiver2 = this.a;
-            dzaVar.setBounds((int) imageReceiver2.L0, (int) imageReceiver2.M0, (int) imageReceiver2.w(), (int) this.a.x());
-            dzaVar.draw(canvas);
+            fzaVar.setBounds((int) imageReceiver2.L0, (int) imageReceiver2.M0, (int) imageReceiver2.w(), (int) this.a.x());
+            fzaVar.draw(canvas);
             invalidate();
             canvas.restore();
         }

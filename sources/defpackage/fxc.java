@@ -1,44 +1,163 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class fxc implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final gxc b;
+import android.app.Activity;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.WindowInsets;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import org.telegram.messenger.voip.OrientationHelper;
+import org.telegram.messenger.voip.VoIPService;
+public abstract class fxc extends FrameLayout {
+    public Activity a;
+    public boolean b;
+    public qo c;
+    public VelocityTracker d;
+    public boolean e;
+    public boolean f;
+    public float h;
+    public float n;
+    public boolean r;
 
-    public fxc(gxc gxcVar, byte b) {
-        this.a = b;
-        this.b = gxcVar;
+    public static WindowManager.LayoutParams a() {
+        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
+        layoutParams.height = -1;
+        layoutParams.format = -2;
+        layoutParams.width = -1;
+        layoutParams.gravity = 51;
+        layoutParams.type = 99;
+        layoutParams.screenOrientation = 1;
+        bm.m(layoutParams);
+        layoutParams.flags = -2144665216;
+        return layoutParams;
+    }
+
+    public final void b() {
+        c(330L);
+    }
+
+    public final void c(long j) {
+        if (!this.f) {
+            this.f = true;
+            if (avc.m1 != null) {
+                if (VoIPService.getSharedInstance() != null) {
+                    int measuredHeight = avc.m1.u0.getMeasuredHeight();
+                    if (avc.m1.D0 && !VoIPService.getSharedInstance().isConverting()) {
+                        avc avcVar = avc.m1;
+                        rvc.f(avcVar.b, avcVar.a, avcVar.u0.getMeasuredWidth(), measuredHeight, 0);
+                        WindowInsets windowInsets = avc.m1.r0;
+                        if (windowInsets != null) {
+                            rvc.W = windowInsets.getSystemWindowInsetTop();
+                            avc.m1.r0.getSystemWindowInsetBottom();
+                        }
+                    }
+                }
+                avc.m1.d0.d.e();
+                avc.m1.e0.d.e();
+                avc.m1.c0.e();
+                avc.m1.b();
+            }
+            avc.m1 = null;
+            svc.b();
+            if (this.b) {
+                try {
+                    ((WindowManager) this.a.getSystemService("window")).removeView(this);
+                    return;
+                } catch (Exception unused) {
+                    return;
+                }
+            }
+            this.c.d();
+            animate().translationY(getMeasuredHeight()).alpha(0.0f).setListener(new exc(this, (byte) 0)).setDuration(j).setInterpolator(f73.f).start();
+        }
+    }
+
+    public final void d() {
+        if (getParent() != null) {
+            bm.N3(this.a);
+            setVisibility(8);
+            ((WindowManager) this.a.getSystemService("window")).removeView(this);
+            OrientationHelper.cameraRotationDisabled = false;
+        }
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        gxc gxcVar = this.b;
-        switch (b) {
-            case 0:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                gxcVar.d = intValue;
-                gxcVar.e = intValue;
-                gxcVar.f = intValue;
-                gxcVar.h = intValue;
-                gxcVar.n = intValue;
-                gxcVar.invalidate();
-                return;
-            default:
-                gxcVar.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gxcVar.d = bm.X1(floatValue, gxcVar.G, bm.M(56.0f));
-                gxcVar.e = bm.X1(floatValue, gxcVar.G, bm.M(36.0f));
-                gxcVar.f = bm.X1(floatValue, gxcVar.G, bm.M(60.0f));
-                gxcVar.h = bm.X1(floatValue, gxcVar.G, bm.M(36.0f));
-                gxcVar.n = bm.X1(floatValue, gxcVar.G, bm.M(64.0f));
-                gxcVar.r = bm.X1(floatValue, 0, bm.M(50.0f));
-                gxcVar.s = bm.X1(floatValue, 0, bm.M(20.0f));
-                gxcVar.w = bm.X1(floatValue, 0, 0);
-                gxcVar.x = bm.X1(floatValue, 0, bm.M(-20.0f));
-                gxcVar.y = bm.X1(floatValue, 0, bm.M(-40.0f));
-                gxcVar.invalidate();
-                return;
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return onTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        if (!this.e) {
+            this.e = true;
+            if (!this.b) {
+                setTranslationY(getMeasuredHeight());
+                setAlpha(0.0f);
+                animate().translationY(0.0f).alpha(1.0f).setDuration(330L).setInterpolator(f73.f).start();
+            }
         }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.b) {
+            if (motionEvent.getAction() == 0) {
+                this.h = motionEvent.getX();
+                this.n = motionEvent.getY();
+                VelocityTracker velocityTracker = this.d;
+                if (velocityTracker == null) {
+                    velocityTracker = VelocityTracker.obtain();
+                    this.d = velocityTracker;
+                }
+                velocityTracker.clear();
+                return false;
+            }
+            float f = 0.0f;
+            if (motionEvent.getAction() == 2) {
+                float x = motionEvent.getX() - this.h;
+                float y = motionEvent.getY() - this.n;
+                if (!this.r && Math.abs(y) > bm.c1(true, 0.4f) && Math.abs(y) / 3.0f > x) {
+                    this.n = motionEvent.getY();
+                    this.r = true;
+                    y = 0.0f;
+                }
+                if (this.r) {
+                    if (y >= 0.0f) {
+                        f = y;
+                    }
+                    VelocityTracker velocityTracker2 = this.d;
+                    if (velocityTracker2 == null) {
+                        velocityTracker2 = VelocityTracker.obtain();
+                        this.d = velocityTracker2;
+                    }
+                    velocityTracker2.addMovement(motionEvent);
+                    setTranslationY(f);
+                }
+                return this.r;
+            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                float translationY = getTranslationY();
+                VelocityTracker velocityTracker3 = this.d;
+                if (velocityTracker3 == null) {
+                    velocityTracker3 = VelocityTracker.obtain();
+                    this.d = velocityTracker3;
+                }
+                velocityTracker3.computeCurrentVelocity(1000);
+                float xVelocity = this.d.getXVelocity();
+                float yVelocity = this.d.getYVelocity();
+                if (translationY < getMeasuredHeight() / 3.0f && (xVelocity < 3500.0f || xVelocity < yVelocity)) {
+                    animate().translationY(0.0f).start();
+                } else {
+                    c(Math.max((int) ((200.0f / getMeasuredHeight()) * (getMeasuredHeight() - getTranslationY())), 50));
+                }
+                this.r = false;
+                return false;
+            }
+        }
+        return false;
+    }
+
+    public void setLockOnScreen(boolean z) {
+        this.b = z;
     }
 }

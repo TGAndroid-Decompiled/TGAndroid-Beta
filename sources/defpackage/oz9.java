@@ -1,25 +1,37 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class oz9 implements DialogInterface.OnDismissListener {
+import android.animation.ValueAnimator;
+public final class oz9 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final d0a b;
+    public final f0a b;
 
-    public oz9(d0a d0aVar, byte b) {
+    public oz9(f0a f0aVar, byte b) {
         this.a = b;
-        this.b = d0aVar;
+        this.b = f0aVar;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        d0a d0aVar = this.b;
+        f0a f0aVar = this.b;
         switch (b) {
             case 0:
-                d0aVar.K0 = null;
+                f0aVar.n(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 1:
+                f0aVar.a(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 2:
+                f0aVar.X = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                f0aVar.f.requestLayout();
                 return;
             default:
-                d0aVar.dismiss();
+                f0aVar.x0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                eva evaVar = f0aVar.F;
+                if (evaVar.getTitleTextView() != null) {
+                    evaVar.getTitleTextView().invalidate();
+                    return;
+                }
                 return;
         }
     }

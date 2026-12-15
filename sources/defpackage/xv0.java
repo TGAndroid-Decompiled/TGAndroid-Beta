@@ -3,20 +3,20 @@ package defpackage;
 import android.app.Activity;
 import java.lang.ref.WeakReference;
 import org.json.JSONObject;
-public final class xv0 implements ov7, pv7 {
+public final class xv0 implements qv7, rv7 {
     public final byte a;
     public final Object b;
     public final Object c;
 
-    public xv0(sv7 sv7Var, ov7 ov7Var) {
+    public xv0(uv7 uv7Var, qv7 qv7Var) {
         this.a = (byte) 2;
-        this.b = new q9d(sv7Var, this);
-        this.c = new WeakReference(ov7Var);
+        this.b = new s9d(uv7Var, this);
+        this.c = new WeakReference(qv7Var);
     }
 
     @Override
     public final void a() {
-        ((q9d) this.b).a();
+        ((s9d) this.b).a();
     }
 
     @Override
@@ -30,12 +30,12 @@ public final class xv0 implements ov7, pv7 {
                     int intValue = ((Integer) objArr[0]).intValue();
                     int[] iArr = (int[]) objArr[2];
                     if (intValue == 5000) {
-                        sv7.e().n(this, 312);
+                        uv7.e().n(this, 312);
                         zw0 zw0Var = (zw0) obj2;
                         if (iArr[0] == 0) {
                             Activity activity = zw0Var.a0;
                             if (activity != null) {
-                                zw0Var.h0 = zb1.k0(activity, 3, new yi9(zw0Var));
+                                zw0Var.h0 = zb1.k0(activity, 3, new aj9(zw0Var));
                                 return;
                             }
                             return;
@@ -49,15 +49,15 @@ public final class xv0 implements ov7, pv7 {
             case 1:
                 if (i == 280) {
                     ((de) obj).dismiss();
-                    sv7.e().n(this, i);
-                    bm.g3(new xb5(this, (byte) 23), 100L);
+                    uv7.e().n(this, i);
+                    bm.g3(new ra5(this, (byte) 24), 100L);
                     return;
                 }
                 return;
             default:
-                ov7 ov7Var = (ov7) ((WeakReference) obj2).get();
-                if (ov7Var != null) {
-                    ov7Var.didReceivedNotification(i, i2, objArr);
+                qv7 qv7Var = (qv7) ((WeakReference) obj2).get();
+                if (qv7Var != null) {
+                    qv7Var.didReceivedNotification(i, i2, objArr);
                     return;
                 }
                 cg4.d("MEMORY_LEAK observer " + i + " with destroyed WeakReference");
@@ -66,9 +66,9 @@ public final class xv0 implements ov7, pv7 {
         }
     }
 
-    public xv0(ov7 ov7Var, Object obj, byte b) {
+    public xv0(qv7 qv7Var, Object obj, byte b) {
         this.a = b;
-        this.c = ov7Var;
+        this.c = qv7Var;
         this.b = obj;
     }
 }

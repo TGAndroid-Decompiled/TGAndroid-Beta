@@ -1,64 +1,64 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-public final class th8 implements vd, bk, uf9, m8 {
-    public final byte a;
-    public final ai8 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+public final class th8 extends gg9 {
+    public final Paint g3;
+    public final Paint h3;
+    public boolean i3;
+    public boolean j3;
+    public final gn k3;
+    public final gn l3;
 
-    public th8(ai8 ai8Var, byte b) {
-        this.a = b;
-        this.b = ai8Var;
+    public th8(Context context) {
+        super(context, null);
+        Paint paint = new Paint(1);
+        this.g3 = paint;
+        Paint paint2 = new Paint(1);
+        this.h3 = paint2;
+        this.k3 = new gn(this);
+        this.l3 = new gn(this);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(8.0f), new int[]{-16777216, 0}, new float[]{0.0f, 1.0f}, tileMode));
+        paint2.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(8.0f), new int[]{0, -16777216}, new float[]{0.0f, 1.0f}, tileMode));
     }
 
     @Override
-    public final void H(int i, int i2, boolean z) {
-        byte b = this.a;
-        ai8 ai8Var = this.b;
-        switch (b) {
-            case 1:
-                ai8Var.k0(i, z);
-                return;
-            default:
-                ai8Var.k0(i, z);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean c(int i, View view) {
-        ai8 ai8Var = this.b;
-        if (ai8Var.Z) {
-            ai8Var.g0(view, ai8Var.K.e.get(i));
-            return true;
-        } else if (view instanceof ug8) {
-            jh9 jh9Var = ai8Var.W;
-            boolean z = !((ug8) view).c();
-            ai8Var.Y = z;
-            jh9Var.d(i, view, z);
-            return false;
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        super.dispatchDraw(canvas);
+        float f2 = 1.0f;
+        if (this.i3) {
+            f = 1.0f;
         } else {
-            return false;
+            f = 0.0f;
         }
+        Paint paint = this.g3;
+        paint.setAlpha((int) (this.k3.e(false, f) * 255.0f));
+        canvas.drawRect(0.0f, 0.0f, getWidth(), bm.M(8.0f), paint);
+        if (!this.j3) {
+            f2 = 0.0f;
+        }
+        Paint paint2 = this.h3;
+        paint2.setAlpha((int) (this.l3.e(false, f2) * 255.0f));
+        canvas.save();
+        canvas.translate(0.0f, getHeight() - bm.M(8.0f));
+        canvas.drawRect(0.0f, 0.0f, getWidth(), bm.M(8.0f), paint2);
+        canvas.restore();
     }
 
     @Override
-    public final void n(KeyEvent keyEvent) {
-        ai8 ai8Var;
-        o8 o8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (ai8Var = this.b).n0) != null && o8Var.isShowing()) {
-            ai8Var.n0.d(true);
+    public final void p0(int i) {
+        boolean canScrollVertically = canScrollVertically(-1);
+        boolean canScrollVertically2 = canScrollVertically(1);
+        if (canScrollVertically == this.i3 && canScrollVertically2 == this.j3) {
+            return;
         }
-    }
-
-    @Override
-    public final void o(de deVar, int i) {
-        ai8 ai8Var = this.b;
-        zh8 zh8Var = ai8Var.u0;
-        if (zh8Var != null) {
-            zh8Var.d();
-        } else {
-            ai8Var.d0();
-        }
+        this.i3 = canScrollVertically;
+        this.j3 = canScrollVertically2;
+        invalidate();
     }
 }

@@ -29,9 +29,9 @@ public final class uq0 {
         this.n = vq0Var;
         this.b = str;
         this.c = str2;
-        TLRPC.User X1 = mj7.s1(vq0Var.b).X1(Long.valueOf(vq0Var.c));
+        TLRPC.User X1 = oj7.s1(vq0Var.b).X1(Long.valueOf(vq0Var.c));
         DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
-        request.setTitle(tlc.r(X1));
+        request.setTitle(wlc.r(X1));
         if (TextUtils.isEmpty(str2)) {
             x = "Downloading file...";
         } else {

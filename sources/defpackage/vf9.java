@@ -2,9 +2,9 @@ package defpackage;
 
 import android.view.View;
 public interface vf9 {
-    void e();
+    void g(float f, float f2, int i, View view);
 
-    boolean mo5g(float f, float f2, int i, View view);
+    void l(View view, float f, float f2);
 
-    void h(float f);
+    boolean z(View view);
 }

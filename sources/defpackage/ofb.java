@@ -1,24 +1,21 @@
 package defpackage;
 
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.tgnet.tl.TL_stories;
-public final class ofb extends TL_stories.StoryItem {
-    public final pfb a;
+public final class ofb implements RequestDelegate {
+    public final long a;
+    public final i86 b;
+    public final egb c;
 
-    public ofb(pfb pfbVar, long j, TL_bots.botPreviewMedia botpreviewmedia) {
-        this.a = pfbVar;
-        this.dialogId = j;
-        TLRPC.MessageMedia messageMedia = botpreviewmedia.media;
-        this.media = messageMedia;
-        TLRPC.Document document = messageMedia.document;
-        if (document != null) {
-            document.date = botpreviewmedia.date;
-            return;
-        }
-        TLRPC.Photo photo = messageMedia.photo;
-        if (photo != null) {
-            photo.date = botpreviewmedia.date;
-        }
+    public ofb(egb egbVar, long j, i86 i86Var) {
+        this.c = egbVar;
+        this.a = j;
+        this.b = i86Var;
+    }
+
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        bm.f3(new ea9(this, tLObject, this.a, this.b, (byte) 11));
     }
 }

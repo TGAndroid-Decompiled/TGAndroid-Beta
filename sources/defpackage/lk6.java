@@ -1,34 +1,28 @@
 package defpackage;
 
-import org.telegram.messenger.LocationSharingService;
-import org.telegram.messenger.Utilities;
-public final class lk6 implements Runnable {
-    public final byte a;
-    public final LocationSharingService b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+public final class lk6 extends c4 implements gn9 {
+    public static final Parcelable.Creator<lk6> CREATOR = new qkd((byte) 3);
+    public final Status a;
+    public final mk6 b;
 
-    public lk6(LocationSharingService locationSharingService, byte b) {
-        this.a = b;
-        this.b = locationSharingService;
+    public lk6(Status status, mk6 mk6Var) {
+        this.a = status;
+        this.b = mk6Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        LocationSharingService locationSharingService = this.b;
-        switch (b) {
-            case 0:
-                int i = LocationSharingService.d;
-                locationSharingService.b.postDelayed(locationSharingService.c, 1000L);
-                Utilities.d.b(new fp3((byte) 27));
-                return;
-            default:
-                if (LocationSharingService.a().isEmpty()) {
-                    locationSharingService.stopSelf();
-                    return;
-                } else {
-                    locationSharingService.c(true);
-                    return;
-                }
-        }
+    public final Status a() {
+        return this.a;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.k(parcel, 1, this.a, i);
+        q9f.k(parcel, 2, this.b, i);
+        q9f.s(parcel, r);
     }
 }

@@ -438,7 +438,7 @@ public class CropAreaView extends ViewGroup {
                 } else {
                     z = false;
                 }
-                switch (dt8.F(this.s0)) {
+                switch (ft8.F(this.s0)) {
                     case 1:
                         rectF.left += f5;
                         rectF.top += f6;

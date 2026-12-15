@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.Map;
-public final class je3 implements ks8 {
+public final class je3 implements ms8 {
     public final byte a;
 
     @Override
@@ -18,8 +18,8 @@ public final class je3 implements ks8 {
                 }
                 return true;
             default:
-                ay5 ay5Var = (ay5) obj;
-                if (!ay5Var.b.equals("com.apple.iTunes") || !ay5Var.c.equals("iTunSMPB")) {
+                cy5 cy5Var = (cy5) obj;
+                if (!cy5Var.b.equals("com.apple.iTunes") || !cy5Var.c.equals("iTunSMPB")) {
                     return false;
                 }
                 return true;

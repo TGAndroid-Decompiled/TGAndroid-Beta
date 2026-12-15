@@ -1,27 +1,46 @@
 package defpackage;
 
-import org.json.JSONObject;
-public abstract class yv9 {
-    public static final xl4 a;
+import java.io.File;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+public final class yv9 implements qv7 {
+    public final int a;
+    public final String b;
+    public boolean c;
 
-    static {
-        i36 i36Var = new i36();
-        x80 x80Var = x80.a;
-        i36Var.a(yv9.class, x80Var);
-        i36Var.a(tb0.class, x80Var);
-        a = new xl4(i36Var, (byte) 12);
+    public yv9(String str, int i) {
+        this.a = i;
+        this.b = str;
+        uv7.f(i).a(this, uv7.W1);
+        uv7.f(i).a(this, uv7.X1);
+        xf4.H(i).j0(false, 50331648, str, true);
     }
 
-    public static tb0 a(String str) {
-        JSONObject jSONObject = new JSONObject(str);
-        String string = jSONObject.getString("rolloutId");
-        String string2 = jSONObject.getString("parameterKey");
-        String string3 = jSONObject.getString("parameterValue");
-        String string4 = jSONObject.getString("variantId");
-        long j = jSONObject.getLong("templateVersion");
-        if (string3.length() > 256) {
-            string3 = string3.substring(0, 256);
+    public final void a() {
+        int i = this.a;
+        uv7.f(i).n(this, uv7.W1);
+        uv7.f(i).n(this, uv7.X1);
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == uv7.W1) {
+            String str = (String) objArr[0];
+            if (!this.c && str.equals(this.b)) {
+                TLRPC.InputFile inputFile = (TLRPC.InputFile) objArr[1];
+                TL_account.uploadRingtone uploadringtone = new TL_account.uploadRingtone();
+                uploadringtone.file = inputFile;
+                uploadringtone.file_name = inputFile.name;
+                String E = xf4.E(new File(inputFile.name));
+                uploadringtone.mime_type = E;
+                if ("ogg".equals(E)) {
+                    uploadringtone.mime_type = "audio/ogg";
+                } else {
+                    uploadringtone.mime_type = "audio/mpeg";
+                }
+                ConnectionsManager.getInstance(this.a).sendRequest(uploadringtone, new xv9(this, (byte) 0));
+            }
         }
-        return new tb0(string, string2, string3, string4, j);
     }
 }

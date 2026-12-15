@@ -1,53 +1,40 @@
 package defpackage;
 
-import android.os.Bundle;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class l86 implements aj7 {
-    public final a86 a;
-    public final boolean[] b;
-    public final Bundle c;
-    public final TLRPC.ChatInvite d;
-    public final LaunchActivity e;
+public final class l86 implements Runnable {
+    public final byte a;
+    public final m86 b;
+    public final k5 c;
+    public final long d;
+    public final e e;
 
-    public l86(LaunchActivity launchActivity, a86 a86Var, boolean[] zArr, Bundle bundle, TLRPC.ChatInvite chatInvite) {
-        this.e = launchActivity;
-        this.a = a86Var;
-        this.b = zArr;
-        this.c = bundle;
-        this.d = chatInvite;
+    public l86(m86 m86Var, k5 k5Var, long j, e eVar, byte b) {
+        this.a = b;
+        this.b = m86Var;
+        this.c = k5Var;
+        this.d = j;
+        this.e = eVar;
     }
 
     @Override
-    public final void a() {
-        LaunchActivity launchActivity = this.e;
-        if (!launchActivity.isFinishing()) {
-            dk.r0((e) o40.h(1, launchActivity.e0), null, ii6.M0(2131748796, null), null);
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                bm.f3(new l86(this.b, this.c, this.d, this.e, (byte) 1));
+                return;
+            default:
+                k5 k5Var = this.c;
+                int i = k5Var.a;
+                oj7 s1 = oj7.s1(i);
+                long j = this.d;
+                long j2 = -j;
+                boolean z = false;
+                ze2 g1 = s1.g1(j2, false, null);
+                TLRPC.Chat M0 = oj7.s1(i).M0(Long.valueOf(j2));
+                oj7.s1(i).j1(j);
+                lvc.l(M0, null, false, Boolean.valueOf((g1 == null || !g1.b.rtmp_stream) ? true : true), this.b.h, this.e, k5Var);
+                return;
         }
-        try {
-            this.a.run();
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void m(boolean z) {
-        try {
-            this.a.run();
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-        if (this.b[0]) {
-            return;
-        }
-        gw1 gw1Var = new gw1(this.c);
-        TLRPC.ChatInvite chatInvite = this.d;
-        if (chatInvite instanceof TLRPC.TL_chatInvitePeek) {
-            gw1Var.c6 = chatInvite;
-        }
-        ((ActionBarLayout) this.e.N()).R(gw1Var);
     }
 }

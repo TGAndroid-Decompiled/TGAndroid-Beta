@@ -1,23 +1,12 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.List;
+import java.io.IOException;
 public abstract class n2e {
-    public static final p3e a = new Object();
-    public static final q3e b = new Object();
-
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) nfe.l(j, obj);
-        if (list instanceof i2e) {
-            unmodifiableList = ((i2e) list).g();
-        } else if (p3e.c.isAssignableFrom(list.getClass())) {
-            return;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
+    public static void a(Appendable appendable, char c) {
+        try {
+            appendable.append(c);
+        } catch (IOException e) {
+            vrb.c(e);
         }
-        nfe.d(j, obj, unmodifiableList);
     }
-
-    public abstract void b(pyd pydVar, pyd pydVar2, long j);
 }

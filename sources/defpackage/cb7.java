@@ -1,29 +1,29 @@
 package defpackage;
+public final class cb7 {
+    public final int a;
+    public final int b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final String f;
 
-import org.telegram.tgnet.TLRPC;
-public final class cb7 extends bb7 {
-    public final byte v3;
-    public final fb7 w3;
-
-    public cb7(fb7 fb7Var, int i, TLRPC.TL_message tL_message, int i2) {
-        super(i, tL_message, true, false);
-        this.w3 = fb7Var;
-        this.v3 = i2;
+    public cb7(int i, int i2, boolean z, boolean z2, boolean z3, String str) {
+        boolean z4;
+        this.a = i;
+        this.b = i2;
+        this.c = z;
+        this.d = z2;
+        if (z && z3) {
+            z4 = true;
+        } else {
+            z4 = false;
+        }
+        this.e = z4;
+        this.f = str;
     }
 
-    @Override
-    public final void n0(TLRPC.User user) {
-        super.n0(user);
-        if (this.v3 == 2) {
-            this.w3.b(this);
-        }
-    }
-
-    @Override
-    public final boolean r5() {
-        if (this.w3.k) {
-            return false;
-        }
-        return super.r5();
+    public cb7(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 }

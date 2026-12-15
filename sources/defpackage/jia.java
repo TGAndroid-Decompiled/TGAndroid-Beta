@@ -2,23 +2,18 @@ package defpackage;
 
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.Switch;
-public final class jia implements View.OnClickListener {
-    public final j02 a;
-    public final TLRPC.TL_authorization b;
-    public final lia c;
+public final class jia implements View.OnLongClickListener {
+    public final TLRPC.TL_authorization a;
+    public final nia b;
 
-    public jia(lia liaVar, j02 j02Var, TLRPC.TL_authorization tL_authorization) {
-        this.c = liaVar;
-        this.a = j02Var;
-        this.b = tL_authorization;
+    public jia(nia niaVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = niaVar;
+        this.a = tL_authorization;
     }
 
     @Override
-    public final void onClick(View view) {
-        Switch r3 = (Switch) this.a.f;
-        r3.c(!r3.h, true);
-        this.b.call_requests_disabled = !r3.h;
-        this.c.z0();
+    public final boolean onLongClick(View view) {
+        this.b.y0(this.a.country);
+        return true;
     }
 }

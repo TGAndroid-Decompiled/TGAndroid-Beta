@@ -1,42 +1,62 @@
 package defpackage;
 
+import android.text.TextUtils;
+import android.view.View;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public final class v7b implements Runnable {
-    public final byte a;
-    public final EditTextBoldCursor b;
-    public final vy0[] c;
+public final class v7b implements View.OnClickListener {
+    public final byte a = 1;
+    public final boolean[] b;
+    public final vmc c;
+    public final o61 d;
+    public final EditTextBoldCursor e;
+    public final vy0[] f;
 
-    public v7b(vy0[] vy0VarArr, EditTextBoldCursor editTextBoldCursor) {
-        this.a = (byte) 0;
-        this.c = vy0VarArr;
-        this.b = editTextBoldCursor;
+    public v7b(boolean[] zArr, vmc vmcVar, o61 o61Var, EditTextBoldCursor editTextBoldCursor, vy0[] vy0VarArr) {
+        this.b = zArr;
+        this.c = vmcVar;
+        this.d = o61Var;
+        this.e = editTextBoldCursor;
+        this.f = vy0VarArr;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        vy0[] vy0VarArr = this.c;
-        EditTextBoldCursor editTextBoldCursor = this.b;
+        long j = 0;
+        vy0[] vy0VarArr = this.f;
+        EditTextBoldCursor editTextBoldCursor = this.e;
+        o61 o61Var = this.d;
+        vmc vmcVar = this.c;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                vy0VarArr[0].r0(true);
-                editTextBoldCursor.requestFocus();
-                bm.f3(new l(editTextBoldCursor, (byte) 6));
-                return;
-            case 1:
-                bm.w1(editTextBoldCursor);
-                vy0VarArr[0].dismiss();
+                if (!zArr[0]) {
+                    String obj = editTextBoldCursor.getText().toString();
+                    zArr[0] = true;
+                    o61Var.setLoading(true);
+                    if (!TextUtils.isEmpty(obj)) {
+                        j = Long.parseLong(obj);
+                    }
+                    vmcVar.a(Long.valueOf(j), new x7b(editTextBoldCursor, vy0VarArr, (byte) 2));
+                    return;
+                }
                 return;
             default:
-                bm.w1(editTextBoldCursor);
-                vy0VarArr[0].dismiss();
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    o61Var.setLoading(true);
+                    vmcVar.a(0L, new mza(zArr, editTextBoldCursor, vy0VarArr, (byte) 12));
+                    return;
+                }
                 return;
         }
     }
 
-    public v7b(EditTextBoldCursor editTextBoldCursor, vy0[] vy0VarArr, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
-        this.c = vy0VarArr;
+    public v7b(boolean[] zArr, vmc vmcVar, EditTextBoldCursor editTextBoldCursor, o61 o61Var, vy0[] vy0VarArr) {
+        this.b = zArr;
+        this.c = vmcVar;
+        this.e = editTextBoldCursor;
+        this.d = o61Var;
+        this.f = vy0VarArr;
     }
 }

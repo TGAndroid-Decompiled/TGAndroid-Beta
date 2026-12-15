@@ -1,61 +1,91 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class j4d implements Runnable {
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class j4d implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final v4d b;
+    public final Object b;
 
-    public j4d(v4d v4dVar, byte b) {
+    public j4d(Object obj, byte b) {
         this.a = b;
-        this.b = v4dVar;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
-        EditTextBoldCursor editTextBoldCursor;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        v4d v4dVar = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                if (v4dVar.J && (editTextBoldCursor = v4dVar.I) != null && editTextBoldCursor.isAttachedToWindow() && v4dVar.I.hasWindowFocus()) {
-                    v4dVar.I.requestFocus();
-                    if (bm.H3(v4dVar.I)) {
-                        v4dVar.J = false;
+                ((x4d) obj).z0(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 1:
+                w4d w4dVar = (w4d) obj;
+                w4dVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                w4dVar.c();
+                return;
+            case 2:
+                j5d j5dVar = (j5d) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                RectF rectF = j5dVar.n;
+                RectF rectF2 = j5dVar.o;
+                if (!j5dVar.s) {
+                    j5dVar.e();
+                    float interpolation = j5dVar.k.getInterpolation(Math.min(1.0f, floatValue * 2.0f));
+                    b32 b32Var = j5dVar.a;
+                    if (b32Var != null) {
+                        b32Var.V0(interpolation);
+                    } else {
+                        View view = j5dVar.c;
+                        view.setTranslationY(view.getHeight() * interpolation);
+                    }
+                    if (j5dVar.p != null && !rectF2.isEmpty()) {
+                        t2d pendingDiamond = j5dVar.p.getPendingDiamond();
+                        if (pendingDiamond != null) {
+                            vcc vccVar = j5dVar.p;
+                            TL_wallet.walletTransaction wallettransaction = j5dVar.f;
+                            TL_wallet.walletTransaction wallettransaction2 = vccVar.W;
+                            if (wallettransaction2 != null && tcc.j(wallettransaction2, wallettransaction) && pendingDiamond.isAttachedToWindow()) {
+                                rectF2.set(j5dVar.d(pendingDiamond));
+                            }
+                        }
+                        float f = 1.0f - floatValue;
+                        float centerX = ((rectF2.centerX() - rectF.centerX()) * 0.35f) + rectF.centerX();
+                        float min = Math.min(rectF.centerY(), rectF2.centerY()) - bm.M(150.0f);
+                        float f2 = f * f;
+                        float f3 = f * 2.0f * floatValue;
+                        float f4 = floatValue * floatValue;
+                        float centerX2 = (rectF2.centerX() * f4) + (centerX * f3) + (rectF.centerX() * f2);
+                        float f5 = f3 * min;
+                        float centerY = (rectF2.centerY() * f4) + f5 + (rectF.centerY() * f2);
+                        j5dVar.c(centerX2, centerY, ((rectF2.width() - rectF.width()) * floatValue) + rectF.width());
+                        if (floatValue < 0.92f) {
+                            j5dVar.j.g(centerX2, centerY);
+                        }
+                        j5dVar.h.invalidate();
                         return;
                     }
                     return;
                 }
                 return;
-            case 1:
-                float f = v4dVar.c0;
-                if (f < 1.0f && v4dVar.b0 == null) {
-                    nza nzaVar = new nza(new vo4(f));
-                    v4dVar.b0 = nzaVar;
-                    oza ozaVar = new oza(1.0f);
-                    ozaVar.a(0.55f);
-                    ozaVar.b(65.0f);
-                    nzaVar.m = ozaVar;
-                    v4dVar.b0.f(0.001f);
-                    v4dVar.b0.b(new p20(v4dVar, (byte) 20));
-                    v4dVar.b0.a(new qx0(v4dVar, (byte) 15));
-                    v4dVar.b0.h();
-                    return;
-                }
-                return;
-            case 2:
-                v4dVar.e0.setLoading(false);
-                return;
             case 3:
-                v4dVar.e0.setLoading(false);
-                return;
-            case 4:
-                v4dVar.w0();
-                return;
-            case 5:
-                v4dVar.presentFragment(gw1.da(v4dVar.f.id));
+                i8d i8dVar = (i8d) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                i8dVar.V = floatValue2;
+                i8dVar.W.setAlpha(floatValue2);
+                i8dVar.invalidate();
                 return;
             default:
-                zu2.u(null, 2131742754, m41.b0(v4dVar), 2131623994, 36);
+                tu tuVar = (tu) obj;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tuVar.b0 = floatValue3;
+                tuVar.j(floatValue3);
+                tuVar.c0.setAlpha(tuVar.b0);
+                tuVar.S.setTranslationX(bm.M(56.0f) * tuVar.b0);
+                tuVar.P.setTranslationX(bm.M(112.0f) * tuVar.b0);
+                tuVar.invalidate();
                 return;
         }
     }

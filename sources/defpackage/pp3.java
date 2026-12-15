@@ -12,15 +12,15 @@ public final class pp3 {
     public Object g;
     public Object h;
 
-    public pp3(Context context, fpc fpcVar) {
+    public pp3(Context context, hpc hpcVar) {
         this.d = context.getApplicationContext();
-        this.e = fpcVar;
+        this.e = hpcVar;
         this.c = 15000L;
-        this.h = new gpc();
-        this.g = arb.a;
+        this.h = new ipc();
+        this.g = crb.a;
     }
 
-    public static pp3 c(lp3 lp3Var, kf6 kf6Var) {
+    public static pp3 c(lp3 lp3Var, mf6 mf6Var) {
         int i;
         long nativeSessionNew;
         jp3 jp3Var = (jp3) lp3Var.b;
@@ -28,7 +28,7 @@ public final class pp3 {
         if (h == 0) {
             return null;
         }
-        pp3 pp3Var = new pp3(lp3Var, kf6Var);
+        pp3 pp3Var = new pp3(lp3Var, mf6Var);
         String a = jp3Var.a((String) lp3Var.c);
         String str = a.split(",")[0];
         if (DictationAsr.F()) {
@@ -61,11 +61,11 @@ public final class pp3 {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.pp3.b(java.lang.String):void");
     }
 
-    public pp3(lp3 lp3Var, kf6 kf6Var) {
+    public pp3(lp3 lp3Var, mf6 mf6Var) {
         this.g = new StringBuilder();
         this.h = "";
         this.d = lp3Var;
         this.e = (jp3) lp3Var.b;
-        this.f = kf6Var;
+        this.f = mf6Var;
     }
 }

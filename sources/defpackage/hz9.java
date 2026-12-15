@@ -1,20 +1,32 @@
 package defpackage;
+public final class hz9 implements Runnable {
+    public final byte a;
+    public final int[] b;
+    public final Runnable c;
 
-import java.util.ArrayList;
-public final class hz9 implements j0a {
-    public final jz9 a;
-
-    public hz9(jz9 jz9Var) {
-        this.a = jz9Var;
+    public hz9(int[] iArr, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = iArr;
+        this.c = runnable;
     }
 
     @Override
-    public final void onRejoinRequested() {
-        bm.f3(new jv9(this, (byte) 6));
-    }
-
-    @Override
-    public final void onStreamChannels(ArrayList arrayList) {
-        bm.f3(new uy9(this, arrayList, (byte) 4));
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        int[] iArr = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new hz9(iArr, runnable, (byte) 1));
+                return;
+            default:
+                int i = iArr[0] - 1;
+                iArr[0] = i;
+                if (i == 0 && runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+        }
     }
 }

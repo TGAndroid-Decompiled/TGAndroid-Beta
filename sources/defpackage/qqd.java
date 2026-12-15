@@ -1,5 +1,6 @@
 package defpackage;
-public abstract class qqd {
-    public static final on7 a = new on7(null, null, null);
-    public static on7 b;
+public final class qqd {
+    public int a;
+    public long b;
+    public Object c;
 }

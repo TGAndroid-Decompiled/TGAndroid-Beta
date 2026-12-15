@@ -1,15 +1,17 @@
 package defpackage;
-public final class txd {
-    public static final txd a;
-    public static final txd[] b;
+public final class txd implements iz7 {
+    public static final txd a = new Object();
 
     static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new txd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)));
     }
 
-    public static txd[] values() {
-        return (txd[]) b.clone();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

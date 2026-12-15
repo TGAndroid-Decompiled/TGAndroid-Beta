@@ -1,32 +1,17 @@
 package defpackage;
-public final class q4e implements i6e {
-    public i6e[] a;
+public final class q4e implements iz7 {
+    public static final q4e a = new Object();
 
-    @Override
-    public final boolean zza(Class cls) {
-        for (i6e i6eVar : this.a) {
-            if (i6eVar.zza(cls)) {
-                return true;
-            }
-        }
-        return false;
+    static {
+        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)));
     }
 
     @Override
-    public final y9e zzb(Class cls) {
-        i6e[] i6eVarArr;
-        String str;
-        for (i6e i6eVar : this.a) {
-            if (i6eVar.zza(cls)) {
-                return i6eVar.zzb(cls);
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        String name = cls.getName();
-        if (name.length() != 0) {
-            str = "No factory is available for message type: ".concat(name);
-        } else {
-            str = new String("No factory is available for message type: ");
-        }
-        throw new UnsupportedOperationException(str);
+        throw new ClassCastException();
     }
 }

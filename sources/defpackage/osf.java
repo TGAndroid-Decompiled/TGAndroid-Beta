@@ -1,16 +1,17 @@
 package defpackage;
+public final class osf extends skf {
+    public final cuf n;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class osf implements IInterface {
-    public final IBinder a;
-
-    public osf(IBinder iBinder) {
-        this.a = iBinder;
+    public osf(cuf cufVar) {
+        this.n = cufVar;
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final String a() {
+        bnf bnfVar = (bnf) this.n.a.get();
+        if (bnfVar == null) {
+            return "Completer object has been garbage collected, future will fail soon";
+        }
+        return jo4.x("tag=[", String.valueOf(bnfVar.a), "]");
     }
 }

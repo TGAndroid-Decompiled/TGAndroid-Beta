@@ -1,9 +1,7 @@
 package defpackage;
-public final class uu7 extends RuntimeException {
-    public Throwable a;
 
-    @Override
-    public final Throwable getCause() {
-        return this.a;
-    }
+import org.telegram.tgnet.TLRPC;
+public final class uu7 {
+    public String a;
+    public TLRPC.TL_textWithEntities b;
 }

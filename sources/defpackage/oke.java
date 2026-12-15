@@ -1,28 +1,17 @@
 package defpackage;
-public final class oke extends dkc {
-    public boolean b;
-    public final Object c;
+public final class oke implements iz7 {
+    public static final oke a = new Object();
 
-    public oke(Object obj) {
-        super((byte) 12);
-        this.c = obj;
+    static {
+        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)));
     }
 
     @Override
-    public final boolean hasNext() {
-        if (!this.b) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (!this.b) {
-            this.b = true;
-            return this.c;
-        }
-        h95.p();
-        return null;
+        throw new ClassCastException();
     }
 }

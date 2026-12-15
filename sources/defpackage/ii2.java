@@ -8,48 +8,48 @@ import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
-public final class ii2 extends dg9 {
+public final class ii2 extends fg9 {
     public final ji2 E;
     public final Context c;
-    public final q4a h;
+    public final s4a h;
     public hi2 n;
     public boolean s;
     public int w;
     public int x;
     public int y;
     public ArrayList d = new ArrayList();
-    public uo6 e = new uo6();
+    public wo6 e = new wo6();
     public ArrayList f = new ArrayList();
     public int r = 0;
 
     public ii2(ji2 ji2Var, Context context) {
         this.E = ji2Var;
         this.c = context;
-        q4a q4aVar = new q4a(true);
-        this.h = q4aVar;
-        q4aVar.a = new gi2(this);
+        s4a s4aVar = new s4a(true);
+        this.h = s4aVar;
+        s4aVar.a = new gi2(this);
     }
 
     @Override
-    public final void A(fh9 fh9Var) {
-        View view = fh9Var.a;
-        if (view instanceof fq6) {
-            ((fq6) view).a();
+    public final void A(hh9 hh9Var) {
+        View view = hh9Var.a;
+        if (view instanceof hq6) {
+            ((hq6) view).a();
         }
     }
 
     @Override
-    public final boolean D(fh9 fh9Var) {
-        if (fh9Var.f != 1) {
+    public final boolean D(hh9 hh9Var) {
+        if (hh9Var.f != 1) {
             return true;
         }
         return false;
     }
 
     public final TLObject E(int i) {
-        q4a q4aVar = this.h;
-        ArrayList arrayList = q4aVar.e;
-        ArrayList arrayList2 = q4aVar.g;
+        s4a s4aVar = this.h;
+        ArrayList arrayList = s4aVar.e;
+        ArrayList arrayList2 = s4aVar.g;
         int size = arrayList2.size();
         if (size != 0) {
             int i2 = size + 1;
@@ -90,7 +90,7 @@ public final class ii2 extends dg9 {
         this.e.b();
         this.f.clear();
         this.h.f(null, null);
-        q4a q4aVar = this.h;
+        s4a s4aVar = this.h;
         ji2 ji2Var = this.E;
         if (ji2Var.O != 0) {
             z = true;
@@ -102,7 +102,7 @@ public final class ii2 extends dg9 {
         } else {
             j = 0;
         }
-        q4aVar.g(null, z, false, true, false, j, false, this.E.O, 0);
+        s4aVar.g(null, z, false, true, false, j, false, this.E.O, 0);
         f();
         if (!TextUtils.isEmpty(str)) {
             this.s = true;
@@ -131,8 +131,8 @@ public final class ii2 extends dg9 {
     public final void f() {
         cv cvVar;
         this.r = 0;
-        q4a q4aVar = this.h;
-        int size = q4aVar.g.size();
+        s4a s4aVar = this.h;
+        int size = s4aVar.g.size();
         if (size != 0) {
             this.w = 0;
             this.r = size + 1 + this.r;
@@ -147,7 +147,7 @@ public final class ii2 extends dg9 {
         } else {
             this.x = -1;
         }
-        int size3 = q4aVar.e.size();
+        int size3 = s4aVar.e.size();
         if (size3 != 0) {
             int i2 = this.r;
             this.y = i2;
@@ -157,7 +157,7 @@ public final class ii2 extends dg9 {
         }
         ji2 ji2Var = this.E;
         if (ji2Var.o1 && (cvVar = ji2Var.c) != null) {
-            jg9 adapter = cvVar.getAdapter();
+            lg9 adapter = cvVar.getAdapter();
             ii2 ii2Var = ji2Var.e;
             if (adapter != ii2Var) {
                 cv cvVar2 = ji2Var.c;
@@ -172,19 +172,19 @@ public final class ii2 extends dg9 {
     }
 
     @Override
-    public final void t(defpackage.fh9 r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ii2.t(fh9, int):void");
+    public final void t(defpackage.hh9 r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ii2.t(hh9, int):void");
     }
 
     @Override
-    public final fh9 x(ViewGroup viewGroup, int i) {
+    public final hh9 x(ViewGroup viewGroup, int i) {
         boolean z;
         View view;
-        ayb aybVar;
+        cyb cybVar;
         ji2 ji2Var = this.E;
         if (i != 0) {
-            aybVar = ((e) ji2Var).resourceProvider;
-            view = new vb5(26, aybVar, this.c);
+            cybVar = ((e) ji2Var).resourceProvider;
+            view = new yb5(26, cybVar, this.c);
             view.setBackground(null);
         } else {
             if (ji2Var.e1 == 0) {
@@ -192,11 +192,11 @@ public final class ii2 extends dg9 {
             } else {
                 z = false;
             }
-            fq6 fq6Var = new fq6(this.c, 2, 2, z, null);
-            fq6Var.H = true;
-            fq6Var.setDelegate(new gi2(this));
-            view = fq6Var;
+            hq6 hq6Var = new hq6(this.c, 2, 2, z, null);
+            hq6Var.H = true;
+            hq6Var.setDelegate(new gi2(this));
+            view = hq6Var;
         }
-        return new fh9(view);
+        return new hh9(view);
     }
 }

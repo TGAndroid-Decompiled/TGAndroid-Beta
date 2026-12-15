@@ -3,8 +3,8 @@ public final class gs1 extends cd2 {
     public Runnable W;
     public final gw1 X;
 
-    public gs1(gw1 gw1Var, gw1 gw1Var2, es1 es1Var, ayb aybVar) {
-        super(gw1Var2, es1Var, aybVar);
+    public gs1(gw1 gw1Var, gw1 gw1Var2, es1 es1Var, cyb cybVar) {
+        super(gw1Var2, es1Var, cybVar);
         this.X = gw1Var;
     }
 

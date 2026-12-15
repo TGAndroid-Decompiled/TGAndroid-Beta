@@ -5,7 +5,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
-public final class uk4 extends zf9 {
+public final class uk4 extends bg9 {
     public final Context r;
     public final byte s;
     public final zk4 w;
@@ -22,7 +22,7 @@ public final class uk4 extends zf9 {
     }
 
     @Override
-    public final void G(eg9 eg9Var, float f, int[] iArr) {
+    public final void G(gg9 gg9Var, float f, int[] iArr) {
         iArr[0] = 0;
         iArr[1] = 0;
     }
@@ -77,8 +77,8 @@ public final class uk4 extends zf9 {
         zk4 zk4Var = this.w;
         ArrayList arrayList = zk4Var.n;
         if (view == null) {
-            view = new vb5(this.r, null);
-            view.setBackgroundColor(eyb.v0(null, eyb.Y6, false) & (-218103809));
+            view = new yb5(this.r, null);
+            view.setBackgroundColor(gyb.v0(null, gyb.Y6, false) & (-218103809));
         }
         if (i == 0) {
             view.setAlpha(0.0f);
@@ -86,14 +86,14 @@ public final class uk4 extends zf9 {
         }
         if (i < arrayList.size()) {
             view.setAlpha(1.0f);
-            vb5 vb5Var = (vb5) view;
-            vb5Var.setText(ii6.e0(((bb7) ((ArrayList) zk4Var.r.get((String) arrayList.get(i))).get(0)).k.date, false));
+            yb5 yb5Var = (yb5) view;
+            yb5Var.setText(ki6.e0(((db7) ((ArrayList) zk4Var.r.get((String) arrayList.get(i))).get(0)).k.date, false));
         }
         return view;
     }
 
     @Override
-    public final boolean V(int i, int i2, fh9 fh9Var) {
+    public final boolean V(int i, int i2, hh9 hh9Var) {
         if (i != 0 && i2 == 0) {
             return false;
         }
@@ -101,16 +101,16 @@ public final class uk4 extends zf9 {
     }
 
     @Override
-    public final void W(int i, int i2, fh9 fh9Var) {
+    public final void W(int i, int i2, hh9 hh9Var) {
         boolean z;
         boolean z2;
         zk4 zk4Var = this.w;
         ArrayList arrayList = zk4Var.n;
-        int i3 = fh9Var.f;
-        View view = fh9Var.a;
+        int i3 = hh9Var.f;
+        View view = hh9Var.a;
         if (i3 != 2) {
             ArrayList arrayList2 = (ArrayList) zk4Var.r.get((String) arrayList.get(i));
-            int i4 = fh9Var.f;
+            int i4 = hh9Var.f;
             boolean z3 = false;
             if (i4 != 0) {
                 if (i4 != 1) {
@@ -118,9 +118,9 @@ public final class uk4 extends zf9 {
                         if (i != 0) {
                             i2--;
                         }
-                        foa foaVar = (foa) view;
-                        bb7 bb7Var = (bb7) arrayList2.get(i2);
-                        if (foaVar.getMessage() != null && foaVar.getMessage().f1() == bb7Var.f1()) {
+                        hoa hoaVar = (hoa) view;
+                        db7 db7Var = (db7) arrayList2.get(i2);
+                        if (hoaVar.getMessage() != null && hoaVar.getMessage().f1() == db7Var.f1()) {
                             z2 = true;
                         } else {
                             z2 = false;
@@ -128,8 +128,8 @@ public final class uk4 extends zf9 {
                         if (i2 != arrayList2.size() - 1 || (i == arrayList.size() - 1 && zk4Var.N)) {
                             z3 = true;
                         }
-                        foaVar.f(bb7Var, z3);
-                        foaVar.getViewTreeObserver().addOnPreDrawListener(new f52(this, foaVar, bb7Var, z2, (byte) 3));
+                        hoaVar.f(db7Var, z3);
+                        hoaVar.getViewTreeObserver().addOnPreDrawListener(new f52(this, hoaVar, db7Var, z2, (byte) 3));
                         return;
                     }
                     return;
@@ -137,9 +137,9 @@ public final class uk4 extends zf9 {
                 if (i != 0) {
                     i2--;
                 }
-                joa joaVar = (joa) view;
-                bb7 bb7Var2 = (bb7) arrayList2.get(i2);
-                if (joaVar.getMessage() != null && joaVar.getMessage().f1() == bb7Var2.f1()) {
+                loa loaVar = (loa) view;
+                db7 db7Var2 = (db7) arrayList2.get(i2);
+                if (loaVar.getMessage() != null && loaVar.getMessage().f1() == db7Var2.f1()) {
                     z = false;
                     z3 = true;
                 } else {
@@ -148,17 +148,17 @@ public final class uk4 extends zf9 {
                 if (i2 != arrayList2.size() - 1 || (i == arrayList.size() - 1 && zk4Var.N)) {
                     z = true;
                 }
-                joaVar.c(bb7Var2, z);
-                joaVar.getViewTreeObserver().addOnPreDrawListener(new f52(this, joaVar, bb7Var2, z3, (byte) 2));
+                loaVar.c(db7Var2, z);
+                loaVar.getViewTreeObserver().addOnPreDrawListener(new f52(this, loaVar, db7Var2, z3, (byte) 2));
                 return;
             }
-            ((vb5) view).setText(ii6.e0(((bb7) arrayList2.get(0)).k.date, false));
+            ((yb5) view).setText(ki6.e0(((db7) arrayList2.get(0)).k.date, false));
         }
     }
 
     @Override
-    public final fh9 x(ViewGroup viewGroup, int i) {
-        FrameLayout vb5Var;
+    public final hh9 x(ViewGroup viewGroup, int i) {
+        FrameLayout yb5Var;
         FrameLayout frameLayout;
         Context context = this.r;
         if (i != 0) {
@@ -176,13 +176,13 @@ public final class uk4 extends zf9 {
                     ro4Var.setIsSingleCell(true);
                     frameLayout = ro4Var;
                 }
-                return e37.h(frameLayout, frameLayout, -1, -2);
+                return g37.h(frameLayout, frameLayout, -1, -2);
             }
-            vb5Var = new joa(2, null, context);
+            yb5Var = new loa(2, null, context);
         } else {
-            vb5Var = new vb5(context, null);
+            yb5Var = new yb5(context, null);
         }
-        frameLayout = vb5Var;
-        return e37.h(frameLayout, frameLayout, -1, -2);
+        frameLayout = yb5Var;
+        return g37.h(frameLayout, frameLayout, -1, -2);
     }
 }

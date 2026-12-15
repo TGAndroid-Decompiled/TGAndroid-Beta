@@ -27,7 +27,7 @@ public final class xm3 extends FrameLayout {
         int size = ym3Var.N.size();
         int i7 = ym3Var.r;
         int i8 = 0;
-        if (i7 == 0 && ym3Var.h == 0 && mj7.s1(ym3Var.G).T.f(2305843009213693953L) != null) {
+        if (i7 == 0 && ym3Var.h == 0 && oj7.s1(ym3Var.G).T.f(2305843009213693953L) != null) {
             z = true;
         } else {
             z = false;
@@ -63,7 +63,7 @@ public final class xm3 extends FrameLayout {
                     size2 = (bm.q.y - a.getCurrentActionBarHeight()) - bm.m;
                 }
                 int i10 = size2 - i3;
-                if (hoa.l1) {
+                if (joa.l1) {
                     f = 76.0f;
                 } else {
                     f = 70.0f;
@@ -75,7 +75,7 @@ public final class xm3 extends FrameLayout {
                     ArrayList arrayList = ym3Var.N;
                     if (i13 == 0) {
                         if (((wm3) arrayList.get(i12)).f && !z2) {
-                            if (hoa.l1) {
+                            if (joa.l1) {
                                 f2 = 86.0f;
                             } else {
                                 f2 = 91.0f;
@@ -92,7 +92,7 @@ public final class xm3 extends FrameLayout {
                 int i14 = (size - 1) + i11;
                 ArrayList arrayList2 = ym3Var.d;
                 if (arrayList2 != null) {
-                    i14 = qs9.v(52.0f, (ym3Var.d.size() - 1) + (bm.M(58.0f) * arrayList2.size()), i14);
+                    i14 = ss9.v(52.0f, (ym3Var.d.size() - 1) + (bm.M(58.0f) * arrayList2.size()), i14);
                 }
                 if (z) {
                     i5 = M + 1;

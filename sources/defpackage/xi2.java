@@ -16,8 +16,8 @@ public final class xi2 implements RemoteViewsService.RemoteViewsFactory {
     public k5 d;
     public Paint e;
     public RectF f;
-    public uo6 g;
-    public uo6 h;
+    public wo6 g;
+    public wo6 h;
     public boolean i;
 
     @Override
@@ -62,31 +62,31 @@ public final class xi2 implements RemoteViewsService.RemoteViewsFactory {
     public final void onDataSetChanged() {
         ArrayList arrayList = this.a;
         arrayList.clear();
-        uo6 uo6Var = this.h;
-        uo6Var.b();
+        wo6 wo6Var = this.h;
+        wo6Var.b();
         k5 k5Var = this.d;
         if (k5Var != null) {
             int i = k5Var.a;
-            if (glc.h(i).o()) {
+            if (ilc.h(i).o()) {
                 ArrayList arrayList2 = new ArrayList();
                 ArrayList arrayList3 = new ArrayList();
-                uo6 uo6Var2 = new uo6();
-                am7 a0 = am7.a0(i);
+                wo6 wo6Var2 = new wo6();
+                cm7 a0 = cm7.a0(i);
                 int i2 = this.c;
-                uo6 uo6Var3 = this.g;
+                wo6 wo6Var3 = this.g;
                 CountDownLatch countDownLatch = new CountDownLatch(1);
-                a0.a.b(new kl7(a0, i2, arrayList, 0, uo6Var3, uo6Var2, arrayList3, arrayList2, countDownLatch));
+                a0.a.b(new ml7(a0, i2, arrayList, 0, wo6Var3, wo6Var2, arrayList3, arrayList2, countDownLatch));
                 try {
                     countDownLatch.await();
                 } catch (Exception e) {
                     a0.p(e, true);
                 }
-                mj7.s1(i).k4(arrayList2, true);
-                mj7.s1(i).d4(arrayList3, true);
-                uo6Var.b();
-                int m = uo6Var2.m();
+                oj7.s1(i).k4(arrayList2, true);
+                oj7.s1(i).d4(arrayList3, true);
+                wo6Var.b();
+                int m = wo6Var2.m();
                 for (int i3 = 0; i3 < m; i3++) {
-                    uo6Var.k(uo6Var2.j(i3), new bb7(k5Var.a, (TLRPC.Message) uo6Var2.n(i3), (uo6) null, (uo6) null, false, true));
+                    wo6Var.k(wo6Var2.j(i3), new db7(k5Var.a, (TLRPC.Message) wo6Var2.n(i3), (wo6) null, (wo6) null, false, true));
                 }
             }
         }

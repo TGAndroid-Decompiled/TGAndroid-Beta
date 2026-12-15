@@ -18,7 +18,7 @@ public final class s64 extends FrameLayout {
         setWillNotDraw(false);
         r64 r64Var = new r64(activity);
         this.a = r64Var;
-        addView(r64Var, j3f.e(52, 52, 5));
+        addView(r64Var, l3f.e(52, 52, 5));
         TransitionSet transitionSet = new TransitionSet();
         this.b = transitionSet;
         transitionSet.setOrdering(0);

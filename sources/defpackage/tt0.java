@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
-public final class tt0 extends bb7 {
+public final class tt0 extends db7 {
     public TL_iv.RichMessage v3;
     public final boolean w3;
     public final TLRPC.BotInlineResult x3;
@@ -18,7 +18,7 @@ public final class tt0 extends bb7 {
         if (this.w3) {
             TL_iv.RichMessage richMessage = this.v3;
             if (richMessage == null) {
-                TL_iv.RichMessage n = pbd.n(pbd.w(this.K1, this.x3));
+                TL_iv.RichMessage n = rbd.n(rbd.w(this.K1, this.x3));
                 this.v3 = n;
                 return n;
             }

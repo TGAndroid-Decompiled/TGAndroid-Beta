@@ -1,22 +1,15 @@
 package defpackage;
-public final class u3a {
-    public static final u3a a;
-    public static final u3a b;
-    public static final u3a[] c;
+public final class u3a implements Runnable {
+    public final byte a;
+    public final x3a b;
 
-    static {
-        ?? r0 = new Enum("LINE", 0);
-        a = r0;
-        ?? r1 = new Enum("TAB", 1);
-        b = r1;
-        c = new u3a[]{r0, r1};
+    public u3a(x3a x3aVar, byte b) {
+        this.a = b;
+        this.b = x3aVar;
     }
 
-    public static u3a valueOf(String str) {
-        return (u3a) Enum.valueOf(u3a.class, str);
-    }
-
-    public static u3a[] values() {
-        return (u3a[]) c.clone();
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u3a.run():void");
     }
 }

@@ -1,117 +1,57 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-public final class f1d extends FrameLayout implements xxb {
-    public final ayb a;
-    public final x0 b;
-    public final TextView[] c;
-    public int d;
-    public boolean e;
-    public final gn f;
-    public final Paint h;
+public final class f1d extends FrameLayout implements zxb {
+    public final cyb a;
+    public final ImageView b;
+    public final TextView c;
+    public final TextView d;
 
-    public f1d(Context context, CharSequence[] charSequenceArr, s3d s3dVar, ayb aybVar) {
+    public f1d(Context context, cyb cybVar) {
         super(context);
-        int i;
-        this.d = 0;
-        this.e = false;
-        this.h = new Paint(1);
-        this.a = aybVar;
-        x0 x0Var = new x0(this, context, aybVar);
-        this.b = x0Var;
-        this.f = new gn(new e1d(this, (byte) 0), 420L, f73.h);
-        x0Var.setOrientation(0);
-        x0Var.setPadding(bm.M(3.0f), bm.M(3.0f), bm.M(3.0f), bm.M(3.0f));
-        this.c = new TextView[charSequenceArr.length];
-        for (int i2 = 0; i2 < charSequenceArr.length; i2++) {
-            TextView textView = new TextView(context);
-            textView.setPadding(bm.M(12.0f), bm.M(6.0f), bm.M(12.0f), bm.M(6.0f));
-            textView.setTypeface(bm.o());
-            textView.setTextSize(1, 14.0f);
-            textView.setText(charSequenceArr[i2]);
-            textView.setOnClickListener(new ue(this, s3dVar, i2, (byte) 21));
-            t9f.a(textView);
-            x0 x0Var2 = this.b;
-            if (i2 == 0) {
-                i = 0;
-            } else {
-                i = 3;
-            }
-            x0Var2.addView(textView, j3f.q(-2, -2, 0.0f, 19, i, 0, 0, 0));
-            this.c[i2] = textView;
-        }
-        addView(this.b, j3f.e(-2, -2, 17));
+        this.a = cybVar;
+        setPadding(bm.M(36.0f), bm.M(8.0f), bm.M(36.0f), bm.M(8.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, l3f.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, l3f.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        zu2.r(textView, 1, 14.0f);
+        TextView m = ft8.m(linearLayout, textView, l3f.t(-1, -2, 55, 0, 0, 0, 2), context);
+        this.d = m;
+        m.setTextSize(1, 14.0f);
+        linearLayout.addView(m, l3f.t(-1, -2, 55, 0, 0, 0, 2));
         updateColors();
     }
 
-    public final void a() {
-        int i = 0;
-        float e = this.f.e(false, this.d);
-        while (true) {
-            TextView[] textViewArr = this.c;
-            if (i < textViewArr.length) {
-                float l = Utilities.l(1.0f - Math.abs(e - i));
-                TextView textView = textViewArr[i];
-                int i2 = eyb.t6;
-                ayb aybVar = this.a;
-                textView.setTextColor(hp2.f(l, eyb.u0(i2, aybVar), eyb.u0(eyb.xi, aybVar)));
-                i++;
-            } else {
-                this.b.invalidate();
-                return;
-            }
-        }
+    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
+        this.b.setImageResource(i);
+        this.c.setText(charSequence);
+        this.d.setText(charSequence2);
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(eyb.t6));
-        hashSet.add(Integer.valueOf(eyb.xi));
-        hashSet.add(Integer.valueOf(eyb.X5));
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        x0 x0Var;
-        if (this.e && view == (x0Var = this.b)) {
-            float O = bm.O(1.67f);
-            float O2 = bm.O(0.67f);
-            Paint paint = this.h;
-            paint.setShadowLayer(O, 0.0f, O2, 520093696);
-            paint.setColor(eyb.u0(eyb.X5, this.a));
-            RectF rectF = bm.P;
-            rectF.set(x0Var.getX(), x0Var.getY(), x0Var.getX() + x0Var.getWidth(), x0Var.getY() + x0Var.getHeight());
-            canvas.drawRoundRect(rectF, bm.M(18.0f), bm.M(18.0f), paint);
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    public void setSelected(int i) {
-        if (this.d == i) {
-            return;
-        }
-        this.d = i;
-        a();
+        hashSet.add(Integer.valueOf(gyb.A6));
+        hashSet.add(Integer.valueOf(gyb.t6));
     }
 
     @Override
     public final void updateColors() {
-        ShapeDrawable Y;
-        a();
-        if (this.e) {
-            Y = null;
-        } else {
-            Y = eyb.Y(bm.M(18.0f), eyb.u0(eyb.X5, this.a));
-        }
-        this.b.setBackground(Y);
+        int i = gyb.A6;
+        cyb cybVar = this.a;
+        this.b.setColorFilter(new PorterDuffColorFilter(gyb.u0(i, cybVar), PorterDuff.Mode.SRC_IN));
+        this.c.setTextColor(gyb.u0(i, cybVar));
+        this.d.setTextColor(gyb.u0(gyb.t6, cybVar));
     }
 }

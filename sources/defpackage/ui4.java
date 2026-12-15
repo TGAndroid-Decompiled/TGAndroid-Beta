@@ -17,7 +17,7 @@ public final class ui4 extends FrameLayout {
         TextView textView = this.b;
         super.onDraw(canvas);
         if (this.d) {
-            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), eyb.h0);
+            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), gyb.h0);
         }
     }
 

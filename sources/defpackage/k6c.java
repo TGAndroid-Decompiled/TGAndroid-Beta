@@ -1,40 +1,42 @@
 package defpackage;
-public enum k6c extends c7c {
+public enum k6c extends e7c {
     public k6c() {
-        super("AfterDoctypePublicKeyword", 54);
+        super("DoctypeName", 52);
     }
 
     @Override
-    public final void c(m4c m4cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    x4c x4cVar = c7c.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            m4cVar.m(this);
-                            m4cVar.c = c7c.D0;
-                            return;
-                        }
-                        m4cVar.l(this);
-                        m4cVar.j();
-                        m4cVar.c = x4cVar;
-                        return;
-                    }
-                    m4cVar.m(this);
-                    m4cVar.j();
-                    m4cVar.c = x4cVar;
-                    return;
-                }
-                m4cVar.m(this);
-                m4cVar.c = c7c.v0;
-                return;
-            }
-            m4cVar.m(this);
-            m4cVar.c = c7c.u0;
+    public final void c(o4c o4cVar, ul1 ul1Var) {
+        e4c e4cVar = o4cVar.m;
+        if (ul1Var.o()) {
+            e4cVar.e.append(ul1Var.e());
             return;
         }
-        m4cVar.c = c7c.t0;
+        char d = ul1Var.d();
+        if (d != 0) {
+            if (d != ' ') {
+                z4c z4cVar = e7c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                            e4cVar.e.append(d);
+                            return;
+                        }
+                    } else {
+                        o4cVar.l(this);
+                        o4cVar.j();
+                        o4cVar.c = z4cVar;
+                        return;
+                    }
+                } else {
+                    o4cVar.j();
+                    o4cVar.c = z4cVar;
+                    return;
+                }
+            }
+            o4cVar.c = e7c.r0;
+            return;
+        }
+        o4cVar.m(this);
+        e4cVar.e.append((char) 65533);
     }
 }

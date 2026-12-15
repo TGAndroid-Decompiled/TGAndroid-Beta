@@ -1,45 +1,70 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class h8d {
-    public dj2 a;
-    public de b;
-    public TextView c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+public abstract class h8d extends Drawable {
+    private final Path a = new Path();
+    public final Paint b;
+    public final gn c;
 
-    public static void a(Context context, zmc zmcVar, Runnable runnable) {
-        ?? obj = new Object();
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
-        String M0 = ii6.M0(2131743751, null);
-        de deVar = alertDialog$Builder.a;
-        deVar.S = M0;
-        LinearLayout i = qs9.i(context, 1);
-        TextView textView = new TextView(context);
-        textView.setLetterSpacing(0.025f);
-        gzb.X(textView, eyb.d5, null);
-        textView.setTextSize(1, 14.0f);
-        i.addView(textView, j3f.t(-1, -2, 0, 24, 0, 24, 0));
-        dj2 dj2Var = new dj2(1, null, context);
-        obj.a = dj2Var;
-        dj2Var.getTextView().getLayoutParams().width = -1;
-        obj.a.getTextView().setTextSize(1, 14.0f);
-        i.addView(obj.a, j3f.t(-1, 48, 3, 8, 0, 8, 0));
-        boolean[] zArr = new boolean[1];
-        textView.setText(bm.V2(ii6.M0(2131752894, null)));
-        obj.a.e(bm.Q2(ii6.M0(2131752895, null), -1, 0, new jh1(context, (byte) 28), null), "", false, false, false);
-        alertDialog$Builder.n(i);
-        alertDialog$Builder.j(ii6.M0(2131751730, null), new ye((byte) 1, zmcVar, zArr));
-        alertDialog$Builder.g(ii6.M0(2131752564, null), new pfc((byte) 19));
-        obj.b = deVar;
-        deVar.show();
-        TextView textView2 = (TextView) obj.b.d(-1);
-        obj.c = textView2;
-        textView2.setEnabled(false);
-        obj.c.setAlpha(0.5f);
-        obj.a.setOnClickListener(new n2d(obj, (byte) 4));
-        obj.a.setBackground(eyb.c0(eyb.v0(null, eyb.c6, false), 7, -1));
-        obj.b.setOnDismissListener(new qg(zArr, runnable));
+    public h8d() {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        this.c = new gn(new i2d(this, (byte) 8), 350L, f73.h, 0);
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        float d = this.c.d(true);
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        float width = getBounds().width();
+        float f = 0.57f * width;
+        this.a.rewind();
+        float f2 = f / 2.0f;
+        this.a.moveTo(centerX - bm.U1(f2, (-f) / 2.0f, d), centerY);
+        float f3 = f2 + centerX;
+        this.a.lineTo(f3, centerY);
+        float f4 = f3 - (0.27f * width);
+        float f5 = (0.54f * width) / 2.0f;
+        this.a.moveTo(f4, centerY - f5);
+        this.a.lineTo(f3, centerY);
+        this.a.lineTo(f4, f5 + centerY);
+        canvas.save();
+        Paint paint = this.b;
+        paint.setStrokeWidth(bm.M(2.0f));
+        canvas.translate(0.0f, (-width) * 0.1f * d);
+        canvas.rotate(d * 90.0f, centerX, centerY);
+        canvas.drawPath(this.a, paint);
+        canvas.restore();
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return bm.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return bm.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

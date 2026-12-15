@@ -1,80 +1,123 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class g98 implements Runnable {
+import android.text.Editable;
+import android.text.TextWatcher;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class g98 implements TextWatcher {
     public final byte a;
-    public final i98 b;
-    public final TLRPC.TL_error c;
-    public final TLObject d;
+    public final u98 b;
 
-    public g98(i98 i98Var, TLObject tLObject, TLRPC.TL_error tL_error) {
-        this.a = (byte) 0;
-        this.b = i98Var;
-        this.d = tLObject;
-        this.c = tL_error;
+    public g98(u98 u98Var, byte b) {
+        this.a = b;
+        this.b = u98Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        String str;
+        int indexOf;
+        byte b = this.a;
+        u98 u98Var = this.b;
+        switch (b) {
             case 0:
-                i98 i98Var = this.b;
-                TLObject tLObject = this.d;
-                TLRPC.TL_error tL_error = this.c;
-                s98 s98Var = i98Var.e;
-                if (tLObject instanceof Vector) {
-                    s98Var.E = new TL_account.authorizationForm();
-                    Vector vector = (Vector) tLObject;
-                    int size = vector.objects.size();
-                    for (int i = 0; i < size; i++) {
-                        s98Var.E.values.add((TLRPC.TL_secureValue) vector.objects.get(i));
-                    }
-                    i98Var.a();
-                    return;
-                }
-                if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
-                    dk.u0(s98Var.getParentActivity(), ii6.M0(2131743378, null), true);
-                } else {
-                    s98Var.Q1(ii6.M0(2131689472, null), tL_error.text);
-                }
-                s98Var.R1(true, false);
-                return;
-            case 1:
-                i98 i98Var2 = this.b;
-                TLRPC.TL_error tL_error2 = this.c;
-                TLObject tLObject2 = this.d;
-                if (tL_error2 == null) {
-                    TL_account.Password password = (TL_account.Password) tLObject2;
-                    i98Var2.e.K = password;
-                    TwoStepVerificationActivity.g0(password);
-                    i98Var2.b();
+                if (!u98Var.a1 && u98Var.U0 != 0 && u98Var.Z[0].length() == u98Var.U0) {
+                    u98Var.M.callOnClick();
                     return;
                 }
                 return;
             default:
-                i98 i98Var3 = this.b;
-                TLRPC.TL_error tL_error3 = this.c;
-                TLObject tLObject3 = this.d;
-                if (tL_error3 == null) {
-                    TL_account.Password password2 = (TL_account.Password) tLObject3;
-                    i98Var3.e.K = password2;
-                    TwoStepVerificationActivity.g0(password2);
-                    Utilities.e.b(new gj7(i98Var3, i98Var3.b, i98Var3.d, (byte) 28));
+                ArrayList arrayList = u98Var.V0;
+                HashMap hashMap = u98Var.X0;
+                if (!u98Var.a1) {
+                    u98Var.a1 = true;
+                    String i = yf8.i(u98Var.Z[1].getText().toString(), false);
+                    u98Var.Z[1].setText(i);
+                    sm5 sm5Var = (sm5) u98Var.Z[2];
+                    if (i.length() == 0) {
+                        sm5Var.setHintText((String) null);
+                        sm5Var.setHint(ki6.M0(2131747014, null));
+                        u98Var.Z[0].setText(ki6.M0(2131752093, null));
+                    } else {
+                        int i2 = 4;
+                        if (i.length() > 4) {
+                            while (true) {
+                                if (i2 >= 1) {
+                                    String substring = i.substring(0, i2);
+                                    if (((String) hashMap.get(substring)) != null) {
+                                        u98Var.Z[1].setText(substring);
+                                        str = i.substring(i2) + u98Var.Z[2].getText().toString();
+                                        i = substring;
+                                        z = true;
+                                    } else {
+                                        i2--;
+                                    }
+                                } else {
+                                    z = false;
+                                    str = null;
+                                }
+                            }
+                            if (!z) {
+                                str = i.substring(1) + u98Var.Z[2].getText().toString();
+                                EditTextBoldCursor editTextBoldCursor = u98Var.Z[1];
+                                i = i.substring(0, 1);
+                                editTextBoldCursor.setText(i);
+                            }
+                        } else {
+                            z = false;
+                            str = null;
+                        }
+                        String str2 = (String) hashMap.get(i);
+                        if (str2 != null && (indexOf = arrayList.indexOf(str2)) != -1) {
+                            u98Var.Z[0].setText((CharSequence) arrayList.get(indexOf));
+                            String str3 = (String) u98Var.Y0.get(i);
+                            if (str3 != null) {
+                                sm5Var.setHintText(str3.replace('X', (char) 8211));
+                                sm5Var.setHint((CharSequence) null);
+                            }
+                        } else {
+                            sm5Var.setHintText((String) null);
+                            sm5Var.setHint(ki6.M0(2131747014, null));
+                            u98Var.Z[0].setText(ki6.M0(2131742316, null));
+                        }
+                        if (!z) {
+                            EditTextBoldCursor editTextBoldCursor2 = u98Var.Z[1];
+                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                        }
+                        if (str != null) {
+                            sm5Var.requestFocus();
+                            sm5Var.setText(str);
+                            sm5Var.setSelection(sm5Var.length());
+                        }
+                    }
+                    u98Var.a1 = false;
                     return;
                 }
                 return;
         }
     }
 
-    public g98(i98 i98Var, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = i98Var;
-        this.c = tL_error;
-        this.d = tLObject;
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

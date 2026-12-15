@@ -1,130 +1,139 @@
 package defpackage;
 
 import android.os.Bundle;
-import android.util.SparseArray;
-import java.util.ArrayList;
-import java.util.Collections;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.ProfileActivity;
-public final class roa implements ut4, yl7, im3 {
-    public final rsa a;
+public final class roa implements Runnable {
+    public final byte a;
+    public final tsa b;
 
-    public roa(rsa rsaVar) {
-        this.a = rsaVar;
+    public roa(tsa tsaVar, byte b) {
+        this.a = b;
+        this.b = tsaVar;
     }
 
     @Override
-    public final boolean G() {
-        return false;
-    }
-
-    @Override
-    public final void a(String str) {
-        this.a.A0(str);
-    }
-
-    public final void b(boolean z) {
-        rsa rsaVar = this.a;
-        if (!z) {
-            rsaVar.requestLayout();
-        }
-        rsaVar.setVisibleHeight(rsaVar.S1);
-    }
-
-    @Override
-    public final boolean r(om3 om3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, bac bacVar) {
-        UndoView undoView;
-        rsa rsaVar = this.a;
-        SparseArray[] sparseArrayArr = rsaVar.c1;
-        e eVar = rsaVar.y1;
-        ArrayList arrayList2 = new ArrayList();
-        boolean z3 = true;
-        int i3 = 1;
-        while (true) {
-            int i4 = 0;
-            if (i3 < 0) {
-                break;
-            }
-            ArrayList arrayList3 = new ArrayList();
-            for (int i5 = 0; i5 < sparseArrayArr[i3].size(); i5++) {
-                arrayList3.add(Integer.valueOf(sparseArrayArr[i3].keyAt(i5)));
-            }
-            Collections.sort(arrayList3);
-            int size = arrayList3.size();
-            while (i4 < size) {
-                Object obj = arrayList3.get(i4);
-                i4++;
-                Integer num = (Integer) obj;
-                if (num.intValue() > 0) {
-                    arrayList2.add((bb7) sparseArrayArr[i3].get(num.intValue()));
+    public final void run() {
+        byte b = this.a;
+        tsa tsaVar = this.b;
+        switch (b) {
+            case 0:
+                tsaVar.j0();
+                return;
+            case 1:
+                tsaVar.u2 = (int) tsaVar.S0.c(tsa.A2);
+                tsaVar.p();
+                if (tsaVar.b0 != null) {
+                    tsaVar.K1();
                 }
-            }
-            sparseArrayArr[i3].clear();
-            i3--;
-        }
-        rsaVar.d1 = 0;
-        rsaVar.p1(false);
-        csa csaVar = rsaVar.U;
-        if (csaVar != null) {
-            csaVar.x.clear();
-        }
-        UndoView undoView2 = null;
-        if (arrayList.size() <= 1 && ((zl7) arrayList.get(0)).a != eVar.getUserConfig().e() && charSequence == null) {
-            long j = ((zl7) arrayList.get(0)).a;
-            Bundle j2 = zu2.j("scrollToTopOnResume", true);
-            if (si3.B(j)) {
-                j2.putInt("enc_id", (int) (j & 4294967295L));
-            } else {
-                if (si3.D(j)) {
-                    j2.putLong("user_id", j);
+                nra[] nraVarArr = tsaVar.n0;
+                if (nraVarArr != null) {
+                    for (nra nraVar : nraVarArr) {
+                        if (nraVar != null) {
+                            int paddingTop = nraVar.h.getPaddingTop();
+                            wpa wpaVar = nraVar.h;
+                            int paddingLeft = wpaVar.getPaddingLeft();
+                            int V = tsaVar.V(nraVar.F);
+                            int paddingRight = nraVar.h.getPaddingRight();
+                            wpa wpaVar2 = nraVar.h;
+                            int U = tsaVar.U(tsaVar.w0());
+                            wpaVar2.j3 = U;
+                            wpaVar.setPadding(paddingLeft, V, paddingRight, U);
+                            bm.K(nraVar.h, new voa(nraVar, paddingTop - nraVar.h.getPaddingTop(), (byte) 0));
+                        }
+                    }
+                    return;
+                }
+                return;
+            case 2:
+                tsaVar.setVisibleHeight(tsaVar.S1);
+                return;
+            case 3:
+                dk.P(tsaVar.getContext(), tsaVar.y1, tsaVar.I1, new toa(tsaVar));
+                return;
+            case 4:
+                Bundle j = g37.j(2, "type");
+                j.putLong("dialog_id", -tsaVar.g1.id);
+                zs6 zs6Var = new zs6(j, null);
+                zs6Var.c = tsaVar.g1;
+                tsaVar.y1.presentFragment(zs6Var);
+                return;
+            case 5:
+                e eVar = tsaVar.y1;
+                zlb D = zlb.D(eVar.getParentActivity(), eVar.getCurrentAccount());
+                long j2 = tsaVar.m1;
+                String currentLang = tsaVar.a0.getCurrentLang();
+                D.w0 = j2;
+                D.x0 = currentLang;
+                D.R(null);
+                D.w0 = j2;
+                D.x0 = currentLang;
+                return;
+            case 6:
+                tsaVar.a0.f();
+                return;
+            case 7:
+                npa npaVar = tsaVar.a0;
+                if (npaVar.d()) {
+                    npaVar.h();
+                    return;
                 } else {
-                    j2.putLong("chat_id", -j);
+                    npaVar.f();
+                    return;
                 }
-                if (!eVar.getMessagesController().C(j2, om3Var, null, null)) {
-                    return true;
+            case 8:
+                npa npaVar2 = tsaVar.a0;
+                npaVar2.b(npaVar2.getCurrentLang());
+                return;
+            case 9:
+                e eVar2 = tsaVar.y1;
+                eVar2.getMessagesController().c5(false);
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", eVar2.getUserConfig().e());
+                eVar2.presentFragment(new gw1(bundle), true);
+                return;
+            case 10:
+                e eVar3 = tsaVar.y1;
+                try {
+                    sy6 mediaDataController = eVar3.getMediaDataController();
+                    long e = eVar3.getUserConfig().e();
+                    Pattern pattern = sy6.U1;
+                    mediaDataController.z0(e, 0, null);
+                    return;
+                } catch (Exception e2) {
+                    cg4.g(e2, true);
+                    return;
                 }
-            }
-            eVar.getNotificationCenter().k(sv7.s, new Object[0]);
-            gw1 gw1Var = new gw1(j2);
-            ps4.a(gw1Var, (zl7) arrayList.get(0));
-            om3Var.presentFragment(gw1Var, true);
-            gw1Var.bc(arrayList2);
-            return true;
+            case 11:
+                e eVar4 = tsaVar.y1;
+                TLRPC.User f = eVar4.getUserConfig().f();
+                dk.r(eVar4, false, null, f, false, true, false, true, new a1a(tsaVar, f, (byte) 7));
+                return;
+            case 12:
+                opa opaVar = tsaVar.b0;
+                opaVar.getClass();
+                opaVar.i(new r29(opaVar, (byte) 1), null);
+                return;
+            case 13:
+                tsaVar.b0.setReordering(true);
+                return;
+            case 14:
+                if (!tsaVar.q0()) {
+                    tsaVar.H1();
+                    return;
+                }
+                return;
+            default:
+                tsaVar.p1(false);
+                eva evaVar = tsaVar.I;
+                if (evaVar != null) {
+                    evaVar.x(true);
+                } else {
+                    tsaVar.H.r(true);
+                }
+                tsaVar.d1 = 0;
+                return;
         }
-        rsaVar.O1(true);
-        int i6 = 0;
-        while (i6 < arrayList.size()) {
-            long j3 = ((zl7) arrayList.get(i6)).a;
-            if (charSequence != null) {
-                eVar.getSendMessagesHelper().q0(pga.b(charSequence.toString(), j3, null, null, null, true, null, null, null, true, 0, 0, null, false));
-            }
-            eVar.getSendMessagesHelper().p0(arrayList2, j3, false, false, true, 0, 0, null, -1, 0L, 0L, null);
-            i6++;
-            z3 = z3;
-            undoView2 = undoView2;
-        }
-        boolean z4 = z3;
-        UndoView undoView3 = undoView2;
-        om3Var.finishFragment();
-        if (eVar instanceof ProfileActivity) {
-            undoView = ((ProfileActivity) eVar).M;
-        } else {
-            undoView = undoView3;
-        }
-        if (undoView != null) {
-            if (arrayList.size() == z4) {
-                undoView.m(((zl7) arrayList.get(0)).a, Integer.valueOf(arrayList2.size()), 53);
-                return z4;
-            }
-            undoView.k(0L, 53, Integer.valueOf(arrayList2.size()), Integer.valueOf(arrayList.size()), null, null);
-            return z4;
-        }
-        return z4;
-    }
-
-    @Override
-    public final boolean v(om3 om3Var) {
-        return false;
     }
 }

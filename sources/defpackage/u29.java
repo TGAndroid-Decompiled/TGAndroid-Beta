@@ -1,77 +1,31 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-public final class u29 extends Drawable {
+public final class u29 implements Runnable {
     public final byte a;
-    public final ShapeDrawable b;
-    public final Rect c;
+    public final i39 b;
+    public final int c;
 
-    public u29(ppa ppaVar) {
-        this.a = (byte) 1;
-        int M = bm.M(16.0f);
-        int M2 = bm.M(16.0f);
-        ayb aybVar = ppaVar.c;
-        this.b = eyb.Z(M, M2, eyb.s(eyb.r0(aybVar), eyb.p1(0.04f, eyb.u0(eyb.A6, aybVar))));
-        this.c = new Rect();
+    public u29(i39 i39Var, int i, byte b) {
+        this.a = b;
+        this.b = i39Var;
+        this.c = i;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
+    public final void run() {
         byte b = this.a;
-        ShapeDrawable shapeDrawable = this.b;
-        Rect rect = this.c;
+        int i = this.c;
+        i39 i39Var = this.b;
         switch (b) {
             case 0:
-                rect.set(getBounds());
-                rect.inset(bm.M(2.0f), bm.M(8.0f));
-                shapeDrawable.setBounds(rect);
-                shapeDrawable.draw(canvas);
+                i39Var.f.scrollBy(0, i);
                 return;
             default:
-                rect.set(getBounds());
-                rect.inset(bm.M(2.0f), bm.M(8.0f));
-                shapeDrawable.setBounds(rect);
-                shapeDrawable.draw(canvas);
+                za zaVar = i39Var.f;
+                if (zaVar != null) {
+                    zaVar.setSpanCount(i);
+                    return;
+                }
                 return;
         }
-    }
-
-    @Override
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(i);
-                return;
-            default:
-                this.b.setAlpha(i);
-                return;
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    public u29(mpa mpaVar) {
-        this.a = (byte) 0;
-        this.b = eyb.Z(bm.M(16.0f), bm.M(16.0f), 0);
-        this.c = new Rect();
     }
 }

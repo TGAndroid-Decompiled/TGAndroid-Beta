@@ -6,12 +6,12 @@ import android.view.View;
 public final class xc2 extends AnimatorListenerAdapter {
     public final byte a = 1;
     public final View b;
-    public final fh9 c;
+    public final hh9 c;
     public final cd2 d;
 
-    public xc2(cd2 cd2Var, fh9 fh9Var, View view) {
+    public xc2(cd2 cd2Var, hh9 hh9Var, View view) {
         this.d = cd2Var;
-        this.c = fh9Var;
+        this.c = hh9Var;
         this.b = view;
     }
 
@@ -30,7 +30,7 @@ public final class xc2 extends AnimatorListenerAdapter {
     @Override
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        fh9 fh9Var = this.c;
+        hh9 hh9Var = this.c;
         cd2 cd2Var = this.d;
         View view = this.b;
         switch (b) {
@@ -41,8 +41,8 @@ public final class xc2 extends AnimatorListenerAdapter {
                 view.setScaleY(1.0f);
                 view.setTranslationY(0.0f);
                 view.setTranslationY(0.0f);
-                if (cd2Var.y.remove(fh9Var)) {
-                    cd2Var.u(fh9Var);
+                if (cd2Var.y.remove(hh9Var)) {
+                    cd2Var.u(hh9Var);
                     cd2Var.G();
                     return;
                 }
@@ -54,8 +54,8 @@ public final class xc2 extends AnimatorListenerAdapter {
                 view.setScaleY(1.0f);
                 view.setTranslationX(0.0f);
                 view.setTranslationY(0.0f);
-                if (cd2Var.A.remove(fh9Var)) {
-                    cd2Var.d(fh9Var);
+                if (cd2Var.A.remove(hh9Var)) {
+                    cd2Var.d(hh9Var);
                     cd2Var.G();
                     return;
                 }
@@ -74,10 +74,10 @@ public final class xc2 extends AnimatorListenerAdapter {
         }
     }
 
-    public xc2(cd2 cd2Var, View view, fh9 fh9Var) {
+    public xc2(cd2 cd2Var, View view, hh9 hh9Var) {
         this.d = cd2Var;
         this.b = view;
-        this.c = fh9Var;
+        this.c = hh9Var;
     }
 
     private final void a(Animator animator) {

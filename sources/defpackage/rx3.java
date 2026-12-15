@@ -9,7 +9,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import org.telegram.tgnet.TLRPC;
-public final class rx3 extends dg9 {
+public final class rx3 extends fg9 {
     public final Context c;
     public Drawable d;
     public Drawable e;
@@ -21,8 +21,8 @@ public final class rx3 extends dg9 {
     }
 
     @Override
-    public final boolean D(fh9 fh9Var) {
-        int i = fh9Var.f;
+    public final boolean D(hh9 hh9Var) {
+        int i = hh9Var.f;
         if (i == 1 || i == 3) {
             return true;
         }
@@ -50,15 +50,15 @@ public final class rx3 extends dg9 {
     }
 
     @Override
-    public final void t(fh9 fh9Var, int i) {
-        int i2 = fh9Var.f;
-        View view = fh9Var.a;
+    public final void t(hh9 hh9Var, int i) {
+        int i2 = hh9Var.f;
+        View view = hh9Var.a;
         ux3 ux3Var = this.f;
         boolean z = true;
         if (i2 != 0) {
             if (i2 != 1) {
                 if (i2 == 3) {
-                    kj5 kj5Var = (kj5) view;
+                    mj5 mj5Var = (mj5) view;
                     Long l = (Long) ux3Var.e.get(i - ux3Var.n);
                     long longValue = l.longValue();
                     if (si3.D(longValue)) {
@@ -66,20 +66,20 @@ public final class rx3 extends dg9 {
                         if (i == ux3Var.r - 1) {
                             z = false;
                         }
-                        kj5Var.e(X1, null, null, z);
+                        mj5Var.e(X1, null, null, z);
                         return;
                     }
                     TLRPC.Chat M0 = ux3Var.getMessagesController().M0(Long.valueOf(-longValue));
                     if (i == ux3Var.r - 1) {
                         z = false;
                     }
-                    kj5Var.e(M0, null, null, z);
+                    mj5Var.e(M0, null, null, z);
                     return;
                 }
                 return;
             }
-            yub yubVar = (yub) view;
-            yubVar.g(-1, eyb.k6);
+            avb avbVar = (avb) view;
+            avbVar.g(-1, gyb.k6);
             if (this.d == null) {
                 Context context = this.c;
                 this.d = context.getResources().getDrawable(2131232585);
@@ -87,56 +87,56 @@ public final class rx3 extends dg9 {
             }
             Drawable drawable = this.d;
             Drawable drawable2 = this.e;
-            int i3 = eyb.H6;
+            int i3 = gyb.H6;
             PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-            gzb.x(yubVar, drawable, i3, null, mode);
-            gzb.x(yubVar, drawable2, eyb.e7, null, mode);
+            izb.x(avbVar, drawable, i3, null, mode);
+            izb.x(avbVar, drawable2, gyb.e7, null, mode);
             lp2 lp2Var = new lp2(drawable, drawable2);
-            String M02 = ii6.M0(2131745302, null);
+            String M02 = ki6.M0(2131745302, null);
             if (ux3Var.n == -1) {
                 z = false;
             }
-            yubVar.p(M02, lp2Var, z);
-            yubVar.getImageView().setPadding(0, bm.M(7.0f), 0, 0);
+            avbVar.p(M02, lp2Var, z);
+            avbVar.getImageView().setPadding(0, bm.M(7.0f), 0, 0);
             return;
         }
-        ovb ovbVar = (ovb) view;
+        qvb qvbVar = (qvb) view;
         if (i == ux3Var.s) {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
             int i4 = ux3Var.x;
             if (i4 == 0) {
-                spannableStringBuilder.append((CharSequence) ii6.M0(2131751171, null));
+                spannableStringBuilder.append((CharSequence) ki6.M0(2131751171, null));
             } else if (i4 == 1) {
-                spannableStringBuilder.append((CharSequence) ii6.M0(2131751170, null));
+                spannableStringBuilder.append((CharSequence) ki6.M0(2131751170, null));
             }
-            if (hoa.r.length() > 0) {
-                spannableStringBuilder.append((CharSequence) "\n\n").append((CharSequence) bm.V2(ii6.M0(2131742328, null)));
+            if (joa.r.length() > 0) {
+                spannableStringBuilder.append((CharSequence) "\n\n").append((CharSequence) bm.V2(ki6.M0(2131742328, null)));
             }
-            ovbVar.setText(spannableStringBuilder);
+            qvbVar.setText(spannableStringBuilder);
         }
     }
 
     @Override
-    public final fh9 x(ViewGroup viewGroup, int i) {
+    public final hh9 x(ViewGroup viewGroup, int i) {
         tx3 tx3Var;
         int i2;
         Context context = this.c;
         if (i != 0) {
             if (i != 1) {
                 if (i != 2) {
-                    FrameLayout kj5Var = new kj5(context, 0, 0, false);
+                    FrameLayout mj5Var = new mj5(context, 0, 0, false);
                     ImageView k = jo4.k(context, 2131231634);
                     k.setScaleType(ImageView.ScaleType.CENTER);
-                    kj5Var.setTag(2131296587, k);
-                    if (ii6.a0) {
+                    mj5Var.setTag(2131296587, k);
+                    if (ki6.a0) {
                         i2 = 3;
                     } else {
                         i2 = 5;
                     }
-                    kj5Var.addView(k, j3f.d(40, -1.0f, i2 | 16, 10.0f, 0.0f, 10.0f, 0.0f));
-                    k.setOnTouchListener(new h8(this, kj5Var, (byte) 2));
-                    gzb.s(k, eyb.V8, null, PorterDuff.Mode.MULTIPLY);
-                    tx3Var = kj5Var;
+                    mj5Var.addView(k, l3f.d(40, -1.0f, i2 | 16, 10.0f, 0.0f, 10.0f, 0.0f));
+                    k.setOnTouchListener(new h8(this, mj5Var, (byte) 2));
+                    izb.s(k, gyb.V8, null, PorterDuff.Mode.MULTIPLY);
+                    tx3Var = mj5Var;
                 } else {
                     ux3 ux3Var = this.f;
                     tx3 tx3Var2 = new tx3(ux3Var, context);
@@ -144,24 +144,24 @@ public final class rx3 extends dg9 {
                     tx3Var = tx3Var2;
                 }
             } else {
-                FrameLayout yubVar = new yub(context);
-                gzb.h(eyb.X5, null, yubVar);
-                tx3Var = yubVar;
+                FrameLayout avbVar = new avb(context);
+                izb.h(gyb.X5, null, avbVar);
+                tx3Var = avbVar;
             }
         } else {
-            FrameLayout ovbVar = new ovb(context);
-            gzb.Z(ovbVar, context, 2131231236, eyb.V6);
-            tx3Var = ovbVar;
+            FrameLayout qvbVar = new qvb(context);
+            izb.Z(qvbVar, context, 2131231236, gyb.V6);
+            tx3Var = qvbVar;
         }
-        return new fh9(tx3Var);
+        return new hh9(tx3Var);
     }
 
     @Override
-    public final void y(fh9 fh9Var) {
-        int i = fh9Var.f;
+    public final void y(hh9 hh9Var) {
+        int i = hh9Var.f;
         if (i != 3 && i != 1) {
             return;
         }
-        gzb.h(eyb.X5, null, fh9Var.a);
+        izb.h(gyb.X5, null, hh9Var.a);
     }
 }

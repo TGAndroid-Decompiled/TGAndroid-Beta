@@ -1,18 +1,14 @@
 package defpackage;
+
+import android.text.Spannable;
 public abstract class paf {
-    public static String a(String str, String str2) {
-        int length = str.length() - str2.length();
-        if (length >= 0 && length <= 1) {
-            StringBuilder sb = new StringBuilder(str2.length() + str.length());
-            for (int i = 0; i < str.length(); i++) {
-                sb.append(str.charAt(i));
-                if (str2.length() > i) {
-                    sb.append(str2.charAt(i));
-                }
+    public static void a(Spannable spannable, Object obj, int i, int i2) {
+        Object[] spans;
+        for (Object obj2 : spannable.getSpans(i, i2, obj.getClass())) {
+            if (spannable.getSpanStart(obj2) == i && spannable.getSpanEnd(obj2) == i2 && spannable.getSpanFlags(obj2) == 33) {
+                spannable.removeSpan(obj2);
             }
-            return sb.toString();
         }
-        hi6.j("Invalid input received");
-        return null;
+        spannable.setSpan(obj, i, i2, 33);
     }
 }

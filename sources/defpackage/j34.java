@@ -8,8 +8,8 @@ public final class j34 extends m14 {
     public final TLRPC.StickerSet M1;
     public final p54 N1;
 
-    public j34(p54 p54Var, e eVar, Context context, ayb aybVar, ArrayList arrayList, TLRPC.StickerSet stickerSet) {
-        super(eVar, context, aybVar, arrayList);
+    public j34(p54 p54Var, e eVar, Context context, cyb cybVar, ArrayList arrayList, TLRPC.StickerSet stickerSet) {
+        super(eVar, context, cybVar, arrayList);
         this.N1 = p54Var;
         this.M1 = stickerSet;
     }

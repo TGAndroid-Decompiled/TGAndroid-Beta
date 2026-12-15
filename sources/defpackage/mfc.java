@@ -1,3 +1,3 @@
 package defpackage;
-public interface mfc {
+public final class mfc extends Exception {
 }

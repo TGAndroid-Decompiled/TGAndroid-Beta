@@ -1,203 +1,212 @@
 package defpackage;
 
-import android.app.Activity;
-import android.text.SpannableString;
-import android.view.KeyEvent;
+import android.text.TextUtils;
 import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class lq8 implements q44 {
-    public final rq8 a;
+public final class lq8 extends d6 {
+    public final tq8 a;
 
-    public lq8(rq8 rq8Var) {
-        this.a = rq8Var;
+    public lq8(tq8 tq8Var) {
+        this.a = tq8Var;
     }
 
     @Override
-    public final boolean A() {
-        return false;
-    }
-
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final int f() {
-        return 0;
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final void j(int i) {
-        boolean z;
-        if (i != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        rq8 rq8Var = this.a;
-        rq8Var.C0 = z;
-        rq8Var.e.requestLayout();
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final boolean l() {
-        EditTextBoldCursor editField = this.a.c0.getEditField();
-        if (editField == null) {
-            return false;
-        }
-        editField.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override
-    public final void m(String str) {
-        EditTextBoldCursor editField = this.a.c0.getEditField();
-        if (editField == null) {
-            return;
-        }
-        int selectionEnd = editField.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            CharSequence m = ry3.m(str, editField.getPaint().getFontMetricsInt(), false, null, 0);
-            editField.setText(editField.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            editField.setSelection(length, length);
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void n() {
-        ayb aybVar;
-        rq8 rq8Var = this.a;
-        Activity parentActivity = rq8Var.getParentActivity();
-        aybVar = ((e) rq8Var).resourceProvider;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, aybVar, parentActivity);
-        String M0 = ii6.M0(2131752027, null);
-        de deVar = alertDialog$Builder.a;
-        deVar.S = M0;
-        deVar.U = ii6.M0(2131752028, null);
-        alertDialog$Builder.j(ii6.M0(2131752058, null), new y78(this, (byte) 10));
-        alertDialog$Builder.g(ii6.M0(2131752564, null), null);
-        alertDialog$Builder.o();
-    }
-
-    @Override
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        bn bnVar;
-        rq8 rq8Var = this.a;
-        EditTextBoldCursor editField = rq8Var.c0.getEditField();
-        if (editField == null) {
-            return;
-        }
-        int selectionEnd = editField.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            if (document != null) {
-                bnVar = new bn(document, editField.getPaint().getFontMetricsInt());
-            } else {
-                bnVar = new bn(j, editField.getPaint().getFontMetricsInt());
+    public final void b(int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        tq8 tq8Var = this.a;
+        boolean[] zArr = tq8Var.x;
+        CharSequence[] charSequenceArr = tq8Var.w;
+        gw1 gw1Var = tq8Var.f;
+        if (i == -1) {
+            if (tq8Var.k0(true)) {
+                tq8Var.finishFragment();
             }
-            bnVar.cacheType = rq8Var.S.c;
-            spannableString.setSpan(bnVar, 0, spannableString.length(), 33);
-            editField.setText(editField.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            editField.setSelection(length, length);
-        } catch (Exception e) {
-            cg4.g(e, true);
+        } else if (i == 1) {
+            int i9 = 0;
+            if (tq8Var.e0) {
+                CharSequence[] charSequenceArr2 = {v82.n0(tq8Var.F)};
+                i6 = ((e) tq8Var).currentAccount;
+                ArrayList<TLRPC.MessageEntity> Y = sy6.d0(i6).Y(charSequenceArr2, true, true);
+                CharSequence charSequence = charSequenceArr2[0];
+                int size = Y.size();
+                for (int i10 = 0; i10 < size; i10++) {
+                    TLRPC.MessageEntity messageEntity = Y.get(i10);
+                    if (messageEntity.offset + messageEntity.length > charSequence.length()) {
+                        messageEntity.length = charSequence.length() - messageEntity.offset;
+                    }
+                }
+                TLRPC.TL_messageMediaToDo tL_messageMediaToDo = new TLRPC.TL_messageMediaToDo();
+                TLRPC.TodoList todoList = new TLRPC.TodoList();
+                tL_messageMediaToDo.todo = todoList;
+                todoList.others_can_append = tq8Var.I;
+                todoList.others_can_complete = tq8Var.K;
+                todoList.title = new TLRPC.TL_textWithEntities();
+                tL_messageMediaToDo.todo.title.text = charSequence.toString();
+                tL_messageMediaToDo.todo.title.entities = Y;
+                if (tq8Var.r != null) {
+                    int i11 = 0;
+                    i7 = 0;
+                    while (true) {
+                        int[] iArr = tq8Var.r;
+                        if (i11 >= iArr.length) {
+                            break;
+                        }
+                        i7 = Math.max(i7, iArr[i11]);
+                        i11++;
+                    }
+                } else {
+                    i7 = 0;
+                }
+                for (int i12 = 0; i12 < charSequenceArr.length; i12++) {
+                    if (!TextUtils.isEmpty(v82.n0(charSequenceArr[i12]))) {
+                        CharSequence[] charSequenceArr3 = {v82.n0(charSequenceArr[i12])};
+                        i8 = ((e) tq8Var).currentAccount;
+                        ArrayList<TLRPC.MessageEntity> Y2 = sy6.d0(i8).Y(charSequenceArr3, true, true);
+                        CharSequence charSequence2 = charSequenceArr3[0];
+                        int size2 = Y2.size();
+                        for (int i13 = 0; i13 < size2; i13++) {
+                            TLRPC.MessageEntity messageEntity2 = Y2.get(i13);
+                            if (messageEntity2.offset + messageEntity2.length > charSequence2.length()) {
+                                messageEntity2.length = charSequence2.length() - messageEntity2.offset;
+                            }
+                        }
+                        TLRPC.TodoItem todoItem = new TLRPC.TodoItem();
+                        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+                        todoItem.title = tL_textWithEntities;
+                        tL_textWithEntities.text = charSequence2.toString();
+                        todoItem.title.entities = Y2;
+                        int[] iArr2 = tq8Var.r;
+                        if (iArr2 != null && i12 < iArr2.length) {
+                            todoItem.id = iArr2[i12];
+                        } else {
+                            i7++;
+                            todoItem.id = i7;
+                        }
+                        tL_messageMediaToDo.todo.list.add(todoItem);
+                    }
+                }
+                if (gw1Var.T7()) {
+                    dk.J(gw1Var.getParentActivity(), gw1Var.a(), new se8(this, tL_messageMediaToDo, (byte) 8));
+                    return;
+                }
+                tq8Var.f0.a(tL_messageMediaToDo);
+                tq8Var.finishFragment();
+            } else if (!tq8Var.M || tq8Var.a.getAlpha() == 1.0f) {
+                CharSequence[] charSequenceArr4 = {v82.n0(tq8Var.F)};
+                i2 = ((e) tq8Var).currentAccount;
+                ArrayList<TLRPC.MessageEntity> Y3 = sy6.d0(i2).Y(charSequenceArr4, true, true);
+                CharSequence charSequence3 = charSequenceArr4[0];
+                int size3 = Y3.size();
+                for (int i14 = 0; i14 < size3; i14++) {
+                    TLRPC.MessageEntity messageEntity3 = Y3.get(i14);
+                    if (messageEntity3.offset + messageEntity3.length > charSequence3.length()) {
+                        messageEntity3.length = charSequence3.length() - messageEntity3.offset;
+                    }
+                }
+                TLRPC.TL_messageMediaPoll tL_messageMediaPoll = new TLRPC.TL_messageMediaPoll();
+                TLRPC.TL_poll tL_poll = new TLRPC.TL_poll();
+                tL_messageMediaPoll.poll = tL_poll;
+                tL_poll.multiple_choice = tq8Var.L;
+                tL_poll.quiz = tq8Var.M;
+                tL_poll.public_voters = !tq8Var.H;
+                tL_poll.question = new TLRPC.TL_textWithEntities();
+                tL_messageMediaPoll.poll.question.text = charSequence3.toString();
+                tL_messageMediaPoll.poll.question.entities = Y3;
+                ArrayList arrayList = new ArrayList(tq8Var.n);
+                int i15 = 0;
+                while (i15 < charSequenceArr.length) {
+                    if (TextUtils.isEmpty(v82.n0(charSequenceArr[i15]))) {
+                        i5 = i9;
+                    } else {
+                        CharSequence[] charSequenceArr5 = new CharSequence[1];
+                        charSequenceArr5[i9] = v82.n0(charSequenceArr[i15]);
+                        i4 = ((e) tq8Var).currentAccount;
+                        ArrayList<TLRPC.MessageEntity> Y4 = sy6.d0(i4).Y(charSequenceArr5, true, true);
+                        CharSequence charSequence4 = charSequenceArr5[i9];
+                        int size4 = Y4.size();
+                        int i16 = i9;
+                        while (i16 < size4) {
+                            TLRPC.MessageEntity messageEntity4 = Y4.get(i16);
+                            int i17 = i9;
+                            if (messageEntity4.offset + messageEntity4.length > charSequence4.length()) {
+                                messageEntity4.length = charSequence4.length() - messageEntity4.offset;
+                            }
+                            i16++;
+                            i9 = i17;
+                        }
+                        i5 = i9;
+                        TLRPC.TL_pollAnswer tL_pollAnswer = new TLRPC.TL_pollAnswer();
+                        TLRPC.TL_textWithEntities tL_textWithEntities2 = new TLRPC.TL_textWithEntities();
+                        tL_pollAnswer.text = tL_textWithEntities2;
+                        tL_textWithEntities2.text = charSequence4.toString();
+                        tL_pollAnswer.text.entities = Y4;
+                        byte[] bArr = new byte[1];
+                        tL_pollAnswer.option = bArr;
+                        bArr[i5] = (byte) (tL_messageMediaPoll.poll.answers.size() + 48);
+                        if ((tq8Var.L || tq8Var.M) && zArr[i15]) {
+                            arrayList.add(Integer.valueOf(tL_messageMediaPoll.poll.answers.size()));
+                        }
+                        tL_messageMediaPoll.poll.answers.add(tL_pollAnswer);
+                    }
+                    i15++;
+                    i9 = i5;
+                }
+                int i18 = i9;
+                tL_messageMediaPoll.results = new TLRPC.TL_pollResults();
+                CharSequence n0 = v82.n0(tq8Var.G);
+                if (n0 != null) {
+                    tL_messageMediaPoll.results.solution = n0.toString();
+                    CharSequence[] charSequenceArr6 = new CharSequence[1];
+                    charSequenceArr6[i18] = n0;
+                    i3 = ((e) tq8Var).currentAccount;
+                    ArrayList<TLRPC.MessageEntity> Y5 = sy6.d0(i3).Y(charSequenceArr6, true, true);
+                    if (Y5 != null && !Y5.isEmpty()) {
+                        tL_messageMediaPoll.results.solution_entities = Y5;
+                    }
+                    if (!TextUtils.isEmpty(tL_messageMediaPoll.results.solution)) {
+                        tL_messageMediaPoll.results.flags |= 16;
+                    }
+                }
+                if (gw1Var.T7()) {
+                    dk.J(gw1Var.getParentActivity(), gw1Var.a(), new se8(this, tL_messageMediaPoll, arrayList));
+                    return;
+                }
+                tq8Var.f0.a(tL_messageMediaPoll);
+                tq8Var.finishFragment();
+            } else {
+                int i19 = 0;
+                while (i9 < zArr.length) {
+                    if (!TextUtils.isEmpty(v82.n0(charSequenceArr[i9])) && zArr[i9]) {
+                        i19++;
+                    }
+                    i9++;
+                }
+                if (i19 <= 0) {
+                    for (int i20 = tq8Var.o0; i20 < tq8Var.o0 + tq8Var.E; i20++) {
+                        hh9 M = tq8Var.c.M(i20);
+                        if (M != null) {
+                            View view = M.a;
+                            if (view instanceof wq8) {
+                                wq8 wq8Var = (wq8) view;
+                                if (wq8Var.getTop() > bm.M(40.0f)) {
+                                    tq8Var.h.c(wq8Var.getCheckBox());
+                                    return;
+                                }
+                            } else {
+                                continue;
+                            }
+                        }
+                    }
+                }
+            }
         }
-    }
-
-    @Override
-    public final boolean z() {
-        return this.a.C0;
-    }
-
-    @Override
-    public final void g(mgc mgcVar) {
-    }
-
-    @Override
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void r(int i) {
-    }
-
-    @Override
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void v() {
-    }
-
-    @Override
-    public final void y(long j) {
-    }
-
-    @Override
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, xa7 xa7Var, boolean z, int i) {
     }
 }

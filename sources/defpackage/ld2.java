@@ -10,28 +10,28 @@ public final class ld2 implements Runnable {
     public final long c;
     public final Object d;
 
-    public ld2(int i, long j, bb7 bb7Var) {
+    public ld2(int i, long j, db7 db7Var) {
         this.a = (byte) 3;
         this.c = j;
         this.b = i;
-        this.d = bb7Var;
+        this.d = db7Var;
     }
 
     private final void a() {
         int i;
         k5 k5Var = (k5) this.d;
-        rga B = rga.B(k5Var.a);
+        tga B = tga.B(k5Var.a);
         ArrayList arrayList = (ArrayList) B.a.get("group_" + this.c);
         if (arrayList != null && !arrayList.isEmpty()) {
-            dga dgaVar = (dga) arrayList.get(0);
-            bb7 bb7Var = (bb7) o40.h(1, dgaVar.x);
-            dgaVar.G = bb7Var.f1();
-            bb7Var.k.params.put("final", "1");
+            fga fgaVar = (fga) arrayList.get(0);
+            db7 db7Var = (db7) o40.h(1, fgaVar.x);
+            fgaVar.G = db7Var.f1();
+            db7Var.k.params.put("final", "1");
             TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
-            tL_messages_messages.messages.add(bb7Var.k);
-            if (!dgaVar.I && !dgaVar.J) {
-                am7 a0 = am7.a0(k5Var.a);
-                long j = dgaVar.a;
+            tL_messages_messages.messages.add(db7Var.k);
+            if (!fgaVar.I && !fgaVar.J) {
+                cm7 a0 = cm7.a0(k5Var.a);
+                long j = fgaVar.a;
                 if (this.b != 0) {
                     i = 1;
                 } else {
@@ -39,7 +39,7 @@ public final class ld2 implements Runnable {
                 }
                 a0.l1(-2, 0, i, j, 0L, tL_messages_messages, false);
             }
-            B.s0(dgaVar, true);
+            B.s0(fgaVar, true);
         }
     }
 
@@ -49,9 +49,9 @@ public final class ld2 implements Runnable {
         if (S != null) {
             gw1 da = gw1.da(l.longValue());
             S.presentFragment(da);
-            TLRPC.Chat M0 = mj7.s1(this.b).M0(Long.valueOf(-l.longValue()));
+            TLRPC.Chat M0 = oj7.s1(this.b).M0(Long.valueOf(-l.longValue()));
             if (M0 != null) {
-                bm.g3(new j76(da, this.c, M0, (byte) 1), 250L);
+                bm.g3(new m76(da, this.c, M0, (byte) 1), 250L);
             }
         }
     }

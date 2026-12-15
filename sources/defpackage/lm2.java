@@ -66,7 +66,7 @@ public abstract class lm2 extends LinearLayout {
                     }
                 }
                 float successProgress = zm2Var.getSuccessProgress();
-                int f = hp2.f(successProgress, hp2.f(zm2Var.getErrorProgress(), hp2.f(zm2Var.getFocusedProgress(), eyb.v0(null, eyb.e6, false), eyb.v0(null, eyb.f6, false)), eyb.v0(null, eyb.k7, false)), eyb.v0(null, eyb.c7, false));
+                int f = hp2.f(successProgress, hp2.f(zm2Var.getErrorProgress(), hp2.f(zm2Var.getFocusedProgress(), gyb.v0(null, gyb.e6, false), gyb.v0(null, gyb.f6, false)), gyb.v0(null, gyb.k7, false)), gyb.v0(null, gyb.c7, false));
                 Paint paint = this.a;
                 paint.setColor(f);
                 RectF rectF = bm.P;
@@ -130,7 +130,7 @@ public abstract class lm2 extends LinearLayout {
         while (true) {
             zm2[] zm2VarArr = this.f;
             if (i < zm2VarArr.length) {
-                sb.append(wf8.i(zm2VarArr[i].getText().toString(), false));
+                sb.append(yf8.i(zm2VarArr[i].getText().toString(), false));
                 i++;
             } else {
                 return sb.toString();

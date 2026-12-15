@@ -1,22 +1,17 @@
 package defpackage;
+public final class ibf implements iz7 {
+    public static final ibf a = new Object();
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.CancellationException;
-public abstract class ibf {
-    public static final Object a(Task task, ww5 ww5Var) {
-        if (task.isComplete()) {
-            Exception exception = task.getException();
-            if (exception == null) {
-                if (!task.isCanceled()) {
-                    return task.getResult();
-                }
-                throw new CancellationException("Task " + task + " was cancelled normally.");
-            }
-            throw exception;
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        jc1 jc1Var = new jc1(1, f1f.a(ww5Var));
-        jc1Var.s();
-        task.addOnCompleteListener(nr3.b, new a09(jc1Var, (byte) 18));
-        return jc1Var.q();
+        throw new ClassCastException();
     }
 }

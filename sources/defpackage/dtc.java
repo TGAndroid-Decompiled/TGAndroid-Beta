@@ -1,18 +1,14 @@
 package defpackage;
 
-import java.util.ArrayList;
-public interface dtc {
-    void F();
+import android.text.TextPaint;
+public final class dtc {
+    public int a;
+    public CharSequence b;
+    public int c;
 
-    void a(float f);
-
-    boolean b();
-
-    void c(int i, boolean z);
-
-    void i();
-
-    boolean s(int i);
-
-    void z(ArrayList arrayList);
+    public final int a(TextPaint textPaint) {
+        int ceil = (int) Math.ceil(xm5.h(this.b, textPaint));
+        this.c = ceil;
+        return Math.max(0, ceil);
+    }
 }

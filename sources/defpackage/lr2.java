@@ -2,11 +2,11 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class lr2 implements ul7, rl7 {
+public final class lr2 implements wl7, tl7 {
     public final int a;
     public final long b;
     public final boolean c;
-    public final ov7 d;
+    public final qv7 d;
     public final Object e;
 
     public lr2(de deVar, e eVar, int i, long j, boolean z) {
@@ -31,7 +31,7 @@ public final class lr2 implements ul7, rl7 {
         if (j == 0) {
             return;
         }
-        mj7.s1(this.a).Z2(-j, this.b, false, this.c, new tz(eVar, j, (byte) 1));
+        oj7.s1(this.a).Z2(-j, this.b, false, this.c, new tz(eVar, j, (byte) 1));
     }
 
     public lr2(om3 om3Var, int i, TLRPC.Chat chat, long j, boolean z) {

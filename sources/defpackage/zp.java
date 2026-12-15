@@ -35,6 +35,6 @@ public final class zp extends ContentFrameLayout {
 
     @Override
     public final void setBackgroundResource(int i) {
-        setBackgroundDrawable(g2e.a(getContext(), i));
+        setBackgroundDrawable(i2e.a(getContext(), i));
     }
 }

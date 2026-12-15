@@ -1,39 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.Editable;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.UserInfoActivity;
-public final class jlc extends ax3 {
-    public final byte F;
-    public final UserInfoActivity G;
+public final class jlc implements Runnable {
+    public final byte a;
+    public final UserInfoActivity b;
 
-    public jlc(UserInfoActivity userInfoActivity, Context context, String str, int i, ayb aybVar) {
-        super(context, str, true, false, i, aybVar);
-        this.F = (byte) 2;
-        this.G = userInfoActivity;
+    public jlc(UserInfoActivity userInfoActivity, byte b) {
+        this.a = b;
+        this.b = userInfoActivity;
     }
 
     @Override
-    public final void b(Editable editable) {
-        byte b = this.F;
-        UserInfoActivity userInfoActivity = this.G;
+    public final void run() {
+        byte b = this.a;
+        UserInfoActivity userInfoActivity = this.b;
         switch (b) {
             case 0:
-                userInfoActivity.g0(true);
+                userInfoActivity.presentFragment(new PrivacyControlActivity(9, true));
                 return;
             case 1:
-                userInfoActivity.g0(true);
+                za zaVar = userInfoActivity.y;
+                if (zaVar != null) {
+                    zaVar.h3.O(true);
+                    return;
+                }
+                return;
+            case 2:
+                userInfoActivity.presentFragment(new PrivacyControlActivity(11, false));
                 return;
             default:
-                userInfoActivity.g0(true);
-                userInfoActivity.k0();
+                userInfoActivity.presentFragment(new PremiumPreviewFragment(0, "add_account"));
                 return;
         }
-    }
-
-    public jlc(UserInfoActivity userInfoActivity, Context context, String str, ayb aybVar, byte b) {
-        super(context, str, false, false, -1, aybVar);
-        this.F = b;
-        this.G = userInfoActivity;
     }
 }

@@ -1,78 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.app.Activity;
 import android.view.View;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.PremiumPreviewFragment;
-public final class ku8 extends eg9 {
-    public final Paint g3;
-    private Path h3;
-    public final nu8 i3;
+public final class ku8 extends paa {
+    public final eh7 f2;
+    public final eaa[] g2;
+    public final PremiumPreviewFragment h2;
 
-    public ku8(nu8 nu8Var, Context context) {
-        super(context, null);
-        this.i3 = nu8Var;
-        Paint paint = new Paint(1);
-        this.g3 = paint;
-        paint.setColor(eyb.v0(null, eyb.b5, false));
-        this.h3 = new Path();
+    public ku8(PremiumPreviewFragment premiumPreviewFragment, PremiumPreviewFragment premiumPreviewFragment2, Activity activity, Integer num, int i, cyb cybVar, int i2, eh7 eh7Var, eaa[] eaaVarArr) {
+        super(premiumPreviewFragment2, activity, true, num, i, true, cybVar, i2);
+        this.h2 = premiumPreviewFragment;
+        this.f2 = eh7Var;
+        this.g2 = eaaVarArr;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        this.h3.rewind();
-        RectF rectF = bm.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.h3.addRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), Path.Direction.CW);
-        int v0 = eyb.v0(null, eyb.b5, false);
-        Paint paint = this.g3;
-        paint.setColor(v0);
-        canvas.drawPath(this.h3, paint);
-        canvas.save();
-        canvas.clipPath(this.h3);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public final float getScrimDrawableTranslationY() {
+        return 0.0f;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.i3.n.r0 >= 1.0f) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.i3.n.r0 >= 1.0f) {
-            return false;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        PremiumPreviewFragment premiumPreviewFragment = this.i3.n;
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            ArrayList arrayList = premiumPreviewFragment.d;
-            if (i5 < arrayList.size()) {
-                premiumPreviewFragment.N.a((pu8) arrayList.get(i5), false);
-                premiumPreviewFragment.N.measure(View.MeasureSpec.makeMeasureSpec(i, 1073741824), View.MeasureSpec.makeMeasureSpec(i2, Integer.MIN_VALUE));
-                ((pu8) arrayList.get(i5)).h = i6;
-                i6 += premiumPreviewFragment.N.getMeasuredHeight();
-                i5++;
-            } else {
-                premiumPreviewFragment.P = i6;
-                return;
-            }
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        this.f2.a(l, num);
+        eaa eaaVar = this.g2[0];
+        if (eaaVar != null) {
+            this.h2.v0 = null;
+            eaaVar.dismiss();
         }
     }
 }

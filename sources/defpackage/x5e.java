@@ -1,15 +1,10 @@
 package defpackage;
 public abstract class x5e {
-    public static final r5e a;
-    public static final r5e b;
-
-    static {
-        r5e r5eVar = null;
-        try {
-            r5eVar = (r5e) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+    public static final w36 a(w36 w36Var) {
+        w36Var.getClass();
+        if (w36Var.d().c()) {
+            return w36Var;
         }
-        a = r5eVar;
-        b = new Object();
+        return new ly7(w36Var);
     }
 }

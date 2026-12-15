@@ -1,12 +1,17 @@
 package defpackage;
-public final class h5e {
-    public final v4e a;
-    public final Integer b;
-    public final l5f c;
+public final class h5e implements iz7 {
+    public static final h5e a = new Object();
 
-    public h5e(byd bydVar) {
-        this.a = (v4e) bydVar.b;
-        this.b = (Integer) bydVar.c;
-        this.c = (l5f) bydVar.d;
+    static {
+        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

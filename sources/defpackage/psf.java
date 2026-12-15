@@ -2,55 +2,43 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
 public final class psf extends c4 {
-    public static final Parcelable.Creator<psf> CREATOR = new uff((byte) 24);
-    public final boolean a;
-    public final ArrayList b;
+    public static final Parcelable.Creator<psf> CREATOR = new rvf((byte) 1);
+    public int a;
+    public int b;
+    public int c;
+    public long d;
+    public int e;
 
-    public psf(ArrayList arrayList, boolean z) {
-        this.a = z;
-        this.b = arrayList;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && psf.class == obj.getClass()) {
-                psf psfVar = (psf) obj;
-                if (this.a == psfVar.a) {
-                    ArrayList arrayList = psfVar.b;
-                    ArrayList arrayList2 = this.b;
-                    if (arrayList2 != arrayList) {
-                        if (arrayList2 != null && arrayList2.equals(arrayList)) {
-                            return true;
-                        }
-                        return false;
-                    }
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.b);
-        return "AppWearDetailsParcelable{isWatchface=" + this.a + ", watchfaceCategories=" + valueOf + "}";
+    public static psf b(lp3 lp3Var) {
+        ?? obj = new Object();
+        ae0 ae0Var = (ae0) lp3Var.b;
+        obj.a = ae0Var.a;
+        obj.b = ae0Var.b;
+        obj.e = ae0Var.c;
+        obj.c = 0;
+        obj.d = 0L;
+        return obj;
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        o9f.n(parcel, 2, this.b);
-        o9f.s(parcel, r);
+        int r = q9f.r(parcel, 20293);
+        int i2 = this.a;
+        q9f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        int i3 = this.b;
+        q9f.q(parcel, 3, 4);
+        parcel.writeInt(i3);
+        int i4 = this.c;
+        q9f.q(parcel, 4, 4);
+        parcel.writeInt(i4);
+        long j = this.d;
+        q9f.q(parcel, 5, 8);
+        parcel.writeLong(j);
+        int i5 = this.e;
+        q9f.q(parcel, 6, 4);
+        parcel.writeInt(i5);
+        q9f.s(parcel, r);
     }
 }

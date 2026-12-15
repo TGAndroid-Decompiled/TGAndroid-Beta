@@ -1,6 +1,7 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
@@ -10,9 +11,9 @@ public final class mb9 extends FrameLayout {
     public final TextView a;
     public final TextView b;
     public final RadioButton c;
-    public byte d;
+    public boolean d;
 
-    public mb9(Context context, ayb aybVar) {
+    public mb9(Context context, boolean z) {
         super(context);
         int i;
         int i2;
@@ -21,84 +22,112 @@ public final class mb9 extends FrameLayout {
         int i5;
         int i6;
         int i7;
-        int i8;
-        this.d = (byte) 50;
         RadioButton radioButton = new RadioButton(context);
         this.c = radioButton;
         radioButton.setSize(bm.M(20.0f));
-        gzb.O(radioButton, eyb.x5, eyb.y5, aybVar);
-        boolean z = ii6.a0;
         if (z) {
+            izb.O(radioButton, gyb.x5, gyb.y5, null);
+        } else {
+            izb.O(radioButton, gyb.a7, gyb.b7, null);
+        }
+        boolean z2 = ki6.a0;
+        if (z2) {
             i = 5;
         } else {
             i = 3;
         }
-        int i9 = i | 48;
-        if (z) {
+        int i8 = i | 48;
+        if (z2) {
             i2 = 0;
         } else {
-            i2 = 18;
+            i2 = 20;
         }
-        addView(radioButton, j3f.d(22, 22.0f, i9, i2, 14.0f, z ? 18 : 0, 0.0f));
+        addView(radioButton, l3f.d(22, 22.0f, i8, i2, 10.0f, z2 ? 20 : 0, 0.0f));
         TextView textView = new TextView(context);
         this.a = textView;
-        gzb.X(textView, eyb.d5, aybVar);
-        dt8.x(textView, 1, 16.0f, 1, 1);
+        if (z) {
+            izb.X(textView, gyb.d5, null);
+        } else {
+            izb.X(textView, gyb.A6, null);
+        }
+        ft8.x(textView, 1, 16.0f, 1, 1);
         textView.setSingleLine(true);
-        if (ii6.a0) {
+        if (ki6.a0) {
             i3 = 5;
         } else {
             i3 = 3;
         }
         textView.setGravity(i3 | 16);
-        boolean z2 = ii6.a0;
-        if (z2) {
+        boolean z3 = ki6.a0;
+        if (z3) {
             i4 = 5;
         } else {
             i4 = 3;
         }
-        int i10 = i4 | 48;
-        if (z2) {
-            i5 = 21;
+        int i9 = i4 | 48;
+        if (z3) {
+            i5 = 23;
         } else {
-            i5 = 51;
+            i5 = 61;
         }
-        float f = i5;
-        if (z2) {
-            i6 = 51;
-        } else {
-            i6 = 21;
-        }
-        addView(textView, j3f.d(-2, -2.0f, i10, f, 13.0f, i6, 0.0f));
+        addView(textView, l3f.d(-2, -2.0f, i9, i5, 10.0f, z3 ? 61 : 23, 0.0f));
         TextView textView2 = new TextView(context);
         this.b = textView2;
-        gzb.X(textView2, eyb.s6, aybVar);
-        textView2.setTextSize(1, 14.0f);
-        if (ii6.a0) {
-            i7 = 5;
+        if (z) {
+            izb.X(textView2, gyb.k5, null);
         } else {
-            i7 = 3;
+            izb.X(textView2, gyb.t6, null);
         }
-        textView2.setGravity(i7 | 16);
-        textView2.setVisibility(8);
-        boolean z3 = ii6.a0;
-        int i11 = (z3 ? 5 : 3) | 48;
-        if (z3) {
-            i8 = 21;
+        textView2.setTextSize(1, 13.0f);
+        if (ki6.a0) {
+            i6 = 5;
         } else {
-            i8 = 51;
+            i6 = 3;
         }
-        addView(textView2, j3f.d(-2, -2.0f, i11, i8, 37.0f, z3 ? 51 : 21, 0.0f));
+        textView2.setGravity(i6);
+        textView2.setLines(0);
+        textView2.setMaxLines(0);
+        textView2.setSingleLine(false);
+        textView2.setPadding(0, 0, 0, bm.M(12.0f));
+        boolean z4 = ki6.a0;
+        int i10 = (z4 ? 5 : 3) | 48;
+        if (z4) {
+            i7 = 17;
+        } else {
+            i7 = 61;
+        }
+        addView(textView2, l3f.d(-2, -2.0f, i10, i7, 35.0f, z4 ? 61 : 17, 0.0f));
     }
 
-    public final void a(int i, int i2) {
-        this.c.b(i, i2);
+    public final void a(boolean z) {
+        this.c.a(z, true);
     }
 
-    public final void b(CharSequence charSequence, boolean z) {
-        this.a.setText(charSequence);
-        this.b.setVisibility(8);
-        this.c.a(z, false);
+    public final void b(String str, String str2, boolean z, boolean z2) {
+        this.a.setText(str);
+        this.b.setText(str2);
+        this.c.a(z2, false);
+        this.d = z;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        if (this.d) {
+            float f2 = 60.0f;
+            if (ki6.a0) {
+                f = 0.0f;
+            } else {
+                f = 60.0f;
+            }
+            float M = bm.M(f);
+            float height = getHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (!ki6.a0) {
+                f2 = 0.0f;
+            }
+            canvas.drawLine(M, height, measuredWidth - bm.M(f2), getHeight() - 1, gyb.h0);
+        }
     }
 
     @Override
@@ -111,18 +140,6 @@ public final class mb9 extends FrameLayout {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        int i3;
-        TextView textView = this.b;
-        if (textView.getVisibility() == 0) {
-            textView.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i) - bm.M(72.0f), 1073741824), i2);
-        }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        int M = bm.M(this.d);
-        if (textView.getVisibility() == 0) {
-            i3 = textView.getMeasuredHeight() + bm.M(4.0f);
-        } else {
-            i3 = 0;
-        }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(M + i3, 1073741824));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 0);
     }
 }

@@ -11,7 +11,7 @@ public final class io4 {
 
     public final int a(int i) {
         SparseBooleanArray sparseBooleanArray = this.a;
-        m7f.j(i, sparseBooleanArray.size());
+        o7f.j(i, sparseBooleanArray.size());
         return sparseBooleanArray.keyAt(i);
     }
 

@@ -34,7 +34,7 @@ public final class ui2 extends d6 {
     @Override
     public final void b(int i) {
         int i2;
-        cva cvaVar;
+        eva evaVar;
         vl3 vl3Var;
         int i3;
         long j;
@@ -130,8 +130,8 @@ public final class ui2 extends d6 {
             case 7:
                 ContactsActivity contactsActivity = (ContactsActivity) obj;
                 if (i == -1) {
-                    cvaVar = ((e) contactsActivity).simpleActionBar;
-                    if (cvaVar.M()) {
+                    evaVar = ((e) contactsActivity).simpleActionBar;
+                    if (evaVar.M()) {
                         contactsActivity.i0();
                         return;
                     } else {
@@ -140,30 +140,30 @@ public final class ui2 extends d6 {
                     }
                 } else if (i == 100) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, contactsActivity.getResourceProvider(), contactsActivity.getParentActivity());
-                    uo6 uo6Var = contactsActivity.a0;
-                    int m = uo6Var.m();
+                    wo6 wo6Var = contactsActivity.a0;
+                    int m = wo6Var.m();
                     de deVar = alertDialog$Builder.a;
                     if (m == 1) {
-                        deVar.S = ii6.M0(2131751509, null);
-                        deVar.U = ii6.M0(2131751510, null);
+                        deVar.S = ki6.M0(2131751509, null);
+                        deVar.U = ki6.M0(2131751510, null);
                     } else {
-                        deVar.S = ii6.G(uo6Var.m(), "DeleteContactsTitle", new Object[0]);
-                        deVar.U = ii6.M0(2131751508, null);
+                        deVar.S = ki6.G(wo6Var.m(), "DeleteContactsTitle", new Object[0]);
+                        deVar.U = ki6.M0(2131751508, null);
                     }
-                    alertDialog$Builder.j(ii6.M0(2131751557, null), new xw2(contactsActivity));
-                    alertDialog$Builder.g(ii6.M0(2131752564, null), new yw2((byte) 0));
+                    alertDialog$Builder.j(ki6.M0(2131751557, null), new xw2(contactsActivity));
+                    alertDialog$Builder.g(ki6.M0(2131752564, null), new yw2((byte) 0));
                     deVar.show();
                     deVar.i();
                     return;
                 } else if (i == 1) {
-                    hoa.H0 = !hoa.H0;
-                    SharedPreferences.Editor edit = mj7.e1().edit();
-                    edit.putBoolean("sortContactsByName", hoa.H0);
+                    joa.H0 = !joa.H0;
+                    SharedPreferences.Editor edit = oj7.e1().edit();
+                    edit.putBoolean("sortContactsByName", joa.H0);
                     edit.apply();
-                    contactsActivity.r = hoa.H0;
-                    jva jvaVar = contactsActivity.n;
-                    if (jvaVar != null) {
-                        hb9 iconView = jvaVar.getIconView();
+                    contactsActivity.r = joa.H0;
+                    lva lvaVar = contactsActivity.n;
+                    if (lvaVar != null) {
+                        jb9 iconView = lvaVar.getIconView();
                         if (contactsActivity.r) {
                             i2 = 2131232112;
                         } else {
@@ -223,17 +223,17 @@ public final class ui2 extends d6 {
                         if (om3Var2 != null && om3Var2.getParentActivity() != null) {
                             ArrayList arrayList2 = new ArrayList(hashMap.values());
                             AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(om3Var2.getParentActivity());
-                            String G = ii6.G(hashMap.size(), "RemoveDocumentsTitle", new Object[0]);
+                            String G = ki6.G(hashMap.size(), "RemoveDocumentsTitle", new Object[0]);
                             de deVar2 = alertDialog$Builder2.a;
                             deVar2.S = G;
                             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                            spannableStringBuilder.append((CharSequence) bm.V2(ii6.G(hashMap.size(), "RemoveDocumentsMessage", new Object[0]))).append((CharSequence) "\n\n").append((CharSequence) ii6.M0(2131745961, null));
+                            spannableStringBuilder.append((CharSequence) bm.V2(ki6.G(hashMap.size(), "RemoveDocumentsMessage", new Object[0]))).append((CharSequence) "\n\n").append((CharSequence) ki6.M0(2131745961, null));
                             deVar2.U = spannableStringBuilder;
-                            alertDialog$Builder2.g(ii6.M0(2131752564, null), new hy9((byte) 22));
-                            alertDialog$Builder2.j(ii6.M0(2131751557, null), new y0a(vl3Var, arrayList2, (byte) 1));
+                            alertDialog$Builder2.g(ki6.M0(2131752564, null), new jy9((byte) 22));
+                            alertDialog$Builder2.j(ki6.M0(2131751557, null), new a1a(vl3Var, arrayList2, (byte) 1));
                             TextView textView = (TextView) alertDialog$Builder2.o().d(-1);
                             if (textView != null) {
-                                gzb.X(textView, eyb.k7, null);
+                                izb.X(textView, gyb.k7, null);
                                 return;
                             }
                             return;
@@ -241,19 +241,19 @@ public final class ui2 extends d6 {
                         return;
                     } else if (i == 203) {
                         if (vl3Var.O()) {
-                            om3Var2.showDialog(new st8((e) om3Var2, 2, true));
+                            om3Var2.showDialog(new ut8((e) om3Var2, 2, true));
                             return;
                         }
                         return;
                     } else if (i == 200) {
                         if (hashMap.size() == 1) {
-                            vl3Var.p((bb7) hashMap.values().iterator().next());
+                            vl3Var.p((db7) hashMap.values().iterator().next());
                             return;
                         }
                         return;
                     } else if (i == 201) {
                         om3 om3Var3 = new om3(jo4.j(3, "onlySelect", "dialogsType", true));
-                        om3Var3.E2 = new un9(vl3Var, (byte) 22);
+                        om3Var3.E2 = new wn9(vl3Var, (byte) 22);
                         om3Var2.presentFragment(om3Var3);
                         return;
                     } else {
@@ -309,8 +309,8 @@ public final class ui2 extends d6 {
                     return;
                 } else if (i == 1) {
                     if (om3Var.getParentActivity() != null) {
-                        hoa.w = true;
-                        hoa.x();
+                        joa.w = true;
+                        joa.x();
                         int[] iArr = new int[2];
                         om3Var.g0.getLocationInWindow(iArr);
                         ((LaunchActivity) om3Var.getParentActivity()).K0(false, true, (om3Var.g0.getMeasuredWidth() / 2) + iArr[0], (om3Var.g0.getMeasuredHeight() / 2) + iArr[1], new xf3(this, (byte) 7));
@@ -332,30 +332,30 @@ public final class ui2 extends d6 {
                     om3Var.showDialog(bl4Var);
                     return;
                 } else if (i == 110) {
-                    ri7 ri7Var = (ri7) om3Var.getMessagesController().T0().get(om3Var.f0[0].h);
-                    ArrayList y0 = bl4.y0(om3Var, ri7Var, arrayList, false, false);
-                    if (ri7Var != null) {
-                        i3 = ri7Var.i.size();
+                    ti7 ti7Var = (ti7) om3Var.getMessagesController().T0().get(om3Var.f0[0].h);
+                    ArrayList y0 = bl4.y0(om3Var, ti7Var, arrayList, false, false);
+                    if (ti7Var != null) {
+                        i3 = ti7Var.i.size();
                     } else {
                         i3 = 0;
                     }
                     if (y0.size() + i3 > 100) {
-                        om3Var.showDialog(dk.K(om3Var.getParentActivity(), ii6.M0(2131750769, null), ii6.M0(2131750770, null)).a);
+                        om3Var.showDialog(dk.K(om3Var.getParentActivity(), ki6.M0(2131750769, null), ki6.M0(2131750770, null)).a);
                         return;
                     }
                     if (!y0.isEmpty()) {
-                        ArrayList arrayList3 = ri7Var.i;
-                        LongSparseIntArray longSparseIntArray = ri7Var.j;
+                        ArrayList arrayList3 = ti7Var.i;
+                        LongSparseIntArray longSparseIntArray = ti7Var.j;
                         arrayList3.addAll(y0);
                         for (int i5 = 0; i5 < y0.size(); i5++) {
                             Long l = (Long) y0.get(i5);
-                            ri7Var.h.remove(l);
+                            ti7Var.h.remove(l);
                             longSparseIntArray.delete(l.longValue());
                         }
-                        if (ri7Var.c()) {
-                            ri7Var.i.clear();
+                        if (ti7Var.c()) {
+                            ti7Var.i.clear();
                         }
-                        nj4.A0(ri7Var, ri7Var.g, ri7Var.b, ri7Var.c, ri7Var.n, ri7Var.m, ri7Var.h, ri7Var.i, longSparseIntArray, false, false, true, false, false, om3Var, null);
+                        nj4.A0(ti7Var, ti7Var.g, ti7Var.b, ti7Var.c, ti7Var.n, ti7Var.m, ti7Var.h, ti7Var.i, longSparseIntArray, false, false, true, false, false, om3Var, null);
                     }
                     if (y0.size() == 1) {
                         j = ((Long) y0.get(0)).longValue();
@@ -364,7 +364,7 @@ public final class ui2 extends d6 {
                     }
                     UndoView w3 = om3Var.w3();
                     if (w3 != null) {
-                        w3.k(j, 21, Integer.valueOf(y0.size()), ri7Var, null, null);
+                        w3.k(j, 21, Integer.valueOf(y0.size()), ti7Var, null, null);
                     }
                     om3Var.A3(false);
                     return;
@@ -390,12 +390,12 @@ public final class ui2 extends d6 {
                 } else if (i == 1 && ux3Var.getParentActivity() != null) {
                     ArrayList arrayList5 = new ArrayList();
                     for (int i8 = 0; i8 < arrayList4.size(); i8++) {
-                        arrayList5.add(zl7.a(((Long) arrayList4.get(i8)).longValue(), 0L));
+                        arrayList5.add(bm7.a(((Long) arrayList4.get(i8)).longValue(), 0L));
                     }
-                    am7 messagesStorage = ux3Var.getMessagesStorage();
-                    messagesStorage.a.b(new lk7(messagesStorage, i7, arrayList5, (byte) 1));
+                    cm7 messagesStorage = ux3Var.getMessagesStorage();
+                    messagesStorage.a.b(new nk7(messagesStorage, i7, arrayList5, (byte) 1));
                     SharedPreferences.Editor edit2 = ux3Var.getParentActivity().getSharedPreferences("shortcut_widget", 0).edit();
-                    String j2 = qs9.j(i7, "account");
+                    String j2 = ss9.j(i7, "account");
                     i4 = ((e) ux3Var).currentAccount;
                     edit2.putInt(j2, i4);
                     edit2.putInt("type" + i7, i6);
@@ -458,92 +458,92 @@ public final class ui2 extends d6 {
                 }
                 return;
             case 19:
-                by4 by4Var = (by4) obj;
+                dy4 dy4Var = (dy4) obj;
                 if (i == -1) {
-                    Runnable runnable = by4Var.W;
+                    Runnable runnable = dy4Var.W;
                     if (runnable != null) {
                         runnable.run();
                         return;
                     }
                     return;
                 } else if (i >= 10) {
-                    by4Var.f((ju6) by4Var.j0.get(i - 10), false);
+                    dy4Var.f((lu6) dy4Var.j0.get(i - 10), false);
                     return;
                 } else {
                     return;
                 }
             case 20:
                 if (i == -1) {
-                    ((u25) obj).dismiss();
+                    ((w25) obj).dismiss();
                     return;
                 }
                 return;
             case 21:
                 if (i == -1) {
-                    ((q35) obj).dismiss();
+                    ((s35) obj).dismiss();
                     return;
                 }
                 return;
             case 22:
                 if (i == -1) {
-                    ((i75) obj).finishFragment();
+                    ((k75) obj).finishFragment();
                     return;
                 }
                 return;
             case 23:
-                yb5 yb5Var = (yb5) obj;
+                ac5 ac5Var = (ac5) obj;
                 if (i == -1) {
-                    if (yb5Var.onBackPressed(true)) {
-                        yb5Var.finishFragment();
+                    if (ac5Var.onBackPressed(true)) {
+                        ac5Var.finishFragment();
                         return;
                     }
                     return;
                 } else if (i == 1) {
-                    yb5Var.d0();
+                    ac5Var.d0();
                     return;
                 } else {
                     return;
                 }
             case 24:
-                cj5 cj5Var = (cj5) obj;
+                ej5 ej5Var = (ej5) obj;
                 if (i == -1) {
-                    if (cj5Var.i0(true)) {
-                        cj5Var.finishFragment();
+                    if (ej5Var.i0(true)) {
+                        ej5Var.finishFragment();
                         return;
                     }
                     return;
                 } else if (i == 1) {
-                    cj5Var.t0();
+                    ej5Var.t0();
                     return;
                 } else {
                     return;
                 }
             case 25:
-                hj5 hj5Var = (hj5) obj;
+                jj5 jj5Var = (jj5) obj;
                 if (i == -1) {
-                    hj5Var.finishFragment();
+                    jj5Var.finishFragment();
                     return;
-                } else if (i == 1 && !hj5Var.L) {
-                    if (hj5Var.c.a.length() == 0) {
-                        Vibrator vibrator = (Vibrator) hj5Var.getParentActivity().getSystemService("vibrator");
+                } else if (i == 1 && !jj5Var.L) {
+                    if (jj5Var.c.a.length() == 0) {
+                        Vibrator vibrator = (Vibrator) jj5Var.getParentActivity().getSystemService("vibrator");
                         if (vibrator != null) {
                             vibrator.vibrate(200L);
                         }
-                        bm.C3(hj5Var.c);
+                        bm.C3(jj5Var.c);
                         return;
                     }
-                    hj5Var.L = true;
-                    bm.w1(hj5Var.c);
-                    hj5Var.c.setEnabled(false);
-                    fva fvaVar = hj5Var.w;
-                    if (fvaVar != null) {
-                        fvaVar.b(true);
+                    jj5Var.L = true;
+                    bm.w1(jj5Var.c);
+                    jj5Var.c.setEnabled(false);
+                    hva hvaVar = jj5Var.w;
+                    if (hvaVar != null) {
+                        hvaVar.b(true);
                     }
-                    if (hj5Var.M.g()) {
-                        hj5Var.K = true;
+                    if (jj5Var.M.g()) {
+                        jj5Var.K = true;
                         return;
                     } else {
-                        hj5Var.U = hj5Var.getMessagesController().S(hj5Var.c.getText().toString(), hj5Var.J, null, hj5Var.O, hj5Var.R, hj5Var.T, hj5Var.S, hj5Var.V, hj5Var);
+                        jj5Var.U = jj5Var.getMessagesController().S(jj5Var.c.getText().toString(), jj5Var.J, null, jj5Var.O, jj5Var.R, jj5Var.T, jj5Var.S, jj5Var.V, jj5Var);
                         return;
                     }
                 } else {
@@ -551,25 +551,25 @@ public final class ui2 extends d6 {
                 }
             case 26:
                 if (i == -1) {
-                    ((mj5) obj).finishFragment();
+                    ((oj5) obj).finishFragment();
                     return;
                 }
                 return;
             case 27:
                 if (i == -1) {
-                    ((xj5) obj).finishFragment();
+                    ((zj5) obj).finishFragment();
                     return;
                 }
                 return;
             case 28:
                 if (i == -1) {
-                    ((el5) obj).finishFragment();
+                    ((gl5) obj).finishFragment();
                     return;
                 }
                 return;
             default:
                 if (i == -1) {
-                    ((ks5) obj).finishFragment();
+                    ((ms5) obj).finishFragment();
                     return;
                 }
                 return;

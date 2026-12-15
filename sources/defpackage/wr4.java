@@ -18,15 +18,15 @@ public final class wr4 implements fw2 {
                 if (xr4Var == null) {
                     xr4Var = new xr4(-3);
                 }
-                ((v37) this.b).M(xr4Var);
+                ((x37) this.b).M(xr4Var);
                 return;
             case 1:
                 xr4 xr4Var2 = (xr4) obj;
                 synchronized (yr4.c) {
-                    mva mvaVar = yr4.d;
-                    ArrayList arrayList = (ArrayList) mvaVar.get((String) this.b);
+                    ova ovaVar = yr4.d;
+                    ArrayList arrayList = (ArrayList) ovaVar.get((String) this.b);
                     if (arrayList != null) {
-                        mvaVar.remove((String) this.b);
+                        ovaVar.remove((String) this.b);
                         for (int i = 0; i < arrayList.size(); i++) {
                             ((fw2) arrayList.get(i)).accept(xr4Var2);
                         }

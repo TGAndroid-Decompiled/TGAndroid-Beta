@@ -1,17 +1,5 @@
 package defpackage;
-public final class sxe implements gz7 {
-    public static final sxe a = new Object();
-
-    static {
-        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public final class sxe {
+    public static final sxe b = new sxe();
+    public final rud a = new rud(new Object());
 }

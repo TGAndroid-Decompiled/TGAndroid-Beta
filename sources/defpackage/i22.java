@@ -18,7 +18,7 @@ public final class i22 implements f42 {
     public final void b(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j) {
         gw1 gw1Var = (gw1) this.a.k1;
         if (gw1Var.q5()) {
-            pga g = pga.g(tL_userContact_old2, gw1Var.l6, gw1Var.F5, gw1Var.m4, null, null, z, i, 0);
+            rga g = rga.g(tL_userContact_old2, gw1Var.l6, gw1Var.F5, gw1Var.m4, null, null, z, i, 0);
             g.K = gw1Var.W6();
             g.Q = 0L;
             g.L = false;

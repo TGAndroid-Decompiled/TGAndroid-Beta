@@ -1,15 +1,20 @@
 package defpackage;
+public final class dd5 extends yp {
+    public final xf5 c;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class dd5 extends vg9 {
-    public final vf5 a;
-
-    public dd5(vf5 vf5Var) {
-        this.a = vf5Var;
+    public dd5(xf5 xf5Var) {
+        this.c = xf5Var;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        this.a.b.invalidate();
+    public final int i(int i) {
+        int size = this.c.c4.e.size();
+        if (size > 1 && size != 2) {
+            if (size != 3 || i == 0 || i == 1) {
+                return 3;
+            }
+            return 6;
+        }
+        return 6;
     }
 }

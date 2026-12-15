@@ -30,36 +30,36 @@ public final class tx3 extends FrameLayout {
         int i = 0;
         setWillNotDraw(false);
         setPadding(0, bm.M(24.0f), 0, bm.M(24.0f));
-        LinearLayout i2 = qs9.i(context, 1);
-        addView(i2, j3f.e(-2, -2, 17));
+        LinearLayout i2 = ss9.i(context, 1);
+        addView(i2, l3f.e(-2, -2, 17));
         lm1 lm1Var = new lm1(context);
-        lm1Var.setCustomText(ii6.M0(2131742326, null));
-        i2.addView(lm1Var, j3f.t(-2, -2, 17, 0, 0, 0, 4));
+        lm1Var.setCustomText(ki6.M0(2131742326, null));
+        i2.addView(lm1Var, l3f.t(-2, -2, 17, 0, 0, 0, 4));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
         linearLayout.setBackgroundResource(2131232895);
-        i2.addView(linearLayout, j3f.t(-2, -2, 17, 10, 0, 10, 0));
+        i2.addView(linearLayout, l3f.t(-2, -2, 17, 10, 0, 10, 0));
         ux3Var.d = new ImageView(context);
         int i3 = ux3Var.x;
         if (i3 == 0) {
             while (i < 2) {
                 this.n[i] = (ViewGroup) ux3Var.getParentActivity().getLayoutInflater().inflate(2131492957, (ViewGroup) null);
-                linearLayout.addView(this.n[i], j3f.o(-1, -2));
+                linearLayout.addView(this.n[i], l3f.o(-1, -2));
                 i++;
             }
-            linearLayout.addView(ux3Var.d, j3f.r(218, 160, 17));
+            linearLayout.addView(ux3Var.d, l3f.r(218, 160, 17));
             ux3Var.d.setImageResource(2131231008);
         } else if (i3 == 1) {
             while (i < 2) {
                 this.n[i] = (ViewGroup) ux3Var.getParentActivity().getLayoutInflater().inflate(2131492900, (ViewGroup) null);
-                linearLayout.addView(this.n[i], j3f.o(160, -2));
+                linearLayout.addView(this.n[i], l3f.o(160, -2));
                 i++;
             }
-            linearLayout.addView(ux3Var.d, j3f.r(160, 160, 17));
+            linearLayout.addView(ux3Var.d, l3f.r(160, 160, 17));
             ux3Var.d.setImageResource(2131231036);
         }
         a();
-        this.e = eyb.W0(context, 2131231236, eyb.V6);
+        this.e = gyb.W0(context, 2131231236, gyb.V6);
     }
 
     public final void a() {

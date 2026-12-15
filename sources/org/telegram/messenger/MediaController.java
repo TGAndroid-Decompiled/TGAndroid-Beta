@@ -46,7 +46,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
-public class MediaController implements AudioManager.OnAudioFocusChangeListener, ov7, SensorEventListener {
+public class MediaController implements AudioManager.OnAudioFocusChangeListener, qv7, SensorEventListener {
     public static final ConcurrentHashMap K1 = new ConcurrentHashMap();
     public static volatile MediaController L1;
     public static long M1;
@@ -55,25 +55,25 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     public boolean B0;
     public t30 B1;
     public boolean C0;
-    public ly6 C1;
-    public vu6 D0;
+    public ny6 C1;
+    public xu6 D0;
     public float D1;
     public byte E;
     public o10 E0;
     public ValueAnimator E1;
     public int F;
-    public vpc F0;
+    public xpc F0;
     public int G;
     public boolean G0;
     public pw G1;
     public long H;
     public TextureView H0;
     public boolean H1;
-    public hx9 I0;
-    public su6 I1;
+    public jx9 I0;
+    public uu6 I1;
     public boolean J;
     public ImageView J0;
-    public xu6 J1;
+    public zu6 J1;
     public boolean K;
     public LaunchActivity K0;
     public ViewGroup L0;
@@ -88,7 +88,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     public boolean Q;
     public boolean Q0;
     public float R;
-    public hj7 R0;
+    public jj7 R0;
     public byte V;
     public int V0;
     public boolean W;
@@ -98,7 +98,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     public boolean Z;
     public long Z0;
     public int a1;
-    public zu6 b0;
+    public bv6 b0;
     public long b1;
     public SensorManager c;
     public PowerManager.WakeLock d;
@@ -116,29 +116,29 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     public long k1;
     public long l1;
     public boolean m0;
-    public qd7 m1;
+    public sd7 m1;
     public Sensor n;
     public int n0;
-    public bb7 n1;
+    public db7 n1;
     public String o0;
-    public bb7 o1;
+    public db7 o1;
     public long p0;
     public TL_stories.StoryItem p1;
-    public bea q1;
+    public dea q1;
     public boolean r;
     public gw1 s;
     public byte s1;
     public boolean t1;
     public float u0;
     public int u1;
-    public bb7 v0;
+    public db7 v0;
     public boolean v1;
     public boolean w;
-    public bb7 w0;
+    public db7 w0;
     public volatile b40 w1;
     public long x;
-    public ru6 x0;
-    public volatile wt6 x1;
+    public tu6 x0;
+    public volatile yt6 x1;
     public int y;
     public boolean y0;
     public boolean y1;
@@ -156,8 +156,8 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     public final HashMap d0 = new HashMap();
     public boolean h0 = false;
     public boolean i0 = false;
-    public vpc j0 = null;
-    public vpc k0 = null;
+    public xpc j0 = null;
+    public xpc k0 = null;
     public int l0 = 0;
     public float q0 = 1.0f;
     public float r0 = 1.0f;
@@ -170,14 +170,14 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     public final ArrayList U0 = new ArrayList();
     public final boolean[] X0 = {false, false};
     public final int[] c1 = {Integer.MAX_VALUE, Integer.MAX_VALUE};
-    public final eu6 d1 = new eu6(this);
+    public final gu6 d1 = new gu6(this);
     public int f1 = -1;
     public final Object r1 = new Object();
     public final lf0 F1 = new lf0(this, (byte) 8);
 
     public MediaController() {
-        Utilities.e.b(new vt6(this, (byte) 0));
-        bm.f3(new vt6(this, (byte) 1));
+        Utilities.e.b(new xt6(this, (byte) 0));
+        bm.f3(new xt6(this, (byte) 1));
     }
 
     public static int B(String str) {
@@ -242,7 +242,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     }
 
     public static void G0(File file, File file2, OutputStream outputStream, boolean[] zArr) {
-        String n = dt8.n(file2.length(), "<?xpacket begin=\"\ufeff\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?><x:xmpmeta xmlns:x=\"adobe:ns:meta/\"><rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"><rdf:Description rdf:about=\"\" xmlns:GCamera=\"http://ns.google.com/photos/1.0/camera/\" xmlns:Container=\"http://ns.google.com/photos/1.0/container/\" xmlns:Item=\"http://ns.google.com/photos/1.0/container/item/\" GCamera:MotionPhoto=\"1\" GCamera:MotionPhotoVersion=\"1\" GCamera:MotionPhotoPresentationTimestampUs=\"0\"><Container:Directory><rdf:Seq><rdf:li rdf:parseType=\"Resource\"><Container:Item Item:Mime=\"image/jpeg\" Item:Semantic=\"Primary\" Item:Length=\"0\" Item:Padding=\"0\"/></rdf:li><rdf:li rdf:parseType=\"Resource\"><Container:Item Item:Mime=\"video/mp4\" Item:Semantic=\"MotionPhoto\" Item:Length=\"", "\" Item:Padding=\"0\"/></rdf:li></rdf:Seq></Container:Directory></rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end=\"w\"?>");
+        String n = ft8.n(file2.length(), "<?xpacket begin=\"\ufeff\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?><x:xmpmeta xmlns:x=\"adobe:ns:meta/\"><rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"><rdf:Description rdf:about=\"\" xmlns:GCamera=\"http://ns.google.com/photos/1.0/camera/\" xmlns:Container=\"http://ns.google.com/photos/1.0/container/\" xmlns:Item=\"http://ns.google.com/photos/1.0/container/item/\" GCamera:MotionPhoto=\"1\" GCamera:MotionPhotoVersion=\"1\" GCamera:MotionPhotoPresentationTimestampUs=\"0\"><Container:Directory><rdf:Seq><rdf:li rdf:parseType=\"Resource\"><Container:Item Item:Mime=\"image/jpeg\" Item:Semantic=\"Primary\" Item:Length=\"0\" Item:Padding=\"0\"/></rdf:li><rdf:li rdf:parseType=\"Resource\"><Container:Item Item:Mime=\"video/mp4\" Item:Semantic=\"MotionPhoto\" Item:Length=\"", "\" Item:Padding=\"0\"/></rdf:li></rdf:Seq></Container:Directory></rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end=\"w\"?>");
         byte[] bytes = "http://ns.adobe.com/xap/1.0/\u0000".getBytes("UTF-8");
         byte[] bytes2 = n.getBytes("UTF-8");
         int length = bytes.length + bytes2.length + 2;
@@ -293,7 +293,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             } finally {
             }
         } else {
-            wu3.d(qs9.j(length, "XMP segment too large: "));
+            wu3.d(ss9.j(length, "XMP segment too large: "));
         }
     }
 
@@ -345,9 +345,9 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
 
     public static void M() {
         if (Looper.myLooper() != Looper.getMainLooper()) {
-            bm.f3(new ln6((byte) 2));
+            bm.f3(new nn6((byte) 2));
         } else {
-            qy4.a().b(0);
+            sy4.a().b(0);
         }
     }
 
@@ -355,7 +355,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MediaController.O(int, int, int, int, int):int");
     }
 
-    public static void a0(String str, String str2, Context context, zmc zmcVar) {
+    public static void a0(String str, String str2, Context context, cnc cncVar) {
         de deVar;
         if (!TextUtils.isEmpty(str) && !TextUtils.isEmpty(str2) && context != null) {
             File file = new File(str);
@@ -366,27 +366,27 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                     boolean[] zArr2 = new boolean[1];
                     try {
                         de deVar2 = new de(2, null, context);
-                        deVar2.n(ii6.M0(2131748497, null));
+                        deVar2.n(ki6.M0(2131748497, null));
                         deVar2.setCanceledOnTouchOutside(false);
                         deVar2.setCancelable(true);
                         deVar2.setOnCancelListener(new jp1(zArr, (byte) 3));
-                        bm.g3(new xt6(zArr2, deVar2, (byte) 1), 250L);
+                        bm.g3(new zt6(zArr2, deVar2, (byte) 1), 250L);
                         deVar = deVar2;
                     } catch (Exception e) {
                         cg4.g(e, true);
                         deVar = null;
                     }
-                    new Thread(new ag7(file, file2, zArr, zmcVar, deVar, zArr2)).start();
+                    new Thread(new cg7(file, file2, zArr, cncVar, deVar, zArr2)).start();
                     return;
                 }
                 return;
             }
-            b0(str, context, 0, null, null, zmcVar);
+            b0(str, context, 0, null, null, cncVar);
         }
     }
 
-    public static void b0(java.lang.String r12, android.content.Context r13, int r14, java.lang.String r15, java.lang.String r16, defpackage.zmc r17) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MediaController.b0(java.lang.String, android.content.Context, int, java.lang.String, java.lang.String, zmc):void");
+    public static void b0(java.lang.String r12, android.content.Context r13, int r14, java.lang.String r15, java.lang.String r16, defpackage.cnc r17) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MediaController.b0(java.lang.String, android.content.Context, int, java.lang.String, java.lang.String, cnc):void");
     }
 
     public static Uri c0(int i, File file, String str) {
@@ -449,7 +449,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
 
     public static native boolean cropOpusFile(String str, String str2, long j, long j2);
 
-    public static void d0(Context context, k5 k5Var, ArrayList arrayList, tl7 tl7Var) {
+    public static void d0(Context context, k5 k5Var, ArrayList arrayList, vl7 vl7Var) {
         s83 s83Var;
         if (arrayList.isEmpty()) {
             return;
@@ -458,12 +458,12 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         obj.d = new HashMap();
         obj.a = k5Var;
         obj.c = arrayList;
-        obj.s = tl7Var;
-        obj.w = ((bb7) arrayList.get(0)).K3();
+        obj.s = vl7Var;
+        obj.w = ((db7) arrayList.get(0)).K3();
         int i = k5Var.a;
-        sv7.f(i).a(obj, sv7.a2);
-        sv7.f(i).a(obj, sv7.Z1);
-        sv7.f(i).a(obj, sv7.b2);
+        uv7.f(i).a(obj, uv7.a2);
+        uv7.f(i).a(obj, uv7.Z1);
+        uv7.f(i).a(obj, uv7.b2);
         if (PhotoViewer.r0().V0()) {
             s83Var = new s83();
         } else {
@@ -471,12 +471,12 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         }
         de deVar = new de(2, s83Var, context);
         obj.b = deVar;
-        deVar.n(ii6.M0(2131748497, null));
+        deVar.n(ki6.M0(2131748497, null));
         deVar.setCancelable(true);
         deVar.I = true;
         deVar.setOnCancelListener(new lt0(obj, (byte) 13));
-        bm.g3(new ou6(obj, (byte) 1), 250L);
-        new Thread(new ou6(obj, (byte) 2)).start();
+        bm.g3(new qu6(obj, (byte) 1), 250L);
+        new Thread(new qu6(obj, (byte) 2)).start();
     }
 
     public static native byte[] getWaveform(String str);
@@ -543,7 +543,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     public static boolean u() {
         AudioDeviceInfo[] devices;
         try {
-            for (AudioDeviceInfo audioDeviceInfo : qx7.p0.getDevices(2)) {
+            for (AudioDeviceInfo audioDeviceInfo : sx7.p0.getDevices(2)) {
                 int type = audioDeviceInfo.getType();
                 if ((type == 8 || type == 7 || type == 26 || type == 27 || type == 4 || type == 3) && audioDeviceInfo.isSink()) {
                     return true;
@@ -576,17 +576,17 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         return mediaController2;
     }
 
-    public final long A(bb7 bb7Var) {
-        bb7 bb7Var2 = this.v0;
-        if ((this.j0 != null || this.F0 != null) && bb7Var != null && bb7Var2 != null && K(bb7Var)) {
+    public final long A(db7 db7Var) {
+        db7 db7Var2 = this.v0;
+        if ((this.j0 != null || this.F0 != null) && db7Var != null && db7Var2 != null && K(db7Var)) {
             try {
-                vpc vpcVar = this.j0;
-                if (vpcVar != null) {
-                    return vpcVar.S();
+                xpc xpcVar = this.j0;
+                if (xpcVar != null) {
+                    return xpcVar.S();
                 }
-                vpc vpcVar2 = this.F0;
-                if (vpcVar2 != null) {
-                    return vpcVar2.S();
+                xpc xpcVar2 = this.F0;
+                if (xpcVar2 != null) {
+                    return xpcVar2.S();
                 }
             } catch (Exception unused) {
             }
@@ -673,14 +673,14 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                     public final void run() {
                         int i6;
                         ConcurrentHashMap concurrentHashMap = MediaController.K1;
-                        sv7 f = sv7.f(i4);
+                        uv7 f = uv7.f(i4);
                         Integer valueOf = Integer.valueOf(i5);
                         if (i == 2) {
                             i6 = 1;
                         } else {
                             i6 = 0;
                         }
-                        f.k(sv7.p2, valueOf, Integer.valueOf(i6));
+                        f.k(uv7.p2, valueOf, Integer.valueOf(i6));
                     }
                 });
                 return;
@@ -750,8 +750,8 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
 
     public final boolean C() {
         ArrayList arrayList;
-        bb7 bb7Var = this.v0;
-        if (bb7Var == null || ((!bb7.T4(bb7Var.k) && !this.v0.i4()) || (arrayList = this.f0) == null || arrayList.size() <= 1 || !this.f0.contains(this.v0) || this.f0.indexOf(this.v0) >= this.f0.size() - 1)) {
+        db7 db7Var = this.v0;
+        if (db7Var == null || ((!db7.T4(db7Var.k) && !this.v0.i4()) || (arrayList = this.f0) == null || arrayList.size() <= 1 || !this.f0.contains(this.v0) || this.f0.indexOf(this.v0) >= this.f0.size() - 1)) {
             return true;
         }
         return false;
@@ -760,19 +760,19 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     public final boolean C0(int i, ArrayList arrayList) {
         boolean z;
         int size;
-        bb7 bb7Var;
+        db7 db7Var;
         int i2;
-        bb7 bb7Var2;
+        db7 db7Var2;
         int i3 = this.V0;
         int i4 = 0;
-        if (ConnectionsManager.getInstance(glc.t0).getConnectionState() == 2) {
+        if (ConnectionsManager.getInstance(ilc.t0).getConnectionState() == 2) {
             z = true;
         } else {
             z = false;
         }
         this.V0 += i;
         if (z) {
-            while (this.V0 < arrayList.size() && (i2 = this.V0) >= 0 && ((bb7Var2 = (bb7) arrayList.get(i2)) == null || !bb7Var2.z0)) {
+            while (this.V0 < arrayList.size() && (i2 = this.V0) >= 0 && ((db7Var2 = (db7) arrayList.get(i2)) == null || !db7Var2.z0)) {
                 this.V0 += i;
             }
         }
@@ -796,8 +796,8 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                     if (i6 > i3) {
                         break;
                     }
-                    bb7Var = (bb7) arrayList.get(i6);
-                    if (bb7Var == null && bb7Var.z0) {
+                    db7Var = (db7) arrayList.get(i6);
+                    if (db7Var == null && db7Var.z0) {
                         break;
                     }
                     this.V0 += i;
@@ -805,8 +805,8 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                     if (i6 < i3) {
                         break;
                     }
-                    bb7Var = (bb7) arrayList.get(i6);
-                    if (bb7Var == null) {
+                    db7Var = (db7) arrayList.get(i6);
+                    if (db7Var == null) {
                     }
                     this.V0 += i;
                 }
@@ -836,9 +836,9 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     }
 
     public final void D0() {
-        bb7 bb7Var = this.v0;
-        if (bb7Var != null && G() && this.i0 && (bb7.T4(bb7Var.k) || bb7Var.K3())) {
-            Q(bb7Var);
+        db7 db7Var = this.v0;
+        if (db7Var != null && G() && this.i0 && (db7.T4(db7Var.k) || db7Var.K3())) {
+            Q(db7Var);
         }
         this.i0 = false;
     }
@@ -870,8 +870,8 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         this.e1.attributes.add(tL_documentAttributeAudio);
     }
 
-    public final void F0(bb7 bb7Var, int[] iArr, boolean z, boolean z2, int i) {
-        bb7 bb7Var2;
+    public final void F0(db7 db7Var, int[] iArr, boolean z, boolean z2, int i) {
+        db7 db7Var2;
         if (this.F0 != null) {
             if (i != 4 && i != 1) {
                 try {
@@ -886,28 +886,28 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                     cg4.g(e2, true);
                 }
             }
-            eu6 eu6Var = this.d1;
+            gu6 gu6Var = this.d1;
             if (i == 3) {
                 this.G0 = true;
-                bb7 bb7Var3 = this.v0;
-                if (bb7Var3 != null && (bb7.N4(bb7Var3.k) || this.v0.i4())) {
-                    bm.r(eu6Var);
-                    xf4.H(bb7Var.K1).b0(this.v0.F0(), true, false);
+                db7 db7Var3 = this.v0;
+                if (db7Var3 != null && (db7.N4(db7Var3.k) || this.v0.i4())) {
+                    bm.r(gu6Var);
+                    xf4.H(db7Var.K1).b0(this.v0.F0(), true, false);
                 }
                 this.Q0 = true;
             } else if (i == 2) {
-                if (z2 && (bb7Var2 = this.v0) != null) {
-                    if (bb7.N4(bb7Var2.k) || this.v0.i4()) {
+                if (z2 && (db7Var2 = this.v0) != null) {
+                    if (db7.N4(db7Var2.k) || this.v0.i4()) {
                         if (this.G0) {
-                            eu6Var.run();
+                            gu6Var.run();
                         } else {
-                            bm.g3(eu6Var, 1000L);
+                            bm.g3(gu6Var, 1000L);
                         }
                     }
                 }
             } else if (this.F0.c0() && i == 4) {
-                bb7 bb7Var4 = this.v0;
-                if (bb7Var4 != null && bb7.N4(bb7Var4.k) && !z && (iArr == null || iArr[0] < 4)) {
+                db7 db7Var4 = this.v0;
+                if (db7Var4 != null && db7.N4(db7Var4.k) && !z && (iArr == null || iArr[0] < 4)) {
                     this.F0.o0(0L);
                     if (iArr != null) {
                         iArr[0] = iArr[0] + 1;
@@ -926,15 +926,15 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         return true;
     }
 
-    public final boolean H(bb7 bb7Var) {
-        bb7 bb7Var2;
+    public final boolean H(db7 db7Var) {
+        db7 db7Var2;
         boolean z;
-        if (bb7Var == null || !bb7Var.j2) {
-            if ((this.j0 != null || this.F0 != null) && bb7Var != null && (bb7Var2 = this.v0) != null) {
-                long j = bb7Var2.T;
-                if (j != 0 && j == bb7Var.T) {
+        if (db7Var == null || !db7Var.j2) {
+            if ((this.j0 != null || this.F0 != null) && db7Var != null && (db7Var2 = this.v0) != null) {
+                long j = db7Var2.T;
+                if (j != 0 && j == db7Var.T) {
                     z = this.B0;
-                } else if (K(bb7Var)) {
+                } else if (K(db7Var)) {
                     z = this.B0;
                 } else {
                     return false;
@@ -960,17 +960,17 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         return false;
     }
 
-    public final boolean K(bb7 bb7Var) {
+    public final boolean K(db7 db7Var) {
         boolean z;
         boolean z2;
-        bb7 bb7Var2 = this.v0;
-        if (bb7Var2 != null && bb7.B0(bb7Var2.k) == bb7.B0(bb7Var.k) && this.v0.f1() == bb7Var.f1()) {
+        db7 db7Var2 = this.v0;
+        if (db7Var2 != null && db7.B0(db7Var2.k) == db7.B0(db7Var.k) && this.v0.f1() == db7Var.f1()) {
             if (this.v0.T == 0) {
                 z = true;
             } else {
                 z = false;
             }
-            if (bb7Var.T == 0) {
+            if (db7Var.T == 0) {
                 z2 = true;
             } else {
                 z2 = false;
@@ -986,12 +986,12 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MediaController.N():void");
     }
 
-    public final boolean P(bb7 bb7Var, boolean z) {
-        if ((this.j0 != null || this.F0 != null) && bb7Var != null && this.v0 != null && K(bb7Var)) {
+    public final boolean P(db7 db7Var, boolean z) {
+        if ((this.j0 != null || this.F0 != null) && db7Var != null && this.v0 != null && K(db7Var)) {
             y0();
             try {
                 if (this.j0 != null) {
-                    if (z && !gp.w() && !bb7.T4(this.v0.k) && this.v0.M0() * (1.0f - this.v0.b0) > 1.0d && LaunchActivity.H1) {
+                    if (z && !gp.w() && !db7.T4(this.v0.k) && this.v0.M0() * (1.0f - this.v0.b0) > 1.0d && LaunchActivity.H1) {
                         ValueAnimator valueAnimator = this.E1;
                         if (valueAnimator != null) {
                             valueAnimator.removeAllUpdateListeners();
@@ -1001,19 +1001,19 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                         this.E1 = ofFloat;
                         ofFloat.addUpdateListener(this.F1);
                         this.E1.setDuration(300L);
-                        this.E1.addListener(new qx4(this, (byte) 23));
+                        this.E1.addListener(new sx4(this, (byte) 23));
                         this.E1.start();
                     } else {
                         this.j0.f0();
                     }
                 } else {
-                    vpc vpcVar = this.F0;
-                    if (vpcVar != null) {
-                        vpcVar.f0();
+                    xpc xpcVar = this.F0;
+                    if (xpcVar != null) {
+                        xpcVar.f0();
                     }
                 }
                 this.h0 = true;
-                sv7.f(this.v0.K1).k(sv7.i2, Integer.valueOf(this.v0.f1()));
+                uv7.f(this.v0.K1).k(uv7.i2, Integer.valueOf(this.v0.f1()));
                 try {
                     gp.b(1);
                     if (!this.H1) {
@@ -1035,8 +1035,8 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         return false;
     }
 
-    public final boolean Q(final defpackage.bb7 r44) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MediaController.Q(bb7):boolean");
+    public final boolean Q(final defpackage.db7 r44) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MediaController.Q(db7):boolean");
     }
 
     public final void R(int i) {
@@ -1046,11 +1046,11 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             if (i2 < arrayList.size()) {
                 this.V0 = i;
                 this.C0 = true;
-                bb7 bb7Var = (bb7) arrayList.get(i);
-                if (this.v0 != null && !K(bb7Var)) {
+                db7 db7Var = (db7) arrayList.get(i);
+                if (this.v0 != null && !K(db7Var)) {
                     this.v0.J5();
                 }
-                Q(bb7Var);
+                Q(db7Var);
             }
         }
     }
@@ -1060,38 +1060,38 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         boolean z2;
         int i;
         int i2;
-        if (hoa.J0) {
+        if (joa.J0) {
             arrayList = this.U0;
         } else {
             arrayList = this.S0;
         }
-        if (z && (((i2 = hoa.O0) == 2 || (i2 == 1 && arrayList.size() == 1)) && !this.W0)) {
+        if (z && (((i2 = joa.O0) == 2 || (i2 == 1 && arrayList.size() == 1)) && !this.W0)) {
             l(false, false, false, false);
             int i3 = this.V0;
             if (i3 >= 0 && i3 < arrayList.size()) {
-                bb7 bb7Var = (bb7) arrayList.get(this.V0);
-                bb7Var.b0 = 0.0f;
-                bb7Var.i0 = 0;
-                Q(bb7Var);
+                db7 db7Var = (db7) arrayList.get(this.V0);
+                db7Var.b0 = 0.0f;
+                db7Var.i0 = 0;
+                Q(db7Var);
                 return;
             }
             return;
         }
         if (this.R0 != null) {
-            if (!hoa.K0) {
+            if (!joa.K0) {
                 z2 = true;
             } else {
                 z2 = false;
             }
         } else {
-            z2 = hoa.K0;
+            z2 = joa.K0;
         }
         if (z2) {
             i = 1;
         } else {
             i = -1;
         }
-        if (C0(i, arrayList) && z && hoa.O0 == 0 && !this.W0) {
+        if (C0(i, arrayList) && z && joa.O0 == 0 && !this.W0) {
             if (this.j0 == null) {
                 if (this.F0 != null) {
                     E();
@@ -1112,9 +1112,9 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                     return;
                 }
             } else {
-                ru6 ru6Var = this.x0;
-                if (ru6Var != null) {
-                    ru6Var.a();
+                tu6 tu6Var = this.x0;
+                if (tu6Var != null) {
+                    tu6Var.a();
                     this.x0 = null;
                 }
                 try {
@@ -1123,25 +1123,25 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                     cg4.g(e2, true);
                 }
                 this.j0 = null;
-                eyb.M1(this.v0);
+                gyb.M1(this.v0);
             }
             y0();
             this.h0 = true;
-            bb7 bb7Var2 = this.v0;
-            bb7Var2.b0 = 0.0f;
-            bb7Var2.i0 = 0;
-            sv7.f(bb7Var2.K1).k(sv7.g2, Integer.valueOf(this.v0.f1()), 0);
-            sv7.f(this.v0.K1).k(sv7.i2, Integer.valueOf(this.v0.f1()));
+            db7 db7Var2 = this.v0;
+            db7Var2.b0 = 0.0f;
+            db7Var2.i0 = 0;
+            uv7.f(db7Var2.K1).k(uv7.g2, Integer.valueOf(this.v0.f1()), 0);
+            uv7.f(this.v0.K1).k(uv7.i2, Integer.valueOf(this.v0.f1()));
             return;
         }
         int i4 = this.V0;
         if (i4 >= 0 && i4 < arrayList.size()) {
-            bb7 bb7Var3 = this.v0;
-            if (bb7Var3 != null) {
-                bb7Var3.J5();
+            db7 db7Var3 = this.v0;
+            if (db7Var3 != null) {
+                db7Var3.J5();
             }
             this.C0 = true;
-            Q((bb7) arrayList.get(this.V0));
+            Q((db7) arrayList.get(this.V0));
         }
     }
 
@@ -1150,25 +1150,25 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         int i;
         boolean z;
         int i2;
-        if (hoa.J0) {
+        if (joa.J0) {
             arrayList = this.U0;
         } else {
             arrayList = this.S0;
         }
         if (!arrayList.isEmpty() && (i = this.V0) >= 0 && i < arrayList.size()) {
-            bb7 bb7Var = (bb7) arrayList.get(this.V0);
-            if (bb7Var.i0 > 10) {
-                f0(bb7Var, 0.0f);
+            db7 db7Var = (db7) arrayList.get(this.V0);
+            if (db7Var.i0 > 10) {
+                f0(db7Var, 0.0f);
                 return;
             }
             if (this.R0 != null) {
-                if (!hoa.K0) {
+                if (!joa.K0) {
                     z = true;
                 } else {
                     z = false;
                 }
             } else {
-                z = hoa.K0;
+                z = joa.K0;
             }
             if (z) {
                 i2 = -1;
@@ -1178,13 +1178,13 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             C0(i2, arrayList);
             if (this.V0 < arrayList.size()) {
                 this.C0 = true;
-                Q((bb7) arrayList.get(this.V0));
+                Q((db7) arrayList.get(this.V0));
             }
         }
     }
 
     public final void U(boolean z) {
-        bea beaVar;
+        dea deaVar;
         long j;
         if (D()) {
             B0(false);
@@ -1192,14 +1192,14 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             int currentAccount = this.s.getCurrentAccount();
             long a = this.s.a();
             gw1 gw1Var = this.s;
-            bb7 bb7Var = gw1Var.m4;
+            db7 db7Var = gw1Var.m4;
             int classGuid = gw1Var.getClassGuid();
             gw1 gw1Var2 = this.s;
-            qd7 qd7Var = null;
+            sd7 sd7Var = null;
             if (gw1Var2 != null) {
-                beaVar = gw1Var2.W6();
+                deaVar = gw1Var2.W6();
             } else {
-                beaVar = null;
+                deaVar = null;
             }
             gw1 gw1Var3 = this.s;
             if (gw1Var3 != null) {
@@ -1209,9 +1209,9 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             }
             gw1 gw1Var4 = this.s;
             if (gw1Var4 != null) {
-                qd7Var = gw1Var4.y5;
+                sd7Var = gw1Var4.y5;
             }
-            w0(currentAccount, a, null, bb7Var, null, classGuid, false, beaVar, j, qd7Var);
+            w0(currentAccount, a, null, db7Var, null, classGuid, false, deaVar, j, sd7Var);
         } else if (this.e1 != null && !D()) {
         } else {
             A0(2, 0, false, false);
@@ -1248,11 +1248,11 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         boolean z2 = this.W;
         i10 i10Var = this.a;
         if (z) {
-            if (!z2 && hoa.A0 && qx7.p0.requestAudioFocus(i10Var, 3, 2) == 1) {
+            if (!z2 && joa.A0 && sx7.p0.requestAudioFocus(i10Var, 3, 2) == 1) {
                 this.W = true;
             }
         } else if (z2) {
-            qx7.p0.abandonAudioFocus(i10Var);
+            sx7.p0.abandonAudioFocus(i10Var);
             this.W = false;
         }
     }
@@ -1271,25 +1271,25 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     public final boolean Y() {
         ArrayList arrayList;
         int i;
-        bb7 bb7Var;
-        xu6 xu6Var = this.J1;
-        if (xu6Var != null) {
-            bb7 bb7Var2 = xu6Var.a;
+        db7 db7Var;
+        zu6 zu6Var = this.J1;
+        if (zu6Var != null) {
+            db7 db7Var2 = zu6Var.a;
             this.J1 = null;
-            if (hoa.J0) {
+            if (joa.J0) {
                 arrayList = this.U0;
             } else {
                 arrayList = this.S0;
             }
-            if (arrayList != null && (i = this.V0) >= 0 && i < arrayList.size() && (bb7Var = (bb7) arrayList.get(this.V0)) != null && bb7.B0(bb7Var.k) == bb7.B0(bb7Var2.k) && bb7Var.f1() == bb7Var2.f1()) {
+            if (arrayList != null && (i = this.V0) >= 0 && i < arrayList.size() && (db7Var = (db7) arrayList.get(this.V0)) != null && db7.B0(db7Var.k) == db7.B0(db7Var2.k) && db7Var.f1() == db7Var2.f1()) {
                 this.C0 = false;
-                float f = xu6Var.b;
-                bb7Var.c0 = f;
-                bb7Var.b0 = f;
-                bb7Var.d0 = xu6Var.c;
-                bb7Var.i0 = xu6Var.d;
-                Q(bb7Var);
-                P(bb7Var, false);
+                float f = zu6Var.b;
+                db7Var.c0 = f;
+                db7Var.b0 = f;
+                db7Var.d0 = zu6Var.c;
+                db7Var.i0 = zu6Var.d;
+                Q(db7Var);
+                P(db7Var, false);
                 return true;
             }
         }
@@ -1297,20 +1297,20 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     }
 
     public final void Z() {
-        bb7 bb7Var;
-        vpc vpcVar = this.j0;
-        if (vpcVar != null && (bb7Var = this.v0) != null && !this.h0) {
-            if (vpcVar.d != null && vpcVar.M == 2) {
+        db7 db7Var;
+        xpc xpcVar = this.j0;
+        if (xpcVar != null && (db7Var = this.v0) != null && !this.h0) {
+            if (xpcVar.d != null && xpcVar.M == 2) {
                 l(false, false, false, false);
-                Q(bb7Var);
+                Q(db7Var);
                 return;
             }
-            vpcVar.g0();
+            xpcVar.g0();
         }
     }
 
     public final void a() {
-        bb7 bb7Var;
+        db7 db7Var;
         ArrayList arrayList = this.S0;
         if (!arrayList.isEmpty()) {
             ArrayList arrayList2 = new ArrayList(arrayList);
@@ -1318,28 +1318,28 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             arrayList3.clear();
             int i = this.V0;
             if (i >= 0 && i < arrayList.size()) {
-                bb7Var = (bb7) arrayList.get(this.V0);
+                db7Var = (db7) arrayList.get(this.V0);
                 arrayList2.remove(this.V0);
             } else {
-                bb7Var = null;
+                db7Var = null;
             }
             int size = arrayList2.size();
             for (int i2 = 0; i2 < size; i2++) {
                 int nextInt = Utilities.b.nextInt(arrayList2.size());
-                arrayList3.add((bb7) arrayList2.get(nextInt));
+                arrayList3.add((db7) arrayList2.get(nextInt));
                 arrayList2.remove(nextInt);
             }
-            if (bb7Var != null) {
-                arrayList3.add(bb7Var);
+            if (db7Var != null) {
+                arrayList3.add(db7Var);
                 this.V0 = arrayList3.size() - 1;
             }
         }
     }
 
     public final boolean b() {
-        bb7 bb7Var = this.v0;
-        if (bb7Var != null) {
-            if ((bb7Var.K3() || bb7.T4(this.v0.k) || this.v0.i4()) && !this.v0.U4() && !this.v0.h4()) {
+        db7 db7Var = this.v0;
+        if (db7Var != null) {
+            if ((db7Var.K3() || db7.T4(this.v0.k) || this.v0.i4()) && !this.v0.U4() && !this.v0.h4()) {
                 return true;
             }
             return false;
@@ -1347,19 +1347,19 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         return false;
     }
 
-    public final void c(bb7 bb7Var) {
-        if (bb7Var != null && !this.c0.isEmpty()) {
+    public final void c(db7 db7Var) {
+        if (db7Var != null && !this.c0.isEmpty()) {
             for (int i = 0; i < this.c0.size(); i++) {
-                zu6 zu6Var = (zu6) this.c0.get(i);
-                bb7 bb7Var2 = zu6Var.a;
-                if (bb7Var2.T(bb7Var) && bb7Var2.K1 == bb7Var.K1) {
+                bv6 bv6Var = (bv6) this.c0.get(i);
+                db7 db7Var2 = bv6Var.a;
+                if (db7Var2.T(db7Var) && db7Var2.K1 == db7Var.K1) {
                     if (i == 0) {
                         synchronized (this.b) {
-                            zu6Var.b.V = true;
+                            bv6Var.b.V = true;
                         }
                         return;
                     }
-                    this.a0.remove((zu6) this.c0.remove(i));
+                    this.a0.remove((bv6) this.c0.remove(i));
                     e(true);
                     return;
                 }
@@ -1367,11 +1367,11 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         }
     }
 
-    public final void d(bb7 bb7Var) {
+    public final void d(db7 db7Var) {
         byte b;
         int i;
         int requestAudioFocus;
-        if (!bb7.T4(bb7Var.k) && !bb7Var.i4()) {
+        if (!db7.T4(db7Var.k) && !db7Var.i4()) {
             b = 1;
         } else if (this.M) {
             b = 3;
@@ -1381,10 +1381,10 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         if (this.V != b) {
             this.V = b;
             if (b == 3) {
-                requestAudioFocus = qx7.p0.requestAudioFocus(this, 0, 1);
+                requestAudioFocus = sx7.p0.requestAudioFocus(this, 0, 1);
             } else {
-                AudioManager audioManager = qx7.p0;
-                if (b == 2 && !hoa.B0) {
+                AudioManager audioManager = sx7.p0;
+                if (b == 2 && !joa.B0) {
                     i = 3;
                 } else {
                     i = 1;
@@ -1399,29 +1399,29 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        hj7 hj7Var;
-        bb7 bb7Var;
+        jj7 jj7Var;
+        db7 db7Var;
         ArrayList arrayList;
         char c;
         int indexOf;
         int i3 = 0;
-        if (i != sv7.a2 && i != sv7.T1) {
-            if (i == sv7.v) {
+        if (i != uv7.a2 && i != uv7.T1) {
+            if (i == uv7.v) {
                 if (!((Boolean) objArr[2]).booleanValue()) {
                     long longValue = ((Long) objArr[1]).longValue();
                     ArrayList arrayList2 = (ArrayList) objArr[0];
-                    bb7 bb7Var2 = this.v0;
-                    if (bb7Var2 != null && longValue == bb7Var2.k.peer_id.channel_id && arrayList2.contains(Integer.valueOf(bb7Var2.f1()))) {
+                    db7 db7Var2 = this.v0;
+                    if (db7Var2 != null && longValue == db7Var2.k.peer_id.channel_id && arrayList2.contains(Integer.valueOf(db7Var2.f1()))) {
                         l(true, true, false, false);
                     }
                     ArrayList arrayList3 = this.f0;
-                    if (arrayList3 != null && !arrayList3.isEmpty() && longValue == ((bb7) this.f0.get(0)).k.peer_id.channel_id) {
+                    if (arrayList3 != null && !arrayList3.isEmpty() && longValue == ((db7) this.f0.get(0)).k.peer_id.channel_id) {
                         while (i3 < arrayList2.size()) {
                             Integer num = (Integer) arrayList2.get(i3);
-                            bb7 bb7Var3 = (bb7) this.g0.get(num.intValue());
+                            db7 db7Var3 = (db7) this.g0.get(num.intValue());
                             this.g0.remove(num.intValue());
-                            if (bb7Var3 != null) {
-                                this.f0.remove(bb7Var3);
+                            if (db7Var3 != null) {
+                                this.f0.remove(db7Var3);
                             }
                             i3++;
                         }
@@ -1430,38 +1430,38 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                     return;
                 }
                 return;
-            } else if (i == sv7.g0) {
+            } else if (i == uv7.g0) {
                 long longValue2 = ((Long) objArr[0]).longValue();
-                bb7 bb7Var4 = this.v0;
-                if (bb7Var4 != null && bb7.B0(bb7Var4.k) == longValue2) {
+                db7 db7Var4 = this.v0;
+                if (db7Var4 != null && db7.B0(db7Var4.k) == longValue2) {
                     l(false, true, false, false);
                     return;
                 }
                 return;
             } else {
-                int i4 = sv7.M0;
+                int i4 = uv7.M0;
                 int[] iArr = this.c1;
                 HashMap hashMap = this.T0;
                 ArrayList arrayList4 = this.S0;
                 if (i == i4) {
                     long longValue3 = ((Long) objArr[0]).longValue();
                     long longValue4 = ((Long) objArr[3]).longValue();
-                    bb7 bb7Var5 = this.v0;
-                    if (bb7Var5 != null && bb7Var5.K3() && bb7.B0(this.v0.k) == longValue3 && this.b1 == longValue4 && !this.v0.r1) {
+                    db7 db7Var5 = this.v0;
+                    if (db7Var5 != null && db7Var5.K3() && db7.B0(this.v0.k) == longValue3 && this.b1 == longValue4 && !this.v0.r1) {
                         arrayList4.addAll(0, (ArrayList) objArr[1]);
                         arrayList4.addAll((ArrayList) objArr[2]);
                         int size = arrayList4.size();
                         for (int i5 = 0; i5 < size; i5++) {
-                            bb7 bb7Var6 = (bb7) arrayList4.get(i5);
-                            hashMap.put(Integer.valueOf(bb7Var6.f1()), bb7Var6);
-                            iArr[0] = Math.min(iArr[0], bb7Var6.f1());
+                            db7 db7Var6 = (db7) arrayList4.get(i5);
+                            hashMap.put(Integer.valueOf(db7Var6.f1()), db7Var6);
+                            iArr[0] = Math.min(iArr[0], db7Var6.f1());
                         }
                         s0();
-                        if (hoa.J0) {
+                        if (joa.J0) {
                             a();
                         } else {
-                            bb7 bb7Var7 = this.v0;
-                            if (bb7Var7 != null && (indexOf = arrayList4.indexOf(bb7Var7)) >= 0) {
+                            db7 db7Var7 = this.v0;
+                            if (db7Var7 != null && (indexOf = arrayList4.indexOf(db7Var7)) >= 0) {
                                 this.V0 = indexOf;
                             }
                         }
@@ -1470,8 +1470,8 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                     }
                     return;
                 }
-                int i6 = sv7.X;
-                int i7 = sv7.N0;
+                int i6 = uv7.X;
+                int i7 = uv7.N0;
                 if (i == i6) {
                     if (((Integer) objArr[3]).intValue() == this.a1 && this.v0 != null) {
                         long longValue5 = ((Long) objArr[0]).longValue();
@@ -1487,12 +1487,12 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                         }
                         int i8 = 0;
                         for (int i9 = 0; i9 < arrayList5.size(); i9++) {
-                            bb7 bb7Var8 = (bb7) arrayList5.get(i9);
-                            if (!bb7Var8.U4() && !hashMap.containsKey(Integer.valueOf(bb7Var8.f1()))) {
+                            db7 db7Var8 = (db7) arrayList5.get(i9);
+                            if (!db7Var8.U4() && !hashMap.containsKey(Integer.valueOf(db7Var8.f1()))) {
                                 i8++;
-                                arrayList4.add(0, bb7Var8);
-                                hashMap.put(Integer.valueOf(bb7Var8.f1()), bb7Var8);
-                                iArr[c] = Math.min(iArr[c], bb7Var8.f1());
+                                arrayList4.add(0, db7Var8);
+                                hashMap.put(Integer.valueOf(db7Var8.f1()), db7Var8);
+                                iArr[c] = Math.min(iArr[c], db7Var8.f1());
                             }
                         }
                         s0();
@@ -1501,52 +1501,52 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                             this.V0 = indexOf2;
                         }
                         this.Y0 = false;
-                        if (hoa.J0) {
+                        if (joa.J0) {
                             a();
                         }
                         if (i8 != 0) {
-                            sv7.f(this.v0.K1).k(i7, Integer.valueOf(i8));
+                            uv7.f(this.v0.K1).k(i7, Integer.valueOf(i8));
                             return;
                         }
                         return;
                     }
                     return;
                 } else if (i == 1) {
-                    if (!((Boolean) objArr[2]).booleanValue() && (arrayList = this.f0) != null && !arrayList.isEmpty() && ((Long) objArr[0]).longValue() == bb7.B0(((bb7) this.f0.get(0)).k)) {
+                    if (!((Boolean) objArr[2]).booleanValue() && (arrayList = this.f0) != null && !arrayList.isEmpty() && ((Long) objArr[0]).longValue() == db7.B0(((db7) this.f0.get(0)).k)) {
                         ArrayList arrayList6 = (ArrayList) objArr[1];
                         while (i3 < arrayList6.size()) {
-                            bb7 bb7Var9 = (bb7) arrayList6.get(i3);
-                            if ((bb7.T4(bb7Var9.k) || bb7Var9.i4()) && !bb7Var9.U4() && !bb7Var9.h4() && (!this.e0 || (bb7Var9.k.media_unread && !bb7Var9.P3()))) {
-                                this.f0.add(bb7Var9);
-                                this.g0.put(bb7Var9.f1(), bb7Var9);
+                            db7 db7Var9 = (db7) arrayList6.get(i3);
+                            if ((db7.T4(db7Var9.k) || db7Var9.i4()) && !db7Var9.U4() && !db7Var9.h4() && (!this.e0 || (db7Var9.k.media_unread && !db7Var9.P3()))) {
+                                this.f0.add(db7Var9);
+                                this.g0.put(db7Var9.f1(), db7Var9);
                             }
                             i3++;
                         }
                         return;
                     }
                     return;
-                } else if (i == sv7.M4) {
-                    vpc vpcVar = (vpc) objArr[0];
-                    if (this.F0 != vpcVar && this.j0 != vpcVar) {
-                        bb7 bb7Var10 = this.v0;
-                        if (bb7Var10 != null && H(bb7Var10) && !G() && (bb7Var10.K3() || bb7.T4(bb7Var10.k))) {
+                } else if (i == uv7.M4) {
+                    xpc xpcVar = (xpc) objArr[0];
+                    if (this.F0 != xpcVar && this.j0 != xpcVar) {
+                        db7 db7Var10 = this.v0;
+                        if (db7Var10 != null && H(db7Var10) && !G() && (db7Var10.K3() || db7.T4(db7Var10.k))) {
                             this.i0 = true;
                         }
-                        P(bb7Var10, true);
+                        P(db7Var10, true);
                         return;
                     }
                     return;
-                } else if (i == sv7.X3 && (hj7Var = this.R0) != null && objArr[0] == hj7Var) {
-                    int size2 = hj7Var.c.size() - arrayList4.size();
+                } else if (i == uv7.X3 && (jj7Var = this.R0) != null && objArr[0] == jj7Var) {
+                    int size2 = jj7Var.c.size() - arrayList4.size();
                     arrayList4.clear();
                     arrayList4.addAll(this.R0.c);
                     s0();
-                    if (hoa.J0) {
+                    if (joa.J0) {
                         a();
                     } else {
-                        bb7 bb7Var11 = this.v0;
-                        if (bb7Var11 != null) {
-                            int indexOf3 = arrayList4.indexOf(bb7Var11);
+                        db7 db7Var11 = this.v0;
+                        if (db7Var11 != null) {
+                            int indexOf3 = arrayList4.indexOf(db7Var11);
                             if (indexOf3 >= 0) {
                                 this.V0 = indexOf3;
                             } else {
@@ -1557,13 +1557,13 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                                 if (arrayList4.size() == 0) {
                                     j();
                                 } else {
-                                    Q((bb7) arrayList4.get(0));
+                                    Q((db7) arrayList4.get(0));
                                 }
                             }
                         }
                     }
-                    if (size2 != 0 && (bb7Var = this.v0) != null) {
-                        sv7.f(bb7Var.K1).k(i7, Integer.valueOf(size2));
+                    if (size2 != 0 && (db7Var = this.v0) != null) {
+                        uv7.f(db7Var.K1).k(i7, Integer.valueOf(size2));
                         return;
                     }
                     return;
@@ -1573,14 +1573,14 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             }
         }
         String str = (String) objArr[0];
-        bb7 bb7Var12 = this.v0;
-        if (bb7Var12 != null && bb7Var12.K1 == i2 && xf4.s(null, bb7Var12.F0()).equals(str)) {
+        db7 db7Var12 = this.v0;
+        if (db7Var12 != null && db7Var12.K1 == i2 && xf4.s(null, db7Var12.F0()).equals(str)) {
             if (this.B0) {
                 this.C0 = true;
                 Q(this.v0);
             } else if (this.E0 == null) {
                 try {
-                    xf4.H(glc.t0);
+                    xf4.H(ilc.t0);
                     this.E0 = o10.a(xf4.O(this.v0.k, false, true));
                 } catch (Exception e) {
                     cg4.g(e, true);
@@ -1590,15 +1590,15 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     }
 
     public final void e(boolean z) {
-        zu6 zu6Var;
+        bv6 bv6Var;
         if (!this.a0.isEmpty()) {
-            zu6Var = (zu6) this.a0.get(0);
-            this.b0 = zu6Var;
+            bv6Var = (bv6) this.a0.get(0);
+            this.b0 = bv6Var;
         } else {
-            zu6Var = null;
+            bv6Var = null;
             this.b0 = null;
         }
-        if (zu6Var != null || z) {
+        if (bv6Var != null || z) {
             if (VideoEncodingService.e == null) {
                 try {
                     a.b.startService(new Intent(a.b, VideoEncodingService.class));
@@ -1606,11 +1606,11 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                     cg4.g(e, true);
                 }
             } else if (z) {
-                zu6 zu6Var2 = y().b0;
+                bv6 bv6Var2 = y().b0;
                 VideoEncodingService videoEncodingService = VideoEncodingService.e;
-                if (videoEncodingService.b != zu6Var2) {
-                    if (zu6Var2 != null) {
-                        videoEncodingService.a(zu6Var2);
+                if (videoEncodingService.b != bv6Var2) {
+                    if (bv6Var2 != null) {
+                        videoEncodingService.a(bv6Var2);
                     } else {
                         videoEncodingService.stopSelf();
                     }
@@ -1619,24 +1619,24 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         }
     }
 
-    public final boolean e0(bb7 bb7Var, boolean z, boolean z2, boolean z3) {
-        zoc zocVar;
-        if (bb7Var != null) {
-            zocVar = bb7Var.r0;
+    public final boolean e0(db7 db7Var, boolean z, boolean z2, boolean z3) {
+        bpc bpcVar;
+        if (db7Var != null) {
+            bpcVar = db7Var.r0;
         } else {
-            zocVar = null;
+            bpcVar = null;
         }
-        if (bb7Var != null && zocVar != null) {
+        if (db7Var != null && bpcVar != null) {
             ArrayList arrayList = this.c0;
             if (z) {
                 if (arrayList.isEmpty()) {
-                    new File(bb7Var.k.attachPath).delete();
+                    new File(db7Var.k.attachPath).delete();
                 }
             }
             ?? obj = new Object();
-            obj.a = bb7Var;
-            obj.c = bb7Var.K1;
-            obj.b = zocVar;
+            obj.a = db7Var;
+            obj.c = db7Var.K1;
+            obj.b = bpcVar;
             obj.d = z3;
             arrayList.add(obj);
             if (z2) {
@@ -1670,20 +1670,20 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         } else if (!q.N.g || !q.n().d) {
             return;
         }
-        if (hoa.J0) {
+        if (joa.J0) {
             arrayList = this.U0;
         } else {
             arrayList = this.S0;
         }
         if (arrayList != null && arrayList.size() >= 2) {
             if (this.R0 != null) {
-                if (!hoa.K0) {
+                if (!joa.K0) {
                     z = true;
                 } else {
                     z = false;
                 }
             } else {
-                z = hoa.K0;
+                z = joa.K0;
             }
             int i4 = this.V0;
             if (z) {
@@ -1698,10 +1698,10 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                 }
             }
             if (i2 >= 0 && i2 < arrayList.size()) {
-                bb7 bb7Var = (bb7) arrayList.get(i2);
+                db7 db7Var = (db7) arrayList.get(i2);
                 File file = null;
-                if (!TextUtils.isEmpty(bb7Var.k.attachPath)) {
-                    File file2 = new File(bb7Var.k.attachPath);
+                if (!TextUtils.isEmpty(db7Var.k.attachPath)) {
+                    File file2 = new File(db7Var.k.attachPath);
                     if (file2.exists()) {
                         file = file2;
                     }
@@ -1710,49 +1710,49 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                     O = file;
                 } else {
                     xf4.H(i);
-                    O = xf4.O(bb7Var.k, false, true);
+                    O = xf4.O(db7Var.k, false, true);
                 }
                 O.exists();
-                if (O != file && !O.exists() && bb7Var.K3()) {
+                if (O != file && !O.exists() && db7Var.K3()) {
                     xf4 H = xf4.H(i);
-                    TLRPC.Document F0 = bb7Var.F0();
-                    if (!bb7.V5(bb7Var.k)) {
+                    TLRPC.Document F0 = db7Var.F0();
+                    if (!db7.V5(db7Var.k)) {
                         i3 = 0;
                     }
-                    H.Z(F0, bb7Var, 0, i3);
+                    H.Z(F0, db7Var, 0, i3);
                 }
             }
         }
     }
 
-    public final void f0(bb7 bb7Var, float f) {
-        bb7 bb7Var2 = this.v0;
-        if ((this.j0 != null || this.F0 != null) && bb7Var != null && bb7Var2 != null && K(bb7Var)) {
+    public final void f0(db7 db7Var, float f) {
+        db7 db7Var2 = this.v0;
+        if ((this.j0 != null || this.F0 != null) && db7Var != null && db7Var2 != null && K(db7Var)) {
             try {
-                vpc vpcVar = this.j0;
-                if (vpcVar != null) {
-                    long U = vpcVar.U();
+                xpc xpcVar = this.j0;
+                if (xpcVar != null) {
+                    long U = xpcVar.U();
                     if (U == -9223372036854775807L) {
                         this.u0 = f;
                     } else {
-                        bb7Var2.b0 = f;
+                        db7Var2.b0 = f;
                         long j = (int) (((float) U) * f);
                         this.j0.p0(j, false);
-                        bb7Var2.e0 = j;
+                        db7Var2.e0 = j;
                         if (!this.H1) {
                             gp.x(j);
                         }
                     }
                 } else {
-                    vpc vpcVar2 = this.F0;
-                    if (vpcVar2 != null) {
-                        vpcVar2.o0(((float) vpcVar2.U()) * f);
+                    xpc xpcVar2 = this.F0;
+                    if (xpcVar2 != null) {
+                        xpcVar2.o0(((float) xpcVar2.U()) * f);
                         if (!this.H1) {
                             gp.x(((float) this.F0.U()) * f);
                         }
                     }
                 }
-                sv7.f(bb7Var.K1).k(sv7.k2, Integer.valueOf(bb7Var2.f1()), Float.valueOf(f));
+                uv7.f(db7Var.K1).k(uv7.k2, Integer.valueOf(db7Var2.f1()), Float.valueOf(f));
             } catch (Exception e) {
                 cg4.g(e, true);
             }
@@ -1765,11 +1765,11 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         if (arrayList != null) {
             int i2 = 2;
             if (arrayList.size() >= 2) {
-                bb7 bb7Var = (bb7) this.f0.get(1);
-                String str = bb7Var.k.attachPath;
+                db7 db7Var = (db7) this.f0.get(1);
+                String str = db7Var.k.attachPath;
                 File file = null;
                 if (str != null && str.length() > 0) {
-                    File file2 = new File(bb7Var.k.attachPath);
+                    File file2 = new File(db7Var.k.attachPath);
                     if (file2.exists()) {
                         file = file2;
                     }
@@ -1778,44 +1778,44 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                     O = file;
                 } else {
                     xf4.H(i);
-                    O = xf4.O(bb7Var.k, false, true);
+                    O = xf4.O(db7Var.k, false, true);
                 }
                 O.exists();
                 if (O != file && !O.exists()) {
                     xf4 H = xf4.H(i);
-                    TLRPC.Document F0 = bb7Var.F0();
-                    if (!bb7.V5(bb7Var.k)) {
+                    TLRPC.Document F0 = db7Var.F0();
+                    if (!db7.V5(db7Var.k)) {
                         i2 = 0;
                     }
-                    H.Z(F0, bb7Var, 0, i2);
+                    H.Z(F0, db7Var, 0, i2);
                 }
             }
         }
     }
 
-    public final void g0(bb7 bb7Var, long j) {
+    public final void g0(db7 db7Var, long j) {
         long j2;
-        bb7 bb7Var2 = this.v0;
-        if ((this.j0 != null || this.F0 != null) && bb7Var != null) {
-            int i = bb7Var.K1;
-            if (bb7Var2 != null && K(bb7Var)) {
+        db7 db7Var2 = this.v0;
+        if ((this.j0 != null || this.F0 != null) && db7Var != null) {
+            int i = db7Var.K1;
+            if (db7Var2 != null && K(db7Var)) {
                 try {
-                    vpc vpcVar = this.j0;
-                    if (vpcVar != null) {
-                        j2 = vpcVar.U();
+                    xpc xpcVar = this.j0;
+                    if (xpcVar != null) {
+                        j2 = xpcVar.U();
                         if (j2 != -9223372036854775807L) {
-                            bb7Var2.b0 = Utilities.l(((float) j) / ((float) j2));
+                            db7Var2.b0 = Utilities.l(((float) j) / ((float) j2));
                         }
                         this.j0.p0(j, false);
-                        bb7Var2.e0 = j;
-                        bb7Var2.i0 = (int) (j / 1000);
+                        db7Var2.e0 = j;
+                        db7Var2.i0 = (int) (j / 1000);
                         if (!this.H1) {
                             gp.x(j);
                         }
                     } else {
-                        vpc vpcVar2 = this.F0;
-                        if (vpcVar2 != null) {
-                            j2 = vpcVar2.U();
+                        xpc xpcVar2 = this.F0;
+                        if (xpcVar2 != null) {
+                            j2 = xpcVar2.U();
                             this.F0.o0(j);
                             if (!this.H1) {
                                 gp.x(j);
@@ -1825,9 +1825,9 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                         }
                     }
                     if (j2 != 0) {
-                        sv7.f(i).k(sv7.k2, Integer.valueOf(bb7Var2.f1()), Float.valueOf(Utilities.l(((float) j) / ((float) j2))));
+                        uv7.f(i).k(uv7.k2, Integer.valueOf(db7Var2.f1()), Float.valueOf(Utilities.l(((float) j) / ((float) j2))));
                         if (this.h0) {
-                            sv7.f(i).k(sv7.g2, Integer.valueOf(bb7Var2.f1()), Float.valueOf(bb7Var2.b0));
+                            uv7.f(i).k(uv7.g2, Integer.valueOf(db7Var2.f1()), Float.valueOf(db7Var2.b0));
                         }
                     }
                 } catch (Exception e) {
@@ -1895,10 +1895,10 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         Bitmap bitmap;
         boolean z2;
         if (this.M0 != null && this.F0 != null) {
-            hx9 hx9Var = this.I0;
+            jx9 jx9Var = this.I0;
             if (z) {
-                if (hx9Var != null) {
-                    bitmap = hx9Var.a.d();
+                if (jx9Var != null) {
+                    bitmap = jx9Var.a.d();
                 } else {
                     bitmap = null;
                 }
@@ -1921,14 +1921,14 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                         this.J0 = imageView;
                         imageView.setScaleType(ImageView.ScaleType.FIT_XY);
                         this.J0.setImageBitmap(bitmap);
-                        this.M0.addView(this.J0, j3f.c(-1.0f, -1));
+                        this.M0.addView(this.J0, l3f.c(-1.0f, -1));
                     }
                     n();
                     return;
                 }
                 return;
             }
-            if (hx9Var == null) {
+            if (jx9Var == null) {
                 r0(v());
             }
             if (this.I0 != null && this.M0.getParent() != null) {
@@ -1961,35 +1961,35 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     }
 
     public final void j0(int i) {
-        boolean z = hoa.J0;
+        boolean z = joa.J0;
         if (i == 2) {
-            hoa.J0 = true;
-            hoa.K0 = false;
+            joa.J0 = true;
+            joa.K0 = false;
         } else if (i == 1) {
-            hoa.K0 = true;
-            hoa.J0 = false;
+            joa.K0 = true;
+            joa.J0 = false;
         } else {
-            hoa.K0 = false;
-            hoa.J0 = false;
+            joa.K0 = false;
+            joa.J0 = false;
         }
         MediaController y = y();
-        bb7 bb7Var = y.v0;
-        if (bb7Var != null && bb7Var.K3()) {
+        db7 db7Var = y.v0;
+        if (db7Var != null && db7Var.K3()) {
             y.f(y.v0.K1);
         }
-        SharedPreferences.Editor edit = mj7.e1().edit();
-        edit.putBoolean("shuffleMusic", hoa.J0);
-        edit.putBoolean("playOrderReversed", hoa.K0);
+        SharedPreferences.Editor edit = oj7.e1().edit();
+        edit.putBoolean("shuffleMusic", joa.J0);
+        edit.putBoolean("playOrderReversed", joa.K0);
         edit.apply();
-        boolean z2 = hoa.J0;
+        boolean z2 = joa.J0;
         if (z != z2) {
             if (z2) {
                 a();
                 return;
             }
-            bb7 bb7Var2 = this.v0;
-            if (bb7Var2 != null) {
-                int indexOf = this.S0.indexOf(bb7Var2);
+            db7 db7Var2 = this.v0;
+            if (db7Var2 != null) {
+                int indexOf = this.S0.indexOf(db7Var2);
                 this.V0 = indexOf;
                 if (indexOf == -1) {
                     m();
@@ -2010,8 +2010,8 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         if (z) {
             if (this.r0 >= 6.0f && f == 1.0f && this.v0 != null) {
                 this.j0.f0();
-                bb7 bb7Var = this.v0;
-                bm.g3(new cu(this, bb7Var, bb7Var.b0, (byte) 1), 50L);
+                db7 db7Var = this.v0;
+                bm.g3(new cu(this, db7Var, db7Var.b0, (byte) 1), 50L);
             }
             this.r0 = f;
             if (Math.abs(f - 1.0f) > 0.001f) {
@@ -2023,16 +2023,16 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                 this.s0 = f;
             }
         }
-        vpc vpcVar = this.j0;
-        if (vpcVar != null) {
-            vpcVar.u0(Math.round(f * 10.0f) / 10.0f);
+        xpc xpcVar = this.j0;
+        if (xpcVar != null) {
+            xpcVar.u0(Math.round(f * 10.0f) / 10.0f);
         } else {
-            vpc vpcVar2 = this.F0;
-            if (vpcVar2 != null) {
-                vpcVar2.u0(Math.round(f * 10.0f) / 10.0f);
+            xpc xpcVar2 = this.F0;
+            if (xpcVar2 != null) {
+                xpcVar2.u0(Math.round(f * 10.0f) / 10.0f);
             }
         }
-        SharedPreferences.Editor edit = mj7.e1().edit();
+        SharedPreferences.Editor edit = oj7.e1().edit();
         if (z) {
             str = "musicPlaybackSpeed";
         } else {
@@ -2047,7 +2047,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             str2 = "fastPlaybackSpeed";
         }
         putFloat.putFloat(str2, f2).commit();
-        sv7.e().k(sv7.O4, new Object[0]);
+        uv7.e().k(uv7.O4, new Object[0]);
         if (!this.H1) {
             gp.B(f);
         }
@@ -2065,21 +2065,21 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             } else {
                 f = 0.2f;
             }
-            vpc vpcVar = this.j0;
+            xpc xpcVar = this.j0;
             float f2 = 0.0f;
-            if (vpcVar != null) {
+            if (xpcVar != null) {
                 if (!gp.w()) {
                     f2 = f * this.D1;
                 }
-                vpcVar.A0(f2);
+                xpcVar.A0(f2);
                 return;
             }
-            vpc vpcVar2 = this.F0;
-            if (vpcVar2 != null) {
+            xpc xpcVar2 = this.F0;
+            if (xpcVar2 != null) {
                 if (gp.w()) {
                     f = 0.0f;
                 }
-                vpcVar2.A0(f);
+                xpcVar2.A0(f);
             }
         } catch (Exception e) {
             cg4.g(e, true);
@@ -2105,25 +2105,25 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         this.J1 = null;
     }
 
-    public final boolean m0(ArrayList arrayList, bb7 bb7Var, long j, boolean z, vu6 vu6Var, long j2) {
+    public final boolean m0(ArrayList arrayList, db7 db7Var, long j, boolean z, xu6 xu6Var, long j2) {
         HashMap hashMap;
-        bb7 bb7Var2 = this.v0;
+        db7 db7Var2 = this.v0;
         ArrayList arrayList2 = this.S0;
-        if (bb7Var2 == bb7Var) {
-            int indexOf = arrayList2.indexOf(bb7Var);
+        if (db7Var2 == db7Var) {
+            int indexOf = arrayList2.indexOf(db7Var);
             if (indexOf >= 0) {
                 this.V0 = indexOf;
             }
-            return Q(bb7Var);
+            return Q(db7Var);
         }
         this.W0 = !z;
         this.Z0 = j;
         this.C0 = !arrayList2.isEmpty();
         m();
-        this.D0 = vu6Var;
+        this.D0 = xu6Var;
         this.b1 = j2;
         boolean z2 = false;
-        if (!arrayList.isEmpty() && si3.B(bb7.B0(((bb7) arrayList.get(0)).k))) {
+        if (!arrayList.isEmpty() && si3.B(db7.B0(((db7) arrayList.get(0)).k))) {
             z2 = true;
         }
         int size = arrayList.size() - 1;
@@ -2134,42 +2134,42 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             if (size < 0) {
                 break;
             }
-            bb7 bb7Var3 = (bb7) arrayList.get(size);
-            if (bb7Var3.K3()) {
-                int f1 = bb7Var3.f1();
+            db7 db7Var3 = (db7) arrayList.get(size);
+            if (db7Var3.K3()) {
+                int f1 = db7Var3.f1();
                 if (f1 > 0 || z2) {
                     i = Math.min(i, f1);
                     i2 = Math.max(i2, f1);
                 }
-                arrayList2.add(bb7Var3);
-                hashMap.put(Integer.valueOf(f1), bb7Var3);
+                arrayList2.add(db7Var3);
+                hashMap.put(Integer.valueOf(f1), db7Var3);
             }
             size--;
         }
         s0();
-        int indexOf2 = arrayList2.indexOf(bb7Var);
+        int indexOf2 = arrayList2.indexOf(db7Var);
         this.V0 = indexOf2;
         if (indexOf2 == -1) {
             m();
             this.V0 = arrayList2.size();
-            arrayList2.add(bb7Var);
-            hashMap.put(Integer.valueOf(bb7Var.f1()), bb7Var);
+            arrayList2.add(db7Var);
+            hashMap.put(Integer.valueOf(db7Var.f1()), db7Var);
         }
-        if (bb7Var.K3() && !bb7Var.r1) {
-            if (hoa.J0) {
+        if (db7Var.K3() && !db7Var.r1) {
+            if (joa.J0) {
                 a();
             }
             if (z) {
                 if (this.D0 == null) {
-                    final qy6 d0 = qy6.d0(bb7Var.K1);
-                    final long B0 = bb7.B0(bb7Var.k);
+                    final sy6 d0 = sy6.d0(db7Var.K1);
+                    final long B0 = db7.B0(db7Var.k);
                     final long j3 = this.b1;
                     final long j4 = i;
                     final long j5 = i2;
                     d0.getMessagesStorage().a.b(new Runnable() {
                         @Override
                         public final void run() {
-                            throw new UnsupportedOperationException("Method not decompiled: defpackage.wx6.run():void");
+                            throw new UnsupportedOperationException("Method not decompiled: defpackage.yx6.run():void");
                         }
                     });
                 } else {
@@ -2177,14 +2177,14 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                 }
             }
         }
-        return Q(bb7Var);
+        return Q(db7Var);
     }
 
     public final void n() {
-        hx9 hx9Var = this.I0;
-        if (hx9Var != null) {
+        jx9 jx9Var = this.I0;
+        if (jx9Var != null) {
             this.I0 = null;
-            hx9Var.a();
+            jx9Var.a();
         }
     }
 
@@ -2192,8 +2192,8 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         up4 up4Var;
         float f;
         float f2;
-        hx9 hx9Var = this.I0;
-        if (hx9Var != null && (up4Var = hx9Var.a.e) != null && up4Var.P != z && up4Var.j != null) {
+        jx9 jx9Var = this.I0;
+        if (jx9Var != null && (up4Var = jx9Var.a.e) != null && up4Var.P != z && up4Var.j != null) {
             up4Var.P = z;
             if (z) {
                 up4Var.d();
@@ -2262,13 +2262,13 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             h0(false);
             return;
         }
-        qy6.d0(this.g1).E1(this.j1, this.k1, null);
+        sy6.d0(this.g1).E1(this.j1, this.k1, null);
         if (this.s1 == 1) {
             TLRPC.TL_document tL_document2 = this.e1;
             String absolutePath = file.getAbsolutePath();
             long j2 = this.j1;
-            bb7 bb7Var = this.n1;
-            bb7 bb7Var2 = this.o1;
+            db7 db7Var = this.n1;
+            db7 db7Var2 = this.o1;
             boolean z = this.t1;
             int i2 = this.u1;
             if (this.v1) {
@@ -2276,31 +2276,31 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             } else {
                 i = 0;
             }
-            pga f = pga.f(tL_document2, null, absolutePath, j2, bb7Var, bb7Var2, null, null, null, null, z, i2, 0, i, null, null, false);
+            rga f = rga.f(tL_document2, null, absolutePath, j2, db7Var, db7Var2, null, null, null, null, z, i2, 0, i, null, null, false);
             f.T = this.l1;
             f.V = this.m1;
             f.H = this.p1;
             f.K = this.q1;
             f.S = 0L;
-            su6 su6Var = this.I1;
+            uu6 uu6Var = this.I1;
             this.I1 = null;
             int i3 = this.g1;
-            if (su6Var == null) {
-                rga.B(i3).q0(f);
+            if (uu6Var == null) {
+                tga.B(i3).q0(f);
             } else {
-                wc5 wc5Var = new wc5(su6Var, f, i3, (byte) 6);
-                if (su6Var.a) {
-                    wc5Var.run();
+                yc5 yc5Var = new yc5(uu6Var, f, i3, (byte) 6);
+                if (uu6Var.a) {
+                    yc5Var.run();
                 } else {
-                    su6Var.d = wc5Var;
-                    bm.g3(new g86(su6Var, (byte) 21), 3000L);
+                    uu6Var.d = yc5Var;
+                    bm.g3(new g76(uu6Var, (byte) 22), 3000L);
                 }
             }
         } else {
             this.I1 = null;
         }
-        sv7 f2 = sv7.f(this.g1);
-        int i4 = sv7.t2;
+        uv7 f2 = uv7.f(this.g1);
+        int i4 = uv7.t2;
         Integer valueOf = Integer.valueOf(this.f1);
         if (this.s1 == 2) {
             TLRPC.TL_document tL_document3 = this.e1;
@@ -2357,7 +2357,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
 
     public final void p0() {
         this.M = true;
-        AudioManager audioManager = qx7.p0;
+        AudioManager audioManager = sx7.p0;
         audioManager.setBluetoothScoOn(false);
         audioManager.setSpeakerphoneOn(false);
     }
@@ -2374,33 +2374,33 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             this.e0 = z;
             this.g0 = new SparseArray();
             for (int i = 0; i < this.f0.size(); i++) {
-                bb7 bb7Var = (bb7) this.f0.get(i);
-                this.g0.put(bb7Var.f1(), bb7Var);
+                db7 db7Var = (db7) this.f0.get(i);
+                this.g0.put(db7Var.f1(), db7Var);
             }
         }
     }
 
     public final void r0(Bitmap bitmap) {
         if (this.F0 != null) {
-            hx9 hx9Var = this.I0;
-            if (hx9Var == null) {
+            jx9 jx9Var = this.I0;
+            if (jx9Var == null) {
                 if (this.K0 == null) {
                     return;
                 }
-                hx9 hx9Var2 = new hx9();
-                this.I0 = hx9Var2;
+                jx9 jx9Var2 = new jx9();
+                this.I0 = jx9Var2;
                 try {
-                    hx9Var2.b = hx9Var2.a.i(this.K0, bitmap, true);
+                    jx9Var2.b = jx9Var2.a.i(this.K0, bitmap, true);
                 } catch (Exception e) {
                     cg4.g(e, true);
                 }
-                if (hx9Var2.b == null) {
+                if (jx9Var2.b == null) {
                     this.I0 = null;
-                    hx9Var2.a();
+                    jx9Var2.a();
                     return;
                 }
             } else {
-                hx9Var.a.e();
+                jx9Var.a.e();
             }
             E();
             this.F0.z0(this.I0.b);
@@ -2408,7 +2408,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     }
 
     public final void s0() {
-        Collections.sort(this.S0, new uf6((byte) 4));
+        Collections.sort(this.S0, new wf6((byte) 4));
     }
 
     public final void t(boolean z) {
@@ -2437,16 +2437,16 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
 
     public final void t0(boolean z) {
         boolean z2;
-        bb7 bb7Var = this.v0;
-        if (bb7Var != null) {
+        db7 db7Var = this.v0;
+        if (db7Var != null) {
             int i = 0;
-            sv7.f(bb7Var.K1).k(sv7.v2, Boolean.valueOf(this.M));
-            vpc vpcVar = this.F0;
-            if (vpcVar != null) {
+            uv7.f(db7Var.K1).k(uv7.v2, Boolean.valueOf(this.M));
+            xpc xpcVar = this.F0;
+            if (xpcVar != null) {
                 if (!this.M) {
                     i = 3;
                 }
-                vpcVar.w0(i);
+                xpcVar.w0(i);
                 if (!z) {
                     if (this.F0.S() < 1000) {
                         this.F0.o0(0L);
@@ -2457,33 +2457,33 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                 P(this.v0, true);
                 return;
             }
-            vpc vpcVar2 = this.j0;
-            if (vpcVar2 != null) {
+            xpc xpcVar2 = this.j0;
+            if (xpcVar2 != null) {
                 z2 = true;
             } else {
                 z2 = false;
             }
-            bb7 bb7Var2 = this.v0;
-            float f = bb7Var2.b0;
-            int i2 = bb7Var2.j0;
-            if (!z && vpcVar2 != null && vpcVar2.c0() && i2 * f <= 1.0f) {
-                bb7Var2.b0 = 0.0f;
+            db7 db7Var2 = this.v0;
+            float f = db7Var2.b0;
+            int i2 = db7Var2.j0;
+            if (!z && xpcVar2 != null && xpcVar2.c0() && i2 * f <= 1.0f) {
+                db7Var2.b0 = 0.0f;
             } else {
-                bb7Var2.b0 = f;
+                db7Var2.b0 = f;
             }
             l(false, true, false, false);
-            Q(bb7Var2);
+            Q(db7Var2);
             if (z) {
                 if (z2) {
-                    bm.g3(new oo6(this, bb7Var2, (byte) 6), 100L);
+                    bm.g3(new qo6(this, db7Var2, (byte) 6), 100L);
                 } else {
-                    P(bb7Var2, true);
+                    P(db7Var2, true);
                 }
             }
         }
     }
 
-    public final void u0(bb7 bb7Var) {
+    public final void u0(db7 db7Var) {
         synchronized (this.A0) {
             Timer timer = this.z0;
             if (timer != null) {
@@ -2494,10 +2494,10 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                     cg4.g(e, true);
                 }
             }
-            bb7Var.T0();
+            db7Var.T0();
             Timer timer2 = new Timer();
             this.z0 = timer2;
-            timer2.schedule(new z03(this, bb7Var, (byte) 2), 0L, 17L);
+            timer2.schedule(new z03(this, db7Var, (byte) 2), 0L, 17L);
         }
     }
 
@@ -2516,10 +2516,10 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     public final void v0(gw1 gw1Var) {
         if (gw1Var != null) {
             if ((this.f != null || this.n != null) && this.e != null) {
-                if (!hoa.k(false)) {
-                    bb7 bb7Var = this.v0;
-                    if (bb7Var != null) {
-                        if (!bb7.T4(bb7Var.k) && !this.v0.i4()) {
+                if (!joa.k(false)) {
+                    db7 db7Var = this.v0;
+                    if (db7Var != null) {
+                        if (!db7.T4(db7Var.k) && !this.v0.i4()) {
                             return;
                         }
                     } else {
@@ -2546,7 +2546,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                     this.E = (byte) 0;
                     this.G = 0;
                     this.F = 0;
-                    Utilities.e.b(new vt6(this, (byte) 3));
+                    Utilities.e.b(new xt6(this, (byte) 3));
                     this.Q = true;
                 }
             }
@@ -2557,12 +2557,12 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MediaController.w():ak2");
     }
 
-    public final void w0(int i, long j, bb7 bb7Var, bb7 bb7Var2, TL_stories.StoryItem storyItem, int i2, boolean z, bea beaVar, long j2, qd7 qd7Var) {
+    public final void w0(int i, long j, db7 db7Var, db7 db7Var2, TL_stories.StoryItem storyItem, int i2, boolean z, dea deaVar, long j2, sd7 sd7Var) {
         boolean z2;
         long c2;
         long j3;
-        bb7 bb7Var3 = this.v0;
-        if (bb7Var3 != null && H(bb7Var3) && !G()) {
+        db7 db7Var3 = this.v0;
+        if (db7Var3 != null && H(db7Var3) && !G()) {
             z2 = true;
         } else {
             z2 = false;
@@ -2585,40 +2585,40 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         this.f1 = i2;
         this.j1 = j;
         this.l1 = j2;
-        this.m1 = qd7Var;
-        if (bb7Var2 == null) {
+        this.m1 = sd7Var;
+        if (db7Var2 == null) {
             c2 = 0;
         } else {
-            c2 = bb7.c2(i, bb7Var2.k, false, false);
+            c2 = db7.c2(i, db7Var2.k, false, false);
         }
         this.k1 = c2;
-        this.n1 = bb7Var;
-        this.o1 = bb7Var2;
+        this.n1 = db7Var;
+        this.o1 = db7Var2;
         this.p1 = storyItem;
-        this.q1 = beaVar;
+        this.q1 = deaVar;
         this.h1 = null;
         this.i1 = 0L;
         this.s1 = (byte) 0;
-        this.x1 = new wt6(this, i, j, i2, (byte) 0);
-        wt6 wt6Var = this.x1;
+        this.x1 = new yt6(this, i, j, i2, (byte) 0);
+        yt6 yt6Var = this.x1;
         if (z2) {
             j3 = 500;
         } else {
             j3 = 50;
         }
-        bm.g3(wt6Var, j3);
+        bm.g3(yt6Var, j3);
     }
 
     public final void x0() {
         if (!this.c0.isEmpty()) {
-            zu6 zu6Var = (zu6) this.c0.get(0);
-            zoc zocVar = zu6Var.b;
+            bv6 bv6Var = (bv6) this.c0.get(0);
+            bpc bpcVar = bv6Var.b;
             synchronized (this.b) {
-                if (zocVar != null) {
-                    zocVar.V = false;
+                if (bpcVar != null) {
+                    bpcVar.V = false;
                 }
             }
-            new Thread(new g86(zu6Var, (byte) 22)).start();
+            new Thread(new g76(bv6Var, (byte) 23)).start();
         }
     }
 
@@ -2669,7 +2669,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                 this.J = false;
                 this.r = false;
                 this.M = false;
-                Utilities.e.b(new vt6(this, (byte) 2));
+                Utilities.e.b(new xt6(this, (byte) 2));
                 PowerManager.WakeLock wakeLock = this.d;
                 if (wakeLock != null && wakeLock.isHeld()) {
                     this.d.release();

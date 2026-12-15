@@ -1,23 +1,18 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class hbe extends c4 {
-    public static final Parcelable.Creator<hbe> CREATOR = new k5e((byte) 24);
-    public final int a;
-    public final d5e b;
-
-    public hbe(int i, d5e d5eVar) {
-        this.a = i;
-        this.b = d5eVar;
-    }
+public final class hbe implements iz7 {
+    public static final hbe a = new Object();
+    public static final se4 b = new se4("errorCode", o40.o(n4c.q(g0e.class, new yyd(1))));
+    public static final se4 c = new se4("isColdCall", o40.o(n4c.q(g0e.class, new yyd(2))));
+    public static final se4 d = new se4("imageInfo", o40.o(n4c.q(g0e.class, new yyd(3))));
+    public static final se4 e = new se4("detectorOptions", o40.o(n4c.q(g0e.class, new yyd(4))));
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        o9f.k(parcel, 3, this.b, i);
-        o9f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        x4e x4eVar = (x4e) obj;
+        jz7 jz7Var = (jz7) obj2;
+        jz7Var.a(b, x4eVar.a);
+        jz7Var.a(c, x4eVar.b);
+        jz7Var.a(d, null);
+        jz7Var.a(e, x4eVar.c);
     }
 }

@@ -1,319 +1,357 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class rj9 {
-    public final ei0 a;
-    public final int b;
-    public final ei0 c;
-    public byte d = 0;
-    public boolean e = false;
-    public boolean f = false;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.DashPathEffect;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.view.TextureView;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+public class rj9 extends TextureView {
+    public boolean E;
+    public qj9 a;
+    public kjc b;
+    public final e68 c;
+    public pj9 d;
+    public final nw5 e;
+    public final nma f;
+    public Bitmap h;
+    public Bitmap n;
+    public boolean r;
+    public boolean s;
+    public float w;
+    public int x;
+    public e21 y;
 
-    public rj9(ei0 ei0Var, ei0 ei0Var2, int i) {
-        this.a = ei0Var;
-        this.b = i;
-        this.c = ei0Var2;
+    public rj9(Context context, e68 e68Var, Bitmap bitmap, Bitmap bitmap2, cn0 cn0Var) {
+        super(context);
+        setOpaque(false);
+        this.h = bitmap;
+        this.n = bitmap2;
+        this.c = e68Var;
+        e68Var.f = this;
+        setSurfaceTextureListener(new nj9(this, cn0Var));
+        this.e = new nw5(this);
+        lj9 lj9Var = new lj9(this, (byte) 0);
+        ?? obj = new Object();
+        Paint paint = new Paint(1);
+        obj.c = paint;
+        Paint paint2 = new Paint(1);
+        obj.d = paint2;
+        Paint paint3 = new Paint(1);
+        obj.e = paint3;
+        Paint paint4 = new Paint(1);
+        obj.f = paint4;
+        Paint paint5 = new Paint(1);
+        obj.g = paint5;
+        obj.m = new ArrayList();
+        obj.n = new ArrayList();
+        obj.p = new float[2];
+        obj.a = this;
+        obj.b = lj9Var;
+        paint2.setColor(-13840296);
+        Paint.Style style = Paint.Style.STROKE;
+        paint3.setStyle(style);
+        paint3.setColor(-1);
+        paint3.setStrokeWidth(bm.M(1.0f));
+        paint4.setColor(-16745729);
+        paint5.setStyle(style);
+        paint5.setColor(-1);
+        paint5.setStrokeWidth(bm.M(1.0f));
+        paint.setStyle(style);
+        paint.setColor(-1);
+        paint.setStrokeWidth(bm.M(0.8f));
+        paint.setPathEffect(new DashPathEffect(new float[]{bm.M(8.0f), bm.M(8.0f)}, 0.0f));
+        paint.setShadowLayer(4.0f, 0.0f, 1.5f, 1073741824);
+        this.f = obj;
+        e68Var.a = new lv8(this, (byte) 5);
     }
 
-    public static void b(ei0 ei0Var) {
-        boolean z;
-        byte b = ei0Var.n;
-        if (b == 2) {
-            if (b == 2) {
-                z = true;
-            } else {
-                z = false;
+    public final void a() {
+        lj9 lj9Var = new lj9(this, (byte) 2);
+        nw5 nw5Var = this.e;
+        nw5Var.g = new sp8(nw5Var.a.getPainting().g.a, 0.0d, 1.0d);
+        nw5Var.l = true;
+        nw5Var.a(new Object(), false, lj9Var);
+    }
+
+    public final void b() {
+        rj9 rj9Var;
+        nma nmaVar = this.f;
+        if (nmaVar != null && (rj9Var = nmaVar.a) != null && rj9Var.getPainting() != null && nmaVar.h != null) {
+            e68 painting = rj9Var.getPainting();
+            painting.f.f(new b68(painting, (byte) 0));
+            nmaVar.m.clear();
+            nmaVar.n.clear();
+            nmaVar.h = null;
+        }
+    }
+
+    public final Bitmap c(boolean z, boolean z2) {
+        if (this.y instanceof d21) {
+            this.f.e();
+        }
+        pj9 pj9Var = this.d;
+        if (pj9Var != null && pj9Var.f) {
+            CountDownLatch countDownLatch = new CountDownLatch(1);
+            Bitmap[] bitmapArr = new Bitmap[1];
+            try {
+                pj9Var.postRunnable(new u47(pj9Var, z, z2, bitmapArr, countDownLatch));
+                countDownLatch.await();
+            } catch (Exception e) {
+                cg4.g(e, true);
             }
-            m7f.p(z);
-            ei0Var.n = (byte) 1;
-            ei0Var.x();
-        }
-    }
-
-    public static boolean k(ei0 ei0Var) {
-        if (ei0Var.n != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public static void o(ei0 ei0Var, long j) {
-        ei0Var.E = true;
-        if (ei0Var instanceof cwb) {
-            cwb cwbVar = (cwb) ei0Var;
-            m7f.p(cwbVar.E);
-            cwbVar.c0 = j;
-        }
-    }
-
-    public final void a(ei0 ei0Var, bf3 bf3Var) {
-        boolean z;
-        boolean z2 = true;
-        if (this.a != ei0Var && this.c != ei0Var) {
-            z = false;
-        } else {
-            z = true;
-        }
-        m7f.p(z);
-        if (!k(ei0Var)) {
-            return;
-        }
-        if (ei0Var == ((ei0) bf3Var.e)) {
-            bf3Var.f = null;
-            bf3Var.e = null;
-            bf3Var.a = true;
-        }
-        b(ei0Var);
-        if (ei0Var.n != 1) {
-            z2 = false;
-        }
-        m7f.p(z2);
-        ei0Var.c.h();
-        ei0Var.n = (byte) 0;
-        ei0Var.r = null;
-        ei0Var.s = null;
-        ei0Var.E = false;
-        ei0Var.q();
-        ei0Var.H = null;
-        ei0Var.I = -9223372036854775807L;
-    }
-
-    public final int c() {
-        int i;
-        boolean k = k(this.a);
-        ei0 ei0Var = this.c;
-        if (ei0Var != null && k(ei0Var)) {
-            i = 1;
-        } else {
-            i = 0;
-        }
-        return (k ? 1 : 0) + i;
-    }
-
-    public final ei0 d(e07 e07Var) {
-        y1a y1aVar;
-        if (e07Var != null && (y1aVar = e07Var.c[this.b]) != null) {
-            ei0 ei0Var = this.a;
-            if (ei0Var.r == y1aVar) {
-                return ei0Var;
-            }
-            ei0 ei0Var2 = this.c;
-            if (ei0Var2 != null && ei0Var2.r == y1aVar) {
-                return ei0Var2;
-            }
-            return null;
+            return bitmapArr[0];
         }
         return null;
     }
 
-    public final boolean e(e07 e07Var, ei0 ei0Var) {
-        if (ei0Var != null) {
-            y1a[] y1aVarArr = e07Var.c;
-            int i = this.b;
-            y1a y1aVar = y1aVarArr[i];
-            y1a y1aVar2 = ei0Var.r;
-            if (y1aVar2 != null) {
-                if (y1aVar2 == y1aVar) {
-                    if (y1aVar != null && !ei0Var.m()) {
-                        e07 e07Var2 = e07Var.m;
-                        if (e07Var.g.f && e07Var2 != null && e07Var2.e && ((ei0Var instanceof cwb) || (ei0Var instanceof qm7) || ei0Var.y >= e07Var2.e())) {
-                            return true;
-                        }
-                    } else {
-                        return true;
+    public final void d(Canvas canvas) {
+        Canvas canvas2;
+        ema emaVar;
+        if (this.y instanceof d21) {
+            nma nmaVar = this.f;
+            Paint paint = nmaVar.c;
+            ArrayList arrayList = nmaVar.m;
+            rj9 rj9Var = nmaVar.a;
+            if (rj9Var != null && rj9Var.getPainting() != null) {
+                kwa kwaVar = rj9Var.getPainting().g;
+                for (int i = 0; i < arrayList.size(); i++) {
+                    mma mmaVar = (mma) arrayList.get(i);
+                    if (mmaVar.c && !mmaVar.b) {
+                        nmaVar.b(canvas, kwaVar, mmaVar);
                     }
                 }
-                do {
-                    e07Var = e07Var.m;
-                    if (e07Var == null) {
-                        return false;
-                    }
-                } while (!Objects.equals(e07Var.c[i], ei0Var.r));
-                return true;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public final boolean f() {
-        boolean z;
-        ei0 ei0Var = this.a;
-        if (k(ei0Var)) {
-            z = ei0Var.n();
-        } else {
-            z = true;
-        }
-        ei0 ei0Var2 = this.c;
-        if (ei0Var2 != null && ei0Var2.n != 0) {
-            return z & ei0Var2.n();
-        }
-        return z;
-    }
-
-    public final boolean g() {
-        byte b = this.d;
-        if (b != 2 && b != 5 && b != 3 && b != 4) {
-            return false;
-        }
-        return true;
-    }
-
-    public final boolean h(e07 e07Var) {
-        boolean z;
-        boolean z2;
-        byte b = this.d;
-        if ((b == 2 || b == 5) && d(e07Var) == this.a) {
-            z = true;
-        } else {
-            z = false;
-        }
-        byte b2 = this.d;
-        if ((b2 == 3 || b2 == 4) && d(e07Var) == this.c) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (!z && !z2) {
-            return false;
-        }
-        return true;
-    }
-
-    public final boolean i(e07 e07Var) {
-        if (d(e07Var) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean j() {
-        byte b = this.d;
-        if (b != 0 && b != 2 && b != 5) {
-            ei0 ei0Var = this.c;
-            ei0Var.getClass();
-            if (ei0Var.n != 0) {
-                return true;
-            }
-            return false;
-        }
-        return k(this.a);
-    }
-
-    public final void l(boolean z) {
-        boolean z2 = true;
-        if (z) {
-            if (this.e) {
-                ei0 ei0Var = this.a;
-                if (ei0Var.n != 0) {
-                    z2 = false;
+                ema emaVar2 = nmaVar.h;
+                if (emaVar2 != null && emaVar2.h != 0.0f) {
+                    canvas.save();
+                    canvas.rotate((float) (((-emaVar.h) / 3.141592653589793d) * 180.0d), (nmaVar.h.b / kwaVar.a) * canvas.getWidth(), (nmaVar.h.c / kwaVar.b) * canvas.getHeight());
                 }
-                m7f.p(z2);
-                ei0Var.c.h();
-                ei0Var.v();
-                this.e = false;
-            }
-        } else if (this.f) {
-            ei0 ei0Var2 = this.c;
-            ei0Var2.getClass();
-            if (ei0Var2.n != 0) {
-                z2 = false;
-            }
-            m7f.p(z2);
-            ei0Var2.c.h();
-            ei0Var2.v();
-            this.f = false;
-        }
-    }
-
-    public final int m(ei0 ei0Var, e07 e07Var, lcc lccVar, bf3 bf3Var) {
-        ei0 ei0Var2;
-        Object[] objArr;
-        int i;
-        byte b;
-        byte b2;
-        y1a[] y1aVarArr = e07Var.c;
-        if (ei0Var == null || ei0Var.n == 0 || (ei0Var == (ei0Var2 = this.a) && ((b2 = this.d) == 2 || b2 == 5))) {
-            return 1;
-        }
-        if (ei0Var == this.c && ((b = this.d) == 3 || b == 4)) {
-            return 1;
-        }
-        y1a y1aVar = ei0Var.r;
-        int i2 = this.b;
-        boolean z = false;
-        if (y1aVar != y1aVarArr[i2]) {
-            objArr = 1;
-        } else {
-            objArr = null;
-        }
-        boolean q = lccVar.q(i2);
-        if (!q || objArr != null) {
-            if (!ei0Var.E) {
-                da4 da4Var = ((da4[]) lccVar.d)[i2];
-                if (da4Var != null) {
-                    i = da4Var.length();
+                ema emaVar3 = nmaVar.h;
+                if (emaVar3 != null && emaVar3.a.n() == 4) {
+                    canvas2 = canvas;
+                    canvas2.drawLine(canvas.getWidth() * (nmaVar.h.b / kwaVar.a), canvas.getHeight() * (nmaVar.h.c / kwaVar.b), canvas.getWidth() * (nmaVar.h.i / kwaVar.a), canvas.getHeight() * (nmaVar.h.j / kwaVar.b), paint);
+                    canvas2.drawLine(canvas2.getWidth() * (nmaVar.h.d / kwaVar.a), canvas2.getHeight() * (nmaVar.h.e / kwaVar.b), canvas2.getWidth() * (nmaVar.h.i / kwaVar.a), canvas2.getHeight() * (nmaVar.h.j / kwaVar.b), paint);
                 } else {
-                    i = 0;
+                    canvas2 = canvas;
                 }
-                is4[] is4VarArr = new is4[i];
-                for (int i3 = 0; i3 < i; i3++) {
-                    da4Var.getClass();
-                    is4VarArr[i3] = da4Var.i(i3);
-                }
-                y1a y1aVar2 = y1aVarArr[i2];
-                y1aVar2.getClass();
-                ei0Var.C(is4VarArr, y1aVar2, e07Var.e(), e07Var.p, e07Var.g.a);
-                return 3;
-            } else if (!ei0Var.n()) {
-                return 0;
-            } else {
-                a(ei0Var, bf3Var);
-                if (!q || g()) {
-                    if (ei0Var == ei0Var2) {
-                        z = true;
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    mma mmaVar2 = (mma) arrayList.get(i2);
+                    if (mmaVar2.c && mmaVar2.b) {
+                        nmaVar.b(canvas2, kwaVar, mmaVar2);
                     }
-                    l(z);
-                    return 1;
+                }
+                ema emaVar4 = nmaVar.h;
+                if (emaVar4 != null && emaVar4.h != 0.0f) {
+                    canvas2.restore();
                 }
             }
         }
-        return 1;
     }
 
-    public final void n() {
-        if (!k(this.a)) {
-            l(true);
-        }
-        ei0 ei0Var = this.c;
-        if (ei0Var == null || ei0Var.n != 0) {
-            return;
-        }
-        l(false);
+    public final void e(android.view.MotionEvent r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rj9.e(android.view.MotionEvent):void");
     }
 
-    public final void p() {
-        byte b;
-        ei0 ei0Var = this.a;
-        byte b2 = ei0Var.n;
-        boolean z = false;
-        if (b2 == 1 && this.d != 5) {
-            if (b2 == 1) {
-                z = true;
-            }
-            m7f.p(z);
-            ei0Var.n = (byte) 2;
-            ei0Var.w();
+    public final void f(Runnable runnable) {
+        pj9 pj9Var = this.d;
+        if (pj9Var == null) {
             return;
         }
-        ei0 ei0Var2 = this.c;
-        if (ei0Var2 != null && (b = ei0Var2.n) == 1 && this.d != 4) {
-            if (b == 1) {
-                z = true;
-            }
-            m7f.p(z);
-            ei0Var2.n = (byte) 2;
-            ei0Var2.w();
+        pj9Var.postRunnable(new zz8(this, runnable, (byte) 28));
+    }
+
+    public e21 getCurrentBrush() {
+        return this.y;
+    }
+
+    public int getCurrentColor() {
+        return this.x;
+    }
+
+    public float getCurrentWeight() {
+        return this.w;
+    }
+
+    public e68 getPainting() {
+        return this.c;
+    }
+
+    public kjc getUndoStore() {
+        return this.b;
+    }
+
+    public final void h() {
+        this.E = true;
+        if (this.d != null) {
+            f(new lj9(this, (byte) 1));
         }
+        setVisibility(8);
+    }
+
+    public final void i() {
+        float f;
+        if (this.d == null) {
+            return;
+        }
+        Matrix matrix = new Matrix();
+        float f2 = 1.0f;
+        e68 e68Var = this.c;
+        if (e68Var != null) {
+            f = getWidth() / e68Var.g.a;
+        } else {
+            f = 1.0f;
+        }
+        if (f > 0.0f) {
+            f2 = f;
+        }
+        kwa kwaVar = getPainting().g;
+        matrix.preTranslate(getWidth() / 2.0f, getHeight() / 2.0f);
+        matrix.preScale(f2, -f2);
+        matrix.preTranslate((-kwaVar.a) / 2.0f, (-kwaVar.b) / 2.0f);
+        if (this.y instanceof d21) {
+            nma nmaVar = this.f;
+            nmaVar.getClass();
+            Matrix matrix2 = new Matrix();
+            nmaVar.o = matrix2;
+            matrix.invert(matrix2);
+        } else {
+            nw5 nw5Var = this.e;
+            nw5Var.getClass();
+            Matrix matrix3 = new Matrix();
+            nw5Var.t = matrix3;
+            matrix.invert(matrix3);
+        }
+        pj9 pj9Var = this.d;
+        e68Var.y = uye.c(uye.b(pj9Var.n, pj9Var.r), uye.a(matrix));
+    }
+
+    public void setBrush(e21 e21Var) {
+        boolean z = this.y instanceof d21;
+        nma nmaVar = this.f;
+        if (z) {
+            nmaVar.e();
+        }
+        this.y = e21Var;
+        i();
+        this.c.q(this.y);
+        e21 e21Var2 = this.y;
+        if (e21Var2 instanceof d21) {
+            int n = ((d21) e21Var2).n();
+            ArrayList arrayList = nmaVar.n;
+            ArrayList arrayList2 = nmaVar.m;
+            rj9 rj9Var = nmaVar.a;
+            if (rj9Var != null && rj9Var.getPainting() != null) {
+                arrayList2.clear();
+                arrayList.clear();
+                nmaVar.h = new ema(d21.o(n));
+                kwa kwaVar = rj9Var.getPainting().g;
+                ema emaVar = nmaVar.h;
+                float f = kwaVar.a;
+                emaVar.b = f / 2.0f;
+                float f2 = kwaVar.b;
+                emaVar.c = f2 / 2.0f;
+                float min = Math.min(f, f2) / 5.0f;
+                emaVar.e = min;
+                emaVar.d = min;
+                nmaVar.h.f = rj9Var.getCurrentWeight();
+                nmaVar.h.g = bm.M(32.0f);
+                nmaVar.h.l = tf8.e(ilc.t0).k;
+                if (nmaVar.h.a.n() == 4) {
+                    ema emaVar2 = nmaVar.h;
+                    float f3 = kwaVar.a / 2.0f;
+                    emaVar2.d = f3;
+                    emaVar2.b = f3;
+                    emaVar2.i = f3 + 1.0f;
+                    float f4 = kwaVar.b;
+                    float f5 = f4 / 3.0f;
+                    float f6 = 1.0f * f5;
+                    emaVar2.c = f6;
+                    float f7 = f4 / 2.0f;
+                    emaVar2.j = f7;
+                    emaVar2.e = f5 * 2.0f;
+                    emaVar2.k = Math.abs(f6 - f7);
+                    jma jmaVar = new jma(nmaVar, (byte) 0);
+                    arrayList2.add(jmaVar);
+                    kma kmaVar = new kma(nmaVar, jmaVar, (byte) 0);
+                    arrayList2.add(kmaVar);
+                    arrayList.add(kmaVar);
+                    kma kmaVar2 = new kma(nmaVar, jmaVar, (byte) 1);
+                    arrayList2.add(kmaVar2);
+                    arrayList.add(kmaVar2);
+                }
+                if (nmaVar.h.a.n() == 0) {
+                    arrayList2.add(new jma(nmaVar, (byte) 1));
+                }
+                if (nmaVar.h.a.n() == 2) {
+                    arrayList2.add(new jma(nmaVar, (byte) 2));
+                }
+                if (nmaVar.h.a.n() == 1 || nmaVar.h.a.n() == 3) {
+                    arrayList2.add(new lma(nmaVar, nmaVar.h, false, false));
+                    arrayList2.add(new lma(nmaVar, nmaVar.h, true, false));
+                    arrayList2.add(new lma(nmaVar, nmaVar.h, false, true));
+                    arrayList2.add(new lma(nmaVar, nmaVar.h, true, true));
+                    arrayList2.add(new jma(nmaVar, (byte) 3, false));
+                }
+                if (nmaVar.h.a.n() == 3) {
+                    ema emaVar3 = nmaVar.h;
+                    emaVar3.i = (emaVar3.d * 0.8f) + emaVar3.b;
+                    emaVar3.j = (emaVar3.e * 1.2f) + emaVar3.c + emaVar3.f;
+                    jma jmaVar2 = new jma(nmaVar, (byte) 4);
+                    arrayList2.add(jmaVar2);
+                    jmaVar2.b = false;
+                    arrayList.add(jmaVar2);
+                }
+                nmaVar.l = new jma(nmaVar, (byte) 5, false);
+                if (nmaVar.h.a.n() != 4) {
+                    nmaVar.l.c = false;
+                }
+                jma jmaVar3 = nmaVar.l;
+                jmaVar3.b = false;
+                arrayList.add(jmaVar3);
+                arrayList2.add(nmaVar.l);
+                rj9Var.getPainting().k(nmaVar.h);
+            }
+        }
+    }
+
+    public void setBrushSize(float f) {
+        float f2 = this.c.g.a;
+        this.w = o40.y(f2, 0.043945312f, f, 0.00390625f * f2);
+        if (this.y instanceof d21) {
+            nma nmaVar = this.f;
+            rj9 rj9Var = nmaVar.a;
+            ema emaVar = nmaVar.h;
+            if (emaVar != null && emaVar.f != rj9Var.getCurrentWeight()) {
+                nmaVar.h.f = rj9Var.getCurrentWeight();
+                rj9Var.getPainting().k(nmaVar.h);
+            }
+        }
+    }
+
+    public void setColor(int i) {
+        this.x = i;
+        if (this.y instanceof d21) {
+            nma nmaVar = this.f;
+            if (nmaVar.h != null) {
+                nmaVar.a.getPainting().k(nmaVar.h);
+            }
+        }
+    }
+
+    public void setDelegate(qj9 qj9Var) {
+        this.a = qj9Var;
+    }
+
+    public void setUndoStore(kjc kjcVar) {
+        this.b = kjcVar;
+    }
+
+    public void g(e21 e21Var) {
+    }
+
+    public void setQueue(ur3 ur3Var) {
     }
 }

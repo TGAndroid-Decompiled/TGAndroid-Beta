@@ -1,41 +1,58 @@
 package defpackage;
 
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraView;
-public final class lx9 implements CameraView.CameraViewDelegate, CameraController.VideoTakeCallback {
-    public final nx9 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class lx9 extends FrameLayout {
+    public final Paint a;
+    public final iz8 b;
+    public final RectF c;
+    public final float d;
+    public float e;
 
-    public lx9(nx9 nx9Var) {
-        this.a = nx9Var;
+    public lx9(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        iz8 iz8Var = new iz8(this, (byte) 1);
+        this.b = iz8Var;
+        this.c = new RectF();
+        this.d = (bm.M(3.0f) * 0.5f) + bm.M(5.0f);
+        a(paint, 0.2f);
+        a(iz8Var, 1.0f);
+        setWillNotDraw(false);
+    }
+
+    public static void a(Paint paint, float f) {
+        paint.setColor(-1);
+        paint.setAlpha(Math.round(f * 255.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(bm.M(3.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 
     @Override
-    public final void onCameraInit() {
-        nx9 nx9Var = this.a;
-        mx9 mx9Var = nx9Var.a;
-        if (nx9Var.c > 0) {
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float f = this.d;
+        RectF rectF = this.c;
+        rectF.set(f, f, getWidth() - f, getHeight() - f);
+        canvas.drawOval(rectF, this.a);
+        canvas.drawArc(rectF, -90.0f, this.e * 360.0f, false, this.b);
+    }
+
+    public Paint getPaint() {
+        return this.b;
+    }
+
+    public void setProgress(float f) {
+        float max = Math.max(0.0f, Math.min(1.0f, f));
+        if (this.e == max) {
             return;
         }
-        CameraController.getInstance().recordVideo(mx9Var.getCameraSessionObject(), nx9Var.b, false, new lx9(nx9Var), new kx9(nx9Var, (byte) 1), mx9Var, true);
-    }
-
-    @Override
-    public final void onFinishVideoRecording(String str, long j) {
-        long currentTimeMillis = System.currentTimeMillis();
-        nx9 nx9Var = this.a;
-        nx9Var.d = currentTimeMillis;
-        bm.r(nx9Var.h);
-        if (!nx9Var.y) {
-            if (j > 1000) {
-                nx9Var.a.destroy(true, null);
-                zp0 zp0Var = nx9Var.n;
-                if (zp0Var != null) {
-                    zp0Var.a(nx9Var.b, str, Long.valueOf(j));
-                    return;
-                }
-                return;
-            }
-            nx9Var.a(false);
-        }
+        this.e = max;
+        invalidate();
     }
 }

@@ -1,73 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.animation.ValueAnimator;
 import org.telegram.ui.LaunchActivity;
-public final class x76 implements zmc {
+public final class x76 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final int b;
-    public final String c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+    public final LaunchActivity b;
 
-    public x76(Object obj, Object obj2, Object obj3, int i, String str, byte b) {
+    public x76(LaunchActivity launchActivity, byte b) {
         this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.f = obj3;
-        this.b = i;
-        this.c = str;
+        this.b = launchActivity;
     }
 
     @Override
-    public final void a(Object obj) {
-        TLRPC.User user;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
+        LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
-                LaunchActivity launchActivity = (LaunchActivity) obj4;
-                mj7 mj7Var = (mj7) obj3;
-                u11 u11Var = (u11) obj2;
-                Long l = (Long) obj;
                 String str = LaunchActivity.D1;
-                if (l != null && l.longValue() > 0 && l.longValue() != Long.MAX_VALUE) {
-                    user = mj7Var.X1(l);
-                } else {
-                    user = null;
-                }
-                int i = this.b;
-                if (user != null && !tlc.D(user)) {
-                    launchActivity.X(i, user, this.c, u11Var);
-                    return;
-                }
-                if (u11Var != null) {
-                    u11Var.b();
-                }
-                if (user != null) {
-                    launchActivity.m0(i, user.id, null);
-                    return;
-                }
-                e Q = LaunchActivity.Q();
-                if (Q != null) {
-                    l4c.x(null, 2131747780, m41.b0(Q), null);
-                    return;
-                }
+                launchActivity.v0.invalidate();
                 return;
             default:
-                Context context = (Context) obj3;
-                ayb aybVar = (ayb) obj2;
-                ArrayList arrayList = (ArrayList) obj;
-                ((boolean[]) obj4)[0] = false;
-                if (arrayList != null) {
-                    new y0b(context, aybVar, this.b, this.c, arrayList, false).show();
-                    return;
-                }
+                String str2 = LaunchActivity.D1;
+                launchActivity.getClass();
+                launchActivity.D0(((Integer) valueAnimator.getAnimatedValue()).intValue());
                 return;
         }
     }

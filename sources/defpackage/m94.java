@@ -5,7 +5,7 @@ import android.view.Surface;
 import android.view.SurfaceHolder;
 import android.view.TextureView;
 import java.util.ArrayList;
-public final class m94 implements hqc, x40, SurfaceHolder.Callback, TextureView.SurfaceTextureListener {
+public final class m94 implements jqc, x40, SurfaceHolder.Callback, TextureView.SurfaceTextureListener {
     public final r94 a;
 
     public m94(r94 r94Var) {
@@ -35,7 +35,7 @@ public final class m94 implements hqc, x40, SurfaceHolder.Callback, TextureView.
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            if (((vpc) ((npc) obj)).K.onSurfaceDestroyed(surfaceTexture)) {
+            if (((xpc) ((ppc) obj)).K.onSurfaceDestroyed(surfaceTexture)) {
                 return false;
             }
         }
@@ -74,7 +74,7 @@ public final class m94 implements hqc, x40, SurfaceHolder.Callback, TextureView.
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((vpc) ((npc) obj)).K.onSurfaceTextureUpdated(surfaceTexture);
+            ((xpc) ((ppc) obj)).K.onSurfaceTextureUpdated(surfaceTexture);
         }
     }
 

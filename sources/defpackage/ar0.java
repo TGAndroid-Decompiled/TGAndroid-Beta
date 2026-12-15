@@ -9,7 +9,7 @@ public final class ar0 {
     public boolean e;
     public Runnable f;
     public TLRPC.TL_textWithEntities g;
-    public bb7 h;
+    public db7 h;
 
     public ar0(long j, int i) {
         this.a = j;

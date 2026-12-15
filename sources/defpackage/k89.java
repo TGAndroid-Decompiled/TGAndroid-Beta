@@ -1,65 +1,46 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import org.telegram.messenger.a;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraView;
-public final class k89 implements Runnable {
-    public final byte a;
-    public final n89 b;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class k89 implements qv7 {
+    public final int a;
+    public final TLRPC.Document b;
+    public final int c;
+    public final o85 d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
 
-    public k89(n89 n89Var, byte b) {
-        this.a = b;
-        this.b = n89Var;
+    public k89(int i, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, int i2, o85 o85Var) {
+        this.a = i;
+        this.b = document;
+        this.c = i2;
+        this.d = o85Var;
+        uv7.f(i).a(this, uv7.a2);
+        xf4.H(i);
+        if (!xf4.L(document, null, true, true).exists()) {
+            xf4.H(i).Z(document, tL_starGiftUnique, 3, 1);
+        }
+        a();
+    }
+
+    public final void a() {
+        if (!this.e && !this.f) {
+            xf4.H(this.a);
+            if (xf4.L(this.b, null, true, true).exists()) {
+                this.f = true;
+                uv7.f(this.a).n(this, uv7.a2);
+                xf4.H(this.a);
+                Utilities.e.b(new zz8(this, xf4.L(this.b, null, true, true), (byte) 11));
+            }
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        n89 n89Var = this.b;
-        switch (b) {
-            case 0:
-                n89Var.g();
-                n89Var.a.o(n89Var);
-                return;
-            case 1:
-                jg0 jg0Var = n89Var.j0;
-                if (jg0Var != null) {
-                    jg0Var.d();
-                    n89Var.j0 = null;
-                }
-                Bitmap bitmap = n89Var.l0;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    n89Var.l0 = null;
-                }
-                n89Var.g0.quitSafely();
-                return;
-            case 2:
-                try {
-                    Context context = a.b;
-                    ?? obj = new Object();
-                    obj.a = 256;
-                    n89Var.j0 = new jg0(new frd(context, (r7f) obj));
-                } catch (Throwable th) {
-                    cg4.g(th, true);
-                }
-                n89Var.k0 = new lx8((byte) 3);
-                return;
-            default:
-                if (!n89Var.W && !n89Var.V && n89Var.b == null && CameraView.isCameraAllowed()) {
-                    CameraController.getInstance().initCamera(null);
-                    CameraView cameraView = new CameraView(n89Var.getContext(), false);
-                    cameraView.setUseMaxPreview(true);
-                    cameraView.setOptimizeForBarcode(true);
-                    cameraView.setAlpha(0.0f);
-                    cameraView.setDelegate(new qe8(n89Var, cameraView, (byte) 18));
-                    n89Var.b = cameraView;
-                    n89Var.addView(cameraView, 0, j3f.c(-1.0f, -1));
-                    return;
-                }
-                return;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == uv7.a2) {
+            a();
         }
     }
 }

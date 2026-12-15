@@ -1,41 +1,27 @@
 package defpackage;
 
-import android.util.Pair;
-import java.util.ArrayList;
-import java.util.List;
-public final class qba implements zmc {
+import android.view.View;
+public final class qba implements View.OnClickListener {
     public final byte a;
-    public final sba b;
-    public final boolean c;
+    public final uba b;
 
-    public qba(sba sbaVar, boolean z, byte b) {
+    public qba(uba ubaVar, byte b) {
         this.a = b;
-        this.b = sbaVar;
-        this.c = z;
+        this.b = ubaVar;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void onClick(View view) {
         byte b = this.a;
-        boolean z = this.c;
-        sba sbaVar = this.b;
+        uba ubaVar = this.b;
         switch (b) {
             case 0:
-                List list = (List) obj;
-                ArrayList arrayList = sbaVar.X1;
-                if (z) {
-                    sbaVar.Y1.addAll(list);
-                }
-                if (sbaVar.i2 == 1) {
-                    arrayList.clear();
-                    arrayList.addAll(list);
-                    sbaVar.d1(true, true);
-                    sbaVar.Z0(true);
-                    return;
-                }
+                ubaVar.V1.clear();
+                ubaVar.P1.d.b(true);
+                ubaVar.d1(true, false);
                 return;
             default:
-                sbaVar.U0(z, (Pair) obj);
+                ubaVar.Y0(false);
                 return;
         }
     }

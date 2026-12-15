@@ -37,10 +37,10 @@ public final class n24 implements Runnable {
                 ((VoIPService) obj).lambda$createGroupInstance$76(z2, z);
                 return;
             case 4:
-                VoipAudioManager.lambda$isBluetoothAndSpeakerOnAsync$3((smc) obj, z2, z);
+                VoipAudioManager.lambda$isBluetoothAndSpeakerOnAsync$3((vmc) obj, z2, z);
                 return;
             default:
-                ((fza) ((fzc) obj).c).j(z2, z);
+                ((hza) ((hzc) obj).c).j(z2, z);
                 return;
         }
     }

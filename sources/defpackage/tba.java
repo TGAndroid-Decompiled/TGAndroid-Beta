@@ -1,21 +1,20 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class tba extends ReplacementSpan {
-    public final byte a;
+import android.content.Context;
+public final class tba extends cca {
+    public final uba L;
 
-    public tba(int i) {
-        this.a = i;
+    public tba(uba ubaVar, Context context, cyb cybVar) {
+        super(context, cybVar);
+        this.L = ubaVar;
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return bm.M(this.a);
-    }
-
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int measuredHeight = getMeasuredHeight();
+        uba ubaVar = this.L;
+        ubaVar.g2 = bm.M(78.0f) + measuredHeight;
+        ubaVar.f2.G();
     }
 }

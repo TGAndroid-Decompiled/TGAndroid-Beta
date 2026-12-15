@@ -1,36 +1,36 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class mac extends AnimatorListenerAdapter {
+public final class mac implements Runnable {
     public final byte a;
-    public final uac b;
+    public final wac b;
 
-    public mac(uac uacVar, byte b) {
+    public mac(wac wacVar, byte b) {
         this.a = b;
-        this.b = uacVar;
+        this.b = wacVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
+        qb6 qb6Var;
         byte b = this.a;
-        uac uacVar = this.b;
+        wac wacVar = this.b;
         switch (b) {
             case 0:
-                if (uacVar.b0 == animator) {
-                    uacVar.b0 = null;
-                    return;
-                }
-                return;
-            case 1:
-                if (uacVar.k0 == animator) {
-                    uacVar.k0 = null;
-                }
-                uacVar.b(1.0f);
+                wacVar.P = null;
+                wacVar.j();
                 return;
             default:
-                if (uacVar.K == animator) {
-                    uacVar.K = null;
+                long j = wacVar.b;
+                if (!wacVar.d && wacVar.y > 0.0f && (qb6Var = (qb6) wacVar.r.getLayoutManager()) != null && qb6Var.M0() >= wacVar.s.c.size() - 3) {
+                    if (wacVar.i()) {
+                        wacVar.j();
+                        return;
+                    }
+                    d9c d9cVar = oj7.s1(wacVar.a).j4;
+                    long j2 = -j;
+                    if (!d9cVar.e(j2)) {
+                        d9cVar.o(j2);
+                        return;
+                    }
                     return;
                 }
                 return;

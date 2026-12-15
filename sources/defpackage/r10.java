@@ -12,7 +12,7 @@ public final class r10 {
 
     public final s10 a() {
         if (!this.a && (this.b || this.c)) {
-            trb.b("Secondary offload attribute fields are true but primary isFormatSupported is false");
+            vrb.b("Secondary offload attribute fields are true but primary isFormatSupported is false");
             return null;
         }
         return new s10(this);

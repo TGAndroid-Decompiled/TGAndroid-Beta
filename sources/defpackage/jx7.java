@@ -1,18 +1,15 @@
 package defpackage;
-
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
 public final class jx7 implements Runnable {
     public final byte a;
-    public final qx7 b;
-    public final LongSparseIntArray c;
-    public final ArrayList d;
+    public final sx7 b;
+    public final long c;
+    public final int d;
 
-    public jx7(qx7 qx7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, byte b) {
+    public jx7(sx7 sx7Var, long j, int i, byte b) {
         this.a = b;
-        this.b = qx7Var;
-        this.c = longSparseIntArray;
-        this.d = arrayList;
+        this.b = sx7Var;
+        this.c = j;
+        this.d = i;
     }
 
     @Override

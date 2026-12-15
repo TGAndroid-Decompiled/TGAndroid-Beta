@@ -1,33 +1,30 @@
 package defpackage;
-public final class kjf extends nuf {
-    private static final kjf zzb;
-    private int zzd;
-    private int zze;
 
-    static {
-        ?? nufVar = new nuf();
-        zzb = nufVar;
-        nuf.e(kjf.class, nufVar);
+import java.util.Arrays;
+public final class kjf {
+    public final hjf a;
+    public final Integer b;
+
+    public kjf(ugc ugcVar) {
+        this.a = (hjf) ugcVar.b;
+        this.b = (Integer) ugcVar.c;
     }
 
-    @Override
-    public final Object h(int i, nuf nufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new muf(zzb);
-                }
-                return new nuf();
-            }
-            return new kwf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", uuf.r});
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return (byte) 1;
+        if (!(obj instanceof kjf)) {
+            return false;
+        }
+        kjf kjfVar = (kjf) obj;
+        if (l6f.a(this.a, kjfVar.a) && l6f.a(this.b, kjfVar.b) && l6f.a(null, null) && l6f.a(null, null)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

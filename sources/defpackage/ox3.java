@@ -14,14 +14,14 @@ public final class ox3 extends FrameLayout {
         int i;
         EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
         this.a = editTextBoldCursor;
-        gzb.X(editTextBoldCursor, eyb.A6, null);
-        gzb.D(editTextBoldCursor, eyb.B6, null);
+        izb.X(editTextBoldCursor, gyb.A6, null);
+        izb.D(editTextBoldCursor, gyb.B6, null);
         editTextBoldCursor.setTextSize(1, 16.0f);
         editTextBoldCursor.setLines(1);
         editTextBoldCursor.setMaxLines(1);
         editTextBoldCursor.setSingleLine(true);
         editTextBoldCursor.setEllipsize(TextUtils.TruncateAt.END);
-        if (ii6.a0) {
+        if (ki6.a0) {
             i = 5;
         } else {
             i = 3;
@@ -30,7 +30,7 @@ public final class ox3 extends FrameLayout {
         editTextBoldCursor.setBackgroundDrawable(null);
         editTextBoldCursor.setPadding(0, 0, 0, 0);
         editTextBoldCursor.setInputType(editTextBoldCursor.getInputType() | 16384);
-        addView(editTextBoldCursor, j3f.d(-1, -1.0f, (ii6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        addView(editTextBoldCursor, l3f.d(-1, -1.0f, (ki6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
     public final void a(String str) {

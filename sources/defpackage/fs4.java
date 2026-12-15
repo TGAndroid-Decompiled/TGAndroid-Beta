@@ -7,17 +7,17 @@ public class fs4 extends CharacterStyle implements UpdateAppearance {
     public int a;
     public int b;
     public float c;
-    public final ayb d;
+    public final cyb d;
 
-    public fs4(int i, ayb aybVar) {
+    public fs4(int i, cyb cybVar) {
         this.c = 1.0f;
         this.b = i;
-        this.d = aybVar;
+        this.d = cybVar;
     }
 
     @Override
     public void updateDrawState(TextPaint textPaint) {
-        this.a = eyb.p1(this.c, eyb.u0(this.b, this.d));
+        this.a = gyb.p1(this.c, gyb.u0(this.b, this.d));
         int color = textPaint.getColor();
         int i = this.a;
         if (color != i) {

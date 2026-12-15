@@ -1,126 +1,58 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.text.TextUtils;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
-public final class jcb extends dg9 {
-    public int c;
-    public final rcb d;
+import android.net.Uri;
+import android.os.Handler;
+import java.util.Collections;
+import java.util.Map;
+import java.util.TreeMap;
+public final class jcb {
+    public final c65 a;
+    public final u89 b = new u89(this, (byte) 14);
+    public final erb c = new erb(new Handler(smc.z(), null));
+    public Uri d;
+    public pd3 e;
+    public kq f;
+    public hcb g;
+    public erb h;
+    public y37 i;
+    public boolean j;
 
-    public jcb(rcb rcbVar) {
-        this.d = rcbVar;
+    public jcb(c65 c65Var) {
+        this.a = c65Var;
     }
 
-    @Override
-    public final boolean D(fh9 fh9Var) {
-        if (fh9Var.f == 1) {
-            return true;
-        }
-        return false;
+    public static eh6 a(a78 a78Var, long j, long j2) {
+        dh6 dh6Var = new dh6(a78Var.a, a78Var.b, j);
+        acb acbVar = a78Var.d;
+        dh6Var.d = acbVar.c;
+        dh6Var.e = acbVar.d;
+        dh6Var.f = j2;
+        dh6Var.g = acbVar.b;
+        return new eh6(dh6Var);
     }
 
-    @Override
-    public final int b() {
-        int length;
-        rcb rcbVar = this.d;
-        ocb[] ocbVarArr = rcbVar.h3;
-        if (ocbVarArr == null) {
-            length = 0;
-        } else {
-            length = ocbVarArr.length;
+    public final void b() {
+        o7f.p(this.j);
+        Uri uri = this.d;
+        uri.getClass();
+        Uri.Builder buildUpon = uri.buildUpon();
+        pd3 pd3Var = this.e;
+        pd3Var.getClass();
+        gn5 gn5Var = (gn5) pd3Var.b;
+        o7f.p(gn5Var.k);
+        String str = gn5Var.l;
+        String valueOf = String.valueOf(gn5Var.c.b());
+        w7e.a("_HLS_pathway", str);
+        w7e.a("_HLS_throughput", valueOf);
+        for (Map.Entry entry : new TreeMap(qi9.g(2, new Object[]{"_HLS_pathway", str, "_HLS_throughput", valueOf}, null)).entrySet()) {
+            buildUpon.appendQueryParameter((String) entry.getKey(), (String) entry.getValue());
         }
-        int i = length + 1;
-        if (i != this.c) {
-            qz8 qz8Var = rcbVar.u3;
-            if (qz8Var != null) {
-                qz8Var.requestLayout();
-            }
-            this.c = i;
-        }
-        return i;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        return 1;
-    }
-
-    @Override
-    public final void t(fh9 fh9Var, int i) {
-        rcb rcbVar;
-        ocb[] ocbVarArr;
-        boolean z = true;
-        if (fh9Var.f == 1 && (ocbVarArr = (rcbVar = this.d).h3) != null) {
-            int i2 = i - 1;
-            ocb ocbVar = ocbVarArr[i2];
-            final ncb ncbVar = (ncb) fh9Var.a;
-            if (rcbVar.v3 != i2) {
-                z = false;
-            }
-            ncbVar.getClass();
-            if (!TextUtils.isEmpty(ocbVar.d)) {
-                ncbVar.setContentDescription(ocbVar.d);
-            } else if (!TextUtils.isEmpty(ocbVar.a)) {
-                ncbVar.setContentDescription(ocbVar.a);
-            } else {
-                ncbVar.setContentDescription(null);
-            }
-            ValueAnimator valueAnimator = ncbVar.H;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                ncbVar.H = null;
-            }
-            ncbVar.setImageResource(0);
-            ncbVar.a();
-            final boolean I1 = ncbVar.I.I1();
-            ncbVar.x = false;
-            ncbVar.E = 1.0f;
-            qm.g(glc.t0).b(ocbVar.c, new nm() {
-                @Override
-                public final void a(TLRPC.Document document) {
-                    ncb ncbVar2 = ncb.this;
-                    ncbVar2.setOnlyLastFrame(!I1);
-                    ncbVar2.g(24, 24, document);
-                    ncbVar2.d();
-                }
-            });
-            bm.g3(new y8b(ncbVar, (byte) 5), 60L);
-            ncbVar.l(z, false);
-            ncbVar.setAlpha(rcbVar.x3);
-            ncbVar.setScaleX(rcbVar.x3);
-            ncbVar.setScaleY(rcbVar.x3);
-            ncbVar.j();
-        }
-    }
-
-    @Override
-    public final fh9 x(ViewGroup viewGroup, int i) {
-        ncb ncbVar;
-        rcb rcbVar = this.d;
-        if (i == 0) {
-            qz8 qz8Var = new qz8((byte) 11, rcbVar.getContext(), this);
-            rcbVar.u3 = qz8Var;
-            ncbVar = qz8Var;
-        } else {
-            ncbVar = new ncb(rcbVar, rcbVar.getContext());
-        }
-        return new fh9(ncbVar);
-    }
-
-    @Override
-    public final void y(fh9 fh9Var) {
-        boolean z = true;
-        if (fh9Var.f == 1) {
-            ncb ncbVar = (ncb) fh9Var.a;
-            if (this.d.v3 != fh9Var.b() - 1) {
-                z = false;
-            }
-            ncbVar.l(z, false);
-            ncbVar.j();
-        }
+        Map map = Collections.EMPTY_MAP;
+        Uri build = buildUpon.build();
+        build.getClass();
+        a78 a78Var = new a78(this.a.createDataSource(), new ia3(build, 1, null, map, 0L, -1L, null, 0), 8, new cif((byte) 26));
+        y37 y37Var = this.i;
+        y37Var.getClass();
+        y37Var.s0(a78Var, this.b, 0);
     }
 }

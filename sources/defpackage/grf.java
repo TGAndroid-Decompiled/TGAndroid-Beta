@@ -1,13 +1,12 @@
 package defpackage;
 public final class grf {
-    public final Throwable a;
+    public final glf a;
+    public final Long b;
+    public final isf c;
 
-    static {
-        new grf(new j2("Failure occurred while trying to finish a future.", (byte) 5));
-    }
-
-    public grf(Throwable th) {
-        th.getClass();
-        this.a = th;
+    public grf(dyd dydVar) {
+        this.a = (glf) dydVar.b;
+        this.b = (Long) dydVar.c;
+        this.c = (isf) dydVar.d;
     }
 }

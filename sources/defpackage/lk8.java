@@ -1,45 +1,74 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
-public final class lk8 extends una {
-    public final FrameLayout Q2;
-    public final boolean R2;
-    public final PhotoViewer S2;
+import android.graphics.PointF;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
+public final class lk8 extends dh9 {
+    public final float k;
+    public final LinearInterpolator i = new LinearInterpolator();
+    public final DecelerateInterpolator j = new DecelerateInterpolator(1.5f);
+    public int l = 0;
+    public int m = 0;
 
-    public lk8(PhotoViewer photoViewer, Context context, gw1 gw1Var, ArrayList arrayList, String str, Integer num, FrameLayout frameLayout, boolean z) {
-        super(context, gw1Var, arrayList, null, null, false, str, null, false, true, false, num, null);
-        this.S2 = photoViewer;
-        this.Q2 = frameLayout;
-        this.R2 = z;
+    public lk8(Context context) {
+        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
     }
 
     @Override
-    public final void F() {
-        super.F();
-        if (this.R2) {
-            bm.g3(new j38(this, (byte) 26), 50L);
+    public final PointF a(int i) {
+        sg9 sg9Var = this.c;
+        if (sg9Var instanceof qb6) {
+            return ((qb6) sg9Var).D0(i);
         }
-        Drawable[] drawableArr = PhotoViewer.f9;
-        PhotoViewer photoViewer = this.S2;
-        photoViewer.e0.softInputMode = 272;
-        try {
-            ((WindowManager) photoViewer.E.getSystemService("window")).updateViewLayout(photoViewer.h0, photoViewer.e0);
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
+        return null;
     }
 
     @Override
-    public final void G0(uo6 uo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
+    public final void d(int i, int i2, ch9 ch9Var) {
+        if (this.b.y.r() == 0) {
+            h();
             return;
         }
-        bm.g3(new oa6(this, this.Q2, uo6Var, i, (byte) 22), 250L);
+        int i3 = this.l;
+        int i4 = i3 - i;
+        int i5 = 0;
+        if (i3 * i4 <= 0) {
+            i4 = 0;
+        }
+        this.l = i4;
+        int i6 = this.m;
+        int i7 = i6 - i2;
+        if (i6 * i7 > 0) {
+            i5 = i7;
+        }
+        this.m = i5;
+        if (i4 == 0 && i5 == 0) {
+            PointF a = a(this.a);
+            if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
+                dh9.b(a);
+                this.l = (int) (a.x * 10000.0f);
+                this.m = (int) (a.y * 10000.0f);
+                ch9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
+                return;
+            }
+            ch9Var.d = this.a;
+            h();
+        }
+    }
+
+    @Override
+    public final void f() {
+        this.m = 0;
+        this.l = 0;
+    }
+
+    @Override
+    public final void g(android.view.View r8, defpackage.ch9 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lk8.g(android.view.View, ch9):void");
+    }
+
+    @Override
+    public final void e() {
     }
 }

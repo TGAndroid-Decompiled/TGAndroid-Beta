@@ -1,20 +1,24 @@
 package defpackage;
 
-import j$.util.DesugarTimeZone;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Locale;
-public final class h36 implements inc {
-    public static final SimpleDateFormat a;
-
-    static {
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
-        a = simpleDateFormat;
-        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
-    }
+import java.util.Map;
+public final class h36 implements iz7 {
+    public final byte a;
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((jnc) obj2).b(a.format((Date) obj));
+        switch (this.a) {
+            case 0:
+                jz7 jz7Var = (jz7) obj2;
+                throw new RuntimeException("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                jz7 jz7Var2 = (jz7) obj2;
+                jz7Var2.a(y59.f, entry.getKey());
+                jz7Var2.a(y59.g, entry.getValue());
+                return;
+            default:
+                jz7 jz7Var3 = (jz7) obj2;
+                throw new RuntimeException("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
+        }
     }
 }

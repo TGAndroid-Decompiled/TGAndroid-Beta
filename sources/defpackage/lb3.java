@@ -20,36 +20,36 @@ public final class lb3 extends FrameLayout {
         super(context);
         int i;
         int i2;
-        gzb.h(eyb.X5, null, this);
+        izb.h(gyb.X5, null, this);
         ImageView imageView = new ImageView(context);
         this.a = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        if (ii6.a0) {
+        if (ki6.a0) {
             i = 5;
         } else {
             i = 3;
         }
-        addView(imageView, j3f.d(28, 28.0f, i | 16, 18.0f, 0.0f, 18.0f, 0.0f));
+        addView(imageView, l3f.d(28, 28.0f, i | 16, 18.0f, 0.0f, 18.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(0);
         linearLayout.setWeightSum(2.0f);
-        if (ii6.a0) {
+        if (ki6.a0) {
             i2 = 5;
         } else {
             i2 = 3;
         }
-        addView(linearLayout, j3f.i(-1.0f, -2.0f, i2 | 16, 64.0f, 0.0f, 20.0f, 0.0f));
+        addView(linearLayout, l3f.i(-1.0f, -2.0f, i2 | 16, 64.0f, 0.0f, 20.0f, 0.0f));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(0);
-        if (ii6.a0) {
+        if (ki6.a0) {
             linearLayout2.setGravity(5);
         }
         linearLayout2.setWeightSum(2.0f);
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setTextSize(1, 16.0f);
-        int i3 = eyb.A6;
-        gzb.X(textView, i3, null);
+        int i3 = gyb.A6;
+        izb.X(textView, i3, null);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setSingleLine();
         textView.setLines(1);
@@ -57,28 +57,28 @@ public final class lb3 extends FrameLayout {
         this.c = imageView2;
         imageView2.setScaleType(ImageView.ScaleType.FIT_CENTER);
         imageView2.setImageResource(2131230874);
-        gzb.s(imageView2, i3, null, PorterDuff.Mode.MULTIPLY);
+        izb.s(imageView2, i3, null, PorterDuff.Mode.MULTIPLY);
         imageView2.setTranslationY(bm.M(1.0f));
         imageView2.setVisibility(8);
-        if (ii6.a0) {
-            linearLayout2.addView(imageView2, j3f.t(16, 16, 21, 3, 0, 0, 0));
-            linearLayout2.addView(textView, j3f.r(-2, -2, 21));
+        if (ki6.a0) {
+            linearLayout2.addView(imageView2, l3f.t(16, 16, 21, 3, 0, 0, 0));
+            linearLayout2.addView(textView, l3f.r(-2, -2, 21));
         } else {
-            linearLayout2.addView(textView, j3f.r(-2, -2, 16));
-            linearLayout2.addView(imageView2, j3f.t(16, 16, 16, 3, 0, 0, 0));
+            linearLayout2.addView(textView, l3f.r(-2, -2, 16));
+            linearLayout2.addView(imageView2, l3f.t(16, 16, 16, 3, 0, 0, 0));
         }
         TextView textView2 = new TextView(context);
         this.d = textView2;
         textView2.setTextSize(1, 16.0f);
-        gzb.X(textView2, eyb.i6, null);
-        textView2.setGravity(ii6.a0 ? 3 : 5);
-        if (ii6.a0) {
-            linearLayout.addView(textView2, j3f.r(-2, -2, 19));
-            linearLayout.addView(linearLayout2, j3f.p(0, -2, 2.0f, 21));
+        izb.X(textView2, gyb.i6, null);
+        textView2.setGravity(ki6.a0 ? 3 : 5);
+        if (ki6.a0) {
+            linearLayout.addView(textView2, l3f.r(-2, -2, 19));
+            linearLayout.addView(linearLayout2, l3f.p(0, -2, 2.0f, 21));
             return;
         }
-        linearLayout.addView(linearLayout2, j3f.p(0, -2, 2.0f, 16));
-        linearLayout.addView(textView2, j3f.r(-2, -2, 21));
+        linearLayout.addView(linearLayout2, l3f.p(0, -2, 2.0f, 16));
+        linearLayout.addView(textView2, l3f.r(-2, -2, 21));
     }
 
     @Override
@@ -87,7 +87,7 @@ public final class lb3 extends FrameLayout {
         int i;
         super.onDraw(canvas);
         if (this.e) {
-            if (ii6.a0) {
+            if (ki6.a0) {
                 M = 0.0f;
             } else {
                 M = bm.M(64.0f);
@@ -95,12 +95,12 @@ public final class lb3 extends FrameLayout {
             float f = M;
             float measuredHeight = getMeasuredHeight() - 1;
             int measuredWidth = getMeasuredWidth();
-            if (ii6.a0) {
+            if (ki6.a0) {
                 i = bm.M(64.0f);
             } else {
                 i = 0;
             }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, eyb.h0);
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, gyb.h0);
         }
     }
 

@@ -1,13 +1,26 @@
 package defpackage;
+public final class pna implements Runnable {
+    public final byte a;
+    public final tna b;
+    public final int c;
+    public final String d;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class pna extends q4a {
+    public pna(tna tnaVar, int i, String str) {
+        this.a = (byte) 1;
+        this.b = tnaVar;
+        this.c = i;
+        this.d = str;
+    }
+
     @Override
-    public final boolean d(TLObject tLObject) {
-        if ((tLObject instanceof TLRPC.Chat) && !bf2.B((TLRPC.Chat) tLObject)) {
-            return false;
-        }
-        return true;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pna.run():void");
+    }
+
+    public pna(tna tnaVar, String str, int i, byte b) {
+        this.a = b;
+        this.b = tnaVar;
+        this.d = str;
+        this.c = i;
     }
 }

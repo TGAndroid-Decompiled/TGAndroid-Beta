@@ -1,25 +1,25 @@
 package defpackage;
 
 import java.nio.ByteBuffer;
-public final class zg3 extends qva implements nob {
+public final class zg3 extends sva implements pob {
     public final String r;
-    public final wob s;
+    public final yob s;
 
-    public zg3(String str, wob wobVar) {
-        super(new sob[2], new tob[2]);
+    public zg3(String str, yob yobVar) {
+        super(new uob[2], new vob[2]);
         this.r = str;
         q(1024);
-        this.s = wobVar;
+        this.s = yobVar;
     }
 
     @Override
     public final nc3 f() {
-        return new sob();
+        return new uob();
     }
 
     @Override
     public final pc3 g() {
-        return new vva(this);
+        return new xva(this);
     }
 
     @Override
@@ -34,29 +34,29 @@ public final class zg3 extends qva implements nob {
 
     @Override
     public final lc3 i(nc3 nc3Var, pc3 pc3Var, boolean z) {
-        sob sobVar = (sob) nc3Var;
-        tob tobVar = (tob) pc3Var;
+        uob uobVar = (uob) nc3Var;
+        vob vobVar = (vob) pc3Var;
         try {
-            ByteBuffer byteBuffer = sobVar.c;
+            ByteBuffer byteBuffer = uobVar.c;
             byteBuffer.getClass();
             byte[] array = byteBuffer.array();
             int limit = byteBuffer.limit();
-            wob wobVar = this.s;
+            yob yobVar = this.s;
             if (z) {
-                wobVar.reset();
+                yobVar.reset();
             }
-            mob j = wobVar.j(0, limit, array);
-            long j2 = sobVar.e;
-            long j3 = sobVar.r;
-            tobVar.timeUs = j2;
-            tobVar.a = j;
+            oob j = yobVar.j(0, limit, array);
+            long j2 = uobVar.e;
+            long j3 = uobVar.r;
+            vobVar.timeUs = j2;
+            vobVar.a = j;
             if (j3 != Long.MAX_VALUE) {
                 j2 = j3;
             }
-            tobVar.b = j2;
-            tobVar.shouldBeSkipped = false;
+            vobVar.b = j2;
+            vobVar.shouldBeSkipped = false;
             return null;
-        } catch (oob e) {
+        } catch (qob e) {
             return e;
         }
     }

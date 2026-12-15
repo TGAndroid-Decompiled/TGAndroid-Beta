@@ -1,17 +1,45 @@
 package defpackage;
-public final class b7e implements gz7 {
-    public static final b7e a = new Object();
+public final class b7e extends i7e {
+    public final transient int c;
+    public final transient int d;
+    public final i7e e;
 
-    static {
-        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)), 4)), 5)));
+    public b7e(i7e i7eVar, int i, int i2) {
+        this.e = i7eVar;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        lhf.a(i, this.d);
+        return this.e.get(i + this.c);
+    }
+
+    @Override
+    public final int i() {
+        return this.e.j() + this.c + this.d;
+    }
+
+    @Override
+    public final int j() {
+        return this.e.j() + this.c;
+    }
+
+    @Override
+    public final Object[] l() {
+        return this.e.l();
+    }
+
+    @Override
+    public final i7e subList(int i, int i2) {
+        lhf.b(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
     }
 }

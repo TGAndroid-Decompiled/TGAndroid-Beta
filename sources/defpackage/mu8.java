@@ -1,50 +1,78 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.ViewGroup;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.ArrayList;
 import org.telegram.ui.PremiumPreviewFragment;
-public final class mu8 extends dg9 {
-    public final Context c;
-    public final nu8 d;
+public final class mu8 extends gg9 {
+    public final Paint g3;
+    private Path h3;
+    public final pu8 i3;
 
-    public mu8(nu8 nu8Var, Context context) {
-        this.d = nu8Var;
-        this.c = context;
+    public mu8(pu8 pu8Var, Context context) {
+        super(context, null);
+        this.i3 = pu8Var;
+        Paint paint = new Paint(1);
+        this.g3 = paint;
+        paint.setColor(gyb.v0(null, gyb.b5, false));
+        this.h3 = new Path();
     }
 
     @Override
-    public final boolean D(fh9 fh9Var) {
-        return !((pu8) this.d.n.d.get(fh9Var.b())).a.current;
+    public final void dispatchDraw(Canvas canvas) {
+        this.h3.rewind();
+        RectF rectF = bm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        this.h3.addRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), Path.Direction.CW);
+        int v0 = gyb.v0(null, gyb.b5, false);
+        Paint paint = this.g3;
+        paint.setColor(v0);
+        canvas.drawPath(this.h3, paint);
+        canvas.save();
+        canvas.clipPath(this.h3);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final int b() {
-        return this.d.n.d.size();
-    }
-
-    @Override
-    public final void t(fh9 fh9Var, int i) {
-        boolean z;
-        bv8 bv8Var = (bv8) fh9Var.a;
-        PremiumPreviewFragment premiumPreviewFragment = this.d.n;
-        pu8 pu8Var = (pu8) premiumPreviewFragment.d.get(i);
-        boolean z2 = true;
-        if (i != b() - 1) {
-            z = true;
-        } else {
-            z = false;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.i3.n.r0 >= 1.0f) {
+            return false;
         }
-        bv8Var.a(pu8Var, z);
-        if (premiumPreviewFragment.e != i) {
-            z2 = false;
-        }
-        bv8Var.c(z2, false);
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final fh9 x(ViewGroup viewGroup, int i) {
-        lu8 lu8Var = new lu8(this, this.c);
-        lu8Var.setCirclePaintProvider(new qe8(this, lu8Var, (byte) 10));
-        return new fh9(lu8Var);
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.i3.n.r0 >= 1.0f) {
+            return false;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        PremiumPreviewFragment premiumPreviewFragment = this.i3.n;
+        int i5 = 0;
+        int i6 = 0;
+        while (true) {
+            ArrayList arrayList = premiumPreviewFragment.d;
+            if (i5 < arrayList.size()) {
+                premiumPreviewFragment.N.a((ru8) arrayList.get(i5), false);
+                premiumPreviewFragment.N.measure(View.MeasureSpec.makeMeasureSpec(i, 1073741824), View.MeasureSpec.makeMeasureSpec(i2, Integer.MIN_VALUE));
+                ((ru8) arrayList.get(i5)).h = i6;
+                i6 += premiumPreviewFragment.N.getMeasuredHeight();
+                i5++;
+            } else {
+                premiumPreviewFragment.P = i6;
+                return;
+            }
+        }
     }
 }

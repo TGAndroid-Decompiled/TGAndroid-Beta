@@ -1,14 +1,20 @@
 package defpackage;
-public final class bwa extends dqb implements hw4 {
-    @Override
-    public final qz2 create(Object obj, qz2 qz2Var) {
-        return new dqb(2, qz2Var);
+public final class bwa extends rz2 {
+    public Object a;
+    public mq7 b;
+    public Object c;
+    public final ewa d;
+    public int e;
+
+    public bwa(ewa ewaVar, qz2 qz2Var) {
+        super(qz2Var);
+        this.d = ewaVar;
     }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        ojc ojcVar = ojc.a;
-        ((bwa) create((lq4) obj, (qz2) obj2)).invokeSuspend(ojcVar);
-        return ojcVar;
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.c(null, this);
     }
 }

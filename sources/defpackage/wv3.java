@@ -16,14 +16,14 @@ public final class wv3 {
     public static boolean f = false;
     public static int g = -1;
     public static Boolean h;
-    public static enf l;
-    public static cpf m;
+    public static gnf l;
+    public static epf m;
     public final Context a;
     public static final ThreadLocal i = new ThreadLocal();
     public static final tb4 j = new tb4((byte) 4);
-    public static final kkd k = new Object();
-    public static final mod b = new Object();
-    public static final hrd c = new hrd((byte) 3);
+    public static final mkd k = new Object();
+    public static final ood b = new Object();
+    public static final jrd c = new jrd((byte) 3);
 
     public wv3(Context context) {
         this.a = context;
@@ -39,7 +39,7 @@ public final class wv3 {
             Class<?> loadClass = classLoader.loadClass(sb.toString());
             Field declaredField = loadClass.getDeclaredField("MODULE_ID");
             Field declaredField2 = loadClass.getDeclaredField("MODULE_VERSION");
-            if (!j6f.a(declaredField.get(null), str)) {
+            if (!l6f.a(declaredField.get(null), str)) {
                 String valueOf = String.valueOf(declaredField.get(null));
                 StringBuilder sb2 = new StringBuilder(valueOf.length() + 50 + str.length() + 1);
                 sb2.append("Module descriptor id '");
@@ -88,7 +88,7 @@ public final class wv3 {
                 i2 = 0;
             }
             ProviderInfo resolveContentProvider = packageManager.resolveContentProvider("com.google.android.gms.chimera", i2);
-            if (f65.b.c(context, 10000000) == 0 && resolveContentProvider != null && "com.google.android.gms".equals(resolveContentProvider.packageName)) {
+            if (h65.b.c(context, 10000000) == 0 && resolveContentProvider != null && "com.google.android.gms".equals(resolveContentProvider.packageName)) {
                 z = true;
             }
             h = Boolean.valueOf(z);
@@ -109,44 +109,44 @@ public final class wv3 {
 
     public static void g(ClassLoader classLoader) {
         try {
-            cpf cpfVar = null;
+            epf epfVar = null;
             IBinder iBinder = (IBinder) classLoader.loadClass("com.google.android.gms.dynamiteloader.DynamiteLoaderV2").getConstructor(null).newInstance(null);
             if (iBinder != null) {
                 IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamite.IDynamiteLoaderV2");
-                if (queryLocalInterface instanceof cpf) {
-                    cpfVar = (cpf) queryLocalInterface;
+                if (queryLocalInterface instanceof epf) {
+                    epfVar = (epf) queryLocalInterface;
                 } else {
-                    cpfVar = new wed(iBinder, "com.google.android.gms.dynamite.IDynamiteLoaderV2", (byte) 4);
+                    epfVar = new yed(iBinder, "com.google.android.gms.dynamite.IDynamiteLoaderV2", (byte) 4);
                 }
             }
-            m = cpfVar;
+            m = epfVar;
         } catch (ClassNotFoundException | IllegalAccessException | InstantiationException | NoSuchMethodException | InvocationTargetException e2) {
             throw new Exception("Failed to instantiate dynamite loader", e2);
         }
     }
 
-    public static enf h(Context context) {
-        enf enfVar;
+    public static gnf h(Context context) {
+        gnf gnfVar;
         synchronized (wv3.class) {
-            enf enfVar2 = l;
-            if (enfVar2 != null) {
-                return enfVar2;
+            gnf gnfVar2 = l;
+            if (gnfVar2 != null) {
+                return gnfVar2;
             }
             try {
                 IBinder iBinder = (IBinder) context.createPackageContext("com.google.android.gms", 3).getClassLoader().loadClass("com.google.android.gms.chimera.container.DynamiteLoaderImpl").newInstance();
                 if (iBinder == null) {
-                    enfVar = 0;
+                    gnfVar = 0;
                 } else {
                     IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamite.IDynamiteLoader");
-                    if (queryLocalInterface instanceof enf) {
-                        enfVar = (enf) queryLocalInterface;
+                    if (queryLocalInterface instanceof gnf) {
+                        gnfVar = (gnf) queryLocalInterface;
                     } else {
-                        enfVar = new wed(iBinder, "com.google.android.gms.dynamite.IDynamiteLoader", (byte) 4);
+                        gnfVar = new yed(iBinder, "com.google.android.gms.dynamite.IDynamiteLoader", (byte) 4);
                     }
                 }
-                if (enfVar != 0) {
-                    l = enfVar;
-                    return enfVar;
+                if (gnfVar != 0) {
+                    l = gnfVar;
+                    return gnfVar;
                 }
             } catch (Exception e2) {
                 String message = e2.getMessage();

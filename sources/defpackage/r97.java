@@ -1,68 +1,168 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public abstract class r97 extends FrameLayout implements xxb {
-    public TLRPC.User a;
-    public gd6 b;
-    public ro4 c;
-    public boolean d;
-    public int e;
+import android.util.LongSparseArray;
+import java.nio.ByteBuffer;
+import java.util.List;
+public final class r97 implements a2a {
+    public final i59 a;
+    public final i59 b;
+    public final rq4 c = new rq4((byte) 2);
+    public final nc3 d = new nc3(1, 0);
+    public final LongSparseArray e = new LongSparseArray();
+    public final int f;
+    public byte[] h;
+    public long n;
+    public boolean r;
+    public boolean s;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        gd6 gd6Var = this.b;
-        ro4 ro4Var = this.c;
-        View view = (View) getParent();
-        if (view != null && view.getWidth() > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), 1073741824);
+    public r97(i59 i59Var, i59 i59Var2, is4 is4Var) {
+        int i;
+        this.a = i59Var;
+        this.b = i59Var2;
+        int i2 = is4Var.v;
+        if (i2 != -1) {
+            i = i2 + 2;
+        } else {
+            i = 18;
         }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(bm.M(36.0f), 1073741824);
-        boolean z = true;
-        this.d = true;
-        if (ro4Var.getVisibility() != 0) {
-            z = false;
-        }
-        gd6Var.setVisibility(8);
-        if (z) {
-            ro4Var.setVisibility(8);
-        }
-        super.onMeasure(i, makeMeasureSpec);
-        if (z) {
-            ro4Var.getLayoutParams().width = getMeasuredWidth();
-            ro4Var.setVisibility(0);
-        }
-        gd6Var.setVisibility(0);
-        gd6Var.getLayoutParams().width = getMeasuredWidth() - bm.M(24.0f);
-        this.d = false;
-        super.onMeasure(i, makeMeasureSpec);
+        this.f = i;
+        this.n = -9223372036854775807L;
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.d) {
-            return;
-        }
-        super.requestLayout();
+    public final int a() {
+        return this.a.a();
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            int v0 = eyb.v0(null, eyb.C5, false);
-            if (v0 != this.e) {
-                this.e = v0;
-                eyb.F1(getBackground(), v0, true);
+    public final void b() {
+        this.a.b();
+        if (!this.r) {
+            this.b.b();
+        }
+    }
+
+    @Override
+    public final boolean j() {
+        return this.a.j();
+    }
+
+    @Override
+    public final int o(long j) {
+        return this.a.o(j);
+    }
+
+    @Override
+    public final int t(rq4 rq4Var, nc3 nc3Var, int i) {
+        byte[] bArr;
+        boolean z;
+        int i2;
+        int i3;
+        int t = this.a.t(rq4Var, nc3Var, i);
+        if (t == -4 && !nc3Var.isEndOfStream() && (i & 4) == 0) {
+            boolean z2 = true;
+            if ((i & 1) == 0 && !this.r) {
+                long j = nc3Var.e;
+                boolean z3 = this.s;
+                byte[] bArr2 = null;
+                LongSparseArray longSparseArray = this.e;
+                if (!z3) {
+                    while (true) {
+                        nc3 nc3Var2 = this.d;
+                        nc3Var2.clear();
+                        i59 i59Var = this.b;
+                        rq4 rq4Var2 = this.c;
+                        int t2 = i59Var.t(rq4Var2, nc3Var2, 0);
+                        if (t2 == -3) {
+                            break;
+                        } else if (t2 != -5) {
+                            if (nc3Var2.isEndOfStream()) {
+                                this.s = z2;
+                                break;
+                            }
+                            long j2 = nc3Var2.e;
+                            long j3 = this.n;
+                            if (j3 != -9223372036854775807L && j2 < j3) {
+                                this.r = z2;
+                                longSparseArray.clear();
+                                this.h = bArr2;
+                            }
+                            this.n = j2;
+                            ByteBuffer byteBuffer = nc3Var2.c;
+                            if (!this.r && byteBuffer != null) {
+                                nc3Var2.e();
+                                is4 is4Var = (is4) rq4Var2.c;
+                                if (is4Var != null) {
+                                    List list = is4Var.w;
+                                    z = z2;
+                                    i2 = 0;
+                                    for (int i4 = 0; i4 < list.size(); i4++) {
+                                        i2 += ((byte[]) list.get(i4)).length;
+                                    }
+                                } else {
+                                    z = z2;
+                                    i2 = 0;
+                                }
+                                byte[] bArr3 = new byte[byteBuffer.remaining() + i2];
+                                if (is4Var != null) {
+                                    List list2 = is4Var.w;
+                                    i3 = 0;
+                                    for (int i5 = 0; i5 < list2.size(); i5++) {
+                                        byte[] bArr4 = (byte[]) list2.get(i5);
+                                        System.arraycopy(bArr4, 0, bArr3, i3, bArr4.length);
+                                        i3 += bArr4.length;
+                                    }
+                                } else {
+                                    i3 = 0;
+                                }
+                                byteBuffer.get(bArr3, i3, byteBuffer.remaining());
+                                longSparseArray.put(j2, bArr3);
+                                while (longSparseArray.size() > this.f) {
+                                    longSparseArray.removeAt(0);
+                                }
+                            } else {
+                                z = z2;
+                            }
+                            if (j2 > j) {
+                                break;
+                            }
+                            z2 = z;
+                            bArr2 = null;
+                        }
+                    }
+                }
+                long j4 = nc3Var.e;
+                int size = longSparseArray.size() - 1;
+                while (true) {
+                    if (size >= 0) {
+                        if (longSparseArray.keyAt(size) <= j4) {
+                            bArr = (byte[]) longSparseArray.valueAt(size);
+                            break;
+                        }
+                        size--;
+                    } else {
+                        bArr = null;
+                        break;
+                    }
+                }
+                if (bArr != null) {
+                    this.h = bArr;
+                }
+                byte[] bArr5 = this.h;
+                if (bArr5 != null) {
+                    int length = bArr5.length;
+                    ByteBuffer byteBuffer2 = nc3Var.f;
+                    if (byteBuffer2 != null && byteBuffer2.capacity() >= length) {
+                        nc3Var.f.clear();
+                    } else {
+                        nc3Var.f = ByteBuffer.allocate(length);
+                    }
+                    nc3Var.f.put(bArr5);
+                    nc3Var.addFlag(268435456);
+                    return t;
+                }
             }
-            invalidate();
-        } catch (Exception e) {
-            cg4.g(e, true);
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        return t;
     }
 }

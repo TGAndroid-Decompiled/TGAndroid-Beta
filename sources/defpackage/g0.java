@@ -82,7 +82,7 @@ public final class g0 implements ValueAnimator.AnimatorUpdateListener {
             case 5:
                 Float f3 = (Float) valueAnimator.getAnimatedValue();
                 f3.getClass();
-                ((zmc) obj).a(f3);
+                ((cnc) obj).a(f3);
                 return;
             case 6:
                 io ioVar = (io) obj;

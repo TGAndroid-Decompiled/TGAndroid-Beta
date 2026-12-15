@@ -1,42 +1,22 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-public final class tre extends th0 {
-    public final f9e q;
-
-    public tre(f9e f9eVar, phd phdVar) {
-        super(ll2.j, phdVar);
-        this.q = f9eVar;
-    }
+public final class tre implements iz7 {
+    public static final tre a = new Object();
+    public static final se4 b = new se4("maxMs", o40.o(n4c.p(byd.class, new wvd(1))));
+    public static final se4 c = new se4("minMs", o40.o(n4c.p(byd.class, new wvd(2))));
+    public static final se4 d = new se4("avgMs", o40.o(n4c.p(byd.class, new wvd(3))));
+    public static final se4 e = new se4("firstQuartileMs", o40.o(n4c.p(byd.class, new wvd(4))));
+    public static final se4 f = new se4("medianMs", o40.o(n4c.p(byd.class, new wvd(5))));
+    public static final se4 g = new se4("thirdQuartileMs", o40.o(n4c.p(byd.class, new wvd(6))));
 
     @Override
-    public final void n(z55 z55Var) {
-        f9e f9eVar = this.q;
-        r2f r2fVar = (r2f) z55Var;
-        mxe mxeVar = new mxe(this);
-        try {
-            lse lseVar = f9eVar.r;
-            int c = lseVar.c();
-            byte[] bArr = new byte[c];
-            eke.b(lseVar, bArr, c);
-            f9eVar.b = bArr;
-            blf blfVar = (blf) r2fVar.k();
-            Parcel obtain = Parcel.obtain();
-            obtain.writeInterfaceToken("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
-            int i = dwd.a;
-            obtain.writeStrongBinder(mxeVar);
-            obtain.writeInt(1);
-            f9eVar.writeToParcel(obtain, 0);
-            try {
-                blfVar.a.transact(1, obtain, null, 1);
-            } finally {
-                obtain.recycle();
-            }
-        } catch (RuntimeException e) {
-            Log.e("ClearcutLoggerApiImpl", "derived ClearcutLogger.MessageProducer ", e);
-            o(new Status(10, "MessageProducer", null, null));
-        }
+    public final void a(Object obj, Object obj2) {
+        xif xifVar = (xif) obj;
+        jz7 jz7Var = (jz7) obj2;
+        jz7Var.a(b, xifVar.a);
+        jz7Var.a(c, xifVar.b);
+        jz7Var.a(d, xifVar.c);
+        jz7Var.a(e, xifVar.d);
+        jz7Var.a(f, xifVar.e);
+        jz7Var.a(g, xifVar.f);
     }
 }

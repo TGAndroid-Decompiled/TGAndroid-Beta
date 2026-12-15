@@ -1,29 +1,30 @@
 package defpackage;
-public final class eod extends ur2 {
-    public final byte f;
-    public final wr2 h;
 
-    public eod(wr2 wr2Var, byte b) {
-        super(wr2Var, (char) 0);
-        this.f = b;
-        this.h = wr2Var;
+import j$.util.Objects;
+import java.util.AbstractMap;
+public final class eod extends omd {
+    public final iod r;
+
+    public eod(iod iodVar) {
+        super((byte) 2);
+        this.r = iodVar;
     }
 
     @Override
-    public final Object b(int i) {
-        byte b = this.f;
-        wr2 wr2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = wr2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new epd(wr2Var, i);
-            default:
-                Object[] objArr2 = wr2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
-        }
+    public final Object get(int i) {
+        iod iodVar = this.r;
+        tlf.a(i, iodVar.w);
+        Object[] objArr = iodVar.s;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + 1];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final int size() {
+        return this.r.w;
     }
 }

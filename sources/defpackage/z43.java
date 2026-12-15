@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.CancellationSignal;
-public final class z43 implements tv4 {
+public final class z43 implements vv4 {
     public final byte a;
     public final Object b;
 
@@ -13,17 +13,17 @@ public final class z43 implements tv4 {
     @Override
     public final Object invoke(Object obj) {
         byte b = this.a;
-        ojc ojcVar = ojc.a;
+        qjc qjcVar = qjc.a;
         Object obj2 = this.b;
         switch (b) {
             case 0:
                 Throwable th = (Throwable) obj;
                 ((CancellationSignal) obj2).cancel();
-                return ojcVar;
+                return qjcVar;
             default:
                 Throwable th2 = (Throwable) obj;
-                ((jc1) obj2).resumeWith(ojcVar);
-                return ojcVar;
+                ((jc1) obj2).resumeWith(qjcVar);
+                return qjcVar;
         }
     }
 }

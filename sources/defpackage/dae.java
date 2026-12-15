@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class dae {
-    public static final Object a(Object obj) {
-        if (obj instanceof js2) {
-            return c9f.a(((js2) obj).a);
+public final class dae implements iz7 {
+    public static final dae a = new Object();
+
+    static {
+        n4c.y(n4c.n(dnd.class, new amd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        return obj;
+        throw new ClassCastException();
     }
 }

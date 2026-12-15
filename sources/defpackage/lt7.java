@@ -1,27 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Matrix;
-import android.graphics.Path;
-public final class lt7 extends k09 implements q06 {
-    private final Path b;
-    public final Matrix c;
-
-    public lt7(Context context) {
-        super(context);
-        this.b = new Path();
-        this.c = new Matrix();
-    }
-
-    @Override
-    public final void d(o06 o06Var) {
-        if (getAlpha() > 0.0f && (getBackground() instanceof rm0)) {
-            float scaleX = getScaleX();
-            float scaleY = getScaleY();
-            Matrix matrix = this.c;
-            matrix.setScale(scaleX, scaleY);
-            ((rm0) getBackground()).m().transform(matrix, this.b);
-            o06Var.a(this.b);
-        }
-    }
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_feed;
+public final class lt7 {
+    public boolean A;
+    public boolean B;
+    public boolean C;
+    public boolean D;
+    public boolean E;
+    public long F;
+    public TL_feed.FeedPosition G;
+    public TL_feed.FeedPosition H;
+    public xs7 I;
+    public kt7 g;
+    public n27 h;
+    public et7 i;
+    public FrameLayout j;
+    public nt7 k;
+    public LinearLayout l;
+    public ImageView m;
+    public TextView n;
+    public Boolean o;
+    public ViewGroup p;
+    public ro4 q;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public boolean w;
+    public boolean x;
+    public boolean y;
+    public boolean z;
+    public final ArrayList a = new ArrayList();
+    public final HashSet b = new HashSet();
+    public final IdentityHashMap c = new IdentityHashMap();
+    public final HashMap d = new HashMap();
+    public final HashMap e = new HashMap();
+    public final HashSet f = new HashSet();
+    public int r = Utilities.b.nextInt(3);
+    public final HashMap J = new HashMap();
 }

@@ -5,7 +5,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
-public final class rl3 extends sl8 {
+public final class rl3 extends ul8 {
     public final boolean[] a;
     public final om3 b;
 
@@ -17,7 +17,7 @@ public final class rl3 extends sl8 {
     @Override
     public final CharSequence B(int i) {
         om3 om3Var = this.b;
-        if (i >= 0 && i < om3Var.F2.size() && ((uu6) om3Var.F2.get(i)).b) {
+        if (i >= 0 && i < om3Var.F2.size() && ((wu6) om3Var.F2.get(i)).b) {
             return null;
         }
         return om3Var.E2();
@@ -27,10 +27,10 @@ public final class rl3 extends sl8 {
     public final void C() {
         int i;
         om3 om3Var = this.b;
-        coa coaVar = om3Var.I2;
-        if (coaVar != null) {
+        eoa eoaVar = om3Var.I2;
+        if (eoaVar != null) {
             i = ((e) om3Var).currentAccount;
-            coaVar.i(i, om3Var.F2);
+            eoaVar.i(i, om3Var.F2);
         }
     }
 
@@ -49,23 +49,23 @@ public final class rl3 extends sl8 {
     }
 
     @Override
-    public final void L(int i, zoc zocVar, boolean z, int i2, int i3, boolean z2) {
+    public final void L(int i, bpc bpcVar, boolean z, int i2, int i3, boolean z2) {
         int i4;
         ArrayList arrayList;
         om3 om3Var = this.b;
         ArrayList arrayList2 = om3Var.K2;
         if (om3Var.D1 != null && (arrayList = om3Var.F2) != null && !arrayList.isEmpty()) {
             wk3 wk3Var = om3Var.D1;
-            CharSequence charSequence = ((uu6) om3Var.F2.get(0)).a;
+            CharSequence charSequence = ((wu6) om3Var.F2.get(0)).a;
             if (charSequence == null) {
                 charSequence = "";
             }
             wk3Var.setFieldText(charSequence);
         }
-        coa coaVar = om3Var.I2;
-        if (coaVar != null) {
+        eoa eoaVar = om3Var.I2;
+        if (eoaVar != null) {
             i4 = ((e) om3Var).currentAccount;
-            coaVar.i(i4, om3Var.F2);
+            eoaVar.i(i4, om3Var.F2);
         }
         if ((!z || i2 != 0 || z2) && om3Var.E2 != null && !arrayList2.isEmpty()) {
             om3Var.L2 = z;
@@ -73,7 +73,7 @@ public final class rl3 extends sl8 {
             om3Var.O2 = z2;
             ArrayList arrayList3 = new ArrayList();
             for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-                arrayList3.add(zl7.a(((Long) arrayList2.get(i5)).longValue(), 0L));
+                arrayList3.add(bm7.a(((Long) arrayList2.get(i5)).longValue(), 0L));
             }
             PhotoViewer.r0().A(true, false);
             om3Var.E2.r(om3Var, arrayList3, om3Var.D1.getFieldText(), false, z, i2, i3, null);
@@ -83,12 +83,12 @@ public final class rl3 extends sl8 {
     }
 
     @Override
-    public final zl8 M(bb7 bb7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+    public final bm8 M(db7 db7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
         mf0 mf0Var;
         om3 om3Var = this.b;
-        coa coaVar = om3Var.I2;
-        if (coaVar != null) {
-            mf0Var = coaVar.f(i);
+        eoa eoaVar = om3Var.I2;
+        if (eoaVar != null) {
+            mf0Var = eoaVar.f(i);
         } else {
             mf0Var = null;
         }
@@ -97,16 +97,16 @@ public final class rl3 extends sl8 {
         }
         int[] iArr = new int[2];
         mf0Var.getLocationInWindow(iArr);
-        zl8 zl8Var = new zl8();
-        zl8Var.b = iArr[0];
-        zl8Var.c = iArr[1];
-        zl8Var.d = om3Var.I2;
+        bm8 bm8Var = new bm8();
+        bm8Var.b = iArr[0];
+        bm8Var.c = iArr[1];
+        bm8Var.d = om3Var.I2;
         ImageReceiver imageReceiver = mf0Var.getImageReceiver();
-        zl8Var.a = imageReceiver;
-        zl8Var.e = imageReceiver.p();
-        zl8Var.k = mf0Var.getScaleX();
-        zl8Var.h = new int[]{bm.M(6.0f), bm.M(6.0f), bm.M(6.0f), bm.M(6.0f)};
-        return zl8Var;
+        bm8Var.a = imageReceiver;
+        bm8Var.e = imageReceiver.p();
+        bm8Var.k = mf0Var.getScaleX();
+        bm8Var.h = new int[]{bm.M(6.0f), bm.M(6.0f), bm.M(6.0f), bm.M(6.0f)};
+        return bm8Var;
     }
 
     @Override
@@ -150,12 +150,12 @@ public final class rl3 extends sl8 {
         int size = om3Var.F2.size();
         ArrayList arrayList2 = om3Var.F2;
         if (size == 1) {
-            if (((uu6) arrayList2.get(0)).b) {
+            if (((wu6) arrayList2.get(0)).b) {
                 i2 = 2131753918;
             } else {
                 i2 = 2131753933;
             }
-            return ii6.M0(i2, null);
+            return ki6.M0(i2, null);
         }
         int size2 = arrayList2.size();
         int i3 = 0;
@@ -164,19 +164,19 @@ public final class rl3 extends sl8 {
         while (i5 < size2) {
             Object obj = arrayList2.get(i5);
             i5++;
-            if (((uu6) obj).b) {
+            if (((wu6) obj).b) {
                 i3++;
             } else {
                 i4++;
             }
         }
         if (i3 == 0) {
-            return ii6.G(size, "ShareSendPhotos", new Object[0]);
+            return ki6.G(size, "ShareSendPhotos", new Object[0]);
         }
         if (i4 == 0) {
-            return ii6.G(size, "ShareSendVideos", new Object[0]);
+            return ki6.G(size, "ShareSendVideos", new Object[0]);
         }
-        return ii6.G(size, "ShareSendItems", new Object[0]);
+        return ki6.G(size, "ShareSendItems", new Object[0]);
     }
 
     @Override
@@ -193,7 +193,7 @@ public final class rl3 extends sl8 {
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                ((uu6) obj).a = charSequence;
+                ((wu6) obj).a = charSequence;
             }
         }
     }
@@ -203,7 +203,7 @@ public final class rl3 extends sl8 {
         om3 om3Var = this.b;
         ArrayList arrayList = om3Var.K2;
         if (!arrayList.isEmpty()) {
-            mj7 messagesController = om3Var.getMessagesController();
+            oj7 messagesController = om3Var.getMessagesController();
             int size = arrayList.size();
             int i = 0;
             while (i < size) {
@@ -214,7 +214,7 @@ public final class rl3 extends sl8 {
                     TLRPC.User X1 = messagesController.X1(l);
                     if (X1 != null) {
                         if (!X1.bot) {
-                            if (tlc.D(X1)) {
+                            if (wlc.D(X1)) {
                             }
                         }
                     }
@@ -226,11 +226,11 @@ public final class rl3 extends sl8 {
     }
 
     @Override
-    public final wt5 k(int i) {
+    public final yt5 k(int i) {
         mf0 mf0Var;
-        coa coaVar = this.b.I2;
-        if (coaVar != null) {
-            mf0Var = coaVar.f(i);
+        eoa eoaVar = this.b.I2;
+        if (eoaVar != null) {
+            mf0Var = eoaVar.f(i);
         } else {
             mf0Var = null;
         }
@@ -260,7 +260,7 @@ public final class rl3 extends sl8 {
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                ((uu6) obj).a = charSequence;
+                ((wu6) obj).a = charSequence;
             }
         }
     }
@@ -271,7 +271,7 @@ public final class rl3 extends sl8 {
     }
 
     @Override
-    public final int D(int i, zoc zocVar) {
+    public final int D(int i, bpc bpcVar) {
         return i;
     }
 }

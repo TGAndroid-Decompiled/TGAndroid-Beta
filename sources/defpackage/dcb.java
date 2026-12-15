@@ -1,32 +1,22 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class dcb {
-    public final String a;
-    public final String b;
-    public final ecb c;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+public final class dcb extends BasePendingResult {
+    public final byte o;
 
-    public dcb(String str, String str2, ecb ecbVar) {
-        this.a = str;
-        this.b = str2;
-        this.c = ecbVar;
+    public dcb(rhd rhdVar, byte b) {
+        super(rhdVar);
+        this.o = b;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof dcb) {
-                dcb dcbVar = (dcb) obj;
-                if (this.a.equals(dcbVar.a) && this.b.equals(dcbVar.b) && this.c.equals(dcbVar.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    @Override
+    public final gn9 d(Status status) {
+        switch (this.o) {
+            case 0:
+                return status;
+            default:
+                return new tsd(status, (byte) 0);
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c);
     }
 }

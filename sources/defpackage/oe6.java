@@ -1,7 +1,10 @@
 package defpackage;
+public interface oe6 {
+    void e2(int i, int i2);
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-public interface oe6 extends Future {
-    void b(Runnable runnable, Executor executor);
+    void l1(int i, int i2);
+
+    void q0(int i, int i2);
+
+    void z(int i, int i2);
 }

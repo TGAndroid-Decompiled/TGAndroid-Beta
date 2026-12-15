@@ -1,52 +1,50 @@
 package defpackage;
 
-import android.util.SparseIntArray;
+import j$.util.concurrent.ConcurrentHashMap;
 import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.ui.NotificationsSettingsActivity;
 public final class ee7 implements Runnable {
     public final byte a;
-    public final ov7 b;
-    public final Cloneable c;
-    public final Cloneable d;
-    public final Cloneable e;
-    public final Cloneable f;
-    public final Cloneable h;
-    public final Cloneable n;
-    public final Cloneable r;
-    public final Object s;
-    public final Cloneable w;
+    public final oj7 b;
+    public final m74 c;
+    public final ConcurrentHashMap d;
+    public final ConcurrentHashMap e;
 
-    public ee7(NotificationsSettingsActivity notificationsSettingsActivity, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5, ArrayList arrayList6, ArrayList arrayList7, ArrayList arrayList8, sx2 sx2Var) {
-        this.a = (byte) 2;
-        this.b = notificationsSettingsActivity;
-        this.c = arrayList;
-        this.d = arrayList2;
-        this.w = arrayList3;
-        this.e = arrayList4;
-        this.f = arrayList5;
-        this.h = arrayList6;
-        this.n = arrayList7;
-        this.r = arrayList8;
-        this.s = sx2Var;
+    public ee7(oj7 oj7Var, m74 m74Var, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, byte b) {
+        this.a = b;
+        this.b = oj7Var;
+        this.c = m74Var;
+        this.d = concurrentHashMap;
+        this.e = concurrentHashMap2;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ee7.run():void");
-    }
-
-    public ee7(mj7 mj7Var, LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, SparseIntArray sparseIntArray, uo6 uo6Var, uo6 uo6Var2, uo6 uo6Var3, uo6 uo6Var4, uo6 uo6Var5, LongSparseIntArray longSparseIntArray3, byte b) {
-        this.a = b;
-        this.b = mj7Var;
-        this.c = longSparseIntArray;
-        this.d = longSparseIntArray2;
-        this.e = sparseIntArray;
-        this.f = uo6Var;
-        this.h = uo6Var2;
-        this.n = uo6Var3;
-        this.r = uo6Var4;
-        this.s = uo6Var5;
-        this.w = longSparseIntArray3;
+        byte b = this.a;
+        ConcurrentHashMap concurrentHashMap = this.e;
+        ConcurrentHashMap concurrentHashMap2 = this.d;
+        m74 m74Var = this.c;
+        oj7 oj7Var = this.b;
+        switch (b) {
+            case 0:
+                m74Var.b(oj7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
+                bm.f3(new of7(oj7Var, m74Var, (byte) 0));
+                return;
+            case 1:
+                m74Var.b(oj7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
+                bm.f3(new of7(oj7Var, m74Var, (byte) 2));
+                return;
+            default:
+                oj7 oj7Var2 = this.b;
+                cm7 messagesStorage = oj7Var2.getMessagesStorage();
+                m74 m74Var2 = this.c;
+                ArrayList arrayList = m74Var2.a;
+                ee7 ee7Var = new ee7(oj7Var2, m74Var2, this.d, this.e, (byte) 1);
+                messagesStorage.getClass();
+                if (!arrayList.isEmpty()) {
+                    messagesStorage.J(new ly6(messagesStorage, arrayList, ee7Var, (byte) 3));
+                    return;
+                }
+                return;
+        }
     }
 }

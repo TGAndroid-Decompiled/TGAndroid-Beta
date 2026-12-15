@@ -1,37 +1,73 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.ArrayList;
-public final class vk9 extends wk9 {
-    public final qb9 f;
-    public final jv8 h;
+import android.os.SystemClock;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class vk9 {
+    public final double a;
+    public final double b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final ArrayBlockingQueue f;
+    public final ThreadPoolExecutor g;
+    public final sfc h;
+    public final rq4 i;
+    public int j;
+    public long k;
 
-    public vk9(is4 is4Var, zu5 zu5Var, l8a l8aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        super(is4Var, zu5Var, l8aVar, arrayList, arrayList2, arrayList3);
-        qb9 qb9Var;
-        Uri.parse(((gi0) zu5Var.get(0)).a);
-        long j = l8aVar.e;
-        if (j <= 0) {
-            qb9Var = null;
-        } else {
-            qb9Var = new qb9(l8aVar.d, j, null);
+    public vk9(sfc sfcVar, qka qkaVar, rq4 rq4Var) {
+        double d = qkaVar.d;
+        double d2 = qkaVar.e;
+        this.a = d;
+        this.b = d2;
+        this.c = qkaVar.f * 1000;
+        this.h = sfcVar;
+        this.i = rq4Var;
+        this.d = SystemClock.elapsedRealtime();
+        int i = (int) d;
+        this.e = i;
+        ArrayBlockingQueue arrayBlockingQueue = new ArrayBlockingQueue(i);
+        this.f = arrayBlockingQueue;
+        this.g = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, arrayBlockingQueue);
+        this.j = 0;
+        this.k = 0L;
+    }
+
+    public final int a() {
+        int max;
+        if (this.k == 0) {
+            this.k = System.currentTimeMillis();
         }
-        this.f = qb9Var;
-        this.h = qb9Var == null ? new jv8(new qb9(0L, -1L, null), (byte) 16) : null;
+        int currentTimeMillis = (int) ((System.currentTimeMillis() - this.k) / this.c);
+        int size = this.f.size();
+        int i = this.j;
+        if (size == this.e) {
+            max = Math.min(100, i + currentTimeMillis);
+        } else {
+            max = Math.max(0, i - currentTimeMillis);
+        }
+        if (this.j != max) {
+            this.j = max;
+            this.k = System.currentTimeMillis();
+        }
+        return max;
     }
 
-    @Override
-    public final String a() {
-        return null;
-    }
-
-    @Override
-    public final e93 b() {
-        return this.h;
-    }
-
-    @Override
-    public final qb9 d() {
-        return this.f;
+    public final void b(m90 m90Var, TaskCompletionSource taskCompletionSource) {
+        boolean z;
+        String str = "Sending report through Google DataTransport: " + m90Var.b;
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", str, null);
+        }
+        if (SystemClock.elapsedRealtime() - this.d < 2000) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.h.a(new ya0(null, m90Var.a, pv8.c, null), new ug(this, taskCompletionSource, z, m90Var, (byte) 6));
     }
 }

@@ -1,50 +1,27 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class z4a {
-    public static ArrayList d;
-    public final String a;
-    public final String b;
-    public final String c;
+import android.view.View;
+public final class z4a implements View.OnClickListener {
+    public final wy0 a;
 
-    public z4a(String str, String str2, String str3) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
+    public z4a(wy0 wy0Var) {
+        this.a = wy0Var;
     }
 
-    public static z4a a() {
-        ArrayList b = b();
-        if (b.isEmpty()) {
-            return new z4a("Google", "https://www.google.com/search?q=", "https://suggestqueries.google.com/complete/search?client=chrome&amp;q=");
-        }
-        return (z4a) b.get(Utilities.j(hoa.l0, b.size() - 1, 0));
-    }
-
-    public static ArrayList b() {
-        if (d == null) {
-            d = new ArrayList();
-            int i = 1;
-            while (true) {
-                String c = c(ii6.N0("SearchEngine" + i + "Name"));
-                if (c == null) {
-                    break;
-                }
-                String c2 = c(ii6.N0("SearchEngine" + i + "SearchURL"));
-                String c3 = c(ii6.N0("SearchEngine" + i + "AutocompleteURL"));
-                c(ii6.N0("SearchEngine" + i + "PrivacyPolicyURL"));
-                d.add(new z4a(c, c2, c3));
-                i++;
+    @Override
+    public final void onClick(View view) {
+        a5a a5aVar = (a5a) this.a.d;
+        for (int i = 0; i < a5aVar.e.size(); i++) {
+            db7 db7Var = (db7) a5aVar.e.get(i);
+            boolean z = a5aVar.I;
+            int i2 = ilc.t0;
+            if (z) {
+                xf4.H(k5.a(i2).a).g(db7Var.F0());
+            } else {
+                xf4.H(k5.a(i2).a).Z(db7Var.F0(), db7Var, 0, 0);
+                lt3.q(a5aVar.d).y();
             }
         }
-        return d;
-    }
-
-    public static String c(String str) {
-        if (!str.startsWith("LOC_ERR") && !"reserved".equals(str)) {
-            return str;
-        }
-        return null;
+        a5aVar.d(true);
     }
 }

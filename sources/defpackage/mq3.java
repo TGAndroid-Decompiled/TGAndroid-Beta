@@ -3,7 +3,7 @@ package defpackage;
 import android.os.SystemClock;
 import java.io.File;
 import java.util.concurrent.CountDownLatch;
-public final class mq3 implements ov7 {
+public final class mq3 implements qv7 {
     public final String a;
     public final long[] b;
     public final nq3 c;
@@ -29,7 +29,7 @@ public final class mq3 implements ov7 {
             String str = this.a;
             if (str.equals(obj2)) {
                 this.b[0] = SystemClock.elapsedRealtime();
-                if (i == sv7.Z1) {
+                if (i == uv7.Z1) {
                     nq3 nq3Var = this.c;
                     if (nq3Var != null) {
                         nq3Var.a(((Long) objArr[1]).longValue(), ((Long) objArr[2]).longValue());
@@ -37,7 +37,7 @@ public final class mq3 implements ov7 {
                     }
                     return;
                 }
-                if (i == sv7.a2) {
+                if (i == uv7.a2) {
                     if (objArr.length > 1) {
                         Object obj3 = objArr[1];
                         if (obj3 instanceof File) {
@@ -47,8 +47,8 @@ public final class mq3 implements ov7 {
                     }
                     file = this.e;
                     this.d[0] = file;
-                } else if (i == sv7.b2) {
-                    StringBuilder p = dt8.p("Dictation: speech models: ", str, " download failed (");
+                } else if (i == uv7.b2) {
+                    StringBuilder p = ft8.p("Dictation: speech models: ", str, " download failed (");
                     if (objArr.length > 1) {
                         obj = objArr[1];
                     } else {
@@ -57,7 +57,7 @@ public final class mq3 implements ov7 {
                     p.append(obj);
                     p.append(")");
                     cg4.b(p.toString());
-                    mj7.e1().edit().remove("speech_models_checked").apply();
+                    oj7.e1().edit().remove("speech_models_checked").apply();
                 } else {
                     return;
                 }

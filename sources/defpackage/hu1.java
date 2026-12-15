@@ -25,7 +25,7 @@ public final class hu1 extends u11 {
                 return;
             default:
                 if (!z) {
-                    bm.g3(new da7((gd6) view, (byte) 19), 240L);
+                    bm.g3(new da7((id6) view, (byte) 20), 240L);
                     return;
                 }
                 return;
@@ -49,13 +49,13 @@ public final class hu1 extends u11 {
                 lm1Var.invalidate();
                 return;
             default:
-                ((gd6) view).setLoading((CharacterStyle) obj);
+                ((id6) view).setLoading((CharacterStyle) obj);
                 return;
         }
     }
 
-    public hu1(gd6 gd6Var, CharacterStyle characterStyle) {
-        this.e = gd6Var;
+    public hu1(id6 id6Var, CharacterStyle characterStyle) {
+        this.e = id6Var;
         this.f = characterStyle;
     }
 }

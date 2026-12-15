@@ -4,7 +4,7 @@ public abstract class wa4 {
     public static final va4 b;
 
     static {
-        u59 u59Var = u59.c;
+        w59 w59Var = w59.c;
         va4 va4Var = null;
         try {
             va4Var = (va4) Class.forName("androidx.datastore.preferences.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);

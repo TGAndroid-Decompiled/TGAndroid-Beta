@@ -1,16 +1,17 @@
 package defpackage;
-public abstract class j4f {
-    public static void a(long j, String str) {
-        if (j >= 0) {
-            return;
-        }
-        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
+public final class j4f implements iz7 {
+    public static final j4f a = new Object();
+
+    static {
+        n4c.y(n4c.p(byd.class, new wvd(1)));
     }
 
-    public static void b(boolean z) {
-        if (z) {
-            return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+        throw new ClassCastException();
     }
 }

@@ -14,7 +14,7 @@ import android.view.View;
 import android.widget.LinearLayout;
 import java.util.ArrayList;
 import java.util.Locale;
-public final class z41 implements u87, jrd {
+public final class z41 implements w87, lrd {
     public static final e31 f = new Object();
     public boolean a;
     public final Object b;
@@ -22,8 +22,8 @@ public final class z41 implements u87, jrd {
     public final Object d;
     public Object e;
 
-    public z41(defpackage.fw7 r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.z41.<init>(fw7):void");
+    public z41(defpackage.hw7 r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z41.<init>(hw7):void");
     }
 
     public static void m(Notification notification) {
@@ -38,9 +38,9 @@ public final class z41 implements u87, jrd {
     }
 
     @Override
-    public final void b(lva lvaVar, t7 t7Var) {
+    public final void b(nva nvaVar, t7 t7Var) {
         boolean z;
-        if (lvaVar != null) {
+        if (nvaVar != null) {
             z = true;
         } else {
             z = false;
@@ -56,17 +56,17 @@ public final class z41 implements u87, jrd {
     }
 
     @Override
-    public final ArrayList d(tw5 tw5Var) {
+    public final ArrayList d(vw5 vw5Var) {
         Bitmap createBitmap;
-        if (((w2e) this.e) == null) {
+        if (((y2e) this.e) == null) {
             zzb();
         }
-        if (((w2e) this.e) != null) {
-            Bitmap bitmap = tw5Var.a;
-            l7f.h(bitmap);
-            int i = tw5Var.d;
-            int i2 = tw5Var.b;
-            int i3 = tw5Var.c;
+        if (((y2e) this.e) != null) {
+            Bitmap bitmap = vw5Var.a;
+            n7f.h(bitmap);
+            int i = vw5Var.d;
+            int i2 = vw5Var.b;
+            int i3 = vw5Var.c;
             if (i == 0) {
                 createBitmap = Bitmap.createBitmap(bitmap, 0, 0, i2, i3);
             } else {
@@ -75,30 +75,30 @@ public final class z41 implements u87, jrd {
                 createBitmap = Bitmap.createBitmap(bitmap, 0, 0, i2, i3, matrix, true);
             }
             try {
-                w2e w2eVar = (w2e) this.e;
-                l7f.h(w2eVar);
-                iz7 iz7Var = new iz7(createBitmap);
-                Parcel R = w2eVar.R();
-                int i4 = owd.a;
-                R.writeStrongBinder(iz7Var);
+                y2e y2eVar = (y2e) this.e;
+                n7f.h(y2eVar);
+                kz7 kz7Var = new kz7(createBitmap);
+                Parcel R = y2eVar.R();
+                int i4 = qwd.a;
+                R.writeStrongBinder(kz7Var);
                 R.writeInt(1);
-                int r = o9f.r(R, 20293);
-                o9f.q(R, 2, 4);
+                int r = q9f.r(R, 20293);
+                q9f.q(R, 2, 4);
                 R.writeInt(-1);
-                o9f.s(R, r);
-                Parcel T = w2eVar.T(R, 1);
-                vre[] vreVarArr = (vre[]) T.createTypedArray(vre.CREATOR);
+                q9f.s(R, r);
+                Parcel T = y2eVar.T(R, 1);
+                xre[] xreVarArr = (xre[]) T.createTypedArray(xre.CREATOR);
                 T.recycle();
                 ArrayList arrayList = new ArrayList();
-                for (vre vreVar : vreVarArr) {
-                    arrayList.add(new ss5(vreVar.c, vreVar.d, vreVar.b, vreVar.a));
+                for (xre xreVar : xreVarArr) {
+                    arrayList.add(new us5(xreVar.c, xreVar.d, xreVar.b, xreVar.a));
                 }
                 return arrayList;
             } catch (RemoteException e) {
-                throw new bn7("Failed to run legacy image labeler.", e);
+                throw new dn7("Failed to run legacy image labeler.", e);
             }
         }
-        throw new bn7("Waiting for the image labeling module to be downloaded. Please wait.", 14);
+        throw new dn7("Waiting for the image labeling module to be downloaded. Please wait.", 14);
     }
 
     @Override
@@ -118,13 +118,13 @@ public final class z41 implements u87, jrd {
 
     @Override
     public final int getButtonsGlassBackgroundColor() {
-        xm0 xm0Var = (xm0) ((i15) this.d).b;
+        xm0 xm0Var = (xm0) ((k15) this.d).b;
         return xm0Var.a(xm0Var.e);
     }
 
     @Override
     public final jm0 getButtonsGlassColorProvider() {
-        return (i15) this.d;
+        return (k15) this.d;
     }
 
     @Override
@@ -144,7 +144,7 @@ public final class z41 implements u87, jrd {
 
     @Override
     public final jm0 getMenuGlassColorProvider() {
-        return (i15) this.d;
+        return (k15) this.d;
     }
 
     @Override
@@ -158,8 +158,8 @@ public final class z41 implements u87, jrd {
     }
 
     @Override
-    public final ayb getMenuResourcesProvider() {
-        return ((j15) this.e).d;
+    public final cyb getMenuResourcesProvider() {
+        return ((l15) this.e).d;
     }
 
     @Override
@@ -183,9 +183,9 @@ public final class z41 implements u87, jrd {
     }
 
     @Override
-    public final lva getOpenMenuOverlay() {
+    public final nva getOpenMenuOverlay() {
         if (this.a) {
-            return (lva) this.c;
+            return (nva) this.c;
         }
         return null;
     }
@@ -206,10 +206,10 @@ public final class z41 implements u87, jrd {
     }
 
     @Override
-    public final rm0 k(lva lvaVar) {
-        rm0 c = ((j15) this.e).c.e.c(lvaVar, null, false);
-        c.q((i15) this.d);
-        dt8.s(c, bm.M(14.0f), 6.0f);
+    public final rm0 k(nva nvaVar) {
+        rm0 c = ((l15) this.e).c.e.c(nvaVar, null, false);
+        c.q((k15) this.d);
+        ft8.s(c, bm.M(14.0f), 6.0f);
         return c;
     }
 
@@ -220,63 +220,63 @@ public final class z41 implements u87, jrd {
 
     @Override
     public final void setMenuGlassFrostedProgress(float f2) {
-        k55 k55Var = ((j15) this.e).c.f;
-        if (k55Var != null) {
-            k55Var.j(f2);
+        m55 m55Var = ((l15) this.e).c.f;
+        if (m55Var != null) {
+            m55Var.j(f2);
         }
-        ((i15) this.d).a = f2;
+        ((k15) this.d).a = f2;
     }
 
     @Override
     public final void zzb() {
-        IInterface wedVar;
+        IInterface yedVar;
         String str = (String) this.d;
         Context context = (Context) this.b;
         Log.d("LegacyLabelDelegate", "Try to load legacy label module.");
-        if (((w2e) this.e) == null) {
+        if (((y2e) this.e) == null) {
             try {
                 IBinder b = wv3.c(context, wv3.b, str).b("com.google.android.gms.vision.label.ChimeraNativeImageLabelerCreator");
-                int i = hee.b;
+                int i = jee.b;
                 if (b == null) {
-                    wedVar = null;
+                    yedVar = null;
                 } else {
                     IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.vision.label.internal.client.INativeImageLabelerCreator");
-                    if (queryLocalInterface instanceof rle) {
-                        wedVar = (rle) queryLocalInterface;
+                    if (queryLocalInterface instanceof tle) {
+                        yedVar = (tle) queryLocalInterface;
                     } else {
-                        wedVar = new wed(b, "com.google.android.gms.vision.label.internal.client.INativeImageLabelerCreator", (byte) 7);
+                        yedVar = new yed(b, "com.google.android.gms.vision.label.internal.client.INativeImageLabelerCreator", (byte) 7);
                     }
                 }
-                w2e Z = ((z8e) wedVar).Z(new iz7(context), (i2f) this.c);
+                y2e Z = ((b9e) yedVar).Z(new kz7(context), (k2f) this.c);
                 this.e = Z;
                 if (Z == null && !this.a) {
                     Log.d("LegacyLabelDelegate", "Request ICA optional module download.");
-                    n28.a(context);
+                    q28.a(context);
                     this.a = true;
                 }
             } catch (RemoteException e) {
-                throw new bn7("Failed to create legacy image labeler.", e);
+                throw new dn7("Failed to create legacy image labeler.", e);
             } catch (tv3 e2) {
                 if (!str.equals("com.google.android.gms.vision.dynamite")) {
                     if (!this.a) {
                         Log.d("LegacyLabelDelegate", "Request ICA optional module download.");
-                        n28.a(context);
+                        q28.a(context);
                         this.a = true;
                         return;
                     }
                     return;
                 }
-                throw new bn7("Failed to load deprecated vision dynamite module.", e2);
+                throw new dn7("Failed to load deprecated vision dynamite module.", e2);
             }
         }
     }
 
     @Override
     public final void zzc() {
-        w2e w2eVar = (w2e) this.e;
-        if (w2eVar != null) {
+        y2e y2eVar = (y2e) this.e;
+        if (y2eVar != null) {
             try {
-                w2eVar.V(w2eVar.R(), 2);
+                y2eVar.V(y2eVar.R(), 2);
             } catch (RemoteException e) {
                 Log.e("LegacyLabelDelegate", "Failed to release legacy image labeler.", e);
             }
@@ -284,26 +284,26 @@ public final class z41 implements u87, jrd {
         }
     }
 
-    public z41(Context context, vs5 vs5Var) {
+    public z41(Context context, xs5 xs5Var) {
         this.b = context;
         Locale.getDefault().getLanguage().equals(Locale.ENGLISH.getLanguage());
-        this.c = new i2f(1, -1, vs5Var.a, 1);
-        f65.b.getClass();
-        this.d = y65.a(context) >= 200400000 ? "com.google.android.gms.vision.ica" : "com.google.android.gms.vision.dynamite";
+        this.c = new k2f(1, -1, xs5Var.a, 1);
+        h65.b.getClass();
+        this.d = a75.a(context) >= 200400000 ? "com.google.android.gms.vision.ica" : "com.google.android.gms.vision.dynamite";
     }
 
-    public z41(cb4 cb4Var, is4 is4Var, e3c e3cVar, wtf wtfVar, boolean z) {
+    public z41(cb4 cb4Var, is4 is4Var, g3c g3cVar, ytf ytfVar, boolean z) {
         this.b = cb4Var;
         this.c = is4Var;
-        this.d = e3cVar;
-        this.e = wtfVar;
+        this.d = g3cVar;
+        this.e = ytfVar;
         this.a = z;
     }
 
-    public z41(j15 j15Var, LinearLayout linearLayout, lva lvaVar) {
-        this.e = j15Var;
-        this.d = new i15(s4e.l(j15Var.d));
+    public z41(l15 l15Var, LinearLayout linearLayout, nva nvaVar) {
+        this.e = l15Var;
+        this.d = new k15(u4e.l(l15Var.d));
         this.b = linearLayout;
-        this.c = lvaVar;
+        this.c = nvaVar;
     }
 }

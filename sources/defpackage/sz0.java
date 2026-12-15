@@ -4,13 +4,13 @@ import android.content.Context;
 import android.view.MotionEvent;
 import org.telegram.ui.ActionBar.a;
 public final class sz0 extends a {
-    public final nwa I1;
+    public final pwa I1;
     public final wz0 J1;
 
-    public sz0(wz0 wz0Var, Context context, nwa nwaVar) {
+    public sz0(wz0 wz0Var, Context context, pwa pwaVar) {
         super(context, null);
         this.J1 = wz0Var;
-        this.I1 = nwaVar;
+        this.I1 = pwaVar;
     }
 
     @Override

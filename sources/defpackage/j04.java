@@ -1,10 +1,10 @@
 package defpackage;
 
 import androidx.emoji2.text.EmojiCompatInitializer;
-public final class j04 implements x96 {
-    public final q96 a;
+public final class j04 implements z96 {
+    public final s96 a;
 
-    public j04(EmojiCompatInitializer emojiCompatInitializer, q96 q96Var) {
-        this.a = q96Var;
+    public j04(EmojiCompatInitializer emojiCompatInitializer, s96 s96Var) {
+        this.a = s96Var;
     }
 }

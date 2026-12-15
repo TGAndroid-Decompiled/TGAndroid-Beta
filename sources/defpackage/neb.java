@@ -1,10 +1,18 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public interface neb {
-    boolean b();
+import android.content.Context;
+import android.view.View;
+public final class neb extends xcb {
+    public final oeb P;
 
-    boolean c();
+    public neb(oeb oebVar, Context context, cyb cybVar) {
+        super(cybVar, context, false);
+        this.P = oebVar;
+    }
 
-    void e(TLRPC.Document document, String str, Object obj, xa7 xa7Var, boolean z, boolean z2, int i, int i2);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        seb sebVar = this.P.r;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(sebVar.E1, 1073741824), View.MeasureSpec.makeMeasureSpec(sebVar.E1, 1073741824));
+    }
 }

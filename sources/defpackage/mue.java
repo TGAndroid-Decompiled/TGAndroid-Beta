@@ -1,55 +1,17 @@
 package defpackage;
+public final class mue implements iz7 {
+    public static final mue a = new Object();
 
-import java.util.Arrays;
-public final class mue extends kve {
-    public final long a;
-
-    public mue(long j) {
-        this.a = j;
+    static {
+        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        kve kveVar = (kve) obj;
-        if (zza() != kveVar.zza()) {
-            return zza() - kveVar.zza();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        int i = (Math.abs(this.a) > Math.abs(((mue) kveVar).a) ? 1 : (Math.abs(this.a) == Math.abs(((mue) kveVar).a) ? 0 : -1));
-        if (i < 0) {
-            return -1;
-        }
-        if (i > 0) {
-            return 1;
-        }
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && mue.class == obj.getClass() && this.a == ((mue) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Long.toString(this.a);
-    }
-
-    @Override
-    public final int zza() {
-        byte b;
-        if (this.a >= 0) {
-            b = 0;
-        } else {
-            b = 32;
-        }
-        return kve.c(b);
+        throw new ClassCastException();
     }
 }

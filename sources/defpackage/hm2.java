@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.ArrayList;
 import java.util.regex.Pattern;
-public final class hm2 implements ned {
+public final class hm2 implements ped {
     static {
         Pattern.compile("[0-9]+");
     }
@@ -67,7 +67,7 @@ public final class hm2 implements ned {
             }
             return zArr;
         }
-        hi6.j("Unable to compute a valid input checksum");
+        ji6.j("Unable to compute a valid input checksum");
         return null;
     }
 

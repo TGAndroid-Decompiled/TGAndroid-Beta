@@ -1,229 +1,221 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.TextPaint;
+import android.graphics.PointF;
+import android.graphics.RectF;
 import android.view.MotionEvent;
-import android.view.View;
-import java.util.Locale;
-public final class kh8 extends View {
-    public int a;
-    public boolean b;
-    public boolean c;
-    public float d;
-    public final bf9 e;
-    public final Paint f;
-    public final Paint h;
-    public final Paint n;
-    public final TextPaint r;
-    private Path s;
-    public jh8 w;
-    public final ry4 x;
+import android.widget.FrameLayout;
+public final class kh8 extends FrameLayout {
+    public static final float O = bm.M(20.0f);
+    public static final float P = bm.M(30.0f);
+    public static final float Q = bm.M(30.0f);
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public boolean H;
+    public int I;
+    public Paint J;
+    public Paint K;
+    public boolean L;
+    public jh8 M;
+    public int N;
+    public PointF a;
+    public float b;
+    public float c;
+    public kwa d;
+    public PointF e;
+    public float f;
+    public float h;
+    public float n;
+    public RectF r;
+    public float s;
+    public float w;
+    public float x;
+    public float y;
 
-    public kh8(Context context, ry4 ry4Var) {
-        super(context);
-        this.a = 0;
-        this.c = true;
-        this.e = new Object();
-        Paint paint = new Paint(1);
-        this.f = paint;
-        Paint paint2 = new Paint(1);
-        this.h = paint2;
-        Paint paint3 = new Paint(1);
-        this.n = paint3;
-        TextPaint textPaint = new TextPaint(1);
-        this.r = textPaint;
-        this.s = new Path();
-        setWillNotDraw(false);
-        this.x = ry4Var;
-        paint.setColor(-1711276033);
-        paint.setStrokeWidth(bm.M(1.0f));
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint2.setColor(-1711276033);
-        paint2.setStrokeWidth(bm.M(2.0f));
-        paint2.setStyle(style);
-        paint3.setColor(-1);
-        paint3.setStrokeWidth(bm.M(2.0f));
-        paint3.setStyle(style);
-        textPaint.setColor(-4210753);
-        textPaint.setTextSize(bm.M(13.0f));
+    public static float a(float f) {
+        return (f * 3.1415927f) / 180.0f;
     }
 
-    public final void a(int i, MotionEvent motionEvent) {
-        ph8 ph8Var;
-        float x = motionEvent.getX();
-        float y = motionEvent.getY();
+    public static float b(MotionEvent motionEvent) {
+        if (motionEvent.getPointerCount() != 2) {
+            return 0.0f;
+        }
+        float x = motionEvent.getX(0);
+        float y = motionEvent.getY(0);
+        float x2 = x - motionEvent.getX(1);
+        float y2 = y - motionEvent.getY(1);
+        return (float) Math.sqrt((y2 * y2) + (x2 * x2));
+    }
+
+    private PointF getActualCenterPoint() {
+        int i;
+        kwa kwaVar = this.d;
+        float f = kwaVar.a;
+        float width = (this.e.x * f) + ((getWidth() - f) / 2.0f);
+        if (!this.L) {
+            i = bm.m;
+        } else {
+            i = 0;
+        }
+        float height = getHeight();
+        float f2 = kwaVar.b;
+        float y = ds1.y(height, f2, 2.0f, i);
+        float f3 = kwaVar.a;
+        return new PointF(width, (this.e.y * f3) + jo4.w(f3, f2, 2.0f, y));
+    }
+
+    private float getActualInnerRadius() {
+        kwa kwaVar = this.d;
+        return Math.min(kwaVar.a, kwaVar.b) * this.f;
+    }
+
+    private float getActualOuterRadius() {
+        kwa kwaVar = this.d;
+        return Math.min(kwaVar.a, kwaVar.b) * this.h;
+    }
+
+    public final void c(int r22, android.view.MotionEvent r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kh8.c(int, android.view.MotionEvent):void");
+    }
+
+    public final void d(int i, MotionEvent motionEvent) {
         if (i != 1) {
             if (i != 2) {
-                if ((i == 3 || i == 4 || i == 5) && this.a != 0) {
-                    this.a = 0;
+                if (i == 3 || i == 4 || i == 5) {
+                    this.N = 1;
                     return;
                 }
                 return;
             }
-            float min = Math.min(2.0f, (this.d - y) / 8.0f);
-            ry4 ry4Var = this.x;
-            int i2 = ry4Var.a;
-            if (i2 != 0) {
-                if (i2 != 1) {
-                    if (i2 != 2) {
-                        if (i2 != 3) {
-                            ph8Var = null;
-                        } else {
-                            ph8Var = (ph8) ry4Var.e;
-                        }
-                    } else {
-                        ph8Var = (ph8) ry4Var.d;
-                    }
-                } else {
-                    ph8Var = (ph8) ry4Var.c;
-                }
-            } else {
-                ph8Var = (ph8) ry4Var.b;
-            }
-            int i3 = this.a;
-            if (i3 != 1) {
-                if (i3 != 2) {
-                    if (i3 != 3) {
-                        if (i3 != 4) {
-                            if (i3 == 5) {
-                                ph8Var.e = qs9.y(ph8Var.e, min, 100.0f, 0.0f);
-                            }
-                        } else {
-                            ph8Var.d = qs9.y(ph8Var.d, min, 100.0f, 0.0f);
-                        }
-                    } else {
-                        ph8Var.c = qs9.y(ph8Var.c, min, 100.0f, 0.0f);
-                    }
-                } else {
-                    ph8Var.b = qs9.y(ph8Var.b, min, 100.0f, 0.0f);
-                }
-            } else {
-                ph8Var.a = qs9.y(ph8Var.a, min, 100.0f, 0.0f);
-            }
-            invalidate();
-            jh8 jh8Var = this.w;
-            if (jh8Var != null) {
-                sh8 sh8Var = ((lh8) jh8Var).a;
-                sh8Var.d();
-                sj4 sj4Var = sh8Var.m0;
-                if (sj4Var != null) {
-                    sj4Var.b(false, false, false);
-                }
-            }
-            this.d = y;
-        } else if (this.a != 0) {
         } else {
-            bf9 bf9Var = this.e;
-            this.a = (int) Math.floor(ds1.y(x, bf9Var.a, bf9Var.c / 5.0f, 1.0f));
+            this.x = b(motionEvent);
+            this.y = 1.0f;
+            this.N = 5;
+        }
+        float b = b(motionEvent);
+        float B = o40.B(b - this.x, bm.p, 0.01f, this.y);
+        this.y = B;
+        float max = Math.max(0.1f, this.f * B);
+        this.f = max;
+        this.h = Math.max(max + 0.02f, this.h * this.y);
+        this.y = 1.0f;
+        this.x = b;
+        invalidate();
+        jh8 jh8Var = this.M;
+        if (jh8Var != null) {
+            PointF pointF = this.e;
+            float f = this.f;
+            float f2 = this.h;
+            uh8 uh8Var = ((nh8) jh8Var).a;
+            uh8Var.b0 = f2;
+            uh8Var.c0 = pointF;
+            uh8Var.d0 = f;
+            uh8Var.e0 = a(this.n) + 1.5707964f;
+            sj4 sj4Var = uh8Var.m0;
+            if (sj4Var != null) {
+                sj4Var.b(false, false, false);
+            }
         }
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        float f;
-        ph8 ph8Var;
-        String format;
-        bf9 bf9Var = this.e;
-        float f2 = bf9Var.c / 5.0f;
-        int i = 0;
+        Paint paint;
+        Canvas canvas2 = canvas;
+        Paint paint2 = this.K;
+        RectF rectF = this.r;
+        Paint paint3 = paint2;
+        Paint paint4 = this.J;
+        super.onDraw(canvas);
+        PointF actualCenterPoint = getActualCenterPoint();
+        float actualInnerRadius = getActualInnerRadius();
+        float actualOuterRadius = getActualOuterRadius();
+        canvas2.translate(actualCenterPoint.x, actualCenterPoint.y);
+        int i = this.I;
         int i2 = 0;
-        while (true) {
-            f = bf9Var.a;
-            if (i2 >= 4) {
-                break;
+        if (i == 0) {
+            canvas2.rotate(this.n);
+            float M = bm.M(6.0f);
+            float M2 = bm.M(12.0f);
+            float M3 = bm.M(1.5f);
+            int i3 = 0;
+            while (i3 < 30) {
+                float f = M2 + M;
+                float f2 = i3 * f;
+                float f3 = -actualInnerRadius;
+                float f4 = f2 + M2;
+                float f5 = M3 - actualInnerRadius;
+                canvas2.drawRect(f2, f3, f4, f5, paint4);
+                float f6 = ((-i3) * f) - M;
+                float f7 = f6 - M2;
+                canvas.drawRect(f7, f3, f6, f5, paint4);
+                float f8 = M3 + actualInnerRadius;
+                float f9 = actualInnerRadius;
+                canvas.drawRect(f2, f9, f4, f8, paint4);
+                canvas.drawRect(f7, f9, f6, f8, paint4);
+                i3++;
+                canvas2 = canvas;
+                actualInnerRadius = f9;
             }
-            float f3 = f + f2 + (i2 * f2);
-            float f4 = bf9Var.b;
-            canvas.drawLine(f3, f4, f3, f4 + bf9Var.d, this.f);
-            i2++;
-        }
-        float f5 = bf9Var.b;
-        canvas.drawLine(f, f5 + bf9Var.d, f + bf9Var.c, f5, this.h);
-        ry4 ry4Var = this.x;
-        int i3 = ry4Var.a;
-        int i4 = 3;
-        Paint paint = this.n;
-        if (i3 != 0) {
-            if (i3 != 1) {
-                if (i3 != 2) {
-                    if (i3 != 3) {
-                        ph8Var = null;
-                    } else {
-                        paint.setColor(-13404165);
-                        ph8Var = (ph8) ry4Var.e;
-                    }
-                } else {
-                    paint.setColor(-15667555);
-                    ph8Var = (ph8) ry4Var.d;
-                }
-            } else {
-                paint.setColor(-1229492);
-                ph8Var = (ph8) ry4Var.c;
+            float M4 = bm.M(6.0f);
+            while (i2 < 64) {
+                float f10 = M4 + M;
+                float f11 = i2 * f10;
+                float f12 = -actualOuterRadius;
+                float f13 = M4 + f11;
+                float f14 = M3 - actualOuterRadius;
+                canvas.drawRect(f11, f12, f13, f14, paint4);
+                float f15 = ((-i2) * f10) - M;
+                float f16 = f15 - M4;
+                canvas.drawRect(f16, f12, f15, f14, paint4);
+                float f17 = M3 + actualOuterRadius;
+                float f18 = actualOuterRadius;
+                canvas.drawRect(f11, f18, f13, f17, paint4);
+                canvas.drawRect(f16, f18, f15, f17, paint4);
+                i2++;
+                actualOuterRadius = f18;
             }
+            paint = paint4;
         } else {
-            paint.setColor(-1);
-            ph8Var = (ph8) ry4Var.b;
-        }
-        int i5 = 0;
-        while (i5 < 5) {
-            if (i5 != 0) {
-                if (i5 != 1) {
-                    if (i5 != 2) {
-                        if (i5 != i4) {
-                            if (i5 != 4) {
-                                format = "";
-                            } else {
-                                format = String.format(Locale.US, "%.2f", Float.valueOf(ph8Var.e / 100.0f));
-                            }
-                        } else {
-                            format = String.format(Locale.US, "%.2f", Float.valueOf(ph8Var.d / 100.0f));
-                        }
-                    } else {
-                        format = String.format(Locale.US, "%.2f", Float.valueOf(ph8Var.c / 100.0f));
-                    }
-                } else {
-                    format = String.format(Locale.US, "%.2f", Float.valueOf(ph8Var.b / 100.0f));
+            paint = paint4;
+            if (i == 1) {
+                float f19 = -actualInnerRadius;
+                rectF.set(f19, f19, actualInnerRadius, actualInnerRadius);
+                int i4 = 0;
+                while (i4 < 22) {
+                    Paint paint5 = paint3;
+                    RectF rectF2 = rectF;
+                    canvas.drawArc(rectF2, i4 * 16.35f, 10.2f, false, paint5);
+                    i4++;
+                    rectF = rectF2;
+                    paint3 = paint5;
                 }
-            } else {
-                format = String.format(Locale.US, "%.2f", Float.valueOf(ph8Var.a / 100.0f));
-            }
-            TextPaint textPaint = this.r;
-            canvas.drawText(format, (i5 * f2) + ds1.y(f2, textPaint.measureText(format), 2.0f, bf9Var.a), (bf9Var.b + bf9Var.d) - bm.M(4.0f), textPaint);
-            i5++;
-            i4 = 3;
-        }
-        float[] a = ph8Var.a();
-        invalidate();
-        this.s.reset();
-        while (true) {
-            int length = a.length / 2;
-            Path path = this.s;
-            if (i < length) {
-                float f6 = bf9Var.a;
-                int i6 = i << 1;
-                if (i == 0) {
-                    path.moveTo((a[i6] * bf9Var.c) + f6, ((1.0f - a[i6 + 1]) * bf9Var.d) + bf9Var.b);
-                } else {
-                    path.lineTo((a[i6] * bf9Var.c) + f6, ((1.0f - a[i6 + 1]) * bf9Var.d) + bf9Var.b);
+                RectF rectF3 = rectF;
+                Paint paint6 = paint3;
+                float f20 = -actualOuterRadius;
+                rectF3.set(f20, f20, actualOuterRadius, actualOuterRadius);
+                while (i2 < 64) {
+                    canvas.drawArc(rectF3, 5.62f * i2, 3.6f, false, paint6);
+                    i2++;
                 }
-                i++;
-            } else {
-                canvas.drawPath(path, paint);
-                return;
             }
         }
+        canvas.drawCircle(0.0f, 0.0f, bm.M(8.0f), paint);
     }
 
     @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r8) {
+    public final boolean onTouchEvent(android.view.MotionEvent r21) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.kh8.onTouchEvent(android.view.MotionEvent):boolean");
     }
 
     public void setDelegate(jh8 jh8Var) {
-        this.w = jh8Var;
+        this.M = jh8Var;
+    }
+
+    public void setType(int i) {
+        this.I = i;
+        invalidate();
     }
 }

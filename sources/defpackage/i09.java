@@ -1,354 +1,546 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.os.Bundle;
 import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.animation.AnimationUtils;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.io.File;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.ActionBar.a;
+import java.util.regex.Pattern;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
-public final class i09 extends nwa implements qr7 {
-    public final p99 U;
-    public final ProfileActivity V;
-    public boolean W;
-    public final Paint a0;
-    public boolean b0;
-    public final ArrayList c0;
-    public final os7 d0;
-    public final ProfileActivity e0;
+import org.telegram.ui.UserInfoActivity;
+public final class i09 extends d6 {
+    public final Context a;
+    public final ProfileActivity b;
 
     public i09(ProfileActivity profileActivity, Context context) {
-        super(context, null);
-        this.e0 = profileActivity;
-        this.V = profileActivity;
-        this.U = new p99((byte) 3);
-        this.a0 = new Paint();
-        this.c0 = new ArrayList();
-        this.d0 = new os7((byte) 10);
+        this.b = profileActivity;
+        this.a = context;
     }
 
     @Override
-    public final void dispatchDraw(android.graphics.Canvas r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i09.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        float f;
-        lra[] lraVarArr;
-        lra lraVar;
-        ProfileActivity profileActivity = this.e0;
-        float[] fArr = profileActivity.z6;
-        oz8 oz8Var = profileActivity.Z4;
-        if (oz8Var.n) {
-            return oz8Var.h(motionEvent);
-        }
-        xy8 xy8Var = profileActivity.O;
-        boolean z = false;
-        if (xy8Var != null && (lraVar = (lraVarArr = xy8Var.n0)[0]) != null && lraVar.h.getFastScroll() != null && lraVarArr[0].h.getFastScroll().n) {
-            xy8 xy8Var2 = profileActivity.O;
-            if (xy8Var2.d) {
-                return xy8Var2.K(motionEvent);
-            }
-        }
-        xy8 xy8Var3 = profileActivity.O;
-        if (xy8Var3 == null || !xy8Var3.B(motionEvent)) {
-            m39 m39Var = profileActivity.w0;
-            if (m39Var != null) {
-                boolean z2 = m39Var.g0;
-                profileActivity.l2(fArr);
-                m39 m39Var2 = profileActivity.w0;
-                float x = motionEvent.getX() - fArr[0];
-                float y = motionEvent.getY() - fArr[1];
-                m39Var2.getClass();
-                int actionMasked = motionEvent.getActionMasked();
-                if (actionMasked != 0) {
-                    float f2 = 2.4166098E-4f;
-                    if (actionMasked != 1) {
-                        if (actionMasked != 2) {
-                            if (actionMasked != 3) {
-                                z = m39Var2.g0;
-                            }
-                        } else if (m39Var2.f0) {
-                            VelocityTracker velocityTracker = m39Var2.n0;
-                            if (velocityTracker != null) {
-                                velocityTracker.addMovement(motionEvent);
-                            }
-                            if (!m39Var2.g0) {
-                                float f3 = x - m39Var2.h0;
-                                float f4 = y - m39Var2.i0;
-                                float scaledTouchSlop = ViewConfiguration.get(m39Var2.getContext()).getScaledTouchSlop();
-                                if (Math.abs(f3) > scaledTouchSlop && Math.abs(f3) > Math.abs(f4) * 1.2f) {
-                                    m39Var2.g0 = true;
-                                    if (!ze6.e(131072)) {
-                                        f2 = 0.0f;
-                                    }
-                                    m39Var2.l0 = f2 + m39Var2.W;
-                                    m39Var2.W = 0.0f;
-                                    m39Var2.j0 = x;
-                                    m39Var2.k0 = motionEvent.getEventTime();
-                                    m39Var2.invalidate();
-                                } else if (Math.abs(f4) > scaledTouchSlop) {
-                                    m39Var2.f0 = false;
-                                }
-                            } else {
-                                float f5 = (-(x - m39Var2.j0)) / m39Var2.a0;
-                                m39Var2.U += f5;
-                                long eventTime = motionEvent.getEventTime() - m39Var2.k0;
-                                if (eventTime > 0) {
-                                    float f6 = (float) eventTime;
-                                    m39Var2.l0 = bm.U1(m39Var2.l0, f5 / f6, Math.min(1.0f, f6 / 60.0f));
-                                }
-                                m39Var2.j0 = x;
-                                m39Var2.k0 = motionEvent.getEventTime();
-                                m39Var2.invalidate();
-                            }
-                            z = true;
-                        }
-                    }
-                    boolean z3 = m39Var2.g0;
-                    if (z3) {
-                        if (m39Var2.n0 != null && motionEvent.getActionMasked() == 1) {
-                            m39Var2.n0.addMovement(motionEvent);
-                            m39Var2.n0.computeCurrentVelocity(1);
-                            f = (-m39Var2.n0.getXVelocity()) / m39Var2.a0;
-                        } else {
-                            f = 0.0f;
-                        }
-                        if (!ze6.e(131072)) {
-                            f2 = 0.0f;
-                        }
-                        m39Var2.W = Utilities.i(f, 0.015707964f, -0.015707964f) - f2;
-                        m39Var2.V = AnimationUtils.currentAnimationTimeMillis();
-                        m39Var2.invalidate();
-                    }
-                    m39Var2.g0 = false;
-                    m39Var2.f0 = false;
-                    VelocityTracker velocityTracker2 = m39Var2.n0;
-                    if (velocityTracker2 != null) {
-                        velocityTracker2.recycle();
-                        m39Var2.n0 = null;
-                    }
-                    z = z3;
-                } else {
-                    m39Var2.g0 = false;
-                    boolean b = m39Var2.b(x, y);
-                    m39Var2.f0 = b;
-                    if (b) {
-                        m39Var2.h0 = x;
-                        m39Var2.i0 = y;
-                        VelocityTracker velocityTracker3 = m39Var2.n0;
-                        if (velocityTracker3 == null) {
-                            m39Var2.n0 = VelocityTracker.obtain();
-                        } else {
-                            velocityTracker3.clear();
-                        }
-                        m39Var2.n0.addMovement(motionEvent);
-                        if (m39Var2.getParent() != null) {
-                            m39Var2.getParent().requestDisallowInterceptTouchEvent(true);
-                        }
-                    }
-                }
-                if (z) {
-                    if (!z2) {
-                        MotionEvent obtain = MotionEvent.obtain(motionEvent);
-                        obtain.setAction(3);
-                        super.dispatchTouchEvent(obtain);
-                        obtain.recycle();
-                    }
-                }
-            }
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        a aVar;
-        ProfileActivity profileActivity = this.e0;
-        if (profileActivity.Z4.n) {
-            if (view != profileActivity.Z) {
-                aVar = ((e) profileActivity).actionBar;
-                if (view == aVar || view == profileActivity.s) {
-                    return true;
-                }
-            } else {
-                return true;
-            }
-        }
-        if (view == profileActivity.U) {
-            return true;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override
-    public final void k(int i, View view) {
-        this.U.b = 0;
-    }
-
-    @Override
-    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
-        ProfileActivity profileActivity = this.V;
-        try {
-            if (view == profileActivity.a && profileActivity.Q) {
-                eg9 currentListView = profileActivity.O.getCurrentListView();
-                if (profileActivity.O.getTop() == 0) {
-                    iArr[1] = i4;
-                    currentListView.scrollBy(0, i4);
-                }
-            }
-        } catch (Throwable th) {
-            cg4.g(th, true);
-            bm.f3(new h09(this, (byte) 1));
-        }
-    }
-
-    @Override
-    public final boolean n(View view, View view2, int i, int i2) {
-        if (this.V.N4 != -1 && i == 2) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ProfileActivity profileActivity = this.e0;
-        profileActivity.H0 = true;
-        om omVar = profileActivity.G;
-        if (omVar != null) {
-            omVar.a();
-        }
-        om omVar2 = profileActivity.H;
-        if (omVar2 != null) {
-            omVar2.a();
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ProfileActivity profileActivity = this.e0;
-        profileActivity.H0 = false;
-        om omVar = profileActivity.G;
-        if (omVar != null) {
-            omVar.b();
-        }
-        om omVar2 = profileActivity.H;
-        if (omVar2 != null) {
-            omVar2.b();
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        ProfileActivity profileActivity = this.e0;
-        profileActivity.J6 = -1;
-        profileActivity.X4 = false;
-        profileActivity.Y4 = false;
-        profileActivity.M1();
-    }
-
-    @Override
-    public final void onMeasure(int r18, int r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i09.onMeasure(int, int):void");
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        ProfileActivity profileActivity = this.e0;
-        em0.d(profileActivity.j7, profileActivity.fragmentView);
-        profileActivity.k7.d();
-    }
-
-    @Override
-    public final void q(View view, View view2, int i, int i2) {
-        this.U.b = i;
-    }
-
-    @Override
-    public final void r(View view, int i, int i2, int[] iArr, int i3) {
-        a aVar;
+    public final void b(int i) {
+        TLRPC.EncryptedChat encryptedChat;
+        long j;
+        int i2;
+        ?? r6;
+        int i3;
         int i4;
-        eg9 currentListView;
-        int K0;
-        int max;
-        ProfileActivity profileActivity = this.V;
-        if (view == profileActivity.a) {
-            int i5 = -1;
-            if (profileActivity.N4 != -1 && profileActivity.Q) {
-                aVar = ((e) profileActivity).actionBar;
-                boolean z = aVar.o0;
-                int top = profileActivity.O.getTop();
-                boolean z2 = false;
-                if (i2 < 0) {
-                    if (top <= 0 && (currentListView = profileActivity.O.getCurrentListView()) != null && (K0 = ((ob6) currentListView.getLayoutManager()).K0()) != -1) {
-                        fh9 M = currentListView.M(K0);
-                        if (M != null) {
-                            i5 = M.a.getTop();
-                        }
-                        int paddingTop = currentListView.getPaddingTop();
-                        if (i5 != paddingTop || K0 != 0) {
-                            if (K0 != 0) {
-                                max = i2;
-                            } else {
-                                max = Math.max(i2, i5 - paddingTop);
-                            }
-                            iArr[1] = max;
-                            currentListView.scrollBy(0, i2);
-                            z2 = true;
+        String str;
+        int i5;
+        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated;
+        int i6;
+        Integer num;
+        int i7;
+        boolean z;
+        int i8;
+        int i9;
+        int i10;
+        String str2;
+        int i11;
+        oqa oqaVar;
+        ProfileActivity profileActivity = this.b;
+        if (profileActivity.getParentActivity() != null) {
+            if (i == -1) {
+                zy8 zy8Var = profileActivity.O;
+                if (zy8Var != null && (oqaVar = zy8Var.L0) != null && oqaVar.p0) {
+                    profileActivity.Q3();
+                    return;
+                } else {
+                    profileActivity.finishFragment();
+                    return;
+                }
+            }
+            boolean z2 = false;
+            if (i == 2) {
+                profileActivity.c3(false);
+            } else if (i == 1) {
+                TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1));
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", X1.id);
+                bundle.putBoolean("addContact", true);
+                tw2 tw2Var = new tw2(bundle, profileActivity.A0);
+                tw2Var.P = new wy8(profileActivity, X1);
+                profileActivity.presentFragment(tw2Var);
+            } else {
+                String str3 = null;
+                if (i == 3) {
+                    Bundle j2 = jo4.j(3, "onlySelect", "dialogsType", true);
+                    j2.putString("selectAlertString", ki6.M0(2131745264, null));
+                    j2.putString("selectAlertStringGroup", ki6.M0(2131745265, null));
+                    om3 om3Var = new om3(j2);
+                    om3Var.E2 = profileActivity;
+                    profileActivity.presentFragment(om3Var);
+                } else if (i == 4) {
+                    Bundle bundle2 = new Bundle();
+                    bundle2.putLong("user_id", profileActivity.e1);
+                    profileActivity.presentFragment(new tw2(bundle2, profileActivity.A0));
+                } else if (i == 5) {
+                    TLRPC.User X12 = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1));
+                    if (X12 != null && profileActivity.getParentActivity() != null) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, profileActivity.A0, profileActivity.getParentActivity());
+                        String M0 = ki6.M0(2131751511, null);
+                        de deVar = alertDialog$Builder.a;
+                        deVar.S = M0;
+                        deVar.U = ki6.M0(2131754088, null);
+                        alertDialog$Builder.j(ki6.M0(2131751557, null), new se8(this, X12, (byte) 15));
+                        alertDialog$Builder.g(ki6.M0(2131752564, null), null);
+                        profileActivity.showDialog(deVar);
+                        TextView textView = (TextView) deVar.d(-1);
+                        if (textView != null) {
+                            izb.X(textView, gyb.k7, profileActivity.A0);
                         }
                     }
-                    if (z) {
-                        if (!z2 && top < 0) {
-                            iArr[1] = i2 - Math.max(top, i2);
+                } else if (i == 7) {
+                    profileActivity.W2(false);
+                } else if (i == 45) {
+                    profileActivity.W2(true);
+                } else if (i == 46) {
+                    if (!profileActivity.getUserConfig().p()) {
+                        Activity parentActivity = profileActivity.getParentActivity();
+                        i11 = ((e) profileActivity).currentAccount;
+                        new ut8(profileActivity, parentActivity, i11, false, 41, false, null).show();
+                        return;
+                    }
+                    cyb cybVar = profileActivity.A0;
+                    il8 il8Var = new il8(this, (byte) 24);
+                    Pattern pattern = dk.a;
+                    Context context = this.a;
+                    if (context != null) {
+                        boolean[] zArr = new boolean[1];
+                        vy0 g = ss9.g(1, null, context, false);
+                        iy0 iy0Var = g.w0;
+                        LinearLayout linearLayout = new LinearLayout(context);
+                        linearLayout.setOrientation(1);
+                        linearLayout.setClipChildren(false);
+                        linearLayout.setClipToPadding(false);
+                        ?? imageView = new ImageView(context);
+                        linearLayout.addView((View) imageView, l3f.t(110, 110, 17, 0, 21, 0, 11));
+                        imageView.f(2131624176, 110, 110, null);
+                        imageView.setAutoRepeat(false);
+                        imageView.d();
+                        TextView textView2 = new TextView(context);
+                        textView2.setTypeface(bm.o());
+                        textView2.setGravity(17);
+                        textView2.setText(ki6.M0(2131751381, null));
+                        textView2.setTextSize(1, 20.0f);
+                        int i12 = gyb.A6;
+                        izb.X(textView2, i12, cybVar);
+                        linearLayout.addView(textView2, l3f.t(-1, -2, 17, 20, 0, 20, 14));
+                        vt8 vt8Var = new vt8(context, cybVar);
+                        vt8Var.a.l(ki6.M0(2131751380, null), false);
+                        vt8Var.b.setText(ki6.M0(2131751377, null));
+                        vt8Var.d.setVisibility(8);
+                        ImageView imageView2 = vt8Var.c;
+                        imageView2.setImageResource(2131231855);
+                        PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
+                        izb.s(imageView2, i12, cybVar, mode);
+                        linearLayout.addView(vt8Var, l3f.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
+                        vt8 vt8Var2 = new vt8(context, cybVar);
+                        vt8Var2.a.l(ki6.M0(2131751379, null), false);
+                        vt8Var2.b.setText(ki6.M0(2131751376, null));
+                        vt8Var2.d.setVisibility(8);
+                        ImageView imageView3 = vt8Var2.c;
+                        imageView3.setImageResource(2131231887);
+                        izb.s(imageView3, i12, cybVar, mode);
+                        linearLayout.addView(vt8Var2, l3f.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
+                        vt8 vt8Var3 = new vt8(context, cybVar);
+                        vt8Var3.a.l(ki6.M0(2131751378, null), false);
+                        vt8Var3.b.setText(ki6.M0(2131751375, null));
+                        vt8Var3.d.setVisibility(8);
+                        ImageView imageView4 = vt8Var3.c;
+                        imageView4.setImageResource(2131231796);
+                        izb.s(imageView4, i12, cybVar, mode);
+                        linearLayout.addView(vt8Var3, l3f.k(6.0f, 0.0f, 6.0f, 8.0f, -1, -2));
+                        o61 o61Var = new o61(cybVar, context, true);
+                        o61Var.setOnClickListener(new t(zArr, iy0Var, (byte) 16));
+                        o61Var.f();
+                        o61Var.i(ki6.M0(2131751382, null), false, true);
+                        linearLayout.addView(o61Var, l3f.k(16.0f, 10.0f, 16.0f, 8.0f, -1, 48));
+                        g.N = linearLayout;
+                        g.show();
+                        g.n(new ch2(zArr, il8Var, (byte) 24));
+                    }
+                } else if (i == 47) {
+                    profileActivity.getMessagesController().s5(profileActivity.e1, 0, false, new zq2(profileActivity, false, (byte) 1));
+                } else if (i == 23) {
+                    AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(profileActivity.getParentActivity());
+                    String J0 = ki6.J0(1, "DeleteTopics");
+                    de deVar2 = alertDialog$Builder2.a;
+                    deVar2.S = J0;
+                    i10 = ((e) profileActivity).currentAccount;
+                    TLRPC.TL_forumTopic f = oj7.s1(i10).j4.f(profileActivity.f1, profileActivity.g1);
+                    if (f == null) {
+                        str2 = "topic";
+                    } else {
+                        str2 = f.title;
+                    }
+                    deVar2.U = ki6.a0("DeleteSelectedTopic", null, 2131751457, str2);
+                    alertDialog$Builder2.j(ki6.M0(2131751557, null), new vd(this) {
+                        public final i09 b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override
+                        public final void o(defpackage.de r13, int r14) {
+                            throw new UnsupportedOperationException("Method not decompiled: defpackage.g09.o(de, int):void");
+                        }
+                    });
+                    alertDialog$Builder2.g(ki6.M0(2131752564, null), new ld8((byte) 11));
+                    deVar2.show();
+                    TextView textView3 = (TextView) deVar2.d(-1);
+                    if (textView3 != null) {
+                        izb.X(textView3, gyb.k7, null);
+                    }
+                } else if (i == 24) {
+                    rk9.A0(profileActivity.a(), profileActivity);
+                } else if (i == 12) {
+                    if (profileActivity.q1) {
+                        profileActivity.presentFragment(j8c.g0(profileActivity.f1, profileActivity.g1));
+                        return;
+                    }
+                    Bundle bundle3 = new Bundle();
+                    long j3 = profileActivity.f1;
+                    if (j3 != 0) {
+                        bundle3.putLong("chat_id", j3);
+                    } else if (profileActivity.s2) {
+                        bundle3.putLong("user_id", profileActivity.e1);
+                    }
+                    fb2 fb2Var = new fb2(bundle3);
+                    TLRPC.ChatFull chatFull = profileActivity.v2;
+                    if (chatFull != null) {
+                        fb2Var.r0(chatFull);
+                    } else {
+                        fb2Var.s0(profileActivity.w2);
+                    }
+                    profileActivity.presentFragment(fb2Var);
+                } else if (i == 41) {
+                    profileActivity.presentFragment(new UserInfoActivity());
+                } else if (i == 9) {
+                    TLRPC.User X13 = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1));
+                    if (X13 != null) {
+                        Bundle j4 = jo4.j(2, "onlySelect", "dialogsType", true);
+                        j4.putBoolean("resetDelegate", false);
+                        j4.putBoolean("closeFragment", false);
+                        om3 om3Var2 = new om3(j4);
+                        om3Var2.E2 = new hd8(this, X13, om3Var2, (byte) 3);
+                        profileActivity.presentFragment(om3Var2);
+                    }
+                } else if (i == 10) {
+                    profileActivity.h3();
+                } else if (i == 14) {
+                    try {
+                        if (profileActivity.E2 != null) {
+                            j = si3.E(encryptedChat.id);
                         } else {
-                            iArr[1] = i2;
+                            j = profileActivity.e1;
+                            if (j == 0) {
+                                long j5 = profileActivity.f1;
+                                if (j5 != 0) {
+                                    j = -j5;
+                                } else {
+                                    return;
+                                }
+                            }
                         }
+                        sy6 mediaDataController = profileActivity.getMediaDataController();
+                        Pattern pattern2 = sy6.U1;
+                        mediaDataController.z0(j, 0, null);
+                    } catch (Exception e) {
+                        cg4.g(e, true);
                     }
-                } else if (z) {
-                    eg9 currentListView2 = profileActivity.O.getCurrentListView();
-                    iArr[1] = i2;
-                    if (top > 0) {
-                        iArr[1] = 0;
+                } else {
+                    if (i != 15) {
+                        i2 = 16;
+                        if (i != 16) {
+                            if (i == 17) {
+                                Bundle bundle4 = new Bundle();
+                                bundle4.putLong("chat_id", profileActivity.f1);
+                                bundle4.putInt("type", 2);
+                                bundle4.putBoolean("open_search", true);
+                                ji2 ji2Var = new ji2(bundle4);
+                                ji2Var.C0(profileActivity.v2);
+                                profileActivity.presentFragment(ji2Var);
+                                return;
+                            } else if (i == 18) {
+                                profileActivity.k3();
+                                return;
+                            } else if (i == 19) {
+                                profileActivity.presentFragment(vbb.f0(profileActivity.getMessagesController().M0(Long.valueOf(profileActivity.f1)), false));
+                                return;
+                            } else if (i == 22) {
+                                profileActivity.n3();
+                                return;
+                            } else if (i == 38) {
+                                profileActivity.e3();
+                                return;
+                            } else if (i == 48) {
+                                x4d x4dVar = new x4d(profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1)));
+                                x4dVar.g0 = true;
+                                profileActivity.presentFragment(x4dVar);
+                                return;
+                            } else if (i == 39) {
+                                Bundle j6 = g37.j(2, "type");
+                                j6.putLong("dialog_id", -profileActivity.f1);
+                                zs6 zs6Var = new zs6(j6, null);
+                                zs6Var.c = profileActivity.v2;
+                                profileActivity.presentFragment(zs6Var);
+                                return;
+                            } else if (i == 20) {
+                                AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(0, profileActivity.A0, profileActivity.getParentActivity());
+                                String M02 = ki6.M0(2131754063, null);
+                                de deVar3 = alertDialog$Builder3.a;
+                                deVar3.S = M02;
+                                deVar3.U = ki6.M0(2131754064, null);
+                                alertDialog$Builder3.j(ki6.M0(2131744475, null), new vd(this) {
+                                    public final i09 b;
+
+                                    {
+                                        this.b = this;
+                                    }
+
+                                    @Override
+                                    public final void o(defpackage.de r13, int r14) {
+                                        throw new UnsupportedOperationException("Method not decompiled: defpackage.g09.o(de, int):void");
+                                    }
+                                });
+                                alertDialog$Builder3.g(ki6.M0(2131752564, null), null);
+                                profileActivity.showDialog(deVar3);
+                                return;
+                            } else if (i == 44) {
+                                i9 = ((e) profileActivity).currentAccount;
+                                fv0.l(i9, profileActivity.e1);
+                                return;
+                            } else if (i == 21) {
+                                if (profileActivity.getParentActivity() != null) {
+                                    if ((Build.VERSION.SDK_INT <= 28 || o21.b) && profileActivity.getParentActivity().checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") != 0) {
+                                        profileActivity.getParentActivity().requestPermissions(new String[]{"android.permission.WRITE_EXTERNAL_STORAGE"}, 4);
+                                        return;
+                                    }
+                                    lz8 lz8Var = profileActivity.o0;
+                                    vt5 D = lz8Var.D(lz8Var.getRealPosition());
+                                    if (D != null) {
+                                        if (D.p == 2) {
+                                            z = true;
+                                        } else {
+                                            z = false;
+                                        }
+                                        i8 = ((e) profileActivity).currentAccount;
+                                        xf4.H(i8);
+                                        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated2 = D.f;
+                                        if (z) {
+                                            str3 = "mp4";
+                                        }
+                                        File L = xf4.L(tL_fileLocationToBeDeprecated2, str3, true, true);
+                                        if (z && !L.exists()) {
+                                            L = new File(xf4.A(0), xf4.s("mp4", D.f));
+                                        }
+                                        if (L.exists()) {
+                                            MediaController.b0(L.toString(), profileActivity.getParentActivity(), 0, null, null, new va((byte) 5, this, z));
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                    return;
+                                }
+                                return;
+                            } else if (i == 30) {
+                                profileActivity.presentFragment(new UserInfoActivity());
+                                return;
+                            } else if (i == 40) {
+                                ad8 ad8Var = new ad8();
+                                ad8Var.I = profileActivity;
+                                profileActivity.presentFragment(ad8Var);
+                                return;
+                            } else if (i == 42) {
+                                TLRPC.User X14 = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1));
+                                if (bm.g(profileActivity.getMessagesController().P2 + "/" + wlc.p(X14))) {
+                                    m41.b0(profileActivity).k(false).j();
+                                    return;
+                                }
+                                return;
+                            } else if (i == 43) {
+                                profileActivity.presentFragment(new ig1(null));
+                                return;
+                            } else if (i == 31) {
+                                profileActivity.presentFragment(new e(null));
+                                return;
+                            } else if (i == 33) {
+                                int realPosition = profileActivity.o0.getRealPosition();
+                                TLRPC.Photo F = profileActivity.o0.F(realPosition);
+                                if (F != null) {
+                                    lz8 lz8Var2 = profileActivity.o0;
+                                    ArrayList arrayList = lz8Var2.c1;
+                                    ArrayList arrayList2 = lz8Var2.b1;
+                                    ArrayList arrayList3 = lz8Var2.a1;
+                                    ArrayList arrayList4 = lz8Var2.Z0;
+                                    ArrayList arrayList5 = lz8Var2.X0;
+                                    ArrayList arrayList6 = lz8Var2.V0;
+                                    ArrayList arrayList7 = lz8Var2.Y0;
+                                    ArrayList arrayList8 = lz8Var2.W0;
+                                    wi7 wi7Var = lz8Var2.T0;
+                                    if (wi7Var != null) {
+                                        wi7Var.c(realPosition);
+                                    } else if (realPosition > 0 && realPosition < arrayList8.size()) {
+                                        lz8Var2.d1++;
+                                        arrayList8.remove(realPosition);
+                                        arrayList8.add(0, (TLRPC.Photo) arrayList8.get(realPosition));
+                                        arrayList6.remove(realPosition);
+                                        arrayList6.add(0, (String) arrayList6.get(realPosition));
+                                        ArrayList arrayList9 = lz8Var2.U0;
+                                        arrayList9.add(0, (String) arrayList9.remove(realPosition));
+                                        arrayList5.remove(realPosition);
+                                        arrayList5.add(0, (vt5) arrayList5.get(realPosition));
+                                        arrayList7.remove(realPosition);
+                                        arrayList7.add(0, (vt5) arrayList7.get(realPosition));
+                                        arrayList4.remove(realPosition);
+                                        arrayList4.add(0, (vt5) arrayList4.get(realPosition));
+                                        arrayList3.remove(realPosition);
+                                        arrayList3.add(0, (vnc) arrayList3.get(realPosition));
+                                        arrayList2.remove(realPosition);
+                                        arrayList2.add(0, (Integer) arrayList2.get(realPosition));
+                                        arrayList.remove(realPosition);
+                                        arrayList.add(0, (Float) arrayList.get(realPosition));
+                                        lz8Var2.Q0 = (vt5) arrayList7.get(0);
+                                    }
+                                    TLRPC.TL_photos_updateProfilePhoto tL_photos_updateProfilePhoto = new TLRPC.TL_photos_updateProfilePhoto();
+                                    TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
+                                    tL_photos_updateProfilePhoto.id = tL_inputPhoto;
+                                    tL_inputPhoto.id = F.id;
+                                    tL_inputPhoto.access_hash = F.access_hash;
+                                    tL_inputPhoto.file_reference = F.file_reference;
+                                    ilc userConfig = profileActivity.getUserConfig();
+                                    profileActivity.getConnectionsManager().sendRequest(tL_photos_updateProfilePhoto, new kw8(this, userConfig, F, (byte) 5));
+                                    UndoView undoView = profileActivity.M;
+                                    long j7 = profileActivity.e1;
+                                    if (F.video_sizes.isEmpty()) {
+                                        num = null;
+                                    } else {
+                                        num = 1;
+                                    }
+                                    undoView.m(j7, num, 22);
+                                    TLRPC.User X15 = profileActivity.getMessagesController().X1(Long.valueOf(userConfig.n));
+                                    TLRPC.PhotoSize x = xf4.x(F.sizes, 800, false, null, false);
+                                    if (X15 != null) {
+                                        TLRPC.PhotoSize x2 = xf4.x(F.sizes, 90, false, null, false);
+                                        TLRPC.UserProfilePhoto userProfilePhoto = X15.photo;
+                                        userProfilePhoto.photo_id = F.id;
+                                        userProfilePhoto.photo_small = x2.location;
+                                        userProfilePhoto.photo_big = x.location;
+                                        userConfig.v(X15);
+                                        userConfig.u(true);
+                                        i7 = ((e) profileActivity).currentAccount;
+                                        uv7.f(i7).k(uv7.l0, new Object[0]);
+                                        profileActivity.p4(true);
+                                    }
+                                    lz8 lz8Var3 = profileActivity.o0;
+                                    lz8Var3.E0.g();
+                                    lz8Var3.L();
+                                    return;
+                                }
+                                return;
+                            } else if (i == 34) {
+                                i3 = ((e) profileActivity).currentAccount;
+                                if (oj7.s1(i3).x2()) {
+                                    i6 = ((e) profileActivity).currentAccount;
+                                    i5.b(i6);
+                                    return;
+                                }
+                                int realPosition2 = profileActivity.o0.getRealPosition();
+                                vt5 D2 = profileActivity.o0.D(realPosition2);
+                                if (D2 != null) {
+                                    i4 = ((e) profileActivity).currentAccount;
+                                    xf4.H(i4);
+                                    Drawable[] drawableArr = PhotoViewer.f9;
+                                    File L2 = xf4.L(D2.f, PhotoViewer.o0(D2), true, true);
+                                    if (D2.p == 2) {
+                                        z2 = true;
+                                    }
+                                    if (z2) {
+                                        vt5 G = profileActivity.o0.G(realPosition2);
+                                        i5 = ((e) profileActivity).currentAccount;
+                                        xf4.H(i5);
+                                        if (G == null) {
+                                            tL_fileLocationToBeDeprecated = null;
+                                        } else {
+                                            tL_fileLocationToBeDeprecated = G.f;
+                                        }
+                                        str = xf4.L(tL_fileLocationToBeDeprecated, PhotoViewer.o0(G), true, true).getAbsolutePath();
+                                    } else {
+                                        str = null;
+                                    }
+                                    profileActivity.r0.p(L2.getAbsolutePath(), str, z2);
+                                    return;
+                                }
+                                return;
+                            } else if (i == 35) {
+                                AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(0, profileActivity.A0, profileActivity.getParentActivity());
+                                lz8 lz8Var4 = profileActivity.o0;
+                                vt5 D3 = lz8Var4.D(lz8Var4.getRealPosition());
+                                if (D3 != null) {
+                                    byte b = D3.p;
+                                    de deVar4 = alertDialog$Builder4.a;
+                                    if (b == 2) {
+                                        r6 = 0;
+                                        deVar4.S = ki6.M0(2131754068, null);
+                                        deVar4.U = ki6.M0(2131754070, null);
+                                    } else {
+                                        r6 = 0;
+                                        deVar4.S = ki6.M0(2131754079, null);
+                                        deVar4.U = ki6.M0(2131754081, null);
+                                    }
+                                    alertDialog$Builder4.j(ki6.M0(2131751557, r6), new vd(this) {
+                                        public final i09 b;
+
+                                        {
+                                            this.b = this;
+                                        }
+
+                                        @Override
+                                        public final void o(defpackage.de r13, int r14) {
+                                            throw new UnsupportedOperationException("Method not decompiled: defpackage.g09.o(de, int):void");
+                                        }
+                                    });
+                                    alertDialog$Builder4.g(ki6.M0(2131752564, r6), r6);
+                                    profileActivity.showDialog(deVar4);
+                                    TextView textView4 = (TextView) deVar4.d(-1);
+                                    if (textView4 != null) {
+                                        izb.X(textView4, gyb.k7, profileActivity.A0);
+                                        return;
+                                    }
+                                    return;
+                                }
+                                return;
+                            } else if (i == 36) {
+                                profileActivity.j3();
+                                return;
+                            } else {
+                                return;
+                            }
+                        }
+                    } else {
+                        i2 = 16;
                     }
-                    if (currentListView2 != null && (i4 = iArr[1]) > 0) {
-                        currentListView2.scrollBy(0, i4);
+                    if (i == i2) {
+                        z2 = true;
                     }
+                    profileActivity.d3(z2);
                 }
             }
         }
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.W) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    @Override
-    public final void onStopNestedScroll(View view) {
-    }
-
-    @Override
-    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
     }
 }

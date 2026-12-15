@@ -1,98 +1,48 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class aj6 implements RequestDelegate {
+import org.telegram.messenger.a;
+public final class aj6 implements Runnable {
     public final byte a;
-    public final nj6 b;
+    public final qj6 b;
+    public final jq5 c;
 
-    public aj6(nj6 nj6Var, byte b) {
+    public aj6(qj6 qj6Var, jq5 jq5Var, byte b) {
         this.a = b;
-        this.b = nj6Var;
+        this.b = qj6Var;
+        this.c = jq5Var;
     }
 
     @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final nj6 nj6Var = this.b;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                nj6Var.getClass();
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        nj6 nj6Var2 = nj6Var;
-                        switch (b2) {
-                            case 0:
-                                nj6Var2.b.b(false);
-                                if (tL_error2 != null) {
-                                    m41.e0(tL_error2);
-                                    return;
-                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                    l4c.x(null, 2131743437, m41.b0(nj6Var2), null);
-                                    return;
-                                } else {
-                                    nj6Var2.finishFragment();
-                                    return;
-                                }
-                            default:
-                                if (tL_error2 != null) {
-                                    nj6Var2.b.b(false);
-                                    m41.e0(tL_error2);
-                                    return;
-                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                    nj6Var2.b.b(false);
-                                    l4c.x(null, 2131743437, m41.b0(nj6Var2), null);
-                                    return;
-                                } else {
-                                    nj6Var2.finishFragment();
-                                    return;
-                                }
+                qj6 qj6Var = this.b;
+                jq5 jq5Var = this.c;
+                if (qj6Var.H != null && qj6Var.getParentActivity() != null) {
+                    try {
+                        ((mo2) jq5Var).x();
+                        ((cff) a.j()).initializeMaps(a.b);
+                        ((mo2) qj6Var.H).p(new dx(qj6Var, (byte) 9));
+                        qj6Var.x0 = true;
+                        if (qj6Var.y0) {
+                            ((mo2) qj6Var.H).B();
+                            return;
                         }
+                        return;
+                    } catch (Exception e) {
+                        cg4.g(e, true);
+                        return;
                     }
-                });
+                }
                 return;
             default:
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        nj6 nj6Var2 = nj6Var;
-                        switch (b2) {
-                            case 0:
-                                nj6Var2.b.b(false);
-                                if (tL_error2 != null) {
-                                    m41.e0(tL_error2);
-                                    return;
-                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                    l4c.x(null, 2131743437, m41.b0(nj6Var2), null);
-                                    return;
-                                } else {
-                                    nj6Var2.finishFragment();
-                                    return;
-                                }
-                            default:
-                                if (tL_error2 != null) {
-                                    nj6Var2.b.b(false);
-                                    m41.e0(tL_error2);
-                                    return;
-                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                    nj6Var2.b.b(false);
-                                    l4c.x(null, 2131743437, m41.b0(nj6Var2), null);
-                                    return;
-                                } else {
-                                    nj6Var2.finishFragment();
-                                    return;
-                                }
-                        }
-                    }
-                });
+                qj6 qj6Var2 = this.b;
+                jq5 jq5Var2 = this.c;
+                try {
+                    ((mo2) jq5Var2).x();
+                } catch (Exception unused) {
+                }
+                bm.f3(new aj6(qj6Var2, jq5Var2, (byte) 0));
                 return;
         }
     }

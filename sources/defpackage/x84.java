@@ -153,7 +153,7 @@ public final class x84 {
             q(inputStream);
             return;
         }
-        zad.f("inputStream cannot be null");
+        bbd.f("inputStream cannot be null");
         throw null;
     }
 
@@ -376,7 +376,7 @@ public final class x84 {
                 mediaMetadataRetriever.release();
             }
         }
-        pfc.g("Reading EXIF from HEIF files is supported from SDK 28 and above");
+        rfc.g("Reading EXIF from HEIF files is supported from SDK 28 and above");
     }
 
     public final void f(defpackage.s84 r23, int r24, int r25) {
@@ -478,7 +478,7 @@ public final class x84 {
                             }
                             throw new IOException("Encountered invalid CRC value for PNG-EXIF chunk.\n recorded CRC value: " + readInt2 + ", calculated CRC value: " + crc32.getValue());
                         }
-                        throw new IOException("Failed to read given length for given PNG chunk type: " + awe.a(bArr2));
+                        throw new IOException("Failed to read given length for given PNG chunk type: " + cwe.a(bArr2));
                     }
                     int i2 = readInt + 4;
                     s84Var.a(i2);
@@ -603,7 +603,7 @@ public final class x84 {
                             x(new s84(bArr3));
                             return;
                         }
-                        throw new IOException("Failed to read given length for given PNG chunk type: " + awe.a(bArr2));
+                        throw new IOException("Failed to read given length for given PNG chunk type: " + cwe.a(bArr2));
                     }
                     if (readInt2 % 2 == 1) {
                         readInt2++;
@@ -693,7 +693,7 @@ public final class x84 {
                 th = th2;
             }
         } else {
-            zad.f("filename cannot be null");
+            bbd.f("filename cannot be null");
         }
     }
 
@@ -771,7 +771,7 @@ public final class x84 {
             }
             return;
         }
-        zad.f("inputstream shouldn't be null");
+        bbd.f("inputstream shouldn't be null");
     }
 
     public final void r(w84 w84Var) {
@@ -793,7 +793,7 @@ public final class x84 {
             }
             return;
         }
-        wu3.d(qs9.j(readInt, "Invalid first Ifd offset: "));
+        wu3.d(ss9.j(readInt, "Invalid first Ifd offset: "));
     }
 
     public final void s() {
@@ -801,7 +801,7 @@ public final class x84 {
         while (true) {
             HashMap[] hashMapArr = this.e;
             if (i < hashMapArr.length) {
-                StringBuilder l = qs9.l(i, "The size of tag group[", "]: ");
+                StringBuilder l = ss9.l(i, "The size of tag group[", "]: ");
                 l.append(hashMapArr[i].size());
                 Log.d("ExifInterface", l.toString());
                 for (Map.Entry entry : hashMapArr[i].entrySet()) {
@@ -859,8 +859,8 @@ public final class x84 {
                     t84 t84Var4 = (t84) hashMap.get("StripOffsets");
                     t84 t84Var5 = (t84) hashMap.get("StripByteCounts");
                     if (t84Var4 != null && t84Var5 != null) {
-                        long[] b = awe.b(t84Var4.g(this.g));
-                        long[] b2 = awe.b(t84Var5.g(this.g));
+                        long[] b = cwe.b(t84Var4.g(this.g));
+                        long[] b2 = cwe.b(t84Var5.g(this.g));
                         if (b != null && b.length != 0) {
                             if (b2 != null && b2.length != 0) {
                                 if (b.length != b2.length) {
@@ -1026,7 +1026,7 @@ public final class x84 {
         if (str != null) {
             o(str);
         } else {
-            zad.f("filename cannot be null");
+            bbd.f("filename cannot be null");
             throw null;
         }
     }
@@ -1039,7 +1039,7 @@ public final class x84 {
         if (file != null) {
             o(file.getAbsolutePath());
         } else {
-            zad.f("file cannot be null");
+            bbd.f("file cannot be null");
             throw null;
         }
     }

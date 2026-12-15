@@ -17,12 +17,12 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Level;
 import org.telegram.messenger.a;
 import org.telegram.messenger.secretmedia.ExtendedDefaultDataSourceFactory;
-public final class xj2 extends cr7 {
+public final class xj2 extends er7 {
     public static final zj2 l;
     public static final HashMap m;
     public final ExtendedDefaultDataSourceFactory e;
     public final p32 f;
-    public final glf g;
+    public final ilf g;
     public final HashMap h;
     public Pair i;
     public boolean j;
@@ -45,7 +45,7 @@ public final class xj2 extends cr7 {
         this.j = false;
         this.k = new AtomicInteger();
         this.f = new p32((byte) 13);
-        this.g = new glf((byte) 19);
+        this.g = new ilf((byte) 19);
         this.e = new ExtendedDefaultDataSourceFactory(a.b, "Mozilla/5.0 (X11; Linux x86_64; rv:10.0) Gecko/20150101 Firefox/47.0 (Chrome)");
     }
 
@@ -76,11 +76,11 @@ public final class xj2 extends cr7 {
     }
 
     @Override
-    public final ar7 d(yq7 yq7Var) {
+    public final cr7 d(ar7 ar7Var) {
         String str;
         int incrementAndGet = this.k.incrementAndGet();
-        StringBuilder l2 = qs9.l(incrementAndGet, "Request ", " ");
-        switch (yq7Var.g) {
+        StringBuilder l2 = ss9.l(incrementAndGet, "Request ", " ");
+        switch (ar7Var.g) {
             case 1:
                 str = "GET";
                 break;
@@ -135,12 +135,12 @@ public final class xj2 extends cr7 {
         }
         l2.append(str);
         l2.append(" ");
-        l2.append(yq7Var.f);
+        l2.append(ar7Var.f);
         l2.append(" ");
-        l2.append((String) yq7Var.i.get("range"));
+        l2.append((String) ar7Var.i.get("range"));
         Log.d("CAST_SERVER", l2.toString());
         try {
-            ar7 j = j(yq7Var);
+            cr7 j = j(ar7Var);
             m02 m02Var = j.e;
             m02Var.put("Access-Control-Allow-Origin", "*");
             m02Var.put("Access-Control-Max-Age", "3628800");
@@ -149,7 +149,7 @@ public final class xj2 extends cr7 {
             return j;
         } catch (Throwable unused) {
             Log.d("CAST_SERVER", "Error " + incrementAndGet);
-            ar7 b = cr7.b(29, "text/plain", "Error reading file");
+            cr7 b = er7.b(29, "text/plain", "Error reading file");
             m02 m02Var2 = b.e;
             m02Var2.put("Access-Control-Allow-Origin", "*");
             m02Var2.put("Access-Control-Max-Age", "3628800");
@@ -165,23 +165,23 @@ public final class xj2 extends cr7 {
         if (isEmpty) {
             if (z) {
                 try {
-                    cr7.c(this.a);
+                    er7.c(this.a);
                     ArrayList arrayList = new ArrayList((List) this.c.c);
                     int size = arrayList.size();
                     int i = 0;
                     while (i < size) {
                         Object obj = arrayList.get(i);
                         i++;
-                        uq7 uq7Var = (uq7) obj;
-                        cr7.c(uq7Var.a);
-                        cr7.c(uq7Var.b);
+                        wq7 wq7Var = (wq7) obj;
+                        er7.c(wq7Var.a);
+                        er7.c(wq7Var.b);
                     }
                     Thread thread = this.b;
                     if (thread != null) {
                         thread.join();
                     }
                 } catch (Exception e) {
-                    cr7.d.log(Level.SEVERE, "Could not stop all connections", (Throwable) e);
+                    er7.d.log(Level.SEVERE, "Could not stop all connections", (Throwable) e);
                 }
                 this.j = false;
             }
@@ -190,13 +190,13 @@ public final class xj2 extends cr7 {
                 e();
                 this.j = true;
             } catch (IOException e2) {
-                trb.c(e2);
+                vrb.c(e2);
             }
         }
     }
 
-    public final defpackage.ar7 j(defpackage.yq7 r40) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xj2.j(yq7):ar7");
+    public final defpackage.cr7 j(defpackage.ar7 r40) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xj2.j(ar7):cr7");
     }
 
     public final void k(File file, String str) {

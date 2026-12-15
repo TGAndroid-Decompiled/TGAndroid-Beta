@@ -1,6 +1,9 @@
 package defpackage;
 
-import android.os.Binder;
-public abstract class kp5 extends Binder implements lp5 {
-    public static final int a = 0;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public interface kp5 {
+    void a(xob xobVar, RectF rectF);
+
+    void e(Canvas canvas, RectF rectF);
 }

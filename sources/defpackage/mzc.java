@@ -1,43 +1,30 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.Shader;
-public final class mzc extends oh6 {
-    public final Paint M;
-    public final ozc N;
+import android.view.View;
+public final class mzc implements Runnable {
+    public final byte a;
+    public final qzc b;
 
-    public mzc(ozc ozcVar, ayb aybVar) {
-        super(aybVar);
-        this.N = ozcVar;
-        Paint paint = new Paint(1);
-        this.M = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+    public mzc(qzc qzcVar, byte b) {
+        this.a = b;
+        this.b = qzcVar;
     }
 
     @Override
-    public final void b(Canvas canvas, Path path) {
-        super.b(canvas, path);
-        ozc ozcVar = this.N;
-        RectF rectF = ozcVar.f;
-        if (ozcVar.o0 != null) {
-            canvas.saveLayer(rectF, null);
-            ozcVar.o0.c((ozcVar.getWidth() - ozcVar.o0.j()) / 2.0f, (rectF.bottom - bm.M(7.0f)) - ozcVar.o0.h(), 1.0f, -1, canvas);
-            Shader shader = this.x.getShader();
-            Paint paint = this.M;
-            paint.setShader(shader);
-            canvas.drawRect(rectF, paint);
-            canvas.restore();
+    public final void run() {
+        byte b = this.a;
+        qzc qzcVar = this.b;
+        switch (b) {
+            case 0:
+                li2 li2Var = qzcVar.a;
+                if (li2Var.getParent() instanceof View) {
+                    ((View) li2Var.getParent()).invalidate();
+                    return;
+                }
+                return;
+            default:
+                qzcVar.v();
+                return;
         }
-    }
-
-    @Override
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        this.N.a.invalidate();
     }
 }

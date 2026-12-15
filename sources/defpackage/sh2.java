@@ -41,7 +41,7 @@ public final class sh2 implements uf2 {
                 }
                 TLObject tLObject = (TLObject) arrayList.get(i3);
                 if (tLObject instanceof TLRPC.ChannelParticipant) {
-                    if (bb7.C1(((TLRPC.ChannelParticipant) tLObject).peer) == j) {
+                    if (db7.C1(((TLRPC.ChannelParticipant) tLObject).peer) == j) {
                         if (i == 1) {
                             tL_channelParticipant = new TLRPC.TL_channelParticipantAdmin();
                         } else {

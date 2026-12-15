@@ -3,7 +3,7 @@ package defpackage;
 import android.graphics.Point;
 import android.view.View;
 import java.util.ArrayList;
-public final class qk3 implements gj5, vf9 {
+public final class qk3 implements ij5, xf9 {
     public final om3 a;
 
     public qk3(om3 om3Var) {
@@ -11,9 +11,9 @@ public final class qk3 implements gj5, vf9 {
     }
 
     @Override
-    public final void a(hj5 hj5Var, long j) {
+    public final void a(jj5 jj5Var, long j) {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(zl7.a(-j, 0L));
+        arrayList.add(bm7.a(-j, 0L));
         om3 om3Var = this.a;
         im3 im3Var = om3Var.E2;
         if (om3Var.D2) {
@@ -31,18 +31,18 @@ public final class qk3 implements gj5, vf9 {
     }
 
     @Override
-    public final boolean mo5g(float f, float f2, int i, View view) {
-        boolean z = view instanceof h49;
+    public final boolean mo0g(float f, float f2, int i, View view) {
+        boolean z = view instanceof k49;
         om3 om3Var = this.a;
         if (z) {
-            h49 h49Var = (h49) view;
-            if (h49Var.o0) {
-                om3Var.j5(h49Var.getDialogId(), view);
+            k49 k49Var = (k49) view;
+            if (k49Var.o0) {
+                om3Var.j5(k49Var.getDialogId(), view);
                 return true;
             }
         }
         vl3 vl3Var = om3Var.D0;
-        xc9 xc9Var = vl3Var.b0;
+        zc9 zc9Var = vl3Var.b0;
         return om3Var.E4(view, i, f, vl3Var.e0);
     }
 

@@ -1,46 +1,46 @@
 package defpackage;
-public final class gm9 implements ov7 {
-    public final int a;
-    public final v6b b;
-    public final yl9 c;
-    public dm9 d;
-    public boolean e;
 
-    public gm9(int i, long j) {
-        this.a = i;
-        v6b v6bVar = new v6b(i, 0L, false);
-        this.b = v6bVar;
-        v6bVar.p = j;
-        yl9 yl9Var = new yl9(i, j, new mb7(this, (byte) 29));
-        yl9Var.x = true;
-        this.c = yl9Var;
-    }
+import org.telegram.tgnet.tl.TL_stars;
+public final class gm9 implements Runnable {
+    public final byte a = 1;
+    public final jm9 b;
+    public final TL_stars.TL_starGiftUnique c;
+    public final cnc[] d;
 
-    public final void a() {
-        if (this.e) {
-            return;
-        }
-        sv7.f(this.a).b(this, sv7.J3);
-        this.b.a();
-        this.c.q(false);
-        this.e = true;
-    }
-
-    public final void b() {
-        if (!this.e) {
-            return;
-        }
-        sv7.f(this.a).n(this, sv7.J3);
-        this.b.f();
-        this.c.i();
-        this.e = false;
+    public gm9(jm9 jm9Var, TL_stars.TL_starGiftUnique tL_starGiftUnique, cnc[] cncVarArr) {
+        this.b = jm9Var;
+        this.c = tL_starGiftUnique;
+        this.d = cncVarArr;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        dm9 dm9Var;
-        if (i == sv7.J3 && objArr[1] == this.b && (dm9Var = this.d) != null) {
-            dm9Var.run();
+    public final void run() {
+        byte b = this.a;
+        cnc[] cncVarArr = this.d;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+        jm9 jm9Var = this.b;
+        switch (b) {
+            case 0:
+                op1 op1Var = jm9Var.a2;
+                if (op1Var != null) {
+                    cncVarArr[0] = (cnc) op1Var.a(tL_starGiftUnique);
+                }
+                jm9Var.dismiss();
+                return;
+            default:
+                jm9Var.P1.c.s(tL_starGiftUnique);
+                cnc cncVar = cncVarArr[0];
+                if (cncVar != null) {
+                    cncVar.a(Boolean.TRUE);
+                    return;
+                }
+                return;
         }
+    }
+
+    public gm9(jm9 jm9Var, cnc[] cncVarArr, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        this.b = jm9Var;
+        this.d = cncVarArr;
+        this.c = tL_starGiftUnique;
     }
 }

@@ -1,6 +1,4 @@
 package defpackage;
-public abstract class tw4 extends sw4 {
-    public tw4(int i, Class cls, String str, String str2, int i2) {
-        super(i, gb1.NO_RECEIVER, cls, str, str2, i2);
-    }
+public interface tw4 extends kw4 {
+    int getArity();
 }

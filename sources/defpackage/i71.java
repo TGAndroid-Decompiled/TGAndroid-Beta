@@ -51,26 +51,26 @@ public final class i71 {
         if (i == 3) {
             return 6;
         }
-        return hoa.F;
+        return joa.F;
     }
 
     public static String f(int i) {
         if (i == 5) {
-            return ii6.G(1, "Minutes", new Object[0]);
+            return ki6.G(1, "Minutes", new Object[0]);
         }
         if (i == 3) {
-            return ii6.G(1, "Days", new Object[0]);
+            return ki6.G(1, "Days", new Object[0]);
         }
         if (i == 6) {
-            return ii6.G(2, "Days", new Object[0]);
+            return ki6.G(2, "Days", new Object[0]);
         }
         if (i == 0) {
-            return ii6.G(1, "Weeks", new Object[0]);
+            return ki6.G(1, "Weeks", new Object[0]);
         }
         if (i == 1) {
-            return ii6.G(1, "Months", new Object[0]);
+            return ki6.G(1, "Months", new Object[0]);
         }
-        return ii6.M0(2131753837, null);
+        return ki6.M0(2131753837, null);
     }
 
     public final int c(int i) {
@@ -79,12 +79,12 @@ public final class i71 {
         if (!z) {
             this.b = true;
             for (int i2 = 0; i2 < 4; i2++) {
-                iArr[i2] = hoa.q().getInt(qs9.j(i2, "keep_media_type_"), b(i2));
+                iArr[i2] = joa.q().getInt(ss9.j(i2, "keep_media_type_"), b(i2));
             }
         }
         int i3 = iArr[i];
         if (i3 == -1) {
-            return hoa.F;
+            return joa.F;
         }
         return i3;
     }
@@ -92,7 +92,7 @@ public final class i71 {
     public final ArrayList d(int i) {
         ArrayList arrayList = new ArrayList();
         HashSet hashSet = new HashSet();
-        SharedPreferences j = glc.h(this.a).j();
+        SharedPreferences j = ilc.h(this.a).j();
         String string = j.getString("keep_media_exceptions_" + i, "");
         if (TextUtils.isEmpty(string)) {
             return arrayList;
@@ -143,9 +143,9 @@ public final class i71 {
                 i = 0;
             } else {
                 long j = -keyAt;
-                TLRPC.Chat M0 = mj7.s1(i2).M0(Long.valueOf(j));
+                TLRPC.Chat M0 = oj7.s1(i2).M0(Long.valueOf(j));
                 if (M0 == null) {
-                    M0 = am7.a0(i2).Q(j);
+                    M0 = cm7.a0(i2).Q(j);
                 }
                 if (M0 == null) {
                     i = -1;
@@ -169,11 +169,11 @@ public final class i71 {
     }
 
     public final void h(int i, ArrayList arrayList) {
-        String j = qs9.j(i, "keep_media_exceptions_");
+        String j = ss9.j(i, "keep_media_exceptions_");
         boolean isEmpty = arrayList.isEmpty();
         int i2 = this.a;
         if (isEmpty) {
-            glc.h(i2).j().edit().remove(j).apply();
+            ilc.h(i2).j().edit().remove(j).apply();
             return;
         }
         int size = arrayList.size();
@@ -183,7 +183,7 @@ public final class i71 {
             allocate.putLong(((g71) arrayList.get(i3)).a);
             allocate.putInt(((g71) arrayList.get(i3)).b);
         }
-        glc.h(i2).j().edit().putString(j, Utilities.f(allocate.array())).apply();
+        ilc.h(i2).j().edit().putString(j, Utilities.f(allocate.array())).apply();
         allocate.clear();
     }
 }

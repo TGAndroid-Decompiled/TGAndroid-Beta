@@ -1,71 +1,82 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class n8d extends TLObject {
-    public static final int i = 0;
-    public String a;
-    public TLRPC.InputWebFileLocation b;
-    public ArrayList c;
-    public int d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class n8d extends FrameLayout implements zxb {
+    public final ImageView a;
+    public final TextView b;
+    public final ny0 c;
+    public qm d;
     public String e;
     public boolean f;
+    public ShapeDrawable h;
 
-    public static n8d a(double d, double d2, long j, int i2, int i3, int i4, int i5) {
-        ?? tLObject = new TLObject();
-        TLRPC.TL_inputWebFileGeoPointLocation tL_inputWebFileGeoPointLocation = new TLRPC.TL_inputWebFileGeoPointLocation();
-        tLObject.b = tL_inputWebFileGeoPointLocation;
-        TLRPC.TL_inputGeoPoint tL_inputGeoPoint = new TLRPC.TL_inputGeoPoint();
-        tL_inputWebFileGeoPointLocation.geo_point = tL_inputGeoPoint;
-        tL_inputWebFileGeoPointLocation.access_hash = j;
-        tL_inputGeoPoint.lat = d;
-        tL_inputGeoPoint._long = d2;
-        tL_inputWebFileGeoPointLocation.w = i2;
-        tL_inputWebFileGeoPointLocation.h = i3;
-        tL_inputWebFileGeoPointLocation.zoom = i4;
-        tL_inputWebFileGeoPointLocation.scale = i5;
-        tLObject.e = "image/png";
-        tLObject.a = String.format(Locale.US, "maps_%.6f_%.6f_%d_%d_%d_%d.png", Double.valueOf(d), Double.valueOf(d2), Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf(i4), Integer.valueOf(i5));
-        tLObject.c = new ArrayList();
-        return tLObject;
+    public n8d(Context context) {
+        super(context);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        addView(imageView, l3f.d(32, 32.0f, 19, 16.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        izb.X(textView, gyb.A6, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setMaxLines(1);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        addView(textView, l3f.d(-1, -2.0f, 55, 68.0f, 7.0f, 54.0f, 0.0f));
+        ny0 ny0Var = new ny0((byte) 12, context, this);
+        this.c = ny0Var;
+        izb.X(ny0Var, gyb.s6, null);
+        ny0Var.setTextSize(1, 13.0f);
+        ny0Var.setMaxLines(1);
+        ny0Var.setEllipsize(truncateAt);
+        ny0Var.setPivotX(0.0f);
+        addView(ny0Var, l3f.d(-1, -2.0f, 55, 68.0f, 30.0f, 54.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        imageView2.setScaleType(ImageView.ScaleType.CENTER);
+        imageView2.setImageResource(2131231250);
+        izb.s(imageView2, gyb.u6, null, PorterDuff.Mode.SRC_IN);
+        addView(imageView2, l3f.d(32, 32.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
     }
 
-    public static n8d b(TLRPC.GeoPoint geoPoint, int i2, int i3, int i4, int i5) {
-        return a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, i2, i3, i4, i5);
-    }
-
-    public static n8d c(TLRPC.WebDocument webDocument) {
-        if (webDocument instanceof TLRPC.TL_webDocument) {
-            ?? tLObject = new TLObject();
-            TLRPC.TL_webDocument tL_webDocument = (TLRPC.TL_webDocument) webDocument;
-            TLRPC.TL_inputWebFileLocation tL_inputWebFileLocation = new TLRPC.TL_inputWebFileLocation();
-            tLObject.b = tL_inputWebFileLocation;
-            String str = webDocument.url;
-            tLObject.a = str;
-            tL_inputWebFileLocation.url = str;
-            tL_inputWebFileLocation.access_hash = tL_webDocument.access_hash;
-            tLObject.d = tL_webDocument.size;
-            tLObject.e = tL_webDocument.mime_type;
-            tLObject.c = tL_webDocument.attributes;
-            return tLObject;
-        } else if (webDocument instanceof TLRPC.TL_webDocumentNoProxy) {
-            ?? tLObject2 = new TLObject();
-            TLRPC.TL_webDocumentNoProxy tL_webDocumentNoProxy = (TLRPC.TL_webDocumentNoProxy) webDocument;
-            TLRPC.TL_inputWebFileLocation tL_inputWebFileLocation2 = new TLRPC.TL_inputWebFileLocation();
-            tLObject2.b = tL_inputWebFileLocation2;
-            String str2 = webDocument.url;
-            tLObject2.a = str2;
-            tL_inputWebFileLocation2.url = str2;
-            tL_inputWebFileLocation2.access_hash = tL_webDocumentNoProxy.access_hash;
-            tLObject2.d = tL_webDocumentNoProxy.size;
-            tLObject2.e = tL_webDocumentNoProxy.mime_type;
-            tLObject2.c = tL_webDocumentNoProxy.attributes;
-            tLObject2.f = true;
-            return tLObject2;
-        } else {
-            return null;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.f) {
+            canvas.drawRect(bm.M(64.0f), getHeight() - 1, getWidth(), getHeight(), gyb.h0);
         }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(56.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            ShapeDrawable shapeDrawable = this.h;
+            if (shapeDrawable != null) {
+                gyb.A1(gyb.p1(0.1f, gyb.v0(null, gyb.A6, false)), shapeDrawable);
+                ImageView imageView = this.a;
+                if (imageView != null) {
+                    imageView.invalidate();
+                }
+            }
+        } catch (Exception e) {
+            cg4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

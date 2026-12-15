@@ -11,7 +11,7 @@ import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-public class v14 extends ViewGroup implements xxb {
+public class v14 extends ViewGroup implements zxb {
     public boolean E;
     public Boolean F;
     public float G;
@@ -27,8 +27,8 @@ public class v14 extends ViewGroup implements xxb {
     public boolean b;
     public final boolean c;
     public final mf0 d;
-    public final eb9 e;
-    public final xt8 f;
+    public final gb9 e;
+    public final zt8 f;
     public final boolean h;
     public final boolean n;
     public Long r;
@@ -44,13 +44,13 @@ public class v14 extends ViewGroup implements xxb {
         this.N = -1.0f;
         this.h = true;
         this.n = false;
-        setBackground(eyb.K(y14Var.k(), 0, 0));
-        eb9 eb9Var = new eb9(i, bm.M(24.0f), bm.M(24.0f), false, null);
-        this.e = eb9Var;
-        eb9Var.setBounds(bm.M(3.0f), bm.M(3.0f), bm.M(27.0f), bm.M(27.0f));
-        eb9Var.N(this);
-        eb9Var.F(true);
-        eb9Var.start();
+        setBackground(gyb.K(y14Var.k(), 0, 0));
+        gb9 gb9Var = new gb9(i, bm.M(24.0f), bm.M(24.0f), false, null);
+        this.e = gb9Var;
+        gb9Var.setBounds(bm.M(3.0f), bm.M(3.0f), bm.M(27.0f), bm.M(27.0f));
+        gb9Var.N(this);
+        gb9Var.F(true);
+        gb9Var.start();
         d();
     }
 
@@ -66,16 +66,16 @@ public class v14 extends ViewGroup implements xxb {
             mf0Var.setColorFilter(porterDuffColorFilter);
             mf0Var.invalidate();
         }
-        eb9 eb9Var = this.e;
-        if (eb9Var != null) {
-            eb9Var.setColorFilter(porterDuffColorFilter);
+        gb9 gb9Var = this.e;
+        if (gb9Var != null) {
+            gb9Var.setColorFilter(porterDuffColorFilter);
             invalidate();
         }
     }
 
     public final void a(Boolean bool) {
-        xt8 xt8Var = this.f;
-        if (xt8Var == null) {
+        zt8 zt8Var = this.f;
+        if (zt8Var == null) {
             return;
         }
         this.F = bool;
@@ -85,19 +85,19 @@ public class v14 extends ViewGroup implements xxb {
         }
         e(true);
         if (bool.booleanValue()) {
-            xt8Var.setImageResource(2131232254);
+            zt8Var.setImageResource(2131232254);
             return;
         }
         Drawable mutate = getResources().getDrawable(2131232236).mutate();
         mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
-        xt8Var.setImageDrawable(mutate);
+        zt8Var.setImageDrawable(mutate);
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(eyb.yf));
-        hashSet.add(Integer.valueOf(eyb.Af));
-        hashSet.add(Integer.valueOf(eyb.Fl));
+        hashSet.add(Integer.valueOf(gyb.yf));
+        hashSet.add(Integer.valueOf(gyb.Af));
+        hashSet.add(Integer.valueOf(gyb.Fl));
     }
 
     public final void b() {
@@ -114,7 +114,7 @@ public class v14 extends ViewGroup implements xxb {
     }
 
     public final void c() {
-        tt5 tt5Var;
+        vt5 vt5Var;
         TLRPC.PhotoSize x;
         TLRPC.InputStickerSet tL_inputStickerSetShortName;
         qm m;
@@ -128,7 +128,7 @@ public class v14 extends ViewGroup implements xxb {
                 if (this.s != null || this.r != null) {
                     mf0Var.c();
                     TLRPC.Document document = this.s;
-                    int i = glc.t0;
+                    int i = ilc.t0;
                     y14 y14Var = this.O;
                     if (document != null) {
                         m = qm.l(i, y14Var.S, document);
@@ -149,7 +149,7 @@ public class v14 extends ViewGroup implements xxb {
             if (d44Var != null) {
                 TLRPC.StickerSet stickerSet = d44Var.b;
                 if (stickerSet == null || (x = xf4.x(stickerSet.thumbs, 90, false, null, false)) == null) {
-                    tt5Var = null;
+                    vt5Var = null;
                 } else {
                     if (stickerSet.access_hash != 0) {
                         tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetID();
@@ -161,11 +161,11 @@ public class v14 extends ViewGroup implements xxb {
                     }
                     TLRPC.InputStickerSet inputStickerSet = tL_inputStickerSetShortName;
                     TLRPC.FileLocation fileLocation = x.location;
-                    tt5Var = tt5.h(fileLocation, x.size, null, null, null, 1, fileLocation.dc_id, inputStickerSet, x.type);
+                    vt5Var = vt5.h(fileLocation, x.size, null, null, null, 1, fileLocation.dc_id, inputStickerSet, x.type);
                 }
-                this.d.o(tt5Var, "24_24", null, null, this.w);
+                this.d.o(vt5Var, "24_24", null, null, this.w);
                 if (this.w.d != null) {
-                    qy6.d0(glc.t0).n0(this.w.d, false);
+                    sy6.d0(ilc.t0).n0(this.w.d, false);
                     this.w.d = null;
                 }
             }
@@ -189,21 +189,21 @@ public class v14 extends ViewGroup implements xxb {
         Drawable background = getBackground();
         y14 y14Var = this.O;
         int k = y14Var.k();
-        ayb aybVar = y14Var.s;
-        eyb.F1(background, k, false);
+        cyb cybVar = y14Var.s;
+        gyb.F1(background, k, false);
         if (y14Var.P) {
-            setColor(hp2.o(eyb.u0(eyb.Fl, aybVar), (int) (bm.U1(0.4f, 0.8f, this.H) * 255.0f)));
+            setColor(hp2.o(gyb.u0(gyb.Fl, cybVar), (int) (bm.U1(0.4f, 0.8f, this.H) * 255.0f)));
             return;
         }
-        setColor(hp2.f(this.H, eyb.u0(eyb.yf, aybVar), eyb.u0(eyb.Af, aybVar)));
+        setColor(hp2.f(this.H, gyb.u0(gyb.yf, cybVar), gyb.u0(gyb.Af, cybVar)));
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
-        eb9 eb9Var = this.e;
-        if (eb9Var != null && this.E) {
-            eb9Var.draw(canvas);
+        gb9 gb9Var = this.e;
+        if (gb9Var != null && this.E) {
+            gb9Var.draw(canvas);
         }
     }
 
@@ -232,30 +232,30 @@ public class v14 extends ViewGroup implements xxb {
             f3 = 1.0f;
         }
         this.G = f3;
-        xt8 xt8Var = this.f;
-        xt8Var.setScaleX(f3);
-        xt8Var.setScaleY(this.G);
-        xt8Var.setAlpha(this.G);
+        zt8 zt8Var = this.f;
+        zt8Var.setScaleX(f3);
+        zt8Var.setScaleY(this.G);
+        zt8Var.setAlpha(this.G);
         if (z) {
             i = 0;
         } else {
             i = 8;
         }
-        xt8Var.setVisibility(i);
+        zt8Var.setVisibility(i);
     }
 
     public final void f() {
-        xt8 xt8Var = this.f;
-        if (xt8Var != null && !xt8Var.h && (getDrawable() instanceof qm)) {
+        zt8 zt8Var = this.f;
+        if (zt8Var != null && !zt8Var.h && (getDrawable() instanceof qm)) {
             if (((qm) getDrawable()).c()) {
-                xt8Var.setImageReceiver(null);
-                xt8Var.setColor(this.O.Q);
+                zt8Var.setImageReceiver(null);
+                zt8Var.setColor(this.O.Q);
                 return;
             }
             hm hmVar = ((qm) getDrawable()).k;
             if (hmVar != null) {
-                xt8Var.setImageReceiver(hmVar);
-                xt8Var.invalidate();
+                zt8Var.setImageReceiver(hmVar);
+                zt8Var.invalidate();
             }
         }
     }
@@ -286,7 +286,7 @@ public class v14 extends ViewGroup implements xxb {
             ofFloat.addUpdateListener(new h02(this, (byte) 24));
             this.J.addListener(new a8((byte) 29, this, z));
             ValueAnimator valueAnimator2 = this.J;
-            if (bp5.d()) {
+            if (dp5.d()) {
                 j = 0;
             } else {
                 j = 350;
@@ -313,7 +313,7 @@ public class v14 extends ViewGroup implements xxb {
 
     @Override
     public final void invalidate() {
-        if (bp5.b(this)) {
+        if (dp5.b(this)) {
             return;
         }
         super.invalidate();
@@ -355,18 +355,18 @@ public class v14 extends ViewGroup implements xxb {
             } else {
                 TLRPC.Document document = this.s;
                 if (document != null) {
-                    contentDescription = bb7.V(document, null, null);
+                    contentDescription = db7.V(document, null, null);
                 } else {
                     Long l = this.r;
-                    if (l != null && (e = qm.e(glc.t0, l.longValue())) != null) {
-                        contentDescription = bb7.V(e, null, null);
+                    if (l != null && (e = qm.e(ilc.t0, l.longValue())) != null) {
+                        contentDescription = db7.V(e, null, null);
                     }
                 }
             }
         }
         Boolean bool = this.F;
         if (bool != null && !bool.booleanValue()) {
-            String M0 = ii6.M0(2131750790, null);
+            String M0 = ki6.M0(2131750790, null);
             if (contentDescription == null) {
                 contentDescription = M0;
             } else {
@@ -387,11 +387,11 @@ public class v14 extends ViewGroup implements xxb {
             int i6 = (i4 - i2) / 2;
             mf0Var.layout(i5 - (mf0Var.getMeasuredWidth() / 2), i6 - (mf0Var.getMeasuredHeight() / 2), (mf0Var.getMeasuredWidth() / 2) + i5, (mf0Var.getMeasuredHeight() / 2) + i6);
         }
-        xt8 xt8Var = this.f;
-        if (xt8Var != null) {
+        zt8 zt8Var = this.f;
+        if (zt8Var != null) {
             int i7 = i3 - i;
             int i8 = i4 - i2;
-            xt8Var.layout(i7 - xt8Var.getMeasuredWidth(), i8 - xt8Var.getMeasuredHeight(), i7, i8);
+            zt8Var.layout(i7 - zt8Var.getMeasuredWidth(), i8 - zt8Var.getMeasuredHeight(), i7, i8);
         }
     }
 
@@ -402,9 +402,9 @@ public class v14 extends ViewGroup implements xxb {
         if (mf0Var != null) {
             mf0Var.measure(View.MeasureSpec.makeMeasureSpec(bm.M(24.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(24.0f), 1073741824));
         }
-        xt8 xt8Var = this.f;
-        if (xt8Var != null) {
-            xt8Var.measure(View.MeasureSpec.makeMeasureSpec(bm.M(12.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(12.0f), 1073741824));
+        zt8 zt8Var = this.f;
+        if (zt8Var != null) {
+            zt8Var.measure(View.MeasureSpec.makeMeasureSpec(bm.M(12.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(12.0f), 1073741824));
         }
     }
 
@@ -506,8 +506,8 @@ public class v14 extends ViewGroup implements xxb {
     public final void updateColors() {
         y14 y14Var = this.O;
         try {
-            int u0 = eyb.u0(eyb.yf, y14Var.s);
-            int u02 = eyb.u0(eyb.Af, y14Var.s);
+            int u0 = gyb.u0(gyb.yf, y14Var.s);
+            int u02 = gyb.u0(gyb.Af, y14Var.s);
             int k = y14Var.k();
             if (u0 == this.K && u02 == this.L && k == this.M && this.N == this.H) {
                 return;
@@ -524,7 +524,7 @@ public class v14 extends ViewGroup implements xxb {
 
     @Override
     public final void invalidate(int i, int i2, int i3, int i4) {
-        if (bp5.b(this)) {
+        if (dp5.b(this)) {
             return;
         }
         super.invalidate(i, i2, i3, i4);
@@ -538,7 +538,7 @@ public class v14 extends ViewGroup implements xxb {
         this.h = false;
         this.n = z;
         if (z) {
-            setBackground(eyb.V(y14Var.k(), 8, 8));
+            setBackground(gyb.V(y14Var.k(), 8, 8));
         }
         mf0 mf0Var = new mf0(context);
         this.d = mf0Var;
@@ -563,14 +563,14 @@ public class v14 extends ViewGroup implements xxb {
         this.c = true;
         s14Var.setColorFilter(y14Var.getEmojiColorFilter());
         addView(s14Var);
-        int i = xt8.M;
-        xt8 xt8Var = new xt8(1, y14Var.s, context);
-        this.f = xt8Var;
-        xt8Var.setAlpha(0.0f);
-        xt8Var.setScaleX(0.0f);
-        xt8Var.setScaleY(0.0f);
+        int i = zt8.M;
+        zt8 zt8Var = new zt8(1, y14Var.s, context);
+        this.f = zt8Var;
+        zt8Var.setAlpha(0.0f);
+        zt8Var.setScaleX(0.0f);
+        zt8Var.setScaleY(0.0f);
         f();
-        addView(xt8Var);
+        addView(zt8Var);
         d();
     }
 
@@ -589,14 +589,14 @@ public class v14 extends ViewGroup implements xxb {
         this.c = true;
         vc0Var.setColorFilter(y14Var.getEmojiColorFilter());
         addView(vc0Var);
-        int i = xt8.M;
-        xt8 xt8Var = new xt8(1, y14Var.s, context);
-        this.f = xt8Var;
-        xt8Var.setAlpha(0.0f);
-        xt8Var.setScaleX(0.0f);
-        xt8Var.setScaleY(0.0f);
+        int i = zt8.M;
+        zt8 zt8Var = new zt8(1, y14Var.s, context);
+        this.f = zt8Var;
+        zt8Var.setAlpha(0.0f);
+        zt8Var.setScaleX(0.0f);
+        zt8Var.setScaleY(0.0f);
         f();
-        addView(xt8Var);
+        addView(zt8Var);
         d();
     }
 }

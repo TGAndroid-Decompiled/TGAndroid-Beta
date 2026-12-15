@@ -4,11 +4,11 @@ import android.content.Context;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.TextView;
-public final class k31 extends gd6 {
+public final class k31 extends id6 {
     public final byte M;
 
-    public k31(Context context, ayb aybVar, byte b) {
-        super(context, aybVar);
+    public k31(Context context, cyb cybVar, byte b) {
+        super(context, cybVar);
         this.M = b;
     }
 

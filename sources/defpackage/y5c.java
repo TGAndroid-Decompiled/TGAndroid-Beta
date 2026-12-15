@@ -1,22 +1,26 @@
 package defpackage;
-public enum y5c extends c7c {
+public enum y5c extends e7c {
     public y5c() {
-        super("MarkupDeclarationOpen", 43);
+        super("SelfClosingStartTag", 41);
     }
 
     @Override
-    public final void c(m4c m4cVar, ul1 ul1Var) {
-        if (ul1Var.k("--")) {
-            m4cVar.n.s();
-            m4cVar.c = c7c.i0;
-        } else if (ul1Var.l("DOCTYPE")) {
-            m4cVar.c = c7c.o0;
-        } else if (ul1Var.k("[CDATA[")) {
-            m4cVar.e();
-            m4cVar.c = c7c.E0;
-        } else {
-            m4cVar.m(this);
-            m4cVar.a(c7c.g0);
+    public final void c(o4c o4cVar, ul1 ul1Var) {
+        char d = ul1Var.d();
+        z4c z4cVar = e7c.a;
+        if (d != '>') {
+            if (d != 65535) {
+                o4cVar.m(this);
+                ul1Var.q();
+                o4cVar.c = e7c.X;
+                return;
+            }
+            o4cVar.l(this);
+            o4cVar.c = z4cVar;
+            return;
         }
+        o4cVar.i.l = true;
+        o4cVar.k();
+        o4cVar.c = z4cVar;
     }
 }

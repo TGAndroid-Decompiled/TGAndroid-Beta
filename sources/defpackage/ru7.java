@@ -1,49 +1,24 @@
 package defpackage;
 
-import java.io.File;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
 public final class ru7 {
-    public static final ru7[] g = new ru7[4];
-    public final int a;
-    public boolean c;
-    public boolean d;
-    public qu7 f;
-    public final qv4 b = new qv4(64, 0.75f, true, (byte) 2);
-    public final ArrayList e = new ArrayList();
+    public final ArrayList a;
+    public final String[] b;
+    public final HashSet c = new HashSet();
+    public int d;
+    public boolean e;
 
-    public ru7(int i) {
-        this.a = i;
-    }
-
-    public static ru7 b(int i) {
-        ru7[] ru7VarArr = g;
-        if (ru7VarArr[i] == null) {
-            ru7VarArr[i] = new ru7(i);
+    public ru7(String str, ArrayList arrayList) {
+        this.a = arrayList;
+        this.b = new String[arrayList.size()];
+        for (int i = 0; i < arrayList.size(); i++) {
+            HashSet hashSet = this.c;
+            String[] strArr = this.b;
+            String a = vu7.a((TLRPC.Message) arrayList.get(i), str);
+            strArr[i] = a;
+            hashSet.add(a);
         }
-        return ru7VarArr[i];
-    }
-
-    public final File a() {
-        return new File(a.h(), qs9.k(new StringBuilder("news_translations_"), this.a, ".dat"));
-    }
-
-    public final void c(Runnable runnable) {
-        if (this.c) {
-            if (runnable != null) {
-                runnable.run();
-                return;
-            }
-            return;
-        }
-        if (runnable != null) {
-            this.e.add(runnable);
-        }
-        if (this.d) {
-            return;
-        }
-        this.d = true;
-        Utilities.e.b(new qu7(this, (byte) 1));
     }
 }

@@ -1,61 +1,48 @@
 package defpackage;
-
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 public final class yq8 implements Runnable {
-    public final byte a = 1;
-    public final er8 b;
-    public final boolean c;
-    public final TLRPC.PollAnswer d;
-    public final e e;
-    public final ArrayList f;
+    public final byte a;
+    public final gr8 b;
 
-    public yq8(er8 er8Var, boolean z, TLRPC.PollAnswer pollAnswer, e eVar, ArrayList arrayList) {
-        this.b = er8Var;
-        this.c = z;
-        this.d = pollAnswer;
-        this.e = eVar;
-        this.f = arrayList;
+    public yq8(gr8 gr8Var, boolean z) {
+        this.a = (byte) 0;
+        this.b = gr8Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ArrayList arrayList = this.f;
-        e eVar = this.e;
-        TLRPC.PollAnswer pollAnswer = this.d;
-        boolean z = this.c;
-        er8 er8Var = this.b;
+        gr8 gr8Var = this.b;
         switch (b) {
             case 0:
-                if (!z) {
-                    eVar.getSendMessagesHelper().v0(er8Var.I, null, null);
-                } else {
-                    arrayList.remove(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(er8Var.I, arrayList, null);
+                bm.f3(new yq8(gr8Var, (byte) 3));
+                yd2 yd2Var = gr8Var.M;
+                if (yd2Var != null) {
+                    yd2Var.setVisibility(0);
+                    yd2 yd2Var2 = gr8Var.M;
+                    yd2Var2.g6 = null;
+                    yd2Var2.invalidate();
                 }
-                er8Var.b(true);
+                zu1 zu1Var = gr8Var.f0;
+                if (zu1Var != null) {
+                    bm.f3(zu1Var);
+                    gr8Var.f0 = null;
+                    return;
+                }
+                return;
+            case 1:
+                gr8Var.b(false);
+                return;
+            case 2:
+                gr8Var.b(false);
                 return;
             default:
-                if (!z) {
-                    ArrayList arrayList2 = new ArrayList(1);
-                    arrayList2.add(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(er8Var.I, arrayList2, null);
-                } else {
-                    arrayList.add(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(er8Var.I, arrayList, null);
-                }
-                er8Var.b(true);
+                gr8Var.c();
                 return;
         }
     }
 
-    public yq8(er8 er8Var, boolean z, e eVar, ArrayList arrayList, TLRPC.PollAnswer pollAnswer) {
-        this.b = er8Var;
-        this.c = z;
-        this.e = eVar;
-        this.f = arrayList;
-        this.d = pollAnswer;
+    public yq8(gr8 gr8Var, byte b) {
+        this.a = b;
+        this.b = gr8Var;
     }
 }

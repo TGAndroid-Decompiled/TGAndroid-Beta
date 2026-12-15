@@ -1,34 +1,60 @@
 package defpackage;
-public final class u3d implements zmc {
-    public final byte a;
-    public final z3d b;
 
-    public u3d(z3d z3dVar, byte b) {
+import java.util.ArrayList;
+public final class u3d implements cnc {
+    public final byte a;
+    public final Object b;
+
+    public u3d(Object obj, byte b) {
         this.a = b;
-        this.b = z3dVar;
+        this.b = obj;
     }
 
     @Override
     public final void a(Object obj) {
-        byte b = this.a;
-        z3d z3dVar = this.b;
-        switch (b) {
+        byte b;
+        CharSequence V;
+        vjc vjcVar;
+        byte b2;
+        byte b3 = this.a;
+        Object obj2 = this.b;
+        switch (b3) {
             case 0:
-                z3dVar.i0((zmc) obj);
-                return;
-            case 1:
-                String str = (String) obj;
-                if (str != null) {
-                    m41.b0(z3dVar).f0(str, false);
+                v3d v3dVar = (v3d) obj2;
+                if (((Integer) obj).intValue() == 0) {
+                    b = 12;
+                } else {
+                    b = 24;
+                }
+                if (v3dVar.a != b) {
+                    v3dVar.a = b;
+                    v3dVar.a0(v3dVar.getParentActivity());
+                    v3dVar.e0();
+                    id6 id6Var = v3dVar.h;
+                    if (v3dVar.s != null) {
+                        V = ki6.V(null, null, 2131742645, Integer.valueOf(b));
+                    } else {
+                        V = ki6.V(null, null, 2131742643, Integer.valueOf(b));
+                    }
+                    id6Var.setText(V);
                     return;
                 }
-                e41 I = m41.b0(z3dVar).I(2131623990, ii6.M0(2131742741, null), ii6.M0(2131742739, null));
-                I.j = 5000;
-                I.j();
-                z3dVar.a.h3.O(true);
+                return;
+            case 1:
+                o8d o8dVar = (o8d) obj2;
+                o8dVar.r = ((ArrayList) obj).size();
+                za zaVar = o8dVar.a;
+                if (zaVar != null && (vjcVar = zaVar.h3) != null && zaVar.H) {
+                    vjcVar.O(true);
+                    return;
+                }
                 return;
             default:
-                z3dVar.f0((Boolean) obj);
+                zdd zddVar = (zdd) obj2;
+                if (((h46) obj) == h46.d && ((b2 = zddVar.s) == 2 || b2 == 3)) {
+                    zddVar.s = (byte) 1;
+                }
+                zddVar.h.run();
                 return;
         }
     }

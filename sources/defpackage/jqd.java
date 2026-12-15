@@ -1,3 +1,9 @@
 package defpackage;
-public final class jqd extends wed {
+public abstract class jqd {
+    public static final cm5 a = new cm5((byte) 18);
+
+    public static final void a(f36 f36Var, rha rhaVar) {
+        rhaVar.getClass();
+        gy5.a(rhaVar.e(), aob.b);
+    }
 }

@@ -13,8 +13,8 @@ public final class s30 {
         this.a = i;
         this.b = i2;
         this.c = i3;
-        if (pmc.N(i3)) {
-            i4 = pmc.u(i3) * i2;
+        if (smc.N(i3)) {
+            i4 = smc.u(i3) * i2;
         } else {
             i4 = -1;
         }

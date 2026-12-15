@@ -101,11 +101,11 @@ public final class q71 implements Runnable {
                                                         ArrayList f1 = bm.f1();
                                                         File file = (File) f1.get(0);
                                                         file.getAbsolutePath();
-                                                        if (!TextUtils.isEmpty(hoa.d0)) {
+                                                        if (!TextUtils.isEmpty(joa.d0)) {
                                                             int size = f1.size();
                                                             for (int i2 = 0; i2 < size; i2++) {
                                                                 File file2 = (File) f1.get(i2);
-                                                                if (file2.getAbsolutePath().startsWith(hoa.d0)) {
+                                                                if (file2.getAbsolutePath().startsWith(joa.d0)) {
                                                                     file = file2;
                                                                 }
                                                             }

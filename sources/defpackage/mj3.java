@@ -1,5 +1,5 @@
 package defpackage;
-public final class mj3 implements tl7 {
+public final class mj3 implements vl7 {
     public final byte a;
     public final om3 b;
 
@@ -19,7 +19,7 @@ public final class mj3 implements tl7 {
                     z = false;
                 }
                 om3Var.W1 = z;
-                mj7.f1().edit().putBoolean("askAboutContacts", om3Var.W1).apply();
+                oj7.f1().edit().putBoolean("askAboutContacts", om3Var.W1).apply();
                 om3Var.C2(false);
                 return;
             default:
@@ -27,7 +27,7 @@ public final class mj3 implements tl7 {
                     z = false;
                 }
                 om3Var.W1 = z;
-                mj7.f1().edit().putBoolean("askAboutContacts", om3Var.W1).commit();
+                oj7.f1().edit().putBoolean("askAboutContacts", om3Var.W1).commit();
                 om3Var.C2(false);
                 return;
         }

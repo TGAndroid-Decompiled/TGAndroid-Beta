@@ -1,88 +1,85 @@
 package defpackage;
 
 import java.util.Map;
-public final class uia {
-    public static final tia Companion = new Object();
-    public static final x86[] d = {null, null, k3f.a(new op8())};
-    public final yia a;
-    public final x1c b;
-    public final Map c;
+public final class uia implements dz4 {
+    public static final uia a;
+    private static final rha descriptor;
 
-    public uia(int i, yia yiaVar, x1c x1cVar, Map map) {
-        if (1 == (i & 1)) {
-            this.a = yiaVar;
-            if ((i & 2) == 0) {
-                this.b = null;
-            } else {
-                this.b = x1cVar;
-            }
-            if ((i & 4) == 0) {
-                this.c = null;
-                return;
-            } else {
-                this.c = map;
-                return;
-            }
-        }
-        h7f.a(i, 1, sia.a.d());
-        throw null;
+    static {
+        ?? obj = new Object();
+        a = obj;
+        rp8 rp8Var = new rp8("com.google.firebase.sessions.SessionData", obj, 3);
+        rp8Var.j("sessionDetails", false);
+        rp8Var.j("backgroundTime", true);
+        rp8Var.j("processDataMap", true);
+        descriptor = rp8Var;
     }
 
-    public static uia a(uia uiaVar, yia yiaVar, x1c x1cVar, Map map, int i) {
-        if ((i & 1) != 0) {
-            yiaVar = uiaVar.a;
-        }
-        if ((i & 2) != 0) {
-            x1cVar = uiaVar.b;
-        }
-        if ((i & 4) != 0) {
-            map = uiaVar.c;
-        }
-        uiaVar.getClass();
-        yiaVar.getClass();
-        return new uia(yiaVar, x1cVar, map);
+    @Override
+    public final w36[] a() {
+        return new w36[]{yia.a, x5e.a(x1c.a), x5e.a((w36) wia.d[2].getValue())};
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void b(k40 k40Var, Object obj) {
+        wia wiaVar = (wia) obj;
+        wiaVar.getClass();
+        rha rhaVar = descriptor;
+        k40 a2 = k40Var.a(rhaVar);
+        z86[] z86VarArr = wia.d;
+        yia yiaVar = yia.a;
+        aja ajaVar = wiaVar.a;
+        Map map = wiaVar.c;
+        z1c z1cVar = wiaVar.b;
+        a2.i(rhaVar, 0, yiaVar, ajaVar);
+        if (a2.p(rhaVar) || z1cVar != null) {
+            a2.h(rhaVar, 1, x1c.a, z1cVar);
         }
-        if (!(obj instanceof uia)) {
-            return false;
+        if (a2.p(rhaVar) || map != null) {
+            a2.h(rhaVar, 2, (w36) z86VarArr[2].getValue(), map);
         }
-        uia uiaVar = (uia) obj;
-        if (ey5.a(this.a, uiaVar.a) && ey5.a(this.b, uiaVar.b) && ey5.a(this.c, uiaVar.c)) {
-            return true;
-        }
-        return false;
+        a2.l(rhaVar);
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2 = this.a.hashCode() * 31;
+    @Override
+    public final Object c(cwf cwfVar) {
+        rha rhaVar = descriptor;
+        cwf a2 = cwfVar.a(rhaVar);
+        z86[] z86VarArr = wia.d;
+        aja ajaVar = null;
+        boolean z = true;
         int i = 0;
-        x1c x1cVar = this.b;
-        if (x1cVar == null) {
-            hashCode = 0;
-        } else {
-            hashCode = x1cVar.hashCode();
+        z1c z1cVar = null;
+        Map map = null;
+        while (z) {
+            int b = a2.b(rhaVar);
+            if (b != -1) {
+                if (b != 0) {
+                    if (b != 1) {
+                        if (b == 2) {
+                            map = (Map) a2.j(rhaVar, 2, (w36) z86VarArr[2].getValue(), map);
+                            i |= 4;
+                        } else {
+                            throw new n36(b);
+                        }
+                    } else {
+                        z1cVar = (z1c) a2.j(rhaVar, 1, x1c.a, z1cVar);
+                        i |= 2;
+                    }
+                } else {
+                    ajaVar = (aja) a2.k(rhaVar, 0, yia.a, ajaVar);
+                    i |= 1;
+                }
+            } else {
+                z = false;
+            }
         }
-        int i2 = (hashCode2 + hashCode) * 31;
-        Map map = this.c;
-        if (map != null) {
-            i = map.hashCode();
-        }
-        return i2 + i;
+        a2.o(rhaVar);
+        return new wia(i, ajaVar, z1cVar, map);
     }
 
-    public final String toString() {
-        return "SessionData(sessionDetails=" + this.a + ", backgroundTime=" + this.b + ", processDataMap=" + this.c + ')';
-    }
-
-    public uia(yia yiaVar, x1c x1cVar, Map map) {
-        yiaVar.getClass();
-        this.a = yiaVar;
-        this.b = x1cVar;
-        this.c = map;
+    @Override
+    public final rha d() {
+        return descriptor;
     }
 }

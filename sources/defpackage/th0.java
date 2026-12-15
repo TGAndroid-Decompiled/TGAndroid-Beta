@@ -6,18 +6,18 @@ public abstract class th0 extends BasePendingResult implements uh0 {
     public final yo o;
     public final ap p;
 
-    public th0(ap apVar, phd phdVar) {
-        super(phdVar);
-        l7f.i(phdVar, "GoogleApiClient must not be null");
-        l7f.i(apVar, "Api must not be null");
+    public th0(ap apVar, rhd rhdVar) {
+        super(rhdVar);
+        n7f.i(rhdVar, "GoogleApiClient must not be null");
+        n7f.i(apVar, "Api must not be null");
         this.o = apVar.b;
         this.p = apVar;
     }
 
-    public abstract void n(z55 z55Var);
+    public abstract void n(b65 b65Var);
 
     public final void o(Status status) {
-        l7f.a("Failed result must not be success", !status.b());
+        n7f.a("Failed result must not be success", !status.b());
         a(d(status));
     }
 }

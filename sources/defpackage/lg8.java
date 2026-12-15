@@ -1,85 +1,49 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class lg8 extends nwa {
-    public int U;
-    public boolean V;
-    public final ng8 W;
+import android.view.KeyEvent;
+public final class lg8 implements gy4, m8, bk {
+    public final byte a;
+    public final pg8 b;
 
-    public lg8(ng8 ng8Var, Context context) {
-        super(context, null);
-        this.W = ng8Var;
+    public lg8(pg8 pg8Var, byte b) {
+        this.a = b;
+        this.b = pg8Var;
     }
 
     @Override
-    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lg8.onLayout(boolean, int, int, int, int):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        lg8 lg8Var;
-        int i3;
-        float f;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        int M = bm.M(20.0f);
-        int i4 = 0;
-        ng8 ng8Var = this.W;
-        if (M >= 0) {
-            if (!bm.E) {
-                size2 -= ng8Var.P.getEmojiPadding();
-                i2 = View.MeasureSpec.makeMeasureSpec(size2, 1073741824);
-            }
-        } else {
-            this.V = true;
-            ng8Var.P.k();
-            this.V = false;
-        }
-        int i5 = i2;
-        int childCount = getChildCount();
-        while (i4 < childCount) {
-            View childAt = this.getChildAt(i4);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                mx3 mx3Var = ng8Var.P;
-                if (mx3Var != null && mx3Var.n(childAt)) {
-                    if (!bm.E && !bm.R1()) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, 1073741824));
-                    } else if (bm.R1()) {
-                        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
-                        if (bm.R1()) {
-                            f = 200.0f;
-                        } else {
-                            f = 320.0f;
-                        }
-                        childAt.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(f), this.getPaddingTop() + (size2 - bm.m)), 1073741824));
-                    } else {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(this.getPaddingTop() + (size2 - bm.m), 1073741824));
-                    }
-                } else {
-                    lg8Var = this;
-                    i3 = i;
-                    lg8Var.measureChildWithMargins(childAt, i3, 0, i5, 0);
-                    i4++;
-                    this = lg8Var;
-                    i = i3;
-                }
-            }
-            lg8Var = this;
-            i3 = i;
-            i4++;
-            this = lg8Var;
-            i = i3;
+    public final void H(int i, int i2, boolean z) {
+        byte b = this.a;
+        pg8 pg8Var = this.b;
+        switch (b) {
+            case 3:
+                pg8Var.b0(pg8Var.b, pg8Var.c, z, i);
+                pg8Var.finishFragment();
+                return;
+            default:
+                pg8Var.b0(pg8Var.b, pg8Var.c, z, i);
+                pg8Var.finishFragment();
+                return;
         }
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.V) {
-            return;
+    public final boolean d(wu6 wu6Var) {
+        byte b = this.a;
+        pg8 pg8Var = this.b;
+        switch (b) {
+            case 0:
+                return pg8Var.b.containsValue(wu6Var);
+            default:
+                return pg8Var.b.containsValue(wu6Var);
         }
-        super.requestLayout();
+    }
+
+    @Override
+    public final void n(KeyEvent keyEvent) {
+        pg8 pg8Var;
+        o8 o8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (pg8Var = this.b).L) != null && o8Var.isShowing()) {
+            pg8Var.L.d(true);
+        }
     }
 }

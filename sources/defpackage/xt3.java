@@ -3,12 +3,12 @@ package defpackage;
 import java.util.ArrayList;
 public final class xt3 implements Runnable {
     public final byte a;
-    public final zmc b;
+    public final cnc b;
     public final ArrayList c;
 
-    public xt3(zmc zmcVar, ArrayList arrayList, byte b) {
+    public xt3(cnc cncVar, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = zmcVar;
+        this.b = cncVar;
         this.c = arrayList;
     }
 
@@ -16,14 +16,14 @@ public final class xt3 implements Runnable {
     public final void run() {
         byte b = this.a;
         ArrayList arrayList = this.c;
-        zmc zmcVar = this.b;
+        cnc cncVar = this.b;
         switch (b) {
             case 0:
-                zmcVar.a(arrayList);
+                cncVar.a(arrayList);
                 return;
             default:
-                if (zmcVar != null) {
-                    zmcVar.a(arrayList);
+                if (cncVar != null) {
+                    cncVar.a(arrayList);
                     return;
                 }
                 return;

@@ -1,20 +1,37 @@
 package defpackage;
-public final class vu6 {
-    public final String a;
-    public final ql4 b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public int f;
-    public boolean g;
-    public int h;
-    public boolean i;
 
-    public vu6(String str, long j, long j2, long j3, ql4 ql4Var) {
-        this.b = ql4Var;
-        this.a = str;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
+import java.util.ArrayList;
+public final class vu6 implements Runnable {
+    public final byte a;
+    public final wu6 b;
+
+    public vu6(wu6 wu6Var, byte b) {
+        this.a = b;
+        this.b = wu6Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        wu6 wu6Var = this.b;
+        switch (b) {
+            case 0:
+                wu6Var.d();
+                bm.f3(new vu6(wu6Var, (byte) 1));
+                return;
+            default:
+                wu6Var.X = false;
+                wu6Var.Y = false;
+                wu6Var.Z = null;
+                ArrayList arrayList = wu6Var.a0;
+                wu6Var.a0 = null;
+                if (arrayList != null) {
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        ((Runnable) arrayList.get(i)).run();
+                    }
+                    return;
+                }
+                return;
+        }
     }
 }

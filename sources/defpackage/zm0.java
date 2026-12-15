@@ -2,18 +2,18 @@ package defpackage;
 
 import android.graphics.Color;
 public final class zm0 extends xm0 {
-    public final ayb s;
+    public final cyb s;
 
-    public zm0(ayb aybVar, ayb aybVar2) {
-        super(aybVar);
-        this.s = aybVar2;
+    public zm0(cyb cybVar, cyb cybVar2) {
+        super(cybVar);
+        this.s = cybVar2;
     }
 
     @Override
     public final int A0() {
         int a = a(this.d);
-        ayb aybVar = this.s;
-        if (eyb.g1(aybVar) && Color.alpha(eyb.u0(eyb.qa, aybVar)) != 0) {
+        cyb cybVar = this.s;
+        if (gyb.g1(cybVar) && Color.alpha(gyb.u0(gyb.qa, cybVar)) != 0) {
             return 0;
         }
         return a;
@@ -22,8 +22,8 @@ public final class zm0 extends xm0 {
     @Override
     public final int M() {
         int a = a(this.c);
-        ayb aybVar = this.s;
-        if (eyb.g1(aybVar) && Color.alpha(eyb.u0(eyb.qa, aybVar)) != 0) {
+        cyb cybVar = this.s;
+        if (gyb.g1(cybVar) && Color.alpha(gyb.u0(gyb.qa, cybVar)) != 0) {
             return 0;
         }
         return a;
@@ -31,7 +31,7 @@ public final class zm0 extends xm0 {
 
     @Override
     public final float W0() {
-        if (eyb.g1(this.s)) {
+        if (gyb.g1(this.s)) {
             return bm.O(2.25f);
         }
         return this.n;
@@ -44,34 +44,34 @@ public final class zm0 extends xm0 {
 
     @Override
     public final int g1() {
-        ayb aybVar = this.s;
-        if (eyb.g1(aybVar)) {
-            return eyb.u0(eyb.sa, aybVar);
+        cyb cybVar = this.s;
+        if (gyb.g1(cybVar)) {
+            return gyb.u0(gyb.sa, cybVar);
         }
         return 0;
     }
 
     @Override
     public final int h1() {
-        ayb aybVar = this.s;
-        if (eyb.g1(aybVar)) {
-            return eyb.u0(eyb.ra, aybVar);
+        cyb cybVar = this.s;
+        if (gyb.g1(cybVar)) {
+            return gyb.u0(gyb.ra, cybVar);
         }
         return a(this.b);
     }
 
     @Override
     public final int j0() {
-        ayb aybVar = this.s;
-        if (eyb.g1(aybVar)) {
-            return eyb.u0(eyb.qa, aybVar);
+        cyb cybVar = this.s;
+        if (gyb.g1(cybVar)) {
+            return gyb.u0(gyb.qa, cybVar);
         }
         return 0;
     }
 
     @Override
     public final float r0() {
-        if (eyb.g1(this.s)) {
+        if (gyb.g1(this.s)) {
             return bm.O(1.0f);
         }
         return this.r;

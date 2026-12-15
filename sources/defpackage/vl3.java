@@ -4,22 +4,22 @@ import android.app.Activity;
 import android.graphics.Canvas;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class vl3 extends k6a {
-    public final j75 a1;
-    public final j75 b1;
+public final class vl3 extends m6a {
+    public final l75 a1;
+    public final l75 b1;
     public final om3 c1;
 
-    public vl3(om3 om3Var, Activity activity, om3 om3Var2, int i, int i2, int i3, long j, yi9 yi9Var) {
-        super(activity, om3Var2, i, i2, i3, j, yi9Var);
+    public vl3(om3 om3Var, Activity activity, om3 om3Var2, int i, int i2, int i3, long j, aj9 aj9Var) {
+        super(activity, om3Var2, i, i2, i3, j, aj9Var);
         this.c1 = om3Var;
-        this.a1 = new j75(2);
-        this.b1 = new j75(8);
+        this.a1 = new l75(2);
+        this.b1 = new l75(8);
     }
 
     public final void T() {
-        m45 m45Var;
-        m45Var = ((e) this.c1).glassEngine;
-        m45Var.g++;
+        o45 o45Var;
+        o45Var = ((e) this.c1).glassEngine;
+        o45Var.g++;
     }
 
     @Override
@@ -46,36 +46,36 @@ public final class vl3 extends k6a {
                 i2 = 0;
             }
             int i4 = i3 + i2;
-            int p1 = eyb.p1(0.7f, om3Var.getThemedColor(eyb.X5));
-            j75 j75Var = this.a1;
-            j75Var.b(p1);
-            j75Var.c(i4, 0);
-            j75Var.setBounds(0, 0, getMeasuredWidth(), i4 + M);
-            j75Var.draw(canvas);
+            int p1 = gyb.p1(0.7f, om3Var.getThemedColor(gyb.X5));
+            l75 l75Var = this.a1;
+            l75Var.b(p1);
+            l75Var.c(i4, 0);
+            l75Var.setBounds(0, 0, getMeasuredWidth(), i4 + M);
+            l75Var.draw(canvas);
         }
         if (om3Var.m4 > bm.M(32.0f)) {
-            int p12 = eyb.p1(0.9f, om3Var.getThemedColor(eyb.X5));
-            j75 j75Var2 = this.b1;
-            j75Var2.b(p12);
-            j75Var2.setBounds(0, getMeasuredHeight() - om3Var.m4, getMeasuredWidth(), getMeasuredHeight());
-            j75Var2.draw(canvas);
+            int p12 = gyb.p1(0.9f, om3Var.getThemedColor(gyb.X5));
+            l75 l75Var2 = this.b1;
+            l75Var2.b(p12);
+            l75Var2.setBounds(0, getMeasuredHeight() - om3Var.m4, getMeasuredWidth(), getMeasuredHeight());
+            l75Var2.draw(canvas);
         }
     }
 
     @Override
     public final void setAlpha(float f) {
-        m45 m45Var;
+        o45 o45Var;
         super.setAlpha(f);
-        m45Var = ((e) this.c1).glassEngine;
-        m45Var.g();
+        o45Var = ((e) this.c1).glassEngine;
+        o45Var.g();
     }
 
     @Override
     public final void setTranslationY(float f) {
         super.setTranslationY(f);
-        c5a c5aVar = this.c1.a0;
-        if (c5aVar != null) {
-            c5aVar.setTranslationY(f);
+        e5a e5aVar = this.c1.a0;
+        if (e5aVar != null) {
+            e5aVar.setTranslationY(f);
         }
     }
 

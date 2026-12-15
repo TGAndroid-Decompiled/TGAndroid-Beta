@@ -1,3 +1,5 @@
 package defpackage;
-public final class xm9 implements i79 {
+
+import android.content.res.Resources;
+public abstract class xm9 extends Resources {
 }

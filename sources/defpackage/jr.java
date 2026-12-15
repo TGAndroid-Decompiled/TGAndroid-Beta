@@ -12,9 +12,9 @@ public final class jr implements Runnable {
     public final Object c;
     public final Object d;
 
-    public jr(qy6 qy6Var, ArrayList arrayList, int i) {
+    public jr(sy6 sy6Var, ArrayList arrayList, int i) {
         this.a = (byte) 3;
-        this.d = qy6Var;
+        this.d = sy6Var;
         this.c = arrayList;
         this.b = i;
     }
@@ -55,12 +55,12 @@ public final class jr implements Runnable {
                     ((ug2) arrayList.get(i)).a.m(this.b);
                     i++;
                 }
-                bm.f3(new oo6(this, arrayList, (byte) 14));
+                bm.f3(new qo6(this, arrayList, (byte) 14));
                 return;
             case 4:
                 ArrayList arrayList2 = (ArrayList) this.c;
                 while (i < arrayList2.size()) {
-                    if (!((String) this.d).equals(((bb7) arrayList2.get(i)).T0())) {
+                    if (!((String) this.d).equals(((db7) arrayList2.get(i)).T0())) {
                         arrayList2.remove(i);
                         i--;
                     }
@@ -72,14 +72,14 @@ public final class jr implements Runnable {
                 }
                 return;
             case 5:
-                DynamiteClearcutLogger.zza((DynamiteClearcutLogger) this.d).zza(this.b, (qhe) this.c);
+                DynamiteClearcutLogger.zza((DynamiteClearcutLogger) this.d).zza(this.b, (she) this.c);
                 return;
             default:
-                ksd ksdVar = (ksd) this.c;
-                h27 h27Var = (h27) this.d;
+                msd msdVar = (msd) this.c;
+                j27 j27Var = (j27) this.d;
                 int i3 = this.b;
-                synchronized (ksdVar.d) {
-                    ksdVar.U(h27Var, i3);
+                synchronized (msdVar.d) {
+                    msdVar.U(j27Var, i3);
                 }
                 return;
         }

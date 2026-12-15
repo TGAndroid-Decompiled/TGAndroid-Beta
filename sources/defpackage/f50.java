@@ -5,7 +5,7 @@ public final class f50 extends Exception {
     public final is4 c;
 
     public f50(int i, is4 is4Var, boolean z) {
-        super(qs9.j(i, "AudioTrack write failed: "));
+        super(ss9.j(i, "AudioTrack write failed: "));
         this.b = z;
         this.a = i;
         this.c = is4Var;

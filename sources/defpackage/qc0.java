@@ -5,7 +5,7 @@ import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
-public final class qc0 extends naa {
+public final class qc0 extends paa {
     public boolean f2;
     public final xc0 g2;
 
@@ -26,10 +26,10 @@ public final class qc0 extends naa {
         xc0 xc0Var = this.g2;
         if (z2) {
             i2 = ((e) xc0Var).currentAccount;
-            tL_emojiList = qy6.d0(i2).M1;
+            tL_emojiList = sy6.d0(i2).M1;
         } else {
             i = ((e) xc0Var).currentAccount;
-            tL_emojiList = qy6.d0(i).N1;
+            tL_emojiList = sy6.d0(i).N1;
         }
         long j2 = 0;
         if (tL_emojiList != null) {

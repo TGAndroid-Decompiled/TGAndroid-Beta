@@ -1,25 +1,28 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class j2b implements DialogInterface.OnDismissListener {
+import org.telegram.tgnet.TLRPC;
+public final class j2b implements Runnable {
     public final byte a;
-    public final t4b b;
+    public final v4b b;
+    public final TLRPC.TL_payments_paymentResult c;
 
-    public j2b(t4b t4bVar, byte b) {
+    public j2b(v4b v4bVar, TLRPC.TL_payments_paymentResult tL_payments_paymentResult, byte b) {
         this.a = b;
-        this.b = t4bVar;
+        this.b = v4bVar;
+        this.c = tL_payments_paymentResult;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        t4b t4bVar = this.b;
+        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = this.c;
+        v4b v4bVar = this.b;
         switch (b) {
             case 0:
-                t4bVar.b2.setLoading(false);
+                oj7.s1(v4bVar.a).Z3(tL_payments_paymentResult.updates, false);
                 return;
             default:
-                t4bVar.b2.setLoading(false);
+                oj7.s1(v4bVar.a).Z3(tL_payments_paymentResult.updates, false);
                 return;
         }
     }

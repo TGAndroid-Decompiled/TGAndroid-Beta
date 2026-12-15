@@ -5,7 +5,7 @@ import android.graphics.drawable.Drawable;
 import android.widget.FrameLayout;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.c;
-public final class hz1 implements o15 {
+public final class hz1 implements q15 {
     public final byte a;
     public final c b;
     public final FrameLayout c;
@@ -29,11 +29,11 @@ public final class hz1 implements o15 {
                 int[] iArr2 = new int[2];
                 frameLayout.getLocationInWindow(iArr);
                 ChatActivityEnterView chatActivityEnterView = cVar.a;
-                nwa nwaVar = chatActivityEnterView.b2;
-                nwaVar.getLocationInWindow(iArr2);
+                pwa pwaVar = chatActivityEnterView.b2;
+                pwaVar.getLocationInWindow(iArr2);
                 canvas.save();
                 canvas.translate(iArr2[0] - iArr[0], iArr2[1] - iArr[1]);
-                Drawable backgroundImage = nwaVar.getBackgroundImage();
+                Drawable backgroundImage = pwaVar.getBackgroundImage();
                 if (backgroundImage != null) {
                     backgroundImage.draw(canvas);
                 }
@@ -52,11 +52,11 @@ public final class hz1 implements o15 {
                 int[] iArr4 = new int[2];
                 frameLayout.getLocationInWindow(iArr3);
                 ChatActivityEnterView chatActivityEnterView2 = cVar.a;
-                nwa nwaVar2 = chatActivityEnterView2.b2;
-                nwaVar2.getLocationInWindow(iArr4);
+                pwa pwaVar2 = chatActivityEnterView2.b2;
+                pwaVar2.getLocationInWindow(iArr4);
                 canvas.save();
                 canvas.translate(iArr4[0] - iArr3[0], iArr4[1] - iArr3[1]);
-                Drawable backgroundImage2 = nwaVar2.getBackgroundImage();
+                Drawable backgroundImage2 = pwaVar2.getBackgroundImage();
                 if (backgroundImage2 != null) {
                     backgroundImage2.draw(canvas);
                 }

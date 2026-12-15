@@ -1,28 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class d68 extends nx3 {
-    public final byte i2;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class d68 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final e68 b;
 
-    public d68(Context context, byte b) {
-        super(context);
-        this.i2 = b;
+    public d68(e68 e68Var, byte b) {
+        this.a = b;
+        this.b = e68Var;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.i2;
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.i2) {
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        e68 e68Var = this.b;
+        switch (b) {
             case 0:
-                return false;
+                e68Var.K = null;
+                e68Var.f.f(new j28(this, (byte) 2));
+                return;
             default:
-                return super.onTouchEvent(motionEvent);
+                e68Var.f.f(new j28(this, (byte) 3));
+                return;
         }
     }
 }

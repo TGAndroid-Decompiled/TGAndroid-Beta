@@ -1,81 +1,49 @@
 package defpackage;
-public final class qo7 {
-    public int a;
-    public String b;
-    public int c;
-    public int d;
-    public byte e;
-    public int f;
-    public int g;
+public final class qo7 implements lm7 {
+    public final long a;
+    public final long b;
+    public final long c;
 
-    public final boolean a(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        if ((i & (-2097152)) != -2097152 || (i2 = (i >>> 19) & 3) == 1 || (i3 = (i >>> 17) & 3) == 0 || (i4 = (i >>> 12) & 15) == 0 || i4 == 15 || (i5 = (i >>> 10) & 3) == 3) {
+    public qo7(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+    }
+
+    @Override
+    public final is4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof qo7)) {
             return false;
         }
-        this.a = i2;
-        this.b = sqd.a[3 - i3];
-        int i8 = sqd.b[i5];
-        this.d = i8;
-        byte b = 2;
-        if (i2 == 2) {
-            i8 /= 2;
-            this.d = i8;
-        } else if (i2 == 0) {
-            i8 /= 4;
-            this.d = i8;
+        qo7 qo7Var = (qo7) obj;
+        if (this.a == qo7Var.a && this.b == qo7Var.b && this.c == qo7Var.c) {
+            return true;
         }
-        int i9 = (i >>> 9) & 1;
-        int i10 = 1152;
-        if (i3 != 1) {
-            if (i3 != 2) {
-                if (i3 == 3) {
-                    i10 = 384;
-                } else {
-                    jd8.h();
-                    return false;
-                }
-            }
-        } else if (i2 != 3) {
-            i10 = 576;
-        }
-        this.g = i10;
-        if (i3 == 3) {
-            if (i2 == 3) {
-                i7 = sqd.c[i4 - 1];
-            } else {
-                i7 = sqd.d[i4 - 1];
-            }
-            this.f = i7;
-            this.c = e37.y(i7, 12, i8, i9) << 2;
-        } else {
-            int i11 = 144;
-            if (i2 == 3) {
-                if (i3 == 2) {
-                    i6 = sqd.e[i4 - 1];
-                } else {
-                    i6 = sqd.f[i4 - 1];
-                }
-                this.f = i6;
-                this.c = e37.y(i6, 144, i8, i9);
-            } else {
-                int i12 = sqd.g[i4 - 1];
-                this.f = i12;
-                if (i3 == 1) {
-                    i11 = 72;
-                }
-                this.c = e37.y(i11, i12, i8, i9);
-            }
-        }
-        if (((i >> 6) & 3) == 3) {
-            b = 1;
-        }
-        this.e = b;
-        return true;
+        return false;
+    }
+
+    public final int hashCode() {
+        int b = h4f.b(this.b);
+        return h4f.b(this.c) + ((b + ((h4f.b(this.a) + 527) * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "Mp4Timestamp: creation time=" + this.a + ", modification time=" + this.b + ", timescale=" + this.c;
+    }
+
+    @Override
+    public final void b(tz6 tz6Var) {
     }
 }

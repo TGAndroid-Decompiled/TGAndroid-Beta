@@ -1,27 +1,50 @@
 package defpackage;
-public final class b77 implements Runnable {
-    public final byte a;
-    public final k77 b;
 
-    public b77(k77 k77Var, byte b) {
-        this.a = b;
-        this.b = k77Var;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+public final class b77 extends m77 {
+    public final byte E = 1;
+    public final Object F;
+
+    public b77(zv0 zv0Var, zv0 zv0Var2, FrameLayout frameLayout, long j) {
+        super(zv0Var2, frameLayout, j, true);
+        this.F = zv0Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        k77 k77Var = this.b;
+    public final void f(String str, boolean z, boolean z2) {
+        byte b = this.E;
+        Object obj = this.F;
         switch (b) {
             case 0:
-                k77Var.e();
-                return;
-            case 1:
-                k77.k(k77Var.q, true, true);
-                return;
+                if (z2) {
+                    zv0.a0((zv0) obj).setSearchFieldText("");
+                    return;
+                } else {
+                    super.f(str, z, z2);
+                    return;
+                }
             default:
-                k77Var.e();
-                return;
+                u02 u02Var = (u02) obj;
+                zcb zcbVar = u02Var.M1;
+                if (this.e.isEmpty()) {
+                    if (zcbVar.getVisibility() != 4) {
+                        zcbVar.setVisibility(4);
+                        return;
+                    }
+                    return;
+                } else if (z2) {
+                    u02Var.r1.L.setText("");
+                    return;
+                } else {
+                    super.f(str, z, z2);
+                    return;
+                }
         }
+    }
+
+    public b77(u02 u02Var, e eVar, my0 my0Var, long j) {
+        super(eVar, my0Var, j, false);
+        this.F = u02Var;
     }
 }

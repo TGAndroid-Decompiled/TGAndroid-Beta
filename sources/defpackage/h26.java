@@ -1,27 +1,22 @@
 package defpackage;
-
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-public final class h26 implements DialogInterface.OnCancelListener {
-    public final byte a;
-    public final k5 b;
-    public final int c;
-
-    public h26(k5 k5Var, int i, byte b) {
-        this.a = b;
-        this.b = k5Var;
-        this.c = i;
-    }
+public final class h26 extends vw4 implements lw4 {
+    public static final h26 a = new vw4(3, i26.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        switch (this.a) {
-            case 0:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
-                return;
-            default:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
-                return;
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        Object v;
+        i26 i26Var = (i26) obj;
+        if (obj2 == null) {
+            int i = i26.c;
+            do {
+                v = i26Var.v();
+                if (!(v instanceof tv5)) {
+                    throw null;
+                }
+            } while (i26Var.K(v) < 0);
+            w1f.c(i26Var, true, new rk6());
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

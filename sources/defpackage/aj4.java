@@ -10,7 +10,7 @@ import org.telegram.tgnet.tl.TL_chatlists;
 import org.telegram.ui.ActionBar.e;
 public final class aj4 extends wz0 {
     public int O1;
-    public final ri7 P1;
+    public final ti7 P1;
     public final ArrayList Q1;
     public final FrameLayout R1;
     public zi4 S1;
@@ -18,30 +18,30 @@ public final class aj4 extends wz0 {
     public final ArrayList U1;
     public final ArrayList V1;
 
-    public aj4(e eVar, ri7 ri7Var, ArrayList arrayList) {
+    public aj4(e eVar, ti7 ti7Var, ArrayList arrayList) {
         super(eVar, false);
         ArrayList arrayList2 = new ArrayList();
         this.Q1 = arrayList2;
         this.U1 = new ArrayList();
         this.V1 = new ArrayList();
-        this.P1 = ri7Var;
+        this.P1 = ti7Var;
         if (arrayList != null) {
             arrayList2.addAll(arrayList);
         }
         X0(false);
         this.k1.setTitle(U0(null));
-        H(eyb.v0(null, eyb.b5, false));
+        H(gyb.v0(null, gyb.b5, false));
         this.O1 = this.F0;
         TextView textView = new TextView(getContext());
         this.T1 = textView;
         textView.setTextSize(1, 14.0f);
-        gzb.X(textView, eyb.Bi, null);
+        izb.X(textView, gyb.Bi, null);
         textView.setTypeface(bm.o());
-        textView.setBackground(wxb.f(eyb.xi, 8.0f));
-        textView.setText(ii6.M0(2131750600, null));
+        textView.setBackground(yxb.f(gyb.xi, 8.0f));
+        textView.setText(ki6.M0(2131750600, null));
         textView.setGravity(17);
         textView.setOnClickListener(new vh3(this, (byte) 12));
-        FrameLayout.LayoutParams d = j3f.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 10.0f);
+        FrameLayout.LayoutParams d = l3f.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 10.0f);
         int i = d.leftMargin;
         int i2 = this.s0;
         d.leftMargin = i + i2;
@@ -49,21 +49,21 @@ public final class aj4 extends wz0 {
         this.b.addView(textView, d);
         FrameLayout frameLayout = new FrameLayout(getContext());
         this.R1 = frameLayout;
-        this.b.addView(frameLayout, j3f.d(-1, 100.0f, 80, 6.0f, 0.0f, 6.0f, 0.0f));
+        this.b.addView(frameLayout, l3f.d(-1, 100.0f, 80, 6.0f, 0.0f, 6.0f, 0.0f));
         W0();
     }
 
-    public static void V0(e eVar, ri7 ri7Var, wy3 wy3Var) {
+    public static void V0(e eVar, ti7 ti7Var, wy3 wy3Var) {
         long currentTimeMillis = System.currentTimeMillis();
         TL_chatlists.TL_chatlists_getExportedInvites tL_chatlists_getExportedInvites = new TL_chatlists.TL_chatlists_getExportedInvites();
         TL_chatlists.TL_inputChatlistDialogFilter tL_inputChatlistDialogFilter = new TL_chatlists.TL_inputChatlistDialogFilter();
         tL_chatlists_getExportedInvites.chatlist = tL_inputChatlistDialogFilter;
-        tL_inputChatlistDialogFilter.filter_id = ri7Var.a;
-        eVar.getConnectionsManager().sendRequest(tL_chatlists_getExportedInvites, new ou0(eVar, ri7Var, wy3Var, currentTimeMillis, (byte) 1));
+        tL_inputChatlistDialogFilter.filter_id = ti7Var.a;
+        eVar.getConnectionsManager().sendRequest(tL_chatlists_getExportedInvites, new ou0(eVar, ti7Var, wy3Var, currentTimeMillis, (byte) 1));
     }
 
     @Override
-    public final dg9 B0(eg9 eg9Var) {
+    public final fg9 B0(gg9 gg9Var) {
         zi4 zi4Var = new zi4(this);
         this.S1 = zi4Var;
         return zi4Var;
@@ -75,31 +75,31 @@ public final class aj4 extends wz0 {
     }
 
     @Override
-    public final void K0(nwa nwaVar) {
-        eg9 eg9Var = this.j1;
-        eg9Var.setOverScrollMode(2);
-        eg9Var.setOnItemClickListener(new u(this, (byte) 28));
+    public final void K0(pwa pwaVar) {
+        gg9 gg9Var = this.j1;
+        gg9Var.setOverScrollMode(2);
+        gg9Var.setOnItemClickListener(new u(this, (byte) 28));
         ve3 ve3Var = new ve3();
         ve3Var.m = false;
         ve3Var.C = false;
         ve3Var.o(f73.h);
         ve3Var.n(350L);
-        eg9Var.setItemAnimator(ve3Var);
+        gg9Var.setItemAnimator(ve3Var);
     }
 
     public final void T0() {
-        ri7 ri7Var;
+        ti7 ti7Var;
         e eVar;
         ArrayList<TLRPC.InputPeer> arrayList = new ArrayList<>();
         int i = 0;
         while (true) {
-            ri7Var = this.P1;
-            int size = ri7Var.h.size();
+            ti7Var = this.P1;
+            int size = ti7Var.h.size();
             eVar = this.n1;
             if (i >= size) {
                 break;
             }
-            long longValue = ((Long) ri7Var.h.get(i)).longValue();
+            long longValue = ((Long) ti7Var.h.get(i)).longValue();
             if (longValue < 0 && nj4.k0(eVar.getMessagesController().M0(Long.valueOf(-longValue)))) {
                 arrayList.add(eVar.getMessagesController().j1(longValue));
             }
@@ -107,33 +107,33 @@ public final class aj4 extends wz0 {
         }
         if (arrayList.isEmpty()) {
             dismiss();
-            eVar.presentFragment(new ki4(ri7Var, null));
+            eVar.presentFragment(new ki4(ti7Var, null));
             return;
         }
         TL_chatlists.TL_chatlists_exportChatlistInvite tL_chatlists_exportChatlistInvite = new TL_chatlists.TL_chatlists_exportChatlistInvite();
         TL_chatlists.TL_inputChatlistDialogFilter tL_inputChatlistDialogFilter = new TL_chatlists.TL_inputChatlistDialogFilter();
         tL_chatlists_exportChatlistInvite.chatlist = tL_inputChatlistDialogFilter;
-        tL_inputChatlistDialogFilter.filter_id = ri7Var.a;
+        tL_inputChatlistDialogFilter.filter_id = ti7Var.a;
         tL_chatlists_exportChatlistInvite.peers = arrayList;
         tL_chatlists_exportChatlistInvite.title = "";
         eVar.getConnectionsManager().sendRequest(tL_chatlists_exportChatlistInvite, new tf(this, (byte) 27));
     }
 
-    public final CharSequence U0(lza lzaVar) {
+    public final CharSequence U0(nza nzaVar) {
         Object obj;
         Paint.FontMetricsInt fontMetricsInt;
-        ri7 ri7Var = this.P1;
-        if (ri7Var != null) {
-            if (lzaVar == null) {
+        ti7 ti7Var = this.P1;
+        if (ti7Var != null) {
+            if (nzaVar == null) {
                 fontMetricsInt = null;
             } else {
-                fontMetricsInt = lzaVar.getPaint().getFontMetricsInt();
+                fontMetricsInt = nzaVar.getPaint().getFontMetricsInt();
             }
-            obj = bb7.E5(ry3.m(new SpannableStringBuilder(ri7Var.b), fontMetricsInt, false, null, 0), ri7Var.c, fontMetricsInt, false);
+            obj = db7.E5(ry3.m(new SpannableStringBuilder(ti7Var.b), fontMetricsInt, false, null, 0), ti7Var.c, fontMetricsInt, false);
         } else {
             obj = "";
         }
-        return ii6.V(null, null, 2131750597, obj);
+        return ki6.V(null, null, 2131750597, obj);
     }
 
     public final void W0() {
@@ -190,7 +190,7 @@ public final class aj4 extends wz0 {
         int v0;
         super.l0();
         try {
-            if (this.F0 == this.O1 && (v0 = eyb.v0(null, eyb.b5, false)) != this.F0) {
+            if (this.F0 == this.O1 && (v0 = gyb.v0(null, gyb.b5, false)) != this.F0) {
                 H(v0);
                 this.O1 = this.F0;
             }

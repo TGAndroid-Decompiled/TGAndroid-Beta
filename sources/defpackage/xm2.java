@@ -10,12 +10,12 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 public abstract class xm2 {
     public static int c;
-    public static final uv8 a = new uv8(new p32((byte) 15), new p32((byte) 16));
+    public static final wv8 a = new wv8(new p32((byte) 15), new p32((byte) 16));
     public static final LinkedHashMap b = new LinkedHashMap(8, 0.75f, true);
     public static final Object d = new Object();
     public static final ArrayList e = new ArrayList();
 
-    public static void a(Spannable spannable, int i, int i2, z86 z86Var) {
+    public static void a(Spannable spannable, int i, int i2, b96 b96Var) {
         Object[] spans;
         qm2[] qm2VarArr;
         Object[] spans2;
@@ -42,8 +42,8 @@ public abstract class xm2 {
                 d(spannable, i, i2, vm2Var);
                 spannable.removeSpan(vm2Var);
             }
-            if (z86Var != null) {
-                int[] b2 = z86Var.b();
+            if (b96Var != null) {
+                int[] b2 = b96Var.b();
                 for (int i5 = 0; i5 < b2.length; i5 += 3) {
                     int i6 = b2[i5] + i;
                     int i7 = b2[i5 + 1] + i;
@@ -67,7 +67,7 @@ public abstract class xm2 {
         if (charSequence == null) {
             charSequence = "";
         }
-        String b2 = uv8.b(str);
+        String b2 = wv8.b(str);
         if (!b2.isEmpty() && charSequence.length() != 0) {
             String charSequence2 = charSequence.toString();
             pm2 pm2Var = new pm2(b2, charSequence2);
@@ -107,7 +107,7 @@ public abstract class xm2 {
 
     public static void c(Spannable spannable, final int i, final int i2, String str) {
         wm2 wm2Var;
-        tv8 tv8Var;
+        vv8 vv8Var;
         if (spannable == null) {
             return;
         }
@@ -133,12 +133,12 @@ public abstract class xm2 {
                     }
                 }
                 tm2 tm2Var2 = (tm2) wm2Var.b.put(Long.valueOf(j), tm2Var);
-                if (tm2Var2 != null && (tv8Var = tm2Var2.b) != null) {
-                    tv8Var.a = null;
+                if (tm2Var2 != null && (vv8Var = tm2Var2.b) != null) {
+                    vv8Var.a = null;
                 }
             }
             final wm2 wm2Var2 = wm2Var;
-            tv8 d2 = a.d(tm2Var.a, str, new rv8() {
+            vv8 d2 = a.d(tm2Var.a, str, new tv8() {
                 @Override
                 public final void a(yt4 yt4Var) {
                     boolean z;
@@ -151,7 +151,7 @@ public abstract class xm2 {
                         Spannable spannable3 = (Spannable) wm2Var3.a.get();
                         if (spannable3 != null && wm2Var3.b.get(Long.valueOf(j2)) == tm2Var3) {
                             if ((spannable3 instanceof rm2) && !((rm2) spannable3).a) {
-                                xm2.a(spannable3, i3, i4, (z86) yt4Var.b);
+                                xm2.a(spannable3, i3, i4, (b96) yt4Var.b);
                                 z = true;
                             } else {
                                 z = false;

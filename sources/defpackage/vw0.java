@@ -13,25 +13,25 @@ public final class vw0 {
         switch (string.hashCode()) {
             case -1829997182:
                 if (string.equals("destructive")) {
-                    this.c = eyb.k7;
+                    this.c = gyb.k7;
                     break;
                 }
                 break;
             case -1367724422:
                 if (string.equals("cancel")) {
-                    this.b = ii6.M0(2131752564, null);
+                    this.b = ki6.M0(2131752564, null);
                     return;
                 }
                 break;
             case 3548:
                 if (string.equals("ok")) {
-                    this.b = ii6.M0(2131747473, null);
+                    this.b = ki6.M0(2131747473, null);
                     return;
                 }
                 break;
             case 94756344:
                 if (string.equals("close")) {
-                    this.b = ii6.M0(2131752000, null);
+                    this.b = ki6.M0(2131752000, null);
                     return;
                 }
                 break;

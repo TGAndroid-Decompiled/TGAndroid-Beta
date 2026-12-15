@@ -1,30 +1,26 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class ijf {
-    public final fjf a;
-    public final Integer b;
+import android.content.Context;
+import java.util.ArrayList;
+public final class ijf implements sjf {
+    public final ArrayList a;
 
-    public ijf(sgc sgcVar) {
-        this.a = (fjf) sgcVar.b;
-        this.b = (Integer) sgcVar.c;
+    public ijf(Context context, bjf bjfVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        bjfVar.getClass();
+        arrayList.add(new kkf(context, bjfVar));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final void a(oy oyVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((sjf) obj).a(oyVar);
         }
-        if (!(obj instanceof ijf)) {
-            return false;
-        }
-        ijf ijfVar = (ijf) obj;
-        if (j6f.a(this.a, ijfVar.a) && j6f.a(this.b, ijfVar.b) && j6f.a(null, null) && j6f.a(null, null)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

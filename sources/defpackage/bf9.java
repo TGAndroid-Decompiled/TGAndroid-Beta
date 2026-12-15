@@ -1,14 +1,19 @@
 package defpackage;
-public final class bf9 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
 
-    public bf9(float f, float f2, float f3, float f4) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
-        this.d = f4;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+public final class bf9 implements u2a {
+    public final LinkedHashSet a = new LinkedHashSet();
+
+    public bf9(op opVar) {
+        opVar.f("androidx.savedstate.Restarter", this);
+    }
+
+    @Override
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putStringArrayList("classes_to_restore", new ArrayList<>(this.a));
+        return bundle;
     }
 }

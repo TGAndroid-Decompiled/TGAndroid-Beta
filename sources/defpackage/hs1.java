@@ -6,7 +6,7 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class hs1 extends cc5 {
+public final class hs1 extends ec5 {
     public boolean S;
     public final gw1 T;
 
@@ -53,16 +53,16 @@ public final class hs1 extends cc5 {
     }
 
     @Override
-    public final void a0(yj2 yj2Var, ch9 ch9Var) {
+    public final void a0(yj2 yj2Var, eh9 eh9Var) {
         es1 es1Var;
         pu1 pu1Var;
         int i;
         gw1 gw1Var = this.T;
         int i2 = gw1Var.Gb;
         if (i2 != 0 && gw1Var.Hb != Integer.MIN_VALUE && (es1Var = gw1Var.A0) != null && (pu1Var = gw1Var.D0) != null && !pu1Var.O && !es1Var.W1) {
-            bb7 bb7Var = (bb7) gw1Var.G6[0].get(i2);
-            if (bb7Var != null) {
-                i = gw1Var.M6.indexOf(bb7Var);
+            db7 db7Var = (db7) gw1Var.G6[0].get(i2);
+            if (db7Var != null) {
+                i = gw1Var.M6.indexOf(db7Var);
             } else {
                 i = -1;
             }
@@ -70,15 +70,15 @@ public final class hs1 extends cc5 {
                 this.y = gw1Var.D0.K + i;
                 this.A = gw1Var.Hb - gw1Var.A0.getPaddingTop();
                 this.z = false;
-                nb6 nb6Var = this.B;
-                if (nb6Var != null) {
-                    nb6Var.a = -1;
+                pb6 pb6Var = this.B;
+                if (pb6Var != null) {
+                    pb6Var.a = -1;
                 }
             }
         }
         boolean z = o21.a;
         try {
-            super.a0(yj2Var, ch9Var);
+            super.a0(yj2Var, eh9Var);
         } catch (Exception e) {
             cg4.g(e, true);
             bm.f3(new hp1(this, (byte) 7));
@@ -94,31 +94,31 @@ public final class hs1 extends cc5 {
     }
 
     @Override
-    public final int j(ch9 ch9Var) {
+    public final int j(eh9 eh9Var) {
         this.S = true;
-        int A0 = A0(ch9Var);
+        int A0 = A0(eh9Var);
         this.S = false;
         return A0;
     }
 
     @Override
-    public final int k(ch9 ch9Var) {
+    public final int k(eh9 eh9Var) {
         this.S = true;
-        int B0 = B0(ch9Var);
+        int B0 = B0(eh9Var);
         this.S = false;
         return B0;
     }
 
     @Override
-    public final int l(ch9 ch9Var) {
+    public final int l(eh9 eh9Var) {
         this.S = true;
-        int C0 = C0(ch9Var);
+        int C0 = C0(eh9Var);
         this.S = false;
         return C0;
     }
 
     @Override
-    public final int n0(int i, yj2 yj2Var, ch9 ch9Var) {
+    public final int n0(int i, yj2 yj2Var, eh9 eh9Var) {
         int i2;
         boolean z;
         int i3;
@@ -160,7 +160,7 @@ public final class hs1 extends cc5 {
                     } else {
                         i4 = i;
                     }
-                    i2 = super.n0(i4, yj2Var, ch9Var);
+                    i2 = super.n0(i4, yj2Var, eh9Var);
                     z = true;
                 } else {
                     i5++;
@@ -172,11 +172,11 @@ public final class hs1 extends cc5 {
             }
         }
         if (!z) {
-            i2 = super.n0(i, yj2Var, ch9Var);
+            i2 = super.n0(i, yj2Var, eh9Var);
         }
         if (!gw1Var.Ed.f) {
             SparseArray[] sparseArrayArr = gw1Var.o6;
-            if (sparseArrayArr[0].size() <= 0 && sparseArrayArr[1].size() <= 0 && i > 0 && i2 == 0 && (((bf2.T(gw1Var.e) && !gw1Var.e.megagroup) || (gw1Var.x4 && !tlc.w(gw1Var.f))) && (i3 = gw1Var.g4) != 3 && i3 != 9 && i3 != 1 && gw1Var.A0.getScrollState() == 1)) {
+            if (sparseArrayArr[0].size() <= 0 && sparseArrayArr[1].size() <= 0 && i > 0 && i2 == 0 && (((bf2.T(gw1Var.e) && !gw1Var.e.megagroup) || (gw1Var.x4 && !wlc.w(gw1Var.f))) && (i3 = gw1Var.g4) != 3 && i3 != 9 && i3 != 1 && gw1Var.A0.getScrollState() == 1)) {
                 es1 es1Var = gw1Var.A0;
                 if (!es1Var.W1 && !es1Var.c2 && !gw1Var.Y7()) {
                     if (gw1Var.pa == 0.0f && gw1Var.ra != null) {
@@ -214,11 +214,11 @@ public final class hs1 extends cc5 {
                     float f6 = i * f;
                     gw1Var.pa += f6;
                     int i8 = (int) f6;
-                    ud9 ud9Var = ud9.B;
-                    if (ud9Var != null) {
-                        ud9Var.r -= i8;
+                    wd9 wd9Var = wd9.B;
+                    if (wd9Var != null) {
+                        wd9Var.r -= i8;
                         if (i8 != 0) {
-                            ud9Var.u = true;
+                            wd9Var.u = true;
                         }
                     }
                     gw1Var.A0.invalidate();
@@ -243,11 +243,11 @@ public final class hs1 extends cc5 {
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, ch9 ch9Var, int i) {
+    public final void u0(RecyclerView recyclerView, eh9 eh9Var, int i) {
         this.T.Ua = false;
-        qb6 qb6Var = new qb6(recyclerView.getContext(), 0);
-        qb6Var.a = i;
-        v0(qb6Var);
+        sb6 sb6Var = new sb6(recyclerView.getContext(), 0);
+        sb6Var.a = i;
+        v0(sb6Var);
     }
 
     @Override
@@ -258,23 +258,23 @@ public final class hs1 extends cc5 {
     @Override
     public final boolean z1(int i) {
         int i2;
-        bb7 bb7Var;
-        wa7 r7;
+        db7 db7Var;
+        ya7 r7;
         byte b;
         gw1 gw1Var = this.T;
         pu1 pu1Var = gw1Var.D0;
         int i3 = pu1Var.K;
-        if (i >= i3 && i < pu1Var.L && (i2 = i - i3) >= 0 && i2 < pu1Var.G().size() && (r7 = gw1Var.r7((bb7Var = (bb7) gw1Var.D0.G().get(i2)))) != null) {
+        if (i >= i3 && i < pu1Var.L && (i2 = i - i3) >= 0 && i2 < pu1Var.G().size() && (r7 = gw1Var.r7((db7Var = (db7) gw1Var.D0.G().get(i2)))) != null) {
             ArrayList arrayList = r7.e;
-            ta7 d = r7.d(bb7Var);
+            va7 d = r7.d(db7Var);
             if (d.a != d.b && (b = d.c) == d.d && b != 0) {
                 int size = arrayList.size();
                 for (int i4 = 0; i4 < size; i4++) {
-                    ta7 ta7Var = (ta7) arrayList.get(i4);
-                    if (ta7Var != d) {
-                        byte b2 = ta7Var.c;
+                    va7 va7Var = (va7) arrayList.get(i4);
+                    if (va7Var != d) {
+                        byte b2 = va7Var.c;
                         byte b3 = d.c;
-                        if (b2 <= b3 && ta7Var.d >= b3) {
+                        if (b2 <= b3 && va7Var.d >= b3) {
                             return true;
                         }
                     }

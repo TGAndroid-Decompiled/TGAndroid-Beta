@@ -23,8 +23,8 @@ public final class i53 extends k53 {
         this.i = new j43(this, new Handler(Looper.getMainLooper()), (byte) 1);
     }
 
-    public final defpackage.sz4 d(defpackage.kua r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i53.d(kua):sz4");
+    public final defpackage.uz4 d(defpackage.mua r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i53.d(mua):uz4");
     }
 
     public final a53 e() {
@@ -32,7 +32,7 @@ public final class i53 extends k53 {
         if (a53Var != null) {
             return a53Var;
         }
-        ey5.e("callback");
+        gy5.e("callback");
         throw null;
     }
 
@@ -41,13 +41,13 @@ public final class i53 extends k53 {
         if (executor != null) {
             return executor;
         }
-        ey5.e("executor");
+        gy5.e("executor");
         throw null;
     }
 
-    public final void g(rz4 rz4Var, CancellationSignal cancellationSignal, Executor executor, a53 a53Var) {
+    public final void g(tz4 tz4Var, CancellationSignal cancellationSignal, Executor executor, a53 a53Var) {
         boolean z;
-        rz4Var.getClass();
+        tz4Var.getClass();
         a53Var.getClass();
         executor.getClass();
         this.h = cancellationSignal;
@@ -69,18 +69,18 @@ public final class i53 extends k53 {
         pi0 pi0Var2 = pi0Var;
         oi0 oi0Var2 = oi0Var;
         boolean z2 = false;
-        for (d53 d53Var : rz4Var.a) {
-            if ((d53Var instanceof wz4) && !z2) {
+        for (d53 d53Var : tz4Var.a) {
+            if ((d53Var instanceof yz4) && !z2) {
                 if (j >= 231815000) {
-                    LinkedHashMap linkedHashMap = a79.a;
-                    oi0Var2 = new oi0(((wz4) d53Var).e, true);
+                    LinkedHashMap linkedHashMap = c79.a;
+                    oi0Var2 = new oi0(((yz4) d53Var).e, true);
                 } else {
-                    LinkedHashMap linkedHashMap2 = a79.a;
-                    JSONObject jSONObject = new JSONObject(((wz4) d53Var).e);
+                    LinkedHashMap linkedHashMap2 = c79.a;
+                    JSONObject jSONObject = new JSONObject(((yz4) d53Var).e);
                     String optString = jSONObject.optString("rpId", "");
                     optString.getClass();
                     if (optString.length() != 0) {
-                        pi0Var2 = new pi0(true, i8f.a(jSONObject), optString);
+                        pi0Var2 = new pi0(true, k8f.a(jSONObject), optString);
                     } else {
                         throw new JSONException("GetPublicKeyCredentialOption - rpId not specified in the request or is unexpectedly empty");
                     }
@@ -89,16 +89,16 @@ public final class i53 extends k53 {
             }
         }
         if (j > 241217000) {
-            z = rz4Var.b;
+            z = tz4Var.b;
         } else {
             z = false;
         }
-        kjd a = y0f.a(context);
+        mjd a = a1f.a(context);
         new ni0(false, null, null, true, null, null, false);
         ri0 ri0Var = new ri0(qi0Var, ni0Var, a.l, false, 0, pi0Var2, oi0Var2, z);
-        aub b = bub.b();
+        dub b = eub.b();
         b.c = new yb4[]{new yb4("auth_api_credentials_begin_sign_in", 8L)};
-        b.a = new s89(a, ri0Var);
+        b.a = new u89(a, ri0Var);
         b.b = false;
         b.d = (char) 1553;
         a.e(0, b.a()).addOnSuccessListener(new ow2(new g53(cancellationSignal, this, (byte) 0), (byte) 7)).addOnFailureListener(new l92(this, cancellationSignal, (byte) 13));

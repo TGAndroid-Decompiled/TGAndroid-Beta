@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class ng2 implements x0c {
+public final class ng2 implements z0c {
     public final byte a;
     public final og2 b;
 

@@ -1,45 +1,55 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.graphics.RectF;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.ProfileActivity;
-public final class az8 extends ve3 {
-    public int F = -1;
-    public final ProfileActivity G;
+public final class az8 implements q7, i80 {
+    public final ProfileActivity a;
 
     public az8(ProfileActivity profileActivity) {
-        this.G = profileActivity;
+        this.a = profileActivity;
     }
 
     @Override
-    public final long K(long j, long j2, long j3) {
-        return 0L;
-    }
-
-    @Override
-    public final void N() {
-        bm.f3(new hl8(this, (byte) 21));
-    }
-
-    @Override
-    public final void P(fh9 fh9Var) {
+    public final void B() {
         RectF rectF = ProfileActivity.s7;
-        this.G.U3();
+        m3a.d(new ir8(this.a, (byte) 5));
+    }
+
+    @Override
+    public final void dismiss() {
+        this.a.T0.U(null, null);
+    }
+
+    @Override
+    public final void v(int i, int i2) {
+        int i3;
+        RectF rectF = ProfileActivity.s7;
+        ProfileActivity profileActivity = this.a;
+        long a = profileActivity.a();
+        profileActivity.getMessagesController().W4(i, a);
+        if (profileActivity.w2 == null && profileActivity.v2 == null) {
+            return;
+        }
+        UndoView undoView = profileActivity.M;
+        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(a));
+        TLRPC.UserFull userFull = profileActivity.w2;
+        if (userFull != null) {
+            i3 = userFull.ttl_period;
+        } else {
+            i3 = profileActivity.v2.ttl_period;
+        }
+        undoView.k(a, i2, X1, Integer.valueOf(i3), null, null);
+    }
+
+    @Override
+    public final void w() {
+        this.a.presentFragment(new f80());
+        dismiss();
     }
 
     @Override
     public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.s.isEmpty();
-        boolean isEmpty4 = this.q.isEmpty();
-        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            ofFloat.addUpdateListener(new tf6(this, (byte) 27));
-            ofFloat.setDuration(this.e);
-            ofFloat.start();
-            this.F = this.G.getNotificationCenter().p(null, this.F, true);
-        }
-        super.m();
     }
 }

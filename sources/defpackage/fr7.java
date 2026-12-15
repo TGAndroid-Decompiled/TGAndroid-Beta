@@ -1,106 +1,124 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-public final class fr7 extends FrameLayout {
-    public final gn a;
-    public final Paint b;
-    private final Path c;
-    public float d;
-    public final hr7 e;
+import android.os.Build;
+public abstract class fr7 {
+    public static volatile boolean a = false;
+    public static final StringBuilder b = new StringBuilder();
+    public static final int[] c = {2002, 2000, 1920, 1601, 1600, 1001, 1000, 960, 800, 800, 480, 400, 400, 2048};
 
-    public fr7(hr7 hr7Var, Context context) {
-        super(context);
-        this.e = hr7Var;
-        this.a = new gn(250L, this, f73.h);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Path();
-        setWillNotDraw(false);
-        paint.setColor(eyb.u0(eyb.b5, hr7Var.H0));
+    public static String a() {
+        String str = "mips";
+        String str2 = "armeabi";
+        try {
+            String str3 = Build.CPU_ABI;
+            if (str3.equalsIgnoreCase("x86_64")) {
+                str = "x86_64";
+            } else if (str3.equalsIgnoreCase("arm64-v8a")) {
+                str = "arm64-v8a";
+            } else if (str3.equalsIgnoreCase("armeabi-v7a")) {
+                str = "armeabi-v7a";
+            } else {
+                if (!str3.equalsIgnoreCase("armeabi")) {
+                    if (str3.equalsIgnoreCase("x86")) {
+                        str = "x86";
+                    } else if (!str3.equalsIgnoreCase("mips")) {
+                        if (o21.a) {
+                            cg4.d("Unsupported arch: ".concat(str3));
+                        }
+                    }
+                }
+                str = "armeabi";
+            }
+            str2 = str;
+        } catch (Exception e) {
+            cg4.g(e, true);
+        }
+        String property = System.getProperty("os.arch");
+        if (property != null && property.contains("686")) {
+            return "x86";
+        }
+        return str2;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int u0;
-        float f;
-        hr7 hr7Var = this.e;
-        Integer num = hr7Var.l1;
-        if (num != null) {
-            u0 = num.intValue();
-        } else {
-            u0 = eyb.u0(eyb.b5, hr7Var.H0);
+    public static void b(int i, v68 v68Var) {
+        v68Var.K(7);
+        byte[] bArr = v68Var.a;
+        bArr[0] = -84;
+        bArr[1] = 64;
+        bArr[2] = -1;
+        bArr[3] = -1;
+        bArr[4] = (byte) ((i >> 16) & 255);
+        bArr[5] = (byte) ((i >> 8) & 255);
+        bArr[6] = (byte) (i & 255);
+    }
+
+    public static synchronized void c(android.content.Context r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fr7.c(android.content.Context):void");
+    }
+
+    public static boolean d(android.content.Context r6, java.io.File r7, java.io.File r8, java.lang.String r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fr7.d(android.content.Context, java.io.File, java.io.File, java.lang.String):boolean");
+    }
+
+    public static defpackage.j4 e(defpackage.nf1 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fr7.e(nf1):j4");
+    }
+
+    public static void f(nf1 nf1Var, i4 i4Var) {
+        int f = nf1Var.f(5);
+        nf1Var.n(2);
+        if (nf1Var.e()) {
+            nf1Var.n(5);
         }
-        Paint paint = this.b;
-        paint.setColor(u0);
-        View[] viewPages = hr7Var.h1.getViewPages();
-        float f2 = 0.0f;
-        this.d = 0.0f;
-        for (View view : viewPages) {
-            if (view != null) {
-                float i = Utilities.i(1.0f - Math.abs(view.getTranslationX() / Math.max(1, view.getMeasuredWidth())), 1.0f, 0.0f);
-                float f3 = this.d;
-                if (view instanceof gr7) {
-                    gr7 gr7Var = (gr7) view;
-                    f = Math.max(0.0f, gr7Var.getHeight() - gr7Var.a.getMeasuredHeight());
-                } else {
-                    f = 0.0f;
-                }
-                this.d = (f * i) + f3;
-                view.getVisibility();
+        if (f >= 7 && f <= 10) {
+            nf1Var.m();
+        }
+        if (nf1Var.e()) {
+            int f2 = nf1Var.f(3);
+            if (i4Var.b == -1 && f >= 0 && f <= 15 && (f2 == 0 || f2 == 1)) {
+                i4Var.b = f;
+            }
+            if (nf1Var.e()) {
+                h(nf1Var);
             }
         }
-        if (this.d <= bm.m) {
-            f2 = 1.0f;
-        }
-        float e = this.a.e(false, f2);
-        float max = Math.max(bm.m, this.d) - (bm.m * e);
-        this.d = max;
-        RectF rectF = bm.P;
-        rectF.set(hr7Var.s0, max, getWidth() - hr7Var.s0, bm.M(8.0f) + getHeight());
-        float X1 = bm.X1(e, bm.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, X1, X1, paint);
-        if (hr7Var.E != null) {
-            hr7Var.E.setTranslationY(Math.max((hr7Var.b.getY() + this.d) + hr7Var.r0, hr7Var.E.getHeight() + (bm.M(56.0f) + bm.m)) - hr7Var.E.getBottom());
-        }
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, X1, X1, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        super.dispatchDraw(canvas);
-        canvas.restore();
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.d) {
-            this.e.dismiss();
-            return true;
+    public static void g(nf1 nf1Var, i4 i4Var) {
+        nf1Var.n(2);
+        boolean e = nf1Var.e();
+        int f = nf1Var.f(8);
+        for (int i = 0; i < f; i++) {
+            nf1Var.n(2);
+            if (nf1Var.e()) {
+                nf1Var.n(5);
+            }
+            if (e) {
+                nf1Var.n(24);
+            } else {
+                if (nf1Var.e()) {
+                    if (!nf1Var.e()) {
+                        nf1Var.n(4);
+                    }
+                    i4Var.c = nf1Var.f(6) + 1;
+                }
+                nf1Var.n(4);
+            }
         }
-        return super.dispatchTouchEvent(motionEvent);
+        if (nf1Var.e()) {
+            nf1Var.n(3);
+            if (nf1Var.e()) {
+                h(nf1Var);
+            }
+        }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        hr7 hr7Var = this.e;
-        FrameLayout frameLayout = hr7Var.k1;
-        if (frameLayout != null) {
-            frameLayout.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), 0);
-            i3 = hr7Var.k1.getMeasuredHeight();
-        } else {
-            i3 = 0;
+    public static void h(nf1 nf1Var) {
+        int f = nf1Var.f(6);
+        if (f >= 2 && f <= 42) {
+            nf1Var.n(f << 3);
+            return;
         }
-        hr7Var.h1.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(Math.max(0, size2 - i3), 1073741824));
-        setMeasuredDimension(size, size2);
+        throw y68.d(String.format("Invalid language tag bytes number: %d. Must be between 2 and 42.", Integer.valueOf(f)));
     }
 }

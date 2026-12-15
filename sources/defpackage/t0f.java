@@ -1,14 +1,17 @@
 package defpackage;
+public final class t0f implements iz7 {
+    public static final t0f a = new Object();
 
-import java.io.Closeable;
-import java.io.IOException;
-public abstract class t0f {
-    public static void a(Closeable closeable) {
-        if (closeable != null) {
-            try {
-                closeable.close();
-            } catch (IOException unused) {
-            }
+    static {
+        n4c.y(n4c.p(byd.class, new wvd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

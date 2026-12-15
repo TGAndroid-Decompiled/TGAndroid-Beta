@@ -1,30 +1,39 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 public final class ff7 implements Runnable {
     public final byte a;
-    public final mj7 b;
-    public final int c;
-    public final ArrayList d;
-    public final boolean e;
-    public final TLRPC.TL_messages_peerDialogs f;
-    public final uo6 h;
-    public final TLRPC.TL_messages_dialogs n;
+    public final oj7 b;
+    public final TL_account.TL_webBrowserSettings c;
 
-    public ff7(mj7 mj7Var, int i, ArrayList arrayList, boolean z, TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs, uo6 uo6Var, TLRPC.TL_messages_dialogs tL_messages_dialogs, byte b) {
+    public ff7(oj7 oj7Var, TL_account.TL_webBrowserSettings tL_webBrowserSettings, byte b) {
         this.a = b;
-        this.b = mj7Var;
-        this.c = i;
-        this.d = arrayList;
-        this.e = z;
-        this.f = tL_messages_peerDialogs;
-        this.h = uo6Var;
-        this.n = tL_messages_dialogs;
+        this.b = oj7Var;
+        this.c = tL_webBrowserSettings;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ff7.run():void");
+        byte b = this.a;
+        TL_account.TL_webBrowserSettings tL_webBrowserSettings = this.c;
+        oj7 oj7Var = this.b;
+        switch (b) {
+            case 0:
+                af7 af7Var = oj7Var.r5;
+                if (tL_webBrowserSettings != null) {
+                    oj7Var.s5 = tL_webBrowserSettings;
+                    oj7Var.getNotificationCenter().k(352, new Object[0]);
+                }
+                bm.r(af7Var);
+                bm.g3(af7Var, 3600010L);
+                return;
+            default:
+                if (tL_webBrowserSettings != null) {
+                    oj7Var.s5 = tL_webBrowserSettings;
+                    oj7Var.getNotificationCenter().k(352, new Object[0]);
+                    return;
+                }
+                return;
+        }
     }
 }

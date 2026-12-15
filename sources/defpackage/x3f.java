@@ -1,44 +1,70 @@
 package defpackage;
-public final class x3f extends vhe {
-    private static final x3f zzb;
-    private int zzd;
-    private tie zze = hqe.e;
-    private String zzf = "";
-    private boolean zzg;
-
-    static {
-        x3f x3fVar = new x3f();
-        zzb = x3fVar;
-        vhe.k(x3f.class, x3fVar);
+public abstract class x3f {
+    public static int a(int r7, java.lang.CharSequence r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x3f.a(int, java.lang.CharSequence):int");
     }
 
-    public static void n(x3f x3fVar, boolean z) {
-        x3fVar.zzd |= 2;
-        x3fVar.zzg = z;
-    }
-
-    public static x3f o() {
-        return zzb;
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
+    public static int b(int i, CharSequence charSequence) {
+        while (i < charSequence.length()) {
+            switch (charSequence.charAt(i)) {
+                case '[':
+                    return -1;
+                case '\\':
+                    int i2 = i + 1;
+                    if (!v6f.a(i2, charSequence)) {
+                        break;
+                    } else {
+                        i = i2;
+                        break;
                     }
-                    return new xfe(zzb);
-                }
-                return new x3f();
+                case ']':
+                    return i;
             }
-            return new nqe(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"zzd", "zze", n3f.class, "zzf", "zzg"});
+            i++;
         }
-        return (byte) 1;
+        return charSequence.length();
+    }
+
+    public static int c(int i, CharSequence charSequence) {
+        if (i >= charSequence.length()) {
+            return -1;
+        }
+        char charAt = charSequence.charAt(i);
+        char c = '\"';
+        if (charAt != '\"') {
+            c = '\'';
+            if (charAt != '\'') {
+                if (charAt != '(') {
+                    return -1;
+                }
+                c = ')';
+            }
+        }
+        int d = d(charSequence, i + 1, c);
+        if (d == -1 || d >= charSequence.length() || charSequence.charAt(d) != c) {
+            return -1;
+        }
+        return d + 1;
+    }
+
+    public static int d(CharSequence charSequence, int i, char c) {
+        while (i < charSequence.length()) {
+            char charAt = charSequence.charAt(i);
+            if (charAt == '\\') {
+                int i2 = i + 1;
+                if (v6f.a(i2, charSequence)) {
+                    i = i2;
+                    i++;
+                }
+            }
+            if (charAt == c) {
+                return i;
+            }
+            if (c == ')' && charAt == '(') {
+                return -1;
+            }
+            i++;
+        }
+        return charSequence.length();
     }
 }

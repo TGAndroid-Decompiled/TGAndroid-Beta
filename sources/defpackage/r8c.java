@@ -1,25 +1,28 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class r8c implements Runnable {
     public final byte a;
-    public final b9c b;
+    public final d9c b;
     public final long c;
-    public final ArrayList d;
-    public final boolean e;
-    public final long f;
 
-    public r8c(b9c b9cVar, long j, ArrayList arrayList, boolean z, long j2, byte b) {
+    public r8c(d9c d9cVar, long j, byte b) {
         this.a = b;
-        this.b = b9cVar;
+        this.b = d9cVar;
         this.c = j;
-        this.d = arrayList;
-        this.e = z;
-        this.f = j2;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r8c.run():void");
+        byte b = this.a;
+        long j = this.c;
+        d9c d9cVar = this.b;
+        switch (b) {
+            case 0:
+                d9cVar.c.put(j, 0);
+                d9cVar.getNotificationCenter().k(325, Long.valueOf(j), Boolean.FALSE);
+                return;
+            default:
+                d9cVar.n(0, j, false);
+                return;
+        }
     }
 }

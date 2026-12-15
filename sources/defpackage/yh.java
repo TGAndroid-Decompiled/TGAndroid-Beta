@@ -36,7 +36,7 @@ public final class yh implements Predicate {
         boolean z2;
         switch (this.a) {
             case 0:
-                return !bb7.e3(((bb7) obj).k);
+                return !db7.e3(((db7) obj).k);
             case 1:
                 return Objects.nonNull((TLObject) obj);
             case 2:

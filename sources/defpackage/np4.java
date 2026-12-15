@@ -19,8 +19,8 @@ public final class np4 extends FrameLayout {
             case 0:
                 super.dispatchDraw(canvas);
                 up4 up4Var = this.b;
-                b8a b8aVar = up4Var.J;
-                if (b8aVar != null && b8aVar.a()) {
+                d8a d8aVar = up4Var.J;
+                if (d8aVar != null && d8aVar.a()) {
                     up4Var.J.setBounds(getLeft(), getTop(), getRight(), getBottom());
                     up4Var.J.draw(canvas);
                     return;
@@ -42,10 +42,10 @@ public final class np4 extends FrameLayout {
         switch (this.a) {
             case 0:
                 up4 up4Var = this.b;
-                cpc cpcVar = up4Var.I;
-                if (cpcVar.j) {
-                    cpcVar.setBounds(getLeft(), getTop(), getRight(), getBottom());
-                    cpcVar.draw(canvas);
+                epc epcVar = up4Var.I;
+                if (epcVar.j) {
+                    epcVar.setBounds(getLeft(), getTop(), getRight(), getBottom());
+                    epcVar.draw(canvas);
                 }
                 canvas.save();
                 canvas.translate(getLeft(), getTop());

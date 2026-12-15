@@ -1,30 +1,33 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class mbc implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final obc b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class mbc extends Drawable {
+    public Paint a;
+    public RectF b;
 
-    public mbc(obc obcVar, byte b) {
-        this.a = b;
-        this.b = obcVar;
+    @Override
+    public final void draw(Canvas canvas) {
+        RectF rectF = this.b;
+        rectF.set(getBounds());
+        rectF.inset(bm.M(1.0f), (rectF.height() - bm.M(28.0f)) / 2.0f);
+        canvas.drawRoundRect(rectF, bm.M(14.0f), bm.M(14.0f), this.a);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        obc obcVar = this.b;
-        switch (b) {
-            case 0:
-                ls1 ls1Var = obcVar.f;
-                ls1Var.setScaleX(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
-                ls1Var.setScaleY(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
-                ls1Var.invalidate();
-                return;
-            default:
-                obcVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                obcVar.h();
-                return;
-        }
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

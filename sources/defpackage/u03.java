@@ -18,7 +18,7 @@ public final class u03 {
     public final boolean D;
     public boolean E;
     public View F;
-    public final ayb H;
+    public final cyb H;
     public boolean a;
     public Paint d;
     public int g;
@@ -42,14 +42,14 @@ public final class u03 {
     public TextPaint e = new TextPaint(1);
     public final RectF f = new RectF();
     public float k = 1.0f;
-    public int u = eyb.dg;
-    public int v = eyb.eg;
+    public int u = gyb.dg;
+    public int v = gyb.eg;
     public int y = 17;
     public byte G = 0;
 
-    public u03(ayb aybVar, View view, boolean z) {
+    public u03(cyb cybVar, View view, boolean z) {
         this.F = view;
-        this.H = aybVar;
+        this.H = cybVar;
         this.D = z;
         if (z) {
             Paint paint = new Paint(1);
@@ -71,9 +71,9 @@ public final class u03 {
         boolean z3 = true;
         if (b != 1 && b != 2) {
             int i = this.u;
-            ayb aybVar = this.H;
-            int u0 = eyb.u0(i, aybVar);
-            int u02 = eyb.u0(this.v, aybVar);
+            cyb cybVar = this.H;
+            int u0 = gyb.u0(i, cybVar);
+            int u02 = gyb.u0(this.v, cybVar);
             if (this.t != u0) {
                 this.t = u0;
                 this.e.setColor(u0);

@@ -7,7 +7,7 @@ class JniPtrImpl<T extends JniTypeToken> extends JniPtrImplBase<T> {
         if (j != 0) {
             return;
         }
-        hi6.j("JNI Zero internal error: if the pointer is 0, it should be converted to null");
+        ji6.j("JNI Zero internal error: if the pointer is 0, it should be converted to null");
         throw null;
     }
 
@@ -17,7 +17,7 @@ class JniPtrImpl<T extends JniTypeToken> extends JniPtrImplBase<T> {
         if (j != 0) {
             return j;
         }
-        trb.b("Safe JNI Pointer violation: Attempted to access a JniPtr after it was released.");
+        vrb.b("Safe JNI Pointer violation: Attempted to access a JniPtr after it was released.");
         return 0L;
     }
 

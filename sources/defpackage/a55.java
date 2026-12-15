@@ -1,17 +1,16 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-import android.graphics.NinePatch;
 public final class a55 {
-    public final NinePatch a;
-    public final Bitmap b;
-    public final int c;
-    public final int d;
+    public final z45 a;
+    public final z45 b;
+    public float c;
+    public float d;
 
-    public a55(NinePatch ninePatch, Bitmap bitmap, int i, int i2) {
-        this.a = ninePatch;
-        this.b = bitmap;
-        this.c = i;
-        this.d = i2;
+    static {
+        z45 z45Var = z45.c;
+    }
+
+    public a55(z45 z45Var, z45 z45Var2) {
+        this.a = z45Var;
+        this.b = z45Var2;
     }
 }

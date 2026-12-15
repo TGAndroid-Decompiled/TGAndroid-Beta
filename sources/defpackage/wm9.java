@@ -1,3 +1,8 @@
 package defpackage;
-public abstract class wm9 extends z55 {
+
+import android.util.LongSparseArray;
+public abstract class wm9 {
+    public static void a(LongSparseArray longSparseArray) {
+        longSparseArray.clear();
+    }
 }

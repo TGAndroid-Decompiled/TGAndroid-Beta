@@ -1,26 +1,17 @@
 package defpackage;
-public final class tvd extends jsd {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public final class tvd implements iz7 {
+    public static final tvd a = new Object();
 
-    public tvd(int i, Object[] objArr) {
-        super((byte) 1);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+    static {
+        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)));
     }
 
     @Override
-    public final Object get(int i) {
-        olf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -21,9 +21,9 @@ public final class an4 implements OnSuccessListener, OnFailureListener {
     @Override
     public final void onSuccess(Object obj) {
         ArrayList arrayList = new ArrayList();
-        for (foc focVar : (List) obj) {
-            if (focVar.c == 1) {
-                arrayList.add(focVar);
+        for (ioc iocVar : (List) obj) {
+            if (iocVar.c == 1) {
+                arrayList.add(iocVar);
             }
         }
         this.a.a(arrayList);

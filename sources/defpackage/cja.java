@@ -1,33 +1,33 @@
 package defpackage;
-public final class cja extends dqb implements hw4 {
-    public xw5 a;
-    public eja b;
-    public bja c;
-    public jm4 d;
-    public yia e;
-    public ika f;
-    public byte h;
-    public final eja n;
-    public final yia r;
+public final class cja {
+    public final ija a;
+    public final rs b;
 
-    public cja(eja ejaVar, yia yiaVar, qz2 qz2Var) {
-        super(2, qz2Var);
-        this.n = ejaVar;
-        this.r = yiaVar;
+    public cja(ija ijaVar, rs rsVar) {
+        this.a = ijaVar;
+        this.b = rsVar;
     }
 
-    @Override
-    public final qz2 create(Object obj, qz2 qz2Var) {
-        return new cja(this.n, this.r, qz2Var);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof cja) {
+                cja cjaVar = (cja) obj;
+                if (!this.a.equals(cjaVar.a) || !this.b.equals(cjaVar.b)) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        return ((cja) create((l03) obj, (qz2) obj2)).invokeSuspend(ojc.a);
+    public final int hashCode() {
+        int hashCode = this.a.hashCode();
+        return this.b.hashCode() + ((hashCode + (i84.SESSION_START.hashCode() * 31)) * 31);
     }
 
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cja.invokeSuspend(java.lang.Object):java.lang.Object");
+    public final String toString() {
+        return "SessionEvent(eventType=" + i84.SESSION_START + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
     }
 }

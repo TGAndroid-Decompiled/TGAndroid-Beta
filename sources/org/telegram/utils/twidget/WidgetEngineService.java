@@ -35,9 +35,9 @@ public class WidgetEngineService extends Service {
         exitNow(1);
     }
 
-    public static byte[] c(f3c f3cVar, String str) {
+    public static byte[] c(h3c h3cVar, String str) {
         if (!str.contains("..") && !str.startsWith("/")) {
-            InputStream l = f3cVar.l("WidgetJS/".concat(str));
+            InputStream l = h3cVar.l("WidgetJS/".concat(str));
             try {
                 ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
                 byte[] bArr = new byte[16384];
@@ -62,7 +62,7 @@ public class WidgetEngineService extends Service {
                 throw th;
             }
         } else {
-            hi6.j("Invalid bundle path");
+            ji6.j("Invalid bundle path");
             return null;
         }
     }
@@ -103,7 +103,7 @@ public class WidgetEngineService extends Service {
         if (WidgetSandboxNative.available()) {
             ZipFile zipFile = new ZipFile(str);
             try {
-                g(new f3c(zipFile, (byte) 22));
+                g(new h3c(zipFile, (byte) 22));
                 zipFile.close();
                 String[] strArr = {"WidgetEngineBackend", "WidgetSandboxBackend", "WidgetSandboxIntl", "WidgetPng", "IWidgetEngine$Stub", "IWidgetEngineCallback$Stub$Proxy"};
                 for (int i = 0; i < 6; i++) {
@@ -123,15 +123,15 @@ public class WidgetEngineService extends Service {
                 throw th;
             }
         }
-        trb.b("libtwidget is missing");
+        vrb.b("libtwidget is missing");
     }
 
     public static native void fileGate(IBinder iBinder);
 
-    public static synchronized String g(f3c f3cVar) {
+    public static synchronized String g(h3c h3cVar) {
         String[] strArr;
         int i;
-        f3c f3cVar2 = f3cVar;
+        h3c h3cVar2 = h3cVar;
         synchronized (WidgetEngineService.class) {
             String str = c;
             if (str != null) {
@@ -139,9 +139,9 @@ public class WidgetEngineService extends Service {
             }
             try {
                 try {
-                    InputStream l = f3cVar2.l("manifest.txt");
+                    InputStream l = h3cVar2.l("manifest.txt");
                     try {
-                        String a = bcd.a(l);
+                        String a = dcd.a(l);
                         l.close();
                         String[] split = a.split("\n");
                         int length = split.length;
@@ -156,7 +156,7 @@ public class WidgetEngineService extends Service {
                                 i = length;
                             } else {
                                 String[] split2 = str2.split(" ", 2);
-                                byte[] c2 = c(f3cVar2, split2[1]);
+                                byte[] c2 = c(h3cVar2, split2[1]);
                                 StringBuilder sb = new StringBuilder();
                                 byte[] digest = MessageDigest.getInstance("SHA-256").digest(c2);
                                 int length2 = digest.length;
@@ -188,7 +188,7 @@ public class WidgetEngineService extends Service {
                                 }
                             }
                             i2++;
-                            f3cVar2 = f3cVar;
+                            h3cVar2 = h3cVar;
                             split = strArr;
                             length = i;
                         }
@@ -242,10 +242,10 @@ public class WidgetEngineService extends Service {
                 f = true;
                 h = !z;
                 SystemClock.uptimeMillis();
-                mtd.a();
+                otd.a();
                 d.prestartCoreThread();
                 try {
-                    g(new f3c(assets, (byte) 23));
+                    g(new h3c(assets, (byte) 23));
                 } catch (RuntimeException e2) {
                     Log.e("WidgetEngine", "bundles", e2);
                 }

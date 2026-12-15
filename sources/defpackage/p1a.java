@@ -1,38 +1,63 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-public final class p1a implements x86, Serializable {
-    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(p1a.class, Object.class, "b");
-    public volatile rv4 a;
-    public volatile Object b;
+import android.os.Process;
+import java.util.ArrayDeque;
+import java.util.Deque;
+public final class p1a implements Runnable {
+    public final byte a;
+    public final Runnable b;
+
+    public p1a(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
+    }
 
     @Override
-    public final Object getValue() {
-        Object obj = this.b;
-        am5 am5Var = am5.d;
-        if (obj != am5Var) {
-            return obj;
-        }
-        rv4 rv4Var = this.a;
-        if (rv4Var != null) {
-            Object invoke = rv4Var.invoke();
-            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = c;
-            while (!atomicReferenceFieldUpdater.compareAndSet(this, am5Var, invoke)) {
-                if (atomicReferenceFieldUpdater.get(this) != am5Var) {
-                    return this.b;
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    runnable.run();
+                    return;
+                } catch (Exception e) {
+                    d4f.b("Executor", "Background execution failure.", e);
+                    return;
                 }
-            }
-            this.a = null;
-            return invoke;
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                Process.setThreadPriority(0);
+                runnable.run();
+                return;
+            case 3:
+                Deque deque = (Deque) en7.b.get();
+                n7f.h(deque);
+                deque.add(runnable);
+                if (deque.size() <= 1) {
+                    do {
+                        runnable.run();
+                        deque.removeFirst();
+                        runnable = (Runnable) deque.peekFirst();
+                    } while (runnable != null);
+                    return;
+                }
+                return;
+            default:
+                en7.b.set(new ArrayDeque());
+                runnable.run();
+                return;
         }
-        return this.b;
     }
 
     public final String toString() {
-        if (this.b != am5.d) {
-            return String.valueOf(getValue());
+        switch (this.a) {
+            case 1:
+                return this.b.toString();
+            default:
+                return super.toString();
         }
-        return "Lazy value not initialized yet.";
     }
 }

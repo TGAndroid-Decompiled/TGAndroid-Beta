@@ -1,9 +1,8 @@
 package defpackage;
-public enum dm7 implements r59 {
-    UNKNOWN_OS(0),
-    ANDROID(1),
-    IOS(2),
-    WEB(3);
+public enum dm7 implements t59 {
+    UNKNOWN_EVENT(0),
+    MESSAGE_DELIVERED(1),
+    MESSAGE_OPEN(2);
     
     public final byte a;
 

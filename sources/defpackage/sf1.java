@@ -20,9 +20,9 @@ public final class sf1 extends Drawable {
         this.a = (byte) 2;
         this.b = 0.75f;
         this.c = o40.e(context, 2131231179);
-        vub vubVar = new vub(String.valueOf(i), 8.0f, bm.q1("fonts/num.otf"));
-        this.d = vubVar;
-        vubVar.a.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        xub xubVar = new xub(String.valueOf(i), 8.0f, bm.q1("fonts/num.otf"));
+        this.d = xubVar;
+        xubVar.a.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
     @Override
@@ -40,28 +40,28 @@ public final class sf1 extends Drawable {
                 RectF rectF = bm.P;
                 rectF.set(getBounds());
                 tf1Var.a(this.b, canvas, rectF, null);
-                lqb lqbVar = (lqb) drawable;
-                if (lqbVar != null) {
-                    lqbVar.c = tf1Var.a;
+                nqb nqbVar = (nqb) drawable;
+                if (nqbVar != null) {
+                    nqbVar.c = tf1Var.a;
                     int i2 = tf1Var.f;
                     float f = (((i << 1) + i2) * tf1Var.g) - i;
                     int i3 = (int) (i2 * 0.5f);
                     int width = getBounds().width();
                     int height = getBounds().height();
-                    float f2 = width / lqbVar.e;
-                    float f3 = height / lqbVar.f;
-                    if (lqbVar.s) {
+                    float f2 = width / nqbVar.e;
+                    float f3 = height / nqbVar.f;
+                    if (nqbVar.s) {
                         min = Math.max(f2, f3);
                     } else {
                         min = Math.min(f2, f3);
                     }
                     matrix.reset();
                     matrix.setScale(1.0f / min, 0.0f, i / 2.0f, 0.0f);
-                    matrix.setTranslate((f - lqbVar.getBounds().left) - (i / min), 0.0f);
+                    matrix.setTranslate((f - nqbVar.getBounds().left) - (i / min), 0.0f);
                     tf1Var.b.setLocalMatrix(matrix);
                     int i4 = i3 / 2;
-                    lqbVar.setBounds(getBounds().centerX() - i4, getBounds().centerY() - i4, getBounds().centerX() + i4, getBounds().centerY() + i4);
-                    lqbVar.draw(canvas);
+                    nqbVar.setBounds(getBounds().centerX() - i4, getBounds().centerY() - i4, getBounds().centerX() + i4, getBounds().centerY() + i4);
+                    nqbVar.draw(canvas);
                 }
                 tf1Var.o.invalidate();
                 return;
@@ -76,7 +76,7 @@ public final class sf1 extends Drawable {
                 canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, 255, 31);
                 drawable.setBounds(bounds);
                 drawable.draw(canvas);
-                ((vub) obj).c(bounds.centerX() - (((vub) obj).c / 2.0f), bm.M(0.15f) + bounds.centerY(), drawable.getAlpha() / 255.0f, -1, canvas);
+                ((xub) obj).c(bounds.centerX() - (((xub) obj).c / 2.0f), bm.M(0.15f) + bounds.centerY(), drawable.getAlpha() / 255.0f, -1, canvas);
                 canvas.restore();
                 return;
         }
@@ -160,10 +160,10 @@ public final class sf1 extends Drawable {
     private final void c(ColorFilter colorFilter) {
     }
 
-    public sf1(tf1 tf1Var, lqb lqbVar) {
+    public sf1(tf1 tf1Var, nqb nqbVar) {
         this.a = (byte) 0;
         this.d = tf1Var;
-        this.c = lqbVar;
+        this.c = nqbVar;
     }
 
     public sf1(Context context, float f) {
@@ -171,7 +171,7 @@ public final class sf1 extends Drawable {
         Paint paint = new Paint(1);
         this.d = paint;
         this.c = context.getResources().getDrawable(2131232158);
-        paint.setColor(eyb.p1(0.1552f, -16777216));
+        paint.setColor(gyb.p1(0.1552f, -16777216));
         this.b = f;
     }
 }

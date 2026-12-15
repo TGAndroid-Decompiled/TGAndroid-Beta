@@ -6,26 +6,26 @@ import android.widget.FrameLayout;
 public final class m91 extends FrameLayout {
     public final byte a;
     public int b;
-    public final ov7 c;
+    public final qv7 c;
 
-    public m91(ov7 ov7Var, Context context, byte b) {
+    public m91(qv7 qv7Var, Context context, byte b) {
         super(context);
         this.a = b;
-        this.c = ov7Var;
+        this.c = qv7Var;
         this.b = -1;
     }
 
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         byte b = this.a;
-        ov7 ov7Var = this.c;
+        qv7 qv7Var = this.c;
         switch (b) {
             case 0:
                 super.onLayout(z, i, i2, i3, i4);
                 int measuredWidth = (getMeasuredWidth() + getMeasuredHeight()) << 16;
                 if (this.b != measuredWidth) {
                     this.b = measuredWidth;
-                    ((y91) ov7Var).M.f();
+                    ((y91) qv7Var).M.f();
                     return;
                 }
                 return;
@@ -34,7 +34,7 @@ public final class m91 extends FrameLayout {
                 int i5 = i4 - i2;
                 int i6 = this.b;
                 if (i6 != -1 && Math.abs(i6 - i5) > bm.M(20.0f)) {
-                    xf2 xf2Var = (xf2) ov7Var;
+                    xf2 xf2Var = (xf2) qv7Var;
                     xf2Var.b.D0(xf2Var.W - 1);
                 }
                 this.b = i5;
@@ -46,9 +46,9 @@ public final class m91 extends FrameLayout {
                 int i8 = this.b;
                 if (i8 > 0 && i8 != i7) {
                     setVisibility(8);
-                    dh5 dh5Var = (dh5) ov7Var;
-                    dh5Var.y = false;
-                    dh5Var.a();
+                    fh5 fh5Var = (fh5) qv7Var;
+                    fh5Var.y = false;
+                    fh5Var.a();
                 }
                 this.b = i7;
                 return;

@@ -20,7 +20,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class y91 extends e implements ov7 {
+public final class y91 extends e implements qv7 {
     public long E;
     public boolean F;
     public boolean G;
@@ -30,9 +30,9 @@ public final class y91 extends e implements ov7 {
     public int K;
     public int L;
     public js M;
-    public a09 N;
+    public c09 N;
     public gw1 O;
-    public vm5 P;
+    public xm5 P;
     public int Q;
     public int R;
     public ValueAnimator S;
@@ -47,7 +47,7 @@ public final class y91 extends e implements ov7 {
     public final int a0;
     public cv b;
     public final int b0;
-    public ob6 c;
+    public qb6 c;
     public p91 c0;
     public final TextPaint d;
     public int d0;
@@ -55,16 +55,16 @@ public final class y91 extends e implements ov7 {
     public boolean e0;
     public final TextPaint f;
     public int f0;
-    public vfb g0;
+    public xfb g0;
     public TextView h;
-    public ckd h0;
+    public ekd h0;
     public int i0;
     public mh0 j0;
     public n91 k0;
     public View l0;
     private Path m0;
     public TextView n;
-    public final dza n0;
+    public final fza n0;
     public int o0;
     public boolean p0;
     public int q0;
@@ -88,7 +88,7 @@ public final class y91 extends e implements ov7 {
         this.T = new SparseArray();
         this.V = 0;
         this.m0 = new Path();
-        this.n0 = new dza();
+        this.n0 = new fza();
         this.Y = i;
         if (i2 != 0) {
             Calendar calendar = Calendar.getInstance();
@@ -101,36 +101,36 @@ public final class y91 extends e implements ov7 {
         paint.setStrokeWidth(bm.M(2.0f));
     }
 
-    public static gr5 m0(y91 y91Var) {
+    public static ir5 m0(y91 y91Var) {
         return y91Var.parentLayout;
     }
 
-    public static gr5 n0(y91 y91Var) {
+    public static ir5 n0(y91 y91Var) {
         return y91Var.parentLayout;
     }
 
-    public static gr5 o0(y91 y91Var) {
+    public static ir5 o0(y91 y91Var) {
         return y91Var.parentLayout;
     }
 
-    public static gr5 p0(y91 y91Var) {
+    public static ir5 p0(y91 y91Var) {
         return y91Var.parentLayout;
     }
 
-    public static gr5 q0(y91 y91Var) {
+    public static ir5 q0(y91 y91Var) {
         return y91Var.parentLayout;
     }
 
-    public static gr5 r0(y91 y91Var) {
+    public static ir5 r0(y91 y91Var) {
         return y91Var.parentLayout;
     }
 
     public final void A0() {
         this.e.setColor(-1);
-        int i = eyb.A6;
-        this.d.setColor(eyb.v0(null, i, false));
-        this.f.setColor(eyb.v0(null, i, false));
-        this.I.a(eyb.v0(null, i, false));
+        int i = gyb.A6;
+        this.d.setColor(gyb.v0(null, i, false));
+        this.f.setColor(gyb.v0(null, i, false));
+        this.I.a(gyb.v0(null, i, false));
     }
 
     public final void B0() {
@@ -140,9 +140,9 @@ public final class y91 extends e implements ov7 {
         sparseArray.clear();
         this.d0 = Integer.MAX_VALUE;
         for (int i = 0; i < this.g0.i.size(); i++) {
-            bb7 bb7Var = (bb7) this.g0.i.get(i);
-            this.d0 = Math.min(this.d0, bb7Var.k.date);
-            calendar.setTimeInMillis(bb7Var.k.date * 1000);
+            db7 db7Var = (db7) this.g0.i.get(i);
+            this.d0 = Math.min(this.d0, db7Var.k.date);
+            calendar.setTimeInMillis(db7Var.k.date * 1000);
             int i2 = calendar.get(2) + (calendar.get(1) * 100);
             SparseArray sparseArray2 = (SparseArray) sparseArray.get(i2);
             if (sparseArray2 == null) {
@@ -155,8 +155,8 @@ public final class y91 extends e implements ov7 {
                 w91Var = new w91();
                 w91Var.b = new ArrayList();
             }
-            w91Var.b.add(Integer.valueOf(bb7Var.f1()));
-            w91Var.a = bb7Var;
+            w91Var.b.add(Integer.valueOf(db7Var.f1()));
+            w91Var.a = db7Var;
             w91Var.h = (int) (calendar.getTimeInMillis() / 1000);
             sparseArray2.put(i3, w91Var);
             int i4 = this.X;
@@ -262,9 +262,9 @@ public final class y91 extends e implements ov7 {
         boolean z;
         String M0;
         TextView textView;
-        vm5 vm5Var;
+        xm5 xm5Var;
         if (!this.e0) {
-            this.simpleActionBar.setTitle(ii6.M0(2131752617, null));
+            this.simpleActionBar.setTitle(ki6.M0(2131752617, null));
             this.I.c(true, 0.0f);
             return;
         }
@@ -290,20 +290,20 @@ public final class y91 extends e implements ov7 {
         this.p0 = z3;
         float f = 1.0f;
         if (abs > 0) {
-            M0 = ii6.G(abs, "Days", new Object[0]);
+            M0 = ki6.G(abs, "Days", new Object[0]);
             this.I.c(true, 1.0f);
         } else if (z3) {
-            M0 = ii6.M0(2131745294, null);
+            M0 = ki6.M0(2131745294, null);
             this.I.c(true, 1.0f);
         } else {
-            M0 = ii6.M0(2131752617, null);
+            M0 = ki6.M0(2131752617, null);
             this.I.c(true, 0.0f);
         }
         String str = M0;
         if (abs > 1) {
-            this.n.setText(ii6.a0("ClearHistoryForTheseDays", null, 2131752046, new Object[0]));
+            this.n.setText(ki6.a0("ClearHistoryForTheseDays", null, 2131752046, new Object[0]));
         } else if (abs > 0 || this.H) {
-            this.n.setText(ii6.a0("ClearHistoryForThisDay", null, 2131752045, new Object[0]));
+            this.n.setText(ki6.a0("ClearHistoryForThisDay", null, 2131752045, new Object[0]));
         }
         p91 p91Var = this.c0;
         if (abs <= 0 && !this.H) {
@@ -312,16 +312,16 @@ public final class y91 extends e implements ov7 {
             textView = this.n;
         }
         p91Var.a(textView, true);
-        cva cvaVar = this.simpleActionBar;
-        cvaVar.getClass();
+        eva evaVar = this.simpleActionBar;
+        evaVar.getClass();
         f73 f73Var = f73.h;
-        if (!cvaVar.N()) {
-            cvaVar.setTitle(str);
+        if (!evaVar.N()) {
+            evaVar.setTitle(str);
         } else {
-            cvaVar.c.f(str, z, 150L, f73Var);
+            evaVar.c.f(str, z, 150L, f73Var);
         }
-        if ((!this.H || abs > 0) && (vm5Var = this.P) != null) {
-            vm5Var.f(true);
+        if ((!this.H || abs > 0) && (xm5Var = this.P) != null) {
+            xm5Var.f(true);
         }
         if (abs <= 0 && !this.H) {
             if (this.h.getVisibility() == 8) {
@@ -372,14 +372,14 @@ public final class y91 extends e implements ov7 {
         textPaint3.setTextAlign(align);
         m91 m91Var = new m91(this, context);
         this.a = m91Var;
-        m91Var.setBackgroundColor(getThemedColor(eyb.U6));
+        m91Var.setBackgroundColor(getThemedColor(gyb.U6));
         this.a.addView(this.simpleActionBar);
-        this.simpleActionBar.setTitle(ii6.M0(2131752617, null));
+        this.simpleActionBar.setTitle(ki6.M0(2131752617, null));
         cv cvVar = new cv((byte) 4, context, this);
         this.b = cvVar;
-        ob6 ob6Var = new ob6();
-        this.c = ob6Var;
-        cvVar.setLayoutManager(ob6Var);
+        qb6 qb6Var = new qb6();
+        this.c = qb6Var;
+        cvVar.setLayoutManager(qb6Var);
         this.c.j1(true);
         cv cvVar2 = this.b;
         js jsVar = new js(this, (byte) 2);
@@ -398,13 +398,13 @@ public final class y91 extends e implements ov7 {
         } else {
             f = 0.0f;
         }
-        m91Var2.addView(cvVar3, j3f.d(-1, -1.0f, 0, 0.0f, 36.0f, 0.0f, f));
-        n91 n91Var = new n91(this, context, new String[]{ii6.M0(2131752615, null), ii6.M0(2131752611, null), ii6.M0(2131752610, null), ii6.M0(2131752612, null), ii6.M0(2131752616, null), ii6.M0(2131752614, null), ii6.M0(2131752613, null)}, (byte) 0);
+        m91Var2.addView(cvVar3, l3f.d(-1, -1.0f, 0, 0.0f, 36.0f, 0.0f, f));
+        n91 n91Var = new n91(this, context, new String[]{ki6.M0(2131752615, null), ki6.M0(2131752611, null), ki6.M0(2131752610, null), ki6.M0(2131752612, null), ki6.M0(2131752616, null), ki6.M0(2131752614, null), ki6.M0(2131752613, null)}, (byte) 0);
         this.k0 = n91Var;
         n91Var.setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
         n91 n91Var2 = this.k0;
         rm0 c = getBaseSimpleGlass().c.c(this.k0, null, false);
-        c.q(s4e.l(this.resourceProvider));
+        c.q(u4e.l(this.resourceProvider));
         c.r(bm.M(9.66f));
         c.s(bm.M(18.0f));
         n91Var2.setBackground(c);
@@ -460,30 +460,30 @@ public final class y91 extends e implements ov7 {
                             int i3 = y91Var2.o0;
                             if (i3 == 0) {
                                 if (y91Var2.P == null) {
-                                    vm5 vm5Var = new vm5(y91Var2.a.getContext(), 3);
-                                    vm5Var.q(true);
-                                    vm5Var.h = bm.M(310.0f);
-                                    vm5Var.d = 2300L;
-                                    vm5Var.U = true;
-                                    vm5Var.e = true;
-                                    vm5Var.n(11.0f, 6.0f, 11.0f, 7.0f);
-                                    vm5Var.v0 = -bm.M(10.0f);
-                                    y91Var2.P = vm5Var;
-                                    vm5Var.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
+                                    xm5 xm5Var = new xm5(y91Var2.a.getContext(), 3);
+                                    xm5Var.q(true);
+                                    xm5Var.h = bm.M(310.0f);
+                                    xm5Var.d = 2300L;
+                                    xm5Var.U = true;
+                                    xm5Var.e = true;
+                                    xm5Var.n(11.0f, 6.0f, 11.0f, 7.0f);
+                                    xm5Var.v0 = -bm.M(10.0f);
+                                    y91Var2.P = xm5Var;
+                                    xm5Var.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
                                     y91Var2.P.l(y91Var2.getBaseSimpleGlass().c);
-                                    y91Var2.a.addView(y91Var2.P, j3f.e(-1, 150, 55));
-                                    y91Var2.P.u(ii6.M0(2131745293, null));
+                                    y91Var2.a.addView(y91Var2.P, l3f.e(-1, 150, 55));
+                                    y91Var2.P.u(ki6.M0(2131745293, null));
                                 }
                                 y91Var2.P.y(y91Var2.c0, true);
                                 return;
                             }
-                            dk.q(y91Var2, i3, y91Var2.getMessagesController().X1(Long.valueOf(y91Var2.y)), null, false, new zv9(y91Var2, (byte) 15), null);
+                            dk.q(y91Var2, i3, y91Var2.getMessagesController().X1(Long.valueOf(y91Var2.y)), null, false, new bw9(y91Var2, (byte) 15), null);
                             return;
                     }
                 }
             });
-            this.h.setText(ii6.M0(2131745294, null));
-            this.c0.addView(this.h, j3f.e(-2, 38, 17));
+            this.h.setText(ki6.M0(2131745294, null));
+            this.c0.addView(this.h, l3f.e(-2, 38, 17));
             TextView textView2 = new TextView(context);
             this.n = textView2;
             textView2.setGravity(17);
@@ -511,73 +511,73 @@ public final class y91 extends e implements ov7 {
                             int i3 = y91Var2.o0;
                             if (i3 == 0) {
                                 if (y91Var2.P == null) {
-                                    vm5 vm5Var = new vm5(y91Var2.a.getContext(), 3);
-                                    vm5Var.q(true);
-                                    vm5Var.h = bm.M(310.0f);
-                                    vm5Var.d = 2300L;
-                                    vm5Var.U = true;
-                                    vm5Var.e = true;
-                                    vm5Var.n(11.0f, 6.0f, 11.0f, 7.0f);
-                                    vm5Var.v0 = -bm.M(10.0f);
-                                    y91Var2.P = vm5Var;
-                                    vm5Var.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
+                                    xm5 xm5Var = new xm5(y91Var2.a.getContext(), 3);
+                                    xm5Var.q(true);
+                                    xm5Var.h = bm.M(310.0f);
+                                    xm5Var.d = 2300L;
+                                    xm5Var.U = true;
+                                    xm5Var.e = true;
+                                    xm5Var.n(11.0f, 6.0f, 11.0f, 7.0f);
+                                    xm5Var.v0 = -bm.M(10.0f);
+                                    y91Var2.P = xm5Var;
+                                    xm5Var.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
                                     y91Var2.P.l(y91Var2.getBaseSimpleGlass().c);
-                                    y91Var2.a.addView(y91Var2.P, j3f.e(-1, 150, 55));
-                                    y91Var2.P.u(ii6.M0(2131745293, null));
+                                    y91Var2.a.addView(y91Var2.P, l3f.e(-1, 150, 55));
+                                    y91Var2.P.u(ki6.M0(2131745293, null));
                                 }
                                 y91Var2.P.y(y91Var2.c0, true);
                                 return;
                             }
-                            dk.q(y91Var2, i3, y91Var2.getMessagesController().X1(Long.valueOf(y91Var2.y)), null, false, new zv9(y91Var2, (byte) 15), null);
+                            dk.q(y91Var2, i3, y91Var2.getMessagesController().X1(Long.valueOf(y91Var2.y)), null, false, new bw9(y91Var2, (byte) 15), null);
                             return;
                     }
                 }
             });
             this.n.setVisibility(8);
-            this.c0.addView(this.n, j3f.e(-2, 38, 17));
-            this.a.addView(this.c0, j3f.e(-1, 50, 80));
+            this.c0.addView(this.n, l3f.e(-2, 38, 17));
+            this.a.addView(this.c0, l3f.e(-1, 50, 80));
             this.c0.a(this.h, false);
             int M = bm.M(19.0f);
             TextView textView3 = this.h;
-            int i3 = eyb.mf;
-            gzb.R(textView3, eyb.V(hp2.o(eyb.v0(null, i3, false), 51), M, M), null, gzb.g(i3, 51), null);
+            int i3 = gyb.mf;
+            izb.R(textView3, gyb.V(hp2.o(gyb.v0(null, i3, false), 51), M, M), null, izb.g(i3, 51), null);
             TextView textView4 = this.n;
-            int i4 = eyb.k7;
-            gzb.R(textView4, eyb.V(hp2.o(eyb.v0(null, i4, false), 51), M, M), null, gzb.g(i4, 51), null);
-            gzb.X(this.h, i3, null);
-            gzb.X(this.n, i4, null);
+            int i4 = gyb.k7;
+            izb.R(textView4, gyb.V(hp2.o(gyb.v0(null, i4, false), 51), M, M), null, izb.g(i4, 51), null);
+            izb.X(this.h, i3, null);
+            izb.X(this.n, i4, null);
         }
         View view = new View(context);
         this.l0 = view;
-        this.a.addView(view, j3f.e(-1, 0, 48));
+        this.a.addView(view, l3f.e(-1, 0, 48));
         this.l0.getLayoutParams().height = bm.M(44.0f) + a.getCurrentActionBarHeight() + this.mSystemInsets.b;
-        this.a.addView(this.k0, j3f.d(-1, 56.0f, 0, -4.0f, 0.0f, -4.0f, 0.0f));
+        this.a.addView(this.k0, l3f.d(-1, 56.0f, 0, -4.0f, 0.0f, -4.0f, 0.0f));
         return this.fragmentView;
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == sv7.C5 && this.g0 == ((vfb) objArr[0])) {
+        if (i == uv7.C5 && this.g0 == ((xfb) objArr[0])) {
             B0();
         }
     }
 
     @Override
-    public final eg9 getListViewForSimpleGlass() {
+    public final gg9 getListViewForSimpleGlass() {
         return this.b;
     }
 
     @Override
     public final ArrayList getThemeDescriptions() {
-        int i = eyb.a;
-        int i2 = eyb.a;
-        int i3 = eyb.a;
+        int i = gyb.a;
+        int i2 = gyb.a;
+        int i3 = gyb.a;
         return super.getThemeDescriptions();
     }
 
     @Override
     public final boolean isLightStatusBar() {
-        if (hp2.h(eyb.v0(null, eyb.X5, true)) > 0.699999988079071d) {
+        if (hp2.h(gyb.v0(null, gyb.X5, true)) > 0.699999988079071d) {
             return true;
         }
         return false;
@@ -615,21 +615,21 @@ public final class y91 extends e implements ov7 {
         int i = getArguments().getInt("type");
         this.f0 = i;
         if (i == 2) {
-            this.g0 = mj7.s1(this.currentAccount).O1().z(0, -1, this.y, true);
+            this.g0 = oj7.s1(this.currentAccount).O1().z(0, -1, this.y, true);
         } else if (i == 3) {
-            this.g0 = mj7.s1(this.currentAccount).O1().z(1, -1, this.y, true);
+            this.g0 = oj7.s1(this.currentAccount).O1().z(1, -1, this.y, true);
         }
-        vfb vfbVar = this.g0;
-        if (vfbVar != null) {
-            this.h0 = new ckd(this);
+        xfb xfbVar = this.g0;
+        if (xfbVar != null) {
+            this.h0 = new ekd(this);
         }
         if (this.y >= 0) {
             this.e0 = true;
         } else {
             this.e0 = false;
         }
-        if (vfbVar != null) {
-            sv7.f(this.currentAccount).b(this, sv7.C5);
+        if (xfbVar != null) {
+            uv7.f(this.currentAccount).b(this, uv7.C5);
         }
         return super.onFragmentCreate();
     }
@@ -638,7 +638,7 @@ public final class y91 extends e implements ov7 {
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
         if (this.g0 != null) {
-            sv7.f(this.currentAccount).n(this, sv7.C5);
+            uv7.f(this.currentAccount).n(this, uv7.C5);
         }
     }
 
@@ -653,9 +653,9 @@ public final class y91 extends e implements ov7 {
     public final void onThemeColorsChanged() {
         super.onThemeColorsChanged();
         if (this.actionBar != null && this.I != null && this.d != null && this.f != null && this.e != null) {
-            int v0 = eyb.v0(null, eyb.X5, false);
-            int v02 = eyb.v0(null, eyb.A6, false);
-            int v03 = eyb.v0(null, eyb.c6, false);
+            int v0 = gyb.v0(null, gyb.X5, false);
+            int v02 = gyb.v0(null, gyb.A6, false);
+            int v03 = gyb.v0(null, gyb.c6, false);
             if (v0 != this.q0 || v02 != this.r0 || v03 != this.s0) {
                 this.q0 = v0;
                 this.r0 = v02;
@@ -699,8 +699,8 @@ public final class y91 extends e implements ov7 {
         super.onViewCreated(view);
         this.l0.setBackground(this.simpleActionBar.getBackground());
         this.simpleActionBar.setBackground(null);
-        vw5 vw5Var = this.mSystemInsets;
-        w0(vw5Var.b, vw5Var.d);
+        xw5 xw5Var = this.mSystemInsets;
+        w0(xw5Var.b, xw5Var.d);
     }
 
     public final void u0() {
@@ -803,7 +803,7 @@ public final class y91 extends e implements ov7 {
                     sparseArray.put(i2, sparseArray2);
                 }
                 w91 w91Var = new w91();
-                w91Var.a = new bb7(this.currentAccount, tL_messages_searchResultsCalendar.messages.get(i), false, false);
+                w91Var.a = new db7(this.currentAccount, tL_messages_searchResultsCalendar.messages.get(i), false, false);
                 w91Var.h = (int) (calendar.getTimeInMillis() / 1000);
                 int i3 = this.V + tL_messages_searchResultsCalendar.periods.get(i).count;
                 this.V = i3;

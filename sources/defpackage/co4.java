@@ -3,8 +3,8 @@ package defpackage;
 import java.util.List;
 public final class co4 implements cb4 {
     public eb4 f;
-    public fcc g;
-    public lm7 i;
+    public hcc g;
+    public nm7 i;
     public eo4 j;
     public int k;
     public int l;
@@ -12,7 +12,7 @@ public final class co4 implements cb4 {
     public int n;
     public long o;
     public final byte[] a = new byte[42];
-    public final t68 b = new t68(0, new byte[32768]);
+    public final v68 b = new v68(0, new byte[32768]);
     public final boolean c = false;
     public final boolean d = false;
     public final e31 e = new Object();
@@ -26,10 +26,10 @@ public final class co4 implements cb4 {
     @Override
     public final boolean c(db4 db4Var) {
         yd3 yd3Var = (yd3) db4Var;
-        cxe.a(yd3Var, false, false);
-        t68 t68Var = new t68(4);
-        yd3Var.f(t68Var.a, 0, 4, false);
-        if (t68Var.C() != 1716281667) {
+        exe.a(yd3Var, false, false);
+        v68 v68Var = new v68(4);
+        yd3Var.f(v68Var.a, 0, 4, false);
+        if (v68Var.C() != 1716281667) {
             return false;
         }
         return true;
@@ -56,8 +56,8 @@ public final class co4 implements cb4 {
 
     @Override
     public final List e() {
-        xu5 xu5Var = zu5.b;
-        return ji9.e;
+        zu5 zu5Var = bv5.b;
+        return li9.e;
     }
 
     @Override

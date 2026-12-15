@@ -1,17 +1,11 @@
 package defpackage;
 
-import android.media.MediaDescription;
+import android.content.Context;
 import android.media.session.MediaSession;
-public abstract class s37 {
-    public static MediaSession.QueueItem a(MediaDescription mediaDescription, long j) {
-        return new MediaSession.QueueItem(mediaDescription, j);
-    }
-
-    public static MediaDescription b(MediaSession.QueueItem queueItem) {
-        return queueItem.getDescription();
-    }
-
-    public static long c(MediaSession.QueueItem queueItem) {
-        return queueItem.getQueueId();
+import android.os.Bundle;
+public final class s37 extends q37 {
+    @Override
+    public final MediaSession a(Context context, String str, Bundle bundle) {
+        return iw1.f(context, str, bundle);
     }
 }

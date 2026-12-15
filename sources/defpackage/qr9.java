@@ -1,27 +1,57 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class qr9 {
-    public String a;
-    public boolean b;
-    public String c;
-    public HashMap d;
-    public final ArrayList e = new ArrayList();
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
+public final class qr9 extends HorizontalScrollView {
+    public final byte a;
+    public final FrameLayout b;
 
-    public final String a(String str) {
-        HashMap hashMap = this.d;
-        if (hashMap == null) {
-            return null;
-        }
-        return (String) hashMap.get(str);
+    public qr9(FrameLayout frameLayout, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = frameLayout;
     }
 
-    public final boolean b(String str) {
-        HashMap hashMap = this.d;
-        if (hashMap != null && hashMap.containsKey(str)) {
-            return true;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                int mode = View.MeasureSpec.getMode(i);
+                if (mode == 1073741824) {
+                    super.onMeasure(i, i2);
+                    return;
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
+                int measuredWidth = getMeasuredWidth();
+                int i3 = ((rr9) this.b).L;
+                if (mode == Integer.MIN_VALUE) {
+                    i3 = Math.min(i3, View.MeasureSpec.getSize(i));
+                }
+                setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
         }
-        return false;
+    }
+
+    @Override
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        jwb textSelectionHelper;
+        switch (this.a) {
+            case 1:
+                super.onScrollChanged(i, i2, i3, i4);
+                uq9 uq9Var = ((wu9) this.b).F;
+                if (uq9Var != null && (textSelectionHelper = uq9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w()) {
+                    textSelectionHelper.v();
+                }
+                invalidate();
+                return;
+            default:
+                super.onScrollChanged(i, i2, i3, i4);
+                return;
+        }
     }
 }

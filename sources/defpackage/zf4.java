@@ -19,7 +19,7 @@ public final class zf4 {
     public zf4(View view) {
         this.h = new Paint(1);
         this.d = new gn(350L, view, f73.h);
-        this.f = new ra9(view);
+        this.f = new ta9(view);
         this.g = new e61(view);
         io ioVar = new io(false, false, false);
         this.e = ioVar;
@@ -28,10 +28,10 @@ public final class zf4 {
         ioVar.setCallback(view);
         ioVar.N = (int) (bm.q.x * 0.3f);
         this.b = false;
-        ioVar.t(ii6.M0(2131746081, null), false, true);
-        String M0 = ii6.M0(2131746080, null);
+        ioVar.t(ki6.M0(2131746081, null), false, true);
+        String M0 = ki6.M0(2131746080, null);
         TextPaint textPaint = ioVar.a;
-        this.a = (int) Math.ceil(Math.max(textPaint.measureText(M0), textPaint.measureText(ii6.M0(2131746081, null))));
+        this.a = (int) Math.ceil(Math.max(textPaint.measureText(M0), textPaint.measureText(ki6.M0(2131746081, null))));
     }
 
     public final void a(hf4 hf4Var) {
@@ -80,7 +80,7 @@ public final class zf4 {
     public final void c(Canvas canvas, RectF rectF, float f, float f2, int i, boolean z, boolean z2) {
         int i2;
         Paint paint = (Paint) this.h;
-        ra9 ra9Var = (ra9) this.f;
+        ta9 ta9Var = (ta9) this.f;
         io ioVar = (io) this.e;
         if (z != this.b) {
             this.b = z;
@@ -89,7 +89,7 @@ public final class zf4 {
             } else {
                 i2 = 2131746081;
             }
-            ioVar.t(ii6.M0(i2, null), true, true);
+            ioVar.t(ki6.M0(i2, null), true, true);
         }
         float c = ioVar.c();
         float M = bm.M(17.66f);
@@ -106,16 +106,16 @@ public final class zf4 {
             ioVar.draw(canvas);
             float M2 = bm.M(14.0f);
             float f4 = M2 / 2.0f;
-            ra9Var.setBounds((int) ((rectF.right - bm.M(3.33f)) - M2), (int) ((rectF.centerY() - f4) + bm.M(0.33f)), (int) (rectF.right - bm.M(3.33f)), (int) (rectF.centerY() + f4 + bm.M(0.33f)));
-            Paint paint2 = ra9Var.b;
+            ta9Var.setBounds((int) ((rectF.right - bm.M(3.33f)) - M2), (int) ((rectF.centerY() - f4) + bm.M(0.33f)), (int) (rectF.right - bm.M(3.33f)), (int) (rectF.centerY() + f4 + bm.M(0.33f)));
+            Paint paint2 = ta9Var.b;
             paint2.setColor(i);
-            paint2.setAlpha(ra9Var.d);
+            paint2.setAlpha(ta9Var.d);
             boolean z3 = !z;
-            if (ra9Var.e != z3) {
-                ra9Var.e = z3;
-                ra9Var.a.invalidate();
+            if (ta9Var.e != z3) {
+                ta9Var.e = z3;
+                ta9Var.a.invalidate();
             }
-            ra9Var.draw(canvas);
+            ta9Var.draw(canvas);
             canvas.restore();
         }
     }

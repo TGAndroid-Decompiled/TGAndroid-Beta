@@ -1,34 +1,51 @@
 package defpackage;
-public final class ika {
-    public final hla a;
-    public final hla b;
 
-    public ika(hla hlaVar, hla hlaVar2) {
-        hlaVar.getClass();
-        hlaVar2.getClass();
-        this.a = hlaVar;
-        this.b = hlaVar2;
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
+public final class ika implements Application.ActivityLifecycleCallbacks {
+    public final lta a;
+
+    public ika(lta ltaVar) {
+        ltaVar.getClass();
+        this.a = ltaVar;
     }
 
-    public final double a() {
-        Double d = this.a.d();
-        if (d != null) {
-            double doubleValue = d.doubleValue();
-            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
-                return doubleValue;
-            }
-        }
-        Double d2 = this.b.d();
-        if (d2 != null) {
-            double doubleValue2 = d2.doubleValue();
-            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
-                return doubleValue2;
-            }
-        }
-        return 1.0d;
+    @Override
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
     }
 
-    public final java.lang.Object b(defpackage.rz2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ika.b(rz2):java.lang.Object");
+    @Override
+    public final void onActivityDestroyed(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public final void onActivityPaused(Activity activity) {
+        activity.getClass();
+        this.a.a();
+    }
+
+    @Override
+    public final void onActivityResumed(Activity activity) {
+        activity.getClass();
+        this.a.b();
+    }
+
+    @Override
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+        activity.getClass();
+        bundle.getClass();
+    }
+
+    @Override
+    public final void onActivityStarted(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public final void onActivityStopped(Activity activity) {
+        activity.getClass();
     }
 }

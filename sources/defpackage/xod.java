@@ -1,20 +1,5 @@
 package defpackage;
-
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
 public abstract class xod {
-    public static final int a = 0;
-
-    static {
-        xod.class.getClassLoader();
-    }
-
-    public static Parcelable a(Parcel parcel) {
-        Parcelable.Creator creator = Bundle.CREATOR;
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
-    }
+    public static final bl9 a = new bl9("REMOVED_TASK", (byte) 1);
+    public static final bl9 b = new bl9("CLOSED_EMPTY", (byte) 1);
 }

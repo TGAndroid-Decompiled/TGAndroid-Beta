@@ -9,7 +9,7 @@ public final class tb1 implements rv3 {
     }
 
     @Override
-    public final void a(nza nzaVar, float f, float f2) {
+    public final void a(pza pzaVar, float f, float f2) {
         float f3;
         byte b = this.a;
         zb1 zb1Var = this.b;

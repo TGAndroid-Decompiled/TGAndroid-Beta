@@ -5,20 +5,20 @@ public final class fl1 implements dl1 {
     public final long a;
     public final long b;
     public final boolean c;
-    public final l56 d;
+    public final n56 d;
 
-    public fl1(long j, long j2, boolean z, l56 l56Var) {
+    public fl1(long j, long j2, boolean z, n56 n56Var) {
         boolean z2;
         if (j != -9223372036854775807L && j2 != -9223372036854775807L && j > j2) {
             z2 = false;
         } else {
             z2 = true;
         }
-        m7f.f(z2);
+        o7f.f(z2);
         this.a = j;
         this.b = j2;
         this.c = z;
-        this.d = l56Var;
+        this.d = n56Var;
     }
 
     @Override
@@ -47,10 +47,10 @@ public final class fl1 implements dl1 {
 
     public final int hashCode() {
         int i;
-        int b = (((f4f.b(this.b) + ((f4f.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
-        l56 l56Var = this.d;
-        if (l56Var != null) {
-            i = l56Var.hashCode();
+        int b = (((h4f.b(this.b) + ((h4f.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
+        n56 n56Var = this.d;
+        if (n56Var != null) {
+            i = n56Var.hashCode();
         } else {
             i = 0;
         }
@@ -74,7 +74,7 @@ public final class fl1 implements dl1 {
         if (j2 == -9223372036854775807L) {
             n = "";
         } else {
-            n = e37.n(j2, ", endTimeMs=");
+            n = g37.n(j2, ", endTimeMs=");
         }
         sb.append(n);
         if (!this.c) {
@@ -83,15 +83,15 @@ public final class fl1 implements dl1 {
             str = ", hidden";
         }
         sb.append(str);
-        l56 l56Var = this.d;
-        if (l56Var != null) {
-            str2 = ", title=" + l56Var;
+        n56 n56Var = this.d;
+        if (n56Var != null) {
+            str2 = ", title=" + n56Var;
         }
         sb.append(str2);
         return sb.toString();
     }
 
     @Override
-    public final void b(rz6 rz6Var) {
+    public final void b(tz6 tz6Var) {
     }
 }

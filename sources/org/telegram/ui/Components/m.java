@@ -64,13 +64,13 @@ public final class m extends la4 {
         ChatActivityEnterView chatActivityEnterView = ChatActivityEnterView.this;
         if (i == 1) {
             v4Var.h(chatActivityEnterView.H4);
-            v4Var.o(ii6.M0(2131745274, "Send"));
+            v4Var.o(ki6.M0(2131745274, "Send"));
         } else if (i == 2) {
             Rect rect2 = chatActivityEnterView.I4;
             RectF rectF = chatActivityEnterView.G4;
             rect2.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
             v4Var.h(chatActivityEnterView.I4);
-            v4Var.o(ii6.M0(2131744401, null));
+            v4Var.o(ki6.M0(2131744401, null));
         } else if (i == 3 && chatActivityEnterView.C2 != null) {
             ChatActivityEnterView.SlideTextView slideTextView = chatActivityEnterView.Z1;
             if (slideTextView != null && (rect = slideTextView.I) != null) {
@@ -84,7 +84,7 @@ public final class m extends la4 {
                 rect3.offset(-iArr[0], -iArr[1]);
                 v4Var.h(rect3);
             }
-            v4Var.o(ii6.M0(2131752564, "Cancel"));
+            v4Var.o(ki6.M0(2131752564, "Cancel"));
         }
     }
 }

@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class d72 implements sg9 {
+public final class d72 implements ug9 {
     public final byte a;
     public final Object b;
 
@@ -17,7 +17,7 @@ public final class d72 implements sg9 {
             case 0:
                 return;
             default:
-                ((m45) this.b).i++;
+                ((o45) this.b).i++;
                 return;
         }
     }
@@ -29,14 +29,14 @@ public final class d72 implements sg9 {
         switch (b) {
             case 0:
                 ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
-                if ((view instanceof ug8) && (view.getTag() instanceof Integer)) {
-                    chatAttachAlertPhotoLayout.S.L((ug8) view, ((Integer) view.getTag()).intValue());
+                if ((view instanceof wg8) && (view.getTag() instanceof Integer)) {
+                    chatAttachAlertPhotoLayout.S.L((wg8) view, ((Integer) view.getTag()).intValue());
                 }
                 boolean z = ChatAttachAlertPhotoLayout.W1;
                 chatAttachAlertPhotoLayout.W0(view, chatAttachAlertPhotoLayout.s0());
                 return;
             default:
-                ((m45) obj).i++;
+                ((o45) obj).i++;
                 return;
         }
     }

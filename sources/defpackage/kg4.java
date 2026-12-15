@@ -29,14 +29,14 @@ public final class kg4 {
                     }
                     throw new SecurityException("Resolved path jumped beyond configured root");
                 } catch (IOException unused) {
-                    hi6.i(file2, "Failed to resolve canonical path for ");
+                    ji6.i(file2, "Failed to resolve canonical path for ");
                     return null;
                 }
             }
-            hi6.i(uri, "Unable to find configured root for ");
+            ji6.i(uri, "Unable to find configured root for ");
             return null;
         }
-        hi6.i(uri, "Unable to find path from root: ");
+        ji6.i(uri, "Unable to find path from root: ");
         return null;
     }
 }

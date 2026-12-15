@@ -1,28 +1,17 @@
 package defpackage;
-public final class t8f {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final kxf e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
+public final class t8f implements iz7 {
+    public static final t8f a = new Object();
 
-    public t8f(h8f h8fVar) {
-        this.a = h8fVar.a;
-        this.b = h8fVar.b;
-        this.c = h8fVar.c;
-        this.d = h8fVar.d;
-        this.e = (kxf) h8fVar.k;
-        this.f = h8fVar.e;
-        this.g = h8fVar.f;
-        this.h = h8fVar.g;
-        this.i = h8fVar.h;
-        this.j = h8fVar.i;
-        this.k = h8fVar.j;
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

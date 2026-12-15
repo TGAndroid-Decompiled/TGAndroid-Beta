@@ -1,17 +1,15 @@
 package defpackage;
-public final class gte implements gz7 {
-    public static final gte a = new Object();
 
-    static {
-        l4c.y(l4c.q(e0e.class, new wyd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+import java.util.Calendar;
+import java.util.Locale;
+public abstract class gte {
+    public static int a(int i) {
+        if (i < 100 && i >= 0) {
+            if (cff.G == null) {
+                cff.G = new cff((byte) 15);
+            }
+            return Integer.parseInt(String.format(Locale.US, "%s%02d", zu2.l(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
         }
-        throw new ClassCastException();
+        return i;
     }
 }

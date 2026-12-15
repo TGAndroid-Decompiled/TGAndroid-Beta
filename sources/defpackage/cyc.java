@@ -1,98 +1,100 @@
 package defpackage;
-public final class cyc implements Runnable {
-    public final byte a;
-    public final hyc b;
 
-    public cyc(hyc hycVar, byte b) {
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
+public final class cyc implements cnc {
+    public final byte a;
+    public final jyc b;
+
+    public cyc(jyc jycVar, byte b) {
         this.a = b;
-        this.b = hycVar;
+        this.b = jycVar;
     }
 
     @Override
-    public final void run() {
-        boolean z;
+    public final void a(Object obj) {
+        myc mycVar;
         String str;
+        int I0;
         byte b = this.a;
-        boolean z2 = true;
-        hyc hycVar = this.b;
+        jyc jycVar = this.b;
         switch (b) {
             case 0:
-                if (hycVar.c == 3) {
-                    if (!hycVar.b.c()) {
-                        hycVar.j("draft gone", true);
-                        return;
-                    } else {
-                        bm.g3(this, 300L);
+                String str2 = (String) obj;
+                if (jycVar.c == 3 && (mycVar = jycVar.h) != null) {
+                    mycVar.setBusy(false);
+                    if (str2 != null && !str2.trim().isEmpty()) {
+                        jycVar.n = str2;
+                        jycVar.h.r(str2);
                         return;
                     }
-                }
-                return;
-            case 1:
-                float[] fArr = hycVar.Z;
-                if (hycVar.c == 4) {
-                    if (hycVar.b.b(fArr)) {
-                        float f = fArr[0];
-                        float f2 = fArr[1];
-                        if (fArr[2] > 0.5f) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        if (Math.abs(f - hycVar.T) > 5.0E-4f || Math.abs(f2 - hycVar.U) > 5.0E-4f || z != hycVar.X) {
-                            if (z && !hycVar.X) {
-                                hycVar.V = hycVar.T;
-                                hycVar.W = hycVar.U;
-                            }
-                            if (z != hycVar.X) {
-                                StringBuilder sb = new StringBuilder("VoiceLive: field: trim ");
-                                if (z) {
-                                    str = "drag";
-                                } else {
-                                    str = "release";
-                                }
-                                sb.append(str);
-                                sb.append(" l=");
-                                sb.append(f);
-                                sb.append(" r=");
-                                sb.append(f2);
-                                sb.append(" total=");
-                                sb.append(hycVar.S);
-                                sb.append(" frozen=");
-                                if (hycVar.j0 == null) {
-                                    z2 = false;
-                                }
-                                sb.append(z2);
-                                cg4.b(sb.toString());
-                            }
-                            hycVar.T = f;
-                            hycVar.U = f2;
-                            hycVar.X = z;
-                            hycVar.r();
-                            if (!z) {
-                                int i = 0;
-                                for (boolean z3 : hycVar.g(hycVar.b(), hycVar.T, hycVar.U)) {
-                                    if (z3) {
-                                        i++;
-                                    }
-                                }
-                                StringBuilder l = qs9.l(i, "VoiceLive: field: trim applied, ", " of ");
-                                l.append(hycVar.b().size());
-                                l.append(" words cut, text ");
-                                l.append(hycVar.n.length());
-                                l.append(" chars");
-                                cg4.b(l.toString());
-                            }
-                        }
-                    }
-                    bm.g3(this, 50L);
                     return;
                 }
                 return;
             default:
-                if (hycVar.c != 0) {
-                    hycVar.v();
-                    if (hycVar.c != 0) {
-                        bm.g3(this, 250L);
+                if (!jycVar.n.trim().isEmpty()) {
+                    c cVar = jycVar.b;
+                    String trim = jycVar.n.trim();
+                    if (!trim.isEmpty() && jycVar.h != null) {
+                        bm.r(jycVar.p0);
+                        bm.r(jycVar.o0);
+                        Drawable drawable = null;
+                        if (fef.a == jycVar) {
+                            fef.a = null;
+                        }
+                        cr3 cr3Var = jycVar.f;
+                        if (cr3Var != null) {
+                            cr3Var.c();
+                            jycVar.f = null;
+                        }
+                        qp3 qp3Var = jycVar.d;
+                        if (qp3Var != null) {
+                            qp3Var.d();
+                            jycVar.d = null;
+                        }
+                        jycVar.e = null;
+                        jycVar.c = (byte) 3;
+                        cg4.b("VoiceLive: review: voice paused, restyling " + trim.length() + " chars");
+                        jycVar.h.setListening(false);
+                        cVar.e();
+                        if (jycVar.K == null) {
+                            jycVar.K = trim;
+                        }
+                        myc mycVar2 = jycVar.h;
+                        boolean z = obj instanceof uo3;
+                        if (z) {
+                            str = ((uo3) obj).a();
+                        } else {
+                            str = null;
+                        }
+                        mycVar2.setStyleLabel(str);
+                        myc mycVar3 = jycVar.h;
+                        ChatActivityEnterView chatActivityEnterView = cVar.a;
+                        if (z) {
+                            uo3 uo3Var = (uo3) obj;
+                            long j = uo3Var.b;
+                            if (j != 0) {
+                                drawable = qm.m(chatActivityEnterView.R, j, null, 2);
+                            } else if (uo3Var.d) {
+                                drawable = new sc(chatActivityEnterView.getContext());
+                                if (gyb.I.o()) {
+                                    I0 = -1;
+                                } else {
+                                    int i = gyb.A6;
+                                    int i2 = ChatActivityEnterView.U7;
+                                    I0 = chatActivityEnterView.I0(i);
+                                }
+                                drawable.setColorFilter(new PorterDuffColorFilter(I0, PorterDuff.Mode.SRC_IN));
+                            }
+                        }
+                        mycVar3.setStyleIcon(drawable);
+                        jycVar.h.setReview(true);
+                        jycVar.h.setBusy(true);
+                        cVar.f(obj, jycVar.K, new cyc(jycVar, (byte) 0));
+                        bm.g3(jycVar.L, 400L);
                         return;
                     }
                     return;

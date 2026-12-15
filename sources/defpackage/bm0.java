@@ -23,8 +23,8 @@ public final class bm0 implements View.OnClickListener {
                 cm0Var.w = i;
                 if (i >= 10) {
                     cm0Var.setVisibility(8);
-                    hoa.f1 = null;
-                    hoa.x();
+                    joa.f1 = null;
+                    joa.x();
                     return;
                 }
                 return;

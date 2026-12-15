@@ -1,591 +1,308 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BlendMode;
-import android.graphics.Canvas;
-import android.graphics.DrawFilter;
-import android.graphics.Matrix;
-import android.graphics.NinePatch;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Picture;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Region;
-import android.graphics.RenderNode;
-import android.graphics.fonts.Font;
-import android.graphics.text.MeasuredText;
-import android.os.Build;
-public final class vu7 extends Canvas {
-    public Canvas a;
+import android.text.TextUtils;
+import java.lang.Character;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_feed;
+public final class vu7 {
+    public final int a;
+    public final ps7 b;
+    public final HashMap c = new HashMap();
+    public final HashMap d = new HashMap();
+    public final HashSet e = new HashSet();
+    public final HashSet f = new HashSet();
+    public final ArrayList g = new ArrayList();
+    public final HashSet h = new HashSet();
+    public final ArrayList i = new ArrayList();
+    public da7 j;
+    public int k;
+    public boolean l;
 
-    @Override
-    public final boolean clipOutPath(Path path) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return this.a.clipOutPath(path);
+    public vu7(int i, ps7 ps7Var) {
+        this.a = i;
+        this.b = ps7Var;
+        tu7.b(i).c(null);
+    }
+
+    public static String a(TLRPC.Message message, String str) {
+        return g(message) + "_" + message.edit_date + ">" + str;
+    }
+
+    public static boolean d(TLRPC.Message message) {
+        if (message != null && message.id > 0 && !TextUtils.isEmpty(message.message)) {
+            return true;
         }
         return false;
     }
 
-    @Override
-    public final boolean clipOutRect(float f, float f2, float f3, float f4) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return this.a.clipOutRect(f, f2, f3, f4);
+    public static boolean f(int i) {
+        if (hu7.e(i).d && ilc.h(i).p()) {
+            return true;
         }
         return false;
     }
 
-    @Override
-    public final boolean clipPath(Path path) {
-        return this.a.clipPath(path);
+    public static String g(TLRPC.Message message) {
+        return db7.B0(message) + "_" + message.id;
     }
 
-    @Override
-    public final boolean clipRect(float f, float f2, float f3, float f4) {
-        return false;
+    public static String i(String str) {
+        if (str == null) {
+            return "";
+        }
+        String lowerCase = str.toLowerCase();
+        int indexOf = lowerCase.indexOf(45);
+        if (indexOf < 0) {
+            indexOf = lowerCase.indexOf(95);
+        }
+        if (indexOf > 0) {
+            return lowerCase.substring(0, indexOf);
+        }
+        return lowerCase;
     }
 
-    @Override
-    public final void concat(Matrix matrix) {
-        this.a.concat(matrix);
+    public static String l(int i) {
+        String str = hu7.e(i).e;
+        if (!TextUtils.isEmpty(str)) {
+            return i(str);
+        }
+        String j = lfc.j();
+        if (j == null) {
+            return "en";
+        }
+        return i(j);
     }
 
-    @Override
-    public final void disableZ() {
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.a.disableZ();
+    public final void b(TLRPC.Message message, Runnable runnable) {
+        String g = g(message);
+        HashMap hashMap = this.c;
+        if (hashMap.containsKey(g)) {
+            runnable.run();
+            return;
+        }
+        HashMap hashMap2 = this.d;
+        ArrayList arrayList = (ArrayList) hashMap2.get(g);
+        if (arrayList != null) {
+            arrayList.add(runnable);
+            return;
+        }
+        String str = message.originalLanguage;
+        if (str != null) {
+            hashMap.put(g, i(str));
+            runnable.run();
+            return;
+        }
+        tv0 tv0Var = new tv0(this, message, l(this.a), g, (byte) 13);
+        ArrayList arrayList2 = new ArrayList();
+        arrayList2.add(runnable);
+        hashMap2.put(g, arrayList2);
+        try {
+            e3f.b(message.message, new pu7(tv0Var), new pu7(tv0Var), false);
+        } catch (Exception unused) {
+            tv0Var.a("");
         }
     }
 
-    @Override
-    public final void drawARGB(int i, int i2, int i3, int i4) {
-        this.a.drawARGB(i, i2, i3, i4);
-    }
-
-    @Override
-    public final void drawArc(RectF rectF, float f, float f2, boolean z, Paint paint) {
-        this.a.drawArc(rectF, f, f2, z, paint);
-    }
-
-    @Override
-    public final void drawBitmap(Bitmap bitmap, Matrix matrix, Paint paint) {
-        this.a.drawBitmap(bitmap, matrix, paint);
-    }
-
-    @Override
-    public final void drawBitmapMesh(Bitmap bitmap, int i, int i2, float[] fArr, int i3, int[] iArr, int i4, Paint paint) {
-        this.a.drawBitmapMesh(bitmap, i, i2, fArr, i3, iArr, i4, paint);
-    }
-
-    @Override
-    public final void drawCircle(float f, float f2, float f3, Paint paint) {
-        this.a.drawCircle(f, f2, f3, paint);
-    }
-
-    @Override
-    public final void drawColor(long j, BlendMode blendMode) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.a.drawColor(j, blendMode);
+    public final void c() {
+        int length;
+        vu7 vu7Var = this;
+        vu7Var.j = null;
+        int i = 0;
+        vu7Var.k = 0;
+        int i2 = vu7Var.a;
+        String l = l(i2);
+        ArrayList arrayList = vu7Var.i;
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        arrayList.clear();
+        ArrayList arrayList3 = new ArrayList();
+        ArrayList arrayList4 = new ArrayList();
+        int size = arrayList2.size();
+        int i3 = 0;
+        int i4 = 0;
+        while (i4 < size) {
+            Object obj = arrayList2.get(i4);
+            i4++;
+            TLRPC.Message message = (TLRPC.Message) obj;
+            String str = message.message;
+            if (str == null) {
+                length = 0;
+            } else {
+                length = str.length();
+            }
+            if (!arrayList4.isEmpty() && (arrayList4.size() >= 20 || i3 + length > 32000)) {
+                arrayList3.add(arrayList4);
+                arrayList4 = new ArrayList();
+                i3 = 0;
+            }
+            arrayList4.add(message);
+            i3 += length;
+        }
+        if (!arrayList4.isEmpty()) {
+            arrayList3.add(arrayList4);
+        }
+        int size2 = arrayList3.size();
+        int i5 = 0;
+        while (i5 < size2) {
+            int i6 = i5 + 1;
+            ArrayList arrayList5 = (ArrayList) arrayList3.get(i5);
+            ru7 ru7Var = new ru7(l, arrayList5);
+            TL_feed.TL_feed_translatePosts tL_feed_translatePosts = new TL_feed.TL_feed_translatePosts();
+            int size3 = arrayList5.size();
+            int i7 = i;
+            while (i7 < size3) {
+                Object obj2 = arrayList5.get(i7);
+                i7++;
+                TLRPC.Message message2 = (TLRPC.Message) obj2;
+                vu7Var.e.add(a(message2, l));
+                TL_feed.TL_inputFeedPost tL_inputFeedPost = new TL_feed.TL_inputFeedPost();
+                tL_inputFeedPost.peer = oj7.s1(i2).j1(db7.B0(message2));
+                tL_inputFeedPost.msg_id = message2.id;
+                tL_feed_translatePosts.posts.add(tL_inputFeedPost);
+                i2 = i2;
+            }
+            tL_feed_translatePosts.to_lang = l;
+            vu7Var.g.add(ru7Var);
+            ru7Var.d = ConnectionsManager.getInstance(i2).sendRequest(tL_feed_translatePosts, new jv0((Object) vu7Var, (Object) ru7Var, (Object) arrayList5, l, (byte) 12));
+            i = 0;
+            vu7Var = this;
+            i5 = i6;
         }
     }
 
-    @Override
-    public final void drawDoubleRoundRect(RectF rectF, float[] fArr, RectF rectF2, float[] fArr2, Paint paint) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.a.drawDoubleRoundRect(rectF, fArr, rectF2, fArr2, paint);
+    public final boolean e(TLRPC.Message message, String str) {
+        if (message.translatedText == null || !str.equals(message.translatedToLanguage) || TextUtils.isEmpty(message.translatedText.text)) {
+            tu7 b = tu7.b(this.a);
+            uu7 uu7Var = (uu7) b.b.get(a(message, str));
+            if (uu7Var == null) {
+                return false;
+            }
+            message.translatedText = uu7Var.b;
+            message.translatedToLanguage = str;
+            if (!TextUtils.isEmpty(uu7Var.a)) {
+                String g = g(message);
+                HashMap hashMap = this.c;
+                if (hashMap.get(g) == null) {
+                    hashMap.put(g(message), uu7Var.a);
+                }
+            }
+        }
+        return true;
+    }
+
+    public final void h(TLRPC.Message message, String str, String str2, String str3) {
+        boolean z;
+        String i = i(str3);
+        int i2 = 0;
+        if (i.isEmpty() || "und".equals(i)) {
+            String str4 = message.message;
+            int i3 = 0;
+            int i4 = 0;
+            for (int i5 = 0; i5 < str4.length(); i5++) {
+                char charAt = str4.charAt(i5);
+                if (Character.isLetter(charAt)) {
+                    if (Character.UnicodeScript.of(charAt) == Character.UnicodeScript.LATIN) {
+                        i4++;
+                    } else {
+                        i3++;
+                    }
+                }
+            }
+            if (!"ru".equals(str) && !"uk".equals(str) && !"ar".equals(str) && !"fa".equals(str) && !"zh".equals(str) && !"ja".equals(str) && !"ko".equals(str)) {
+                z = true;
+            } else {
+                z = false;
+            }
+            int i6 = i4 + i3;
+            if (i6 >= 8 && (!z ? i4 > i6 * 0.5f : i3 > i6 * 0.5f)) {
+                String str5 = message.message;
+                int i7 = 0;
+                int i8 = 0;
+                int i9 = 0;
+                for (int i10 = 0; i10 < str5.length(); i10++) {
+                    char charAt2 = str5.charAt(i10);
+                    if (Character.isLetter(charAt2)) {
+                        Character.UnicodeScript of = Character.UnicodeScript.of(charAt2);
+                        if (of == Character.UnicodeScript.CYRILLIC) {
+                            i7++;
+                        } else if (of == Character.UnicodeScript.ARABIC) {
+                            i8++;
+                        } else if (of == Character.UnicodeScript.HAN) {
+                            i9++;
+                        }
+                    }
+                }
+                int max = Math.max(i7, Math.max(i8, i9));
+                i = max == 0 ? "?" : max == i7 ? "ru" : max == i8 ? "ar" : "zh";
+            }
+        }
+        this.c.put(str2, i);
+        ArrayList arrayList = (ArrayList) this.d.remove(str2);
+        if (arrayList != null) {
+            int size = arrayList.size();
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                ((Runnable) obj).run();
+            }
         }
     }
 
-    @Override
-    public final void drawGlyphs(int[] iArr, int i, float[] fArr, int i2, int i3, Font font, Paint paint) {
-        this.a.drawGlyphs(iArr, i, fArr, i2, i3, font, paint);
-    }
-
-    @Override
-    public final void drawLine(float f, float f2, float f3, float f4, Paint paint) {
-        this.a.drawLine(f, f2, f3, f4, paint);
-    }
-
-    @Override
-    public final void drawLines(float[] fArr, int i, int i2, Paint paint) {
-        this.a.drawLines(fArr, i, i2, paint);
-    }
-
-    @Override
-    public final void drawOval(RectF rectF, Paint paint) {
-        this.a.drawOval(rectF, paint);
-    }
-
-    @Override
-    public final void drawPaint(Paint paint) {
-        this.a.drawPaint(paint);
-    }
-
-    @Override
-    public final void drawPatch(NinePatch ninePatch, RectF rectF, Paint paint) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            this.a.drawPatch(ninePatch, rectF, paint);
+    public final String j(TLRPC.Message message) {
+        String str;
+        if (message != null) {
+            String str2 = (String) this.c.get(g(message));
+            if (TextUtils.isEmpty(str2) && (str = message.originalLanguage) != null) {
+                str2 = i(str);
+            }
+            if (!TextUtils.isEmpty(str2)) {
+                return str2;
+            }
         }
+        return null;
     }
 
-    @Override
-    public final void drawPath(Path path, Paint paint) {
-        this.a.drawPath(path, paint);
-    }
-
-    @Override
-    public final void drawPicture(Picture picture, RectF rectF) {
-        this.a.drawPicture(picture, rectF);
-    }
-
-    @Override
-    public final void drawPoint(float f, float f2, Paint paint) {
-        this.a.drawPoint(f, f2, paint);
-    }
-
-    @Override
-    public final void drawPoints(float[] fArr, int i, int i2, Paint paint) {
-        this.a.drawPoints(fArr, i, i2, paint);
-    }
-
-    @Override
-    public final void drawPosText(String str, float[] fArr, Paint paint) {
-        this.a.drawPosText(str, fArr, paint);
-    }
-
-    @Override
-    public final void drawRGB(int i, int i2, int i3) {
-        this.a.drawRGB(i, i2, i3);
-    }
-
-    @Override
-    public final void drawRect(Rect rect, Paint paint) {
-        this.a.drawRect(rect, paint);
-    }
-
-    @Override
-    public final void drawRenderNode(RenderNode renderNode) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.a.drawRenderNode(renderNode);
+    public final int k(TLRPC.Message message) {
+        HashSet g;
+        if (d(message)) {
+            int i = this.a;
+            if (f(i)) {
+                String l = l(i);
+                String g2 = g(message);
+                boolean e = e(message, l);
+                HashMap hashMap = this.c;
+                String str = (String) hashMap.get(g2);
+                if (TextUtils.isEmpty(str) || (g = hu7.g(i)) == null || !g.contains(str)) {
+                    if (e) {
+                        if (this.h.contains(g2)) {
+                            return 3;
+                        }
+                        return 2;
+                    }
+                    String str2 = (String) hashMap.get(g2);
+                    if (str2 != null && m(str2, l) && !this.f.contains(a(message, l)) && !this.l) {
+                        return 1;
+                    }
+                    return 0;
+                }
+                return 0;
+            }
+            return 0;
         }
-    }
-
-    @Override
-    public final void drawRoundRect(RectF rectF, float f, float f2, Paint paint) {
-        this.a.drawRoundRect(rectF, f, f2, paint);
-    }
-
-    @Override
-    public final void drawText(String str, float f, float f2, Paint paint) {
-        this.a.drawText(str, f, f2, paint);
-    }
-
-    @Override
-    public final void drawTextOnPath(char[] cArr, int i, int i2, Path path, float f, float f2, Paint paint) {
-        this.a.drawTextOnPath(cArr, i, i2, path, f, f2, paint);
-    }
-
-    @Override
-    public final void drawTextRun(char[] cArr, int i, int i2, int i3, int i4, float f, float f2, boolean z, Paint paint) {
-        this.a.drawTextRun(cArr, i, i2, i3, i4, f, f2, z, paint);
-    }
-
-    @Override
-    public final void drawVertices(Canvas.VertexMode vertexMode, int i, float[] fArr, int i2, float[] fArr2, int i3, int[] iArr, int i4, short[] sArr, int i5, int i6, Paint paint) {
-        this.a.drawVertices(vertexMode, i, fArr, i2, fArr2, i3, iArr, i4, sArr, i5, i6, paint);
-    }
-
-    @Override
-    public final void enableZ() {
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.a.enableZ();
-        }
-    }
-
-    @Override
-    public final boolean getClipBounds(Rect rect) {
-        return this.a.getClipBounds(rect);
-    }
-
-    @Override
-    public final int getDensity() {
-        return this.a.getDensity();
-    }
-
-    @Override
-    public final DrawFilter getDrawFilter() {
-        return this.a.getDrawFilter();
-    }
-
-    @Override
-    public final int getHeight() {
-        return this.a.getHeight();
-    }
-
-    @Override
-    public final void getMatrix(Matrix matrix) {
-        this.a.getMatrix(matrix);
-    }
-
-    @Override
-    public final int getMaximumBitmapHeight() {
-        return this.a.getMaximumBitmapHeight();
-    }
-
-    @Override
-    public final int getMaximumBitmapWidth() {
-        return this.a.getMaximumBitmapWidth();
-    }
-
-    @Override
-    public final int getSaveCount() {
-        return this.a.getSaveCount();
-    }
-
-    @Override
-    public final int getWidth() {
-        return this.a.getWidth();
-    }
-
-    @Override
-    public final boolean isOpaque() {
-        return this.a.isOpaque();
-    }
-
-    @Override
-    public final boolean quickReject(float f, float f2, float f3, float f4) {
-        if (Build.VERSION.SDK_INT >= 30) {
-            return this.a.quickReject(f, f2, f3, f4);
-        }
-        return false;
-    }
-
-    @Override
-    public final void restore() {
-        this.a.restore();
-    }
-
-    @Override
-    public final void restoreToCount(int i) {
-        this.a.restoreToCount(i);
-    }
-
-    @Override
-    public final void rotate(float f) {
-        this.a.rotate(f);
-    }
-
-    @Override
-    public final int save() {
-        return this.a.save();
-    }
-
-    @Override
-    public final int saveLayer(float f, float f2, float f3, float f4, Paint paint) {
-        return this.a.saveLayer(f, f2, f3, f4, paint);
-    }
-
-    @Override
-    public final int saveLayerAlpha(RectF rectF, int i, int i2) {
-        return this.a.saveLayerAlpha(rectF, i, i2);
-    }
-
-    @Override
-    public final void scale(float f, float f2) {
-        this.a.scale(f, f2);
-    }
-
-    @Override
-    public final void setBitmap(Bitmap bitmap) {
-        this.a.setBitmap(bitmap);
-    }
-
-    @Override
-    public final void setDensity(int i) {
-        this.a.setDensity(i);
-    }
-
-    @Override
-    public final void setDrawFilter(DrawFilter drawFilter) {
-        this.a.setDrawFilter(drawFilter);
-    }
-
-    @Override
-    public final void setMatrix(Matrix matrix) {
-        this.a.setMatrix(matrix);
-    }
-
-    @Override
-    public final void skew(float f, float f2) {
-        this.a.skew(f, f2);
-    }
-
-    @Override
-    public final void translate(float f, float f2) {
-        this.a.translate(f, f2);
-    }
-
-    @Override
-    public final boolean clipRect(RectF rectF) {
-        return false;
-    }
-
-    @Override
-    public final boolean clipRect(Rect rect) {
-        return false;
-    }
-
-    @Override
-    public final boolean clipRect(int i, int i2, int i3, int i4) {
-        return false;
-    }
-
-    @Override
-    public final boolean clipRect(Rect rect, Region.Op op) {
-        return false;
-    }
-
-    @Override
-    public final boolean clipRect(RectF rectF, Region.Op op) {
-        return false;
-    }
-
-    @Override
-    public final void drawArc(float f, float f2, float f3, float f4, float f5, float f6, boolean z, Paint paint) {
-        this.a.drawArc(f, f2, f3, f4, f5, f6, z, paint);
-    }
-
-    @Override
-    public final void drawBitmap(Bitmap bitmap, Rect rect, Rect rect2, Paint paint) {
-        this.a.drawBitmap(bitmap, rect, rect2, paint);
-    }
-
-    @Override
-    public final void drawLines(float[] fArr, Paint paint) {
-        this.a.drawLines(fArr, paint);
-    }
-
-    @Override
-    public final void drawOval(float f, float f2, float f3, float f4, Paint paint) {
-        this.a.drawOval(f, f2, f3, f4, paint);
-    }
-
-    @Override
-    public final void drawPicture(Picture picture) {
-        this.a.drawPicture(picture);
-    }
-
-    @Override
-    public final void drawPoints(float[] fArr, Paint paint) {
-        this.a.drawPoints(fArr, paint);
-    }
-
-    @Override
-    public final void drawPosText(char[] cArr, int i, int i2, float[] fArr, Paint paint) {
-        this.a.drawPosText(cArr, i, i2, fArr, paint);
-    }
-
-    @Override
-    public final void drawRect(RectF rectF, Paint paint) {
-        this.a.drawRect(rectF, paint);
-    }
-
-    @Override
-    public final void drawRoundRect(float f, float f2, float f3, float f4, float f5, float f6, Paint paint) {
-        this.a.drawRoundRect(f, f2, f3, f4, f5, f6, paint);
-    }
-
-    @Override
-    public final void drawText(String str, int i, int i2, float f, float f2, Paint paint) {
-        this.a.drawText(str, i, i2, f, f2, paint);
-    }
-
-    @Override
-    public final void drawTextOnPath(String str, Path path, float f, float f2, Paint paint) {
-        this.a.drawTextOnPath(str, path, f, f2, paint);
-    }
-
-    @Override
-    public final void drawTextRun(MeasuredText measuredText, int i, int i2, int i3, int i4, float f, float f2, boolean z, Paint paint) {
-        this.a.drawTextRun(measuredText, i, i2, i3, i4, f, f2, z, paint);
-    }
-
-    @Override
-    public final boolean clipPath(Path path, Region.Op op) {
-        return this.a.clipPath(path, op);
-    }
-
-    @Override
-    public final boolean clipRect(float f, float f2, float f3, float f4, Region.Op op) {
-        return false;
-    }
-
-    @Override
-    public final void drawBitmap(int[] iArr, int i, int i2, float f, float f2, int i3, int i4, boolean z, Paint paint) {
-        this.a.drawBitmap(iArr, i, i2, f, f2, i3, i4, z, paint);
-    }
-
-    @Override
-    public final void drawPicture(Picture picture, Rect rect) {
-        this.a.drawPicture(picture, rect);
-    }
-
-    @Override
-    public final void drawRect(float f, float f2, float f3, float f4, Paint paint) {
-        this.a.drawRect(f, f2, f3, f4, paint);
-    }
-
-    @Override
-    public final void drawText(char[] cArr, int i, int i2, float f, float f2, Paint paint) {
-        this.a.drawText(cArr, i, i2, f, f2, paint);
-    }
-
-    @Override
-    public final void drawTextRun(CharSequence charSequence, int i, int i2, int i3, int i4, float f, float f2, boolean z, Paint paint) {
-        this.a.drawTextRun(charSequence, i, i2, i3, i4, f, f2, z, paint);
-    }
-
-    @Override
-    public final int saveLayer(RectF rectF, Paint paint) {
-        return this.a.saveLayer(rectF, paint);
-    }
-
-    @Override
-    public final int saveLayerAlpha(float f, float f2, float f3, float f4, int i) {
-        return this.a.saveLayerAlpha(f, f2, f3, f4, i);
-    }
-
-    @Override
-    public final void drawBitmap(int[] iArr, int i, int i2, int i3, int i4, int i5, int i6, boolean z, Paint paint) {
-        this.a.drawBitmap(iArr, i, i2, i3, i4, i5, i6, z, paint);
-    }
-
-    @Override
-    public final void drawText(CharSequence charSequence, int i, int i2, float f, float f2, Paint paint) {
-        this.a.drawText(charSequence, i, i2, f, f2, paint);
-    }
-
-    @Override
-    public final int saveLayer(float f, float f2, float f3, float f4, Paint paint, int i) {
-        return this.a.saveLayer(f, f2, f3, f4, paint, i);
-    }
-
-    @Override
-    public final int saveLayerAlpha(RectF rectF, int i) {
-        return this.a.saveLayerAlpha(rectF, i);
-    }
-
-    @Override
-    public final void drawBitmap(Bitmap bitmap, Rect rect, RectF rectF, Paint paint) {
-        this.a.drawBitmap(bitmap, rect, rectF, paint);
-    }
-
-    @Override
-    public final int saveLayer(RectF rectF, Paint paint, int i) {
-        return this.a.saveLayer(rectF, paint, i);
-    }
-
-    @Override
-    public final int saveLayerAlpha(float f, float f2, float f3, float f4, int i, int i2) {
-        return this.a.saveLayerAlpha(f, f2, f3, f4, i, i2);
-    }
-
-    @Override
-    public final void drawBitmap(Bitmap bitmap, float f, float f2, Paint paint) {
-        this.a.drawBitmap(bitmap, f, f2, paint);
-    }
-
-    @Override
-    public final void drawColor(int i, BlendMode blendMode) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.a.drawColor(i, blendMode);
-        }
-    }
-
-    @Override
-    public final void drawDoubleRoundRect(RectF rectF, float f, float f2, RectF rectF2, float f3, float f4, Paint paint) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.a.drawDoubleRoundRect(rectF, f, f2, rectF2, f3, f4, paint);
-        }
-    }
-
-    @Override
-    public final void drawPatch(NinePatch ninePatch, Rect rect, Paint paint) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            this.a.drawPatch(ninePatch, rect, paint);
-        }
-    }
-
-    @Override
-    public final void drawColor(int i) {
-        this.a.drawColor(i);
-    }
-
-    @Override
-    public final boolean clipOutRect(int i, int i2, int i3, int i4) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return this.a.clipOutRect(i, i2, i3, i4);
+        return 0;
+    }
+
+    public final boolean m(String str, String str2) {
+        if (str != null && !str.isEmpty() && !"und".equals(str) && !str.equals(str2)) {
+            HashSet g = hu7.g(this.a);
+            if (g == null || !g.contains(str)) {
+                return true;
+            }
+            return false;
         }
         return false;
-    }
-
-    @Override
-    public final void drawColor(int i, PorterDuff.Mode mode) {
-        this.a.drawColor(i, mode);
-    }
-
-    @Override
-    public final boolean quickReject(RectF rectF) {
-        if (Build.VERSION.SDK_INT >= 30) {
-            return this.a.quickReject(rectF);
-        }
-        return false;
-    }
-
-    @Override
-    public final void drawColor(long j) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.a.drawColor(j);
-        }
-    }
-
-    @Override
-    public final boolean clipOutRect(RectF rectF) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return this.a.clipOutRect(rectF);
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean quickReject(Path path) {
-        if (Build.VERSION.SDK_INT >= 30) {
-            return this.a.quickReject(path);
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean clipOutRect(Rect rect) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return this.a.clipOutRect(rect);
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean quickReject(RectF rectF, Canvas.EdgeType edgeType) {
-        return this.a.quickReject(rectF, edgeType);
-    }
-
-    @Override
-    public final boolean quickReject(Path path, Canvas.EdgeType edgeType) {
-        return this.a.quickReject(path, edgeType);
-    }
-
-    @Override
-    public final boolean quickReject(float f, float f2, float f3, float f4, Canvas.EdgeType edgeType) {
-        return this.a.quickReject(f, f2, f3, f4, edgeType);
     }
 }

@@ -1,50 +1,28 @@
 package defpackage;
-public final class myd implements i6e {
-    public static final myd b = new myd((byte) 0);
-    public final byte a;
+public final class myd extends cnd {
+    public static final myd n = new myd(null, new Object[0], 0);
+    public final transient Object e;
+    public final transient Object[] f;
+    public final transient int h;
 
-    public myd(byte b2) {
-        this.a = b2;
+    public myd(Object obj, Object[] objArr, int i) {
+        super((byte) 3);
+        this.e = obj;
+        this.f = objArr;
+        this.h = i;
+    }
+
+    public static defpackage.myd c(int r19, java.lang.Object[] r20, defpackage.kq r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.myd.c(int, java.lang.Object[], kq):myd");
     }
 
     @Override
-    public final boolean zza(Class cls) {
-        switch (this.a) {
-            case 0:
-                return pyd.class.isAssignableFrom(cls);
-            default:
-                return false;
-        }
+    public final java.lang.Object get(java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.myd.get(java.lang.Object):java.lang.Object");
     }
 
     @Override
-    public final y9e zzb(Class cls) {
-        String str;
-        String str2;
-        switch (this.a) {
-            case 0:
-                if (!pyd.class.isAssignableFrom(cls)) {
-                    String name = cls.getName();
-                    if (name.length() != 0) {
-                        str2 = "Unsupported message type: ".concat(name);
-                    } else {
-                        str2 = new String("Unsupported message type: ");
-                    }
-                    throw new IllegalArgumentException(str2);
-                }
-                try {
-                    return (y9e) pyd.d(cls.asSubclass(pyd.class)).a(3);
-                } catch (Exception e) {
-                    String name2 = cls.getName();
-                    if (name2.length() != 0) {
-                        str = "Unable to get message info for ".concat(name2);
-                    } else {
-                        str = new String("Unable to get message info for ");
-                    }
-                    throw new RuntimeException(str, e);
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
-        }
+    public final int size() {
+        return this.h;
     }
 }

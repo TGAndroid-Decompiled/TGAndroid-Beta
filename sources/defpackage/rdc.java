@@ -1,20 +1,18 @@
 package defpackage;
 
-import android.content.Context;
-public final class rdc extends zdc {
-    public final fub P1;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+public final class rdc extends bec {
+    public final Runnable P1;
 
-    public rdc(Context context, String str, String str2, CharSequence charSequence, fub fubVar) {
-        super(context, str, str2, charSequence, null, 0, false, null);
-        this.P1 = fubVar;
+    public rdc(Activity activity, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, Runnable runnable) {
+        super(activity, str, str2, charSequence, inputPeer, i, z, null);
+        this.P1 = runnable;
     }
 
     @Override
     public final void dismiss() {
         super.dismiss();
-        fub fubVar = this.P1;
-        if (fubVar != null) {
-            fubVar.run();
-        }
+        this.P1.run();
     }
 }

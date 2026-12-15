@@ -1,4 +1,6 @@
 package defpackage;
-public abstract class dpd {
-    public static final aff a = new aff((byte) 19);
+public interface dpd {
+    void g(String str, long j, int i, ood oodVar, long j2, long j3);
+
+    void i(String str, long j, long j2, long j3);
 }

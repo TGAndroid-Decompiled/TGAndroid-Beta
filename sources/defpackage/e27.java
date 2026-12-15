@@ -1,42 +1,35 @@
 package defpackage;
 
 import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.Executor;
-public abstract class e27 extends f27 {
-    public final Object a = new Object();
-    public Executor b;
-    public w64 c;
-    public j17 d;
-    public ArrayList e;
+public final class e27 implements Runnable {
+    public final byte a;
+    public final w64 b;
+    public final l17 c;
+    public final ArrayList d;
+    public final g27 e;
 
-    public String j() {
-        return null;
+    public e27(g27 g27Var, w64 w64Var, l17 l17Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.e = g27Var;
+        this.b = w64Var;
+        this.c = l17Var;
+        this.d = arrayList;
     }
 
-    public String k() {
-        return null;
-    }
-
-    public final void l(j17 j17Var, ArrayList arrayList) {
-        if (j17Var != null) {
-            synchronized (this.a) {
-                Executor executor = this.b;
-                if (executor != null) {
-                    executor.execute(new c27(this, this.c, j17Var, arrayList, (byte) 1));
-                } else {
-                    this.d = j17Var;
-                    this.e = new ArrayList(arrayList);
-                }
-            }
-            return;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.d;
+        l17 l17Var = this.c;
+        g27 g27Var = this.e;
+        w64 w64Var = this.b;
+        switch (b) {
+            case 0:
+                w64Var.n0(g27Var, l17Var, arrayList);
+                return;
+            default:
+                w64Var.n0(g27Var, l17Var, arrayList);
+                return;
         }
-        zad.f("groupRoute must not be null");
     }
-
-    public abstract void m(String str);
-
-    public abstract void n(String str);
-
-    public abstract void o(List list);
 }

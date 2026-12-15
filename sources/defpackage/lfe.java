@@ -1,119 +1,84 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class lfe extends kkc {
-    public final byte b;
-
-    public lfe(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
-    }
-
-    @Override
-    public final double A(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
+import android.content.res.Configuration;
+import android.os.Build;
+import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.ServiceConfigurationError;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public abstract class lfe {
+    public static mi6 a(Configuration configuration) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            return new mi6(new pi6(ui0.j(configuration)));
         }
+        return mi6.a(configuration.locale);
     }
 
-    @Override
-    public final byte B(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (nfe.h) {
-                    return nfe.m(j, obj);
+    public static ide b() {
+        String str;
+        ClassLoader classLoader = lfe.class.getClassLoader();
+        if (!ide.class.equals(ide.class)) {
+            if (!ide.class.getPackage().equals(lfe.class.getPackage())) {
+                ji6.j(ide.class.getName());
+                return null;
+            }
+            str = ide.class.getPackage().getName() + ".BlazeGenerated" + ide.class.getSimpleName() + "Loader";
+        } else {
+            str = "com.google.protobuf.BlazeGeneratedExtensionRegistryLiteLoader";
+        }
+        try {
+            try {
+                try {
+                    zu2.t(Class.forName(str, true, classLoader).getConstructor(null).newInstance(null));
+                    throw null;
+                } catch (IllegalAccessException e) {
+                    throw new IllegalStateException(e);
+                } catch (InstantiationException e2) {
+                    throw new IllegalStateException(e2);
                 }
-                return nfe.n(j, obj);
-            default:
-                if (nfe.h) {
-                    return nfe.m(j, obj);
-                }
-                return nfe.n(j, obj);
-        }
-    }
-
-    @Override
-    public final void m(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void n(Object obj, long j, float f) {
-        byte b = this.b;
-        int floatToIntBits = Float.floatToIntBits(f);
-        switch (b) {
-            case 0:
-                this.a.putInt(obj, j, floatToIntBits);
-                return;
-            default:
-                this.a.putInt(obj, j, floatToIntBits);
-                return;
-        }
-    }
-
-    @Override
-    public final void o(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (nfe.h) {
-                    nfe.b(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    nfe.e(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (nfe.h) {
-                    nfe.b(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    nfe.e(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final boolean y(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (nfe.h) {
-                    if (nfe.m(j, obj) == 0) {
-                        return false;
+            } catch (NoSuchMethodException e3) {
+                throw new IllegalStateException(e3);
+            } catch (InvocationTargetException e4) {
+                throw new IllegalStateException(e4);
+            }
+        } catch (ClassNotFoundException unused) {
+            try {
+                ArrayList arrayList = new ArrayList();
+                for (Object obj : Arrays.asList(new lfe[0])) {
+                    try {
+                        if (obj == null) {
+                            throw null;
+                        }
+                        throw new ClassCastException();
+                        break;
+                    } catch (ServiceConfigurationError e5) {
+                        Logger.getLogger(xbe.class.getName()).logp(Level.SEVERE, "com.google.protobuf.GeneratedExtensionRegistryLoader", "load", "Unable to load ".concat(ide.class.getSimpleName()), (Throwable) e5);
                     }
-                } else if (nfe.n(j, obj) == 0) {
-                    return false;
                 }
-                return true;
-            default:
-                if (nfe.h) {
-                    if (nfe.m(j, obj) == 0) {
-                        return false;
-                    }
-                } else if (nfe.n(j, obj) == 0) {
-                    return false;
+                if (arrayList.size() == 1) {
+                    return (ide) arrayList.get(0);
                 }
-                return true;
-        }
-    }
-
-    @Override
-    public final float z(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
+                if (arrayList.size() == 0) {
+                    return null;
+                }
+                try {
+                    return (ide) ide.class.getMethod("combine", Collection.class).invoke(null, arrayList);
+                } catch (IllegalAccessException e6) {
+                    mja.l(e6);
+                    return null;
+                } catch (NoSuchMethodException e7) {
+                    mja.l(e7);
+                    return null;
+                } catch (InvocationTargetException e8) {
+                    mja.l(e8);
+                    return null;
+                }
+            } catch (Throwable th) {
+                throw new ServiceConfigurationError(th.getMessage(), th);
+            }
         }
     }
 }

@@ -1,11 +1,17 @@
 package defpackage;
-
-import java.util.Collections;
-import java.util.Map;
-public abstract class gde {
-    public static final int a = 0;
+public final class gde implements iz7 {
+    public static final gde a = new Object();
 
     static {
-        Map map = Collections.EMPTY_MAP;
+        n4c.y(n4c.q(g0e.class, new yyd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,4 +1,9 @@
 package defpackage;
-public final class bz6 extends az6 {
-    public static final bz6 r = new az6(new zy6());
+public final class bz6 {
+    public long a;
+    public long b = Long.MIN_VALUE;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
 }

@@ -1,26 +1,23 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class im8 extends AnimatorListenerAdapter {
+public final class im8 implements Runnable {
     public final byte a;
-    public final jm8 b;
+    public final mm8 b;
 
-    public im8(jm8 jm8Var, byte b) {
+    public im8(mm8 mm8Var, byte b) {
         this.a = b;
-        this.b = jm8Var;
+        this.b = mm8Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        jm8 jm8Var = this.b;
+        mm8 mm8Var = this.b;
         switch (b) {
             case 0:
-                jm8Var.a.n.setVisibility(8);
+                mm8Var.d();
                 return;
             default:
-                jm8Var.a.h.setVisibility(8);
+                mm8Var.f();
                 return;
         }
     }

@@ -8,15 +8,15 @@ import android.view.View;
 import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.HashSet;
-public final class sd4 extends hic {
+public final class sd4 extends jic {
     static {
-        hic.h(new hic());
+        jic.h(new jic());
     }
 
-    public static iic i(td4 td4Var) {
+    public static kic i(td4 td4Var) {
         boolean z;
         char c;
-        iic M = iic.M(sd4.class);
+        kic M = kic.M(sd4.class);
         M.H = td4Var;
         StringBuilder sb = new StringBuilder(td4Var.b);
         sb.append('|');
@@ -69,13 +69,13 @@ public final class sd4 extends hic {
     }
 
     @Override
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
         boolean z2;
         boolean z3;
         boolean z4;
         Boolean bool;
         vd4 vd4Var = (vd4) view;
-        td4 td4Var = (td4) iicVar.H;
+        td4 td4Var = (td4) kicVar.H;
         View view2 = vd4.P;
         td4 td4Var2 = vd4Var.L;
         if (td4Var2 != null && td4Var2.a.equals(td4Var.a)) {
@@ -259,18 +259,18 @@ public final class sd4 extends hic {
     }
 
     @Override
-    public final boolean c(iic iicVar, iic iicVar2) {
-        return TextUtils.equals((String) iicVar.I, (String) iicVar2.I);
+    public final boolean c(kic kicVar, kic kicVar2) {
+        return TextUtils.equals((String) kicVar.I, (String) kicVar2.I);
     }
 
     @Override
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        return new vd4(i, aybVar, context);
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        return new vd4(i, cybVar, context);
     }
 
     @Override
-    public final boolean e(iic iicVar, iic iicVar2) {
-        return ((td4) iicVar.H).a.equals(((td4) iicVar2.H).a);
+    public final boolean e(kic kicVar, kic kicVar2) {
+        return ((td4) kicVar.H).a.equals(((td4) kicVar2.H).a);
     }
 
     @Override

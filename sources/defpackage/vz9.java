@@ -1,12 +1,17 @@
 package defpackage;
 
+import android.graphics.Outline;
 import android.view.View;
-public final class vz9 extends tm0 {
+import android.view.ViewOutlineProvider;
+public final class vz9 extends ViewOutlineProvider {
+    public final f0a a;
+
+    public vz9(f0a f0aVar) {
+        this.a = f0aVar;
+    }
+
     @Override
-    public final rm0 c(View view, jm0 jm0Var, boolean z) {
-        rm0 c = super.c(view, jm0Var, z);
-        c.Q = new z45(bm.O(1.1f), (Math.round(68.85f) << 24) | 16777215, bm.O(1.05f), (Math.round(58.65f) << 24) | 16777215, bm.O(1.15f), -16777216, 0.02f, 0.03f, 0.33f, 3.8f);
-        c.invalidateSelf();
-        return c;
+    public final void getOutline(View view, Outline outline) {
+        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), (1.0f - this.a.U) * bm.M(12.0f));
     }
 }

@@ -1,92 +1,105 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.ui.ActionBar.e;
-public final class gpb extends e implements ov7 {
-    public final long a;
-    public yjc b;
+import android.view.animation.OvershootInterpolator;
+public final class gpb extends View {
+    public static final int h = 0;
+    public String a;
+    public Drawable b;
+    public boolean c;
+    public int d;
+    public final gn e;
+    public final hpb f;
 
-    public gpb(long j) {
-        super(null);
-        this.a = j;
-    }
-
-    public final void a0(ArrayList arrayList, tjc tjcVar) {
-        ru0 e = tu0.g(this.currentAccount).e(this.a);
-        ArrayList arrayList2 = e.e;
-        for (int i = 0; i < arrayList2.size(); i++) {
-            Object obj = arrayList2.get(i);
-            int i2 = vh1.b;
-            iic M = iic.M(vh1.class);
-            M.H = obj;
-            M.s = false;
-            arrayList.add(M);
-        }
-        if (e.h) {
-            arrayList.add(iic.p(29));
-            arrayList.add(iic.p(29));
-            arrayList.add(iic.p(29));
-        }
-    }
-
-    public final void b0(iic iicVar) {
-        Object obj = iicVar.H;
-        if (obj instanceof TL_payments.starRefProgram) {
-            zh1.K0(getParentActivity(), this.currentAccount, (TL_payments.starRefProgram) obj, this.a, this.resourceProvider, false);
-        }
+    public gpb(hpb hpbVar, Context context) {
+        super(context);
+        this.f = hpbVar;
+        this.d = 0;
+        this.e = new gn(350L, this, new OvershootInterpolator(5.0f));
     }
 
     @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(ii6.M0(2131752440, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new pw8(this, (byte) 18));
-        nwa nwaVar = new nwa(context, null);
-        gzb.h(eyb.U6, this.resourceProvider, nwaVar);
-        yjc yjcVar = new yjc(this, new g9b(this, (byte) 4), new npa(this, (byte) 24), null);
-        this.b = yjcVar;
-        nwaVar.addView(yjcVar, j3f.e(-1, -1, 119));
-        this.b.y1();
-        this.fragmentView = nwaVar;
-        return nwaVar;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        yjc yjcVar;
-        if (i == sv7.O3 && ((Long) objArr[0]).longValue() == this.a && (yjcVar = this.b) != null && (yjcVar.getAdapter() instanceof tjc)) {
-            ((tjc) this.b.getAdapter()).O(true);
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        if (isPressed()) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        float e = ((1.0f - this.e.e(false, f)) * 0.2f) + 0.8f;
+        if (this.b != null) {
+            int height = getHeight() - getPaddingBottom();
+            this.b.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+            canvas.scale(e, e, getWidth() / 2, (getPaddingTop() + height) / 2);
+            Drawable drawable = this.b;
+            if (drawable instanceof qm) {
+                ((qm) drawable).p(System.currentTimeMillis());
+            }
+            this.b.draw(canvas);
         }
     }
 
     @Override
-    public final eg9 getListViewForSimpleGlass() {
-        return this.b;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        Drawable drawable = this.b;
+        if (drawable instanceof qm) {
+            ((qm) drawable).b(this);
+        }
+        this.c = true;
     }
 
     @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        Drawable drawable = this.b;
+        if (drawable instanceof qm) {
+            ((qm) drawable).o(this);
+        }
+        this.c = false;
     }
 
     @Override
-    public final boolean onFragmentCreate() {
-        sv7.f(this.currentAccount).b(this, sv7.O3);
-        return super.onFragmentCreate();
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int M = bm.M(3.0f);
+        float f2 = 6.66f;
+        if (this.d == 0) {
+            f = 0.0f;
+        } else {
+            f = 6.66f;
+        }
+        int M2 = bm.M(f + 3.0f);
+        int M3 = bm.M(3.0f);
+        if (this.d != 0) {
+            f2 = 0.0f;
+        }
+        setPadding(M, M2, M3, bm.M(f2 + 3.0f));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(44.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(52.0f), 1073741824));
+    }
+
+    public void setDirection(int i) {
+        this.d = i;
+        invalidate();
+    }
+
+    public void setImageDrawable(Drawable drawable) {
+        Drawable drawable2 = this.b;
+        if (drawable2 instanceof qm) {
+            ((qm) drawable2).o(this);
+        }
+        this.b = drawable;
+        if ((drawable instanceof qm) && this.c) {
+            ((qm) drawable).b(this);
+        }
     }
 
     @Override
-    public final void onFragmentDestroy() {
-        sv7.f(this.currentAccount).n(this, sv7.O3);
-        super.onFragmentDestroy();
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        invalidate();
     }
 }

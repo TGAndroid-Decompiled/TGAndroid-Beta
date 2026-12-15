@@ -13,9 +13,9 @@ import org.telegram.messenger.camera.CameraController;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 public abstract class md1 extends dd1 {
     public static final int[] Q1 = {21600, 43200, 86400, 172800};
-    public vub A1;
-    public zmc B1;
-    public zmc C1;
+    public xub A1;
+    public cnc B1;
+    public cnc C1;
     public kd1 D1;
     public float E1;
     public float F1;
@@ -32,7 +32,7 @@ public abstract class md1 extends dd1 {
     public final ImageView S0;
     public final ImageView T0;
     public final cd1 U0;
-    public t06 V0;
+    public v06 V0;
     public boolean W0;
     public int X0;
     public Drawable Y0;
@@ -60,16 +60,16 @@ public abstract class md1 extends dd1 {
     public final RectF u1;
     public final RectF v1;
     private final Path w1;
-    public vub x1;
+    public xub x1;
     private Path y1;
     public Paint z1;
 
-    public md1(Activity activity, FrameLayout frameLayout, nwa nwaVar, FrameLayout frameLayout2, s83 s83Var, cn0 cn0Var) {
-        super(activity, frameLayout, nwaVar, frameLayout2, s83Var, cn0Var);
+    public md1(Activity activity, FrameLayout frameLayout, pwa pwaVar, FrameLayout frameLayout2, s83 s83Var, cn0 cn0Var) {
+        super(activity, frameLayout, pwaVar, frameLayout2, s83Var, cn0Var);
         this.W0 = true;
         this.X0 = 0;
-        nlb nlbVar = (nlb) this;
-        this.a1 = new ld1(nlbVar, nlbVar);
+        plb plbVar = (plb) this;
+        this.a1 = new ld1(plbVar, plbVar);
         io ioVar = new io(false, true, true);
         this.b1 = ioVar;
         f73 f73Var = f73.f;
@@ -95,7 +95,7 @@ public abstract class md1 extends dd1 {
         ql0Var2.b = bm.M(55.0f);
         ql0Var2.b();
         this.j1 = getContext().getResources().getDrawable(2131231522).mutate();
-        this.l1 = new gn(new id1(nlbVar, (byte) 0), 200L, f73Var, 0);
+        this.l1 = new gn(new id1(plbVar, (byte) 0), 200L, f73Var, 0);
         this.m1 = new Path();
         this.n1 = new Path();
         this.o1 = new Paint(1);
@@ -104,7 +104,7 @@ public abstract class md1 extends dd1 {
         Paint paint3 = new Paint(1);
         this.r1 = paint3;
         paint3.setStyle(Paint.Style.STROKE);
-        id1 id1Var = new id1(nlbVar, (byte) 0);
+        id1 id1Var = new id1(plbVar, (byte) 0);
         f73 f73Var2 = f73.h;
         this.s1 = new gn(id1Var, 350L, f73Var2);
         this.t1 = new RectF();
@@ -112,30 +112,30 @@ public abstract class md1 extends dd1 {
         this.v1 = new RectF();
         this.w1 = new Path();
         this.G1 = new gn(this, 0L, 350L, f73Var2);
-        this.H1 = new gn(new id1(nlbVar, (byte) 0), 420L, f73Var2, 0);
+        this.H1 = new gn(new id1(plbVar, (byte) 0), 420L, f73Var2, 0);
         this.I1 = new gn(this, 0L, 350L, f73Var2);
-        this.J1 = new gn(new id1(nlbVar, (byte) 0), 350L, f73Var2, 0);
-        this.P1 = new id1(nlbVar, (byte) 1);
+        this.J1 = new gn(new id1(plbVar, (byte) 0), 350L, f73Var2, 0);
+        this.P1 = new id1(plbVar, (byte) 1);
         ImageView imageView = new ImageView(activity);
         this.S0 = imageView;
         imageView.setImageResource(2131231523);
-        imageView.setBackground(eyb.c0(1090519039, 1, bm.M(18.0f)));
+        imageView.setBackground(gyb.c0(1090519039, 1, bm.M(18.0f)));
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
-        imageView.setContentDescription(ii6.M0(2131754731, null));
-        addView(imageView, j3f.d(44, 44.0f, 85, 0.0f, 0.0f, 11.0f, 6.0f));
-        imageView.setOnClickListener(new x81(nlbVar, (byte) 6));
+        imageView.setContentDescription(ki6.M0(2131754731, null));
+        addView(imageView, l3f.d(44, 44.0f, 85, 0.0f, 0.0f, 11.0f, 6.0f));
+        imageView.setOnClickListener(new x81(plbVar, (byte) 6));
         ImageView imageView2 = new ImageView(activity);
         this.T0 = imageView2;
         cd1 cd1Var = new cd1(5);
         this.U0 = cd1Var;
         imageView2.setImageDrawable(cd1Var);
-        imageView2.setBackground(eyb.c0(1090519039, 1, bm.M(18.0f)));
+        imageView2.setBackground(gyb.c0(1090519039, 1, bm.M(18.0f)));
         imageView2.setScaleType(scaleType);
-        imageView2.setContentDescription(ii6.M0(2131744147, null));
+        imageView2.setContentDescription(ki6.M0(2131744147, null));
         A(86400, false);
-        addView(imageView2, j3f.d(44, 44.0f, 85, 0.0f, 0.0f, 51.0f, 6.0f));
-        imageView2.setOnClickListener(new c0(nlbVar, frameLayout, s83Var, (byte) 13));
+        addView(imageView2, l3f.d(44, 44.0f, 85, 0.0f, 0.0f, 51.0f, 6.0f));
+        imageView2.setOnClickListener(new c0(plbVar, frameLayout, s83Var, (byte) 13));
     }
 
     public final void A(int i, boolean z) {
@@ -161,15 +161,15 @@ public abstract class md1 extends dd1 {
     public final void B() {
         if (this.Z0) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.a, getContext());
-            String M0 = ii6.M0(2131744055, null);
+            String M0 = ki6.M0(2131744055, null);
             de deVar = alertDialog$Builder.a;
             deVar.S = M0;
-            deVar.U = ii6.M0(2131744056, null);
-            alertDialog$Builder.j(ii6.M0(2131745963, null), new mh0(this, (byte) 28));
-            alertDialog$Builder.g(ii6.M0(2131752564, null), null);
+            deVar.U = ki6.M0(2131744056, null);
+            alertDialog$Builder.j(ki6.M0(2131745963, null), new mh0(this, (byte) 28));
+            alertDialog$Builder.g(ki6.M0(2131752564, null), null);
             TextView textView = (TextView) alertDialog$Builder.o().d(-1);
             if (textView != null) {
-                gzb.X(textView, eyb.k7, this.a);
+                izb.X(textView, gyb.k7, this.a);
             }
         }
     }
@@ -220,12 +220,12 @@ public abstract class md1 extends dd1 {
 
     @Override
     public int getCaptionDefaultLimit() {
-        return mj7.s1(this.V).n4.r1.f();
+        return oj7.s1(this.V).n4.r1.f();
     }
 
     @Override
     public int getCaptionPremiumLimit() {
-        return mj7.s1(this.V).n4.s1.f();
+        return oj7.s1(this.V).n4.s1.f();
     }
 
     public int getTimelineHeight() {
@@ -298,7 +298,7 @@ public abstract class md1 extends dd1 {
             }
             if (f3 > 0.0f) {
                 if (this.x1 == null) {
-                    this.x1 = new vub(ii6.M0(2131744947, null), 15.0f, null);
+                    this.x1 = new xub(ki6.M0(2131744947, null), 15.0f, null);
                 }
                 if (this.y1 == null) {
                     Path path = new Path();
@@ -314,13 +314,13 @@ public abstract class md1 extends dd1 {
                 }
                 this.z1.setStrokeWidth(bm.M(1.33f));
                 this.x1.p = (int) ((rectF.width() - bm.M(116.0f)) - ioVar.c());
-                float z = e37.z(1.0f, this.c1, bm.M(6.0f) * sin, (rectF.centerX() - ((this.x1.j() + bm.M(11.33f)) / 2.0f)) - (bm.U1(this.c1, 1.0f, d2) * (rectF.width() / 6.0f)));
+                float z = g37.z(1.0f, this.c1, bm.M(6.0f) * sin, (rectF.centerX() - ((this.x1.j() + bm.M(11.33f)) / 2.0f)) - (bm.U1(this.c1, 1.0f, d2) * (rectF.width() / 6.0f)));
                 if (paint != null) {
                     i2 = -1;
                 } else {
                     i2 = -2130706433;
                 }
-                int p1 = eyb.p1(f3, i2);
+                int p1 = gyb.p1(f3, i2);
                 canvas3.save();
                 canvas3.translate(z, rectF.centerY() - bm.M(5.0f));
                 this.z1.setColor(p1);
@@ -334,12 +334,12 @@ public abstract class md1 extends dd1 {
                 str2 = null;
             }
             if (d2 > 0.0f) {
-                vub vubVar = this.A1;
-                if (vubVar == null) {
-                    vubVar = new vub(ii6.M0(2131752545, str2), f4, bm.o());
-                    this.A1 = vubVar;
+                xub xubVar = this.A1;
+                if (xubVar == null) {
+                    xubVar = new xub(ki6.M0(2131752545, str2), f4, bm.o());
+                    this.A1 = xubVar;
                 }
-                vubVar.p = (int) ((rectF.width() - bm.M(116.0f)) - ioVar.c());
+                xubVar.p = (int) ((rectF.width() - bm.M(116.0f)) - ioVar.c());
                 float width = ((rectF.width() / 4.0f) * f5) + (rectF.centerX() - (this.A1.j() / 2.0f));
                 if (paint != null) {
                     i = -1;
@@ -347,7 +347,7 @@ public abstract class md1 extends dd1 {
                     i = -2130706433;
                 }
                 canvas2 = canvas;
-                this.A1.c(width, rectF.centerY(), 1.0f, eyb.p1(d2, i), canvas2);
+                this.A1.c(width, rectF.centerY(), 1.0f, gyb.p1(d2, i), canvas2);
                 this.u1.set(width - bm.M(f), rectF.top, this.A1.j() + width + bm.M(f), rectF.bottom);
             } else {
                 canvas2 = canvas;
@@ -384,9 +384,9 @@ public abstract class md1 extends dd1 {
         float z4 = jo4.z(1.0f, this.c1, bm.M(30.0f) * e, bm.M(41.0f));
         float f10 = 1.0f - d;
         float f11 = z4 * f10 * f;
-        float U1 = bm.U1(e37.z(1.0f, d2, getWidth() * 0.35f * this.c1, rectF.right - bm.M(20.0f)), rectF.left + bm.M(20.0f), d);
+        float U1 = bm.U1(g37.z(1.0f, d2, getWidth() * 0.35f * this.c1, rectF.right - bm.M(20.0f)), rectF.left + bm.M(20.0f), d);
         float M = rectF.bottom - bm.M(20.0f);
-        boolean e2 = ze6.e(360928);
+        boolean e2 = bf6.e(360928);
         Paint paint = this.g1;
         if (e2) {
             ql0 ql0Var = this.h1;
@@ -402,13 +402,13 @@ public abstract class md1 extends dd1 {
             ql0Var2.b = (bm.M(12.0f) * 0.6f) + bm.M(50.0f);
             ql0Var2.e(e, 1.01f);
             ql0Var.e(e, 1.02f);
-            paint3.setColor(eyb.p1(0.15f * f, paint.getColor()));
+            paint3.setColor(gyb.p1(0.15f * f, paint.getColor()));
             canvas.save();
             float f12 = f11 / ql0Var2.a;
             canvas.scale(f12, f12, U1, M);
             ql0Var2.a(U1, M, canvas, paint3);
             canvas.restore();
-            paint2.setColor(eyb.p1(0.3f * f, paint.getColor()));
+            paint2.setColor(gyb.p1(0.3f * f, paint.getColor()));
             canvas.save();
             float f13 = f11 / ql0Var.a;
             canvas.scale(f13, f13, U1, M);
@@ -489,7 +489,7 @@ public abstract class md1 extends dd1 {
         RectF rectF3 = this.t1;
         rectF3.set(M2 - M3, U12 - X1, M3 + M2, X1 + U12);
         float X12 = bm.X1(f17, bm.M(18.0f), bm.M(14.0f));
-        int p1 = eyb.p1(y, 536870912);
+        int p1 = gyb.p1(y, 536870912);
         Paint paint4 = this.p1;
         paint4.setShadowLayer(bm.M(1.0f), 0.0f, bm.M(0.66f), p1);
         paint4.setColor(0);
@@ -508,10 +508,10 @@ public abstract class md1 extends dd1 {
         }
         canvas.save();
         canvas.scale(y, y, M2, U12);
-        int p12 = eyb.p1(y, -1);
+        int p12 = gyb.p1(y, -1);
         Paint paint7 = this.q1;
         paint7.setColor(p12);
-        int p13 = eyb.p1(y * f18, -1);
+        int p13 = gyb.p1(y * f18, -1);
         Paint paint8 = this.r1;
         paint8.setColor(p13);
         float M4 = (bm.M(4.0f) * f18) + U12;
@@ -583,12 +583,12 @@ public abstract class md1 extends dd1 {
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         ld1 ld1Var = this.a1;
-        eb9 eb9Var = ld1Var.h;
+        gb9 gb9Var = ld1Var.h;
         ld1Var.f = true;
         if (ld1Var.g) {
-            eb9Var.start();
+            gb9Var.start();
         }
-        eb9Var.N(ld1Var.i);
+        gb9Var.N(ld1Var.i);
     }
 
     @Override
@@ -596,9 +596,9 @@ public abstract class md1 extends dd1 {
         super.onDetachedFromWindow();
         ld1 ld1Var = this.a1;
         ld1Var.f = false;
-        eb9 eb9Var = ld1Var.h;
-        eb9Var.stop();
-        eb9Var.N(null);
+        gb9 gb9Var = ld1Var.h;
+        gb9Var.stop();
+        gb9Var.N(null);
     }
 
     public void setAmplitude(double d) {
@@ -621,16 +621,16 @@ public abstract class md1 extends dd1 {
         } else {
             i2 = 2131754731;
         }
-        imageView.setContentDescription(ii6.M0(i2, null));
+        imageView.setContentDescription(ki6.M0(i2, null));
         this.Z0 = z;
     }
 
-    public void setOnPeriodUpdate(zmc zmcVar) {
-        this.B1 = zmcVar;
+    public void setOnPeriodUpdate(cnc cncVar) {
+        this.B1 = cncVar;
     }
 
-    public void setOnPremiumHint(zmc zmcVar) {
-        this.C1 = zmcVar;
+    public void setOnPremiumHint(cnc cncVar) {
+        this.C1 = cncVar;
     }
 
     public void setPeriod(int i) {

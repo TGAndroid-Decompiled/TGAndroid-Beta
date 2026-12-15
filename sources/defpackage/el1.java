@@ -1,15 +1,15 @@
 package defpackage;
 
 import java.util.Arrays;
-public final class el1 extends hs5 implements dl1 {
+public final class el1 extends js5 implements dl1 {
     public final String b;
     public final int c;
     public final int d;
     public final long e;
     public final long f;
-    public final hs5[] g;
+    public final js5[] g;
 
-    public el1(String str, int i, int i2, long j, long j2, hs5[] hs5VarArr) {
+    public el1(String str, int i, int i2, long j, long j2, js5[] js5VarArr) {
         super("CHAP");
         boolean z;
         String str2;
@@ -18,20 +18,20 @@ public final class el1 extends hs5 implements dl1 {
         } else {
             z = false;
         }
-        m7f.f(z);
+        o7f.f(z);
         this.b = str;
         this.c = i;
         this.d = i2;
-        int length = hs5VarArr.length;
+        int length = js5VarArr.length;
         int i3 = 0;
         while (true) {
             if (i3 < length) {
-                hs5 hs5Var = hs5VarArr[i3];
-                if (hs5Var instanceof pvb) {
-                    pvb pvbVar = (pvb) hs5Var;
-                    zu5 zu5Var = pvbVar.c;
-                    if (pvbVar.a.equals("TIT2") && !zu5Var.isEmpty()) {
-                        str2 = (String) zu5Var.get(0);
+                js5 js5Var = js5VarArr[i3];
+                if (js5Var instanceof rvb) {
+                    rvb rvbVar = (rvb) js5Var;
+                    bv5 bv5Var = rvbVar.c;
+                    if (rvbVar.a.equals("TIT2") && !bv5Var.isEmpty()) {
+                        str2 = (String) bv5Var.get(0);
                         break;
                     }
                 }
@@ -42,11 +42,11 @@ public final class el1 extends hs5 implements dl1 {
             }
         }
         if (str2 != null) {
-            new l56(null, str2);
+            new n56(null, str2);
         }
         this.e = j;
         this.f = j2;
-        this.g = hs5VarArr;
+        this.g = js5VarArr;
     }
 
     public final boolean equals(Object obj) {

@@ -1,25 +1,18 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class tb5 {
-    public final hr7 a;
-    public final rb5 b;
-    public final long c = SystemClock.uptimeMillis();
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public Runnable g;
-    public f33 h;
+import android.content.Context;
+import android.view.View;
+import android.widget.ScrollView;
+public final class tb5 extends ScrollView {
+    public final short a;
 
-    public tb5(hr7 hr7Var, rb5 rb5Var) {
-        this.a = hr7Var;
-        this.b = rb5Var;
+    public tb5(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 
-    public final boolean a() {
-        if (SystemClock.uptimeMillis() - this.c < 700) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), bm.M(this.a)), Integer.MIN_VALUE));
     }
 }

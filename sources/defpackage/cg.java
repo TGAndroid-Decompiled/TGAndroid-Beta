@@ -20,7 +20,7 @@ public final class cg implements TextView.OnEditorActionListener {
         int b;
         int b2;
         byte b3 = this.a;
-        fh9 fh9Var = null;
+        hh9 hh9Var = null;
         Object obj = this.c;
         Object obj2 = this.b;
         switch (b3) {
@@ -34,7 +34,7 @@ public final class cg implements TextView.OnEditorActionListener {
                 return true;
             case 1:
                 vk1 vk1Var = (vk1) obj2;
-                tbb tbbVar = (tbb) obj;
+                vbb vbbVar = (vbb) obj;
                 if (i != 5) {
                     return false;
                 }
@@ -43,20 +43,20 @@ public final class cg implements TextView.OnEditorActionListener {
                 twoStepVerificationActivity.Z = (byte) 1;
                 twoStepVerificationActivity.b0 = bk1Var;
                 vk1Var.G0.setLoading(true);
-                twoStepVerificationActivity.y0(new ck1(vk1Var, tbbVar, twoStepVerificationActivity, (byte) 1));
+                twoStepVerificationActivity.y0(new ck1(vk1Var, vbbVar, twoStepVerificationActivity, (byte) 1));
                 return true;
             case 2:
                 s82 s82Var = (s82) obj;
                 v82 v82Var = (v82) ((t82) obj2).e;
-                uyb uybVar = v82Var.L;
+                wyb wybVar = v82Var.L;
                 if (i != 5) {
                     return false;
                 }
-                View H = uybVar.H(s82Var);
+                View H = wybVar.H(s82Var);
                 if (H != null) {
-                    fh9Var = uybVar.V(H);
+                    hh9Var = wybVar.V(H);
                 }
-                if (fh9Var != null && (b = fh9Var.b()) != -1) {
+                if (hh9Var != null && (b = hh9Var.b()) != -1) {
                     int i2 = b - v82Var.F0;
                     int i3 = v82Var.b0;
                     if (i2 == i3 - 1) {
@@ -66,42 +66,42 @@ public final class cg implements TextView.OnEditorActionListener {
                             v82Var.d.j(s82Var.getTextView());
                         }
                     } else {
-                        fh9 M = uybVar.M(b + 1);
+                        hh9 M = wybVar.M(b + 1);
                         if (M != null) {
                             View view = M.a;
-                            if (view instanceof uq8) {
-                                ((uq8) view).getTextView().requestFocus();
+                            if (view instanceof wq8) {
+                                ((wq8) view).getTextView().requestFocus();
                             }
                         }
                     }
                 }
                 return true;
             default:
-                oq8 oq8Var = (oq8) obj;
-                rq8 rq8Var = ((pq8) obj2).d;
+                qq8 qq8Var = (qq8) obj;
+                tq8 tq8Var = ((rq8) obj2).d;
                 if (i != 5) {
                     return false;
                 }
-                uyb uybVar2 = rq8Var.c;
-                View H2 = uybVar2.H(oq8Var);
+                wyb wybVar2 = tq8Var.c;
+                View H2 = wybVar2.H(qq8Var);
                 if (H2 != null) {
-                    fh9Var = uybVar2.V(H2);
+                    hh9Var = wybVar2.V(H2);
                 }
-                if (fh9Var != null && (b2 = fh9Var.b()) != -1) {
-                    int i4 = b2 - rq8Var.o0;
-                    int i5 = rq8Var.E;
+                if (hh9Var != null && (b2 = hh9Var.b()) != -1) {
+                    int i4 = b2 - tq8Var.o0;
+                    int i5 = tq8Var.E;
                     if (i4 == i5 - 1) {
-                        if (i5 < rq8Var.n) {
-                            rq8Var.i0();
+                        if (i5 < tq8Var.n) {
+                            tq8Var.i0();
                         } else {
-                            bm.w1(oq8Var.getTextView());
+                            bm.w1(qq8Var.getTextView());
                         }
                     } else {
-                        fh9 M2 = rq8Var.c.M(b2 + 1);
+                        hh9 M2 = tq8Var.c.M(b2 + 1);
                         if (M2 != null) {
                             View view2 = M2.a;
-                            if (view2 instanceof uq8) {
-                                ((uq8) view2).getTextView().requestFocus();
+                            if (view2 instanceof wq8) {
+                                ((wq8) view2).getTextView().requestFocus();
                             }
                         }
                     }

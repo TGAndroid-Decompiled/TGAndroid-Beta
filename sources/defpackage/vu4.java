@@ -15,14 +15,14 @@ import java.util.HashMap;
 import java.util.Iterator;
 public final class vu4 {
     public final yt4 a;
-    public final aia b;
+    public final cia b;
     public final et4 c;
     public boolean d = false;
     public int e = -1;
 
-    public vu4(yt4 yt4Var, aia aiaVar, ClassLoader classLoader, cu4 cu4Var, Bundle bundle) {
+    public vu4(yt4 yt4Var, cia ciaVar, ClassLoader classLoader, cu4 cu4Var, Bundle bundle) {
         this.a = yt4Var;
-        this.b = aiaVar;
+        this.b = ciaVar;
         uu4 uu4Var = (uu4) bundle.getParcelable("state");
         et4 a = cu4Var.a(uu4Var.a);
         a.e = uu4Var.b;
@@ -36,7 +36,7 @@ public final class vu4 {
         a.x = uu4Var.r;
         a.S = uu4Var.s;
         a.R = uu4Var.w;
-        a.d0 = p96.values()[uu4Var.x];
+        a.d0 = r96.values()[uu4Var.x];
         a.n = uu4Var.y;
         a.r = uu4Var.E;
         a.Y = uu4Var.F;
@@ -90,9 +90,9 @@ public final class vu4 {
         }
         et4 et4Var2 = et4Var.h;
         vu4 vu4Var = null;
-        aia aiaVar = this.b;
+        cia ciaVar = this.b;
         if (et4Var2 != null) {
-            vu4 vu4Var2 = (vu4) ((HashMap) aiaVar.c).get(et4Var2.e);
+            vu4 vu4Var2 = (vu4) ((HashMap) ciaVar.c).get(et4Var2.e);
             if (vu4Var2 != null) {
                 et4Var.n = et4Var.h.e;
                 et4Var.h = null;
@@ -108,11 +108,11 @@ public final class vu4 {
             }
         } else {
             String str = et4Var.n;
-            if (str != null && (vu4Var = (vu4) ((HashMap) aiaVar.c).get(str)) == null) {
+            if (str != null && (vu4Var = (vu4) ((HashMap) ciaVar.c).get(str)) == null) {
                 StringBuilder sb2 = new StringBuilder("Fragment ");
                 sb2.append(et4Var);
                 sb2.append(" declared target fragment ");
-                trb.b(o40.l(sb2, et4Var.n, " that does not belong to this FragmentManager!"));
+                vrb.b(o40.l(sb2, et4Var.n, " that does not belong to this FragmentManager!"));
                 return;
             }
         }
@@ -207,11 +207,11 @@ public final class vu4 {
             if (!it.hasNext()) {
                 Iterator it2 = of3Var.c.iterator();
                 if (it2.hasNext()) {
-                    gya gyaVar = (gya) it2.next();
+                    iya iyaVar = (iya) it2.next();
                     throw null;
                 }
             } else {
-                gya gyaVar2 = (gya) it.next();
+                iya iyaVar2 = (iya) it.next();
                 throw null;
             }
         }
@@ -257,7 +257,7 @@ public final class vu4 {
             et4Var.z(bundle);
             et4Var.b0 = true;
             if (et4Var.V) {
-                et4Var.e0.e(o96.ON_CREATE);
+                et4Var.e0.e(q96.ON_CREATE);
                 yt4Var.k(et4Var, false);
                 return;
             }
@@ -334,11 +334,11 @@ public final class vu4 {
         } else {
             z = false;
         }
-        aia aiaVar = this.b;
+        cia ciaVar = this.b;
         if (z) {
-            aiaVar.c0(et4Var.e, null);
+            ciaVar.c0(et4Var.e, null);
         } else {
-            lu4 lu4Var = (lu4) aiaVar.e;
+            lu4 lu4Var = (lu4) ciaVar.e;
             if (lu4Var.b.containsKey(et4Var.e) && lu4Var.e) {
                 z2 = lu4Var.f;
             } else {
@@ -346,7 +346,7 @@ public final class vu4 {
             }
             if (!z2) {
                 String str = et4Var.n;
-                if (str != null && (w = aiaVar.w(str)) != null && w.T) {
+                if (str != null && (w = ciaVar.w(str)) != null && w.T) {
                     et4Var.h = w;
                 }
                 et4Var.a = 0;
@@ -355,7 +355,7 @@ public final class vu4 {
         }
         gt4 gt4Var = et4Var.L;
         if (gt4Var != null) {
-            z3 = ((lu4) aiaVar.e).f;
+            z3 = ((lu4) ciaVar.e).f;
         } else {
             Context context = gt4Var.b;
             if (context instanceof Activity) {
@@ -363,17 +363,17 @@ public final class vu4 {
             }
         }
         if (z || z3) {
-            ((lu4) aiaVar.e).c(et4Var, false);
+            ((lu4) ciaVar.e).c(et4Var, false);
         }
         et4Var.M.l();
-        et4Var.e0.e(o96.ON_DESTROY);
+        et4Var.e0.e(q96.ON_DESTROY);
         et4Var.a = 0;
         et4Var.V = false;
         et4Var.b0 = false;
         et4Var.A();
         if (et4Var.V) {
             this.a.l(et4Var, false);
-            ArrayList z4 = aiaVar.z();
+            ArrayList z4 = ciaVar.z();
             int size = z4.size();
             while (i < size) {
                 Object obj = z4.get(i);
@@ -389,9 +389,9 @@ public final class vu4 {
             }
             String str2 = et4Var.n;
             if (str2 != null) {
-                et4Var.h = aiaVar.w(str2);
+                et4Var.h = ciaVar.w(str2);
             }
-            aiaVar.Q(this);
+            ciaVar.Q(this);
             return;
         }
         lm4.g(et4Var, " did not call through to super.onDestroy()");
@@ -408,10 +408,10 @@ public final class vu4 {
         et4Var.V = false;
         et4Var.B();
         if (et4Var.V) {
-            bya byaVar = ((mh6) new lx8(et4Var.f(), mh6.d).g(mh6.class)).b;
-            int i = byaVar.c;
+            dya dyaVar = ((oh6) new nx8(et4Var.f(), oh6.d).g(oh6.class)).b;
+            int i = dyaVar.c;
             for (int i2 = 0; i2 < i; i2++) {
-                ((lh6) byaVar.b[i2]).j();
+                ((nh6) dyaVar.b[i2]).j();
             }
             et4Var.I = false;
             this.a.C(et4Var, false);
@@ -482,7 +482,7 @@ public final class vu4 {
     }
 
     public final void j() {
-        aia aiaVar = this.b;
+        cia ciaVar = this.b;
         boolean z = this.d;
         et4 et4Var = this.c;
         if (z) {
@@ -570,8 +570,8 @@ public final class vu4 {
                         if (iu4.K(3)) {
                             Log.d("FragmentManager", "Cleaning up state of never attached fragment: " + et4Var);
                         }
-                        ((lu4) aiaVar.e).c(et4Var, true);
-                        aiaVar.Q(this);
+                        ((lu4) ciaVar.e).c(et4Var, true);
+                        ciaVar.Q(this);
                         if (iu4.K(3)) {
                             Log.d("FragmentManager", "initState called for fragment: " + et4Var);
                         }
@@ -600,7 +600,7 @@ public final class vu4 {
             Log.d("FragmentManager", "movefrom RESUMED: " + et4Var);
         }
         et4Var.M.u(5);
-        et4Var.e0.e(o96.ON_PAUSE);
+        et4Var.e0.e(q96.ON_PAUSE);
         et4Var.a = 6;
         et4Var.V = false;
         et4Var.E();
@@ -661,7 +661,7 @@ public final class vu4 {
         et4Var.V = false;
         et4Var.F();
         if (et4Var.V) {
-            et4Var.e0.e(o96.ON_RESUME);
+            et4Var.e0.e(q96.ON_RESUME);
             ju4 ju4Var = et4Var.M;
             ju4Var.H = false;
             ju4Var.I = false;
@@ -689,7 +689,7 @@ public final class vu4 {
         et4Var.V = false;
         et4Var.H();
         if (et4Var.V) {
-            et4Var.e0.e(o96.ON_START);
+            et4Var.e0.e(q96.ON_START);
             ju4 ju4Var = et4Var.M;
             ju4Var.H = false;
             ju4Var.I = false;
@@ -711,7 +711,7 @@ public final class vu4 {
         ju4Var.I = true;
         ju4Var.O.g = true;
         ju4Var.u(4);
-        et4Var.e0.e(o96.ON_STOP);
+        et4Var.e0.e(q96.ON_STOP);
         et4Var.a = 4;
         et4Var.V = false;
         et4Var.I();
@@ -722,15 +722,15 @@ public final class vu4 {
         }
     }
 
-    public vu4(yt4 yt4Var, aia aiaVar, et4 et4Var) {
+    public vu4(yt4 yt4Var, cia ciaVar, et4 et4Var) {
         this.a = yt4Var;
-        this.b = aiaVar;
+        this.b = ciaVar;
         this.c = et4Var;
     }
 
-    public vu4(yt4 yt4Var, aia aiaVar, et4 et4Var, Bundle bundle) {
+    public vu4(yt4 yt4Var, cia ciaVar, et4 et4Var, Bundle bundle) {
         this.a = yt4Var;
-        this.b = aiaVar;
+        this.b = ciaVar;
         this.c = et4Var;
         et4Var.c = null;
         et4Var.d = null;

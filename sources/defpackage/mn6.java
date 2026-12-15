@@ -1,26 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-public final class mn6 extends lm2 {
-    public final byte h;
-    public final pn6 n;
+import android.content.DialogInterface;
+public final class mn6 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final rn6 b;
 
-    public mn6(pn6 pn6Var, Context context, byte b) {
-        super(context);
-        this.h = b;
-        this.n = pn6Var;
+    public mn6(rn6 rn6Var, byte b) {
+        this.a = b;
+        this.b = rn6Var;
     }
 
     @Override
-    public final void a() {
-        byte b = this.h;
-        pn6 pn6Var = this.n;
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        rn6 rn6Var = this.b;
         switch (b) {
             case 0:
-                pn6Var.h(null);
+                rn6Var.v0.finishFragment();
                 return;
             default:
-                pn6Var.h(null);
+                rn6Var.v0.finishFragment();
                 return;
         }
     }

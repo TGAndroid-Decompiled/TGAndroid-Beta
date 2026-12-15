@@ -1,12 +1,20 @@
 package defpackage;
-public final class icf {
-    public final d7f a;
-    public final cdf b;
-    public final l6f c;
 
-    public icf(byd bydVar) {
-        this.a = (d7f) bydVar.b;
-        this.b = (cdf) bydVar.c;
-        this.c = (l6f) bydVar.d;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class icf extends c4 {
+    public static final Parcelable.Creator<icf> CREATOR = new wff((byte) 3);
+    public final int a;
+
+    public icf(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        q9f.s(parcel, r);
     }
 }

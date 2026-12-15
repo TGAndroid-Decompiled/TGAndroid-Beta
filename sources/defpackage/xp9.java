@@ -1,10 +1,15 @@
 package defpackage;
 public final class xp9 {
-    public final wp9[] a;
-    public final vp9 b;
+    public static final xp9 e = new xp9(-1, 0, 0, -1);
+    public final long a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public xp9(wp9[] wp9VarArr, vp9 vp9Var) {
-        this.a = wp9VarArr;
-        this.b = vp9Var;
+    public xp9(int i, int i2, int i3, long j) {
+        this.a = j;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 }

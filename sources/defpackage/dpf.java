@@ -1,51 +1,113 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class dpf extends c4 {
-    public static final Parcelable.Creator<dpf> CREATOR = new uff((byte) 19);
-    public final long a;
-    public final iqe b;
-    public final iqe c;
-    public final iqe d;
+import android.content.Context;
+import android.content.ServiceConnection;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.Looper;
+import java.util.HashMap;
+public final class dpf {
+    public static final Object g = new Object();
+    public static dpf h;
+    public static HandlerThread i;
+    public final HashMap a = new HashMap();
+    public final Context b;
+    public volatile di9 c;
+    public final pv2 d;
+    public final short e;
+    public final int f;
 
-    public dpf(long j, byte[] bArr, byte[] bArr2, byte[] bArr3) {
-        l7f.h(bArr);
-        iqe o = iqe.o(bArr.length, bArr);
-        l7f.h(bArr2);
-        iqe o2 = iqe.o(bArr2.length, bArr2);
-        l7f.h(bArr3);
-        iqe o3 = iqe.o(bArr3.length, bArr3);
-        this.a = j;
-        this.b = o;
-        this.c = o2;
-        this.d = o3;
+    public dpf(Context context, Looper looper) {
+        zkf zkfVar = new zkf(this, (byte) 1);
+        this.b = context.getApplicationContext();
+        ?? handler = new Handler(looper, zkfVar);
+        Looper.getMainLooper();
+        this.c = handler;
+        this.d = pv2.R();
+        this.e = (short) 5000;
+        this.f = 300000;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof dpf) {
-            dpf dpfVar = (dpf) obj;
-            if (this.a == dpfVar.a && j6f.a(this.b, dpfVar.b) && j6f.a(this.c, dpfVar.c) && j6f.a(this.d, dpfVar.d)) {
-                return true;
+    public static HandlerThread a() {
+        synchronized (g) {
+            HandlerThread handlerThread = i;
+            if (handlerThread != null) {
+                return handlerThread;
             }
-            return false;
+            HandlerThread handlerThread2 = new HandlerThread("GoogleApiHandler", 9);
+            i = handlerThread2;
+            handlerThread2.start();
+            return i;
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), this.b, this.c, this.d});
+    public final mv2 b(rif rifVar, i9e i9eVar, String str) {
+        mv2 mv2Var;
+        HashMap hashMap = this.a;
+        synchronized (hashMap) {
+            blf blfVar = (blf) hashMap.get(rifVar);
+            if (blfVar == null) {
+                blfVar = new blf(this, rifVar);
+                blfVar.a.put(i9eVar, i9eVar);
+                mv2Var = blfVar.a(str);
+                hashMap.put(rifVar, blfVar);
+            } else {
+                this.c.removeMessages(0, rifVar);
+                if (!blfVar.a.containsKey(i9eVar)) {
+                    blfVar.a.put(i9eVar, i9eVar);
+                    byte b = blfVar.b;
+                    if (b != 1) {
+                        if (b == 2) {
+                            mv2Var = blfVar.a(str);
+                        }
+                    } else {
+                        i9eVar.onServiceConnected(blfVar.f, blfVar.d);
+                    }
+                    mv2Var = null;
+                } else {
+                    String rifVar2 = rifVar.toString();
+                    StringBuilder sb = new StringBuilder(rifVar2.length() + 81);
+                    sb.append("Trying to bind a GmsServiceConnection that was already connected before.  config=");
+                    sb.append(rifVar2);
+                    throw new IllegalStateException(sb.toString());
+                }
+            }
+            if (blfVar.c) {
+                return mv2.f;
+            }
+            if (mv2Var == null) {
+                mv2Var = new mv2(-1, null, null);
+            }
+            return mv2Var;
+        }
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.q(parcel, 1, 8);
-        parcel.writeLong(this.a);
-        o9f.c(parcel, 2, this.b.p());
-        o9f.c(parcel, 3, this.c.p());
-        o9f.c(parcel, 4, this.d.p());
-        o9f.s(parcel, r);
+    public final void c(String str, String str2, ServiceConnection serviceConnection, boolean z) {
+        rif rifVar = new rif(str, str2, z);
+        n7f.i(serviceConnection, "ServiceConnection must not be null");
+        HashMap hashMap = this.a;
+        synchronized (hashMap) {
+            blf blfVar = (blf) hashMap.get(rifVar);
+            if (blfVar != null) {
+                if (blfVar.a.containsKey(serviceConnection)) {
+                    blfVar.a.remove(serviceConnection);
+                    if (blfVar.a.isEmpty()) {
+                        this.c.sendMessageDelayed(this.c.obtainMessage(0, rifVar), this.e);
+                    }
+                } else {
+                    String rifVar2 = rifVar.toString();
+                    StringBuilder sb = new StringBuilder(rifVar2.length() + 76);
+                    sb.append("Trying to unbind a GmsServiceConnection  that was not bound before.  config=");
+                    sb.append(rifVar2);
+                    throw new IllegalStateException(sb.toString());
+                }
+            } else {
+                String rifVar3 = rifVar.toString();
+                StringBuilder sb2 = new StringBuilder(rifVar3.length() + 50);
+                sb2.append("Nonexistent connection status for service config: ");
+                sb2.append(rifVar3);
+                throw new IllegalStateException(sb2.toString());
+            }
+        }
     }
 }

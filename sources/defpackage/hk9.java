@@ -1,40 +1,43 @@
 package defpackage;
 
-import android.content.Context;
+import android.app.Activity;
 public final class hk9 implements Runnable {
     public final byte a;
-    public final Runnable b;
-    public final m41 c;
-    public final Context d;
-    public final ayb e;
+    public final gw1 b;
+    public final Activity c;
+    public final cyb d;
+    public final db7 e;
 
-    public hk9(Runnable runnable, m41 m41Var, Context context, ayb aybVar, byte b) {
+    public hk9(gw1 gw1Var, Activity activity, cyb cybVar, db7 db7Var, byte b) {
         this.a = b;
-        this.b = runnable;
-        this.c = m41Var;
-        this.d = context;
-        this.e = aybVar;
+        this.b = gw1Var;
+        this.c = activity;
+        this.d = cybVar;
+        this.e = db7Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ayb aybVar = this.e;
-        Context context = this.d;
-        m41 m41Var = this.c;
-        Runnable runnable = this.b;
+        db7 db7Var = this.e;
+        cyb cybVar = this.d;
+        Activity activity = this.c;
+        gw1 gw1Var = this.b;
         switch (b) {
             case 0:
-                runnable.run();
-                m41Var.c(bm.Q2(ii6.M0(2131754480, null), -1, 2, new jh1(context, (byte) 10), aybVar)).j();
+                m41.b0(gw1Var).c(bm.Q2(ki6.M0(2131754480, null), -1, 2, new p9(activity, (byte) 3), cybVar)).j();
+                gw1Var.Xa(db7Var);
+                gw1Var.Za(db7Var);
                 return;
             case 1:
-                runnable.run();
-                m41Var.c(bm.Q2(ii6.M0(2131754480, null), -1, 2, new jh1(context, (byte) 12), aybVar)).j();
+                m41.b0(gw1Var).c(bm.Q2(ki6.M0(2131754480, null), -1, 2, new p9(activity, (byte) 2), cybVar)).j();
+                gw1Var.Xa(db7Var);
+                gw1Var.Za(db7Var);
                 return;
             default:
-                runnable.run();
-                m41Var.c(bm.Q2(ii6.M0(2131754480, null), -1, 2, new jh1(context, (byte) 13), aybVar)).j();
+                m41.b0(gw1Var).c(bm.Q2(ki6.M0(2131754480, null), -1, 2, new p9(activity, (byte) 4), cybVar)).j();
+                gw1Var.Xa(db7Var);
+                gw1Var.Za(db7Var);
                 return;
         }
     }

@@ -1,62 +1,85 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class vu8 extends FrameLayout implements xxb {
-    public static final int f = 0;
-    public final mf0 a;
-    public final uu8 b;
-    public final Paint c;
-    public boolean d;
-    public final ad0 e;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class vu8 extends hu8 {
+    public static vu8 J2;
+    public final p8 H2;
+    public final String I2;
 
-    public vu8(Context context, float f2) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = true;
-        this.e = new ad0((ayb) null);
-        mf0 mf0Var = new mf0(getContext());
-        this.a = mf0Var;
-        mf0Var.setRoundRadius(bm.M(f2));
-        ?? view = new View(context);
-        TextPaint textPaint = new TextPaint(1);
-        view.a = textPaint;
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        int i = eyb.U6;
-        textPaint.setColor(eyb.v0(null, i, false));
-        qs9.o(textPaint, bm.M(11.5f));
-        this.b = view;
-        view.setAlpha(0.0f);
-        addView(mf0Var, j3f.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
-        addView((View) view, j3f.d(26, 26.0f, 85, 0.0f, 0.0f, 1.0f, 3.0f));
-        paint.setColor(eyb.v0(null, i, false));
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - bm.M(2.0f), this.c);
+    public vu8(e eVar, int i, TLRPC.User user, k25 k25Var, String str, boolean z, cyb cybVar) {
+        super(eVar, i, user, k25Var, null, cybVar);
+        this.I2 = str;
+        e41.a((FrameLayout) this.b, new zz((byte) 12));
+        if (!z) {
+            gg9 gg9Var = this.j1;
+            int i2 = this.s0;
+            gg9Var.setPadding(i2, 0, i2, bm.M(68.0f));
+            p8 p8Var = new p8(getContext(), this.H0);
+            this.H2 = p8Var;
+            p8Var.setOnClickListener(new su8(this, (byte) 0));
+            p8 p8Var2 = this.H2;
+            p8Var2.e = true;
+            o61 o61Var = p8Var2.a;
+            o61Var.setEnabled(true);
+            o61Var.i(ki6.M0(2131749431, null), false, true);
+            izb.h(gyb.b5, p8Var2.c, p8Var2.b);
+            this.b.addView(this.H2, l3f.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
         }
-        super.dispatchDraw(canvas);
+        G();
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            this.c.setColor(eyb.v0(null, eyb.U6, false));
-            invalidate();
-        } catch (Exception e) {
-            cg4.g(e, true);
+    public final void F() {
+        super.F();
+        J2 = null;
+    }
+
+    @Override
+    public final int V0() {
+        return 6;
+    }
+
+    @Override
+    public final void W0(View view) {
+        ((ec6) view).setSlug(this.I2);
+    }
+
+    @Override
+    public final View X0(Context context, int i) {
+        if (i == 6) {
+            ec6 ec6Var = new ec6(context, this.H0);
+            ec6Var.setPadding(0, 0, 0, bm.M(8.0f));
+            return ec6Var;
         }
+        return null;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void Z0(boolean z) {
+        super.Z0(z);
+        this.G2.setLineSpacing(bm.M(2.0f), 1.0f);
+        ((ViewGroup.MarginLayoutParams) this.G2.getLayoutParams()).bottomMargin = bm.M(14.0f);
+        ((ViewGroup.MarginLayoutParams) this.G2.getLayoutParams()).topMargin = bm.M(12.0f);
+        this.G2.setText(bm.J2(bm.Q2(ki6.M0(2131749435, "GiftPremiumAboutThisLink"), gyb.Rc, 0, new tu8(this, (byte) 0), null), bm.V2(ki6.M0(2131749434, "GiftPremiumAboutThisLinkEnd")), "%1$s"));
+    }
+
+    @Override
+    public final void a1() {
+        int i = this.W1;
+        this.X1 = i;
+        this.Y1 = i + 1;
+        int i2 = i + 2;
+        this.W1 = i2;
+        this.Z1 = i2;
+        this.a2 = i2;
+        int size = this.O1.size() + i2;
+        this.b2 = size;
+        this.W1 = size + 1;
+        this.c2 = size;
     }
 }

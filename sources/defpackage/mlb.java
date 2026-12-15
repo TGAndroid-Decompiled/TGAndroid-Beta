@@ -1,60 +1,108 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.app.Activity;
-import android.graphics.Matrix;
-import android.view.View;
-public final class mlb extends kv8 {
-    public final xlb D0;
+import android.graphics.Canvas;
+import android.graphics.RecordingCanvas;
+import android.graphics.Rect;
+import android.graphics.RenderNode;
+import android.os.Build;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import java.util.Arrays;
+public final class mlb extends FrameLayout {
+    public final Rect a;
+    public final Rect b;
+    public RenderNode c;
+    public final zlb d;
 
-    public mlb(xlb xlbVar, Activity activity, cn0 cn0Var, v10 v10Var) {
-        super(activity, cn0Var, v10Var);
-        this.D0 = xlbVar;
+    public mlb(zlb zlbVar, Activity activity) {
+        super(activity);
+        this.d = zlbVar;
+        this.a = new Rect();
+        this.b = new Rect();
     }
 
     @Override
-    public final void a() {
-        gib gibVar = this.d;
-        if (gibVar != null && !gibVar.u) {
-            if (this.n != null) {
-                Matrix matrix = gibVar.n0;
-                Matrix matrix2 = this.a0;
-                matrix2.set(matrix);
-                float width = 1.0f / getWidth();
-                int i = this.d.k0;
-                if (i < 0) {
-                    i = this.f;
-                }
-                float f = width * i;
-                float height = 1.0f / getHeight();
-                int i2 = this.d.l0;
-                if (i2 < 0) {
-                    i2 = this.h;
-                }
-                matrix2.preScale(f, height * i2);
-                matrix2.postScale(getWidth() / this.d.i0, getHeight() / this.d.j0);
-                Matrix matrix3 = this.k0;
-                matrix3.reset();
-                this.j0.invert(matrix3);
-                this.n.setTransform(matrix2);
-                this.n.invalidate();
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z;
+        RecordingCanvas recordingCanvas;
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 31 && canvas.isHardwareAccelerated() && !bm.n0) {
+            RenderNode renderNode = this.c;
+            if (renderNode == null) {
+                renderNode = new RenderNode("StoryRecorder.PreviewView");
+                this.c = renderNode;
             }
-            invalidate();
+            renderNode.setPosition(0, 0, getWidth(), getHeight());
+            recordingCanvas = this.c.beginRecording();
+            z = true;
+        } else {
+            z = false;
+            recordingCanvas = canvas;
         }
-        this.D0.h();
+        super.dispatchDraw(recordingCanvas);
+        if (z && i >= 31) {
+            this.c.endRecording();
+            cn0 cn0Var = this.d.s0;
+            if (cn0Var != null) {
+                cn0Var.g(this, this.c);
+            }
+            canvas.drawRenderNode(this.c);
+        }
     }
 
     @Override
-    public final void h() {
-        blb blbVar;
-        xlb xlbVar = this.D0;
-        gib gibVar = xlbVar.L1;
-        if (gibVar != null && gibVar.u && gibVar.K && (blbVar = xlbVar.w1) != null && blbVar.s0 != null) {
-            for (int i = 0; i < xlbVar.w1.s0.getChildCount(); i++) {
-                View childAt = xlbVar.w1.s0.getChildAt(i);
-                if (childAt instanceof la7) {
-                    ((la7) childAt).s();
-                }
-            }
+    public final void invalidate() {
+        ValueAnimator valueAnimator = this.d.F;
+        if (valueAnimator != null && valueAnimator.isRunning()) {
+            return;
         }
+        super.invalidate();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (Build.VERSION.SDK_INT >= 29) {
+            int i5 = i3 - i;
+            int i6 = i4 - i2;
+            int M = bm.M(40.0f);
+            Rect rect = this.a;
+            rect.set(0, i6 - bm.M(120.0f), M, i6);
+            Rect rect2 = this.b;
+            rect2.set(i5 - bm.M(40.0f), i6 - bm.M(120.0f), i5, i6);
+            setSystemGestureExclusionRects(Arrays.asList(rect, rect2));
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        zlb zlbVar = this.d;
+        mh8 mh8Var = zlbVar.G1;
+        if (mh8Var != null) {
+            df9 df9Var = mh8Var.e;
+            df9Var.a = 0.0f;
+            df9Var.b = 0.0f;
+            df9Var.c = mh8Var.getMeasuredWidth();
+            df9Var.d = zlbVar.G1.getMeasuredHeight();
+        }
+        kh8 kh8Var = zlbVar.F1;
+        if (kh8Var != null) {
+            kwa kwaVar = kh8Var.d;
+            kwaVar.a = kh8Var.getMeasuredWidth();
+            kwaVar.b = zlbVar.F1.getMeasuredHeight();
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        vlb vlbVar = this.d.w2;
+        if (vlbVar != null) {
+            vlbVar.h(motionEvent);
+            return true;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

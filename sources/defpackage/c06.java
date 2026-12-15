@@ -1,16 +1,18 @@
 package defpackage;
-public abstract class c06 extends ii0 {
-    static {
-        bl6.a(c06.class);
+public final class c06 extends y16 {
+    public final vv4 e;
+
+    public c06(vv4 vv4Var) {
+        this.e = vv4Var;
     }
 
-    public static byte[] d(String str) {
-        byte[] bArr = new byte[4];
-        if (str != null) {
-            for (int i = 0; i < Math.min(4, str.length()); i++) {
-                bArr[i] = (byte) str.charAt(i);
-            }
-        }
-        return bArr;
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final void l(Throwable th) {
+        this.e.invoke(th);
     }
 }

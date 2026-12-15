@@ -1,159 +1,66 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.util.SparseBooleanArray;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import androidx.recyclerview.widget.RecyclerView;
-public final class rqa implements ViewTreeObserver.OnPreDrawListener {
-    public final upa a;
-    public final SparseBooleanArray b;
-    public final ro4 c;
-    public final int d;
-    public final rsa e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class rqa extends AnimatorListenerAdapter {
+    public final byte a;
+    public final tsa b;
 
-    public rqa(rsa rsaVar, upa upaVar, SparseBooleanArray sparseBooleanArray, ro4 ro4Var, int i) {
-        this.e = rsaVar;
-        this.a = upaVar;
-        this.b = sparseBooleanArray;
-        this.c = ro4Var;
-        this.d = i;
+    public rqa(tsa tsaVar, byte b) {
+        this.a = b;
+        this.b = tsaVar;
     }
 
     @Override
-    public final boolean onPreDraw() {
-        View childAt;
-        rsa rsaVar = this.e;
-        rsaVar.getViewTreeObserver().removeOnPreDrawListener(this);
-        final upa upaVar = this.a;
-        jg9 adapter = upaVar.getAdapter();
-        if (adapter != rsaVar.K && adapter != rsaVar.N && adapter != rsaVar.P && adapter != rsaVar.O) {
-            int childCount = upaVar.getChildCount();
-            AnimatorSet animatorSet = new AnimatorSet();
-            for (int i = 0; i < childCount; i++) {
-                View childAt2 = upaVar.getChildAt(i);
-                ro4 ro4Var = this.c;
-                if (childAt2 != ro4Var && RecyclerView.T(childAt2) >= this.d - 1) {
-                    childAt2.setAlpha(0.0f);
-                    ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt2, View.ALPHA, 0.0f, 1.0f);
-                    ofFloat.setStartDelay((int) ((Math.min(upaVar.getMeasuredHeight(), Math.max(0, childAt2.getTop())) / upaVar.getMeasuredHeight()) * 100.0f));
-                    ofFloat.setDuration(200L);
-                    ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-                        @Override
-                        public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                            byte b = r2;
-                            upa upaVar2 = upaVar;
-                            switch (b) {
-                                case 0:
-                                    if (upaVar2.g1()) {
-                                        upaVar2.invalidate();
-                                        return;
-                                    }
-                                    return;
-                                case 1:
-                                    if (upaVar2.g1()) {
-                                        upaVar2.invalidate();
-                                        return;
-                                    }
-                                    return;
-                                default:
-                                    if (upaVar2.g1()) {
-                                        upaVar2.invalidate();
-                                        return;
-                                    }
-                                    return;
-                            }
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        tsa tsaVar = this.b;
+        switch (b) {
+            case 0:
+                tsaVar.O0 = null;
+                return;
+            default:
+                t7 t7Var = tsaVar.q0;
+                tsaVar.i1 = null;
+                boolean z = tsaVar.l1;
+                nra[] nraVarArr = tsaVar.n0;
+                int i = 4;
+                if (z) {
+                    nraVarArr[1].setVisibility(8);
+                    if (t7Var != null && !tsaVar.s()) {
+                        if (tsaVar.w0()) {
+                            i = 8;
                         }
-                    });
-                    animatorSet.playTogether(ofFloat);
-                }
-                if (ro4Var != null && ro4Var.getParent() == null) {
-                    upaVar.addView(ro4Var);
-                    qg9 layoutManager = upaVar.getLayoutManager();
-                    if (layoutManager != null) {
-                        layoutManager.L(ro4Var);
-                        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(ro4Var, View.ALPHA, ro4Var.getAlpha(), 0.0f);
-                        ofFloat2.addListener(new a19(this, layoutManager));
-                        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-                            @Override
-                            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                                byte b = r2;
-                                upa upaVar2 = upaVar;
-                                switch (b) {
-                                    case 0:
-                                        if (upaVar2.g1()) {
-                                            upaVar2.invalidate();
-                                            return;
-                                        }
-                                        return;
-                                    case 1:
-                                        if (upaVar2.g1()) {
-                                            upaVar2.invalidate();
-                                            return;
-                                        }
-                                        return;
-                                    default:
-                                        if (upaVar2.g1()) {
-                                            upaVar2.invalidate();
-                                            return;
-                                        }
-                                        return;
-                                }
-                            }
-                        });
-                        ofFloat2.start();
+                        tsaVar.setSearchItemVisibility(i);
+                        tsaVar.r0 = 0.0f;
+                    } else {
+                        tsaVar.r0 = tsaVar.X(0.0f);
+                        tsaVar.P1(0.0f);
                     }
-                }
-            }
-            animatorSet.start();
-            return true;
-        }
-        SparseBooleanArray sparseBooleanArray = this.b;
-        if (sparseBooleanArray != null) {
-            int childCount2 = upaVar.getChildCount();
-            for (int i2 = 0; i2 < childCount2; i2++) {
-                int S = rsa.S(upaVar.getChildAt(i2));
-                if (S != 0 && sparseBooleanArray.get(S, false)) {
-                    rsaVar.U1.put(S, Float.valueOf(0.0f));
-                    ValueAnimator ofFloat3 = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    ofFloat3.addUpdateListener(new f64(this, S, upaVar, (byte) 4));
-                    ofFloat3.addListener(new eo(this, S, (byte) 11));
-                    ofFloat3.setStartDelay((int) ((Math.min(upaVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / upaVar.getMeasuredHeight()) * 100.0f));
-                    ofFloat3.setDuration(250L);
-                    ofFloat3.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-                        @Override
-                        public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                            byte b = r2;
-                            upa upaVar2 = upaVar;
-                            switch (b) {
-                                case 0:
-                                    if (upaVar2.g1()) {
-                                        upaVar2.invalidate();
-                                        return;
-                                    }
-                                    return;
-                                case 1:
-                                    if (upaVar2.g1()) {
-                                        upaVar2.invalidate();
-                                        return;
-                                    }
-                                    return;
-                                default:
-                                    if (upaVar2.g1()) {
-                                        upaVar2.invalidate();
-                                        return;
-                                    }
-                                    return;
-                            }
+                    tsaVar.L1(false);
+                    tsaVar.A0 = (byte) 0;
+                } else {
+                    nra nraVar = nraVarArr[0];
+                    nraVarArr[0] = nraVarArr[1];
+                    nraVarArr[1] = nraVar;
+                    nraVar.setVisibility(8);
+                    if (t7Var != null && tsaVar.A0 == 2) {
+                        if (tsaVar.w0()) {
+                            i = 8;
                         }
-                    });
-                    ofFloat3.start();
+                        tsaVar.setSearchItemVisibility(i);
+                    }
+                    tsaVar.A0 = (byte) 0;
+                    tsaVar.k1(1.0f, nraVarArr[0].F);
+                    tsaVar.W0();
+                    tsaVar.u1();
                 }
-                upaVar.invalidate();
-            }
+                tsaVar.j1 = false;
+                tsaVar.B1 = false;
+                tsaVar.A1 = false;
+                tsaVar.setHeaderEnabled(true);
+                tsaVar.L0.setEnabled(true);
+                return;
         }
-        return true;
     }
 }

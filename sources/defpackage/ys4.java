@@ -8,33 +8,33 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-public final class ys4 extends FrameLayout implements qb4, xxb {
+public final class ys4 extends FrameLayout implements qb4, zxb {
     public ShapeDrawable a;
-    public final ayb b;
-    public final vcb c;
+    public final cyb b;
+    public final xcb c;
     public final TextView d;
     public final on0 e;
 
-    public ys4(Context context, ayb aybVar) {
+    public ys4(Context context, cyb cybVar) {
         super(context);
         this.e = new on0(0, this, f73.h, 380L, false);
-        this.b = aybVar;
-        vcb vcbVar = new vcb(aybVar, context, false);
-        this.c = vcbVar;
-        addView(vcbVar, j3f.d(45, 45.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
+        this.b = cybVar;
+        xcb xcbVar = new xcb(cybVar, context, false);
+        this.c = xcbVar;
+        addView(xcbVar, l3f.d(45, 45.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.d = textView;
         textView.setTextSize(1, 10.0f);
         textView.setGravity(17);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setSingleLine();
-        addView(textView, j3f.d(-1, -2.0f, 80, 6.0f, 0.0f, 6.0f, 5.0f));
+        addView(textView, l3f.d(-1, -2.0f, 80, 6.0f, 0.0f, 6.0f, 5.0f));
         updateColors();
     }
 
     public final void a(boolean z, boolean z2) {
         if (z && this.a == null) {
-            this.a = eyb.Y(bm.M(10.0f), hp2.o(eyb.u0(eyb.Fl, this.b), 25));
+            this.a = gyb.Y(bm.M(10.0f), hp2.o(gyb.u0(gyb.Fl, this.b), 25));
         }
         on0 on0Var = this.e;
         if (on0Var.f == z && !z2) {
@@ -45,7 +45,7 @@ public final class ys4 extends FrameLayout implements qb4, xxb {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(eyb.Fl));
+        hashSet.add(Integer.valueOf(gyb.Fl));
     }
 
     @Override
@@ -89,13 +89,13 @@ public final class ys4 extends FrameLayout implements qb4, xxb {
     @Override
     public final void updateColors() {
         ShapeDrawable shapeDrawable = this.a;
-        ayb aybVar = this.b;
+        cyb cybVar = this.b;
         if (shapeDrawable != null) {
-            eyb.A1(hp2.o(eyb.u0(eyb.Fl, aybVar), 25), shapeDrawable);
+            gyb.A1(hp2.o(gyb.u0(gyb.Fl, cybVar), 25), shapeDrawable);
             this.a.setAlpha((int) (this.e.e * 255.0f));
             invalidate();
         }
-        this.d.setTextColor(hp2.o(eyb.u0(eyb.Fl, aybVar), 229));
+        this.d.setTextColor(hp2.o(gyb.u0(gyb.Fl, cybVar), 229));
     }
 
     @Override

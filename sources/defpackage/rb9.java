@@ -1,27 +1,43 @@
 package defpackage;
-public final class rb9 implements Runnable {
-    public final byte a;
-    public final sp0 b;
-    public final hb9 c;
 
-    public rb9(sp0 sp0Var, hb9 hb9Var, byte b) {
-        this.a = b;
-        this.b = sp0Var;
-        this.c = hb9Var;
+import java.io.InputStream;
+public final class rb9 extends u61 {
+    public final long d;
+
+    public rb9(InputStream inputStream, long j, long j2) {
+        super(inputStream, j);
+        this.d = j + j2;
+    }
+
+    public final long e() {
+        return this.d - this.b;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        hb9 hb9Var = this.c;
-        sp0 sp0Var = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new rb9(sp0Var, hb9Var, (byte) 1));
-                return;
-            default:
-                sp0Var.removeView(hb9Var);
-                return;
+    public final int read(byte[] bArr, int i, int i2) {
+        long j = this.b;
+        long j2 = this.d;
+        if (i2 + j > j2 && (i2 = (int) (j2 - j)) == 0) {
+            return -1;
         }
+        return super.read(bArr, i, i2);
+    }
+
+    @Override
+    public final long skip(long j) {
+        long j2 = this.b;
+        long j3 = this.d;
+        if (j2 + j > j3) {
+            j = (int) (j3 - j2);
+        }
+        return super.skip(j);
+    }
+
+    @Override
+    public final int read() {
+        if (this.b == this.d) {
+            return -1;
+        }
+        return super.read();
     }
 }

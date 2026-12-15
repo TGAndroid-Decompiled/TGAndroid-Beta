@@ -1,56 +1,27 @@
 package defpackage;
 
 import androidx.recyclerview.widget.RecyclerView;
-public final class tx4 implements Runnable {
+public final class tx4 extends xg9 {
     public final byte a;
-    public final vx4 b;
-    public final xx4 c;
+    public final dy4 b;
 
-    public tx4(vx4 vx4Var, xx4 xx4Var, byte b) {
+    public tx4(dy4 dy4Var, byte b) {
         this.a = b;
-        this.b = vx4Var;
-        this.c = xx4Var;
+        this.b = dy4Var;
     }
 
     @Override
-    public final void run() {
+    public final void b(RecyclerView recyclerView, int i, int i2) {
         byte b = this.a;
-        xx4 xx4Var = this.c;
-        vx4 vx4Var = this.b;
+        dy4 dy4Var = this.b;
         switch (b) {
             case 0:
-                cv cvVar = vx4Var.c.d;
-                cvVar.getClass();
-                int T = RecyclerView.T(xx4Var);
-                if (T != -1) {
-                    sf9 sf9Var = cvVar.U0;
-                    if (sf9Var != null) {
-                        sf9Var.c(T, xx4Var);
-                        return;
-                    }
-                    tf9 tf9Var = cvVar.V0;
-                    if (tf9Var != null) {
-                        tf9Var.g(0.0f, 0.0f, T, xx4Var);
-                        return;
-                    }
-                    return;
-                }
+                dy4Var.invalidate();
                 return;
             default:
-                cv cvVar2 = vx4Var.c.d;
-                cvVar2.getClass();
-                int T2 = RecyclerView.T(xx4Var);
-                if (T2 != -1) {
-                    uf9 uf9Var = cvVar2.W0;
-                    if (uf9Var != null) {
-                        uf9Var.c(T2, xx4Var);
-                        return;
-                    }
-                    vf9 vf9Var = cvVar2.X0;
-                    if (vf9Var != null) {
-                        vf9Var.mo5g(0.0f, 0.0f, T2, xx4Var);
-                        return;
-                    }
+                t7 t7Var = dy4Var.H;
+                if (dy4Var.n.J1 && t7Var != null && t7Var.getSearchField() != null) {
+                    bm.w1(t7Var.getSearchContainer());
                     return;
                 }
                 return;

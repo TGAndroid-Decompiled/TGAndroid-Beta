@@ -12,7 +12,7 @@ import org.telegram.messenger.voip.CallAudioDevice;
 import org.webrtc.CallSessionFileRotatingLogSink;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.audio.JavaAudioDeviceModule;
-public final class ao0 implements ly7, vd, ymc, rva, sva, u01, pwa, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, ej9, gua, rf9, gtc, wm0, bk, yt5 {
+public final class ao0 implements ny7, vd, bnc, tva, uva, u01, rwa, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, gj9, iua, tf9, itc, wm0, bk, au5 {
     public final byte a;
 
     public static RenderNode f(Object obj) {
@@ -62,7 +62,7 @@ public final class ao0 implements ly7, vd, ymc, rva, sva, u01, pwa, JavaAudioDev
 
     @Override
     public final float d(RecyclerView recyclerView) {
-        return iua.j(recyclerView);
+        return kua.j(recyclerView);
     }
 
     @Override
@@ -81,7 +81,7 @@ public final class ao0 implements ly7, vd, ymc, rva, sva, u01, pwa, JavaAudioDev
     }
 
     @Override
-    public final Boolean i(iic iicVar, View view, Integer num, Float f, Float f2) {
+    public final Boolean i(kic kicVar, View view, Integer num, Float f, Float f2) {
         byte b = this.a;
         return Boolean.FALSE;
     }
@@ -89,18 +89,18 @@ public final class ao0 implements ly7, vd, ymc, rva, sva, u01, pwa, JavaAudioDev
     @Override
     public final void k(int i) {
         if (i == 0) {
-            hoa.z(3);
+            joa.z(3);
         } else if (i == 1) {
-            hoa.z(0);
+            joa.z(0);
         } else if (i == 2) {
-            hoa.z(1);
+            joa.z(1);
         } else if (i == 3) {
-            hoa.z(2);
+            joa.z(2);
         }
     }
 
     @Override
-    public final int m(ayb aybVar, boolean z) {
+    public final int m(cyb cybVar, boolean z) {
         return Integer.MIN_VALUE;
     }
 
@@ -135,17 +135,17 @@ public final class ao0 implements ly7, vd, ymc, rva, sva, u01, pwa, JavaAudioDev
 
     @Override
     public final void r(RecyclerView recyclerView) {
-        qs9.d(recyclerView);
+        ss9.d(recyclerView);
     }
 
     @Override
     public final void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
         Drawable t = imageReceiver.t();
-        if (t instanceof eb9) {
-            eb9 eb9Var = (eb9) t;
-            eb9Var.L(0);
-            eb9Var.stop();
-            eb9Var.P(false, 0.0f);
+        if (t instanceof gb9) {
+            gb9 gb9Var = (gb9) t;
+            gb9Var.L(0);
+            gb9Var.stop();
+            gb9Var.P(false, 0.0f);
         }
     }
 

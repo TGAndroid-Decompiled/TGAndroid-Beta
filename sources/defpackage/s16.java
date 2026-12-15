@@ -1,24 +1,10 @@
 package defpackage;
 
-import java.util.concurrent.CancellationException;
-public interface s16 extends b03 {
-    hj2 attachChild(kj2 kj2Var);
+import org.chromium.support_lib_boundary.JsReplyProxyBoundaryInterface;
+public final class s16 {
+    public final JsReplyProxyBoundaryInterface a;
 
-    void cancel(CancellationException cancellationException);
-
-    CancellationException getCancellationException();
-
-    gha getChildren();
-
-    es3 invokeOnCompletion(tv4 tv4Var);
-
-    es3 invokeOnCompletion(boolean z, boolean z2, tv4 tv4Var);
-
-    boolean isActive();
-
-    boolean isCancelled();
-
-    Object join(qz2 qz2Var);
-
-    boolean start();
+    public s16(JsReplyProxyBoundaryInterface jsReplyProxyBoundaryInterface) {
+        this.a = jsReplyProxyBoundaryInterface;
+    }
 }

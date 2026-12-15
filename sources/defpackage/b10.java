@@ -4,22 +4,22 @@ import android.util.SparseArray;
 import j$.util.Objects;
 import java.util.List;
 public final class b10 {
-    public static final ji9 e;
+    public static final li9 e;
     public static final b10 f;
-    public static final ji9 g;
-    public static final dv5 h;
+    public static final li9 g;
+    public static final fv5 h;
     public final SparseArray a = new SparseArray();
     public final int b;
-    public final zu5 c;
-    public final zu5 d;
+    public final bv5 c;
+    public final bv5 d;
 
     static {
-        ji9 u = zu5.u(12);
+        li9 u = bv5.u(12);
         e = u;
-        f = new b10(zu5.u(a10.d), u, ji9.e);
+        f = new b10(bv5.u(a10.d), u, li9.e);
         Object[] objArr = {2, 5, 6};
-        d6f.a(3, objArr);
-        g = zu5.o(3, objArr);
+        f6f.a(3, objArr);
+        g = bv5.o(3, objArr);
         kq kqVar = new kq(4);
         kqVar.w(5, 6);
         kqVar.w(17, 6);
@@ -32,9 +32,9 @@ public final class b10 {
         h = kqVar.e(true);
     }
 
-    public b10(ji9 ji9Var, zu5 zu5Var, List list) {
-        for (int i = 0; i < ji9Var.d; i++) {
-            a10 a10Var = (a10) ji9Var.get(i);
+    public b10(li9 li9Var, bv5 bv5Var, List list) {
+        for (int i = 0; i < li9Var.d; i++) {
+            a10 a10Var = (a10) li9Var.get(i);
             this.a.put(a10Var.a, a10Var);
         }
         int i2 = 0;
@@ -42,12 +42,12 @@ public final class b10 {
             i2 = Math.max(i2, ((a10) this.a.valueAt(i3)).b);
         }
         this.b = i2;
-        this.c = zu5.q(zu5Var);
-        this.d = zu5.q(list);
+        this.c = bv5.q(bv5Var);
+        this.d = bv5.q(list);
     }
 
-    public static ji9 a(int[] iArr, int i) {
-        wu5 p = zu5.p();
+    public static li9 a(int[] iArr, int i) {
+        yu5 p = bv5.p();
         if (iArr == null) {
             iArr = new int[0];
         }
@@ -69,7 +69,7 @@ public final class b10 {
         if (this != obj) {
             if (obj instanceof b10) {
                 b10 b10Var = (b10) obj;
-                if (pmc.m(this.a, b10Var.a) && this.b == b10Var.b && Objects.equals(this.c, b10Var.c) && Objects.equals(this.d, b10Var.d)) {
+                if (smc.m(this.a, b10Var.a) && this.b == b10Var.b && Objects.equals(this.c, b10Var.c) && Objects.equals(this.d, b10Var.d)) {
                     return true;
                 }
                 return false;
@@ -80,7 +80,7 @@ public final class b10 {
     }
 
     public final int hashCode() {
-        int n = pmc.n(this.a);
+        int n = smc.n(this.a);
         int hashCode = Objects.hashCode(this.c);
         return Objects.hashCode(this.d) + ((hashCode + ((n + (this.b * 31)) * 31)) * 31);
     }

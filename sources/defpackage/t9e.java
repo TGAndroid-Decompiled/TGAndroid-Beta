@@ -1,15 +1,23 @@
 package defpackage;
-public final class t9e implements gz7 {
-    public static final t9e a = new Object();
-    public static final se4 b = new se4("identifyLanguageConfidenceThreshold", o40.o(l4c.o(dod.class, new wmd(1))));
-    public static final se4 c = new se4("identifyAllLanguagesConfidenceThreshold", o40.o(l4c.o(dod.class, new wmd(2))));
-    public static final se4 d = new se4("confidenceThreshold", o40.o(l4c.o(dod.class, new wmd(3))));
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class t9e extends c4 {
+    public static final Parcelable.Creator<t9e> CREATOR = new m5e((byte) 20);
+    public final int a;
+    public final String b;
+
+    public t9e(int i, String str) {
+        this.a = i;
+        this.b = str;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        hz7 hz7Var = (hz7) obj2;
-        hz7Var.a(b, null);
-        hz7Var.a(c, null);
-        hz7Var.a(d, ((ewe) obj).a);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        q9f.l(parcel, 3, this.b);
+        q9f.s(parcel, r);
     }
 }

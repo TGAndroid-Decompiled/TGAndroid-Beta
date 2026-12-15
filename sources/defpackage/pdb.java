@@ -1,28 +1,42 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class pdb extends LinearLayout {
-    public TextView a;
-    public boolean b;
+public final class pdb extends jic {
+    public static final int b = 0;
+
+    static {
+        jic.h(new jic());
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        View view;
-        int measuredHeight;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-        if (this.b && (view = (View) getParent()) != null && getMeasuredHeight() < (measuredHeight = ((view.getMeasuredHeight() - view.getPaddingBottom()) - view.getPaddingTop()) - bm.M(24.0f))) {
-            setMeasuredDimension(getMeasuredWidth(), measuredHeight);
+    public final void a(gg9 gg9Var, View view, kic kicVar) {
+        boolean z;
+        qdb qdbVar = (qdb) view;
+        boolean z2 = false;
+        if (kicVar != null && kicVar.e) {
+            z = true;
+        } else {
+            z = false;
         }
+        qdbVar.b(z, true);
+        if ((gg9Var instanceof akc) && ((akc) gg9Var).l3) {
+            z2 = true;
+        }
+        qdbVar.c(z2);
     }
 
-    public void setAddOnClickListener(View.OnClickListener onClickListener) {
-        this.a.setOnClickListener(onClickListener);
+    @Override
+    public final void b(android.view.View r4, defpackage.kic r5, boolean r6, defpackage.vjc r7, defpackage.akc r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pdb.b(android.view.View, kic, boolean, vjc, akc):void");
     }
 
-    public void setIsLast(boolean z) {
-        this.b = z;
-        requestLayout();
+    @Override
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        qdb qdbVar = new qdb(context, 1);
+        if (gg9Var instanceof akc) {
+            qdbVar.setOnReorderButtonTouchListener(new h8((akc) gg9Var, qdbVar, (byte) 7));
+        }
+        return qdbVar;
     }
 }

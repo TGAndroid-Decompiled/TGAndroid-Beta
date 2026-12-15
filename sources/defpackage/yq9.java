@@ -1,101 +1,77 @@
 package defpackage;
 
+import android.view.View;
 import java.util.ArrayList;
-public final class yq9 extends hwb {
-    public final ir9 F0;
-    public final kr9 G0;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+public final class yq9 implements os9 {
+    public final x67 a;
+    public final wl0 b;
+    public final mr9 c;
 
-    public yq9(kr9 kr9Var, ir9 ir9Var) {
-        this.G0 = kr9Var;
-        this.F0 = ir9Var;
+    public yq9(mr9 mr9Var, x67 x67Var, wl0 wl0Var) {
+        this.c = mr9Var;
+        this.a = x67Var;
+        this.b = wl0Var;
     }
 
     @Override
-    public final boolean B() {
-        kr9 kr9Var = this.G0;
-        CharSequence q = kr9Var.w3.q();
-        if (q != null && q.length() != 0) {
-            kr9Var.m5(q);
-            return true;
+    public final void a() {
+        x67 x67Var = this.a;
+        x67Var.a = (byte) 3;
+        mr9 mr9Var = this.c;
+        mr9Var.i4.remove(x67Var);
+        ArrayList arrayList = mr9Var.u3;
+        int indexOf = arrayList.indexOf(this.b);
+        if (indexOf >= 0) {
+            arrayList.remove(indexOf);
+            mr9Var.h3.O(true);
         }
-        return true;
+        mr9Var.q3.onContentChanged();
     }
 
     @Override
-    public final void C() {
-        kr9 kr9Var = this.G0;
-        CharSequence q = kr9Var.w3.q();
-        if (q != null && q.length() > 0) {
-            kr9Var.m5(q);
+    public final void f(TLRPC.Document document) {
+        x67 x67Var = this.a;
+        x67Var.h = document;
+        x67Var.i = document;
+        x67Var.a = (byte) 2;
+        TL_iv.PageBlock pageBlock = this.b.b;
+        if (pageBlock instanceof TL_iv.pageBlockAudio) {
+            ((TL_iv.pageBlockAudio) pageBlock).audio_id = document.id;
         }
-        kr9Var.H2();
+        mr9 mr9Var = this.c;
+        mr9Var.i4.remove(x67Var);
+        mr9Var.h3.O(false);
+        mr9Var.q3.onContentChanged();
     }
 
     @Override
-    public final void E() {
-        super.E();
-        this.F0.n();
-    }
-
-    @Override
-    public final void G() {
-        this.G0.j4();
-    }
-
-    @Override
-    public final boolean I() {
-        if (Z()) {
-            return true;
+    public final void g(float f) {
+        this.a.f = f;
+        wl0 wl0Var = this.b;
+        mr9 mr9Var = this.c;
+        View J1 = mr9Var.J1(wl0Var);
+        if (J1 instanceof vn9) {
+            ((vn9) J1).o(false);
+            J1.invalidate();
         }
-        return this.G0.c5();
+        mr9Var.q3.onContentChanged();
     }
 
     @Override
-    public final void J(float f, float f2) {
-        kr9 kr9Var = this.G0;
-        kr9Var.B3 = true;
-        kr9Var.C3 = f;
-        kr9Var.D3 = f2;
+    public final void c(TLRPC.Photo photo) {
     }
 
     @Override
-    public final boolean i() {
-        int size;
-        String str;
-        int length;
-        kr9 kr9Var = this.G0;
-        yq9 yq9Var = kr9Var.w3;
-        ArrayList arrayList = kr9Var.u3;
-        boolean z = false;
-        if (!arrayList.isEmpty() && yq9Var.w() && yq9Var.p0 == 0 && yq9Var.q0 == 0 && yq9Var.r0 <= 0 && yq9Var.s0 == (size = arrayList.size() - 1)) {
-            wl0 wl0Var = (wl0) arrayList.get(size);
-            if (gv9.n(wl0Var.b)) {
-                str = iv9.l(gv9.h(wl0Var.b));
-            } else {
-                str = "";
-            }
-            int i = !str.isEmpty();
-            if (yq9Var.t0 == i) {
-                if (i == 1) {
-                    length = str.length();
-                } else {
-                    length = gv9.y(wl0Var.b).length();
-                }
-                if (yq9Var.u0 >= length) {
-                    z = true;
-                }
-            }
-        }
-        return !z;
+    public final void d(TLRPC.Document document) {
     }
 
     @Override
-    public final int n() {
-        return this.G0.getPaddingBottom();
+    public final void e(TLRPC.Document document) {
     }
 
     @Override
-    public final int o() {
-        return this.G0.getPaddingTop();
+    public final void b(int i, int i2) {
     }
 }

@@ -3,15 +3,15 @@ package defpackage;
 import android.content.Context;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class r44 extends hic {
+public final class r44 extends jic {
     public static final int b = 0;
 
     static {
-        hic.h(new hic());
+        jic.h(new jic());
     }
 
-    public static iic i(TLRPC.StickerSetCovered stickerSetCovered, i44 i44Var, boolean z) {
-        iic M = iic.M(r44.class);
+    public static kic i(TLRPC.StickerSetCovered stickerSetCovered, i44 i44Var, boolean z) {
+        kic M = kic.M(r44.class);
         long j = stickerSetCovered.set.id;
         long j2 = 1 + j;
         M.d = (int) (j2 ^ (j2 >>> 32));
@@ -23,37 +23,37 @@ public final class r44 extends hic {
     }
 
     @Override
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
         ys4 ys4Var = (ys4) view;
-        Object obj = iicVar.H;
+        Object obj = kicVar.H;
         if (obj instanceof TLRPC.TL_messages_stickerSet) {
             ys4Var.setPack((TLRPC.TL_messages_stickerSet) obj);
         } else if (obj instanceof TLRPC.StickerSetCovered) {
-            TLRPC.Document document = ((i44) iicVar.I).e;
+            TLRPC.Document document = ((i44) kicVar.I).e;
             ys4Var.d.setText(((TLRPC.StickerSetCovered) obj).set.short_name);
             ys4Var.c.d(document, null, null, null, false, false);
         }
-        ys4Var.a(iicVar.e, false);
+        ys4Var.a(kicVar.e, false);
     }
 
     @Override
-    public final boolean c(iic iicVar, iic iicVar2) {
-        if (iicVar.C == iicVar2.C && iicVar.e == iicVar2.e) {
+    public final boolean c(kic kicVar, kic kicVar2) {
+        if (kicVar.C == kicVar2.C && kicVar.e == kicVar2.e) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        ys4 ys4Var = new ys4(context, aybVar);
-        ys4Var.setLayoutParams(new rg9(bm.M(64.0f), -1));
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        ys4 ys4Var = new ys4(context, cybVar);
+        ys4Var.setLayoutParams(new tg9(bm.M(64.0f), -1));
         return ys4Var;
     }
 
     @Override
-    public final boolean e(iic iicVar, iic iicVar2) {
-        if (iicVar.C == iicVar2.C) {
+    public final boolean e(kic kicVar, kic kicVar2) {
+        if (kicVar.C == kicVar2.C) {
             return true;
         }
         return false;

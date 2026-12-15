@@ -9,18 +9,18 @@ import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 public final class i52 extends p22 {
     public final p54 J;
-    public final eg9 K;
-    public final ob6 L;
+    public final gg9 K;
+    public final qb6 L;
     public final HorizontalScrollView M;
     public final boolean N;
 
-    public i52(b32 b32Var, Context context, ayb aybVar, boolean z) {
-        super(b32Var, aybVar, context);
+    public i52(b32 b32Var, Context context, cyb cybVar, boolean z) {
+        super(b32Var, cybVar, context);
         this.N = z;
         this.n = true;
         e eVar = b32Var.k1;
         boolean z2 = !z ? 1 : 0;
-        p54 p54Var = new p54(eVar, z2, z, false, getContext(), true, null, null, false, aybVar, false, true);
+        p54 p54Var = new p54(eVar, z2, z, false, getContext(), true, null, null, false, cybVar, false, true);
         this.J = p54Var;
         p54Var.x0 = false;
         p54Var.I(z2, z, false, false);
@@ -35,13 +35,13 @@ public final class i52 extends p22 {
             imageView.setVisibility(8);
         }
         p54Var.S2 = true;
-        addView(p54Var, j3f.c(-1.0f, -1));
+        addView(p54Var, l3f.c(-1.0f, -1));
         HorizontalScrollView x = p54Var.x(z2 ? 1 : 0);
         this.M = x;
-        eg9 w = p54Var.w(z2 ? 1 : 0);
+        gg9 w = p54Var.w(z2 ? 1 : 0);
         this.K = w;
         w.k(new y(this, (byte) 21));
-        this.L = (ob6) w.getLayoutManager();
+        this.L = (qb6) w.getLayoutManager();
         a(w);
         x.setTranslationY(Math.max(0, getCurrentItemTop()));
     }
@@ -61,9 +61,9 @@ public final class i52 extends p22 {
             M = 0;
         }
         int M2 = bm.M(36.0f) + M;
-        eg9 eg9Var = this.K;
-        if (eg9Var.getPaddingTop() != M2) {
-            eg9Var.setPadding(bm.M(6.0f), M2, bm.M(6.0f), bm.M(48.0f));
+        gg9 gg9Var = this.K;
+        if (gg9Var.getPaddingTop() != M2) {
+            gg9Var.setPadding(bm.M(6.0f), M2, bm.M(6.0f), bm.M(48.0f));
         }
     }
 
@@ -79,7 +79,7 @@ public final class i52 extends p22 {
         } else {
             i = 2131745292;
         }
-        setHeaderTitle(ii6.M0(i, null));
+        setHeaderTitle(ki6.M0(i, null));
         this.L.g1(0, 0);
     }
 
@@ -90,19 +90,19 @@ public final class i52 extends p22 {
 
     @Override
     public int getCurrentItemTop() {
-        eg9 eg9Var = this.K;
-        if (eg9Var.getChildCount() <= 0) {
-            eg9Var.setTopGlowOffset(eg9Var.getPaddingTop());
+        gg9 gg9Var = this.K;
+        if (gg9Var.getChildCount() <= 0) {
+            gg9Var.setTopGlowOffset(gg9Var.getPaddingTop());
             return Integer.MAX_VALUE;
         }
-        View childAt = eg9Var.getChildAt(0);
-        of9 of9Var = (of9) eg9Var.I(childAt);
+        View childAt = gg9Var.getChildAt(0);
+        qf9 qf9Var = (qf9) gg9Var.I(childAt);
         int top = childAt.getTop() - bm.M(36.0f);
         int M = bm.M(7.0f);
-        if (top < bm.M(7.0f) || of9Var == null || of9Var.b() != 0) {
+        if (top < bm.M(7.0f) || qf9Var == null || qf9Var.b() != 0) {
             top = M;
         }
-        eg9Var.setTopGlowOffset(top);
+        gg9Var.setTopGlowOffset(top);
         return top;
     }
 

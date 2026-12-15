@@ -55,7 +55,7 @@ public class qm extends Drawable {
     }
 
     public static int f() {
-        if (hoa.o() == 0) {
+        if (joa.o() == 0) {
             return 0;
         }
         return 2;
@@ -152,7 +152,7 @@ public class qm extends Drawable {
                                 }
                                 m.start();
                             } else {
-                                eb9 y = hmVar.y();
+                                gb9 y = hmVar.y();
                                 if (y != null) {
                                     y.start();
                                 }
@@ -188,8 +188,8 @@ public class qm extends Drawable {
     }
 
     public static void w() {
-        t = ze6.e(16388);
-        u = ze6.e(8200);
+        t = bf6.e(16388);
+        u = bf6.e(8200);
     }
 
     public final void a(ym ymVar) {
@@ -206,7 +206,7 @@ public class qm extends Drawable {
     }
 
     public final void b(View view) {
-        if (!(view instanceof o9a)) {
+        if (!(view instanceof q9a)) {
             this.m = false;
             ArrayList arrayList = this.b;
             if (arrayList == null) {
@@ -234,7 +234,7 @@ public class qm extends Drawable {
         if (this.e == null) {
             return false;
         }
-        if (!k() && !bb7.D4(this.e)) {
+        if (!k() && !db7.D4(this.e)) {
             z = false;
         }
         this.n = Boolean.valueOf(z);
@@ -418,7 +418,7 @@ public class qm extends Drawable {
         if (document == null) {
             V = "null";
         } else {
-            V = bb7.V(document, null, null);
+            V = db7.V(document, null, null);
         }
         return o40.l(sb, V, "}");
     }
@@ -469,12 +469,12 @@ public class qm extends Drawable {
     public final void x() {
         int i = this.g;
         if (i != 0 && i != 26) {
-            TextPaint[] textPaintArr = eyb.s2;
+            TextPaint[] textPaintArr = gyb.s2;
             if (textPaintArr != null && (i == 1 || i == 4 || i == 19 || i == 20)) {
-                this.d = (int) (((Math.abs(eyb.s2[2].descent()) + Math.abs(textPaintArr[2].ascent())) * 1.15f) / bm.p);
+                this.d = (int) (((Math.abs(gyb.s2[2].descent()) + Math.abs(textPaintArr[2].ascent())) * 1.15f) / bm.p);
                 return;
             } else if (textPaintArr != null && i == 8) {
-                this.d = (int) (((Math.abs(eyb.s2[0].descent()) + Math.abs(textPaintArr[0].ascent())) * 1.15f) / bm.p);
+                this.d = (int) (((Math.abs(gyb.s2[0].descent()) + Math.abs(textPaintArr[0].ascent())) * 1.15f) / bm.p);
                 return;
             } else if (i != 14 && i != 15 && i != 17) {
                 if (i != 11 && i != 22) {
@@ -502,7 +502,7 @@ public class qm extends Drawable {
                 return;
             }
         }
-        this.d = (int) (((Math.abs(eyb.i2.descent()) + Math.abs(eyb.i2.ascent())) * 1.15f) / bm.p);
+        this.d = (int) (((Math.abs(gyb.i2.descent()) + Math.abs(gyb.i2.ascent())) * 1.15f) / bm.p);
     }
 
     public qm(int i, int i2, TLRPC.Document document) {

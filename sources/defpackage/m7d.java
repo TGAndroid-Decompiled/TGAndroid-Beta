@@ -1,49 +1,57 @@
 package defpackage;
 
-import android.app.Activity;
-import android.net.Uri;
-import com.google.android.gms.tasks.OnSuccessListener;
-import org.telegram.utils.twidget.w;
-public final class m7d implements OnSuccessListener, vd, rbd {
-    public final Object a;
-    public final Object b;
+import java.math.RoundingMode;
+public final class m7d implements a8a {
+    public final hx9 a;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final long e;
 
-    public m7d(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    public m7d(hx9 hx9Var, int i, long j, long j2) {
+        this.a = hx9Var;
+        this.b = i;
+        this.c = j;
+        long j3 = (j2 - j) / hx9Var.c;
+        this.d = j3;
+        this.e = i(j3);
     }
 
     @Override
-    public final void o(de deVar, int i) {
-        v11.r((Activity) this.a, Uri.parse((String) this.b), true, false);
+    public final boolean d() {
+        return true;
     }
 
     @Override
-    public final void onSuccess(Object obj) {
-        Integer num = (Integer) obj;
-        cg4.b("wear-auth: /token delivered to " + ((String) ((mo2) this.a).e));
-        ((o61) this.b).setLoading(false);
-        o7d.d = null;
-        vy0 vy0Var = o7d.c;
-        if (vy0Var != null) {
-            vy0Var.dismiss();
-            o7d.c = null;
+    public final boolean e() {
+        return false;
+    }
+
+    @Override
+    public final z7a f(long j) {
+        hx9 hx9Var = this.a;
+        long j2 = (hx9Var.b * j) / (this.b * 1000000);
+        long j3 = this.d - 1;
+        long j4 = smc.j(j2, 0L, j3);
+        int i = hx9Var.c;
+        long j5 = this.c;
+        long i2 = i(j4);
+        c8a c8aVar = new c8a(i2, (i * j4) + j5);
+        if (i2 < j && j4 != j3) {
+            long j6 = j4 + 1;
+            return new z7a(c8aVar, new c8a(i(j6), (i * j6) + j5));
         }
+        return new z7a(c8aVar, c8aVar);
     }
 
     @Override
-    public final Object run() {
-        w wVar = (w) this.a;
-        byte[] bArr = (byte[]) this.b;
-        synchronized (wVar) {
-            if (bArr != null) {
-                if (wVar.d.size() + bArr.length <= 16777216) {
-                    wVar.d.write(bArr, 0, bArr.length);
-                }
-            }
-            wVar.d.reset();
-            throw new IllegalStateException("Widget engine: argument too large");
-        }
-        return null;
+    public final long h() {
+        return this.e;
+    }
+
+    public final long i(long j) {
+        long j2 = this.a.b;
+        String str = smc.a;
+        return smc.b0(j * this.b, 1000000L, j2, RoundingMode.DOWN);
     }
 }

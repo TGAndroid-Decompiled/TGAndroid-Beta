@@ -157,7 +157,7 @@ public class NativeByteBuffer extends AbstractSerializedData {
                 }
                 return (byte) 0;
             }
-            pfc.h("read byte error", e);
+            rfc.h("read byte error", e);
             return (byte) 0;
         }
     }
@@ -191,7 +191,7 @@ public class NativeByteBuffer extends AbstractSerializedData {
                 }
                 return new byte[0];
             }
-            pfc.h("read byte array error", e);
+            rfc.h("read byte array error", e);
             return null;
         }
     }
@@ -230,7 +230,7 @@ public class NativeByteBuffer extends AbstractSerializedData {
                 }
                 return null;
             }
-            pfc.h("read byte array error", e);
+            rfc.h("read byte array error", e);
             return null;
         }
     }
@@ -248,7 +248,7 @@ public class NativeByteBuffer extends AbstractSerializedData {
                 }
                 return;
             }
-            pfc.h("read raw error", e);
+            rfc.h("read raw error", e);
         }
     }
 
@@ -272,7 +272,7 @@ public class NativeByteBuffer extends AbstractSerializedData {
                 }
                 return 0.0d;
             }
-            pfc.h("read double error", e);
+            rfc.h("read double error", e);
             return 0.0d;
         }
     }
@@ -290,7 +290,7 @@ public class NativeByteBuffer extends AbstractSerializedData {
                 }
                 return 0.0f;
             }
-            pfc.h("read float error", e);
+            rfc.h("read float error", e);
             return 0.0f;
         }
     }
@@ -308,7 +308,7 @@ public class NativeByteBuffer extends AbstractSerializedData {
                 }
                 return 0;
             }
-            pfc.h("read int32 error", e);
+            rfc.h("read int32 error", e);
             return 0;
         }
     }
@@ -326,7 +326,7 @@ public class NativeByteBuffer extends AbstractSerializedData {
                 }
                 return 0L;
             }
-            pfc.h("read int64 error", e);
+            rfc.h("read int64 error", e);
             return 0L;
         }
     }
@@ -362,7 +362,7 @@ public class NativeByteBuffer extends AbstractSerializedData {
                 position(position);
                 return "";
             }
-            pfc.h("read string error", e);
+            rfc.h("read string error", e);
             return null;
         }
     }
@@ -636,7 +636,7 @@ public class NativeByteBuffer extends AbstractSerializedData {
                 }
                 return;
             }
-            pfc.h("read raw error", e);
+            rfc.h("read raw error", e);
         }
     }
 

@@ -1,31 +1,20 @@
 package defpackage;
 
 import android.app.Activity;
-public final class d6a extends lo3 {
-    public final om3 J0;
-    public final Activity K0;
-    public final vl3 L0;
+public final class d6a extends ql5 {
+    public final vl3 f0;
 
-    public d6a(vl3 vl3Var, Activity activity, om3 om3Var, int i, int i2, ve3 ve3Var, boolean z, om3 om3Var2, Activity activity2) {
-        super(activity, om3Var, i, i2, ve3Var, z);
-        this.L0 = vl3Var;
-        this.J0 = om3Var2;
-        this.K0 = activity2;
+    public d6a(vl3 vl3Var, gg9 gg9Var, Activity activity, int i) {
+        super(gg9Var, activity, i);
+        this.f0 = vl3Var;
     }
 
     @Override
-    public final void f() {
-        xc9 xc9Var;
-        int i = this.C0;
-        super.f();
-        vl3 vl3Var = this.L0;
-        if (!vl3Var.L0 && (xc9Var = vl3Var.b0) != null) {
-            xc9Var.A0(0);
-            vl3Var.L0 = true;
-        }
-        if (b() != 0 || i == 0 || this.E0 > 0) {
-            return;
-        }
-        vl3Var.c0.e(false, false);
+    public final void O(boolean z) {
+        super.O(z);
+        z5a z5aVar = this.f0.v0;
+        z5aVar.e(false, z);
+        z5aVar.d.setText(ki6.M0(2131747813, null));
+        z5aVar.e.setVisibility(8);
     }
 }

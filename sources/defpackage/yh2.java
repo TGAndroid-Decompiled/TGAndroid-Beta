@@ -14,9 +14,9 @@ public final class yh2 implements ci2 {
     @Override
     public final void c(long j, TLObject tLObject) {
         ji2 ji2Var = this.a;
-        uo6 uo6Var = ji2Var.K;
+        wo6 wo6Var = ji2Var.K;
         ArrayList arrayList = ji2Var.F;
-        if (uo6Var.f(j) == null) {
+        if (wo6Var.f(j) == null) {
             di2 B0 = ji2Var.B0();
             arrayList.add(tLObject);
             ji2Var.K.k(j, tLObject);
@@ -28,9 +28,9 @@ public final class yh2 implements ci2 {
     @Override
     public final void d(long j) {
         ji2 ji2Var = this.a;
-        uo6 uo6Var = ji2Var.K;
+        wo6 wo6Var = ji2Var.K;
         ArrayList arrayList = ji2Var.F;
-        if (uo6Var.f(j) == null) {
+        if (wo6Var.f(j) == null) {
             di2 B0 = ji2Var.B0();
             TLRPC.TL_channelParticipantBanned tL_channelParticipantBanned = new TLRPC.TL_channelParticipantBanned();
             if (j > 0) {
@@ -43,7 +43,7 @@ public final class yh2 implements ci2 {
                 tL_peerChannel.channel_id = -j;
             }
             tL_channelParticipantBanned.date = ji2Var.getConnectionsManager().getCurrentTime();
-            tL_channelParticipantBanned.kicked_by = glc.h(ji2Var.getAccountInstance().a).n;
+            tL_channelParticipantBanned.kicked_by = ilc.h(ji2Var.getAccountInstance().a).n;
             ji2Var.r.kicked_count++;
             arrayList.add(tL_channelParticipantBanned);
             ji2Var.K.k(j, tL_channelParticipantBanned);

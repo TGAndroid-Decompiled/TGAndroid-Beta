@@ -11,7 +11,7 @@ public abstract class ii0 implements gy2, Iterator, Closeable {
     public ArrayList b;
 
     static {
-        bl6.a(ii0.class);
+        dl6.a(ii0.class);
     }
 
     public final void a(zz0 zz0Var) {
@@ -78,7 +78,7 @@ public abstract class ii0 implements gy2, Iterator, Closeable {
             return zz0Var;
         }
         this.a = hi0Var;
-        h95.p();
+        j95.p();
         return null;
     }
 

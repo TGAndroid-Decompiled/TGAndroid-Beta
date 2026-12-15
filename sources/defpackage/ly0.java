@@ -47,18 +47,18 @@ public final class ly0 implements ValueAnimator.AnimatorUpdateListener {
                 }
                 return;
             case 3:
-                if9 if9Var = (if9) ((e52) obj).d;
-                if9Var.b.put(i2, (Float) valueAnimator.getAnimatedValue());
-                if9Var.d = true;
-                if9Var.a.invalidate();
+                kf9 kf9Var = (kf9) ((e52) obj).d;
+                kf9Var.b.put(i2, (Float) valueAnimator.getAnimatedValue());
+                kf9Var.d = true;
+                kf9Var.a.invalidate();
                 return;
             case 4:
-                dza dzaVar = (dza) obj;
+                fza fzaVar = (fza) obj;
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                dzaVar.n = floatValue3;
-                dzaVar.setAlpha((int) ((1.0f - floatValue3) * i2));
-                dzaVar.p = true;
-                dzaVar.invalidateSelf();
+                fzaVar.n = floatValue3;
+                fzaVar.setAlpha((int) ((1.0f - floatValue3) * i2));
+                fzaVar.p = true;
+                fzaVar.invalidateSelf();
                 return;
             default:
                 yd2 yd2Var = (yd2) obj;

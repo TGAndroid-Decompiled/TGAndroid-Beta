@@ -6,40 +6,40 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 public final class y31 extends z21 {
-    public final hb9 a;
+    public final jb9 a;
     public final jo b;
     public final jo c;
 
-    public y31(Context context, ayb aybVar) {
-        super(context, aybVar);
-        int i = eyb.qj;
+    public y31(Context context, cyb cybVar) {
+        super(context, cybVar);
+        int i = gyb.qj;
         getThemedColor(i);
-        setBackground(getThemedColor(eyb.oj));
+        setBackground(getThemedColor(gyb.oj));
         ?? imageView = new ImageView(context);
         this.a = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView((View) imageView, j3f.h(56.0f, 48.0f, 8388627));
+        addView((View) imageView, l3f.h(56.0f, 48.0f, 8388627));
         getThemedColor(i);
-        getThemedColor(eyb.pj);
+        getThemedColor(gyb.pj);
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, j3f.i(-1.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
+        addView(linearLayout, l3f.i(-1.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
         jo joVar = new jo(context, true, true, true);
         this.b = joVar;
         joVar.setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
-        gzb.U(joVar, i, aybVar);
+        izb.U(joVar, i, cybVar);
         joVar.setTextSize(bm.M(14.0f));
         joVar.setTypeface(bm.o());
         joVar.setEllipsizeByGradient(true);
-        linearLayout.addView(joVar, j3f.o(-1, 20));
+        linearLayout.addView(joVar, l3f.o(-1, 20));
         jo joVar2 = new jo(context, true, true, true);
         this.c = joVar2;
         joVar2.setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
-        gzb.U(joVar2, i, aybVar);
+        izb.U(joVar2, i, cybVar);
         joVar2.setTypeface(Typeface.SANS_SERIF);
         joVar2.setTextSize(bm.M(13.0f));
         joVar2.setEllipsizeByGradient(true);
-        linearLayout.addView(joVar2, j3f.o(-1, 18));
+        linearLayout.addView(joVar2, l3f.o(-1, 18));
     }
 
     @Override

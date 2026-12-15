@@ -24,15 +24,15 @@ public final class wi4 extends FrameLayout {
         float f4;
         TextView textView = new TextView(context);
         this.a = textView;
-        gzb.X(textView, eyb.k6, null);
+        izb.X(textView, gyb.k6, null);
         zu2.p(16.0f, 1, 2131751672, textView, null);
-        if (ii6.a0) {
+        if (ki6.a0) {
             i = 5;
         } else {
             i = 3;
         }
         textView.setGravity(i);
-        if (ii6.a0) {
+        if (ki6.a0) {
             i3 = 16;
             i2 = 0;
         } else {
@@ -40,7 +40,7 @@ public final class wi4 extends FrameLayout {
             i3 = 0;
         }
         textView.setPadding(i3, 0, i2, 0);
-        boolean z = ii6.a0;
+        boolean z = ki6.a0;
         if (z) {
             f = 0.0f;
         } else {
@@ -51,18 +51,18 @@ public final class wi4 extends FrameLayout {
         } else {
             f2 = 0.0f;
         }
-        addView(textView, j3f.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
+        addView(textView, l3f.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         Drawable drawable = context.getResources().getDrawable(2131232585);
         Drawable drawable2 = context.getResources().getDrawable(2131232586);
-        int i4 = eyb.xi;
+        int i4 = gyb.xi;
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        gzb.x(this, drawable, i4, null, mode);
-        gzb.x(this, drawable2, eyb.e7, null, mode);
+        izb.x(this, drawable, i4, null, mode);
+        izb.x(this, drawable2, gyb.e7, null, mode);
         imageView.setImageDrawable(new lp2(drawable, drawable2));
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        boolean z2 = ii6.a0;
+        boolean z2 = ki6.a0;
         int i5 = (z2 ? 5 : 3) | 16;
         if (z2) {
             f3 = 0.0f;
@@ -74,7 +74,7 @@ public final class wi4 extends FrameLayout {
         } else {
             f4 = 0.0f;
         }
-        addView(imageView, j3f.d(32, 32.0f, i5, f3, 0.0f, f4, 0.0f));
+        addView(imageView, l3f.d(32, 32.0f, i5, f3, 0.0f, f4, 0.0f));
     }
 
     @Override
@@ -82,7 +82,7 @@ public final class wi4 extends FrameLayout {
         super.onDraw(canvas);
         if (this.c) {
             TextView textView = this.a;
-            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), eyb.h0);
+            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), gyb.h0);
         }
     }
 

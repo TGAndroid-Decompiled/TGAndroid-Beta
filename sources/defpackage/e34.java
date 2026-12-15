@@ -4,7 +4,7 @@ import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.view.MotionEvent;
 import android.view.ViewGroup;
-public final class e34 extends psc {
+public final class e34 extends rsc {
     public final p54 x0;
 
     public e34(p54 p54Var, Context context) {

@@ -1,51 +1,30 @@
 package defpackage;
 
-import android.content.Context;
-public final class ycb extends mf0 implements ov7 {
-    public final int H;
-    public int I;
-    public String J;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ycb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final zcb b;
 
-    public ycb(Context context, int i) {
-        super(context);
-        this.J = "tg_placeholders_android";
-        this.H = i;
+    public ycb(zcb zcbVar, byte b) {
+        this.a = b;
+        this.b = zcbVar;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == sv7.A0) {
-            if (this.J.equals((String) objArr[0])) {
-                v();
-            }
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        zcb zcbVar = this.b;
+        switch (b) {
+            case 0:
+                zcbVar.s.setVisibility(8);
+                return;
+            case 1:
+                zcbVar.s.setVisibility(8);
+                return;
+            default:
+                zcbVar.s.setVisibility(8);
+                return;
         }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        v();
-        sv7.f(this.H).b(this, sv7.A0);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        sv7.f(this.H).n(this, sv7.A0);
-    }
-
-    public void setStickerNum(int i) {
-        if (this.I != i) {
-            this.I = i;
-            v();
-        }
-    }
-
-    public void setStickerPackName(String str) {
-        this.J = str;
-    }
-
-    public final void v() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ycb.v():void");
     }
 }

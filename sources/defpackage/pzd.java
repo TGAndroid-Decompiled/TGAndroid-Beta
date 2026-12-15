@@ -1,131 +1,87 @@
 package defpackage;
 
-import j$.util.SortedSet;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.NavigableSet;
-public abstract class pzd extends gyd implements NavigableSet, Iterable, SortedSet {
-    public final transient Comparator s;
-    public transient pzd w;
+import java.security.AccessController;
+import java.security.PrivilegedActionException;
+import sun.misc.Unsafe;
+public final class pzd extends chf {
+    public static final Unsafe a;
+    public static final long b;
+    public static final long c;
+    public static final long d;
+    public static final long e;
+    public static final long f;
 
-    public pzd(Comparator comparator) {
-        super((byte) 4);
-        this.s = comparator;
-    }
-
-    public static s1e E(Comparator comparator) {
-        if (w0e.b != comparator) {
-            wvd wvdVar = qxd.n;
-            return new s1e(i1e.w, comparator);
-        }
-        return s1e.y;
-    }
-
-    @Override
-    public final pzd descendingSet() {
-        s1e s1eVar = this.w;
-        if (s1eVar == null) {
-            s1e s1eVar2 = (s1e) this;
-            Comparator reverseOrder = Collections.reverseOrder(s1eVar2.s);
-            if (s1eVar2.isEmpty()) {
-                s1eVar = E(reverseOrder);
-            } else {
-                s1eVar = new s1e(s1eVar2.x.y(), reverseOrder);
+    static {
+        Unsafe unsafe;
+        try {
+            try {
+                unsafe = Unsafe.getUnsafe();
+            } catch (SecurityException unused) {
+                unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 2));
             }
-            this.w = s1eVar;
-            s1eVar.w = this;
+            try {
+                c = unsafe.objectFieldOffset(wzd.class.getDeclaredField("c"));
+                b = unsafe.objectFieldOffset(wzd.class.getDeclaredField("b"));
+                d = unsafe.objectFieldOffset(wzd.class.getDeclaredField("a"));
+                e = unsafe.objectFieldOffset(qzd.class.getDeclaredField("a"));
+                f = unsafe.objectFieldOffset(qzd.class.getDeclaredField("b"));
+                a = unsafe;
+            } catch (NoSuchFieldException e2) {
+                vrb.c(e2);
+            }
+        } catch (PrivilegedActionException e3) {
+            rfc.h("Could not initialize intrinsics", e3.getCause());
         }
-        return s1eVar;
     }
 
     @Override
-    public final s1e subSet(Object obj, boolean z, Object obj2, boolean z2) {
-        obj.getClass();
-        obj2.getClass();
-        if (this.s.compare(obj, obj2) <= 0) {
-            s1e s1eVar = (s1e) this;
-            s1e H = s1eVar.H(s1eVar.G(obj, z), s1eVar.x.size());
-            return H.H(0, H.F(obj2, z2));
-        }
-        jd8.h();
-        return null;
-    }
-
-    public final void addFirst(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    public final void addLast(Object obj) {
-        throw new UnsupportedOperationException();
+    public final izd a(o4e o4eVar) {
+        izd izdVar;
+        izd izdVar2 = izd.d;
+        do {
+            izdVar = o4eVar.b;
+            if (izdVar2 == izdVar) {
+                break;
+            }
+        } while (!e(o4eVar, izdVar, izdVar2));
+        return izdVar;
     }
 
     @Override
-    public final Comparator comparator() {
-        return this.s;
+    public final qzd b(o4e o4eVar) {
+        qzd qzdVar;
+        qzd qzdVar2 = qzd.c;
+        do {
+            qzdVar = o4eVar.c;
+            if (qzdVar2 == qzdVar) {
+                break;
+            }
+        } while (!g(o4eVar, qzdVar, qzdVar2));
+        return qzdVar;
     }
 
     @Override
-    public abstract Object first();
-
-    public final Object getFirst() {
-        return first();
-    }
-
-    public final Object getLast() {
-        return last();
+    public final void c(qzd qzdVar, qzd qzdVar2) {
+        a.putObject(qzdVar, f, qzdVar2);
     }
 
     @Override
-    public final java.util.SortedSet headSet(Object obj) {
-        obj.getClass();
-        s1e s1eVar = (s1e) this;
-        return s1eVar.H(0, s1eVar.F(obj, false));
+    public final void d(qzd qzdVar, Thread thread) {
+        a.putObject(qzdVar, e, thread);
     }
 
     @Override
-    public abstract Object last();
-
-    @Override
-    public final Object pollFirst() {
-        throw new UnsupportedOperationException();
+    public final boolean e(o4e o4eVar, izd izdVar, izd izdVar2) {
+        return fhf.a(a, o4eVar, b, izdVar, izdVar2);
     }
 
     @Override
-    public final Object pollLast() {
-        throw new UnsupportedOperationException();
-    }
-
-    public final Object removeFirst() {
-        throw new UnsupportedOperationException();
-    }
-
-    public final Object removeLast() {
-        throw new UnsupportedOperationException();
+    public final boolean f(wzd wzdVar, Object obj, Object obj2) {
+        return fhf.a(a, wzdVar, d, obj, obj2);
     }
 
     @Override
-    public final java.util.SortedSet subSet(Object obj, Object obj2) {
-        return subSet(obj, true, obj2, false);
-    }
-
-    @Override
-    public final java.util.SortedSet tailSet(Object obj) {
-        obj.getClass();
-        s1e s1eVar = (s1e) this;
-        return s1eVar.H(s1eVar.G(obj, true), s1eVar.x.size());
-    }
-
-    @Override
-    public final NavigableSet headSet(Object obj, boolean z) {
-        obj.getClass();
-        s1e s1eVar = (s1e) this;
-        return s1eVar.H(0, s1eVar.F(obj, z));
-    }
-
-    @Override
-    public final NavigableSet tailSet(Object obj, boolean z) {
-        obj.getClass();
-        s1e s1eVar = (s1e) this;
-        return s1eVar.H(s1eVar.G(obj, z), s1eVar.x.size());
+    public final boolean g(wzd wzdVar, qzd qzdVar, qzd qzdVar2) {
+        return fhf.a(a, wzdVar, c, qzdVar, qzdVar2);
     }
 }

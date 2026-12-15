@@ -1,15 +1,17 @@
 package defpackage;
-public final class b1b implements Runnable {
-    public final byte a;
-    public final t4b b;
 
-    public b1b(t4b t4bVar, byte b) {
+import android.view.View;
+public final class b1b implements View.OnClickListener {
+    public final byte a;
+    public final v4b b;
+
+    public b1b(v4b v4bVar, byte b) {
         this.a = b;
-        this.b = t4bVar;
+        this.b = v4bVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b1b.run():void");
+    public final void onClick(android.view.View r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b1b.onClick(android.view.View):void");
     }
 }

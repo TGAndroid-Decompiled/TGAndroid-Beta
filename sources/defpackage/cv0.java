@@ -14,12 +14,12 @@ public final class cv0 implements vd {
     public final Object e;
     public final Object f;
 
-    public cv0(long j, zmc zmcVar, int i, long j2, k18 k18Var) {
+    public cv0(long j, cnc cncVar, int i, long j2, m18 m18Var) {
         this.b = j;
-        this.e = zmcVar;
+        this.e = cncVar;
         this.c = i;
         this.d = j2;
-        this.f = k18Var;
+        this.f = m18Var;
     }
 
     @Override
@@ -37,41 +37,41 @@ public final class cv0 implements vd {
                     setcustomverification.enabled = false;
                     setcustomverification.flags |= 1;
                     int i2 = this.c;
-                    setcustomverification.bot = mj7.s1(i2).o1(this.b);
-                    setcustomverification.peer = mj7.s1(i2).j1(this.d);
+                    setcustomverification.bot = oj7.s1(i2).o1(this.b);
+                    setcustomverification.peer = oj7.s1(i2).j1(this.d);
                     ConnectionsManager.getInstance(i2).sendRequest(setcustomverification, new km(zArr, zu0Var, (byte) 7));
                     return;
                 }
                 return;
             default:
-                final zmc zmcVar = (zmc) obj2;
-                final k18 k18Var = (k18) obj;
+                final cnc cncVar = (cnc) obj2;
+                final m18 m18Var = (m18) obj;
                 final e S = LaunchActivity.S();
                 if (S != null) {
                     final TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
                     final long j = this.b;
                     final int i3 = this.c;
                     final long j2 = this.d;
-                    lhc lhcVar = new lhc() {
+                    nhc nhcVar = new nhc() {
                         @Override
                         public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-                            zmc zmcVar2 = zmcVar;
+                            cnc cncVar2 = cncVar;
                             int i4 = i3;
                             long j3 = j2;
                             e eVar = e.this;
-                            g00 g00Var = new g00(zmcVar2, i4, j3, eVar, k18Var, (byte) 4);
+                            g00 g00Var = new g00(cncVar2, i4, j3, eVar, m18Var, (byte) 4);
                             int currentAccount = eVar.getCurrentAccount();
-                            boolean[] zArr2 = v75.a;
+                            boolean[] zArr2 = x75.a;
                             if (zArr2[currentAccount]) {
                                 return;
                             }
                             zArr2[currentAccount] = true;
-                            v75.b(eVar, j, tL_inputCheckPasswordSRP, twoStepVerificationActivity, null, g00Var);
+                            x75.b(eVar, j, tL_inputCheckPasswordSRP, twoStepVerificationActivity, null, g00Var);
                         }
                     };
                     twoStepVerificationActivity.Z = (byte) 1;
-                    twoStepVerificationActivity.b0 = lhcVar;
-                    twoStepVerificationActivity.y0(new l75(S, twoStepVerificationActivity, (byte) 1));
+                    twoStepVerificationActivity.b0 = nhcVar;
+                    twoStepVerificationActivity.y0(new n75(S, twoStepVerificationActivity, (byte) 1));
                     return;
                 }
                 return;

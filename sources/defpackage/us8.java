@@ -1,24 +1,18 @@
 package defpackage;
-public final class us8 {
-    public final String a;
+public final class us8 implements ja3 {
+    public final ja3 a;
 
-    public us8(String str) {
-        str.getClass();
-        this.a = str;
+    public us8(ja3 ja3Var) {
+        this.a = ja3Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof us8) {
-            return ey5.a(this.a, ((us8) obj).a);
-        }
-        return false;
+    @Override
+    public final Object a(jw4 jw4Var, rz2 rz2Var) {
+        return this.a.a(new ts8(jw4Var, null, (byte) 0), rz2Var);
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a;
+    @Override
+    public final kq4 getData() {
+        return this.a.getData();
     }
 }

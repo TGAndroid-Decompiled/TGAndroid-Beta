@@ -1,37 +1,69 @@
 package defpackage;
 
-import java.lang.reflect.Method;
-public abstract class ao8 {
-    public static final Method a;
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+import android.os.Build;
+import android.view.Surface;
+public final class ao8 extends Surface {
+    public static int d;
+    public static boolean e;
+    public final boolean a;
+    public final zn8 b;
+    public boolean c;
 
-    static {
-        Method method;
-        Method[] methods = Throwable.class.getMethods();
-        methods.getClass();
-        int length = methods.length;
-        int i = 0;
-        while (true) {
-            method = null;
-            if (i >= length) {
-                break;
+    public ao8(zn8 zn8Var, SurfaceTexture surfaceTexture, boolean z) {
+        super(surfaceTexture);
+        this.b = zn8Var;
+        this.a = z;
+    }
+
+    public static int a(Context context) {
+        boolean z;
+        try {
+            int i = Build.VERSION.SDK_INT;
+            if (i < 24 || (i < 26 && ("samsung".equals(Build.MANUFACTURER) || "XT1650".equals(Build.MODEL) || !context.getPackageManager().hasSystemFeature("android.hardware.vr.high_performance")))) {
+                z = false;
+            } else {
+                z = eze.b("EGL_EXT_protected_content");
             }
-            Method method2 = methods[i];
-            if (ey5.a(method2.getName(), "addSuppressed")) {
-                Class<?>[] parameterTypes = method2.getParameterTypes();
-                parameterTypes.getClass();
-                if (parameterTypes.length == 1) {
-                    method = parameterTypes[0];
-                }
-                if (ey5.a(method, Throwable.class)) {
-                    method = method2;
-                    break;
-                }
+            if (!z) {
+                return 0;
             }
-            i++;
+            if (eze.b("EGL_KHR_surfaceless_context")) {
+                return 1;
+            }
+            return 2;
+        } catch (a45 e2) {
+            nqd.c("PlaceholderSurface", "Failed to determine secure mode due to GL error: " + e2.getMessage());
+            return 0;
         }
-        a = method;
-        int length2 = methods.length;
-        for (int i2 = 0; i2 < length2 && !ey5.a(methods[i2].getName(), "getSuppressed"); i2++) {
+    }
+
+    public static synchronized boolean b(Context context) {
+        boolean z;
+        synchronized (ao8.class) {
+            z = true;
+            if (!e) {
+                d = a(context);
+                e = true;
+            }
+            if (d == 0) {
+                z = false;
+            }
+        }
+        return z;
+    }
+
+    @Override
+    public final void release() {
+        super.release();
+        synchronized (this.b) {
+            if (!this.c) {
+                zn8 zn8Var = this.b;
+                zn8Var.b.getClass();
+                zn8Var.b.sendEmptyMessage(2);
+                this.c = true;
+            }
         }
     }
 }

@@ -37,7 +37,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.Components.p;
-public final class ff1 implements oc3, vd, xmc, r56, oc9, rl7, lr0, qw5, uf9, CameraController.VideoTakeCallback, sg8, y22, mmb, ho4, ResultCallback, qx3, o7 {
+public final class ff1 implements oc3, vd, anc, t56, qc9, tl7, lr0, sw5, wf9, CameraController.VideoTakeCallback, ug8, y22, omb, ho4, ResultCallback, qx3, o7 {
     public final byte a;
     public final Object b;
 
@@ -72,7 +72,7 @@ public final class ff1 implements oc3, vd, xmc, r56, oc9, rl7, lr0, qw5, uf9, Ca
     public final boolean c(int i, View view) {
         Object O;
         h52 h52Var = (h52) this.b;
-        jg9 adapter = h52Var.K.getAdapter();
+        lg9 adapter = h52Var.K.getAdapter();
         z42 z42Var = h52Var.M;
         if (adapter == z42Var) {
             O = z42Var.E(i);
@@ -93,14 +93,14 @@ public final class ff1 implements oc3, vd, xmc, r56, oc9, rl7, lr0, qw5, uf9, Ca
         int i2 = l21.a;
         if (Build.VERSION.SDK_INT >= 25 && (i & 1) != 0) {
             try {
-                ((sw5) xl4Var.b).h();
+                ((uw5) xl4Var.b).h();
             } catch (Exception unused) {
                 return false;
             }
         }
-        sw5 sw5Var = (sw5) xl4Var.b;
-        if (!sw5Var.getDescription().hasMimeType("image/gif") && !rga.w0(sw5Var.e(), null)) {
-            d02Var.K(sw5Var.e(), sw5Var.getDescription().getMimeType(0));
+        uw5 uw5Var = (uw5) xl4Var.b;
+        if (!uw5Var.getDescription().hasMimeType("image/gif") && !tga.w0(uw5Var.e(), null)) {
+            d02Var.K(uw5Var.e(), uw5Var.getDescription().getMimeType(0));
             return true;
         } else if (chatActivityEnterView.c()) {
             dk.I(chatActivityEnterView.D3, chatActivityEnterView.E3.a(), new q11(d02Var, xl4Var, (byte) 23), chatActivityEnterView.K4);
@@ -111,11 +111,11 @@ public final class ff1 implements oc3, vd, xmc, r56, oc9, rl7, lr0, qw5, uf9, Ca
         }
     }
 
-    public final gf1 e(w37 w37Var) {
+    public final gf1 e(y37 y37Var) {
         InputStream inputStream;
         hf1 hf1Var = (hf1) this.b;
-        URL url = (URL) w37Var.b;
-        String c = b4f.c("CctTransportBackend");
+        URL url = (URL) y37Var.b;
+        String c = d4f.c("CctTransportBackend");
         if (Log.isLoggable(c, 4)) {
             Log.i(c, String.format("Making request to: %s", url));
         }
@@ -129,7 +129,7 @@ public final class ff1 implements oc3, vd, xmc, r56, oc9, rl7, lr0, qw5, uf9, Ca
         httpURLConnection.setRequestProperty("Content-Encoding", "gzip");
         httpURLConnection.setRequestProperty("Content-Type", "application/json");
         httpURLConnection.setRequestProperty("Accept-Encoding", "gzip");
-        String str = (String) w37Var.d;
+        String str = (String) y37Var.d;
         if (str != null) {
             httpURLConnection.setRequestProperty("X-Goog-Api-Key", str);
         }
@@ -138,23 +138,23 @@ public final class ff1 implements oc3, vd, xmc, r56, oc9, rl7, lr0, qw5, uf9, Ca
             GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(outputStream);
             xl4 xl4Var = hf1Var.a;
             BufferedWriter bufferedWriter = new BufferedWriter(new OutputStreamWriter(gZIPOutputStream));
-            i36 i36Var = (i36) xl4Var.b;
-            o36 o36Var = new o36(bufferedWriter, i36Var.a, i36Var.b, i36Var.c, i36Var.d);
-            o36Var.h((h90) w37Var.c);
-            o36Var.j();
-            o36Var.b.flush();
+            k36 k36Var = (k36) xl4Var.b;
+            q36 q36Var = new q36(bufferedWriter, k36Var.a, k36Var.b, k36Var.c, k36Var.d);
+            q36Var.h((h90) y37Var.c);
+            q36Var.j();
+            q36Var.b.flush();
             gZIPOutputStream.close();
             if (outputStream != null) {
                 outputStream.close();
             }
             int responseCode = httpURLConnection.getResponseCode();
             Integer valueOf = Integer.valueOf(responseCode);
-            String c2 = b4f.c("CctTransportBackend");
+            String c2 = d4f.c("CctTransportBackend");
             if (Log.isLoggable(c2, 4)) {
                 Log.i(c2, String.format("Status Code: %d", valueOf));
             }
-            b4f.a(httpURLConnection.getHeaderField("Content-Type"), "CctTransportBackend", "Content-Type: %s");
-            b4f.a(httpURLConnection.getHeaderField("Content-Encoding"), "CctTransportBackend", "Content-Encoding: %s");
+            d4f.a(httpURLConnection.getHeaderField("Content-Type"), "CctTransportBackend", "Content-Type: %s");
+            d4f.a(httpURLConnection.getHeaderField("Content-Encoding"), "CctTransportBackend", "Content-Encoding: %s");
             if (responseCode != 302 && responseCode != 301 && responseCode != 307) {
                 if (responseCode != 200) {
                     return new gf1(responseCode, null, 0L);
@@ -188,19 +188,19 @@ public final class ff1 implements oc3, vd, xmc, r56, oc9, rl7, lr0, qw5, uf9, Ca
             return new gf1(responseCode, new URL(httpURLConnection.getHeaderField("Location")), 0L);
         } catch (ConnectException e) {
             e = e;
-            b4f.b("CctTransportBackend", "Couldn't open connection, returning with 500", e);
+            d4f.b("CctTransportBackend", "Couldn't open connection, returning with 500", e);
             return new gf1(500, null, 0L);
         } catch (UnknownHostException e2) {
             e = e2;
-            b4f.b("CctTransportBackend", "Couldn't open connection, returning with 500", e);
+            d4f.b("CctTransportBackend", "Couldn't open connection, returning with 500", e);
             return new gf1(500, null, 0L);
         } catch (IOException e3) {
             e = e3;
-            b4f.b("CctTransportBackend", "Couldn't encode request, returning with 400", e);
+            d4f.b("CctTransportBackend", "Couldn't encode request, returning with 400", e);
             return new gf1(400, null, 0L);
         } catch (p64 e4) {
             e = e4;
-            b4f.b("CctTransportBackend", "Couldn't encode request, returning with 400", e);
+            d4f.b("CctTransportBackend", "Couldn't encode request, returning with 400", e);
             return new gf1(400, null, 0L);
         }
     }
@@ -244,23 +244,23 @@ public final class ff1 implements oc3, vd, xmc, r56, oc9, rl7, lr0, qw5, uf9, Ca
     @Override
     public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
         pk1 pk1Var = (pk1) this.b;
-        iic iicVar = (iic) obj;
+        kic kicVar = (kic) obj;
         View view = (View) obj2;
         Integer num = (Integer) number;
         Float f = (Float) serializable;
         Float f2 = (Float) serializable2;
         rk1 rk1Var = pk1Var.f;
-        Object obj3 = iicVar.H;
+        Object obj3 = kicVar.H;
         if (obj3 instanceof TL_stars.StarsTransaction) {
-            k9b.m1(pk1Var.getContext(), true, rk1Var.f, pk1Var.c, (TL_stars.StarsTransaction) iicVar.H, pk1Var.b);
+            m9b.m1(pk1Var.getContext(), true, rk1Var.f, pk1Var.c, (TL_stars.StarsTransaction) kicVar.H, pk1Var.b);
         } else if (obj3 instanceof TL_stats.BroadcastRevenueTransaction) {
-            vk1.N(pk1Var.getContext(), pk1Var.c, (TL_stats.BroadcastRevenueTransaction) iicVar.H, rk1Var.f, pk1Var.b);
+            vk1.N(pk1Var.getContext(), pk1Var.c, (TL_stats.BroadcastRevenueTransaction) kicVar.H, rk1Var.f, pk1Var.b);
         }
     }
 
     @Override
-    public final void j0(long j, int i, oe8 oe8Var) {
-        oe8Var.run();
+    public final void j0(long j, int i, qe8 qe8Var) {
+        qe8Var.run();
     }
 
     @Override
@@ -355,7 +355,7 @@ public final class ff1 implements oc3, vd, xmc, r56, oc9, rl7, lr0, qw5, uf9, Ca
                 return;
             case 14:
                 ((kz1) obj).run();
-                mj7.e1().edit().putBoolean("trimvoicehint", false).apply();
+                oj7.e1().edit().putBoolean("trimvoicehint", false).apply();
                 return;
             case 18:
                 ((c82) obj).a.Q.p();
@@ -370,11 +370,11 @@ public final class ff1 implements oc3, vd, xmc, r56, oc9, rl7, lr0, qw5, uf9, Ca
                     de[] deVarArr = {new de(3, null, pc2Var.getParentActivity())};
                     TLRPC.TL_channels_setDiscussionGroup tL_channels_setDiscussionGroup = new TLRPC.TL_channels_setDiscussionGroup();
                     if (z) {
-                        tL_channels_setDiscussionGroup.broadcast = mj7.i1(pc2Var.f);
+                        tL_channels_setDiscussionGroup.broadcast = oj7.i1(pc2Var.f);
                         tL_channels_setDiscussionGroup.group = new TLRPC.TL_inputChannelEmpty();
                     } else {
                         tL_channels_setDiscussionGroup.broadcast = new TLRPC.TL_inputChannelEmpty();
-                        tL_channels_setDiscussionGroup.group = mj7.i1(pc2Var.f);
+                        tL_channels_setDiscussionGroup.group = oj7.i1(pc2Var.f);
                     }
                     bm.g3(new dc2(pc2Var, deVarArr, pc2Var.getConnectionsManager().sendRequest(tL_channels_setDiscussionGroup, new km(pc2Var, deVarArr, (byte) 21)), (byte) 0), 500L);
                     return;
@@ -399,7 +399,7 @@ public final class ff1 implements oc3, vd, xmc, r56, oc9, rl7, lr0, qw5, uf9, Ca
     public final void onFinishVideoRecording(String str, long j) {
         int i;
         int i2;
-        uu6 uu6Var;
+        wu6 wu6Var;
         w62 w62Var = (w62) this.b;
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = w62Var.e;
         b32 b32Var = chatAttachAlertPhotoLayout.d;
@@ -417,17 +417,17 @@ public final class ff1 implements oc3, vd, xmc, r56, oc9, rl7, lr0, qw5, uf9, Ca
                     int i3 = i;
                     int i4 = ChatAttachAlertPhotoLayout.a2;
                     ChatAttachAlertPhotoLayout.a2 = i4 - 1;
-                    uu6Var = new uu6(i4, w62Var.a.getAbsolutePath(), 0, true, i3, i2);
-                    uu6Var.E = (int) (((float) j) / 1000.0f);
-                    uu6Var.c = str;
+                    wu6Var = new wu6(i4, w62Var.a.getAbsolutePath(), 0, true, i3, i2);
+                    wu6Var.E = (int) (((float) j) / 1000.0f);
+                    wu6Var.c = str;
                     if (b32Var.Z1 != 0) {
-                        lu6 lu6Var = new lu6();
-                        uu6Var.A = lu6Var;
-                        lu6Var.l = true;
-                        lu6Var.u = false;
-                        lu6Var.v = 1.0f;
+                        nu6 nu6Var = new nu6();
+                        wu6Var.A = nu6Var;
+                        nu6Var.l = true;
+                        nu6Var.u = false;
+                        nu6Var.v = 1.0f;
                     }
-                    chatAttachAlertPhotoLayout.J0(uu6Var, false, false);
+                    chatAttachAlertPhotoLayout.J0(wu6Var, false, false);
                 }
             } catch (Exception unused2) {
                 i = 0;
@@ -435,29 +435,29 @@ public final class ff1 implements oc3, vd, xmc, r56, oc9, rl7, lr0, qw5, uf9, Ca
             int i32 = i;
             int i42 = ChatAttachAlertPhotoLayout.a2;
             ChatAttachAlertPhotoLayout.a2 = i42 - 1;
-            uu6Var = new uu6(i42, w62Var.a.getAbsolutePath(), 0, true, i32, i2);
-            uu6Var.E = (int) (((float) j) / 1000.0f);
-            uu6Var.c = str;
+            wu6Var = new wu6(i42, w62Var.a.getAbsolutePath(), 0, true, i32, i2);
+            wu6Var.E = (int) (((float) j) / 1000.0f);
+            wu6Var.c = str;
             if (b32Var.Z1 != 0 && chatAttachAlertPhotoLayout.e0.isFrontface()) {
-                lu6 lu6Var2 = new lu6();
-                uu6Var.A = lu6Var2;
-                lu6Var2.l = true;
-                lu6Var2.u = false;
-                lu6Var2.v = 1.0f;
+                nu6 nu6Var2 = new nu6();
+                wu6Var.A = nu6Var2;
+                nu6Var2.l = true;
+                nu6Var2.u = false;
+                nu6Var2.v = 1.0f;
             }
-            chatAttachAlertPhotoLayout.J0(uu6Var, false, false);
+            chatAttachAlertPhotoLayout.J0(wu6Var, false, false);
         }
     }
 
     @Override
     public final boolean run() {
         TLRPC.Message message;
-        qj5 qj5Var;
+        sj5 sj5Var;
         yd2 yd2Var = (yd2) this.b;
-        bb7 bb7Var = yd2Var.T5;
-        if (bb7Var != null && (message = bb7Var.k) != null) {
-            if (bb7Var.D != 29 || ((qj5Var = yd2Var.a6) != null && qj5Var.i)) {
-                if ((message.noforwards && !bb7.e3(message)) || yd2Var.T5.U4() || yd2Var.T5.z2()) {
+        db7 db7Var = yd2Var.T5;
+        if (db7Var != null && (message = db7Var.k) != null) {
+            if (db7Var.D != 29 || ((sj5Var = yd2Var.a6) != null && sj5Var.i)) {
+                if ((message.noforwards && !db7.e3(message)) || yd2Var.T5.U4() || yd2Var.T5.z2()) {
                     return true;
                 }
                 return false;
@@ -468,20 +468,20 @@ public final class ff1 implements oc3, vd, xmc, r56, oc9, rl7, lr0, qw5, uf9, Ca
     }
 
     @Override
-    public final boolean w(long j, int i, int i2, int i3, nmb nmbVar) {
+    public final boolean w(long j, int i, int i2, int i3, pmb pmbVar) {
         w92 w92Var = (w92) ((v92) this.b).T;
         ImageReceiver imageReceiver = w92Var.a;
-        nmbVar.c = imageReceiver;
-        nmbVar.l = imageReceiver;
+        pmbVar.c = imageReceiver;
+        pmbVar.l = imageReceiver;
         v92 v92Var = w92Var.H;
-        nmbVar.m = v92Var;
+        pmbVar.m = v92Var;
         boolean z = v92Var.w;
         w92 w92Var2 = w92Var.L.e;
-        nmbVar.a = w92Var2;
-        nmbVar.k = w92Var2.getAlpha();
-        nmbVar.h = 0.0f;
-        nmbVar.i = bm.q.y;
-        nmbVar.g = (View) w92Var.getParent();
+        pmbVar.a = w92Var2;
+        pmbVar.k = w92Var2.getAlpha();
+        pmbVar.h = 0.0f;
+        pmbVar.i = bm.q.y;
+        pmbVar.g = (View) w92Var.getParent();
         return true;
     }
 

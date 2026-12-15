@@ -10,10 +10,10 @@ import android.os.Parcel;
 import android.os.ParcelFileDescriptor;
 import com.google.android.gms.common.api.Status;
 public final class k83 extends Binder implements IInterface {
-    public final byte a = 0;
+    public final byte a = 1;
     public final Object b;
 
-    public k83(aff affVar) {
+    public k83(cff cffVar) {
         attachInterface(this, "android.support.customtabs.ICustomTabsCallback");
         this.b = new Handler(Looper.getMainLooper());
     }
@@ -87,20 +87,20 @@ public final class k83 extends Binder implements IInterface {
                         if (i != 4) {
                             return false;
                         }
-                        okf okfVar = (okf) iwd.a(parcel, okf.CREATOR);
+                        qkf qkfVar = (qkf) kwd.a(parcel, qkf.CREATOR);
                         return true;
                     }
-                    Status status = (Status) iwd.a(parcel, Status.CREATOR);
-                    ParcelFileDescriptor parcelFileDescriptor = (ParcelFileDescriptor) iwd.a(parcel, ParcelFileDescriptor.CREATOR);
+                    Status status = (Status) kwd.a(parcel, Status.CREATOR);
+                    ParcelFileDescriptor parcelFileDescriptor = (ParcelFileDescriptor) kwd.a(parcel, ParcelFileDescriptor.CREATOR);
                     return true;
                 }
-                ((zof) this.b).a((Status) iwd.a(parcel, Status.CREATOR));
+                ((bpf) this.b).a((Status) kwd.a(parcel, Status.CREATOR));
                 return true;
         }
     }
 
-    public k83(zof zofVar) {
+    public k83(bpf bpfVar) {
         attachInterface(this, "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearchCallbacks");
-        this.b = zofVar;
+        this.b = bpfVar;
     }
 }

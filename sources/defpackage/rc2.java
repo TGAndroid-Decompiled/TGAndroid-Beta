@@ -22,26 +22,26 @@ public final class rc2 extends FrameLayout {
     public Object d;
     public Object e;
 
-    public rc2(o26 o26Var, Context context, boolean z) {
+    public rc2(q26 q26Var, Context context, boolean z) {
         super(context);
         float f;
         int M;
         this.a = (byte) 2;
-        this.e = o26Var;
+        this.e = q26Var;
         this.b = new TextView[2];
         this.c = !z;
         setBackground(null);
         View view = new View(context);
         this.d = view;
         if (!z) {
-            view.setBackground(wxb.f(eyb.xi, 4.0f));
+            view.setBackground(yxb.f(gyb.xi, 4.0f));
         }
         if (z) {
             f = 0.0f;
         } else {
             f = 16.0f;
         }
-        addView(view, j3f.d(-1, -1.0f, 0, 16.0f, f, 16.0f, 16.0f));
+        addView(view, l3f.d(-1, -1.0f, 0, 16.0f, f, 16.0f, 16.0f));
         for (int i = 0; i < 2; i++) {
             ((TextView[]) this.b)[i] = new TextView(context);
             ((TextView[]) this.b)[i].setFocusable(false);
@@ -53,10 +53,10 @@ public final class rc2 extends FrameLayout {
             boolean z2 = this.c;
             TextView[] textViewArr = (TextView[]) this.b;
             if (z2) {
-                gzb.X(textViewArr[i], eyb.Bi, null);
+                izb.X(textViewArr[i], gyb.Bi, null);
                 ((TextView[]) this.b)[i].setTypeface(bm.o());
             } else {
-                gzb.X(textViewArr[i], eyb.xi, null);
+                izb.X(textViewArr[i], gyb.xi, null);
             }
             ((TextView[]) this.b)[i].setImportantForAccessibility(2);
             ((TextView[]) this.b)[i].setTextSize(1, 14.0f);
@@ -67,7 +67,7 @@ public final class rc2 extends FrameLayout {
                 M = bm.M(13.0f);
             }
             textView.setPadding(0, 0, 0, M);
-            addView(((TextView[]) this.b)[i], j3f.d(-2, -2.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
+            addView(((TextView[]) this.b)[i], l3f.d(-2, -2.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
             if (i == 1) {
                 ((TextView[]) this.b)[i].setAlpha(0.0f);
             }
@@ -81,7 +81,7 @@ public final class rc2 extends FrameLayout {
             return;
         }
         textViewArr[1].setText(str);
-        ((o26) this.e).w1 = true;
+        ((q26) this.e).w1 = true;
         AnimatorSet animatorSet = new AnimatorSet();
         animatorSet.setDuration(180L);
         animatorSet.setInterpolator(f73.g);
@@ -91,7 +91,7 @@ public final class rc2 extends FrameLayout {
         float[] fArr = {0.0f, -bm.M(10.0f)};
         Property property2 = View.TRANSLATION_Y;
         animatorSet.playTogether(ofFloat, ObjectAnimator.ofFloat(textView, property2, fArr), ObjectAnimator.ofFloat(textViewArr[1], property, 0.0f, 1.0f), ObjectAnimator.ofFloat(textViewArr[1], property2, bm.M(10.0f), 0.0f));
-        animatorSet.addListener(new qx4(this, (byte) 15));
+        animatorSet.addListener(new sx4(this, (byte) 15));
         animatorSet.start();
     }
 
@@ -112,10 +112,10 @@ public final class rc2 extends FrameLayout {
     public final void dispatchDraw(Canvas canvas) {
         switch (this.a) {
             case 4:
-                q1d q1dVar = (q1d) this.e;
-                m1d m1dVar = q1dVar.b;
-                if (m1dVar != null) {
-                    m1dVar.e(canvas, (float[]) q1dVar.h.b);
+                s1d s1dVar = (s1d) this.e;
+                o1d o1dVar = s1dVar.b;
+                if (o1dVar != null) {
+                    o1dVar.e(canvas, (float[]) s1dVar.h.b);
                 }
                 if (this.c) {
                     int save = canvas.save();
@@ -150,7 +150,7 @@ public final class rc2 extends FrameLayout {
                 } else {
                     i = 2131752183;
                 }
-                accessibilityNodeInfo.setContentDescription(ii6.M0(i, null));
+                accessibilityNodeInfo.setContentDescription(ki6.M0(i, null));
                 return;
             case 1:
             default:
@@ -252,9 +252,9 @@ public final class rc2 extends FrameLayout {
         switch (this.a) {
             case 4:
                 super.onSizeChanged(i, i2, i3, i4);
-                q1d q1dVar = (q1d) this.e;
-                q1dVar.j0 = -1;
-                q1dVar.b(q1dVar.d0, q1dVar.g0);
+                s1d s1dVar = (s1d) this.e;
+                s1dVar.j0 = -1;
+                s1dVar.b(s1dVar.d0, s1dVar.g0);
                 return;
             default:
                 super.onSizeChanged(i, i2, i3, i4);
@@ -310,21 +310,21 @@ public final class rc2 extends FrameLayout {
                 textView.setTextSize(1, 14.0f);
                 textView.setTextColor(-1);
                 textView.setGravity(17);
-                textView.setBackground(eyb.c0(-12763843, 0, -1));
+                textView.setBackground(gyb.c0(-12763843, 0, -1));
                 textView.setPadding(bm.M(20.0f), 0, bm.M(20.0f), 0);
-                textView.setText(ii6.M0(2131752564, null).toUpperCase());
+                textView.setText(ki6.M0(2131752564, null).toUpperCase());
                 textView.setTypeface(bm.o());
-                addView(textView, j3f.e(-2, -1, 51));
+                addView(textView, l3f.e(-2, -1, 51));
                 TextView textView2 = new TextView(context);
                 this.b = textView2;
                 textView2.setTextSize(1, 14.0f);
                 textView2.setTextColor(-1);
                 textView2.setGravity(17);
-                textView2.setBackgroundDrawable(eyb.c0(-12763843, 0, -1));
+                textView2.setBackgroundDrawable(gyb.c0(-12763843, 0, -1));
                 textView2.setPadding(bm.M(20.0f), 0, bm.M(20.0f), 0);
-                textView2.setText(ii6.M0(2131745274, null).toUpperCase());
+                textView2.setText(ki6.M0(2131745274, null).toUpperCase());
                 textView2.setTypeface(bm.o());
-                addView(textView2, j3f.e(-2, -1, 53));
+                addView(textView2, l3f.e(-2, -1, 53));
                 TextView textView3 = new TextView(context);
                 this.e = textView3;
                 textView3.setTypeface(bm.o());
@@ -334,17 +334,17 @@ public final class rc2 extends FrameLayout {
                 textView3.setBackgroundResource(2131232559);
                 textView3.setMinWidth(bm.M(23.0f));
                 textView3.setPadding(bm.M(8.0f), 0, bm.M(8.0f), bm.M(1.0f));
-                addView(textView3, j3f.d(-2, 23.0f, 53, 0.0f, 0.0f, 7.0f, 0.0f));
+                addView(textView3, l3f.d(-2, 23.0f, 53, 0.0f, 0.0f, 7.0f, 0.0f));
                 return;
             default:
                 return;
         }
     }
 
-    public rc2(q1d q1dVar, Context context) {
+    public rc2(s1d s1dVar, Context context) {
         super(context);
         this.a = (byte) 4;
-        this.e = q1dVar;
+        this.e = s1dVar;
         this.d = new Matrix();
         this.b = new float[8];
         setClipChildren(false);

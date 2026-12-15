@@ -1,42 +1,51 @@
 package defpackage;
 
-import org.telegram.messenger.MediaController;
-public final class adb implements Runnable {
-    public final byte a;
-    public final jdb b;
+import android.content.Context;
+public final class adb extends mf0 implements qv7 {
+    public final int H;
+    public int I;
+    public String J;
 
-    public adb(jdb jdbVar, byte b) {
-        this.a = b;
-        this.b = jdbVar;
+    public adb(Context context, int i) {
+        super(context);
+        this.J = "tg_placeholders_android";
+        this.H = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        jdb jdbVar = this.b;
-        switch (b) {
-            case 0:
-                nxb nxbVar = jdbVar.T;
-                if (nxbVar != null) {
-                    jdbVar.T = null;
-                    jdbVar.removeView(nxbVar);
-                    return;
-                }
-                return;
-            default:
-                hdb hdbVar = jdbVar.a0;
-                if (hdbVar != null) {
-                    if (hdbVar.r != null) {
-                        MediaController.y().c(jdbVar.a0.r);
-                        xf4.H(jdbVar.a).b(jdbVar.a0.b, false);
-                        jdbVar.a0.getClass();
-                    }
-                    jdbVar.a0.a();
-                    jdbVar.a0 = null;
-                }
-                jdbVar.e0.a();
-                jdbVar.e0 = null;
-                return;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == uv7.A0) {
+            if (this.J.equals((String) objArr[0])) {
+                v();
+            }
         }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        v();
+        uv7.f(this.H).b(this, uv7.A0);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        uv7.f(this.H).n(this, uv7.A0);
+    }
+
+    public void setStickerNum(int i) {
+        if (this.I != i) {
+            this.I = i;
+            v();
+        }
+    }
+
+    public void setStickerPackName(String str) {
+        this.J = str;
+    }
+
+    public final void v() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.adb.v():void");
     }
 }

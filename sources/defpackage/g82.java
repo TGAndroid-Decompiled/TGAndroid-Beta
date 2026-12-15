@@ -1,34 +1,34 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_stars;
-public final class g82 implements zmc {
+public final class g82 implements cnc {
     public final byte a;
-    public final zmc b;
+    public final cnc b;
 
-    public g82(zmc zmcVar, byte b) {
+    public g82(cnc cncVar, byte b) {
         this.a = b;
-        this.b = zmcVar;
+        this.b = cncVar;
     }
 
     @Override
     public final void a(Object obj) {
         byte b = this.a;
-        zmc zmcVar = this.b;
+        cnc cncVar = this.b;
         switch (b) {
             case 0:
-                zmcVar.a(new zp8((String) obj));
+                cncVar.a(new bq8((String) obj));
                 return;
             case 1:
-                z5d z5dVar = (z5d) obj;
-                if (z5dVar != null) {
-                    zmcVar.a(z5dVar);
+                b6d b6dVar = (b6d) obj;
+                if (b6dVar != null) {
+                    cncVar.a(b6dVar);
                     return;
                 }
                 return;
             case 2:
                 String str = (String) obj;
-                fb5.m("disconnect session", str);
-                zmcVar.a(str);
+                ib5.m("disconnect session", str);
+                cncVar.a(str);
                 return;
             case 3:
                 int[] iArr = (int[]) obj;
@@ -36,13 +36,13 @@ public final class g82 implements zmc {
                 if (iArr.length >= 1 && iArr[0] == 0) {
                     z = true;
                 }
-                zmcVar.a(Boolean.valueOf(z));
+                cncVar.a(Boolean.valueOf(z));
                 return;
             case 4:
-                zmcVar.a((TL_stars.StarGift) obj);
+                cncVar.a((TL_stars.StarGift) obj);
                 return;
             default:
-                zmcVar.a((Boolean) obj);
+                cncVar.a((Boolean) obj);
                 return;
         }
     }

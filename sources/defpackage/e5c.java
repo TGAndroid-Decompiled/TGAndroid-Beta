@@ -1,22 +1,38 @@
 package defpackage;
-public enum e5c extends c7c {
+public enum e5c extends e7c {
     public e5c() {
-        super("ScriptDataEscapedEndTagOpen", 25);
+        super("ScriptDataEscapedDashDash", 23);
     }
 
     @Override
-    public final void c(m4c m4cVar, ul1 ul1Var) {
-        if (ul1Var.o()) {
-            m4cVar.d(false);
-            g4c g4cVar = m4cVar.i;
-            char i = ul1Var.i();
-            g4cVar.getClass();
-            g4cVar.y(String.valueOf(i));
-            m4cVar.h.append(ul1Var.i());
-            m4cVar.a(c7c.Q);
+    public final void c(o4c o4cVar, ul1 ul1Var) {
+        if (ul1Var.j()) {
+            o4cVar.l(this);
+            o4cVar.c = e7c.a;
             return;
         }
-        m4cVar.h("</");
-        m4cVar.c = c7c.L;
+        char d = ul1Var.d();
+        c5c c5cVar = e7c.L;
+        if (d != 0) {
+            if (d != '-') {
+                if (d != '<') {
+                    if (d != '>') {
+                        o4cVar.f(d);
+                        o4cVar.c = c5cVar;
+                        return;
+                    }
+                    o4cVar.f(d);
+                    o4cVar.c = e7c.f;
+                    return;
+                }
+                o4cVar.c = e7c.O;
+                return;
+            }
+            o4cVar.f(d);
+            return;
+        }
+        o4cVar.m(this);
+        o4cVar.f((char) 65533);
+        o4cVar.c = c5cVar;
     }
 }

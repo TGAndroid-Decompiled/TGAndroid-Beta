@@ -1,12 +1,12 @@
 package defpackage;
 public final class if0 implements Runnable {
     public final byte a;
-    public final ry4 b;
+    public final ty4 b;
     public final Object c;
 
-    public if0(ry4 ry4Var, Object obj, byte b) {
+    public if0(ty4 ty4Var, Object obj, byte b) {
         this.a = b;
-        this.b = ry4Var;
+        this.b = ty4Var;
         this.c = obj;
     }
 
@@ -14,19 +14,19 @@ public final class if0 implements Runnable {
     public final void run() {
         byte b = this.a;
         Object obj = this.c;
-        ry4 ry4Var = this.b;
+        ty4 ty4Var = this.b;
         switch (b) {
             case 0:
-                if (ry4Var.a == 0) {
-                    ry4Var.t(obj);
+                if (ty4Var.a == 0) {
+                    ty4Var.t(obj);
                     return;
                 }
                 return;
             default:
-                int i = ry4Var.a - 1;
-                ry4Var.a = i;
+                int i = ty4Var.a - 1;
+                ty4Var.a = i;
                 if (i == 0) {
-                    ry4Var.t(obj);
+                    ty4Var.t(obj);
                     return;
                 }
                 return;

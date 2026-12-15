@@ -1,68 +1,135 @@
 package defpackage;
 
-import android.view.ViewGroup;
+import android.view.View;
+import android.widget.TextView;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.Iterator;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PremiumPreviewFragment;
-public final class ma6 implements Runnable {
+public final class ma6 implements View.OnClickListener {
     public final byte a;
-    public final cb6 b;
+    public final eb6 b;
 
-    public ma6(cb6 cb6Var, byte b) {
+    public ma6(eb6 eb6Var, byte b) {
         this.a = b;
-        this.b = cb6Var;
+        this.b = eb6Var;
     }
 
     @Override
-    public final void run() {
-        String G;
+    public final void onClick(View view) {
+        long j;
         byte b = this.a;
-        cb6 cb6Var = this.b;
+        eb6 eb6Var = this.b;
         switch (b) {
             case 0:
-                if (LaunchActivity.Q() != null) {
-                    ?? obj = new Object();
-                    obj.a = true;
-                    cb6Var.B2.showAsSheet(new PremiumPreviewFragment(0, "noncontacts"), obj);
-                    return;
-                }
+                bm.g(eb6Var.W0());
+                eb6Var.dismiss();
                 return;
             case 1:
-                cb6Var.o2.h(cb6Var.S1, false);
-                cb6Var.f1();
-                return;
+                sa6 sa6Var = eb6Var.v2;
+                if (sa6Var.r) {
+                    sa6Var.h.performClick();
+                    return;
+                } else {
+                    sa6Var.w.performClick();
+                    return;
+                }
             case 2:
-                HashSet hashSet = cb6Var.p2;
-                m41 Y = m41.Y();
-                if (Y != null) {
-                    if (hashSet.size() == 1) {
-                        G = ii6.a0(null, null, 2131748864, by2.p((TLRPC.User) hashSet.iterator().next()));
-                    } else {
-                        G = ii6.G(hashSet.size(), "InviteLinkSent", Integer.valueOf(hashSet.size()));
-                    }
-                    o40.w(G, Y, 2131624344, 36);
+                sa6 sa6Var2 = eb6Var.v2;
+                if (sa6Var2.r) {
+                    sa6Var2.h.performClick();
+                    return;
+                } else {
+                    sa6Var2.w.performClick();
                     return;
                 }
-                return;
-            case 3:
-                o61 o61Var = cb6Var.J2;
-                TLRPC.ChatFull N0 = mj7.s1(cb6Var.a).N0(-cb6Var.R1);
-                o61Var.c(Math.max(N0.boosts_unrestrict - N0.boosts_applied, 0), false);
-                return;
             default:
-                if (bf2.N(cb6Var.Z0())) {
-                    if (cb6Var.v2.getParent() != null) {
-                        ((ViewGroup) cb6Var.v2.getParent()).removeView(cb6Var.v2);
+                eb6 eb6Var2 = this.b;
+                int i = eb6Var2.Y1;
+                HashSet hashSet = eb6Var2.p2;
+                if (eb6Var2.a2) {
+                    e eVar = eb6Var2.B2;
+                    if (eVar != 0) {
+                        ?? obj = new Object();
+                        obj.a = true;
+                        eVar.showAsSheet(new PremiumPreviewFragment(0, "invite_privacy"), obj);
+                    } else {
+                        return;
                     }
-                    wb wbVar = cb6Var.C2;
-                    if (wbVar != null && wbVar.getParent() != null) {
-                        ((ViewGroup) cb6Var.C2.getParent()).removeView(cb6Var.C2);
+                } else if (i == 19 || i == 32 || eb6Var2.e1()) {
+                    ii1 ii1Var = eb6Var2.T1;
+                    if (ii1Var.a) {
+                        eb6Var2.v2.w.callOnClick();
+                        ii1 ii1Var2 = eb6Var2.T1;
+                        if (ii1Var2.d && ii1Var2.l) {
+                            oa6 oa6Var = new oa6(eb6Var2, (byte) 1);
+                            if (ii1Var2.e) {
+                                j = 300;
+                            } else {
+                                j = 0;
+                            }
+                            bm.g3(oa6Var, j);
+                            return;
+                        }
+                        return;
+                    } else if (ii1Var.d && xo0.k() && !eb6Var2.T1.m) {
+                        ho0.i(eb6Var2.R1, eb6Var2);
+                        return;
+                    } else {
+                        eb6Var2.dismiss();
+                        return;
                     }
-                    cb6Var.j1.setPadding(0, 0, 0, 0);
+                }
+                if (i != 11 && i != 34) {
+                    if (!hashSet.isEmpty()) {
+                        if (i == 2) {
+                            ArrayList arrayList = new ArrayList();
+                            Iterator it = hashSet.iterator();
+                            while (it.hasNext()) {
+                                eb6Var2.Z1.add((TLRPC.Chat) it.next());
+                            }
+                            eb6Var2.j1(arrayList);
+                            return;
+                        } else if (i == 5) {
+                            TLRPC.User X1 = oj7.s1(eb6Var2.a).X1(Long.valueOf(ilc.h(eb6Var2.a).e()));
+                            ArrayList arrayList2 = new ArrayList();
+                            Iterator it2 = hashSet.iterator();
+                            while (it2.hasNext()) {
+                                arrayList2.add((TLRPC.Chat) it2.next());
+                            }
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, eb6Var2.H0, eb6Var2.getContext());
+                            String G = ki6.G(arrayList2.size(), "LeaveCommunities", new Object[0]);
+                            de deVar = alertDialog$Builder.a;
+                            deVar.S = G;
+                            if (arrayList2.size() == 1) {
+                                deVar.U = bm.V2(ki6.a0("ChannelLeaveAlertWithName", null, 2131752355, ((TLRPC.Chat) arrayList2.get(0)).title));
+                            } else {
+                                deVar.U = bm.V2(ki6.a0("ChatsLeaveAlert", null, 2131752135, new Object[0]));
+                            }
+                            alertDialog$Builder.g(ki6.M0(2131752564, null), null);
+                            alertDialog$Builder.j(ki6.M0(2131742918, null), new ww2(eb6Var2, arrayList2, X1, false, (byte) 15));
+                            deVar.show();
+                            TextView textView = (TextView) deVar.d(-1);
+                            if (textView != null) {
+                                izb.X(textView, gyb.k7, eb6Var2.H0);
+                                return;
+                            }
+                            return;
+                        } else {
+                            return;
+                        }
+                    }
+                    return;
+                } else if (hashSet.isEmpty()) {
+                    eb6Var2.dismiss();
+                    return;
+                } else {
+                    eb6Var2.k1(null);
                     return;
                 }
-                return;
         }
     }
 }

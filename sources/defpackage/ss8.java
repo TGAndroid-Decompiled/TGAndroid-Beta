@@ -1,18 +1,55 @@
 package defpackage;
-public final class ss8 implements ja3 {
-    public final ja3 a;
+public abstract class ss8 implements ms8 {
+    public static final os8 a;
+    public static final ss8[] b;
 
-    public ss8(ja3 ja3Var) {
-        this.a = ja3Var;
+    static {
+        os8 os8Var = new os8();
+        a = os8Var;
+        b = new ss8[]{os8Var, new ss8() {
+            @Override
+            public final boolean apply(Object obj) {
+                return false;
+            }
+
+            @Override
+            public final String toString() {
+                return "Predicates.alwaysFalse()";
+            }
+        }, new ss8() {
+            @Override
+            public final boolean apply(Object obj) {
+                if (obj == null) {
+                    return true;
+                }
+                return false;
+            }
+
+            @Override
+            public final String toString() {
+                return "Predicates.isNull()";
+            }
+        }, new ss8() {
+            @Override
+            public final boolean apply(Object obj) {
+                if (obj != null) {
+                    return true;
+                }
+                return false;
+            }
+
+            @Override
+            public final String toString() {
+                return "Predicates.notNull()";
+            }
+        }};
     }
 
-    @Override
-    public final Object a(hw4 hw4Var, rz2 rz2Var) {
-        return this.a.a(new rs8(hw4Var, null, (byte) 0), rz2Var);
+    public static ss8 valueOf(String str) {
+        return (ss8) Enum.valueOf(ss8.class, str);
     }
 
-    @Override
-    public final kq4 getData() {
-        return this.a.getData();
+    public static ss8[] values() {
+        return (ss8[]) b.clone();
     }
 }

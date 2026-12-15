@@ -1,18 +1,35 @@
 package defpackage;
 
-import android.os.Bundle;
-public interface hhd {
-    void J0(int i);
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class hhd extends c4 {
+    public static final Parcelable.Creator<hhd> CREATOR = new vgd((byte) 4);
+    public final int a;
+    public final String b;
+    public final long c;
+    public final int d;
+    public final boolean e;
 
-    void O(Bundle bundle);
+    public hhd(int i, int i2, long j, String str, boolean z) {
+        this.a = i;
+        this.b = str;
+        this.c = j;
+        this.d = i2;
+        this.e = z;
+    }
 
-    void a();
-
-    boolean c1();
-
-    th0 g(th0 th0Var);
-
-    void h1(mv2 mv2Var, ap apVar, boolean z);
-
-    void x1();
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        q9f.l(parcel, 2, this.b);
+        q9f.q(parcel, 3, 8);
+        parcel.writeLong(this.c);
+        q9f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        q9f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        q9f.s(parcel, r);
+    }
 }

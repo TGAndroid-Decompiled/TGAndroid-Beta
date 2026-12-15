@@ -1,26 +1,20 @@
 package defpackage;
 
-import org.telegram.messenger.a;
+import org.telegram.messenger.MediaController;
 public final class gu6 implements Runnable {
-    public final byte a;
-    public final String b;
-    public final float c;
+    public final MediaController a;
 
-    public gu6(String str, float f, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = f;
+    public gu6(MediaController mediaController) {
+        this.a = mediaController;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
-            case 0:
-                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
-                return;
-            default:
-                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
-                return;
+        MediaController mediaController = this.a;
+        db7 db7Var = mediaController.v0;
+        if (db7Var == null) {
+            return;
         }
+        xf4.H(db7Var.K1).d0(mediaController.v0.F0(), true, false);
     }
 }

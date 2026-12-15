@@ -7,17 +7,17 @@ import org.telegram.tgnet.TLRPC;
 public final class lb4 implements TextView.OnEditorActionListener {
     public final kb4 a;
     public final int b;
-    public final bb7 c;
+    public final db7 c;
     public final boolean d;
     public final de[] e;
     public final View f;
     public final ob4 g;
 
-    public lb4(ob4 ob4Var, kb4 kb4Var, int i, bb7 bb7Var, boolean z, de[] deVarArr, View view) {
+    public lb4(ob4 ob4Var, kb4 kb4Var, int i, db7 db7Var, boolean z, de[] deVarArr, View view) {
         this.g = ob4Var;
         this.a = kb4Var;
         this.b = i;
-        this.c = bb7Var;
+        this.c = db7Var;
         this.d = z;
         this.e = deVarArr;
         this.f = view;
@@ -37,7 +37,7 @@ public final class lb4 implements TextView.OnEditorActionListener {
         TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
         CharSequence[] charSequenceArr = {kb4Var.getText()};
         ob4 ob4Var = this.g;
-        tL_textWithEntities.entities = qy6.d0(ob4Var.a).Y(charSequenceArr, true, true);
+        tL_textWithEntities.entities = sy6.d0(ob4Var.a).Y(charSequenceArr, true, true);
         CharSequence charSequence2 = charSequenceArr[0];
         if (charSequence2 == null) {
             charSequence = "";

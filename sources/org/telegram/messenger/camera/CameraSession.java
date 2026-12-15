@@ -271,7 +271,7 @@ public class CameraSession {
         } else if (hasProfile2) {
             mediaRecorder.setProfile(CamcorderProfile.get(this.cameraInfo.cameraId, 0));
         } else {
-            trb.b("cannot find valid CamcorderProfile");
+            vrb.b("cannot find valid CamcorderProfile");
             return;
         }
         this.isVideo = true;

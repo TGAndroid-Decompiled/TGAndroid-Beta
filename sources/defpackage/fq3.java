@@ -36,11 +36,11 @@ public abstract class fq3 {
 
     public static void b(LinkedHashMap linkedHashMap) {
         try {
-            fi6 fi6Var = ii6.D0().B;
-            if (fi6Var != null && !TextUtils.isEmpty(fi6Var.c)) {
-                a(linkedHashMap, Locale.forLanguageTag(fi6Var.c.replace('_', '-')));
+            hi6 hi6Var = ki6.D0().B;
+            if (hi6Var != null && !TextUtils.isEmpty(hi6Var.c)) {
+                a(linkedHashMap, Locale.forLanguageTag(hi6Var.c.replace('_', '-')));
             }
-            a(linkedHashMap, ii6.D0().y);
+            a(linkedHashMap, ki6.D0().y);
         } catch (Exception e) {
             cg4.g(e, true);
         }
@@ -70,7 +70,7 @@ public abstract class fq3 {
         kb1 e;
         ArrayList arrayList;
         try {
-            if (glc.q(i) && (f = glc.h(i).f()) != null && !TextUtils.isEmpty(f.phone) && (e = wf8.g().e(f.phone)) != null && (arrayList = e.a) != null) {
+            if (ilc.q(i) && (f = ilc.h(i).f()) != null && !TextUtils.isEmpty(f.phone) && (e = yf8.g().e(f.phone)) != null && (arrayList = e.a) != null) {
                 int size = arrayList.size();
                 int i2 = 0;
                 while (i2 < size) {
@@ -147,7 +147,7 @@ public abstract class fq3 {
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         c(linkedHashMap, context);
         if (linkedHashMap.isEmpty()) {
-            int i = glc.t0;
+            int i = ilc.t0;
             e(linkedHashMap);
             b(linkedHashMap);
             d(linkedHashMap, i);

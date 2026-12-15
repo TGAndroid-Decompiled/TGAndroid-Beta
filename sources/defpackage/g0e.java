@@ -1,7 +1,6 @@
 package defpackage;
+public @interface g0e {
+    int zza();
 
-import java.util.List;
-import java.util.RandomAccess;
-public interface g0e extends List, RandomAccess {
-    g0e f(int i);
+    a0e zzb() default a0e.a;
 }

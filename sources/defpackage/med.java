@@ -1,38 +1,75 @@
 package defpackage;
-public final class med {
-    public static final med c;
-    public static final med d;
-    public static final med e;
-    public static final med f;
-    public static final med[] h;
-    public static final j74 n;
-    public final char a;
-    public final char b;
+public abstract class med extends st2 {
+    public final bi0 k;
 
-    static {
-        med medVar = new med("OBJ", 0, '{', '}');
-        c = medVar;
-        med medVar2 = new med("LIST", 1, '[', ']');
-        d = medVar2;
-        med medVar3 = new med("MAP", 2, '{', '}');
-        e = medVar3;
-        med medVar4 = new med("POLY_OBJ", 3, '[', ']');
-        f = medVar4;
-        med[] medVarArr = {medVar, medVar2, medVar3, medVar4};
-        h = medVarArr;
-        n = new j74(medVarArr);
+    public med(bi0 bi0Var) {
+        this.k = bi0Var;
     }
 
-    public med(String str, int i, char c2, char c3) {
-        this.a = c2;
-        this.b = c3;
+    public void A(l2c l2cVar) {
+        n(new zo6(l2cVar, (byte) 0));
     }
 
-    public static med valueOf(String str) {
-        return (med) Enum.valueOf(med.class, str);
+    public void B() {
+        y(null, this.k);
     }
 
-    public static med[] values() {
-        return (med[]) h.clone();
+    @Override
+    public boolean a(nz6 nz6Var) {
+        return this.k.a(nz6Var);
+    }
+
+    @Override
+    public l2c h() {
+        return this.k.h();
+    }
+
+    @Override
+    public final nz6 i() {
+        return this.k.i();
+    }
+
+    @Override
+    public boolean j() {
+        return this.k.j();
+    }
+
+    @Override
+    public final void m(fdc fdcVar) {
+        this.j = smc.q(null);
+        B();
+    }
+
+    @Override
+    public void t(nz6 nz6Var) {
+        this.k.t(nz6Var);
+    }
+
+    @Override
+    public final c67 u(Integer num, c67 c67Var) {
+        Void r1 = (Void) num;
+        return z(c67Var);
+    }
+
+    @Override
+    public final long v(long j, Integer num) {
+        Void r3 = (Void) num;
+        return j;
+    }
+
+    @Override
+    public final int w(int i, Integer num) {
+        Void r2 = (Void) num;
+        return i;
+    }
+
+    @Override
+    public final void x(Integer num, bi0 bi0Var, l2c l2cVar) {
+        Void r1 = (Void) num;
+        A(l2cVar);
+    }
+
+    public c67 z(c67 c67Var) {
+        return c67Var;
     }
 }

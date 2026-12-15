@@ -1,6 +1,6 @@
 package defpackage;
 public final class hb3 extends rz2 {
-    public nh9 a;
+    public ph9 a;
     public Object b;
     public final jb3 c;
     public int d;

@@ -6,12 +6,12 @@ public final class r93 extends rz2 {
     public Serializable a;
     public Iterator b;
     public Object c;
-    public final uuf d;
+    public final wuf d;
     public int e;
 
-    public r93(uuf uufVar, rz2 rz2Var) {
+    public r93(wuf wufVar, rz2 rz2Var) {
         super(rz2Var);
-        this.d = uufVar;
+        this.d = wufVar;
     }
 
     @Override

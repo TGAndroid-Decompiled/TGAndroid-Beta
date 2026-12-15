@@ -1,241 +1,434 @@
 package defpackage;
 
-import android.os.SystemClock;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.os.Bundle;
+import android.text.InputFilter;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
+import java.util.Collections;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Dictation.DictationAsr;
-public final class ca9 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final long c;
-    public final Object d;
-    public final Object e;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class ca9 extends e implements qv7 {
+    public static de f;
+    public akc a;
+    public final ArrayList b;
+    public lva c;
+    public int d;
+    public boolean e;
 
-    public ca9(vjb vjbVar, TLRPC.Chat chat, am7 am7Var, long j) {
-        this.a = (byte) 15;
-        this.d = vjbVar;
-        this.e = chat;
-        this.b = am7Var;
-        this.c = j;
+    public ca9() {
+        super(null);
+        this.b = new ArrayList();
+        this.e = true;
     }
 
-    private final void a() {
-        String str;
+    public static int a0(ca9 ca9Var) {
+        return ca9Var.currentAccount;
+    }
+
+    public static int b0(ca9 ca9Var) {
+        return ca9Var.currentAccount;
+    }
+
+    public static cyb c0(ca9 ca9Var) {
+        return ca9Var.resourceProvider;
+    }
+
+    public static void i0(Activity activity, int i, String str, fa9 fa9Var, cyb cybVar, cnc cncVar) {
+        View view;
+        boolean z;
+        AlertDialog$Builder alertDialog$Builder;
+        int i2;
         String str2;
-        final vhb vhbVar = (vhb) this.d;
-        final kq kqVar = (kq) this.b;
-        Runnable runnable = (Runnable) this.e;
-        long j = this.c;
-        final byte b = 0;
-        int i = 0;
-        while (!vhbVar.h) {
-            try {
-                long h = vhbVar.h(j, 0L);
-                if (h < 0) {
-                    if (kqVar != null) {
-                        bm.f3(new Runnable() {
-                            @Override
-                            public final void run() {
-                                byte b2 = b;
-                                kq kqVar2 = kqVar;
-                                vhb vhbVar2 = vhbVar;
-                                switch (b2) {
-                                    case 0:
-                                        vhbVar2.j(kqVar2.b, (nhb) kqVar2.c, (lp3) kqVar2.d, null);
-                                        return;
-                                    default:
-                                        vhbVar2.j(kqVar2.b, (nhb) kqVar2.c, (lp3) kqVar2.d, null);
-                                        return;
-                                }
-                            }
-                        });
-                        return;
-                    } else if (h == -2) {
-                        bm.f3(new teb(vhbVar, runnable, (byte) 19));
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                int b2 = vhb.b(h);
-                ?? obj = new Object();
-                long j2 = b2 * 30000;
-                byte b3 = b;
-                kq kqVar2 = kqVar;
-                obj.b = Math.max(0L, j2 - 3500);
-                obj.c = ((b2 + 1) * 30000) + 3500;
-                long[] jArr = new long[1];
-                jArr[b3] = j2;
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                float[] e = vhbVar.e(vhbVar.c, obj.b, obj.c, jArr, vhbVar.o);
-                obj.a = e;
-                obj.d = jArr[b3];
-                if (e != null && !vhbVar.h) {
-                    long elapsedRealtime2 = SystemClock.elapsedRealtime();
-                    String[] strArr = new String[1];
-                    boolean[] zArr = new boolean[1];
-                    lp3 t = DictationAsr.t(obj.a, strArr, zArr);
-                    StringBuilder sb = new StringBuilder();
-                    sb.append("Dictation: captions: chunk ");
-                    sb.append(b2);
-                    sb.append(" heard in ");
-                    sb.append(SystemClock.elapsedRealtime() - elapsedRealtime2);
-                    sb.append(" ms (decoded in ");
-                    sb.append(elapsedRealtime2 - elapsedRealtime);
-                    sb.append(" ms): ");
-                    if (t != null) {
-                        StringBuilder sb2 = new StringBuilder();
-                        sb2.append(t);
-                        if (zArr[b3]) {
-                            str2 = "";
-                        } else {
-                            str2 = ", unsure";
-                        }
-                        sb2.append(str2);
-                        str = sb2.toString();
-                    } else {
-                        str = strArr[b3];
-                        if (str == null) {
-                            str = "no verdict";
-                        }
-                    }
-                    sb.append(str);
-                    cg4.b(sb.toString());
-                    if (t != null) {
-                        if (!zArr[b3]) {
-                            if (kqVar2 == null) {
-                                kqVar = new kq(b2, (nhb) obj, t);
-                            } else {
-                                kqVar = kqVar2;
-                            }
-                            i++;
-                            if (i >= 3) {
-                                bm.f3(new Runnable() {
-                                    @Override
-                                    public final void run() {
-                                        byte b22 = b;
-                                        kq kqVar22 = kqVar;
-                                        vhb vhbVar2 = vhbVar;
-                                        switch (b22) {
-                                            case 0:
-                                                vhbVar2.j(kqVar22.b, (nhb) kqVar22.c, (lp3) kqVar22.d, null);
-                                                return;
-                                            default:
-                                                vhbVar2.j(kqVar22.b, (nhb) kqVar22.c, (lp3) kqVar22.d, null);
-                                                return;
-                                        }
-                                    }
-                                });
-                                return;
-                            }
-                            j = obj.c;
-                            b = b3;
-                        } else {
-                            bm.f3(new jhb(vhbVar, b2, obj, t, strArr, (byte) 0));
+        int i3;
+        ?? r10;
+        e Q = LaunchActivity.Q();
+        Activity X = bm.X(activity);
+        if (X != null) {
+            view = X.getCurrentFocus();
+        } else {
+            view = null;
+        }
+        if (Q != null && (Q.getFragmentView() instanceof pwa) && ((pwa) Q.getFragmentView()).J() > bm.M(20.0f)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        de[] deVarArr = new de[1];
+        if (z) {
+            alertDialog$Builder = new AlertDialog$Builder(0, cybVar, activity);
+        } else {
+            alertDialog$Builder = new AlertDialog$Builder(0, cybVar, activity);
+        }
+        AlertDialog$Builder alertDialog$Builder2 = alertDialog$Builder;
+        if (fa9Var == null && str == null) {
+            i2 = 2131752634;
+        } else {
+            i2 = 2131752648;
+        }
+        String M0 = ki6.M0(i2, null);
+        de deVar = alertDialog$Builder2.a;
+        deVar.S = M0;
+        final s52 s52Var = new s52(activity, cybVar);
+        sy6.d0(i).O(bm.G0(), true);
+        s52Var.setTextSize(1, 18.0f);
+        if (fa9Var == null) {
+            if (str == null) {
+                str2 = "";
+            } else {
+                str2 = str;
+            }
+        } else {
+            str2 = fa9Var.b;
+        }
+        s52Var.setText(str2);
+        int i4 = gyb.d5;
+        izb.X(s52Var, i4, cybVar);
+        izb.l(s52Var, 34, gyb.Gi, cybVar);
+        s52Var.setHintText(ki6.M0(2131752636, null));
+        s52Var.setSingleLine(true);
+        s52Var.setFocusable(true);
+        izb.F(s52Var, gyb.e6, gyb.f6, gyb.j7, cybVar);
+        s52Var.setImeOptions(6);
+        s52Var.setBackgroundDrawable(null);
+        s52Var.setPadding(0, 0, bm.M(42.0f), 0);
+        s52Var.setFilters(new InputFilter[]{new fj6((byte) 1)});
+        LinearLayout k = zu2.k(activity, 1);
+        FrameLayout frameLayout = new FrameLayout(activity);
+        TextView textView = new TextView(activity);
+        izb.X(textView, i4, cybVar);
+        textView.setTextSize(1, 16.0f);
+        if (fa9Var == null && str == null) {
+            i3 = 2131752635;
+        } else {
+            i3 = 2131752649;
+        }
+        textView.setText(ki6.M0(i3, null));
+        frameLayout.addView(textView, l3f.e(-1, -2, 83));
+        TextView textView2 = new TextView(activity);
+        izb.X(textView2, gyb.k7, cybVar);
+        zu2.p(16.0f, 1, 2131752637, textView2, null);
+        textView2.setAlpha(0.0f);
+        frameLayout.addView(textView2, l3f.e(-1, -2, 83));
+        tv0 tv0Var = new tv0(r1, new ValueAnimator[1], textView2, textView, (byte) 17);
+        Runnable[] runnableArr = {new j49(tv0Var, (byte) 6)};
+        s52Var.addTextChangedListener(new b00(textView2, runnableArr, false, (byte) 10));
+        k.addView(frameLayout, l3f.k(24.0f, 5.0f, 24.0f, 12.0f, -1, -2));
+        k.addView(s52Var, l3f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
+        alertDialog$Builder2.n(k);
+        deVar.a = bm.M(292.0f);
+        s52Var.setOnEditorActionListener(new z99(s52Var, i, fa9Var, textView2, tv0Var, cncVar, deVarArr, view));
+        alertDialog$Builder2.j(ki6.M0(2131751313, null), new k66(s52Var, tv0Var, i, fa9Var, textView2, cncVar));
+        alertDialog$Builder2.g(ki6.M0(2131752564, null), new ld8((byte) 20));
+        if (z) {
+            f = deVar;
+            r10 = 0;
+            deVarArr[0] = deVar;
+            deVar.setOnDismissListener(new r51(view, (byte) 2));
+            f.setOnShowListener(new DialogInterface.OnShowListener() {
+                @Override
+                public final void onShow(DialogInterface dialogInterface) {
+                    byte b = r2;
+                    s52 s52Var2 = s52Var;
+                    switch (b) {
+                        case 0:
+                            s52Var2.requestFocus();
+                            bm.H3(s52Var2);
                             return;
-                        }
-                    } else if (strArr[b3] != null) {
-                        bm.f3(new jhb(vhbVar, b2, obj, t, strArr, (byte) 0));
-                        return;
-                    } else {
-                        kqVar = kqVar2;
-                        j = obj.c;
-                        b = b3;
+                        default:
+                            s52Var2.requestFocus();
+                            bm.H3(s52Var2);
+                            return;
                     }
-                } else {
-                    return;
                 }
-            } catch (Throwable th) {
-                cg4.e("Dictation: captions: can't look for speech", th);
-                return;
-            }
+            });
+            f.r(250L);
+        } else {
+            r10 = 0;
+            deVar.P = new ob7(s52Var, (byte) 26);
+            deVarArr[0] = deVar;
+            deVar.setOnDismissListener(new bj8(s52Var, (byte) 4));
+            deVarArr[0].setOnShowListener(new DialogInterface.OnShowListener() {
+                @Override
+                public final void onShow(DialogInterface dialogInterface) {
+                    byte b = r2;
+                    s52 s52Var2 = s52Var;
+                    switch (b) {
+                        case 0:
+                            s52Var2.requestFocus();
+                            bm.H3(s52Var2);
+                            return;
+                        default:
+                            s52Var2.requestFocus();
+                            bm.H3(s52Var2);
+                            return;
+                    }
+                }
+            });
+            deVarArr[0].show();
         }
-    }
-
-    private final void b() {
-        b9c b9cVar = (b9c) this.d;
-        TLObject tLObject = (TLObject) this.b;
-        jac jacVar = (jac) this.e;
-        b9cVar.getClass();
-        ArrayList arrayList = new ArrayList();
-        Object obj = null;
-        Object obj2 = null;
-        int i = 0;
-        if (tLObject instanceof TLRPC.TL_messages_forumTopics) {
-            TLRPC.TL_messages_forumTopics tL_messages_forumTopics = (TLRPC.TL_messages_forumTopics) tLObject;
-            uo6 uo6Var = new uo6();
-            for (int i2 = 0; i2 < tL_messages_forumTopics.messages.size(); i2++) {
-                uo6Var.k(tL_messages_forumTopics.messages.get(i2).id, tL_messages_forumTopics.messages.get(i2));
-            }
-            b9cVar.getMessagesController().k4(tL_messages_forumTopics.users, false);
-            b9cVar.getMessagesController().d4(tL_messages_forumTopics.chats, false);
-            ArrayList<TLRPC.TL_forumTopic> arrayList2 = tL_messages_forumTopics.topics;
-            long j = this.c;
-            b9cVar.u(j, arrayList2, uo6Var, false, 2, -1);
-            b9cVar.getMessagesStorage().G1(b9cVar.getConnectionsManager().getCurrentTime(), -j, (List) b9cVar.a.f(j), true);
-            b9cVar.getMessagesStorage().n1(tL_messages_forumTopics.messages, false, true, false, 0, false, 0, 0L);
-            ArrayList<TLRPC.TL_forumTopic> arrayList3 = tL_messages_forumTopics.topics;
-            int size = arrayList3.size();
-            int i3 = 0;
-            while (i3 < size) {
-                TLRPC.TL_forumTopic tL_forumTopic = arrayList3.get(i3);
-                i3++;
-                TLRPC.TL_forumTopic tL_forumTopic2 = tL_forumTopic;
-                TLRPC.TL_forumTopic f = b9cVar.f(j, tL_forumTopic2.id);
-                if (f != null) {
-                    tL_forumTopic2 = f;
-                }
-                arrayList.add(tL_forumTopic2);
-            }
-            int i4 = tL_messages_forumTopics.count;
-            if (!tL_messages_forumTopics.topics.isEmpty()) {
-                TLRPC.TL_forumTopic tL_forumTopic3 = (TLRPC.TL_forumTopic) o40.h(1, tL_messages_forumTopics.topics);
-                TLRPC.Message message = (TLRPC.Message) uo6Var.f(tL_forumTopic3.top_message);
-                ?? obj3 = new Object();
-                if (tL_messages_forumTopics.order_by_create_date) {
-                    i = tL_forumTopic3.date;
-                } else if (message != null) {
-                    i = message.date;
-                }
-                obj3.a = i;
-                obj3.b = tL_forumTopic3.top_message;
-                obj3.c = tL_forumTopic3.id;
-                obj2 = obj3;
-            }
-            i = i4;
-            obj = obj2;
-        }
-        jacVar.a(arrayList, obj, Integer.valueOf(i));
+        deVarArr[r10].k0 = r10;
+        s52Var.setSelection(s52Var.getText().length());
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ca9.run():void");
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonDrawable(new pe0(false));
+        this.simpleActionBar.setTitle(ki6.M0(2131752658, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new rw8(this, (byte) 6));
+        kva A = this.simpleActionBar.A();
+        lva a = A.a(1, 2131232126);
+        this.c = a;
+        a.setContentDescription(ki6.M0(2131751294, null));
+        A.a(2, 2131232118).setContentDescription(ki6.M0(2131751557, null));
+        za4 za4Var = new za4(context, null, (byte) 2);
+        akc akcVar = new akc(this, new vmc(this) {
+            public final ca9 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(Object obj, Object obj2) {
+                byte b = r2;
+                ca9 ca9Var = this.b;
+                switch (b) {
+                    case 0:
+                        ca9Var.g0((ArrayList) obj, (vjc) obj2);
+                        return;
+                    default:
+                        ca9Var.k0(((Integer) obj).intValue(), (ArrayList) obj2);
+                        return;
+                }
+            }
+        }, new x99(this), new x99(this));
+        this.a = akcVar;
+        akcVar.y1();
+        this.a.setSectionsDrawBackground(true);
+        akc akcVar2 = this.a;
+        akcVar2.h3.r = false;
+        akcVar2.L1(new vmc(this) {
+            public final ca9 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(Object obj, Object obj2) {
+                byte b = r2;
+                ca9 ca9Var = this.b;
+                switch (b) {
+                    case 0:
+                        ca9Var.g0((ArrayList) obj, (vjc) obj2);
+                        return;
+                    default:
+                        ca9Var.k0(((Integer) obj).intValue(), (ArrayList) obj2);
+                        return;
+                }
+            }
+        }, false);
+        za4Var.addView(this.a, l3f.c(-1.0f, -1));
+        this.fragmentView = za4Var;
+        return za4Var;
     }
 
-    public ca9(Object obj, long j, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = j;
-        this.b = obj2;
-        this.e = obj3;
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        akc akcVar;
+        vjc vjcVar;
+        if (i == uv7.H1 && (akcVar = this.a) != null && (vjcVar = akcVar.h3) != null) {
+            vjcVar.O(true);
+        }
     }
 
-    public ca9(Object obj, Object obj2, long j, Object obj3, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = obj2;
-        this.c = j;
-        this.e = obj3;
+    public final void f0() {
+        this.b.clear();
+        bm.e0(this.a, new jn0((byte) 22));
+        this.simpleActionBar.L();
+        this.a.G1(false);
     }
 
-    public ca9(Object obj, Object obj2, Object obj3, long j, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = obj2;
-        this.e = obj3;
-        this.c = j;
+    public final void g0(ArrayList arrayList, vjc vjcVar) {
+        String M0 = ki6.M0(2131752658, null);
+        String M02 = ki6.M0(2131752645, null);
+        kic kicVar = new kic(2);
+        kicVar.m = M0;
+        kicVar.p = M02;
+        kicVar.n = "RestrictedEmoji";
+        kicVar.o = "📝";
+        arrayList.add(kicVar);
+        vjcVar.V();
+        ga9 f2 = ga9.f(this.currentAccount);
+        ArrayList arrayList2 = f2.b;
+        int i = 0;
+        int i2 = 0;
+        int i3 = 0;
+        for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+            if (i2 == 0 && !"hello".equalsIgnoreCase(((fa9) arrayList2.get(i4)).b)) {
+                i2 = 0;
+            } else {
+                i2 = 1;
+            }
+            if (i3 == 0 && !"away".equalsIgnoreCase(((fa9) arrayList2.get(i4)).b)) {
+                i3 = 0;
+            } else {
+                i3 = 1;
+            }
+            if (i2 != 0 && i3 != 0) {
+                break;
+            }
+        }
+        if (arrayList2.size() + (i2 ^ 1) + (i3 ^ 1) < oj7.s1(f2.a).n4.j2.f()) {
+            kic c = kic.c(1, 2131232432, ki6.M0(2131752657, null));
+            c.r = true;
+            arrayList.add(c);
+        }
+        this.d = vjcVar.M();
+        ArrayList arrayList3 = ga9.f(this.currentAccount).b;
+        int size = arrayList3.size();
+        while (i < size) {
+            Object obj = arrayList3.get(i);
+            i++;
+            fa9 fa9Var = (fa9) obj;
+            kic kicVar2 = new kic(16);
+            kicVar2.H = fa9Var;
+            kicVar2.N(this.b.contains(Integer.valueOf(fa9Var.a)));
+            arrayList.add(kicVar2);
+        }
+        vjcVar.L();
+        vjcVar.U();
+        arrayList.add(kic.E(ki6.M0(2131752656, null)));
+    }
+
+    @Override
+    public final gg9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    public final void h0(kic kicVar, View view) {
+        if (kicVar.d == 1) {
+            i0(getParentActivity(), this.currentAccount, null, null, getResourceProvider(), new ob7(this, (byte) 25));
+        } else if (kicVar.a == 16 && (kicVar.H instanceof fa9)) {
+            if (!this.b.isEmpty()) {
+                j0(kicVar, view);
+                return;
+            }
+            fa9 fa9Var = (fa9) kicVar.H;
+            if (!fa9Var.g) {
+                Bundle j = g37.j(5, "chatMode");
+                j.putLong("user_id", getUserConfig().e());
+                j.putString("quick_reply", fa9Var.b);
+                gw1 gw1Var = new gw1(j);
+                gw1Var.Kb(fa9Var.a);
+                presentFragment(gw1Var);
+            }
+        }
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    public final void j0(kic kicVar, View view) {
+        boolean z;
+        fa9 fa9Var = (fa9) kicVar.H;
+        ba9 ba9Var = (ba9) view;
+        Integer valueOf = Integer.valueOf(fa9Var.a);
+        ArrayList arrayList = this.b;
+        boolean contains = arrayList.contains(valueOf);
+        int i = fa9Var.a;
+        if (contains) {
+            arrayList.remove(Integer.valueOf(i));
+        } else {
+            arrayList.add(Integer.valueOf(i));
+        }
+        this.a.G1(!arrayList.isEmpty());
+        boolean contains2 = arrayList.contains(Integer.valueOf(fa9Var.a));
+        kicVar.e = contains2;
+        ba9Var.d.a(contains2, true);
+        if (this.simpleActionBar.M() == arrayList.isEmpty()) {
+            boolean isEmpty = arrayList.isEmpty();
+            eva evaVar = this.simpleActionBar;
+            if (isEmpty) {
+                evaVar.L();
+            } else {
+                evaVar.f0();
+            }
+        }
+        this.simpleActionBar.Y(Math.max(1, arrayList.size()), true);
+        boolean z2 = false;
+        if (arrayList.size() == 1) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            fa9 c = ga9.f(this.currentAccount).c(((Integer) arrayList.get(0)).intValue());
+            if (c != null && !ga9.g(c.b)) {
+                z2 = true;
+            }
+            z = z2;
+        }
+        if (this.e != z) {
+            this.e = z;
+            this.c.Y(z, true);
+        }
+    }
+
+    public final void k0(int i, ArrayList arrayList) {
+        if (i == this.d) {
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                if (((kic) arrayList.get(i2)).H instanceof fa9) {
+                    ((fa9) ((kic) arrayList.get(i2)).H).c = i2;
+                }
+            }
+            ga9 f2 = ga9.f(this.currentAccount);
+            ArrayList arrayList2 = f2.b;
+            ArrayList arrayList3 = new ArrayList();
+            for (int i3 = 0; i3 < arrayList2.size(); i3 = jo4.g(((fa9) arrayList2.get(i3)).a, i3, 1, arrayList3)) {
+            }
+            Collections.sort(arrayList2, new qs7((byte) 15));
+            for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+                if (((fa9) arrayList2.get(i4)).a != ((Integer) arrayList3.get(i4)).intValue()) {
+                    TLRPC.TL_messages_reorderQuickReplies tL_messages_reorderQuickReplies = new TLRPC.TL_messages_reorderQuickReplies();
+                    for (int i5 = 0; i5 < arrayList2.size(); i5 = jo4.g(((fa9) arrayList2.get(i5)).a, i5, 1, tL_messages_reorderQuickReplies.order)) {
+                    }
+                    ConnectionsManager.getInstance(f2.a).sendRequest(tL_messages_reorderQuickReplies, new eh2((byte) 5));
+                    f2.l();
+                    return;
+                }
+            }
+        }
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        getNotificationCenter().b(this, uv7.H1);
+        ga9.f(this.currentAccount).h();
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        getNotificationCenter().n(this, uv7.H1);
+        super.onFragmentDestroy();
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

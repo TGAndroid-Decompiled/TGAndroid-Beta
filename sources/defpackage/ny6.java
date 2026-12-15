@@ -1,6 +1,12 @@
 package defpackage;
+public final class ny6 {
+    public String a;
+    public long b;
+    public boolean c;
+    public float d = 0.0f;
+    public float e = 1.0f;
 
-import java.util.ArrayList;
-public interface ny6 {
-    void i(String str, ArrayList arrayList);
+    public final String toString() {
+        return "@" + this.a + "\n0\n0\n" + this.b + "\n" + (this.c ? 1 : 0) + ";" + this.d + ";" + this.e + "\n0";
+    }
 }

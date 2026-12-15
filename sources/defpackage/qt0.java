@@ -9,8 +9,8 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_keyboard;
 public final class qt0 implements sd2 {
     @Override
-    public final boolean A1(bb7 bb7Var) {
-        return ds1.a(bb7Var);
+    public final boolean A1(db7 db7Var) {
+        return ds1.a(db7Var);
     }
 
     @Override
@@ -19,7 +19,7 @@ public final class qt0 implements sd2 {
     }
 
     @Override
-    public final iwb B2() {
+    public final kwb B2() {
         return null;
     }
 
@@ -89,7 +89,7 @@ public final class qt0 implements sd2 {
     }
 
     @Override
-    public final ym8 Y1() {
+    public final an8 Y1() {
         return null;
     }
 
@@ -119,7 +119,7 @@ public final class qt0 implements sd2 {
     }
 
     @Override
-    public final boolean f2(bb7 bb7Var) {
+    public final boolean f2(db7 db7Var) {
         return true;
     }
 
@@ -169,7 +169,7 @@ public final class qt0 implements sd2 {
     }
 
     @Override
-    public final boolean y2(yd2 yd2Var, bb7 bb7Var) {
+    public final boolean y2(yd2 yd2Var, db7 db7Var) {
         return false;
     }
 
@@ -216,7 +216,7 @@ public final class qt0 implements sd2 {
     }
 
     @Override
-    public final void E1(ya7 ya7Var) {
+    public final void E1(ab7 ab7Var) {
     }
 
     @Override
@@ -256,7 +256,7 @@ public final class qt0 implements sd2 {
     }
 
     @Override
-    public final void b0(bb7 bb7Var) {
+    public final void b0(db7 db7Var) {
     }
 
     @Override
@@ -272,7 +272,7 @@ public final class qt0 implements sd2 {
     }
 
     @Override
-    public final void l0(bb7 bb7Var) {
+    public final void l0(db7 db7Var) {
     }
 
     @Override
@@ -340,7 +340,7 @@ public final class qt0 implements sd2 {
     }
 
     @Override
-    public final void c2(yd2 yd2Var, ic8 ic8Var) {
+    public final void c2(yd2 yd2Var, kc8 kc8Var) {
     }
 
     @Override
@@ -428,6 +428,6 @@ public final class qt0 implements sd2 {
     }
 
     @Override
-    public final void I1(bb7 bb7Var, String str, String str2, String str3, String str4, int i, int i2) {
+    public final void I1(db7 db7Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

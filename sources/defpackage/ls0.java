@@ -26,7 +26,7 @@ public final class ls0 extends ro4 {
 
     @Override
     public final void onDraw(Canvas canvas) {
-        int u0 = eyb.u0(eyb.X5, this.W.a0.c);
+        int u0 = gyb.u0(gyb.X5, this.W.a0.c);
         Paint paint = this.V;
         paint.setColor(u0);
         canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);

@@ -1,742 +1,483 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.app.Activity;
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.drawable.Drawable;
-import android.media.Ringtone;
-import android.media.RingtoneManager;
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.Parcelable;
-import android.provider.Settings;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.regex.Pattern;
-import org.telegram.messenger.a;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.Switch;
-public final class f49 extends e implements ov7 {
-    public int E;
-    public int F;
-    public int G;
-    public int H;
-    public int I;
-    public int J;
-    public int K;
-    public int L;
-    public int M;
-    public int N;
-    public int O;
-    public int P;
-    public int Q;
-    public int R;
-    public int S;
-    public int T;
-    public int U;
-    public int V;
-    public int W;
-    public int X;
-    public int Y;
-    public int Z;
-    public FrameLayout a;
-    public int a0;
-    public eg9 b;
-    public boolean b0;
-    public d49 c;
-    public boolean c0;
-    public AnimatorSet d;
-    public final ayb e;
-    public final long f;
-    public final long h;
-    public final boolean n;
-    public boolean r;
-    public e49 s;
-    public aa2 w;
-    public int x;
-    public int y;
+public final class f49 extends fg9 {
+    public final Context c;
+    public final h49 d;
 
-    public f49(Bundle bundle, ayb aybVar) {
-        super(bundle);
-        this.e = aybVar;
-        this.f = bundle.getLong("dialog_id");
-        this.h = bundle.getLong("topic_id");
-        this.n = bundle.getBoolean("exception", false);
+    public f49(h49 h49Var, Context context) {
+        this.d = h49Var;
+        this.c = context;
     }
 
     @Override
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(eyb.O7));
-        hashSet.add(Integer.valueOf(eyb.N7));
-        hashSet.add(Integer.valueOf(eyb.M7));
-        hashSet.add(Integer.valueOf(eyb.L7));
-        hashSet.add(Integer.valueOf(eyb.K7));
-        hashSet.add(Integer.valueOf(eyb.J7));
-        hashSet.add(Integer.valueOf(eyb.I7));
-        hashSet.add(Integer.valueOf(eyb.D7));
-        hashSet.add(Integer.valueOf(eyb.A6));
-        hashSet.add(Integer.valueOf(eyb.t6));
-        hashSet.add(Integer.valueOf(eyb.b7));
-        hashSet.add(Integer.valueOf(eyb.a7));
-        hashSet.add(Integer.valueOf(eyb.v6));
-        hashSet.add(Integer.valueOf(eyb.C6));
-        hashSet.add(Integer.valueOf(eyb.F6));
-        hashSet.add(Integer.valueOf(eyb.X6));
-        hashSet.add(Integer.valueOf(eyb.c6));
-        hashSet.add(Integer.valueOf(eyb.n8));
-        hashSet.add(Integer.valueOf(eyb.u8));
-        hashSet.add(Integer.valueOf(eyb.m8));
-        hashSet.add(Integer.valueOf(eyb.X5));
+    public final boolean D(hh9 hh9Var) {
+        int b = hh9Var.b();
+        h49 h49Var = this.d;
+        if (b == h49Var.G) {
+            return h49Var.r;
+        }
+        if (hh9Var.b() == h49Var.Y) {
+            return true;
+        }
+        switch (hh9Var.f) {
+            case 0:
+            case 2:
+            case 5:
+            case 6:
+                return false;
+            case 1:
+            case 3:
+            case 4:
+                return h49Var.r;
+            default:
+                return true;
+        }
     }
 
     @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231246);
-        long j = this.f;
-        long j2 = this.h;
-        String p = qx7.p(j, j2, false);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new c49(this, p));
-        ayb aybVar = this.e;
-        aa2 aa2Var = new aa2(context, null, false, aybVar);
-        this.w = aa2Var;
-        aa2Var.setOccupyStatusBar(!bm.R1());
-        if (j < 0) {
-            if (j2 != 0) {
-                TLRPC.TL_forumTopic f = getMessagesController().j4.f(-j, j2);
-                ps4.p(this.w.getAvatarImageView(), f, false, true, aybVar);
-                this.simpleActionBar.setTitle(f.title);
-            } else {
-                TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(-j));
-                this.w.setChatAvatar(M0);
-                this.simpleActionBar.setTitle(M0.title);
+    public final int b() {
+        return this.d.a0;
+    }
+
+    @Override
+    public final int d(int i) {
+        h49 h49Var = this.d;
+        if (i != h49Var.x && i != h49Var.M && i != h49Var.V && i != h49Var.R) {
+            if (i != h49Var.H && i != h49Var.I && i != h49Var.K && i != h49Var.J && i != h49Var.S && i != h49Var.T && i != h49Var.Y) {
+                if (i != h49Var.P && i != h49Var.X && i != h49Var.L && i != h49Var.U) {
+                    if (i == h49Var.W) {
+                        return 3;
+                    }
+                    if (i != h49Var.N && i != h49Var.O) {
+                        if (i == h49Var.y) {
+                            return 5;
+                        }
+                        if (i != h49Var.E && i != h49Var.Z) {
+                            if (i == h49Var.F || i == h49Var.G || i == h49Var.Q) {
+                                return 7;
+                            }
+                            return 0;
+                        }
+                        return 6;
+                    }
+                    return 4;
+                }
+                return 2;
             }
-        } else {
-            TLRPC.User X1 = getMessagesController().X1(Long.valueOf(j));
-            if (X1 != null) {
-                this.w.setUserAvatar(X1);
-                this.simpleActionBar.setTitle(by2.m(0, X1.first_name, X1.last_name));
-            }
+            return 1;
         }
-        cva cvaVar = this.simpleActionBar;
-        if (this.n) {
-            cvaVar.setSubtitle(ii6.M0(2131747537, null));
-            this.simpleActionBar.C(1, ii6.M0(2131745586, null), null, null);
-        } else {
-            cvaVar.setSubtitle(ii6.M0(2131751643, null));
-        }
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        eg9 eg9Var = new eg9(context, null);
-        this.b = eg9Var;
-        eg9Var.y1();
-        this.b.setSectionsDrawBackground(true);
-        frameLayout.addView(this.b, j3f.c(-1.0f, -1));
-        eg9 eg9Var2 = this.b;
-        d49 d49Var = new d49(this, context);
-        this.c = d49Var;
-        eg9Var2.setAdapter(d49Var);
-        this.b.setItemAnimator(null);
-        this.b.setLayoutAnimation(null);
-        this.b.setLayoutManager(new ys((byte) 14));
-        this.b.setOnItemClickListener(new is((ov7) this, context, (Object) p, (byte) 3));
-        this.a = frameLayout;
-        return this.fragmentView;
+        return 0;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == sv7.h0) {
-            try {
-                this.c.f();
-            } catch (Exception unused) {
-            }
-        }
-    }
-
-    @Override
-    public final eg9 getListViewForSimpleGlass() {
-        return this.b;
-    }
-
-    @Override
-    public final ayb getResourceProvider() {
-        return this.e;
-    }
-
-    @Override
-    public final ArrayList getThemeDescriptions() {
-        ArrayList arrayList = new ArrayList();
-        fc2 fc2Var = new fc2(this, (byte) 7);
-        arrayList.add(new izb(this.b, 0, new Class[]{cvb.class}, new String[]{"checkBox"}, (Drawable[]) null, (hzb) null, eyb.G6));
-        arrayList.add(new izb(this.b, 0, new Class[]{cvb.class}, new String[]{"checkBox"}, (Drawable[]) null, (hzb) null, eyb.H6));
-        arrayList.add(new izb(this.b, 0, new Class[]{blc.class}, new String[]{"statusColor"}, (Drawable[]) null, fc2Var, eyb.s6));
-        arrayList.add(new izb(this.b, 0, new Class[]{blc.class}, new String[]{"statusOnlineColor"}, (Drawable[]) null, fc2Var, eyb.h6));
-        return arrayList;
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    public final void n0(String str) {
-        this.c0 = true;
-        SharedPreferences.Editor edit = mj7.s1(this.currentAccount).Z3.edit();
-        SharedPreferences.Editor putBoolean = edit.putBoolean("custom_" + str, false);
-        putBoolean.remove("notify2_" + str).apply();
-        finishFragment();
-        e49 e49Var = this.s;
-        if (e49Var != null) {
-            e49Var.f();
-        }
-    }
-
-    public final void o0(int i, int i2, String str) {
-        SharedPreferences.Editor edit = mj7.s1(this.currentAccount).Z3.edit();
-        SharedPreferences.Editor putInt = edit.putInt("smart_max_count_" + str, i);
-        putInt.putInt("smart_delay_" + str, i2).apply();
-        d49 d49Var = this.c;
-        if (d49Var != null) {
-            d49Var.g(this.J);
-        }
-    }
-
-    @Override
-    public final void onActivityResultFragment(int i, int i2, Intent intent) {
+    public final void t(hh9 hh9Var, int i) {
+        int i2;
+        String h0;
         int i3;
-        Ringtone ringtone;
-        if (i2 == -1 && intent != null) {
-            Uri uri = (Uri) intent.getParcelableExtra("android.intent.extra.ringtone.PICKED_URI");
-            String str = null;
-            if (uri != null && (ringtone = RingtoneManager.getRingtone(a.b, uri)) != null) {
-                if (i == 13) {
-                    if (uri.equals(Settings.System.DEFAULT_RINGTONE_URI)) {
-                        str = ii6.M0(2131751558, null);
-                    } else {
-                        str = ringtone.getTitle(getParentActivity());
-                    }
-                } else if (uri.equals(Settings.System.DEFAULT_NOTIFICATION_URI)) {
-                    str = ii6.M0(2131744914, null);
+        int i4;
+        int i5;
+        String str;
+        int i6;
+        TLObject M0;
+        int i7;
+        boolean z;
+        int i8;
+        h49 h49Var = this.d;
+        cyb cybVar = h49Var.e;
+        long j = h49Var.h;
+        long j2 = h49Var.f;
+        int i9 = hh9Var.f;
+        View view = hh9Var.a;
+        boolean z2 = true;
+        boolean z3 = false;
+        switch (i9) {
+            case 0:
+                yl5 yl5Var = (yl5) view;
+                if (i == h49Var.x) {
+                    yl5Var.setText(ki6.M0(2131750425, null));
+                    return;
+                } else if (i == h49Var.M) {
+                    yl5Var.setText(ki6.M0(2131746281, null));
+                    return;
+                } else if (i == h49Var.V) {
+                    yl5Var.setText(ki6.M0(2131747546, null));
+                    return;
+                } else if (i == h49Var.R) {
+                    yl5Var.setText(ki6.M0(2131742833, null));
+                    return;
                 } else {
-                    str = ringtone.getTitle(getParentActivity());
+                    return;
                 }
-                ringtone.stop();
-            }
-            SharedPreferences.Editor edit = mj7.s1(this.currentAccount).Z3.edit();
-            String p = qx7.p(this.f, this.h, false);
-            if (i == 12) {
-                if (str != null) {
-                    edit.putString("sound_" + p, str);
-                    edit.putString("sound_path_" + p, uri.toString());
-                } else {
-                    edit.putString("sound_" + p, "NoSound");
-                    edit.putString("sound_path_" + p, "NoSound");
+            case 1:
+                ywb ywbVar = (ywb) view;
+                String p = sx7.p(j2, j, false);
+                i2 = ((e) h49Var).currentAccount;
+                SharedPreferences sharedPreferences = oj7.s1(i2).Z3;
+                if (i == h49Var.Y) {
+                    ywbVar.b(ki6.M0(2131745743, null), false);
+                    izb.X(ywbVar.getTextView(), gyb.k7, cybVar);
+                    return;
                 }
-                getNotificationsController().f(this.f, this.h);
-            } else if (i == 13) {
-                if (str != null) {
-                    edit.putString("ringtone_" + p, str);
-                    edit.putString("ringtone_path_" + p, uri.toString());
-                } else {
-                    edit.putString("ringtone_" + p, "NoSound");
-                    edit.putString("ringtone_path_" + p, "NoSound");
-                }
-            }
-            edit.apply();
-            d49 d49Var = this.c;
-            if (d49Var != null) {
-                if (i == 13) {
-                    i3 = this.S;
-                } else {
-                    i3 = this.H;
-                }
-                d49Var.g(i3);
-            }
-        }
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f49.onFragmentCreate():boolean");
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (!this.c0) {
-            String p = qx7.p(this.f, this.h, false);
-            SharedPreferences.Editor edit = mj7.s1(this.currentAccount).Z3.edit();
-            edit.putBoolean("custom_" + p, true).apply();
-        }
-        sv7.f(this.currentAccount).n(this, sv7.h0);
-    }
-
-    @Override
-    public final void onInsets(int i, int i2, int i3, int i4) {
-        super.onInsets(i, i2, i3, i4);
-        bm.y3(this.w.e, 0, ((org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() - bm.M(42.0f)) / 2) + this.mSystemInsets.b, bm.M(6.0f), 0);
-    }
-
-    @Override
-    public final void onThemeColorsChanged() {
-        try {
-            super.onThemeColorsChanged();
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void onViewCreated(View view) {
-        super.onViewCreated(view);
-        bm.E2(this.w.e);
-        if (!this.n) {
-            this.a.addView(this.w.e, j3f.e(42, 42, 53));
-        }
-        bm.y3(this.w.e, 0, ((org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() - bm.M(42.0f)) / 2) + this.mSystemInsets.b, bm.M(6.0f), 0);
-    }
-
-    public final void p0(Context context, String str, View view, int i) {
-        String str2;
-        int v0;
-        int v02;
-        int v03;
-        int v04;
-        int v05;
-        String str3;
-        if (view.isEnabled()) {
-            int i2 = this.Y;
-            ayb aybVar = this.e;
-            Parcelable parcelable = null;
-            if (i == i2) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, aybVar, context);
-                String M0 = ii6.M0(2131745741, null);
-                de deVar = alertDialog$Builder.a;
-                deVar.S = M0;
-                deVar.U = ii6.M0(2131745742, null);
-                alertDialog$Builder.j(ii6.M0(2131745757, null), new a49(this, str));
-                alertDialog$Builder.g(ii6.M0(2131752564, null), null);
-                showDialog(deVar);
-                TextView textView = (TextView) deVar.d(-1);
-                if (textView != null) {
-                    gzb.X(textView, eyb.k7, null);
-                }
-            } else if (i == this.H) {
-                Bundle bundle = new Bundle();
-                bundle.putLong("dialog_id", this.f);
-                bundle.putLong("topic_id", this.h);
-                presentFragment(new iy7(bundle, aybVar));
-            } else if (i == this.S) {
-                try {
-                    Intent intent = new Intent("android.intent.action.RINGTONE_PICKER");
-                    intent.putExtra("android.intent.extra.ringtone.TYPE", 1);
-                    intent.putExtra("android.intent.extra.ringtone.SHOW_DEFAULT", true);
-                    intent.putExtra("android.intent.extra.ringtone.SHOW_SILENT", true);
-                    intent.putExtra("android.intent.extra.ringtone.DEFAULT_URI", RingtoneManager.getDefaultUri(1));
-                    SharedPreferences sharedPreferences = mj7.s1(this.currentAccount).Z3;
-                    Uri uri = Settings.System.DEFAULT_NOTIFICATION_URI;
-                    if (uri != null) {
-                        str2 = uri.getPath();
-                    } else {
-                        str2 = null;
+                izb.X(ywbVar.getTextView(), gyb.A6, cybVar);
+                if (i == h49Var.H) {
+                    String string = sharedPreferences.getString(o40.j("sound_", p), ki6.M0(2131744914, null));
+                    long j3 = sharedPreferences.getLong("sound_document_id_" + p, 0L);
+                    if (j3 != 0) {
+                        TLRPC.Document c = h49Var.getMediaDataController().A0.c(j3);
+                        if (c == null) {
+                            h0 = ki6.M0(2131751638, null);
+                        } else {
+                            h0 = ky7.h0(c, c.file_name_fixed);
+                        }
+                        string = h0;
+                    } else if (string.equals("NoSound")) {
+                        string = ki6.M0(2131747797, null);
+                    } else if (string.equals("Default")) {
+                        string = ki6.M0(2131744914, null);
                     }
-                    String string = sharedPreferences.getString("ringtone_path_" + str, str2);
-                    if (string != null && !string.equals("NoSound")) {
-                        parcelable = string.equals(str2) ? uri : Uri.parse(string);
+                    ywbVar.c(ki6.M0(2131744917, null), string, false, true);
+                    return;
+                } else if (i == h49Var.S) {
+                    String string2 = sharedPreferences.getString(o40.j("ringtone_", p), ki6.M0(2131751558, null));
+                    if (string2.equals("NoSound")) {
+                        string2 = ki6.M0(2131747797, null);
                     }
-                    intent.putExtra("android.intent.extra.ringtone.EXISTING_URI", parcelable);
-                    startActivityForResult(intent, 13);
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                }
-            } else if (i == this.I) {
-                Activity parentActivity = getParentActivity();
-                Runnable runnable = new Runnable(this) {
-                    public final f49 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void run() {
-                        byte b = r2;
-                        f49 f49Var = this.b;
-                        switch (b) {
-                            case 0:
-                                d49 d49Var = f49Var.c;
-                                if (d49Var != null) {
-                                    d49Var.g(f49Var.I);
-                                    return;
-                                }
-                                return;
-                            case 1:
-                                d49 d49Var2 = f49Var.c;
-                                if (d49Var2 != null) {
-                                    d49Var2.g(f49Var.T);
-                                    return;
-                                }
-                                return;
-                            case 2:
-                                d49 d49Var3 = f49Var.c;
-                                if (d49Var3 != null) {
-                                    d49Var3.g(f49Var.K);
-                                    return;
-                                }
-                                return;
-                            default:
-                                d49 d49Var4 = f49Var.c;
-                                if (d49Var4 != null) {
-                                    d49Var4.g(f49Var.W);
-                                    return;
-                                }
-                                return;
+                    ywbVar.c(ki6.M0(2131742795, null), string2, false, false);
+                    return;
+                } else if (i == h49Var.I) {
+                    int g = g37.g("vibrate_", p, sharedPreferences, 0);
+                    if (g != 0 && g != 4) {
+                        if (g == 1) {
+                            String M02 = ki6.M0(2131743172, null);
+                            String M03 = ki6.M0(2131745000, null);
+                            if (h49Var.J == -1 && h49Var.K == -1) {
+                                z2 = false;
+                            }
+                            ywbVar.c(M02, M03, false, z2);
+                            return;
+                        } else if (g == 2) {
+                            String M04 = ki6.M0(2131743172, null);
+                            String M05 = ki6.M0(2131743170, null);
+                            if (h49Var.J == -1 && h49Var.K == -1) {
+                                z2 = false;
+                            }
+                            ywbVar.c(M04, M05, false, z2);
+                            return;
+                        } else if (g == 3) {
+                            String M06 = ki6.M0(2131743172, null);
+                            String M07 = ki6.M0(2131748441, null);
+                            if (h49Var.J == -1 && h49Var.K == -1) {
+                                z2 = false;
+                            }
+                            ywbVar.c(M06, M07, false, z2);
+                            return;
+                        } else {
+                            return;
                         }
                     }
-                };
-                Pattern pattern = dk.a;
-                long j = this.f;
-                if (j != 0) {
-                    str3 = e37.n(j, "vibrate_");
+                    String M08 = ki6.M0(2131743172, null);
+                    String M09 = ki6.M0(2131743171, null);
+                    if (h49Var.J == -1 && h49Var.K == -1) {
+                        z2 = false;
+                    }
+                    ywbVar.c(M08, M09, false, z2);
+                    return;
+                } else if (i == h49Var.K) {
+                    int g2 = g37.g("priority_", p, sharedPreferences, 3);
+                    if (g2 == 0) {
+                        ywbVar.c(ki6.M0(2131747548, null), ki6.M0(2131747525, null), false, false);
+                        return;
+                    } else if (g2 != 1 && g2 != 2) {
+                        if (g2 == 3) {
+                            ywbVar.c(ki6.M0(2131747548, null), ki6.M0(2131747522, null), false, false);
+                            return;
+                        } else if (g2 == 4) {
+                            ywbVar.c(ki6.M0(2131747548, null), ki6.M0(2131747524, null), false, false);
+                            return;
+                        } else if (g2 == 5) {
+                            ywbVar.c(ki6.M0(2131747548, null), ki6.M0(2131747523, null), false, false);
+                            return;
+                        } else {
+                            return;
+                        }
+                    } else {
+                        ywbVar.c(ki6.M0(2131747548, null), ki6.M0(2131747521, null), false, false);
+                        return;
+                    }
+                } else if (i == h49Var.J) {
+                    int g3 = g37.g("smart_max_count_", p, sharedPreferences, 2);
+                    int g4 = g37.g("smart_delay_", p, sharedPreferences, 180);
+                    if (g3 == 0) {
+                        String M010 = ki6.M0(2131744934, null);
+                        String M011 = ki6.M0(2131744933, null);
+                        if (h49Var.K == -1) {
+                            z2 = false;
+                        }
+                        ywbVar.c(M010, M011, false, z2);
+                        return;
+                    }
+                    String G = ki6.G(g4 / 60, "Minutes", new Object[0]);
+                    String M012 = ki6.M0(2131744934, null);
+                    String a0 = ki6.a0("SmartNotificationsInfo", null, 2131744932, Integer.valueOf(g3), G);
+                    if (h49Var.K == -1) {
+                        z2 = false;
+                    }
+                    ywbVar.c(M012, a0, false, z2);
+                    return;
+                } else if (i == h49Var.T) {
+                    int g5 = g37.g("calls_vibrate_", p, sharedPreferences, 0);
+                    if (g5 != 0 && g5 != 4) {
+                        if (g5 == 1) {
+                            ywbVar.c(ki6.M0(2131743172, null), ki6.M0(2131745000, null), false, true);
+                            return;
+                        } else if (g5 == 2) {
+                            ywbVar.c(ki6.M0(2131743172, null), ki6.M0(2131743170, null), false, true);
+                            return;
+                        } else if (g5 == 3) {
+                            ywbVar.c(ki6.M0(2131743172, null), ki6.M0(2131748441, null), false, true);
+                            return;
+                        } else {
+                            return;
+                        }
+                    }
+                    ywbVar.c(ki6.M0(2131743172, null), ki6.M0(2131743171, null), false, true);
+                    return;
                 } else {
-                    str3 = "vibrate_messages";
+                    return;
                 }
-                showDialog(dk.V(parentActivity, j, this.h, str3, runnable, this.e));
+            case 2:
+                qvb qvbVar = (qvb) view;
+                qvbVar.setFixedSize(0);
+                if (i == h49Var.P) {
+                    qvbVar.setText(ki6.M0(2131746280, null));
+                    return;
+                } else if (i == h49Var.X) {
+                    qvbVar.setText(ki6.M0(2131747544, null));
+                    return;
+                } else if (i == h49Var.L) {
+                    if (h49Var.K == -1) {
+                        qvbVar.setText("");
+                        return;
+                    } else {
+                        qvbVar.setText(ki6.M0(2131746513, null));
+                        return;
+                    }
+                } else if (i == h49Var.U) {
+                    qvbVar.setText(ki6.M0(2131742798, null));
+                    return;
+                } else {
+                    return;
+                }
+            case 3:
+                gvb gvbVar = (gvb) view;
+                String p2 = sx7.p(j2, j, false);
+                i3 = ((e) h49Var).currentAccount;
+                SharedPreferences sharedPreferences2 = oj7.s1(i3).Z3;
+                if (sharedPreferences2.contains("color_" + p2)) {
+                    i4 = g37.g("color_", p2, sharedPreferences2, -16776961);
+                } else if (si3.y(j2)) {
+                    i4 = sharedPreferences2.getInt("GroupLed", -16776961);
+                } else {
+                    i4 = sharedPreferences2.getInt("MessagesLed", -16776961);
+                }
+                int i10 = 0;
+                while (true) {
+                    if (i10 < 9) {
+                        if (gvb.f[i10] == i4) {
+                            i4 = gvb.e[i10];
+                        } else {
+                            i10++;
+                        }
+                    }
+                }
+                gvbVar.b(i4, ki6.M0(2131747545, null), false);
+                return;
+            case 4:
+                nb9 nb9Var = (nb9) view;
+                i5 = ((e) h49Var).currentAccount;
+                SharedPreferences sharedPreferences3 = oj7.s1(i5).Z3;
+                int g6 = g37.g("popup_", sx7.p(j2, j, false), sharedPreferences3, 0);
+                if (g6 == 0) {
+                    if (si3.y(j2)) {
+                        str = "popupGroup";
+                    } else {
+                        str = "popupAll";
+                    }
+                    if (sharedPreferences3.getInt(str, 0) != 0) {
+                        g6 = 1;
+                    } else {
+                        g6 = 2;
+                    }
+                }
+                if (i == h49Var.N) {
+                    String M013 = ki6.M0(2131746741, null);
+                    if (g6 == 1) {
+                        z3 = true;
+                    }
+                    nb9Var.c(M013, z3, true);
+                    nb9Var.setTag(1);
+                    return;
+                } else if (i == h49Var.O) {
+                    String M014 = ki6.M0(2131746742, null);
+                    if (g6 != 2) {
+                        z2 = false;
+                    }
+                    nb9Var.c(M014, z2, false);
+                    nb9Var.setTag(2);
+                    return;
+                } else {
+                    return;
+                }
+            case 5:
+                dlc dlcVar = (dlc) view;
+                if (si3.D(j2)) {
+                    i7 = ((e) h49Var).currentAccount;
+                    M0 = oj7.s1(i7).X1(Long.valueOf(j2));
+                } else {
+                    i6 = ((e) h49Var).currentAccount;
+                    M0 = oj7.s1(i6).M0(Long.valueOf(-j2));
+                }
+                dlcVar.a(null, M0);
+                return;
+            case 6:
+                cma cmaVar = (cma) view;
+                if (i > 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (i >= h49Var.a0 - 1) {
+                    z2 = false;
+                }
+                if (cmaVar.c != z || cmaVar.d != z2) {
+                    cmaVar.c = z;
+                    cmaVar.d = z2;
+                    int i11 = cmaVar.b;
+                    if (i11 == 0) {
+                        cmaVar.setBackground(null);
+                        return;
+                    } else {
+                        cmaVar.setBackgroundColor(i11);
+                        return;
+                    }
+                }
+                return;
+            case 7:
+                evb evbVar = (evb) view;
+                i8 = ((e) h49Var).currentAccount;
+                SharedPreferences sharedPreferences4 = oj7.s1(i8).Z3;
+                if (i == h49Var.F) {
+                    evbVar.f(ki6.M0(2131747566, null), h49Var.r, true);
+                    return;
+                } else if (i == h49Var.G) {
+                    String p3 = sx7.p(j2, j, false);
+                    evbVar.f(ki6.M0(2131748255, null), sharedPreferences4.getBoolean("content_preview_" + p3, true), true);
+                    return;
+                } else if (i == h49Var.Q) {
+                    String j4 = o40.j("stories_", sx7.p(j2, j, false));
+                    if (h49Var.b0 || (sharedPreferences4.contains("EnableAllStories") && sharedPreferences4.getBoolean("EnableAllStories", true))) {
+                        z3 = true;
+                    }
+                    evbVar.f(ki6.M0(2131744304, null), sharedPreferences4.getBoolean(j4, z3), true);
+                    return;
+                } else {
+                    return;
+                }
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final hh9 x(ViewGroup viewGroup, int i) {
+        View yl5Var;
+        cyb cybVar = this.d.e;
+        Context context = this.c;
+        switch (i) {
+            case 0:
+                yl5Var = new yl5(context, cybVar);
+                izb.h(gyb.X5, cybVar, yl5Var);
+                break;
+            case 1:
+                yl5Var = new ywb(0, cybVar, context);
+                izb.h(gyb.X5, cybVar, yl5Var);
+                break;
+            case 2:
+                yl5Var = new qvb(context, cybVar);
+                break;
+            case 3:
+                yl5Var = new gvb(context, cybVar);
+                izb.h(gyb.X5, cybVar, yl5Var);
+                break;
+            case 4:
+                yl5Var = new nb9(context, cybVar);
+                izb.h(gyb.X5, cybVar, yl5Var);
+                break;
+            case 5:
+                yl5Var = new dlc(context, cybVar);
+                izb.h(gyb.X5, cybVar, yl5Var);
+                break;
+            case 6:
+                yl5Var = new cma(context, (ss9) null);
+                break;
+            default:
+                yl5Var = new evb(context, cybVar);
+                izb.h(gyb.X5, cybVar, yl5Var);
+                break;
+        }
+        return g37.h(yl5Var, yl5Var, -1, -2);
+    }
+
+    @Override
+    public final void y(hh9 hh9Var) {
+        int i = hh9Var.f;
+        View view = hh9Var.a;
+        h49 h49Var = this.d;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        if (i != 4) {
+                            if (i != 7) {
+                                return;
+                            }
+                            evb evbVar = (evb) view;
+                            if (hh9Var.b() == h49Var.G) {
+                                evbVar.e(null, h49Var.r);
+                                return;
+                            } else if (hh9Var.b() == h49Var.Q) {
+                                evbVar.e(null, h49Var.r);
+                                return;
+                            } else {
+                                evbVar.e(null, true);
+                                return;
+                            }
+                        }
+                        ((nb9) view).b(null, h49Var.r);
+                        return;
+                    }
+                    ((gvb) view).a(null, h49Var.r);
+                    return;
+                }
+                ((qvb) view).c(null, h49Var.r);
+                return;
+            }
+            ywb ywbVar = (ywb) view;
+            if (hh9Var.b() == h49Var.Y) {
+                ywbVar.a(null, true);
+                return;
             } else {
-                int i3 = 2;
-                if (i == this.F) {
-                    cvb cvbVar = (cvb) view;
-                    boolean z = !cvbVar.e.h;
-                    this.r = z;
-                    cvbVar.setChecked(z);
-                    int childCount = this.b.getChildCount();
-                    ArrayList arrayList = new ArrayList();
-                    for (int i4 = 0; i4 < childCount; i4++) {
-                        of9 of9Var = (of9) this.b.V(this.b.getChildAt(i4));
-                        int i5 = of9Var.f;
-                        View view2 = of9Var.a;
-                        int b = of9Var.b();
-                        if (b != this.F && b != this.Y) {
-                            if (i5 != 0) {
-                                if (i5 != 1) {
-                                    if (i5 != 2) {
-                                        if (i5 != 3) {
-                                            if (i5 != 4) {
-                                                if (i5 == 7 && b == this.G) {
-                                                    ((cvb) view2).e(arrayList, this.r);
-                                                }
-                                            } else {
-                                                ((lb9) view2).b(arrayList, this.r);
-                                            }
-                                        } else {
-                                            ((evb) view2).a(arrayList, this.r);
-                                        }
-                                    } else {
-                                        ((ovb) view2).c(arrayList, this.r);
-                                    }
-                                } else {
-                                    ((wwb) view2).a(arrayList, this.r);
-                                }
-                            } else {
-                                ((wl5) view2).a(arrayList, this.r);
-                            }
-                        }
-                    }
-                    if (!arrayList.isEmpty()) {
-                        AnimatorSet animatorSet = this.d;
-                        if (animatorSet != null) {
-                            animatorSet.cancel();
-                        }
-                        AnimatorSet animatorSet2 = new AnimatorSet();
-                        this.d = animatorSet2;
-                        animatorSet2.playTogether(arrayList);
-                        this.d.addListener(new a19(this, (byte) 1));
-                        this.d.setDuration(150L);
-                        this.d.start();
-                    }
-                } else if (i == this.G) {
-                    cvb cvbVar2 = (cvb) view;
-                    Switch r3 = cvbVar2.e;
-                    mj7.s1(this.currentAccount).Z3.edit().putBoolean(o40.j("content_preview_", str), !r3.h).apply();
-                    cvbVar2.setChecked(!r3.h);
-                } else if (i == this.T) {
-                    showDialog(dk.V(getParentActivity(), this.f, this.h, o40.j("calls_vibrate_", str), new Runnable(this) {
-                        public final f49 b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void run() {
-                            byte b2 = r2;
-                            f49 f49Var = this.b;
-                            switch (b2) {
-                                case 0:
-                                    d49 d49Var = f49Var.c;
-                                    if (d49Var != null) {
-                                        d49Var.g(f49Var.I);
-                                        return;
-                                    }
-                                    return;
-                                case 1:
-                                    d49 d49Var2 = f49Var.c;
-                                    if (d49Var2 != null) {
-                                        d49Var2.g(f49Var.T);
-                                        return;
-                                    }
-                                    return;
-                                case 2:
-                                    d49 d49Var3 = f49Var.c;
-                                    if (d49Var3 != null) {
-                                        d49Var3.g(f49Var.K);
-                                        return;
-                                    }
-                                    return;
-                                default:
-                                    d49 d49Var4 = f49Var.c;
-                                    if (d49Var4 != null) {
-                                        d49Var4.g(f49Var.W);
-                                        return;
-                                    }
-                                    return;
-                            }
-                        }
-                    }, this.e));
-                } else if (i == this.K) {
-                    showDialog(dk.F(getParentActivity(), this.f, this.h, -1, new Runnable(this) {
-                        public final f49 b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void run() {
-                            byte b2 = r2;
-                            f49 f49Var = this.b;
-                            switch (b2) {
-                                case 0:
-                                    d49 d49Var = f49Var.c;
-                                    if (d49Var != null) {
-                                        d49Var.g(f49Var.I);
-                                        return;
-                                    }
-                                    return;
-                                case 1:
-                                    d49 d49Var2 = f49Var.c;
-                                    if (d49Var2 != null) {
-                                        d49Var2.g(f49Var.T);
-                                        return;
-                                    }
-                                    return;
-                                case 2:
-                                    d49 d49Var3 = f49Var.c;
-                                    if (d49Var3 != null) {
-                                        d49Var3.g(f49Var.K);
-                                        return;
-                                    }
-                                    return;
-                                default:
-                                    d49 d49Var4 = f49Var.c;
-                                    if (d49Var4 != null) {
-                                        d49Var4.g(f49Var.W);
-                                        return;
-                                    }
-                                    return;
-                            }
-                        }
-                    }, this.e));
-                } else if (i == this.J) {
-                    if (getParentActivity() != null) {
-                        SharedPreferences sharedPreferences2 = mj7.s1(this.currentAccount).Z3;
-                        int g = e37.g("smart_max_count_", str, sharedPreferences2, 2);
-                        int g2 = e37.g("smart_delay_", str, sharedPreferences2, 180);
-                        if (g != 0) {
-                            i3 = g;
-                        }
-                        Activity parentActivity2 = getParentActivity();
-                        a49 a49Var = new a49(this, str);
-                        Pattern pattern2 = dk.a;
-                        if (parentActivity2 != null) {
-                            int i6 = eyb.d5;
-                            if (aybVar != null) {
-                                v0 = aybVar.f(i6);
-                                v02 = aybVar.f(eyb.b5);
-                                aybVar.f(eyb.sj);
-                                aybVar.f(eyb.wj);
-                                aybVar.f(eyb.y8);
-                                aybVar.f(eyb.A8);
-                                aybVar.f(eyb.c6);
-                                v03 = aybVar.f(eyb.Bi);
-                                v04 = aybVar.f(eyb.xi);
-                                v05 = aybVar.f(eyb.zi);
-                            } else {
-                                v0 = eyb.v0(null, i6, false);
-                                v02 = eyb.v0(null, eyb.b5, false);
-                                eyb.v0(null, eyb.sj, false);
-                                eyb.v0(null, eyb.wj, false);
-                                eyb.v0(null, eyb.y8, false);
-                                eyb.v0(null, eyb.A8, false);
-                                eyb.v0(null, eyb.c6, false);
-                                v03 = eyb.v0(null, eyb.Bi, false);
-                                v04 = eyb.v0(null, eyb.xi, false);
-                                v05 = eyb.v0(null, eyb.zi, false);
-                            }
-                            int i7 = v04;
-                            int i8 = v05;
-                            ckd ckdVar = new ckd(parentActivity2, aybVar);
-                            Object obj = ckdVar.a;
-                            ((vy0) obj).u0 = false;
-                            py7 py7Var = new py7(parentActivity2, aybVar);
-                            py7Var.setMinValue(0);
-                            py7Var.setMaxValue(10);
-                            py7Var.setTextColor(v0);
-                            py7Var.setValue(i3 - 1);
-                            py7Var.setWrapSelectorWheel(false);
-                            py7Var.setFormatter(new e((byte) 28));
-                            py7 py7Var2 = new py7(parentActivity2, aybVar);
-                            py7Var2.setMinValue(0);
-                            py7Var2.setMaxValue(10);
-                            py7Var2.setTextColor(v0);
-                            py7Var2.setValue((g2 / 60) - 1);
-                            py7Var2.setWrapSelectorWheel(false);
-                            py7Var2.setFormatter(new e((byte) 29));
-                            py7 py7Var3 = new py7(parentActivity2, aybVar);
-                            py7Var3.setMinValue(0);
-                            py7Var3.setMaxValue(0);
-                            py7Var3.setTextColor(v0);
-                            py7Var3.setValue(0);
-                            py7Var3.setWrapSelectorWheel(false);
-                            py7Var3.setFormatter(new vg((byte) 0));
-                            ui uiVar = new ui(parentActivity2, py7Var, py7Var2, py7Var3, (byte) 5);
-                            uiVar.setOrientation(1);
-                            FrameLayout frameLayout = new FrameLayout(parentActivity2);
-                            uiVar.addView(frameLayout, j3f.t(-1, -2, 51, 22, 0, 0, 4));
-                            TextView textView2 = new TextView(parentActivity2);
-                            textView2.setText(ii6.M0(2131747763, null));
-                            textView2.setTextColor(v0);
-                            zu2.r(textView2, 1, 20.0f);
-                            frameLayout.addView(textView2, j3f.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
-                            textView2.setOnTouchListener(new s8((byte) 5));
-                            LinearLayout linearLayout = new LinearLayout(parentActivity2);
-                            linearLayout.setOrientation(0);
-                            linearLayout.setWeightSum(1.0f);
-                            uiVar.addView(linearLayout, j3f.q(-1, -2, 1.0f, 0, 0, 12, 0, 12));
-                            ac acVar = new ac(parentActivity2, (byte) 5);
-                            linearLayout.addView(py7Var, j3f.l(0.4f, 0, 270));
-                            linearLayout.addView(py7Var3, j3f.p(0, -2, 0.2f, 16));
-                            linearLayout.addView(py7Var2, j3f.l(0.4f, 0, 270));
-                            acVar.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
-                            acVar.setGravity(17);
-                            acVar.setTextColor(v03);
-                            acVar.setTextSize(1, 14.0f);
-                            acVar.setTypeface(bm.o());
-                            int M = bm.M(8.0f);
-                            acVar.setBackgroundDrawable(eyb.g0(M, M, M, M, i7, i8, i8));
-                            acVar.setText(ii6.M0(2131753852, null));
-                            uiVar.addView(acVar, j3f.t(-1, 48, 83, 16, 15, 16, 16));
-                            vg vgVar = new vg((byte) 18);
-                            py7Var.setOnValueChangedListener(vgVar);
-                            py7Var2.setOnValueChangedListener(vgVar);
-                            acVar.setOnClickListener(new wg(py7Var, py7Var2, a49Var, ckdVar, (byte) 0));
-                            vy0 vy0Var = (vy0) obj;
-                            vy0Var.N = uiVar;
-                            vy0Var.show();
-                            vy0Var.o0(v02);
-                            vy0Var.H(v02);
-                        }
-                    }
-                } else if (i == this.W) {
-                    if (getParentActivity() != null) {
-                        showDialog(dk.t(getParentActivity(), this.f, this.h, -1, new Runnable(this) {
-                            public final f49 b;
-
-                            {
-                                this.b = this;
-                            }
-
-                            @Override
-                            public final void run() {
-                                byte b2 = r2;
-                                f49 f49Var = this.b;
-                                switch (b2) {
-                                    case 0:
-                                        d49 d49Var = f49Var.c;
-                                        if (d49Var != null) {
-                                            d49Var.g(f49Var.I);
-                                            return;
-                                        }
-                                        return;
-                                    case 1:
-                                        d49 d49Var2 = f49Var.c;
-                                        if (d49Var2 != null) {
-                                            d49Var2.g(f49Var.T);
-                                            return;
-                                        }
-                                        return;
-                                    case 2:
-                                        d49 d49Var3 = f49Var.c;
-                                        if (d49Var3 != null) {
-                                            d49Var3.g(f49Var.K);
-                                            return;
-                                        }
-                                        return;
-                                    default:
-                                        d49 d49Var4 = f49Var.c;
-                                        if (d49Var4 != null) {
-                                            d49Var4.g(f49Var.W);
-                                            return;
-                                        }
-                                        return;
-                                }
-                            }
-                        }, this.e));
-                    }
-                } else if (i == this.N) {
-                    mj7.s1(this.currentAccount).Z3.edit().putInt("popup_" + str, 1).apply();
-                    ((lb9) view).a(true, true);
-                    View findViewWithTag = this.b.findViewWithTag(2);
-                    if (findViewWithTag != null) {
-                        ((lb9) findViewWithTag).a(false, true);
-                    }
-                } else if (i == this.O) {
-                    mj7.s1(this.currentAccount).Z3.edit().putInt("popup_" + str, 2).apply();
-                    ((lb9) view).a(true, true);
-                    View findViewWithTag2 = this.b.findViewWithTag(1);
-                    if (findViewWithTag2 != null) {
-                        ((lb9) findViewWithTag2).a(false, true);
-                    }
-                } else if (i == this.Q) {
-                    cvb cvbVar3 = (cvb) view;
-                    boolean z2 = cvbVar3.e.h;
-                    boolean z3 = !z2;
-                    cvbVar3.setChecked(z3);
-                    SharedPreferences.Editor edit = mj7.s1(this.currentAccount).Z3.edit();
-                    if (this.b0 && !z2) {
-                        edit.remove("stories_" + str);
-                    } else {
-                        edit.putBoolean("stories_" + str, z3);
-                    }
-                    edit.apply();
-                    getNotificationsController().c0(this.f, this.h, true);
-                }
+                ywbVar.a(null, h49Var.r);
+                return;
             }
         }
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+        ((yl5) view).a(null, h49Var.r);
     }
 }

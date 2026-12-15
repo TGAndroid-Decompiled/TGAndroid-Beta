@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class ld extends dxb {
+public final class ld extends fxb {
     public final byte d;
 
     public ld(Context context, byte b) {
@@ -60,19 +60,19 @@ public final class ld extends dxb {
         switch (this.d) {
             case 0:
                 super.setTextColor(i);
-                setBackground(eyb.G0(bm.M(20.0f), i));
+                setBackground(gyb.G0(bm.M(20.0f), i));
                 return;
             case 1:
                 super.setTextColor(i);
-                setBackground(eyb.G0(bm.M(20.0f), i));
+                setBackground(gyb.G0(bm.M(20.0f), i));
                 return;
             case 2:
                 super.setTextColor(i);
-                setBackground(eyb.G0(bm.M(20.0f), i));
+                setBackground(gyb.G0(bm.M(20.0f), i));
                 return;
             default:
                 super.setTextColor(i);
-                setBackgroundDrawable(eyb.G0(bm.M(20.0f), i));
+                setBackgroundDrawable(gyb.G0(bm.M(20.0f), i));
                 return;
         }
     }

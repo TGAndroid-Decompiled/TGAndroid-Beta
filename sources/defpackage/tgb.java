@@ -1,38 +1,25 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-public final class tgb extends ff8 {
-    public final ugb G3;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stories;
+public final class tgb {
+    public int a;
+    public View b;
 
-    public tgb(ugb ugbVar, Context context, qmb qmbVar, df8 df8Var, s83 s83Var) {
-        super(context, qmbVar, df8Var, s83Var);
-        this.G3 = ugbVar;
+    public tgb() {
+        ConnectionsManager.generateClassGuid();
     }
 
-    @Override
-    public final void invalidate() {
-        if (cp5.c) {
-            cp5.b.add(this);
-        } else {
-            super.invalidate();
-        }
-    }
-
-    @Override
-    public final boolean w0() {
-        if (getParent() != null && ((Integer) ((View) getParent()).getTag()).intValue() == this.G3.f.getCurrentItem()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (cp5.c) {
-            cp5.b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
-        }
+    public final void a(long j, View view, rgb rgbVar) {
+        int i = ilc.t0;
+        this.a = i;
+        this.b = view;
+        oj7 s1 = oj7.s1(i);
+        s1.O1().g0(j, true);
+        view.invalidate();
+        TL_stories.TL_stories_getPeerStories tL_stories_getPeerStories = new TL_stories.TL_stories_getPeerStories();
+        tL_stories_getPeerStories.peer = oj7.s1(this.a).j1(j);
+        ConnectionsManager.getInstance(this.a).sendRequest(tL_stories_getPeerStories, new hu2(this, j, view, rgbVar, s1, (byte) 3));
     }
 }

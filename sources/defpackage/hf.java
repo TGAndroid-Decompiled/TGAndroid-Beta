@@ -20,13 +20,13 @@ public final class hf implements Runnable {
         int i = this.b;
         switch (b) {
             case 0:
-                mj7.s1(i).Z3(updates, false);
+                oj7.s1(i).Z3(updates, false);
                 return;
             case 1:
                 ConnectionsManager.lambda$onUnparsedMessageReceived$12(i, updates);
                 return;
             default:
-                mj7.s1(i).Z3(updates, false);
+                oj7.s1(i).Z3(updates, false);
                 return;
         }
     }

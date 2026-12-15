@@ -12,7 +12,7 @@ import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
 import java.util.HashSet;
-public final class jr4 extends FrameLayout implements xxb {
+public final class jr4 extends FrameLayout implements zxb {
     public float E;
     public boolean F;
     public ValueAnimator G;
@@ -138,7 +138,7 @@ public final class jr4 extends FrameLayout implements xxb {
         StringBuilder sb = new StringBuilder();
         sb.append((Object) this.b.i);
         if (this.y > 0) {
-            str = ", ".concat(ii6.G(this.y, "Chats", new Object[0]));
+            str = ", ".concat(ki6.G(this.y, "Chats", new Object[0]));
         } else {
             str = "";
         }
@@ -176,27 +176,27 @@ public final class jr4 extends FrameLayout implements xxb {
         io ioVar = this.b;
         Paint paint = this.a;
         if (paint != null && ioVar != null) {
-            int i = eyb.xi;
-            int v0 = eyb.v0(null, i, false);
-            if (v0 != this.I || this.J != eyb.I.o()) {
+            int i = gyb.xi;
+            int v0 = gyb.v0(null, i, false);
+            if (v0 != this.I || this.J != gyb.I.o()) {
                 this.I = v0;
-                this.J = eyb.I.o();
+                this.J = gyb.I.o();
                 View view = this.f;
                 if (view != null) {
-                    view.setBackground(wxb.d(0, wxb.b(v0), 8.0f));
+                    view.setBackground(yxb.d(0, yxb.b(v0), 8.0f));
                 }
                 if (shapeDrawable != null) {
                     shapeDrawable.getPaint().setColor(v0);
                     shapeDrawable.invalidateSelf();
                 }
             }
-            int i2 = eyb.Bi;
-            paint.setColor(eyb.v0(null, i2, false));
-            ioVar.u(eyb.v0(null, i2, false));
+            int i2 = gyb.Bi;
+            paint.setColor(gyb.v0(null, i2, false));
+            ioVar.u(gyb.v0(null, i2, false));
             try {
                 io ioVar2 = this.c;
                 if (ioVar2 != null) {
-                    ioVar2.u(eyb.v0(null, i, false));
+                    ioVar2.u(gyb.v0(null, i, false));
                 }
             } catch (Exception e) {
                 cg4.g(e, true);

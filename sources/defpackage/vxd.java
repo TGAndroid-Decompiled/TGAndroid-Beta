@@ -1,20 +1,15 @@
 package defpackage;
+public final class vxd {
+    public static final vxd a;
+    public static final vxd[] b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class vxd extends c4 {
-    public static final Parcelable.Creator<vxd> CREATOR = new bwd((byte) 10);
-    public final int a;
-
-    public vxd(int i) {
-        this.a = i;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new vxd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        o9f.s(parcel, r);
+    public static vxd[] values() {
+        return (vxd[]) b.clone();
     }
 }

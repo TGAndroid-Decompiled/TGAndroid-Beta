@@ -8,7 +8,7 @@ import android.view.View;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_feed;
 import org.telegram.ui.ActionBar.e;
-public final class rs1 extends ftc {
+public final class rs1 extends htc {
     public final byte W;
     public final Object a0;
 
@@ -71,17 +71,17 @@ public final class rs1 extends ftc {
                 }
                 return false;
             case 4:
-                nt7 nt7Var = (nt7) this.a0;
-                jt7[] jt7VarArr = nt7Var.b;
-                int length = jt7VarArr.length;
+                pt7 pt7Var = (pt7) this.a0;
+                lt7[] lt7VarArr = pt7Var.b;
+                int length = lt7VarArr.length;
                 int i = 0;
                 while (true) {
                     if (i < length) {
-                        it7 it7Var = jt7VarArr[i].g;
-                        if (!dt8.B(it7Var) || !it7Var.v3) {
+                        kt7 kt7Var = lt7VarArr[i].g;
+                        if (!ft8.B(kt7Var) || !kt7Var.v3) {
                             i++;
                         }
-                    } else if (!nt7Var.b1(false)) {
+                    } else if (!pt7Var.b1(false)) {
                         return true;
                     }
                 }
@@ -117,9 +117,9 @@ public final class rs1 extends ftc {
     public final void s(View view, View view2, int i, int i2) {
         switch (this.W) {
             case 8:
-                bkb bkbVar = (bkb) this.a0;
-                if (bkbVar.d) {
-                    bkbVar.A0();
+                dkb dkbVar = (dkb) this.a0;
+                if (dkbVar.d) {
+                    dkbVar.A0();
                     return;
                 }
                 return;
@@ -144,18 +144,18 @@ public final class rs1 extends ftc {
 
     @Override
     public final void v() {
-        nk9 nk9Var;
+        pk9 pk9Var;
         switch (this.W) {
             case 4:
-                nt7 nt7Var = (nt7) this.a0;
-                if (nt7Var.N && TextUtils.isEmpty(nt7Var.R)) {
-                    nt7Var.y0();
+                pt7 pt7Var = (pt7) this.a0;
+                if (pt7Var.N && TextUtils.isEmpty(pt7Var.R)) {
+                    pt7Var.y0();
                     return;
                 }
                 return;
             case 7:
-                if ((getCurrentView() instanceof ok9) && (nk9Var = ((ok9) getCurrentView()).n) != null) {
-                    bm.w1(nk9Var);
+                if ((getCurrentView() instanceof qk9) && (pk9Var = ((qk9) getCurrentView()).n) != null) {
+                    bm.w1(pk9Var);
                     return;
                 }
                 return;
@@ -191,43 +191,43 @@ public final class rs1 extends ftc {
                 b04.y1 = rs1Var2.getCurrentPosition();
                 return;
             case 3:
-                ((hr7) obj).b.invalidate();
+                ((jr7) obj).b.invalidate();
                 return;
             case 4:
-                nt7 nt7Var = (nt7) obj;
-                bt7 bt7Var = nt7Var.y;
-                if (bt7Var != null && (rs1Var = nt7Var.x) != null && !bt7Var.Q) {
+                pt7 pt7Var = (pt7) obj;
+                dt7 dt7Var = pt7Var.y;
+                if (dt7Var != null && (rs1Var = pt7Var.x) != null && !dt7Var.Q) {
                     int currentPosition = rs1Var.getCurrentPosition();
-                    float positionAnimated = nt7Var.x.getPositionAnimated();
+                    float positionAnimated = pt7Var.x.getPositionAnimated();
                     float f = currentPosition;
                     float abs = Math.abs(positionAnimated - f);
                     int i2 = (abs > 0.001f ? 1 : (abs == 0.001f ? 0 : -1));
-                    bt7 bt7Var2 = nt7Var.y;
+                    dt7 dt7Var2 = pt7Var.y;
                     if (i2 < 0) {
-                        bt7Var2.j(1.0f, currentPosition);
+                        dt7Var2.j(1.0f, currentPosition);
                     } else {
                         if (positionAnimated > f) {
                             i = currentPosition + 1;
                         } else {
                             i = currentPosition - 1;
                         }
-                        bt7Var2.j(abs, i);
+                        dt7Var2.j(abs, i);
                     }
                 }
-                nt7Var.f2();
+                pt7Var.f2();
                 int currentPosition2 = getCurrentPosition();
-                nt7Var.E1(currentPosition2);
-                if (currentPosition2 != nt7Var.f0 && (currentPosition2 == 0 || currentPosition2 == 1)) {
-                    nt7Var.f0 = currentPosition2;
-                    if (!nt7Var.g0) {
-                        nt7Var.h0 = true;
-                        int a0 = nt7.a0(nt7Var);
+                pt7Var.E1(currentPosition2);
+                if (currentPosition2 != pt7Var.f0 && (currentPosition2 == 0 || currentPosition2 == 1)) {
+                    pt7Var.f0 = currentPosition2;
+                    if (!pt7Var.g0) {
+                        pt7Var.h0 = true;
+                        int a0 = pt7.a0(pt7Var);
                         if (currentPosition2 == 1) {
                             z2 = true;
                         } else {
                             z2 = false;
                         }
-                        fu7 e = fu7.e(a0);
+                        hu7 e = hu7.e(a0);
                         if (e.c != z2) {
                             e.c = z2;
                             e.q(a0);
@@ -237,49 +237,49 @@ public final class rs1 extends ftc {
                         }
                     }
                 }
-                if (currentPosition2 != nt7Var.e0) {
-                    nt7Var.e0 = currentPosition2;
-                    nt7Var.w1(currentPosition2);
-                    nt7Var.W1(currentPosition2);
-                    nt7Var.c2(currentPosition2, true);
-                    nt7Var.a2(true);
+                if (currentPosition2 != pt7Var.e0) {
+                    pt7Var.e0 = currentPosition2;
+                    pt7Var.w1(currentPosition2);
+                    pt7Var.W1(currentPosition2);
+                    pt7Var.c2(currentPosition2, true);
+                    pt7Var.a2(true);
                     return;
                 }
                 return;
             case 5:
-                yc8 yc8Var = (yc8) obj;
-                float positionAnimated2 = yc8Var.J.getPositionAnimated();
-                yc8Var.N.setSelected(positionAnimated2);
-                yc8Var.e.setProgressToGradient(1.0f - o4f.a((positionAnimated2 - 0.333333f) / 0.333333f, 0.0f, 1.0f));
-                yc8Var.L0();
-                rc8 G0 = yc8Var.G0();
-                o61 o61Var = yc8Var.R;
-                if (o61Var != null && G0 != null && G0 != yc8Var.S) {
-                    yc8Var.S = G0;
+                ad8 ad8Var = (ad8) obj;
+                float positionAnimated2 = ad8Var.J.getPositionAnimated();
+                ad8Var.N.setSelected(positionAnimated2);
+                ad8Var.e.setProgressToGradient(1.0f - q4f.a((positionAnimated2 - 0.333333f) / 0.333333f, 0.0f, 1.0f));
+                ad8Var.L0();
+                tc8 G0 = ad8Var.G0();
+                o61 o61Var = ad8Var.R;
+                if (o61Var != null && G0 != null && G0 != ad8Var.S) {
+                    ad8Var.S = G0;
                     rq4 rq4Var = G0.e;
                     o61Var.i((CharSequence) rq4Var.b, true, true);
-                    yc8Var.R.g((SpannableStringBuilder) rq4Var.c, true);
+                    ad8Var.R.g((SpannableStringBuilder) rq4Var.c, true);
                     return;
                 }
                 return;
             case 6:
-                ((er8) obj).e();
+                ((gr8) obj).e();
                 return;
             case 7:
-                ((pk9) obj).b.invalidate();
+                ((rk9) obj).b.invalidate();
                 return;
             case 8:
-                ((bkb) obj).b.invalidate();
+                ((dkb) obj).b.invalidate();
                 return;
             case 9:
-                ((u3c) obj).e();
+                ((w3c) obj).e();
                 return;
             default:
-                k1d k1dVar = (k1d) obj;
-                k1dVar.k1();
-                p3d p3dVar = k1dVar.p0;
-                if (p3dVar != null && p3dVar.i1) {
-                    p3dVar.h0();
+                m1d m1dVar = (m1d) obj;
+                m1dVar.k1();
+                r3d r3dVar = m1dVar.p0;
+                if (r3dVar != null && r3dVar.i1) {
+                    r3dVar.h0();
                     return;
                 }
                 return;
@@ -288,16 +288,16 @@ public final class rs1 extends ftc {
 
     @Override
     public final void y(int i) {
-        e4d e4dVar;
+        g4d g4dVar;
         switch (this.W) {
             case 10:
-                k1d k1dVar = (k1d) this.a0;
-                k1dVar.k0 = i;
-                if (i != 1 && (e4dVar = k1dVar.o0) != null) {
-                    e4dVar.b(false);
+                m1d m1dVar = (m1d) this.a0;
+                m1dVar.k0 = i;
+                if (i != 1 && (g4dVar = m1dVar.o0) != null) {
+                    g4dVar.b(false);
                 }
                 if (i == 1) {
-                    k1dVar.x0.post(new rzc(k1dVar, (byte) 9));
+                    m1dVar.x0.post(new tzc(m1dVar, (byte) 9));
                     return;
                 }
                 return;
@@ -306,8 +306,8 @@ public final class rs1 extends ftc {
         }
     }
 
-    public rs1(e eVar, Context context, ayb aybVar, byte b) {
-        super(context, aybVar);
+    public rs1(e eVar, Context context, cyb cybVar, byte b) {
+        super(context, cybVar);
         this.W = b;
         this.a0 = eVar;
     }

@@ -1,117 +1,112 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.IBinder;
-import android.os.Message;
-import android.support.v4.media.MediaDescriptionCompat;
-import android.support.v4.media.MediaMetadataCompat;
+import android.app.PendingIntent;
+import android.content.Context;
 import android.support.v4.media.session.PlaybackStateCompat;
-public final class d17 implements IBinder.DeathRecipient {
-    public final cv6 a = new cv6(this);
-    public md3 b;
-    public dv6 c;
-    public final byte d;
-    public final dq e;
+import android.support.v4.media.session.a;
+import android.util.Log;
+import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityManager;
+import android.view.animation.Interpolator;
+public final class d17 implements View.OnClickListener {
+    public final byte a;
+    public final i17 b;
 
-    public d17(dq dqVar, byte b) {
-        this.d = b;
-        this.e = dqVar;
-    }
-
-    public final void a(MediaMetadataCompat mediaMetadataCompat) {
-        byte b = this.d;
-        MediaDescriptionCompat mediaDescriptionCompat = null;
-        dq dqVar = this.e;
-        switch (b) {
-            case 0:
-                g17 g17Var = (g17) dqVar;
-                if (mediaMetadataCompat != null) {
-                    mediaDescriptionCompat = mediaMetadataCompat.a();
-                }
-                g17Var.m0 = mediaDescriptionCompat;
-                g17Var.r();
-                g17Var.q(false);
-                return;
-            default:
-                b27 b27Var = (b27) dqVar;
-                if (mediaMetadataCompat != null) {
-                    mediaDescriptionCompat = mediaMetadataCompat.a();
-                }
-                b27Var.c0 = mediaDescriptionCompat;
-                b27Var.f();
-                b27Var.k();
-                return;
-        }
-    }
-
-    public final void b(PlaybackStateCompat playbackStateCompat) {
-        switch (this.d) {
-            case 0:
-                g17 g17Var = (g17) this.e;
-                g17Var.l0 = playbackStateCompat;
-                g17Var.q(false);
-                return;
-            default:
-                return;
-        }
+    public d17(i17 i17Var, byte b) {
+        this.a = b;
+        this.b = i17Var;
     }
 
     @Override
-    public final void binderDied() {
-        e(8, null, null);
-    }
-
-    public final void d() {
-        byte b = this.d;
-        dq dqVar = this.e;
+    public final void onClick(View view) {
+        PlaybackStateCompat playbackStateCompat;
+        PendingIntent sessionActivity;
+        Interpolator interpolator;
+        byte b = this.a;
+        int i = 0;
+        int i2 = 1;
+        i17 i17Var = this.b;
         switch (b) {
             case 0:
-                g17 g17Var = (g17) dqVar;
-                yt4 yt4Var = g17Var.j0;
-                if (yt4Var != null) {
-                    yt4Var.l0(g17Var.k0);
-                    g17Var.j0 = null;
-                    return;
+                Context context = i17Var.s;
+                AccessibilityManager accessibilityManager = i17Var.E0;
+                int id = view.getId();
+                if (id != 16908313 && id != 16908314) {
+                    if (id == 2131296555) {
+                        yt4 yt4Var = i17Var.j0;
+                        if (yt4Var != null && (playbackStateCompat = i17Var.l0) != null) {
+                            if (playbackStateCompat.a == 3) {
+                                long j = playbackStateCompat.e;
+                                if ((514 & j) != 0) {
+                                    yt4Var.M().a.pause();
+                                    i = 2131689658;
+                                } else if ((j & 1) != 0) {
+                                    yt4Var.M().a.stop();
+                                    i = 2131689660;
+                                }
+                            } else if ((playbackStateCompat.e & 516) != 0) {
+                                yt4Var.M().a.play();
+                                i = 2131689659;
+                            }
+                            if (accessibilityManager != null && accessibilityManager.isEnabled() && i != 0) {
+                                AccessibilityEvent obtain = AccessibilityEvent.obtain(16384);
+                                obtain.setPackageName(context.getPackageName());
+                                obtain.setClassName(d17.class.getName());
+                                obtain.getText().add(context.getString(i));
+                                accessibilityManager.sendAccessibilityEvent(obtain);
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    } else if (id == 2131296553) {
+                        i17Var.dismiss();
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+                if (i17Var.r.g()) {
+                    r27 r27Var = i17Var.h;
+                    if (id == 16908313) {
+                        i2 = 2;
+                    }
+                    r27Var.getClass();
+                    r27.j(i2);
+                }
+                i17Var.dismiss();
+                return;
+            case 1:
+                i17Var.dismiss();
+                return;
+            case 2:
+                yt4 yt4Var2 = i17Var.j0;
+                if (yt4Var2 != null && (sessionActivity = ((a) yt4Var2.b).a.getSessionActivity()) != null) {
+                    try {
+                        sessionActivity.send();
+                        i17Var.dismiss();
+                        return;
+                    } catch (PendingIntent.CanceledException unused) {
+                        Log.e("MediaRouteCtrlDialog", sessionActivity + " was not sent, it had been canceled.");
+                        return;
+                    }
                 }
                 return;
             default:
-                b27 b27Var = (b27) dqVar;
-                yt4 yt4Var2 = b27Var.a0;
-                if (yt4Var2 != null) {
-                    yt4Var2.l0(b27Var.b0);
-                    b27Var.a0 = null;
-                    return;
+                boolean z = i17Var.v0;
+                i17Var.v0 = !z;
+                if (!z) {
+                    i17Var.V.setVisibility(0);
                 }
+                if (i17Var.v0) {
+                    interpolator = i17Var.C0;
+                } else {
+                    interpolator = i17Var.D0;
+                }
+                i17Var.B0 = interpolator;
+                i17Var.t(true);
                 return;
         }
-    }
-
-    public final void e(int i, Object obj, Bundle bundle) {
-        md3 md3Var = this.b;
-        if (md3Var != null) {
-            Message obtainMessage = md3Var.obtainMessage(i, obj);
-            obtainMessage.setData(bundle);
-            obtainMessage.sendToTarget();
-        }
-    }
-
-    public final void f(Handler handler) {
-        if (handler == null) {
-            md3 md3Var = this.b;
-            if (md3Var != null) {
-                md3Var.b = false;
-                md3Var.removeCallbacksAndMessages(null);
-                this.b = null;
-                return;
-            }
-            return;
-        }
-        md3 md3Var2 = new md3(this, handler.getLooper());
-        this.b = md3Var2;
-        md3Var2.b = true;
-    }
-
-    public final void c(PlaybackStateCompat playbackStateCompat) {
     }
 }

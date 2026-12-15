@@ -46,7 +46,7 @@ public abstract class rz2 extends yg0 {
             do {
                 unsafe = cy.a;
                 j = yr3.n;
-            } while (unsafe.getObjectVolatile(yr3Var, j) == xhc.b);
+            } while (unsafe.getObjectVolatile(yr3Var, j) == zhc.b);
             Object objectVolatile = unsafe.getObjectVolatile(yr3Var, j);
             if (objectVolatile instanceof jc1) {
                 jc1Var = (jc1) objectVolatile;

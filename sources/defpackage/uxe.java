@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class uxe {
-    public static final java.lang.Object a(defpackage.lq4 r8, defpackage.ox8 r9, boolean r10, defpackage.rz2 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uxe.a(lq4, ox8, boolean, rz2):java.lang.Object");
+public final class uxe implements iz7 {
+    public static final uxe a = new Object();
+
+    static {
+        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

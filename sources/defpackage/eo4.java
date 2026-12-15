@@ -13,8 +13,8 @@ public final class eo4 {
     public final int h;
     public final int i;
     public final long j;
-    public final v37 k;
-    public final lm7 l;
+    public final x37 k;
+    public final nm7 l;
 
     public eo4(int i, byte[] bArr) {
         nf1 nf1Var = new nf1(bArr.length, bArr);
@@ -94,29 +94,29 @@ public final class eo4 {
         return (j * 1000000) / this.e;
     }
 
-    public final is4 c(byte[] bArr, lm7 lm7Var) {
+    public final is4 c(byte[] bArr, nm7 nm7Var) {
         bArr[4] = Byte.MIN_VALUE;
         int i = this.d;
         if (i <= 0) {
             i = -1;
         }
-        lm7 lm7Var2 = this.l;
-        if (lm7Var2 != null) {
-            lm7Var = lm7Var2.b(lm7Var);
+        nm7 nm7Var2 = this.l;
+        if (nm7Var2 != null) {
+            nm7Var = nm7Var2.b(nm7Var);
         }
         hs4 hs4Var = new hs4();
-        hs4Var.s = um7.n("audio/flac");
+        hs4Var.s = wm7.n("audio/flac");
         hs4Var.t = i;
         hs4Var.M = this.g;
         hs4Var.O = this.e;
-        String str = pmc.a;
-        hs4Var.P = pmc.F(this.h, ByteOrder.LITTLE_ENDIAN);
+        String str = smc.a;
+        hs4Var.P = smc.F(this.h, ByteOrder.LITTLE_ENDIAN);
         hs4Var.v = Collections.singletonList(bArr);
-        hs4Var.l = lm7Var;
+        hs4Var.l = nm7Var;
         return new is4(hs4Var);
     }
 
-    public eo4(int i, int i2, int i3, int i4, int i5, int i6, int i7, long j, v37 v37Var, lm7 lm7Var) {
+    public eo4(int i, int i2, int i3, int i4, int i5, int i6, int i7, long j, x37 x37Var, nm7 nm7Var) {
         this.a = i;
         this.b = i2;
         this.c = i3;
@@ -127,7 +127,7 @@ public final class eo4 {
         this.h = i7;
         this.i = a(i7);
         this.j = j;
-        this.k = v37Var;
-        this.l = lm7Var;
+        this.k = x37Var;
+        this.l = nm7Var;
     }
 }

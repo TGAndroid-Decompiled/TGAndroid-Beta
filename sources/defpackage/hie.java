@@ -1,17 +1,17 @@
 package defpackage;
-public final class hie implements gz7 {
-    public static final hie a = new Object();
 
-    static {
-        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)));
+import com.google.android.gms.common.api.Status;
+public final class hie implements gn9 {
+    public final Status a;
+    public final int b;
+
+    public hie(Status status, int i) {
+        this.a = status;
+        this.b = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Status a() {
+        return this.a;
     }
 }

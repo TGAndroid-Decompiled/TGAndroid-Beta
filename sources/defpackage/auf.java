@@ -1,55 +1,17 @@
 package defpackage;
-
-import java.lang.ref.WeakReference;
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-public final class auf implements s2e {
-    public final WeakReference a;
-    public final msf b = new msf(this);
-
-    public auf(zmf zmfVar) {
-        this.a = new WeakReference(zmfVar);
-    }
-
-    @Override
-    public final void c(Runnable runnable, Executor executor) {
-        this.b.c(runnable, executor);
-    }
-
-    @Override
-    public final boolean cancel(boolean z) {
-        zmf zmfVar = (zmf) this.a.get();
-        boolean cancel = this.b.cancel(z);
-        if (cancel && zmfVar != null) {
-            zmfVar.a = null;
-            zmfVar.b = null;
-            zmfVar.c.i(null);
+public final class auf {
+    public final boolean equals(Object obj) {
+        if (obj == this || (obj instanceof auf)) {
             return true;
         }
-        return cancel;
+        return false;
     }
 
-    @Override
-    public final Object get() {
-        return this.b.get();
-    }
-
-    @Override
-    public final boolean isCancelled() {
-        return this.b.a instanceof a9e;
-    }
-
-    @Override
-    public final boolean isDone() {
-        return this.b.isDone();
+    public final int hashCode() {
+        return -535171828;
     }
 
     public final String toString() {
-        return this.b.toString();
-    }
-
-    @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+        return "MLKitLoggingOptions{libraryName=subject-segmentation, enableFirelog=true, firelogEventType=1}";
     }
 }

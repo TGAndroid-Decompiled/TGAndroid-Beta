@@ -1,3 +1,4 @@
 package defpackage;
-public final class qt6 extends ft6 {
+public interface qt6 {
+    int a(Object obj);
 }

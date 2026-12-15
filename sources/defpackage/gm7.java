@@ -1,30 +1,28 @@
 package defpackage;
+public final class gm7 {
+    public final long a;
+    public final String b;
+    public final String c;
+    public final em7 d;
+    public final String e;
+    public final String f;
+    public final byte g;
+    public final int h;
+    public final String i;
+    public final String j;
+    public final String k;
 
-import org.json.JSONObject;
-import org.telegram.ui.p;
-public final class gm7 extends JSONObject {
-    public gm7(p pVar, byte b) {
-        switch (b) {
-            case 4:
-                put("type", "PAYMENT_GATEWAY");
-                Object obj = pVar.N0;
-                if (obj != null) {
-                    put("parameters", obj);
-                    return;
-                }
-                JSONObject jSONObject = new JSONObject();
-                jSONObject.put("gateway", "stripe");
-                jSONObject.put("stripe:publishableKey", pVar.k0);
-                jSONObject.put("stripe:version", "3.5.0");
-                put("parameters", jSONObject);
-                return;
-            default:
-                put("type", "DIRECT");
-                JSONObject jSONObject2 = new JSONObject();
-                jSONObject2.put("protocolVersion", "ECv2");
-                jSONObject2.put("publicKey", pVar.L0);
-                put("parameters", jSONObject2);
-                return;
-        }
+    public gm7(long j, String str, String str2, em7 em7Var, String str3, String str4, int i, int i2, String str5, String str6, String str7) {
+        this.a = j;
+        this.b = str;
+        this.c = str2;
+        this.d = em7Var;
+        this.e = str3;
+        this.f = str4;
+        this.g = i;
+        this.h = i2;
+        this.i = str5;
+        this.j = str6;
+        this.k = str7;
     }
 }

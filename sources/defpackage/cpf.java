@@ -1,28 +1,23 @@
 package defpackage;
 
-import android.os.Parcel;
-public final class cpf extends wed {
-    public final kr5 Z(iz7 iz7Var, String str, int i, iz7 iz7Var2) {
-        Parcel R = R();
-        fwd.b(R, iz7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        fwd.b(R, iz7Var2);
-        Parcel P = P(R, 2);
-        kr5 T = iz7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+import com.google.android.gms.common.api.Status;
+public final class cpf implements gn9 {
+    public final Status a;
+    public final vs b;
+    public final String c;
+    public final String d;
+    public final boolean e;
+
+    public cpf(Status status, vs vsVar, String str, String str2, boolean z) {
+        this.a = status;
+        this.b = vsVar;
+        this.c = str;
+        this.d = str2;
+        this.e = z;
     }
 
-    public final kr5 a0(iz7 iz7Var, String str, int i, iz7 iz7Var2) {
-        Parcel R = R();
-        fwd.b(R, iz7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        fwd.b(R, iz7Var2);
-        Parcel P = P(R, 3);
-        kr5 T = iz7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+    @Override
+    public final Status a() {
+        return this.a;
     }
 }

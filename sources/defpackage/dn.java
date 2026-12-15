@@ -57,13 +57,13 @@ public final class dn implements Runnable {
                 fn fnVar3 = this.b;
                 if (!fnVar3.d0 && !fnVar3.x && !fnVar3.D0 && fnVar3.E0 == null) {
                     fnVar3.h0 = (float) System.currentTimeMillis();
-                    if (eb9.U0 == null) {
-                        eb9.k();
+                    if (gb9.U0 == null) {
+                        gb9.k();
                     }
                     fnVar3.D0 = true;
                     fnVar3.e = null;
                     ol0.A++;
-                    ur3 ur3Var = eb9.U0;
+                    ur3 ur3Var = gb9.U0;
                     dn dnVar = new dn(fnVar3, (byte) 9);
                     fnVar3.E0 = dnVar;
                     ur3Var.postRunnable(dnVar);
@@ -282,8 +282,8 @@ public final class dn implements Runnable {
                 return;
             case 8:
                 fn fnVar6 = this.b;
-                rh9 rh9Var = fnVar6.t0;
-                Iterator it2 = rh9Var.iterator();
+                th9 th9Var = fnVar6.t0;
+                Iterator it2 = th9Var.iterator();
                 while (it2.hasNext()) {
                     ((View) it2.next()).invalidate();
                 }
@@ -291,7 +291,7 @@ public final class dn implements Runnable {
                 if (weakReference != null) {
                     view = (View) weakReference.get();
                 }
-                if ((rh9Var.isEmpty() || fnVar6.S) && view != null) {
+                if ((th9Var.isEmpty() || fnVar6.S) && view != null) {
                     view.invalidate();
                     return;
                 }

@@ -1,73 +1,78 @@
 package defpackage;
 
-import android.os.SystemClock;
-import j$.util.Objects;
-public final class znb {
-    public final int a;
-    public Object b;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import java.util.Arrays;
+public final class znb extends Drawable {
+    public km0 a;
+    public int b;
     public int c;
-    public int d;
-    public long e;
-    public long f;
-    public boolean g;
-    public long h;
-    public final za0 i;
-
-    public znb(za0 za0Var, int i) {
-        this.i = za0Var;
-        this.a = i;
-    }
+    public int f;
+    public b55 j;
+    public boolean l;
+    public float m;
+    public float d = 1.0f;
+    public final RectF e = new RectF();
+    public final Paint g = new Paint(1);
+    public final e55 h = new e55();
+    public final float[] i = new float[8];
+    public int k = izb.b;
 
     public final void a() {
-        Object l;
-        Object obj;
-        za0 za0Var = this.i;
-        crb crbVar = (crb) za0Var.f;
-        r94 r94Var = (r94) za0Var.a;
-        if (r94Var.h() == 2 && r94Var.s() && r94Var.v0() == 0) {
-            j2c y0 = r94Var.y0();
-            if (y0.p()) {
-                l = null;
-            } else {
-                l = y0.l(r94Var.A());
-            }
-            int k0 = r94Var.k0();
-            int L = r94Var.L();
-            long b0 = r94Var.b0();
-            long max = Math.max(0L, r94Var.o() - Math.max(0L, b0 - r94Var.n()));
-            if (l != null && k0 == -1) {
-                b0 -= pmc.i0(y0.g(l, (g2c) za0Var.e).e);
-            }
-            ((arb) za0Var.d).getClass();
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            boolean z = this.g;
-            int i = this.a;
-            if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
-                obj = l;
-                if (b0 == this.e && max == this.f) {
-                    if (elapsedRealtime - this.h >= i) {
-                        ((m94) za0Var.c).a.t1(new d94(2, new dob(1, i), 1003));
-                        return;
-                    }
-                    return;
-                }
-            } else {
-                obj = l;
-            }
-            this.g = true;
-            this.h = elapsedRealtime;
-            this.b = obj;
-            this.c = k0;
-            this.d = L;
-            this.e = b0;
-            this.f = max;
-            crbVar.g(1);
-            crbVar.a.sendEmptyMessageDelayed(1, i);
+        this.k = izb.b;
+        km0 km0Var = this.a;
+        if (km0Var == null) {
             return;
         }
-        if (this.g) {
-            crbVar.g(1);
+        this.b = gyb.p1(this.d, km0Var.M());
+        this.c = gyb.p1(this.d, this.a.A0());
+        this.j = new b55(bm.O(1.0f), this.b, bm.O(0.6666667f), this.c, 0.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f);
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        if (this.k != izb.b) {
+            try {
+                a();
+            } catch (Exception e) {
+                cg4.g(e, true);
+            }
         }
-        this.g = false;
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        float min = (Math.min(getBounds().width(), getBounds().height()) / 2.0f) - this.f;
+        RectF rectF = this.e;
+        rectF.set(centerX - min, centerY - min, centerX + min, centerY + min);
+        if (this.l) {
+            rectF.set(getBounds());
+            min = this.m;
+        }
+        Paint paint = this.g;
+        if (Color.alpha(paint.getColor()) > 0) {
+            canvas.drawCircle(centerX, centerY, min, paint);
+        }
+        if (this.j != null) {
+            Arrays.fill(this.i, min);
+            this.h.a(canvas, rectF.left, rectF.top, rectF.right, rectF.bottom, this.i, this.j, 1.0f);
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.d = i / 255.0f;
+        a();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

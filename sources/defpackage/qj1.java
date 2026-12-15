@@ -5,8 +5,8 @@ import org.telegram.ui.ActionBar.e;
 public final class qj1 extends mx3 {
     public final byte d0;
 
-    public qj1(Context context, nwa nwaVar, e eVar, int i, boolean z, ayb aybVar, byte b) {
-        super(context, nwaVar, eVar, i, z, aybVar);
+    public qj1(Context context, pwa pwaVar, e eVar, int i, boolean z, cyb cybVar, byte b) {
+        super(context, pwaVar, eVar, i, z, cybVar);
         this.d0 = b;
     }
 

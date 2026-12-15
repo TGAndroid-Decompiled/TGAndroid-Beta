@@ -1,5 +1,10 @@
 package defpackage;
+public interface j29 {
+    void a();
 
-import android.view.View;
-public final class j29 extends View {
+    void b(boolean z);
+
+    void c();
+
+    void d();
 }

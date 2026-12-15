@@ -3,7 +3,7 @@ package defpackage;
 import android.net.Uri;
 import java.util.Map;
 public interface ca3 extends u93 {
-    void addTransferListener(ddc ddcVar);
+    void addTransferListener(fdc fdcVar);
 
     void close();
 

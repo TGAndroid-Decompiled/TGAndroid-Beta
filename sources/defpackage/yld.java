@@ -1,48 +1,79 @@
 package defpackage;
-public final class yld implements bnd {
-    public final byte a;
 
-    public yld(int i) {
-        this.a = i;
+import java.util.ListIterator;
+public final class yld extends fkc implements ListIterator {
+    public final int b;
+    public int c;
+    public final omd d;
+
+    public yld(omd omdVar, int i) {
+        super((byte) 6);
+        int size = omdVar.size();
+        tlf.b(i, size);
+        this.b = size;
+        this.c = i;
+        this.d = omdVar;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final Class annotationType() {
-        return bnd.class;
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof bnd) {
-                bnd bndVar = (bnd) obj;
-                if (this.a == bndVar.zza() && tmd.a.equals(bndVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
-        return true;
+        return false;
     }
 
     @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (tmd.a.hashCode() ^ 2041407134);
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + tmd.a + ')';
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        j95.p();
+        return null;
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final int nextIndex() {
+        return this.c;
     }
 
     @Override
-    public final tmd zzb() {
-        return tmd.a;
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        j95.p();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

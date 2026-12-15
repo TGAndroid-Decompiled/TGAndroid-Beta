@@ -2,11 +2,11 @@ package defpackage;
 
 import android.app.Activity;
 import android.graphics.Canvas;
-public final class zt1 extends vwb {
+public final class zt1 extends xwb {
     public final gw1 L;
 
-    public zt1(gw1 gw1Var, ayb aybVar, Activity activity) {
-        super(activity, aybVar);
+    public zt1(gw1 gw1Var, cyb cybVar, Activity activity) {
+        super(activity, cybVar);
         this.L = gw1Var;
     }
 

@@ -1,32 +1,28 @@
 package defpackage;
-
-import j$.util.DesugarCollections;
-import java.util.List;
-public abstract class qvf {
-    public static final mvf a = new Object();
-    public static final ovf b = new Object();
-
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) ywf.g(obj, j);
-        if (list instanceof kvf) {
-            unmodifiableList = ((kvf) list).zzd();
-        } else if (!mvf.c.isAssignableFrom(list.getClass())) {
-            if ((list instanceof hwf) && (list instanceof vuf)) {
-                dtf dtfVar = (dtf) ((vuf) list);
-                boolean z = dtfVar.a;
-                if (z && z) {
-                    dtfVar.a = false;
-                    return;
-                }
-                return;
-            }
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        } else {
-            return;
+public final class qvf extends svf {
+    @Override
+    public final void a(long j, Object obj) {
+        ftf ftfVar = (ftf) ((xuf) axf.g(obj, j));
+        if (ftfVar.a) {
+            ftfVar.a = false;
         }
-        ywf.i(obj, j, unmodifiableList);
     }
 
-    public abstract void b(long j, Object obj, Object obj2);
+    @Override
+    public final void b(long j, Object obj, Object obj2) {
+        xuf xufVar = (xuf) axf.g(obj, j);
+        xuf xufVar2 = (xuf) axf.g(obj2, j);
+        int size = xufVar.size();
+        int size2 = xufVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((ftf) xufVar).a) {
+                xufVar = xufVar.zzg(size2 + size);
+            }
+            xufVar.addAll(xufVar2);
+        }
+        if (size > 0) {
+            xufVar2 = xufVar;
+        }
+        axf.i(obj, j, xufVar2);
+    }
 }

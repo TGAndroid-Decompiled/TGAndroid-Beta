@@ -1,5 +1,5 @@
 package defpackage;
-public final class bq0 extends g4e {
+public final class bq0 extends i4e {
     public final byte a;
     public final Object b;
 
@@ -25,7 +25,7 @@ public final class bq0 extends g4e {
                 return;
             default:
                 cg4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
-                ((u78) obj).o(true);
+                ((w78) obj).o(true);
                 return;
         }
     }
@@ -38,7 +38,7 @@ public final class bq0 extends g4e {
                 return;
             default:
                 cg4.b("PasscodeView onAuthenticationFailed");
-                ((u78) this.b).o(true);
+                ((w78) this.b).o(true);
                 return;
         }
     }
@@ -60,7 +60,7 @@ public final class bq0 extends g4e {
                 return;
             default:
                 cg4.b("PasscodeView onAuthenticationSucceeded");
-                ((u78) obj).n(true);
+                ((w78) obj).n(true);
                 return;
         }
     }

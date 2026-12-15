@@ -1,7 +1,7 @@
 package defpackage;
 
 import androidx.recyclerview.widget.RecyclerView;
-public final class ys extends ob6 {
+public final class ys extends qb6 {
     public final byte I;
 
     public ys(ih1 ih1Var) {
@@ -9,14 +9,14 @@ public final class ys extends ob6 {
     }
 
     @Override
-    public final int V0(ch9 ch9Var) {
+    public final int V0(eh9 eh9Var) {
         switch (this.I) {
             case 4:
                 return 5000;
             case 12:
                 return bm.M(4000.0f);
             default:
-                return super.V0(ch9Var);
+                return super.V0(eh9Var);
         }
     }
 
@@ -31,20 +31,20 @@ public final class ys extends ob6 {
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, ch9 ch9Var, int i) {
+    public final void u0(RecyclerView recyclerView, eh9 eh9Var, int i) {
         switch (this.I) {
             case 2:
-                qb6 qb6Var = new qb6(recyclerView.getContext(), 0);
-                qb6Var.a = i;
-                v0(qb6Var);
+                sb6 sb6Var = new sb6(recyclerView.getContext(), 0);
+                sb6Var.a = i;
+                v0(sb6Var);
                 return;
             case 11:
-                jk8 jk8Var = new jk8(recyclerView.getContext());
-                jk8Var.a = i;
-                v0(jk8Var);
+                lk8 lk8Var = new lk8(recyclerView.getContext());
+                lk8Var.a = i;
+                v0(lk8Var);
                 return;
             default:
-                super.u0(recyclerView, ch9Var, i);
+                super.u0(recyclerView, eh9Var, i);
                 return;
         }
     }

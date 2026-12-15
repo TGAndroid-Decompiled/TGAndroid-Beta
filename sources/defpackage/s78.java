@@ -1,4 +1,7 @@
 package defpackage;
-public interface s78 {
-    void b(u78 u78Var);
+
+import android.animation.AnimatorSet;
+public final class s78 {
+    public AnimatorSet a;
+    public float b;
 }

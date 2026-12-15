@@ -5,7 +5,7 @@ public final class ye2 {
     public long c;
 
     public final boolean a() {
-        if (this.b && (System.currentTimeMillis() - this.c) / 1000 <= mj7.s1(glc.t0).c3) {
+        if (this.b && (System.currentTimeMillis() - this.c) / 1000 <= oj7.s1(ilc.t0).c3) {
             return true;
         }
         return false;

@@ -1,120 +1,49 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.HashMap;
+import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class d39 extends w06 {
-    public final mpa e;
-    public final g39 f;
+public final class d39 implements cnc {
+    public final byte a;
+    public final i39 b;
+    public final TL_stars.SavedStarGift c;
 
-    public d39(g39 g39Var, mpa mpaVar) {
-        this.f = g39Var;
-        this.e = mpaVar;
-    }
-
-    public static TL_stars.SavedStarGift v(fh9 fh9Var) {
-        View view = fh9Var.a;
-        if (view instanceof k35) {
-            return ((k35) view).getSavedGift();
-        }
-        return null;
+    public d39(i39 i39Var, TL_stars.SavedStarGift savedStarGift, byte b) {
+        this.a = b;
+        this.b = i39Var;
+        this.c = savedStarGift;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, fh9 fh9Var) {
-        super.a(recyclerView, fh9Var);
-        fh9Var.a.setPressed(false);
-    }
-
-    @Override
-    public final int f(RecyclerView recyclerView, fh9 fh9Var) {
-        if (u(v(fh9Var))) {
-            return w06.m(15, 0);
-        }
-        return w06.m(0, 0);
-    }
-
-    @Override
-    public final boolean k() {
-        return this.f.h;
-    }
-
-    @Override
-    public final boolean l() {
-        return this.f.h;
-    }
-
-    @Override
-    public final boolean o(RecyclerView recyclerView, fh9 fh9Var, fh9 fh9Var2) {
-        m39 m39Var;
-        g39 g39Var = this.f;
-        za zaVar = g39Var.f;
-        if (g39Var.e != null && g39Var.h && u(v(fh9Var)) && u(v(fh9Var2))) {
-            int b = fh9Var.b();
-            int b2 = fh9Var2.b();
-            int indexOf = g39Var.e.l.indexOf(v(fh9Var));
-            int indexOf2 = g39Var.e.l.indexOf(v(fh9Var2));
-            if (indexOf >= 0 && indexOf2 >= 0) {
-                boolean z = g39Var.d;
-                v6b v6bVar = g39Var.e;
-                mpa mpaVar = this.e;
-                if (z) {
-                    v6bVar.o(indexOf, indexOf2);
-                    mpaVar.e.o(g39Var.e.d);
-                } else {
-                    if (v6bVar.q == null) {
-                        v6bVar.q = v6bVar.i();
-                    }
-                    v6bVar.o(indexOf, indexOf2);
+    public final void a(Object obj) {
+        byte b = this.a;
+        TL_stars.SavedStarGift savedStarGift = this.c;
+        i39 i39Var = this.b;
+        switch (b) {
+            case 0:
+                i39Var.a.e.b(new d39(i39Var, savedStarGift, (byte) 1), (String) obj);
+                return;
+            default:
+                TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) obj;
+                opa opaVar = i39Var.a;
+                w6b w6bVar = opaVar.e;
+                int i = tL_starGiftCollection.collection_id;
+                w6bVar.getClass();
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(savedStarGift);
+                w6bVar.a(i, arrayList);
+                opaVar.f(true);
+                gtc gtcVar = opaVar.n;
+                int i2 = tL_starGiftCollection.collection_id;
+                gtcVar.f(i2, opaVar.e.f(i2) + 1);
+                e eVar = opaVar.a;
+                if (eVar instanceof ProfileActivity) {
+                    ((ProfileActivity) eVar).v3(true);
                 }
-                zaVar.h3.j(b, b2);
-                zaVar.h3.T();
-                if (g39Var.d) {
-                    HashMap hashMap = k39.a0;
-                    mpaVar.f(true);
-                }
-                e eVar = mpaVar.a;
-                if ((eVar instanceof ProfileActivity) && (m39Var = ((ProfileActivity) eVar).w0) != null) {
-                    m39Var.c();
-                }
-                return true;
-            }
-            return false;
+                opaVar.r();
+                m41.b0(eVar).R(savedStarGift.gift.getDocument(), bm.V2(ki6.a0(null, null, 2131750344, v4b.p1(savedStarGift.gift), tL_starGiftCollection.title))).j();
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final void q(fh9 fh9Var, int i) {
-        if (i != 0) {
-            za zaVar = this.f.f;
-            if (zaVar != null) {
-                zaVar.O0(false);
-            }
-            if (fh9Var != null) {
-                fh9Var.a.setPressed(true);
-            }
-        }
-    }
-
-    public final boolean u(TL_stars.SavedStarGift savedStarGift) {
-        g39 g39Var = this.f;
-        if (g39Var.h) {
-            if (g39Var.e == this.e.d) {
-                if (savedStarGift == null || !savedStarGift.pinned_to_top) {
-                    return false;
-                }
-                return true;
-            }
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void r(fh9 fh9Var) {
     }
 }

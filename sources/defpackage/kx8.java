@@ -1,82 +1,108 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Fragment;
+import android.app.ActivityManager;
+import android.app.Application;
+import android.content.Context;
 import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-public final class kx8 extends s54 {
-    final mx8 this$0;
+import android.os.Process;
+import java.util.ArrayList;
+import java.util.List;
+public final class kx8 {
+    public static final kx8 a = new Object();
 
-    public static final class a extends s54 {
-        final mx8 this$0;
-
-        public a(mx8 mx8Var) {
-            this.this$0 = mx8Var;
+    public static ArrayList a(Context context) {
+        ActivityManager activityManager;
+        List<ActivityManager.RunningAppProcessInfo> list;
+        context.getClass();
+        int i = context.getApplicationInfo().uid;
+        String str = context.getApplicationInfo().processName;
+        Object systemService = context.getSystemService("activity");
+        if (systemService instanceof ActivityManager) {
+            activityManager = (ActivityManager) systemService;
+        } else {
+            activityManager = null;
         }
-
-        @Override
-        public void onActivityPostResumed(Activity activity) {
-            activity.getClass();
-            this.this$0.a();
+        if (activityManager == null || (list = activityManager.getRunningAppProcesses()) == null) {
+            list = y54.a;
         }
-
-        @Override
-        public void onActivityPostStarted(Activity activity) {
-            activity.getClass();
-            mx8 mx8Var = this.this$0;
-            int i = mx8Var.a + 1;
-            mx8Var.a = i;
-            if (i == 1 && mx8Var.d) {
-                mx8Var.f.e(o96.ON_START);
-                mx8Var.d = false;
+        ArrayList arrayList = new ArrayList();
+        for (Object obj : list) {
+            if (obj != null) {
+                arrayList.add(obj);
             }
         }
-    }
-
-    public kx8(mx8 mx8Var) {
-        this.this$0 = mx8Var;
-    }
-
-    @Override
-    public void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        if (Build.VERSION.SDK_INT < 29) {
-            int i = sk9.b;
-            Fragment findFragmentByTag = activity.getFragmentManager().findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag");
-            findFragmentByTag.getClass();
-            ((sk9) findFragmentByTag).a = this.this$0.n;
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj2 = arrayList.get(i3);
+            i3++;
+            if (((ActivityManager.RunningAppProcessInfo) obj2).uid == i) {
+                arrayList2.add(obj2);
+            }
         }
-    }
-
-    @Override
-    public void onActivityPaused(Activity activity) {
-        activity.getClass();
-        mx8 mx8Var = this.this$0;
-        int i = mx8Var.b - 1;
-        mx8Var.b = i;
-        if (i == 0) {
-            Handler handler = mx8Var.e;
-            handler.getClass();
-            handler.postDelayed(mx8Var.h, 700L);
+        ArrayList arrayList3 = new ArrayList(go2.c(arrayList2, 10));
+        int size2 = arrayList2.size();
+        while (i2 < size2) {
+            Object obj3 = arrayList2.get(i2);
+            i2++;
+            ActivityManager.RunningAppProcessInfo runningAppProcessInfo = (ActivityManager.RunningAppProcessInfo) obj3;
+            ?? obj4 = new Object();
+            String str2 = runningAppProcessInfo.processName;
+            if (str2 != null) {
+                obj4.e = str2;
+                obj4.a = runningAppProcessInfo.pid;
+                obj4.b = runningAppProcessInfo.importance;
+                obj4.d = (byte) (((byte) (obj4.d | 1)) | 2);
+                obj4.c = gy5.a(str2, str);
+                obj4.d = (byte) (obj4.d | 4);
+                arrayList3.add(obj4.a());
+            } else {
+                bbd.f("Null processName");
+                return null;
+            }
         }
+        return arrayList3;
     }
 
-    @Override
-    public void onActivityPreCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        jx8.a(activity, new a(this.this$0));
-    }
-
-    @Override
-    public void onActivityStopped(Activity activity) {
-        activity.getClass();
-        mx8 mx8Var = this.this$0;
-        int i = mx8Var.a - 1;
-        mx8Var.a = i;
-        if (i == 0 && mx8Var.c) {
-            mx8Var.f.e(o96.ON_STOP);
-            mx8Var.d = true;
+    public final h23 b(Context context) {
+        Object obj;
+        String str;
+        context.getClass();
+        int myPid = Process.myPid();
+        ArrayList a2 = a(context);
+        int size = a2.size();
+        int i = 0;
+        while (true) {
+            if (i < size) {
+                obj = a2.get(i);
+                i++;
+                if (((ma0) ((h23) obj)).b == myPid) {
+                    break;
+                }
+            } else {
+                obj = null;
+                break;
+            }
         }
+        h23 h23Var = (h23) obj;
+        if (h23Var == null) {
+            int i2 = Build.VERSION.SDK_INT;
+            if (i2 > 33) {
+                str = Process.myProcessName();
+                str.getClass();
+            } else if (i2 < 28 || (str = Application.getProcessName()) == null) {
+                str = "";
+            }
+            ?? obj2 = new Object();
+            obj2.e = str;
+            obj2.a = myPid;
+            obj2.b = 0;
+            obj2.c = false;
+            obj2.d = (byte) (((byte) (((byte) (obj2.d | 1)) | 2)) | 4);
+            return obj2.a();
+        }
+        return h23Var;
     }
 }

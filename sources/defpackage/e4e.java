@@ -1,17 +1,21 @@
 package defpackage;
-public final class e4e implements gz7 {
-    public static final e4e a = new Object();
 
-    static {
-        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)));
-    }
+import java.nio.charset.Charset;
+public final class e4e {
+    public static final oyd b = new oyd((byte) 1);
+    public final s4e a;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+    public e4e() {
+        k6e k6eVar;
+        try {
+            k6eVar = (k6e) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+        } catch (Exception unused) {
+            k6eVar = b;
         }
-        throw new ClassCastException();
+        k6e[] k6eVarArr = {oyd.b, k6eVar};
+        ?? obj = new Object();
+        obj.a = k6eVarArr;
+        Charset charset = azd.a;
+        this.a = obj;
     }
 }

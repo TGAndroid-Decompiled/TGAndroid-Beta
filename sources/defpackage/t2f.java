@@ -1,20 +1,32 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class t2f extends c4 {
-    public static final Parcelable.Creator<t2f> CREATOR = new jxe((byte) 19);
-    public final boolean a;
-
-    public t2f(boolean z) {
-        this.a = z;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class t2f extends b65 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
+        if (queryLocalInterface instanceof dlf) {
+            return (dlf) queryLocalInterface;
+        }
+        return new dlf(iBinder);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        o9f.s(parcel, r);
+    public final int i() {
+        return 11925000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.clearcut.internal.IClearcutLoggerService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.clearcut.service.START";
     }
 }

@@ -23,9 +23,9 @@ public final class qb implements ca3 {
     }
 
     @Override
-    public final void addTransferListener(ddc ddcVar) {
-        ddcVar.getClass();
-        this.a.addTransferListener(ddcVar);
+    public final void addTransferListener(fdc fdcVar) {
+        fdcVar.getClass();
+        this.a.addTransferListener(fdcVar);
     }
 
     @Override
@@ -61,11 +61,11 @@ public final class qb implements ca3 {
                 }
                 return -1L;
             } catch (InvalidAlgorithmParameterException | InvalidKeyException e) {
-                trb.c(e);
+                vrb.c(e);
                 return 0L;
             }
         } catch (NoSuchAlgorithmException | NoSuchPaddingException e2) {
-            trb.c(e2);
+            vrb.c(e2);
             return 0L;
         }
     }

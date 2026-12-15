@@ -1,16 +1,12 @@
 package defpackage;
 public final class zhd {
-    public final re6 a;
-    public final yb4[] b;
-    public final boolean c;
-    public final short d;
-    public final gi9 e;
+    public final rid a;
+    public final int b;
+    public final f65 c;
 
-    public zhd(gi9 gi9Var, re6 re6Var, yb4[] yb4VarArr, boolean z, int i) {
-        this.e = gi9Var;
-        this.a = re6Var;
-        this.b = yb4VarArr;
-        this.c = z;
-        this.d = i;
+    public zhd(rid ridVar, int i, f65 f65Var) {
+        this.a = ridVar;
+        this.b = i;
+        this.c = f65Var;
     }
 }

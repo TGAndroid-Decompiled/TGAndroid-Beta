@@ -57,7 +57,7 @@ public abstract class g74 extends FrameLayout {
 
     public final void b() {
         h74 h74Var = this.h;
-        bf9 selectionBounds = h74Var.getSelectionBounds();
+        df9 selectionBounds = h74Var.getSelectionBounds();
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) getLayoutParams();
         layoutParams.leftMargin = (int) selectionBounds.a;
         layoutParams.topMargin = (int) selectionBounds.b;

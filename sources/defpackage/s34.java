@@ -1,5 +1,5 @@
 package defpackage;
-public final class s34 extends u8f {
+public final class s34 extends w8f {
     public final p54 a;
 
     public s34(p54 p54Var) {

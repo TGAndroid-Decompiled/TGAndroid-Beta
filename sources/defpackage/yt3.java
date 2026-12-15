@@ -5,12 +5,12 @@ import org.telegram.SQLite.SQLitePreparedStatement;
 import org.telegram.tgnet.NativeByteBuffer;
 public final class yt3 implements Runnable {
     public final byte a;
-    public final am7 b;
+    public final cm7 b;
     public final zt3 c;
 
-    public yt3(am7 am7Var, zt3 zt3Var, byte b) {
+    public yt3(cm7 cm7Var, zt3 zt3Var, byte b) {
         this.a = b;
-        this.b = am7Var;
+        this.b = cm7Var;
         this.c = zt3Var;
     }
 
@@ -22,12 +22,12 @@ public final class yt3 implements Runnable {
         int i = 0;
         SQLitePreparedStatement sQLitePreparedStatement = null;
         zt3 zt3Var = this.c;
-        am7 am7Var = this.b;
+        cm7 cm7Var = this.b;
         switch (b) {
             case 0:
                 try {
                     try {
-                        sQLiteDatabase2 = am7Var.b;
+                        sQLiteDatabase2 = cm7Var.b;
                     } catch (Exception e) {
                         cg4.g(e, true);
                         if (sQLitePreparedStatement == null) {
@@ -66,7 +66,7 @@ public final class yt3 implements Runnable {
             default:
                 try {
                     try {
-                        sQLiteDatabase = am7Var.b;
+                        sQLiteDatabase = cm7Var.b;
                     } catch (Exception e2) {
                         cg4.g(e2, true);
                         if (sQLitePreparedStatement == null) {

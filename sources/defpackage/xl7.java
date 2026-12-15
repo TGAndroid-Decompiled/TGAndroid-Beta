@@ -1,14 +1,11 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_feed;
 public final class xl7 {
-    public final long a;
-    public final TLRPC.TL_messageReactions b;
-    public final TLRPC.TL_messageReactions c;
-
-    public xl7(long j, TLRPC.Message message, TLRPC.Message message2) {
-        this.a = bb7.R1(j, message2);
-        this.b = message.reactions;
-        this.c = message2.reactions;
-    }
+    public final ArrayList a = new ArrayList();
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public TL_feed.FeedPosition d;
+    public TL_feed.FeedPosition e;
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public abstract class rl1 implements ks8 {
+public abstract class rl1 implements ms8 {
     public static rl1 a(String str) {
         int length = str.length();
         if (length != 0) {

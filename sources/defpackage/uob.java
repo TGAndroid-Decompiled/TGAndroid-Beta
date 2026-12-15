@@ -1,10 +1,8 @@
 package defpackage;
-public interface uob {
-    public static final uuf B = new uuf((byte) 26);
+public class uob extends nc3 {
+    public long r;
 
-    boolean g(is4 is4Var);
-
-    wob p(is4 is4Var);
-
-    int y(is4 is4Var);
+    public uob() {
+        super(1, 0);
+    }
 }

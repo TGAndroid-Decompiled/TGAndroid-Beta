@@ -1,327 +1,196 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
+import android.graphics.Rect;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.ui.SessionsActivity;
-public final class xc9 extends eg9 {
-    public final byte g3;
-    public final Object h3;
-
-    public xc9(byte b, Context context, Object obj) {
-        super(context, null);
-        this.g3 = b;
-        this.h3 = obj;
-    }
-
-    @Override
-    public final boolean N0(View view, float f, float f2) {
-        switch (this.g3) {
-            case 6:
-                return true;
-            case 9:
-                if (!((etc) this.h3).n) {
-                    return true;
-                }
-                int M = bm.M(6.0f);
-                RectF rectF = ((ctc) view).c;
-                float f3 = M;
-                if (rectF.left - f3 >= f || rectF.right + f3 <= f) {
-                    return true;
-                }
-                return false;
-            default:
-                return super.N0(view, f, f2);
-        }
-    }
-
-    @Override
-    public final boolean Y0() {
-        switch (this.g3) {
-            case 8:
-                if (getAdapter() != null && ((gmc) this.h3).x1 && getAdapter().b() <= 2) {
-                    return true;
-                }
-                return false;
-            default:
-                return super.Y0();
-        }
-    }
-
-    @Override
-    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
-        switch (this.g3) {
-            case 9:
-                super.addView(view, i, layoutParams);
-                if (((etc) this.h3).W) {
-                    view.setScaleX(0.3f);
-                    view.setScaleY(0.3f);
-                    view.setAlpha(0.0f);
-                    return;
-                }
-                view.setScaleX(1.0f);
-                view.setScaleY(1.0f);
-                view.setAlpha(1.0f);
-                return;
-            default:
-                super.addView(view, i, layoutParams);
-                return;
-        }
-    }
-
-    @Override
-    public final Integer c1(int i) {
-        int i2;
-        switch (this.g3) {
-            case 2:
-                return 0;
-            case 3:
-            default:
-                return super.c1(i);
-            case 4:
-                i2 = ((SessionsActivity) this.h3).terminateAllSessionsRow;
-                ayb aybVar = this.o2;
-                if (i == i2) {
-                    return Integer.valueOf(eyb.p1(0.1f, eyb.u0(eyb.j7, aybVar)));
-                }
-                return Integer.valueOf(eyb.u0(eyb.c6, aybVar));
-        }
-    }
+import j$.util.Objects;
+public final class xc9 extends h74 {
+    public boolean A0;
+    public float B0;
+    public kwa s0;
+    public gkb t0;
+    public gkb u0;
+    public uc9 v0;
+    public uc9 w0;
+    public ae9 x0;
+    public gn y0;
+    public gn z0;
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        switch (this.g3) {
-            case 3:
-                vl3 vl3Var = (vl3) this.h3;
-                ob6 ob6Var = vl3Var.f0;
-                ve3 ve3Var = vl3Var.d0;
-                d6a d6aVar = vl3Var.e0;
-                if (d6aVar != null && ve3Var != null && ob6Var != null && d6aVar.n0) {
-                    canvas.save();
-                    invalidate();
-                    int b = d6aVar.b() - 1;
-                    int i = 0;
-                    while (true) {
-                        if (i < getChildCount()) {
-                            View childAt = getChildAt(i);
-                            if (RecyclerView.T(childAt) == b) {
-                                canvas.clipRect(0.0f, 0.0f, getWidth(), childAt.getTranslationY() + childAt.getBottom());
-                            } else {
-                                i++;
-                            }
-                        }
-                    }
-                }
-                super.dispatchDraw(canvas);
-                if (d6aVar != null && ve3Var != null && ob6Var != null && d6aVar.n0) {
-                    canvas.restore();
-                }
-                if (d6aVar != null && d6aVar.p0 != null) {
-                    canvas.save();
-                    canvas.translate(d6aVar.p0.getLeft(), d6aVar.p0.getTranslationY() + d6aVar.p0.getTop());
-                    d6aVar.p0.draw(canvas);
-                    canvas.restore();
-                    return;
-                }
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
+        int i;
+        kwa kwaVar = this.s0;
+        int padding = getPadding();
+        float e = this.z0.e(false, 1.0f);
+        if (e == 1.0f) {
+            this.u0 = null;
         }
+        canvas.save();
+        float f = this.B0;
+        canvas.scale(f, f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        gkb gkbVar = this.u0;
+        if (gkbVar != null) {
+            gkbVar.e = (int) ((1.0f - e) * 255.0f);
+            gkbVar.setBounds(padding, padding, ((int) kwaVar.a) - padding, ((int) kwaVar.b) - padding);
+            this.u0.draw(canvas);
+        }
+        gkb gkbVar2 = this.t0;
+        gkbVar2.e = (int) (e * 255.0f);
+        gkbVar2.setBounds(padding, padding, ((int) kwaVar.a) - padding, ((int) kwaVar.b) - padding);
+        this.t0.draw(canvas);
+        Rect rect = bm.Q;
+        float width = (this.t0.getBounds().width() * 0.61f) / 2.0f;
+        rect.set((int) (this.t0.getBounds().centerX() - width), (int) (this.t0.getBounds().centerY() - width), (int) (this.t0.getBounds().centerX() + width), (int) (this.t0.getBounds().centerY() + width));
+        float e2 = this.y0.e(false, 1.0f);
+        this.v0.c(rect);
+        this.w0.c(rect);
+        uc9 uc9Var = this.v0;
+        if (this.t0.a == 1) {
+            i = -1;
+        } else {
+            i = -16777216;
+        }
+        uc9Var.d(i);
+        if (e2 == 1.0f) {
+            this.v0.a(canvas);
+        } else {
+            canvas.save();
+            float f2 = 1.0f - e2;
+            canvas.scale(f2, f2, rect.centerX(), rect.top);
+            uc9 uc9Var2 = this.w0;
+            uc9Var2.h = f2;
+            uc9Var2.a(canvas);
+            canvas.restore();
+            canvas.save();
+            canvas.scale(e2, e2, rect.centerX(), rect.bottom);
+            uc9 uc9Var3 = this.v0;
+            uc9Var3.h = e2;
+            uc9Var3.a(canvas);
+            canvas.restore();
+        }
+        canvas.restore();
+    }
+
+    public ae9 getCurrentReaction() {
+        return this.x0;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.g3;
-        Object obj = this.h3;
-        switch (b) {
-            case 0:
-                kd9 kd9Var = (kd9) obj;
-                if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                    if (motionEvent.getAction() == 1 && kd9Var.getPullingLeftProgress() > 0.95f) {
-                        kd9Var.o();
-                    } else if (kd9Var.C0 != 0.0f) {
-                        ValueAnimator valueAnimator = kd9Var.z0;
-                        if (valueAnimator != null) {
-                            valueAnimator.cancel();
-                        }
-                        ValueAnimator ofFloat = ValueAnimator.ofFloat(kd9Var.C0, 0.0f);
-                        kd9Var.z0 = ofFloat;
-                        ofFloat.addUpdateListener(new f29(kd9Var, (byte) 8));
-                        kd9Var.z0.setDuration(150L);
-                        kd9Var.z0.start();
-                    }
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 1:
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-            case 2:
-                LinearLayout linearLayout = ((m5a) obj).f;
-                if (linearLayout != null && linearLayout.getAlpha() > 0.5f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-        }
+    public float getMaxScale() {
+        return 1.8f;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float floatValue;
-        float floatValue2;
-        byte b = this.g3;
-        Object obj = this.h3;
-        switch (b) {
-            case 0:
-                yd9 yd9Var = ((kd9) obj).m0;
-                if (yd9Var != null && (view instanceof id9) && ((id9) view).e.equals(yd9Var)) {
-                    return true;
-                }
-                return super.drawChild(canvas, view, j);
-            case 7:
-                qeb qebVar = (qeb) obj;
-                eq eqVar = qebVar.b2;
-                if ((view instanceof vcb) && qebVar.H1) {
-                    int b2 = qebVar.i1.V(view).b();
-                    canvas.save();
-                    ArrayList arrayList = (ArrayList) eqVar.d;
-                    float f = 0.0f;
-                    if (arrayList.isEmpty()) {
-                        floatValue = 0.0f;
-                    } else {
-                        floatValue = ((Float) arrayList.get(b2 - ((b2 / 6) * 6))).floatValue();
-                    }
-                    canvas.rotate(floatValue, (view.getMeasuredWidth() / 2.0f) + view.getLeft(), (view.getMeasuredHeight() / 2.0f) + view.getTop());
-                    ArrayList arrayList2 = (ArrayList) eqVar.e;
-                    if (arrayList2.isEmpty()) {
-                        floatValue2 = 0.0f;
-                    } else {
-                        floatValue2 = ((Float) arrayList2.get(b2 - ((b2 / 6) * 6))).floatValue();
-                    }
-                    ArrayList arrayList3 = (ArrayList) eqVar.f;
-                    if (!arrayList3.isEmpty()) {
-                        f = ((Float) arrayList3.get(b2 - ((b2 / 6) * 6))).floatValue();
-                    }
-                    canvas.translate(floatValue2, f);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    invalidate();
-                    return drawChild;
-                }
-                return super.drawChild(canvas, view, j);
-            default:
-                return super.drawChild(canvas, view, j);
-        }
+    public float getMinScale() {
+        return 0.5f;
+    }
+
+    public int getPadding() {
+        return (int) ((this.s0.b - bm.M(84.0f)) / 2.0f);
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        byte b = this.g3;
-        ayb aybVar = this.o2;
-        Object obj = this.h3;
-        switch (b) {
-            case 5:
-                boolean h = iz2.e().h(motionEvent, ((ota) obj).h1, null, aybVar);
-                if (super.onInterceptTouchEvent(motionEvent) || h) {
-                    return true;
-                }
-                return false;
-            case 6:
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
-            case 7:
-                qeb qebVar = (qeb) obj;
-                if (qebVar.H1) {
-                    return super.onInterceptTouchEvent(motionEvent);
-                }
-                boolean h2 = iz2.e().h(motionEvent, qebVar.i1, qebVar.c2, aybVar);
-                if (super.onInterceptTouchEvent(motionEvent) || h2) {
-                    return true;
-                }
-                return false;
+    public df9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new Object();
         }
+        float scaleX = viewGroup.getScaleX();
+        float scale = (getScale() + 0.4f) * getMeasuredWidth();
+        float f = scale / 2.0f;
+        float f2 = scale * scaleX;
+        return new df9((getPositionX() - f) * scaleX, (getPositionY() - f) * scaleX, f2, f2);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        byte b = this.g3;
-        Object obj = this.h3;
-        switch (b) {
-            case 1:
-                super.onLayout(z, i, i2, i3, i4);
-                ((y4a) obj).a();
-                return;
-            case 6:
-                ((y0b) obj).y0();
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-        }
+    public final void k() {
+        kwa kwaVar = this.s0;
+        setX(getPositionX() - (kwaVar.a / 2.0f));
+        setY(getPositionY() - (kwaVar.b / 2.0f));
+        m();
     }
 
     @Override
-    public final void requestLayout() {
-        byte b = this.g3;
-        Object obj = this.h3;
-        switch (b) {
-            case 5:
-                if (!((ota) obj).m1) {
-                    super.requestLayout();
-                    return;
-                }
-                return;
-            case 6:
-            default:
-                super.requestLayout();
-                return;
-            case 7:
-                if (!((qeb) obj).W1) {
-                    super.requestLayout();
-                    return;
-                }
-                return;
-        }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.v0.b(true);
+        this.w0.b(true);
     }
 
     @Override
-    public final void setAlpha(float f) {
-        switch (this.g3) {
-            case 9:
-                super.setAlpha(f);
-                ((etc) this.h3).invalidate();
-                return;
-            default:
-                super.setAlpha(f);
-                return;
-        }
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.v0.b(false);
+        this.w0.b(false);
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        switch (this.g3) {
-            case 8:
-                super.setTranslationY(f);
-                getLocationInWindow(new int[2]);
-                return;
-            default:
-                super.setTranslationY(f);
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        kwa kwaVar = this.s0;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) kwaVar.a, 1073741824), View.MeasureSpec.makeMeasureSpec((int) kwaVar.b, 1073741824));
     }
 
-    public xc9(KeyEvent.Callback callback, Context context, ayb aybVar, byte b) {
-        super(context, aybVar);
-        this.g3 = b;
-        this.h3 = callback;
+    public final void q(boolean z) {
+        gkb gkbVar = this.t0;
+        if (!z) {
+            gkbVar.a();
+        } else {
+            this.u0 = gkbVar;
+            gkb gkbVar2 = new gkb(this);
+            this.t0 = gkbVar2;
+            if (this.u0.a != 1) {
+                gkbVar2.a();
+            }
+            this.t0.b(this.A0, false);
+            this.t0.c(getScaleX());
+            this.z0.e(true, 0.0f);
+        }
+        invalidate();
+    }
+
+    public final void r(boolean z) {
+        boolean z2 = !this.A0;
+        this.A0 = z2;
+        if (!z) {
+            this.t0.b(z2, z);
+            return;
+        }
+        boolean[] zArr = {false};
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        ofFloat.addUpdateListener(new fl(this, zArr, (byte) 26));
+        ofFloat.addListener(new c98(this, zArr, (byte) 7));
+        ofFloat.setInterpolator(f73.g);
+        ofFloat.setDuration(350L);
+        ofFloat.start();
+    }
+
+    public final void s(ae9 ae9Var, boolean z) {
+        if (Objects.equals(this.x0, ae9Var)) {
+            return;
+        }
+        if (!z) {
+            this.x0 = ae9Var;
+            this.v0.e(ae9Var);
+            invalidate();
+            return;
+        }
+        this.x0 = ae9Var;
+        this.w0.e(ae9Var);
+        uc9 uc9Var = this.v0;
+        this.v0 = this.w0;
+        this.w0 = uc9Var;
+        this.y0.e(true, 0.0f);
+        invalidate();
+    }
+
+    @Override
+    public void setScaleX(float f) {
+        if (getScaleX() != f) {
+            super.setScaleX(f);
+            this.t0.c(f);
+            invalidate();
+        }
     }
 }

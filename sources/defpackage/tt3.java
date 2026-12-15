@@ -15,7 +15,7 @@ public final class tt3 {
     public final RenderNode[] f;
     public long g;
     public final RectF h = new RectF();
-    public final vob i = new Object();
+    public final xob i = new Object();
     public final ArrayList j = new ArrayList();
     public int k;
     public int l;
@@ -23,7 +23,7 @@ public final class tt3 {
 
     public tt3(boolean z) {
         byte b;
-        boolean e = ze6.e(262144);
+        boolean e = bf6.e(262144);
         this.a = e;
         this.c = true;
         if (!e && !z) {
@@ -80,7 +80,7 @@ public final class tt3 {
                 return;
             }
         }
-        trb.a();
+        vrb.a();
     }
 
     public final void c(Canvas canvas, int i) {
@@ -131,7 +131,7 @@ public final class tt3 {
         return renderNodeArr2[Math.min(i, renderNodeArr2.length - 1)];
     }
 
-    public final void e(ip5 ip5Var, int i, int i2) {
+    public final void e(kp5 kp5Var, int i, int i2) {
         long j;
         int i3 = 0;
         int i4 = 0;
@@ -143,15 +143,15 @@ public final class tt3 {
                 Rect rect = st3Var.d;
                 RectF rectF = this.h;
                 rectF.set(rect);
-                vob vobVar = this.i;
-                vobVar.a = 0L;
-                vobVar.b = false;
-                ip5Var.a(vobVar, rectF);
-                boolean z = vobVar.b;
+                xob xobVar = this.i;
+                xobVar.a = 0L;
+                xobVar.b = false;
+                kp5Var.a(xobVar, rectF);
+                boolean z = xobVar.b;
                 if (z) {
                     j = -1;
                 } else {
-                    j = vobVar.a;
+                    j = xobVar.a;
                 }
                 if (z || st3Var.e != j || !st3Var.a.hasDisplayList()) {
                     st3Var.e = j;
@@ -170,7 +170,7 @@ public final class tt3 {
                         beginRecording.scale(f, f);
                         beginRecording.save();
                         beginRecording.translate(-rect.left, -rect.top);
-                        ip5Var.e(beginRecording, rectF);
+                        kp5Var.e(beginRecording, rectF);
                         beginRecording.restore();
                         if (this.m != null) {
                             st3 st3Var3 = (st3) arrayList.get(this.l);
@@ -187,17 +187,17 @@ public final class tt3 {
                             this.m = null;
                             i4++;
                         } else {
-                            trb.a();
+                            vrb.a();
                             return;
                         }
                     } else {
-                        trb.a();
+                        vrb.a();
                         return;
                     }
                 }
                 i3++;
             } else if (i4 > 0) {
-                long r = qy6.r(qy6.r(0L, i), i2);
+                long r = sy6.r(sy6.r(0L, i), i2);
                 int i7 = 0;
                 boolean z2 = false;
                 while (true) {
@@ -206,11 +206,11 @@ public final class tt3 {
                         break;
                     }
                     RenderNode renderNode2 = renderNodeArr[i7];
-                    r = qy6.r(r, renderNode2.getUniqueId());
+                    r = sy6.r(r, renderNode2.getUniqueId());
                     for (int i8 = 0; i8 < this.k; i8++) {
                         RenderNode d = d(i7, i8);
                         Rect rect3 = ((st3) arrayList.get(i8)).d;
-                        r = qy6.r(qy6.r(qy6.r(qy6.r(qy6.r(r, rect3.left), rect3.top), rect3.right), rect3.bottom), d.getUniqueId());
+                        r = sy6.r(sy6.r(sy6.r(sy6.r(sy6.r(r, rect3.left), rect3.top), rect3.right), rect3.bottom), d.getUniqueId());
                     }
                     if (!renderNode2.hasDisplayList()) {
                         z2 = true;
@@ -275,9 +275,9 @@ public final class tt3 {
         }
     }
 
-    public final void h(w45 w45Var) {
+    public final void h(y45 y45Var) {
         ArrayList arrayList;
-        this.k = w45Var.b;
+        this.k = y45Var.b;
         while (true) {
             int i = this.k;
             arrayList = this.j;
@@ -287,7 +287,7 @@ public final class tt3 {
             arrayList.add(new st3(this));
         }
         for (int i2 = 0; i2 < this.k; i2++) {
-            ((st3) arrayList.get(i2)).a(w45Var.c(i2));
+            ((st3) arrayList.get(i2)).a(y45Var.c(i2));
         }
     }
 }

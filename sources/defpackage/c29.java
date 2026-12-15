@@ -1,426 +1,224 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.BlendMode;
 import android.graphics.Canvas;
-import android.graphics.ComposeShader;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.os.Build;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-public final class c29 extends View {
-    public int E;
-    public int F;
-    public boolean G;
-    public boolean H;
-    public boolean I;
-    public RenderNode J;
-    public final sr5[] K;
-    public final gn L;
-    public final iw M;
-    public boolean a;
-    public final Object b;
-    public final x39[] c;
-    public final x39[] d;
-    public volatile boolean e;
-    public final Paint[] f;
-    public l29 h;
-    public int n;
-    public int r;
-    public final b29 s;
-    public final b29 w;
-    public int x;
-    public int y;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public abstract class c29 extends FrameLayout implements zxb {
+    public final n09 a;
+    public final TextView b;
+    public final ol2 c;
+    public final ki3 d;
+    public boolean e;
+    public final gn f;
+    public final qh6 h;
+    public boolean n;
 
-    public c29(Context context) {
-        super(context);
+    public c29(e eVar, n09 n09Var) {
+        super(eVar.getContext());
+        f73 f73Var = f73.h;
+        this.f = new gn(320L, f73Var);
+        this.n = false;
+        Context context = eVar.getContext();
+        this.a = n09Var;
+        LinearLayout i = ss9.i(context, 0);
+        addView(i, l3f.d(-1, -2.0f, 55, 16.66f, 11.6f, 16.66f, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTypeface(bm.o());
+        textView.setTextSize(1, 14.0f);
+        textView.setText(ki6.M0(2131746327, null));
+        i.addView(textView, l3f.r(-2, -2, 51));
+        ol2 ol2Var = new ol2(context);
+        this.c = ol2Var;
+        ol2Var.getDrawable().r(true, true);
+        ol2Var.b(0.3f, 165L, f73Var);
+        ol2Var.setTypeface(bm.o());
+        ol2Var.setTextSize(bm.M(11.0f));
+        ol2Var.setPadding(bm.M(4.33f), 0, bm.M(4.33f), 0);
+        ol2Var.setGravity(3);
+        i.addView(ol2Var, l3f.t(-1, 17, 51, 4, 1, 4, 0));
+        ki3 ki3Var = new ki3(null, context, true, ilc.t0, n09Var);
+        this.d = ki3Var;
+        ki3Var.setBackgroundColor(0);
+        ki3Var.setDialogCellDelegate(new z19((r09) this, eVar, context));
+        ki3Var.H = (byte) 15;
+        ki3Var.I = (byte) 83;
+        addView(ki3Var, l3f.e(-1, -2, 87));
+        updateColors();
+        setWillNotDraw(false);
+        qh6 qh6Var = new qh6();
+        this.h = qh6Var;
+        int i2 = gyb.c6;
+        qh6Var.g(gyb.p1(1.25f, gyb.u0(i2, n09Var)), gyb.p1(0.8f, gyb.u0(i2, n09Var)));
+        qh6Var.k(8.0f);
+    }
+
+    public final void a(ArrayList arrayList, TLRPC.Chat chat) {
         boolean z;
-        if (Build.VERSION.SDK_INT >= 31) {
-            z = true;
-        } else {
+        float f;
+        float f2;
+        String S;
+        boolean z2;
+        float f3;
+        boolean z3 = this.n;
+        if (chat != null && chat.participants_count <= 0) {
             z = false;
-        }
-        this.a = z;
-        this.b = new Object();
-        this.c = new x39[3];
-        this.d = new x39[3];
-        this.e = false;
-        Paint[] paintArr = {new Paint(), new Paint()};
-        this.f = paintArr;
-        this.s = new b29(this, (byte) 0);
-        this.w = new b29(this, (byte) 1);
-        this.x = -1;
-        this.G = false;
-        this.H = false;
-        this.I = false;
-        this.K = new sr5[3];
-        gn gnVar = new gn(this, 0L, 350L, f73.f);
-        this.L = gnVar;
-        this.M = new iw(this, (byte) 3);
-        gnVar.e(true, 1.0f);
-        if (this.a) {
-            setLayerType(2, null);
-            return;
-        }
-        setLayerType(1, paintArr[0]);
-        setLayerType(1, paintArr[1]);
-    }
-
-    public static void e(ImageReceiver imageReceiver, Canvas canvas, float f, float f2) {
-        if (imageReceiver == null) {
-            return;
-        }
-        int i = imageReceiver.X0[0];
-        imageReceiver.q0(0);
-        canvas.save();
-        canvas.translate(0.0f, f - f2);
-        imageReceiver.h(canvas, null);
-        canvas.restore();
-        canvas.save();
-        canvas.scale(1.0f, -1.0f);
-        canvas.translate(0.0f, (-f2) - f);
-        canvas.scale(1.0f, 2.0f, 0.0f, f2);
-        imageReceiver.h(canvas, null);
-        canvas.restore();
-        imageReceiver.q0(i);
-    }
-
-    private float getBlurRadius() {
-        int o = hoa.o();
-        if (o != 1) {
-            if (o != 2) {
-                return 8.0f;
-            }
-            return 20.0f;
-        }
-        return 12.0f;
-    }
-
-    private float getRenderNodeScale() {
-        return bm.M(1.0f);
-    }
-
-    public final void a(int i, Bitmap bitmap) {
-        if (i < 2 && bitmap != null && !bitmap.isRecycled()) {
-            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, this.r / 6.0f, new int[]{0, -1}, new float[]{0.0f, bm.O(56.0f) / this.r}, Shader.TileMode.CLAMP);
-            Shader.TileMode tileMode = Shader.TileMode.MIRROR;
-            this.f[i].setShader(new ComposeShader(new BitmapShader(bitmap, tileMode, tileMode), linearGradient, PorterDuff.Mode.DST_IN));
-        }
-    }
-
-    public final boolean b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c29.b():boolean");
-    }
-
-    public final void c() {
-        RenderNode renderNode;
-        l29 l29Var = this.h;
-        if (l29Var != null) {
-            iw iwVar = this.M;
-            ArrayList arrayList = l29Var.l0;
-            if (arrayList != null) {
-                arrayList.remove(iwVar);
-            }
-            this.h = null;
-        }
-        this.e = false;
-        y39.a.cancelRunnable(this.s);
-        if (Build.VERSION.SDK_INT >= 29 && (renderNode = this.J) != null) {
-            renderNode.discardDisplayList();
-            this.J = null;
-        }
-        synchronized (this.b) {
-            for (int i = 0; i < 3; i++) {
-                x39 x39Var = this.c[i];
-                if (x39Var != null) {
-                    x39Var.a();
-                    this.c[i] = null;
-                }
-                x39 x39Var2 = this.d[i];
-                if (x39Var2 != null) {
-                    x39Var2.a();
-                    this.d[i] = null;
-                }
-                sr5 sr5Var = this.K[i];
-                if (sr5Var != null) {
-                    sr5Var.a(null);
-                    this.K[i] = null;
-                }
-            }
-            this.f[0].setShader(null);
-            this.f[1].setShader(null);
-        }
-    }
-
-    public final void d(Canvas canvas, j09 j09Var, float f, float f2, boolean z, float f3, float f4) {
-        float f5;
-        float f6;
-        ImageReceiver imageReceiver;
-        Canvas canvas2 = canvas;
-        l29 l29Var = this.h;
-        if (l29Var != null && l29Var.isAttachedToWindow() && this.h.getVisibility() != 8) {
-            if (this.a && Build.VERSION.SDK_INT >= 31) {
-                if (canvas2.isHardwareAccelerated()) {
-                    if (j09Var == null && getVisibility() == 0 && getAlpha() > 0.0f) {
-                        h();
-                        sr5[] sr5VarArr = this.K;
-                        sr5 sr5Var = sr5VarArr[0];
-                        if (sr5Var != null) {
-                            sr5Var.a(null);
-                        }
-                        sr5 sr5Var2 = sr5VarArr[1];
-                        if (sr5Var2 != null) {
-                            sr5Var2.a(null);
-                        }
-                        float renderNodeScale = getRenderNodeScale();
-                        this.J.setPosition(0, 0, (int) Math.ceil(f / renderNodeScale), (int) Math.ceil((this.r + this.n) / renderNodeScale));
-                        RecordingCanvas beginRecording = this.J.beginRecording();
-                        float f7 = 1.0f / renderNodeScale;
-                        beginRecording.scale(f7, f7);
-                        beginRecording.save();
-                        beginRecording.translate(-this.y, 0.0f);
-                        g(beginRecording, 0);
-                        beginRecording.restore();
-                        if (this.y != 0) {
-                            beginRecording.save();
-                            beginRecording.translate((-this.y) + f, 0.0f);
-                            g(beginRecording, 1);
-                            beginRecording.restore();
-                        }
-                        this.J.endRecording();
-                        this.J.setAlpha(this.L.e(false, 1.0f));
-                        canvas2.save();
-                        canvas2.scale(renderNodeScale, renderNodeScale);
-                        canvas2.drawRenderNode(this.J);
-                        canvas2.restore();
-                        return;
-                    } else if (j09Var != null) {
-                        float measuredWidth = f / this.h.getMeasuredWidth();
-                        float f8 = this.r * (1.0f - f3) * measuredWidth;
-                        float renderNodeScale2 = getRenderNodeScale() * measuredWidth;
-                        h();
-                        this.J.setPosition(0, 0, (int) Math.ceil(f / renderNodeScale2), (int) Math.ceil((f6 + this.n) / renderNodeScale2));
-                        RecordingCanvas beginRecording2 = this.J.beginRecording();
-                        float f9 = 1.0f / renderNodeScale2;
-                        beginRecording2.scale(f9, f9);
-                        qm qmVar = j09Var.e;
-                        if (qmVar != null) {
-                            imageReceiver = qmVar.k;
-                        } else {
-                            imageReceiver = j09Var.a;
-                        }
-                        e(imageReceiver, beginRecording2, f8, f2);
-                        if (j09Var.b0 && j09Var.W > 0.0f) {
-                            e(j09Var.V, beginRecording2, f8, f2);
-                        }
-                        this.J.endRecording();
-                        this.J.setAlpha(f4);
-                        canvas2.translate(0.0f, -f8);
-                        canvas2.scale(renderNodeScale2, renderNodeScale2);
-                        canvas2.drawRenderNode(this.J);
-                        return;
-                    } else {
-                        return;
-                    }
-                } else if (j09Var == null && !bm.n0) {
-                    this.a = false;
-                    setLayerType(1, this.f[0]);
-                    setLayerType(1, this.f[1]);
-                } else {
-                    return;
-                }
-            }
-            if (this.I || this.H || this.G || (this.f[0].getShader() == null && this.f[1].getShader() == null && !this.e)) {
-                boolean b = b();
-                if (!this.e && b) {
-                    this.e = true;
-                    ur3 ur3Var = y39.a;
-                    ur3Var.cancelRunnable(this.s);
-                    ur3Var.postRunnable(this.s);
-                }
-            }
-            if (this.f[0].getShader() != null || this.f[1].getShader() != null) {
-                synchronized (this.b) {
-                    float f10 = f / this.E;
-                    if (z) {
-                        canvas2.translate(0.0f, (-f10) * this.F);
-                    }
-                    canvas2.scale(f10, f10);
-                    float f11 = this.n / f10;
-                    if (this.f[0].getShader() != null) {
-                        canvas2.save();
-                        canvas2.translate((-this.y) / f10, 0.0f);
-                        canvas2.save();
-                        canvas2.scale(1.0f, 2.0f, 0.0f, this.F);
-                        float f12 = this.F;
-                        f5 = 2.0f;
-                        canvas2.drawRect(0.0f, f12, this.E, f12 + f11, this.f[0]);
-                        canvas.restore();
-                        this.f[0].setAlpha((int) (f4 * 255.0f));
-                        float f13 = this.F;
-                        canvas2 = canvas;
-                        canvas2.drawRect(0.0f, f13 * f3, this.E, f13, this.f[0]);
-                        this.f[0].setAlpha(255);
-                        canvas2.restore();
-                    } else {
-                        f5 = 2.0f;
-                    }
-                    if (this.y != 0 && this.f[1].getShader() != null) {
-                        canvas2.save();
-                        canvas2.translate(((-this.y) + f) / f10, 0.0f);
-                        canvas2.save();
-                        canvas2.scale(1.0f, f5, 0.0f, this.F);
-                        float f14 = this.F;
-                        canvas2.drawRect(0.0f, f14, this.E, f14 + f11, this.f[1]);
-                        canvas.restore();
-                        this.f[1].setAlpha((int) (f4 * 255.0f));
-                        float f15 = this.F;
-                        canvas.drawRect(0.0f, f15 * f3, this.E, f15, this.f[1]);
-                        this.f[1].setAlpha(255);
-                        canvas.restore();
-                    }
-                }
-            }
-        }
-    }
-
-    public final void f(int i, View view) {
-        x39 x39Var = this.c[i];
-        if (view != null && !x39Var.e) {
-            Canvas canvas = x39Var.a;
-            canvas.save();
-            canvas.scale(0.16666667f, 0.16666667f);
-            canvas.translate(0.0f, this.r - view.getMeasuredHeight());
-            view.draw(canvas);
-            canvas.restore();
-            x39Var.f = true;
-        }
-        if (i != 0 && (this.y == 0 || i != 1)) {
-            return;
-        }
-        boolean z = view instanceof sr5;
-        sr5[] sr5VarArr = this.K;
-        if (z) {
-            sr5VarArr[i] = (sr5) view;
         } else {
-            sr5VarArr[i] = null;
+            z = true;
         }
-    }
-
-    public final void g(Canvas canvas, int i) {
-        View E = this.h.E(this.x + i);
-        if (E != null) {
-            int measuredHeight = E.getMeasuredHeight();
-            canvas.save();
-            canvas.translate(0.0f, this.r - measuredHeight);
-            E.draw(canvas);
-            canvas.restore();
-            canvas.save();
-            canvas.scale(1.0f, -1.0f);
-            canvas.translate(0.0f, (-measuredHeight) - this.r);
-            canvas.scale(1.0f, 2.0f, 0.0f, measuredHeight);
-            E.draw(canvas);
-            canvas.restore();
-        }
-        boolean z = E instanceof sr5;
-        sr5[] sr5VarArr = this.K;
-        if (z) {
-            sr5 sr5Var = (sr5) E;
-            sr5VarArr[i] = sr5Var;
-            sr5Var.a(this.w);
-            return;
-        }
-        sr5VarArr[i] = null;
-    }
-
-    public final void h() {
-        BlendMode blendMode;
-        if (this.J == null) {
-            float renderNodeScale = getRenderNodeScale();
-            this.J = new RenderNode("profileBlurNode");
-            float[] fArr = {0.0f, bm.O(56.0f) / this.r};
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, this.r / renderNodeScale, new int[]{0, -1}, fArr, tileMode);
-            float blurRadius = getBlurRadius();
-            RenderNode renderNode = this.J;
-            RenderEffect createBlurEffect = RenderEffect.createBlurEffect(blurRadius, blurRadius, tileMode);
-            RenderEffect createShaderEffect = RenderEffect.createShaderEffect(linearGradient);
-            blendMode = BlendMode.DST_IN;
-            renderNode.setRenderEffect(RenderEffect.createBlendModeEffect(createBlurEffect, createShaderEffect, blendMode));
-        }
-    }
-
-    public final void i(int i, int i2, int i3) {
-        synchronized (this.b) {
-            x39[] x39VarArr = this.c;
-            x39 x39Var = x39VarArr[i];
-            x39VarArr[i] = x39VarArr[i2];
-            x39VarArr[i2] = x39Var;
-            x39[] x39VarArr2 = this.d;
-            x39 x39Var2 = x39VarArr2[i];
-            x39VarArr2[i] = x39VarArr2[i2];
-            x39VarArr2[i2] = x39Var2;
-            if (i == 2) {
-                if (x39Var2.f) {
-                    a(i2, x39Var2.b);
-                }
+        ol2 ol2Var = this.c;
+        ol2Var.a();
+        float f4 = 0.0f;
+        ol2Var.setPivotX(0.0f);
+        float f5 = 1.0f;
+        if (z3) {
+            ViewPropertyAnimator animate = ol2Var.animate();
+            if (z) {
+                f4 = 1.0f;
+            }
+            ViewPropertyAnimator alpha = animate.alpha(f4);
+            if (z) {
+                f3 = 1.0f;
             } else {
-                Paint[] paintArr = this.f;
-                Paint paint = paintArr[i];
-                paintArr[i] = paintArr[i2];
-                paintArr[i2] = paint;
+                f3 = 0.8f;
             }
-            if (i3 != -1) {
-                this.f[i3].setShader(null);
-                x39 x39Var3 = this.c[i3];
-                if (x39Var3 != null && !x39Var3.e && !x39Var3.d) {
-                    x39Var3.f = false;
-                    x39Var3.b.eraseColor(0);
+            ViewPropertyAnimator scaleX = alpha.scaleX(f3);
+            if (!z) {
+                f5 = 0.8f;
+            }
+            scaleX.scaleY(f5).setDuration(420L).setInterpolator(f73.h).start();
+        } else {
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            ol2Var.setAlpha(f);
+            if (z) {
+                f2 = 1.0f;
+            } else {
+                f2 = 0.0f;
+            }
+            ol2Var.setScaleX(f2);
+            if (z) {
+                f4 = 1.0f;
+            }
+            ol2Var.setScaleY(f4);
+        }
+        if (chat != null) {
+            int[] iArr = new int[1];
+            boolean D1 = bm.D1();
+            int i = chat.participants_count;
+            if (D1) {
+                iArr[0] = i;
+                S = String.valueOf(i);
+            } else {
+                S = ki6.S(iArr, i);
+            }
+            ol2Var.c(ki6.G(iArr[0], "Subscribers", new Object[0]).replace(String.format("%d", Integer.valueOf(iArr[0])), S), true, true);
+            if (arrayList != null && !arrayList.isEmpty()) {
+                z2 = false;
+            } else {
+                z2 = true;
+            }
+            this.e = z2;
+            ki3 ki3Var = this.d;
+            if (z2) {
+                ki3Var.d0(-chat.id, null, 0, false, z3);
+            } else {
+                db7 db7Var = (db7) o40.h(1, arrayList);
+                long j = -chat.id;
+                int i2 = db7Var.k.date;
+                if (ki3Var.H0 != j) {
+                    ki3Var.x4 = -1;
                 }
+                ki3Var.H0 = j;
+                ki3Var.B4 = System.currentTimeMillis();
+                ki3Var.f1 = db7Var;
+                ki3Var.u2 = false;
+                ki3Var.N0 = false;
+                ki3Var.R0 = i2;
+                int i3 = db7Var.k.edit_date;
+                ki3Var.S0 = 0;
+                ki3Var.T0 = false;
+                ki3Var.l1 = db7Var.f1();
+                ki3Var.U0 = 0;
+                ki3Var.V0 = 0;
+                ki3Var.W0 = 0;
+                ki3Var.X0 = db7Var.H4();
+                ki3Var.g1 = arrayList;
+                db7 db7Var2 = ki3Var.f1;
+                if (db7Var2 != null) {
+                    ki3Var.Y0 = db7Var2.k.send_state;
+                }
+                ki3Var.i0(0, z3);
             }
         }
+        if (!z3) {
+            this.f.f(this.e, true);
+        }
+        invalidate();
+        this.n = true;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        d(canvas, null, this.h.getMeasuredWidth(), this.h.getMeasuredHeight(), false, 0.0f, 1.0f);
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(gyb.F6));
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float d = this.f.d(this.e);
+        if (d > 0.0f) {
+            qh6 qh6Var = this.h;
+            qh6Var.setAlpha((int) (d * 255.0f));
+            RectF rectF = bm.P;
+            ki3 ki3Var = this.d;
+            rectF.set(ki3Var.getX() + bm.M(ki3Var.I + 6), ki3Var.getY() + bm.M(38.0f), (getWidth() * 0.5f) + ki3Var.getX() + bm.M(ki3Var.I + 6), ki3Var.getY() + bm.M(46.33f));
+            qh6Var.f(rectF);
+            qh6Var.draw(canvas);
+            rectF.set(ki3Var.getX() + bm.M(ki3Var.I + 6), ki3Var.getY() + bm.M(56.0f), (getWidth() * 0.36f) + ki3Var.getX() + bm.M(ki3Var.I + 6), ki3Var.getY() + bm.M(64.33f));
+            qh6Var.f(rectF);
+            qh6Var.draw(canvas);
+            rectF.set(((ki3Var.getX() + ki3Var.getWidth()) - bm.M(16.0f)) - bm.M(43.0f), ki3Var.getY() + bm.M(12.0f), (ki3Var.getX() + ki3Var.getWidth()) - bm.M(16.0f), ki3Var.getY() + bm.M(20.33f));
+            qh6Var.f(rectF);
+            qh6Var.draw(canvas);
+            invalidate();
+        }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), this.r + this.n);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(102.0f), 1073741824));
     }
 
     @Override
-    public void setAlpha(float f) {
-        super.setAlpha(f);
-        if (f != 0.0f && this.a) {
-            invalidate();
-        }
+    public final void updateColors() {
+        int u0 = gyb.u0(gyb.F6, this.a);
+        RectF rectF = ProfileActivity.s7;
+        ol2 ol2Var = this.c;
+        ol2Var.setTextColor(u0);
+        ol2Var.setBackground(gyb.Z(bm.M(9.0f), bm.M(9.0f), gyb.p1(0.1f, u0)));
+        this.b.setTextColor(u0);
     }
 
-    public void setSize(int i) {
-        if (this.n != i) {
-            invalidate();
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (this.h != drawable && !super.verifyDrawable(drawable)) {
+            return false;
         }
-        this.n = i;
-        this.r = (int) (bm.M(64.0f) * 1.5f);
-    }
-
-    public void setView(l29 l29Var) {
-        c();
-        this.h = l29Var;
-        this.x = l29Var.getCurrentItem();
-        this.y = 0;
-        l29Var.b(this.M);
+        return true;
     }
 }

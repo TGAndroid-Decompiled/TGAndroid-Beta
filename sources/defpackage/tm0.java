@@ -5,22 +5,22 @@ import android.view.ViewGroup;
 import java.lang.ref.WeakReference;
 import java.util.Iterator;
 public class tm0 {
-    public final e55 a;
-    public final e55 b;
-    public final e55 c;
+    public final g55 a;
+    public final g55 b;
+    public final g55 c;
     public int d;
     public int e;
-    public rh9 f;
-    public rh9 g;
-    public itc h;
+    public th9 f;
+    public th9 g;
+    public ktc h;
     public ViewGroup i;
-    public m45 j;
+    public o45 j;
     public boolean k;
 
-    public tm0(e55 e55Var, e55 e55Var2, e55 e55Var3) {
-        this.a = e55Var;
-        this.b = e55Var2;
-        this.c = e55Var3;
+    public tm0(g55 g55Var, g55 g55Var2, g55 g55Var3) {
+        this.a = g55Var;
+        this.b = g55Var2;
+        this.c = g55Var3;
     }
 
     public final rm0 a(View view) {
@@ -33,25 +33,25 @@ public class tm0 {
 
     public rm0 c(View view, jm0 jm0Var, boolean z) {
         rm0 rm0Var;
-        e55 e55Var = this.c;
-        e55 e55Var2 = this.a;
-        e55 e55Var3 = this.b;
-        if (e55Var2 == e55Var3 && e55Var3 == e55Var) {
-            if (e55Var2 instanceof sm0) {
-                rm0Var = ((sm0) e55Var2).b();
+        g55 g55Var = this.c;
+        g55 g55Var2 = this.a;
+        g55 g55Var3 = this.b;
+        if (g55Var2 == g55Var3 && g55Var3 == g55Var) {
+            if (g55Var2 instanceof sm0) {
+                rm0Var = ((sm0) g55Var2).b();
             } else {
-                rm0Var = new rm0(e55Var2, e55Var2, e55Var2);
+                rm0Var = new rm0(g55Var2, g55Var2, g55Var2);
             }
         } else {
-            rm0 rm0Var2 = new rm0(e55Var2, e55Var3, e55Var);
-            if (e55Var2 instanceof sm0) {
-                ((sm0) e55Var2).c(rm0Var2);
+            rm0 rm0Var2 = new rm0(g55Var2, g55Var3, g55Var);
+            if (g55Var2 instanceof sm0) {
+                ((sm0) g55Var2).c(rm0Var2);
             }
-            if (e55Var3 != e55Var2 && (e55Var3 instanceof sm0)) {
-                ((sm0) e55Var3).c(rm0Var2);
+            if (g55Var3 != g55Var2 && (g55Var3 instanceof sm0)) {
+                ((sm0) g55Var3).c(rm0Var2);
             }
-            if (e55Var != e55Var2 && e55Var != e55Var3 && (e55Var instanceof sm0)) {
-                ((sm0) e55Var).c(rm0Var2);
+            if (g55Var != g55Var2 && g55Var != g55Var3 && (g55Var instanceof sm0)) {
+                ((sm0) g55Var).c(rm0Var2);
             }
             rm0Var = rm0Var2;
         }
@@ -64,36 +64,36 @@ public class tm0 {
         int i2 = this.e;
         rm0Var.M = i;
         rm0Var.N = i2;
-        rh9 rh9Var = this.g;
-        if (rh9Var != null && view != null) {
-            rh9Var.add(view);
+        th9 th9Var = this.g;
+        if (th9Var != null && view != null) {
+            th9Var.add(view);
         }
-        m45 m45Var = this.j;
-        if (m45Var != null && view != null) {
-            m45Var.c.add(new l45(view, rm0Var));
+        o45 o45Var = this.j;
+        if (o45Var != null && view != null) {
+            o45Var.c.add(new n45(view, rm0Var));
         }
         if (this.h != null && this.i != null && view != null) {
             this.h.d(view, this.i, new o(rm0Var, new WeakReference(view), (byte) 17), z);
         }
-        rh9 rh9Var2 = this.f;
-        if (rh9Var2 != null) {
-            rh9Var2.add(rm0Var);
+        th9 th9Var2 = this.f;
+        if (th9Var2 != null) {
+            th9Var2.add(rm0Var);
         }
         return rm0Var;
     }
 
     public final void d() {
-        rh9 rh9Var = this.g;
-        if (rh9Var != null) {
-            Iterator it = rh9Var.iterator();
+        th9 th9Var = this.g;
+        if (th9Var != null) {
+            Iterator it = th9Var.iterator();
             while (it.hasNext()) {
                 ((View) it.next()).invalidate();
             }
         }
     }
 
-    public final void e(itc itcVar, ViewGroup viewGroup) {
-        this.h = itcVar;
+    public final void e(ktc ktcVar, ViewGroup viewGroup) {
+        this.h = ktcVar;
         this.i = viewGroup;
     }
 }

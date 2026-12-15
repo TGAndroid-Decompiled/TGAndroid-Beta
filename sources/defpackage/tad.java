@@ -1,15 +1,11 @@
 package defpackage;
-public final class tad implements Comparable {
-    public final int a;
-    public final pad b;
+public final class tad {
+    public static final qna c = new qna((byte) 19);
+    public final uad a;
+    public final int b;
 
-    public tad(int i, pad padVar) {
-        this.a = i;
-        this.b = padVar;
-    }
-
-    @Override
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.a, ((tad) obj).a);
+    public tad(uad uadVar, int i) {
+        this.a = uadVar;
+        this.b = i;
     }
 }

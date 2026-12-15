@@ -1,13 +1,8 @@
 package defpackage;
+public final class fp7 {
+    public final d69 a;
 
-import android.text.Layout;
-import android.view.View;
-public interface fp7 {
-    Layout a();
-
-    boolean e();
-
-    View f();
-
-    String g();
+    public fp7(d69 d69Var) {
+        this.a = d69Var;
+    }
 }

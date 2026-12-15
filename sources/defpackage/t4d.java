@@ -2,139 +2,66 @@ package defpackage;
 
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.os.SystemClock;
-public final class t4d {
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final boolean f;
-    public final long g;
-    public final u4d h;
+import android.text.style.ReplacementSpan;
+public final class t4d extends ReplacementSpan {
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public float d;
+    public int e;
+    public int f;
+    public v4d h;
+    public v4d n;
+    public final w4d r;
 
-    public t4d(u4d u4dVar, t4d t4dVar, float f, boolean z) {
-        long uptimeMillis;
-        float f2;
-        float z2;
-        float f3;
-        this.h = u4dVar;
-        this.f = z;
-        this.b = f;
-        this.a = t4dVar != null ? t4dVar.a : f;
-        if (t4dVar != null && !z) {
-            uptimeMillis = t4dVar.g;
-        } else {
-            uptimeMillis = SystemClock.uptimeMillis();
-        }
-        this.g = uptimeMillis;
-        float f4 = 0.0f;
-        if (t4dVar != null && z) {
-            f2 = t4dVar.a();
-        } else {
-            f2 = 0.0f;
-        }
-        if (t4dVar != null) {
-            float f5 = t4dVar.c;
-            f4 = jo4.z(1.0f, f5, f2, f5);
-        }
-        this.c = f4;
-        if (t4dVar == null) {
-            z2 = u4dVar.P;
-        } else {
-            float f6 = t4dVar.d;
-            z2 = jo4.z(1.0f, f6, f2, f6);
-        }
-        this.d = z2;
-        if (t4dVar == null) {
-            f3 = (-bm.O(44.0f)) * 0.1f;
-        } else {
-            f3 = t4dVar.e * (1.0f - f2);
-        }
-        this.e = f3;
-    }
-
-    public final float a() {
-        if (this.h.J >= 1.0f) {
-            return 1.0f;
-        }
-        return u4d.T.getInterpolation(Math.min(1.0f, ((float) (SystemClock.uptimeMillis() - this.g)) / 320.0f));
-    }
-
-    public final void b(Canvas canvas, Paint paint, String str, float f, int i) {
-        float f2;
-        float f3;
-        float a = a();
-        float f4 = 1.0f;
-        boolean z = this.f;
+    public t4d(w4d w4dVar, String str, boolean z, boolean z2) {
+        String str2;
+        this.r = w4dVar;
+        this.a = str;
         if (z) {
-            f2 = 0.0f;
+            str2 = w4dVar.Q;
         } else {
-            f2 = 1.0f;
+            str2 = "";
         }
-        float f5 = this.c;
-        float z2 = jo4.z(f2, f5, a, f5);
-        if (z2 <= 0.0f) {
-            return;
+        this.b = str2;
+        this.c = z2;
+    }
+
+    public final int a() {
+        int i = this.e;
+        return Math.round((w4d.T.getInterpolation(this.r.J) * (this.f - i)) + i);
+    }
+
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        Canvas canvas2;
+        Paint paint2;
+        int i6;
+        float textSize = paint.getTextSize();
+        if (this.c) {
+            paint.setTextSize((28.0f * textSize) / 44.0f);
         }
-        int alpha = paint.getAlpha();
-        float measureText = paint.measureText(str);
-        canvas.save();
-        float d = d() + f;
-        float f6 = i;
-        float f7 = this.e;
-        float f8 = f6 + f7;
-        if (z) {
-            f3 = bm.O(44.0f) * 0.1f;
+        float f2 = f - this.d;
+        v4d v4dVar = this.n;
+        if (v4dVar != null) {
+            paint2 = paint;
+            i6 = i4;
+            canvas2 = canvas;
+            v4dVar.b(canvas2, paint2, this.b, f2, i6);
         } else {
-            f3 = 0.0f;
+            canvas2 = canvas;
+            paint2 = paint;
+            i6 = i4;
         }
-        canvas.translate(d, jo4.z(f3, f7, a, f8));
-        if (z) {
-            f4 = this.h.P;
+        this.h.b(canvas2, paint2, this.a, f2, i6);
+        paint2.setTextSize(textSize);
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
         }
-        float f9 = this.d;
-        float z3 = jo4.z(f4, f9, a, f9);
-        canvas.scale(z3, z3, measureText / 2.0f, (paint.descent() + paint.ascent()) / 2.0f);
-        paint.setAlpha(Math.round(alpha * z2));
-        canvas.drawText(str, 0.0f, 0.0f, paint);
-        paint.setAlpha(alpha);
-        canvas.restore();
-    }
-
-    public final t4d c() {
-        u4d u4dVar = this.h;
-        if (u4dVar.J >= 1.0f) {
-            return new t4d(u4dVar, d());
-        }
-        return new t4d(u4dVar, d(), this);
-    }
-
-    public final float d() {
-        float f = this.b;
-        float f2 = this.a;
-        return (u4d.T.getInterpolation(this.h.J) * (f - f2)) + f2;
-    }
-
-    public t4d(u4d u4dVar, float f) {
-        this.h = u4dVar;
-        this.f = false;
-        this.b = f;
-        this.a = f;
-        this.c = 1.0f;
-        this.d = 1.0f;
-        this.e = 0.0f;
-        this.g = SystemClock.uptimeMillis();
-    }
-
-    public t4d(u4d u4dVar, float f, t4d t4dVar) {
-        this.h = u4dVar;
-        this.f = t4dVar.f;
-        this.b = f;
-        this.a = f;
-        this.c = t4dVar.c;
-        this.d = t4dVar.d;
-        this.e = t4dVar.e;
-        this.g = t4dVar.g;
+        return a();
     }
 }

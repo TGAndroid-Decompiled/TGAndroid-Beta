@@ -1,115 +1,61 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+import java.lang.reflect.Method;
 import org.telegram.ui.SecretMediaViewer;
-public final class a7a extends FrameLayout {
-    public static final int E = 0;
-    public final Paint a;
-    public final Paint b;
-    public final RectF c;
-    public final d3c d;
-    public boolean e;
-    public long f;
-    public long h;
-    public final eb9 n;
-    public final TextPaint r;
-    public StaticLayout s;
-    public float w;
-    public float x;
-    public final SecretMediaViewer y;
+public final class a7a extends AnimatorListenerAdapter {
+    public final byte a;
+    public final fl8 b;
 
-    public a7a(SecretMediaViewer secretMediaViewer, Activity activity) {
-        super(activity);
-        this.y = secretMediaViewer;
-        this.c = new RectF();
-        this.d = new d3c();
-        this.r = new TextPaint(1);
-        setWillNotDraw(false);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStrokeWidth(bm.M(1.5f));
-        paint.setColor(-1644826);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        Paint paint2 = new Paint(1);
-        this.a = paint2;
-        paint2.setStyle(style);
-        paint2.setStrokeCap(cap);
-        paint2.setColor(-1644826);
-        paint2.setStrokeWidth(bm.M(2.0f));
-        new Paint(1).setColor(2130706432);
-        eb9 eb9Var = new eb9(2131624021, bm.M(16.0f), bm.M(16.0f));
-        this.n = eb9Var;
-        eb9Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        eb9Var.N(this);
-        eb9Var.start();
+    public a7a(fl8 fl8Var, byte b) {
+        this.a = b;
+        this.b = fl8Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        SecretMediaViewer secretMediaViewer;
-        float max;
-        bb7 bb7Var = this.y.g0;
-        if (bb7Var != null) {
-            TLRPC.Message message = bb7Var.k;
-            if (message.destroyTime != 0 || message.ttl == Integer.MAX_VALUE) {
-                if (this.f == 0) {
-                    max = 1.0f;
-                } else {
-                    max = ((float) Math.max(0L, this.f - (System.currentTimeMillis() + (ConnectionsManager.getInstance(secretMediaViewer.a).getTimeDifference() * 1000)))) / (((float) this.h) * 1000.0f);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        fl8 fl8Var = this.b;
+        switch (b) {
+            case 0:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) fl8Var.b;
+                secretMediaViewer.Y.getNextView().setText((CharSequence) null);
+                cl8 cl8Var = secretMediaViewer.Z;
+                cl8Var.l0 = false;
+                if (cl8Var.m0 >= 0) {
+                    ((ViewGroup.MarginLayoutParams) cl8Var.o0.getLayoutParams()).topMargin = cl8Var.m0;
+                    cl8Var.m0 = -1;
+                    cl8Var.requestLayout();
+                    return;
                 }
-                boolean z = this.e;
-                Paint paint = this.b;
-                Paint paint2 = this.a;
-                RectF rectF = this.c;
-                if (z) {
-                    canvas.save();
-                    qs9.m(this.x, 2.0f, rectF.centerY(), rectF.centerX() - (this.w / 2.0f), canvas);
-                    this.s.draw(canvas);
-                    canvas.restore();
-                    canvas.drawArc(rectF, 90.0f, 180.0f, false, paint2);
-                    float f = 19.285715f;
-                    for (int i = 0; i < 5; i++) {
-                        canvas.drawArc(rectF, f + 270.0f, 12.857143f, false, paint2);
-                        f += 32.14286f;
-                    }
-                    this.d.a(0.0f, 1.0f, canvas, paint, rectF);
-                } else {
-                    float centerX = rectF.centerX();
-                    float centerY = rectF.centerY() - bm.M(1.0f);
-                    float M = bm.M(8.0f);
-                    eb9 eb9Var = this.n;
-                    eb9Var.setBounds((int) (centerX - M), (int) (centerY - M), (int) (centerX + M), (int) (centerY + M));
-                    eb9Var.draw(canvas);
-                    float f2 = max * (-360.0f);
-                    canvas.drawArc(rectF, -90.0f, f2, false, paint2);
-                    this.d.a(f2, 1.0f, canvas, paint, rectF);
-                }
-                invalidate();
-            }
+                return;
+            default:
+                ((SecretMediaViewer) fl8Var.b).Y.setTranslationY(0.0f);
+                return;
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        float measuredWidth = getMeasuredWidth() - bm.M(35.0f);
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        float O = bm.O(10.5f);
-        this.c.set(measuredWidth - O, measuredHeight - O, measuredWidth + O, O + measuredHeight);
-        setPivotX(measuredWidth);
-        setPivotY(measuredHeight);
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                cl8 cl8Var = ((SecretMediaViewer) this.b.b).Z;
+                Method method = cl8Var.f0;
+                if (method != null) {
+                    try {
+                        method.invoke(cl8Var, null);
+                        return;
+                    } catch (Exception e) {
+                        cg4.g(e, true);
+                        return;
+                    }
+                }
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
+        }
     }
 }

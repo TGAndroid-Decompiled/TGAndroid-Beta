@@ -1,24 +1,20 @@
 package defpackage;
+public final class x0a extends rz2 {
+    public cia a;
+    public mq7 b;
+    public Object c;
+    public final cia d;
+    public int e;
 
-import java.security.SecureRandom;
-import java.util.List;
-public abstract class x0a {
-    public static final int a = 0;
+    public x0a(cia ciaVar, rz2 rz2Var) {
+        super(rz2Var);
+        this.d = ciaVar;
+    }
 
-    static {
-        try {
-            Class<?>[] clsArr = {String.class};
-            SecureRandom secureRandom = ym7.a;
-            try {
-                Class.forName("javax.net.ssl.SNIHostName").getConstructor(clsArr);
-            } catch (Exception unused) {
-            }
-            try {
-                Class.forName("javax.net.ssl.SSLParameters").getMethod("setServerNames", List.class);
-            } catch (Exception unused2) {
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.a0(this);
     }
 }

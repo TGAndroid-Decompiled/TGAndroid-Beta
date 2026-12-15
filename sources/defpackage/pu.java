@@ -62,9 +62,9 @@ public final class pu implements Runnable {
         this.n = ww0Var;
     }
 
-    public pu(vn6 vn6Var, String str, qj0 qj0Var, List list, String str2, String str3, int i) {
+    public pu(xn6 xn6Var, String str, qj0 qj0Var, List list, String str2, String str3, int i) {
         this.a = (byte) 13;
-        this.e = vn6Var;
+        this.e = xn6Var;
         this.b = str;
         this.f = qj0Var;
         this.c = list;
@@ -73,20 +73,20 @@ public final class pu implements Runnable {
         this.d = i;
     }
 
-    public pu(t77 t77Var, int i, ArrayList arrayList, uo6 uo6Var, TLRPC.TL_error tL_error, TLObject tLObject, mj7 mj7Var) {
+    public pu(v77 v77Var, int i, ArrayList arrayList, wo6 wo6Var, TLRPC.TL_error tL_error, TLObject tLObject, oj7 oj7Var) {
         this.a = (byte) 14;
-        this.e = t77Var;
+        this.e = v77Var;
         this.d = i;
         this.f = arrayList;
-        this.b = uo6Var;
+        this.b = wo6Var;
         this.h = tL_error;
         this.c = tLObject;
-        this.n = mj7Var;
+        this.n = oj7Var;
     }
 
-    public pu(ov7 ov7Var, TLObject tLObject, Object obj, TLObject tLObject2, Object obj2, int i, String str, byte b) {
+    public pu(qv7 qv7Var, TLObject tLObject, Object obj, TLObject tLObject2, Object obj2, int i, String str, byte b) {
         this.a = b;
-        this.e = ov7Var;
+        this.e = qv7Var;
         this.c = tLObject;
         this.f = obj;
         this.h = tLObject2;
@@ -95,14 +95,14 @@ public final class pu implements Runnable {
         this.b = str;
     }
 
-    public pu(mpa mpaVar, int i, String str, TL_stars.TL_starGiftCollection tL_starGiftCollection, Context context, ayb aybVar, e eVar) {
+    public pu(opa opaVar, int i, String str, TL_stars.TL_starGiftCollection tL_starGiftCollection, Context context, cyb cybVar, e eVar) {
         this.a = (byte) 16;
-        this.e = mpaVar;
+        this.e = opaVar;
         this.d = i;
         this.b = str;
         this.f = tL_starGiftCollection;
         this.c = context;
-        this.h = aybVar;
+        this.h = cybVar;
         this.n = eVar;
     }
 
@@ -128,15 +128,15 @@ public final class pu implements Runnable {
         this.n = obj6;
     }
 
-    public pu(TLObject tLObject, de deVar, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, ayb aybVar, ri5 ri5Var) {
+    public pu(TLObject tLObject, de deVar, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, cyb cybVar, ti5 ti5Var) {
         this.a = (byte) 2;
         this.c = tLObject;
         this.e = deVar;
         this.f = context;
         this.d = i;
         this.b = exportgroupcallinvite;
-        this.h = aybVar;
-        this.n = ri5Var;
+        this.h = cybVar;
+        this.n = ti5Var;
     }
 
     public pu(TLRPC.TL_error tL_error, TLObject tLObject, ArrayList arrayList, int i, AtomicInteger atomicInteger, ArrayList arrayList2, ip1 ip1Var) {
@@ -150,15 +150,15 @@ public final class pu implements Runnable {
         this.n = ip1Var;
     }
 
-    public pu(c cVar, iyc iycVar, pv2 pv2Var, ArrayList arrayList, ArrayList arrayList2, int i, byc bycVar) {
+    public pu(c cVar, kyc kycVar, pv2 pv2Var, ArrayList arrayList, ArrayList arrayList2, int i, dyc dycVar) {
         this.a = (byte) 4;
         this.e = cVar;
-        this.f = iycVar;
+        this.f = kycVar;
         this.c = pv2Var;
         this.b = arrayList;
         this.h = arrayList2;
         this.d = i;
-        this.n = bycVar;
+        this.n = dycVar;
     }
 
     public pu(LaunchActivity launchActivity, TLObject tLObject, int i, om3 om3Var, e eVar, TLRPC.User user, String str) {
@@ -172,24 +172,24 @@ public final class pu implements Runnable {
         this.b = str;
     }
 
-    public pu(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, de deVar, a86 a86Var, String str) {
+    public pu(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, de deVar, d86 d86Var, String str) {
         this.a = (byte) 11;
         this.e = launchActivity;
         this.f = tL_error;
         this.c = tLObject;
         this.d = i;
         this.h = deVar;
-        this.n = a86Var;
+        this.n = d86Var;
         this.b = str;
     }
 
-    public pu(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, a86 a86Var, int i, String str) {
+    public pu(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, d86 d86Var, int i, String str) {
         this.a = (byte) 12;
         this.e = launchActivity;
         this.f = tL_error;
         this.c = tLObject;
         this.h = tL_inputInvoiceSlug;
-        this.n = a86Var;
+        this.n = d86Var;
         this.d = i;
         this.b = str;
     }

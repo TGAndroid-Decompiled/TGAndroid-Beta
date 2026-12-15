@@ -1,16 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-public final class zsc extends pb6 {
-    public final wh2 r;
-
-    public zsc(wh2 wh2Var, Context context) {
-        super(context);
-        this.r = wh2Var;
+import android.view.View;
+import java.util.ArrayList;
+public abstract class zsc {
+    public void b(View view, int i, int i2) {
+        zb7 zb7Var = (zb7) view;
+        zb7Var.i();
+        zb7Var.l(false);
     }
 
-    @Override
-    public final void g(android.view.View r6, defpackage.ah9 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zsc.g(android.view.View, ah9):void");
+    public boolean c(int i) {
+        return false;
+    }
+
+    public abstract View d(int i);
+
+    public abstract int e();
+
+    public CharSequence g(int i) {
+        return "";
+    }
+
+    public int h(int i) {
+        return 0;
+    }
+
+    public void a(ArrayList arrayList) {
+    }
+
+    public int f(int i) {
+        return i;
     }
 }

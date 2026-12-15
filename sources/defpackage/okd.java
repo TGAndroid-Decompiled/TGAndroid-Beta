@@ -1,81 +1,168 @@
 package defpackage;
 
-import android.os.Parcelable;
-public final class okd implements Parcelable.Creator {
-    public final byte a;
+import android.location.Location;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import java.util.HashMap;
+public final class okd extends xed {
+    public final byte b = 0;
+    public final Object c;
 
-    public okd(byte b) {
-        this.a = b;
+    public okd(xl4 xl4Var) {
+        super("com.google.android.gms.maps.internal.ICancelableCallback", (byte) 9);
+        this.c = xl4Var;
     }
 
     @Override
-    public final java.lang.Object createFromParcel(android.os.Parcel r48) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.okd.createFromParcel(android.os.Parcel):java.lang.Object");
-    }
-
-    @Override
-    public final Object[] newArray(int i) {
-        switch (this.a) {
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        byte b = this.b;
+        fld fldVar = null;
+        wle wleVar = null;
+        int i2 = 2;
+        Object obj = this.c;
+        switch (b) {
             case 0:
-                return new wf0[i];
+                if (i != 1) {
+                    return false;
+                }
+                IBinder readStrongBinder = parcel.readStrongBinder();
+                if (readStrongBinder != null) {
+                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IMarkerDelegate");
+                    if (queryLocalInterface instanceof fld) {
+                        fldVar = (fld) queryLocalInterface;
+                    } else {
+                        fldVar = new yed(readStrongBinder, "com.google.android.gms.maps.model.internal.IMarkerDelegate", (byte) 6);
+                    }
+                }
+                nwd.a(parcel);
+                yr6 yr6Var = new yr6(fldVar);
+                HashMap hashMap = ((v65) ((c65) obj).b).b;
+                if (((u65) hashMap.get(yr6Var)) == null) {
+                    hashMap.put(yr6Var, new u65(yr6Var));
+                }
+                parcel2.writeNoException();
+                parcel2.writeInt(1);
+                return true;
             case 1:
-                return new gm2[i];
+                xl4 xl4Var = (xl4) obj;
+                if (i != 1) {
+                    if (i != 2) {
+                        return false;
+                    }
+                    ((vj2) xl4Var.b).p();
+                } else {
+                    ((vj2) xl4Var.b).p();
+                }
+                parcel2.writeNoException();
+                return true;
             case 2:
-                return new mv2[i];
+                if (i != 1) {
+                    return false;
+                }
+                IBinder readStrongBinder2 = parcel.readStrongBinder();
+                if (readStrongBinder2 != null) {
+                    IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("com.google.android.gms.maps.internal.IGoogleMapDelegate");
+                    if (queryLocalInterface2 instanceof wle) {
+                        wleVar = (wle) queryLocalInterface2;
+                    } else {
+                        wleVar = new yed(readStrongBinder2, "com.google.android.gms.maps.internal.IGoogleMapDelegate", (byte) 6);
+                    }
+                }
+                nwd.a(parcel);
+                x65 x65Var = (x65) obj;
+                yt4 yt4Var = new yt4(wleVar);
+                mo2 mo2Var = x65Var.a;
+                ?? r6 = x65Var.b;
+                ?? obj2 = new Object();
+                obj2.b = new HashMap();
+                obj2.c = new HashMap();
+                obj2.a = yt4Var;
+                r6.accept(obj2);
+                mo2Var.n((p7a) mo2Var.b);
+                parcel2.writeNoException();
+                return true;
             case 3:
-                return new jk6[i];
+                if (i != 1) {
+                    return false;
+                }
+                mr5 T = kz7.T(parcel.readStrongBinder());
+                nwd.a(parcel);
+                ((c62) ((c65) obj).b).accept((Location) kz7.U(T));
+                parcel2.writeNoException();
+                return true;
             case 4:
-                return new la8[i];
+                if (i != 1) {
+                    return false;
+                }
+                ((w52) ((c65) obj).b).run();
+                parcel2.writeNoException();
+                return true;
             case 5:
-                return new yw7[i];
+                if (i != 1) {
+                    return false;
+                }
+                int readInt = parcel.readInt();
+                nwd.a(parcel);
+                nq5 nq5Var = (nq5) ((c65) obj).b;
+                if (readInt != 2) {
+                    i2 = 3;
+                    if (readInt != 3) {
+                        i2 = 1;
+                    }
+                }
+                nq5Var.c(i2);
+                parcel2.writeNoException();
+                return true;
             case 6:
-                return new txf[i];
-            case 7:
-                return new oxf[i];
-            case 8:
-                return new kk6[i];
-            case 9:
-                return new ma8[i];
-            case 10:
-                return new hld[i];
-            case 11:
-                return new ild[i];
-            case 12:
-                return new qld[i];
-            case 13:
-                return new tb8[i];
-            case 14:
-                return new uld[i];
-            case 15:
-                return new ub8[i];
-            case 16:
-                return new d75[i];
-            case 17:
-                return new aw9[i];
-            case 18:
-                return new nmd[i];
-            case 19:
-                return new ymd[i];
-            case 20:
-                return new gnd[i];
-            case 21:
-                return new rnd[i];
-            case 22:
-                return new pta[i];
-            case 23:
-                return new b79[i];
-            case 24:
-                return new z69[i];
-            case 25:
-                return new ucc[i];
-            case 26:
-                return new kod[i];
-            case 27:
-                return new c79[i];
-            case 28:
-                return new d79[i];
+                if (i != 1) {
+                    return false;
+                }
+                ((zi6) ((c65) obj).b).run();
+                parcel2.writeNoException();
+                return true;
             default:
-                return new e79[i];
+                if (i != 1) {
+                    return false;
+                }
+                ((w52) ((c65) obj).b).run();
+                parcel2.writeNoException();
+                return true;
         }
+    }
+
+    public okd(c65 c65Var) {
+        super("com.google.android.gms.maps.internal.IOnMarkerClickListener", (byte) 9);
+        this.c = c65Var;
+    }
+
+    public okd(c65 c65Var, byte b) {
+        super("com.google.android.gms.maps.internal.IOnMyLocationChangeListener", (byte) 9);
+        this.c = c65Var;
+    }
+
+    public okd(c65 c65Var, byte b, boolean z) {
+        super("com.google.android.gms.maps.internal.IOnCameraIdleListener", (byte) 9);
+        this.c = c65Var;
+    }
+
+    public okd(c65 c65Var, char c) {
+        super("com.google.android.gms.maps.internal.IOnMapLoadedCallback", (byte) 9);
+        this.c = c65Var;
+    }
+
+    public okd(c65 c65Var, int i) {
+        super("com.google.android.gms.maps.internal.IOnCameraMoveStartedListener", (byte) 9);
+        this.c = c65Var;
+    }
+
+    public okd(c65 c65Var, short s) {
+        super("com.google.android.gms.maps.internal.IOnCameraMoveListener", (byte) 9);
+        this.c = c65Var;
+    }
+
+    public okd(x65 x65Var) {
+        super("com.google.android.gms.maps.internal.IOnMapReadyCallback", (byte) 9);
+        this.c = x65Var;
     }
 }

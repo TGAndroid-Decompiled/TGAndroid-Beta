@@ -1,13 +1,39 @@
 package defpackage;
-public final class d3e {
-    public final d9e a;
-    public final p84 b;
-    public final sjf c;
 
-    public d3e(d9e d9eVar, p84 p84Var) {
-        sjf c = dlf.c();
-        this.a = d9eVar;
-        this.b = p84Var;
-        this.c = c;
+import android.os.IBinder;
+import android.os.Messenger;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class d3e implements Parcelable {
+    public static final Parcelable.Creator<d3e> CREATOR = new hpd((byte) 17);
+    public final Messenger a;
+
+    public d3e(IBinder iBinder) {
+        this.a = new Messenger(iBinder);
+    }
+
+    @Override
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != null) {
+            try {
+                return this.a.getBinder().equals(((d3e) obj).a.getBinder());
+            } catch (ClassCastException unused) {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.getBinder().hashCode();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeStrongBinder(this.a.getBinder());
     }
 }

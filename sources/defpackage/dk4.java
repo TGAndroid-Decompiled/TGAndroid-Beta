@@ -9,9 +9,9 @@ public final class dk4 extends AnimatorListenerAdapter {
     public final int c;
     public final View d;
 
-    public dk4(y9b y9bVar, float f, int i) {
+    public dk4(aab aabVar, float f, int i) {
         this.a = (byte) 1;
-        this.d = y9bVar;
+        this.d = aabVar;
         this.b = f;
         this.c = i;
     }
@@ -36,15 +36,15 @@ public final class dk4 extends AnimatorListenerAdapter {
                 ek4Var.invalidate();
                 return;
             case 1:
-                y9b y9bVar = (y9b) view;
-                y9bVar.d0 = f2;
-                if (y9bVar.getValue() != i) {
-                    y9bVar.e(y9bVar.getValue());
+                aab aabVar = (aab) view;
+                aabVar.d0 = f2;
+                if (aabVar.getValue() != i) {
+                    aabVar.e(aabVar.getValue());
                 }
-                y9bVar.invalidate();
+                aabVar.invalidate();
                 return;
             default:
-                ((g8d) view).c(i, f2, false);
+                ((i8d) view).c(i, f2, false);
                 return;
         }
     }

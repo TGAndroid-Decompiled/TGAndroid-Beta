@@ -1,185 +1,225 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class akc {
-    public static final akc f = new akc(0, new int[0], new Object[0], false);
-    public int a;
-    public int[] b;
-    public Object[] c;
-    public int d = -1;
-    public boolean e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public class akc extends gg9 {
+    public qb6 g3;
+    public final vjc h3;
+    public b16 i3;
+    public boolean j3;
+    public boolean k3;
+    public boolean l3;
+    public hh9 m3;
+    public boolean n3;
 
-    public akc(int i, int[] iArr, Object[] objArr, boolean z) {
-        this.a = i;
-        this.b = iArr;
-        this.c = objArr;
-        this.e = z;
+    public akc(Context context, int i, int i2, boolean z, vmc vmcVar, anc ancVar, bnc bncVar, cyb cybVar, int i3, int i4) {
+        super(context, cybVar);
+        this.n3 = true;
+        if (i3 == -1) {
+            wh2 wh2Var = new wh2(this, i4);
+            this.g3 = wh2Var;
+            setLayoutManager(wh2Var);
+        } else {
+            yjc yjcVar = new yjc(this, i3, (byte) 0);
+            yjcVar.O = new mqa(this, yjcVar, (byte) 1);
+            this.g3 = yjcVar;
+            setLayoutManager(yjcVar);
+        }
+        vjc vjcVar = new vjc(this, context, i, i2, z, vmcVar, cybVar);
+        this.h3 = vjcVar;
+        setAdapter(vjcVar);
+        if (ancVar != null) {
+            setOnItemClickListener(new a1a(this, ancVar, (byte) 21));
+        }
+        if (bncVar != null) {
+            setOnItemLongClickListener(new a1a(this, bncVar, (byte) 22));
+        }
+        zjc zjcVar = new zjc(this);
+        zjcVar.m = false;
+        zjcVar.C = false;
+        zjcVar.o(f73.h);
+        zjcVar.n(350L);
+        setItemAnimator(zjcVar);
     }
 
-    public final void a(int i) {
-        int[] iArr = this.b;
-        if (i > iArr.length) {
-            int i2 = this.a;
-            int i3 = (i2 / 2) + i2;
-            if (i3 >= i) {
-                i = i3;
-            }
-            if (i < 8) {
-                i = 8;
-            }
-            this.b = Arrays.copyOf(iArr, i);
-            this.c = Arrays.copyOf(this.c, i);
-        }
-    }
-
-    public final int b() {
-        int g;
-        int i;
-        int g2;
-        int i2 = this.d;
-        if (i2 != -1) {
-            return i2;
-        }
-        int i3 = 0;
-        for (int i4 = 0; i4 < this.a; i4++) {
-            int i5 = this.b[i4];
-            int i6 = i5 >>> 3;
-            int i7 = i5 & 7;
-            if (i7 != 0) {
-                if (i7 != 1) {
-                    if (i7 != 2) {
-                        if (i7 != 3) {
-                            if (i7 == 5) {
-                                ((Integer) this.c[i4]).getClass();
-                                g2 = jn2.g(i6) + 4;
-                            } else {
-                                kja.l(my5.b());
-                                return 0;
-                            }
-                        } else {
-                            g = jn2.g(i6) << 1;
-                            i = ((akc) this.c[i4]).b();
-                        }
-                    } else {
-                        int g3 = jn2.g(i6);
-                        int size = ((z61) this.c[i4]).size();
-                        i3 = e37.f(size, size, g3, i3);
-                    }
-                } else {
-                    ((Long) this.c[i4]).getClass();
-                    g2 = jn2.g(i6) + 8;
-                }
-                i3 = g2 + i3;
-            } else {
-                long longValue = ((Long) this.c[i4]).longValue();
-                g = jn2.g(i6);
-                i = jn2.i(longValue);
-            }
-            i3 = i + g + i3;
-        }
-        this.d = i3;
-        return i3;
-    }
-
-    public final void c(int i, Object obj) {
-        if (this.e) {
-            a(this.a + 1);
-            int[] iArr = this.b;
-            int i2 = this.a;
-            iArr[i2] = i;
-            this.c[i2] = obj;
-            this.a = i2 + 1;
+    public final void G1(boolean z) {
+        if (this.l3 == z) {
             return;
         }
-        zad.b();
+        this.l3 = z;
+        this.h3.O = z;
+        bm.e0(this, new kp9(this, (byte) 25));
     }
 
-    public final void d(yi9 yi9Var) {
-        if (this.a != 0) {
-            yi9Var.getClass();
-            jn2 jn2Var = (jn2) yi9Var.a;
-            for (int i = 0; i < this.a; i++) {
-                int i2 = this.b[i];
-                Object obj = this.c[i];
-                int i3 = i2 >>> 3;
-                int i4 = i2 & 7;
-                if (i4 != 0) {
-                    if (i4 != 1) {
-                        if (i4 != 2) {
-                            if (i4 != 3) {
-                                if (i4 == 5) {
-                                    jn2Var.q(i3, ((Integer) obj).intValue());
-                                } else {
-                                    trb.c(my5.b());
-                                    return;
-                                }
-                            } else {
-                                jn2Var.A(i3, 3);
-                                ((akc) obj).d(yi9Var);
-                                jn2Var.A(i3, 4);
-                            }
-                        } else {
-                            jn2Var.o(i3, (z61) obj);
-                        }
-                    } else {
-                        jn2Var.s(i3, ((Long) obj).longValue());
-                    }
-                } else {
-                    jn2Var.D(i3, ((Long) obj).longValue());
+    public final int H1(int i) {
+        int i2 = 0;
+        while (true) {
+            vjc vjcVar = this.h3;
+            if (i2 < vjcVar.E.size()) {
+                kic G = vjcVar.G(i2);
+                if (G != null && G.d == i) {
+                    return i2;
                 }
+                i2++;
+            } else {
+                return -1;
             }
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || !(obj instanceof akc)) {
-            return false;
-        }
-        akc akcVar = (akc) obj;
-        int i = this.a;
-        if (i == akcVar.a) {
-            int[] iArr = this.b;
-            int[] iArr2 = akcVar.b;
-            int i2 = 0;
-            while (true) {
-                if (i2 < i) {
-                    if (iArr[i2] != iArr2[i2]) {
-                        break;
-                    }
-                    i2++;
-                } else {
-                    Object[] objArr = this.c;
-                    Object[] objArr2 = akcVar.c;
-                    int i3 = this.a;
-                    for (int i4 = 0; i4 < i3; i4++) {
-                        if (objArr[i4].equals(objArr2[i4])) {
-                        }
-                    }
-                    return true;
+    public final View I1(int i) {
+        int i2 = 0;
+        while (true) {
+            vjc vjcVar = this.h3;
+            if (i2 < vjcVar.E.size()) {
+                kic G = vjcVar.G(i2);
+                if (G != null && G.d == i) {
+                    break;
                 }
+                i2++;
+            } else {
+                i2 = -1;
+                break;
             }
         }
+        return a1(i2);
+    }
+
+    public final View J1(Object obj) {
+        int i = 0;
+        while (true) {
+            vjc vjcVar = this.h3;
+            if (i < vjcVar.E.size()) {
+                kic G = vjcVar.G(i);
+                if (G != null && G.H == obj) {
+                    break;
+                }
+                i++;
+            } else {
+                i = -1;
+                break;
+            }
+        }
+        return a1(i);
+    }
+
+    public boolean K1() {
         return false;
     }
 
-    public final int hashCode() {
-        int i = this.a;
-        int i2 = (527 + i) * 31;
-        int[] iArr = this.b;
-        int i3 = 17;
-        int i4 = 17;
-        for (int i5 = 0; i5 < i; i5++) {
-            i4 = (i4 * 31) + iArr[i5];
+    public final void L1(vmc vmcVar, boolean z) {
+        this.k3 = z;
+        b16 b16Var = new b16(new z20(this, (byte) 8));
+        this.i3 = b16Var;
+        b16Var.h(this);
+        this.h3.N = vmcVar;
+    }
+
+    @Override
+    public void dispatchDraw(Canvas canvas) {
+        int i;
+        if (!g1()) {
+            vjc vjcVar = this.h3;
+            ArrayList arrayList = vjcVar.H;
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                sjc sjcVar = (sjc) arrayList.get(i2);
+                int i3 = sjcVar.b;
+                if (i3 >= 0) {
+                    int i4 = sjcVar.a;
+                    if (vjcVar.n) {
+                        i = gyb.b5;
+                    } else {
+                        i = gyb.X5;
+                    }
+                    int u0 = gyb.u0(i, vjcVar.x);
+                    if (i3 >= i4 && i4 >= 0 && i3 >= 0) {
+                        int i5 = Integer.MAX_VALUE;
+                        int i6 = Integer.MIN_VALUE;
+                        for (int i7 = 0; i7 < getChildCount(); i7++) {
+                            View childAt = getChildAt(i7);
+                            if (childAt != null) {
+                                int T = RecyclerView.T(childAt);
+                                int top = childAt.getTop();
+                                if (T >= i4 && T <= i3) {
+                                    i5 = Math.min(top, i5);
+                                    i6 = Math.max((int) ((childAt.getAlpha() * childAt.getHeight()) + top), i6);
+                                }
+                            }
+                        }
+                        if (i5 < i6) {
+                            Paint paint = this.t2;
+                            if (paint == null) {
+                                paint = new Paint(1);
+                                this.t2 = paint;
+                            }
+                            paint.setColor(u0);
+                            canvas.drawRect(0.0f, i5, getWidth(), i6, this.t2);
+                        }
+                    }
+                }
+            }
         }
-        int i6 = (i2 + i4) * 31;
-        Object[] objArr = this.c;
-        int i7 = this.a;
-        for (int i8 = 0; i8 < i7; i8++) {
-            i3 = (i3 * 31) + objArr[i8].hashCode();
+        super.dispatchDraw(canvas);
+    }
+
+    public int getSpanCount() {
+        qb6 qb6Var = this.g3;
+        if (qb6Var instanceof pa4) {
+            return ((pa4) qb6Var).J;
         }
-        return i6 + i3;
+        return -1;
+    }
+
+    public void setReorderLongPressEnabled(boolean z) {
+        this.n3 = z;
+    }
+
+    public void setSpanCount(int i) {
+        qb6 qb6Var = this.g3;
+        if (qb6Var instanceof pa4) {
+            ((pa4) qb6Var).x1(i);
+        } else if (qb6Var != null && i != -1) {
+            getContext();
+            yjc yjcVar = new yjc(this, i, (byte) 1);
+            yjcVar.O = new mqa(this, yjcVar, (byte) 2);
+            this.g3 = yjcVar;
+            setLayoutManager(yjcVar);
+        }
+    }
+
+    @Override
+    public final void z1(int i, float f, boolean z) {
+        A1(new d32(this, (byte) 12), new vb((byte) 13), i, f, z);
+    }
+
+    public void M1() {
+    }
+
+    public void N1() {
+    }
+
+    public void O1(hh9 hh9Var) {
+    }
+
+    public void P1(hh9 hh9Var) {
+    }
+
+    public void Q1(hh9 hh9Var) {
+    }
+
+    public void R1() {
+    }
+
+    public akc(Context context, int i, int i2, boolean z, vmc vmcVar, anc ancVar, bnc bncVar, cyb cybVar) {
+        this(context, i, i2, z, vmcVar, ancVar, bncVar, cybVar, -1, 1);
+    }
+
+    public akc(e eVar, vmc vmcVar, anc ancVar, bnc bncVar) {
+        this(eVar.getContext(), eVar.getCurrentAccount(), eVar.getClassGuid(), false, vmcVar, ancVar, bncVar, eVar.getResourceProvider());
     }
 }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.Build;
-public final class az extends ncd {
+public final class az extends pcd {
     public final hz g;
 
     public az(hz hzVar, ez ezVar) {
@@ -10,21 +10,21 @@ public final class az extends ncd {
     }
 
     @Override
-    public final void b(add addVar) {
-        if ((addVar.a.c() & 8) != 0) {
+    public final void b(cdd cddVar) {
+        if ((cddVar.a.c() & 8) != 0) {
             hz hzVar = this.g;
             hzVar.U = false;
             hzVar.b.removeCallbacks(hzVar.V);
         }
-        super.b(addVar);
+        super.b(cddVar);
     }
 
     @Override
-    public final void c(add addVar) {
+    public final void c(cdd cddVar) {
         hz hzVar = this.g;
         yy yyVar = hzVar.V;
         ez ezVar = hzVar.b;
-        if (Build.VERSION.SDK_INT >= 30 && (addVar.a.c() & 8) != 0) {
+        if (Build.VERSION.SDK_INT >= 30 && (cddVar.a.c() & 8) != 0) {
             hzVar.U = true;
             ezVar.removeCallbacks(yyVar);
             ezVar.postDelayed(yyVar, 150L);
@@ -32,13 +32,13 @@ public final class az extends ncd {
     }
 
     @Override
-    public final fza e(add addVar, fza fzaVar) {
-        if ((addVar.a.c() & 8) != 0) {
+    public final hza e(cdd cddVar, hza hzaVar) {
+        if ((cddVar.a.c() & 8) != 0) {
             hz hzVar = this.g;
             hzVar.U = false;
             hzVar.b.removeCallbacks(hzVar.V);
         }
-        super.e(addVar, fzaVar);
-        return fzaVar;
+        super.e(cddVar, hzaVar);
+        return hzaVar;
     }
 }

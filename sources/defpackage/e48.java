@@ -1,268 +1,357 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
-import java.util.List;
-public final class e48 extends LinearLayout {
-    public final hb9[] a;
-    public d48 b;
-    public final Paint c;
-    public final int d;
-    public boolean e;
-    public int f;
-    public int h;
-    public float n;
-    public ValueAnimator r;
+import android.widget.TextView;
+import org.telegram.ui.Components.Crop.CropAreaView;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PopupNotificationActivity;
+import org.telegram.ui.t;
+import org.telegram.ui.u;
+public final class e48 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final Object b;
 
-    public e48(Context context, boolean z) {
-        super(context);
-        Object[] objArr;
-        Object[] objArr2;
-        float f;
-        float f2;
-        List list = e21.a;
-        this.a = new hb9[list.size() + 2];
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.f = 1;
-        this.h = -1;
-        this.n = 0.0f;
-        setOrientation(0);
-        setGravity(16);
-        setWillNotDraw(false);
-        setClipToPadding(false);
-        paint.setColor(822083583);
-        this.d = list.size() - (!z ? 1 : 0);
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            List list2 = e21.a;
-            if (i < list2.size() + 2) {
-                hb9[] hb9VarArr = this.a;
-                if (i == 0) {
-                    objArr = 1;
-                } else {
-                    objArr = null;
-                }
-                if (i == list2.size() + 1) {
-                    objArr2 = 1;
-                } else {
-                    objArr2 = null;
-                }
-                ImageView imageView = new ImageView(getContext());
-                if (objArr != null) {
-                    f = 0.0f;
-                } else {
-                    f = 8.0f;
-                }
-                int M = bm.M(f);
-                int M2 = bm.M(8.0f);
-                if (objArr2 != null) {
-                    f2 = 0.0f;
-                } else {
-                    f2 = 8.0f;
-                }
-                imageView.setPadding(M, M2, bm.M(f2), bm.M(8.0f));
-                imageView.setLayoutParams(j3f.l(1.0f, 0, 40));
-                imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-                hb9VarArr[i2] = imageView;
-                if (i == 0) {
-                    this.a[i2].setOnClickListener(new View.OnClickListener(this) {
-                        public final e48 b;
+    public e48(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
 
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void onClick(View view) {
-                            byte b = r2;
-                            e48 e48Var = this.b;
-                            switch (b) {
-                                case 0:
-                                    e48Var.b.a();
-                                    return;
-                                default:
-                                    e48Var.b.z();
-                                    return;
-                            }
-                        }
-                    });
-                } else if (i > 0 && i <= list2.size()) {
-                    e21 e21Var = (e21) list2.get(i - 1);
-                    if (z || !(e21Var instanceof y11)) {
-                        this.a[i2].f(e21Var.d(), 28, 28, null);
-                        this.a[i2].setOnClickListener(new ue(this, i2, e21Var, (byte) 11));
-                    } else {
-                        i++;
-                    }
-                } else if (i == list2.size() + 1) {
-                    this.a[i2].setImageResource(2131232052);
-                    this.a[i2].setOnClickListener(new View.OnClickListener(this) {
-                        public final e48 b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void onClick(View view) {
-                            byte b = r2;
-                            e48 e48Var = this.b;
-                            switch (b) {
-                                case 0:
-                                    e48Var.b.a();
-                                    return;
-                                default:
-                                    e48Var.b.z();
-                                    return;
-                            }
-                        }
-                    });
-                }
-                addView(this.a[i2]);
-                i2++;
-                i++;
-            } else {
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 12:
+                ((PhotoViewer) ((c98) obj).c).B2 = null;
                 return;
-            }
+            case 22:
+                ((sr8) obj).m1 = null;
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
         }
-    }
-
-    public final void a(int i) {
-        if (i >= 0) {
-            hb9[] hb9VarArr = this.a;
-            if (i < hb9VarArr.length) {
-                if (this.r == null || this.h != i) {
-                    hb9 hb9Var = hb9VarArr[i];
-                    if (hb9Var != null) {
-                        Drawable drawable = hb9Var.getDrawable();
-                        if (drawable instanceof eb9) {
-                            eb9 eb9Var = (eb9) drawable;
-                            eb9Var.I(0);
-                            eb9Var.start();
-                        }
-                    }
-                    ValueAnimator valueAnimator = this.r;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                    }
-                    if (this.f != i) {
-                        if (this.e) {
-                            this.e = false;
-                            bm.O3(hb9VarArr[this.d + 1], 2131232052);
-                        }
-                        this.h = i;
-                        this.n = 0.0f;
-                        ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(250L);
-                        this.r = duration;
-                        duration.setInterpolator(f73.f);
-                        this.r.addUpdateListener(new tf6(this, (byte) 9));
-                        this.r.addListener(new c48(this, (byte) 0));
-                        this.r.start();
-                    }
-                }
-            }
-        }
-    }
-
-    public final void b(int i) {
-        a(i);
-        this.b.w().i(i - 1, true);
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2 || motionEvent.getAction() == 1) {
-            float x = motionEvent.getX();
-            motionEvent.getY();
-            for (int i = 1; i < getChildCount() - 1; i++) {
-                View childAt = getChildAt(i);
-                if (x >= childAt.getLeft() && x <= childAt.getRight()) {
-                    if (this.r != null) {
-                        if (this.h != i) {
-                            a(i);
-                            post(new gd(childAt, (byte) 3));
-                            return true;
-                        }
-                    } else if (this.f != i) {
-                        a(i);
-                        post(new gd(childAt, (byte) 3));
-                        return true;
-                    }
+    public final void onAnimationEnd(Animator animator) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        float f = 0.0f;
+        boolean z4 = false;
+        switch (this.a) {
+            case 0:
+                g48 g48Var = (g48) this.b;
+                if (animator == g48Var.r) {
+                    g48Var.f = g48Var.h;
+                    g48Var.h = -1;
+                    g48Var.r = null;
+                    return;
                 }
-            }
+                return;
+            case 1:
+                super.onAnimationEnd(animator);
+                s58 s58Var = (s58) this.b;
+                ImageView imageView = s58Var.c;
+                s58Var.c = s58Var.d;
+                s58Var.d = imageView;
+                imageView.bringToFront();
+                s58Var.d.setVisibility(8);
+                s58Var.h = null;
+                return;
+            case 2:
+                w78 w78Var = (w78) this.b;
+                w78Var.T = null;
+                w78Var.r.setText("");
+                r78 r78Var = w78Var.s;
+                int i = r78.n;
+                r78Var.b(false);
+                w78Var.setVisibility(8);
+                w78Var.b0 = 0.0f;
+                w78Var.h(0.0f);
+                w78Var.setAlpha(0.0f);
+                w78Var.j();
+                return;
+            case 3:
+                AnimatorSet animatorSet = (AnimatorSet) this.b;
+                if (animatorSet != null) {
+                    animatorSet.start();
+                    return;
+                }
+                return;
+            case 4:
+                r78 r78Var2 = (r78) ((pg0) this.b).c;
+                AnimatorSet animatorSet2 = (AnimatorSet) r78Var2.e;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    r78Var2.e = null;
+                    return;
+                }
+                return;
+            case 5:
+                ad8 ad8Var = (ad8) this.b;
+                si1 si1Var = ad8Var.Y;
+                if (si1Var != null) {
+                    if (si1Var.getParent() != null) {
+                        ((ViewGroup) ad8Var.Y.getParent()).removeView(ad8Var.Y);
+                    }
+                    ad8Var.Y = null;
+                }
+                ad8Var.a0 = null;
+                super.onAnimationEnd(animator);
+                return;
+            case 6:
+                ae8 ae8Var = (ae8) this.b;
+                hf8 hf8Var = ae8Var.Z7;
+                hf8Var.invalidate();
+                ae8Var.setAnimatedTop(0);
+                hf8Var.w2 = true;
+                View view = ae8Var.v2;
+                if (view != null && view.getVisibility() == 0) {
+                    ae8Var.v2.setTranslationY(((1.0f - ae8Var.getTopViewEnterProgress()) * ae8Var.v2.getLayoutParams().height) + ae8Var.I2);
+                }
+                hf8Var.F1 = null;
+                return;
+            case 7:
+                TextView[] textViewArr = ((ef8) this.b).c;
+                textViewArr[1].setVisibility(8);
+                textViewArr[0].setAlpha(1.0f);
+                textViewArr[0].setTranslationY(0.0f);
+                return;
+            case 8:
+                wg8 wg8Var = (wg8) this.b;
+                if (animator.equals(wg8Var.n)) {
+                    wg8Var.n = null;
+                    return;
+                }
+                return;
+            case 9:
+                fh8 fh8Var = (fh8) ((jd7) this.b).b;
+                if (animator.equals(fh8Var.d)) {
+                    fh8Var.d = null;
+                    return;
+                }
+                return;
+            case 10:
+                bm.g3(((fh8) this.b).e, 1000L);
+                return;
+            case 11:
+                ii8 ii8Var = (ii8) this.b;
+                ki8 ki8Var = ii8Var.e0;
+                ki8Var.r = null;
+                boolean z5 = ki8Var.x;
+                ji8[] ji8VarArr = ki8Var.n;
+                if (z5) {
+                    ji8VarArr[1].setVisibility(8);
+                } else {
+                    ji8 ji8Var = ji8VarArr[0];
+                    ji8VarArr[0] = ji8VarArr[1];
+                    ji8VarArr[1] = ji8Var;
+                    ji8Var.setVisibility(8);
+                    if (ki8Var.n[0].e == ki8Var.h.getFirstTabId()) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    ki8Var.e = z;
+                    ki8Var.h.j(1.0f, ki8Var.n[0].e);
+                }
+                ki8Var.s = false;
+                ii8Var.W = false;
+                ii8Var.V = false;
+                ki8.m0(ki8Var).setEnabled(true);
+                ki8Var.h.setEnabled(true);
+                return;
+            case 12:
+                PhotoViewer photoViewer = (PhotoViewer) ((c98) this.b).c;
+                if (photoViewer.B2 != null) {
+                    j28 j28Var = new j28(this, (byte) 28);
+                    photoViewer.I2 = j28Var;
+                    bm.g3(j28Var, 860L);
+                    return;
+                }
+                return;
+            case 13:
+                t tVar = (t) this.b;
+                PhotoViewer photoViewer2 = tVar.b;
+                w63 w63Var = photoViewer2.D1.b;
+                w63Var.q();
+                CropAreaView cropAreaView = w63Var.a;
+                cropAreaView.setDimVisibility(true);
+                cropAreaView.f(true, true);
+                cropAreaView.invalidate();
+                photoViewer2.D1.b.K = true;
+                photoViewer2.o6 = null;
+                photoViewer2.t4 = tVar.a;
+                g46 g46Var = photoViewer2.d0().M;
+                if (photoViewer2.t4 != 0) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                g46Var.b(z2);
+                g46 g46Var2 = photoViewer2.L1;
+                if (g46Var2 != null) {
+                    if (photoViewer2.t4 != 3) {
+                        z4 = true;
+                    }
+                    g46Var2.b(z4);
+                }
+                if (photoViewer2.t4 != 3) {
+                    photoViewer2.Y5 = 0.0f;
+                }
+                photoViewer2.n6 = -1;
+                photoViewer2.d6 = 1.0f;
+                photoViewer2.Z5 = 1.0f;
+                photoViewer2.b6 = 0.0f;
+                photoViewer2.c6 = 0.0f;
+                photoViewer2.I2(1.0f);
+                photoViewer2.u2 = true;
+                photoViewer2.f0.invalidate();
+                return;
+            case 14:
+                u uVar = (u) this.b;
+                PhotoViewer photoViewer3 = uVar.b;
+                photoViewer3.J1.j0.setVisibility(0);
+                photoViewer3.o6 = null;
+                photoViewer3.t4 = uVar.a;
+                g46 g46Var3 = photoViewer3.d0().M;
+                if (photoViewer3.t4 != 0) {
+                    z3 = true;
+                } else {
+                    z3 = false;
+                }
+                g46Var3.b(z3);
+                g46 g46Var4 = photoViewer3.L1;
+                if (g46Var4 != null) {
+                    if (photoViewer3.t4 != 3) {
+                        z4 = true;
+                    }
+                    g46Var4.b(z4);
+                }
+                if (photoViewer3.t4 != 3) {
+                    photoViewer3.Y5 = 0.0f;
+                }
+                photoViewer3.n6 = -1;
+                photoViewer3.d6 = 1.0f;
+                photoViewer3.Z5 = 1.0f;
+                photoViewer3.b6 = 0.0f;
+                photoViewer3.c6 = 0.0f;
+                photoViewer3.I2(1.0f);
+                photoViewer3.u2 = true;
+                photoViewer3.f0.invalidate();
+                return;
+            case 15:
+                ((PhotoViewer) ((cl8) this.b).q0).y3[0].setTag(null);
+                return;
+            case 16:
+                ((dl8) this.b).d.U1.k0 = 1.0f;
+                return;
+            case 17:
+                PhotoViewer photoViewer4 = ((dl8) this.b).d;
+                photoViewer4.U1.setVisibility(4);
+                photoViewer4.U1.k0 = 1.0f;
+                return;
+            case 18:
+                bm.f3(new il8(this, (byte) 0));
+                return;
+            case 19:
+                PhotoViewer photoViewer5 = ((yk8) this.b).c;
+                if (animator.equals(photoViewer5.b8)) {
+                    photoViewer5.b8 = null;
+                    return;
+                }
+                return;
+            case 20:
+                zl8 zl8Var = (zl8) this.b;
+                if (zl8Var.e == animator) {
+                    zl8Var.c[1].setVisibility(8);
+                    zl8Var.e = null;
+                    return;
+                }
+                return;
+            case 21:
+                an8 an8Var = (an8) this.b;
+                if (an8Var.C != null) {
+                    an8Var.C = null;
+                    an8Var.c();
+                    return;
+                }
+                return;
+            case 22:
+                return;
+            case 23:
+                PopupNotificationActivity popupNotificationActivity = (PopupNotificationActivity) this.b;
+                Runnable runnable = popupNotificationActivity.Z;
+                if (runnable != null) {
+                    runnable.run();
+                    popupNotificationActivity.Z = null;
+                    return;
+                }
+                return;
+            case 24:
+                ds8 ds8Var = (ds8) this.b;
+                ds8Var.f = false;
+                ds8Var.G = null;
+                return;
+            case 25:
+                lt8 lt8Var = (lt8) this.b;
+                if (lt8Var.r) {
+                    f = 1.0f;
+                }
+                lt8Var.s = f;
+                lt8Var.e();
+                return;
+            case 26:
+                super.onAnimationEnd(animator);
+                ((gv8) this.b).x = null;
+                return;
+            case 27:
+                super.onAnimationEnd(animator);
+                xw8 xw8Var = (xw8) this.b;
+                if (xw8Var.getParent() != null) {
+                    ((ViewGroup) xw8Var.getParent()).removeView(xw8Var);
+                    return;
+                }
+                return;
+            case 28:
+                uuc uucVar = (uuc) this.b;
+                if (!uucVar.a) {
+                    uucVar.W.w.T = true;
+                    uucVar.W.w.invalidate();
+                    return;
+                }
+                return;
+            default:
+                ((pz8) this.b).b.m6 = null;
+                return;
         }
-        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        hb9 hb9Var;
-        float f;
-        float f2;
-        float f3;
-        super.onDraw(canvas);
-        int i = this.f;
-        hb9[] hb9VarArr = this.a;
-        hb9 hb9Var2 = hb9VarArr[i];
-        int i2 = this.h;
-        if (i2 != -1) {
-            hb9Var = hb9VarArr[i2];
-        } else {
-            hb9Var = null;
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 13:
+                PhotoViewer photoViewer = ((t) this.b).b;
+                photoViewer.V0.setVisibility(0);
+                photoViewer.D1.setVisibility(0);
+                return;
+            case 14:
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
         }
-        float f4 = 0.0f;
-        if (hb9Var != null) {
-            f = this.n;
-        } else {
-            f = 0.0f;
-        }
-        float f5 = 1.0f;
-        if (f > 0.25f && f < 0.75f) {
-            f5 = (f <= 0.25f || f >= 0.5f) ? jo4.w(0.75f, f, 0.25f, 1.0f) : (0.5f - f) / 0.25f;
-        }
-        float M = (bm.M(3.0f) * f5) + (Math.min((hb9Var2.getWidth() - hb9Var2.getPaddingLeft()) - hb9Var2.getPaddingRight(), (hb9Var2.getHeight() - hb9Var2.getPaddingTop()) - hb9Var2.getPaddingBottom()) / 2.0f) + bm.M(3.0f);
-        float width = (hb9Var2.getWidth() / 2.0f) + hb9Var2.getX();
-        int i3 = this.f;
-        int i4 = this.d;
-        if (i3 == i4 + 1) {
-            f2 = bm.M(4.0f);
-        } else {
-            f2 = 0.0f;
-        }
-        float f6 = f2 + width;
-        if (hb9Var != null) {
-            f3 = (hb9Var.getWidth() / 2.0f) + hb9Var.getX();
-        } else {
-            f3 = 0.0f;
-        }
-        int i5 = this.h;
-        if (i5 != -1 && i5 == i4 + 1) {
-            f4 = bm.M(4.0f);
-        }
-        canvas.drawCircle(bm.U1(f6, f3 + f4, f), (hb9Var2.getHeight() / 2.0f) + hb9Var2.getY(), M, this.c);
     }
 
-    public void setDelegate(d48 d48Var) {
-        this.b = d48Var;
+    private final void a(Animator animator) {
     }
 
-    public void setSelectedIndex(int i) {
-        this.f = i;
-        if (this.e) {
-            this.e = false;
-            bm.O3(this.a[this.d + 1], 2131232052);
-        }
-        invalidate();
+    private final void b(Animator animator) {
     }
 }

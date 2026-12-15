@@ -1,63 +1,44 @@
 package defpackage;
-
-import java.util.AbstractList;
-import java.util.ArrayList;
-public final class s9e extends zpd {
-    public static final s9e c;
-    public final ArrayList b;
-
-    static {
-        s9e s9eVar = new s9e(new ArrayList(10));
-        c = s9eVar;
-        s9eVar.a = false;
-    }
-
-    public s9e(ArrayList arrayList) {
-        this.b = arrayList;
-    }
-
-    @Override
-    public final void add(int i, Object obj) {
-        h();
-        this.b.add(i, obj);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final g0e f(int i) {
-        ArrayList arrayList = this.b;
-        if (i >= arrayList.size()) {
-            ArrayList arrayList2 = new ArrayList(i);
-            arrayList2.addAll(arrayList);
-            return new s9e(arrayList2);
+public abstract class s9e {
+    public static Object a(int i) {
+        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
+            if (i <= 256) {
+                return new byte[i];
+            }
+            if (i <= 65536) {
+                return new short[i];
+            }
+            return new int[i];
         }
-        jd8.h();
+        ji6.j(ss9.j(i, "must be power of 2 between 2^1 and 2^30: "));
         return null;
     }
 
-    @Override
-    public final Object get(int i) {
-        return this.b.get(i);
+    public static int b(int i, int i2, int i3) {
+        return (i & (~i3)) | (i2 & i3);
     }
 
-    @Override
-    public final Object remove(int i) {
-        h();
-        Object remove = this.b.remove(i);
-        ((AbstractList) this).modCount++;
-        return remove;
+    public static int c(java.lang.Object r9, java.lang.Object r10, int r11, java.lang.Object r12, int[] r13, java.lang.Object[] r14, java.lang.Object[] r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s9e.c(java.lang.Object, java.lang.Object, int, java.lang.Object, int[], java.lang.Object[], java.lang.Object[]):int");
     }
 
-    @Override
-    public final Object set(int i, Object obj) {
-        h();
-        Object obj2 = this.b.set(i, obj);
-        ((AbstractList) this).modCount++;
-        return obj2;
+    public static int d(int i, Object obj) {
+        if (obj instanceof byte[]) {
+            return ((byte[]) obj)[i] & 255;
+        }
+        if (obj instanceof short[]) {
+            return ((short[]) obj)[i] & 65535;
+        }
+        return ((int[]) obj)[i];
     }
 
-    @Override
-    public final int size() {
-        return this.b.size();
+    public static void e(int i, int i2, Object obj) {
+        if (obj instanceof byte[]) {
+            ((byte[]) obj)[i] = (byte) i2;
+        } else if (obj instanceof short[]) {
+            ((short[]) obj)[i] = (short) i2;
+        } else {
+            ((int[]) obj)[i] = i2;
+        }
     }
 }

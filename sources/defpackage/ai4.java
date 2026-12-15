@@ -33,10 +33,10 @@ public final class ai4 implements PopupWindow.OnDismissListener {
                 n91Var.animate().alpha(0.0f).setDuration(150L).setListener(new zi2(this, (byte) 26));
                 return;
             default:
-                ((ac6) viewGroup).s = null;
+                ((cc6) viewGroup).s = null;
                 n91 n91Var2 = (n91) view;
                 n91Var2.animate().cancel();
-                n91Var2.animate().alpha(0.0f).setDuration(150L).setListener(new qx4(this, (byte) 19));
+                n91Var2.animate().alpha(0.0f).setDuration(150L).setListener(new sx4(this, (byte) 19));
                 return;
         }
     }

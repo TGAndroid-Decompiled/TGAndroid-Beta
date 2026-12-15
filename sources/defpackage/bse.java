@@ -1,4 +1,16 @@
 package defpackage;
-public abstract class bse extends ved implements pxe {
-    public static final int b = 0;
+
+import android.os.IBinder;
+import android.os.IInterface;
+public final class bse implements IInterface {
+    public final IBinder a;
+
+    public bse(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

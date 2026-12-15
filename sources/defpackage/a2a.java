@@ -1,37 +1,12 @@
 package defpackage;
-public final class a2a {
-    public final long a;
-    public final long b;
-    public final long c;
+public interface a2a {
+    int a();
 
-    public a2a(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-    }
+    void b();
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || a2a.class != obj.getClass()) {
-            return false;
-        }
-        a2a a2aVar = (a2a) obj;
-        if (this.a == a2aVar.a && this.c == a2aVar.c && this.b == a2aVar.b) {
-            return true;
-        }
-        return false;
-    }
+    boolean j();
 
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        long j3 = this.c;
-        return (((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)));
-    }
+    int o(long j);
 
-    public final String toString() {
-        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
-    }
+    int t(rq4 rq4Var, nc3 nc3Var, int i);
 }

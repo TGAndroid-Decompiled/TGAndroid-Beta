@@ -7,7 +7,7 @@ import android.view.View;
 import android.view.ViewPropertyAnimator;
 import android.widget.LinearLayout;
 import java.util.HashMap;
-public abstract class y14 extends a4a {
+public abstract class y14 extends c4a {
     public static final int[] e0 = {2131232136, 2131232128, 2131232130, 2131232127, 2131232138, 2131232132, 2131232133, 2131232129};
     public static final int[] f0 = {2131624100, 2131624095, 2131624097, 2131624094, 2131624101, 2131624098, 2131624099, 2131624096};
     public final v14 E;
@@ -36,16 +36,16 @@ public abstract class y14 extends a4a {
     public final boolean h;
     public boolean n;
     public gn r;
-    public final ayb s;
+    public final cyb s;
     public final boolean w;
     public final v14 x;
     public final v14 y;
 
-    public y14(Context context, ayb aybVar, boolean z, boolean z2, boolean z3, boolean z4, int i, Runnable runnable, int i2, boolean z5) {
+    public y14(Context context, cyb cybVar, boolean z, boolean z2, boolean z3, boolean z4, int i, Runnable runnable, int i2, boolean z5) {
         super(context);
         int i3;
         boolean z6;
-        this.h = !glc.h(glc.t0).p();
+        this.h = !ilc.h(ilc.t0).p();
         this.n = true;
         this.H = new HashMap();
         this.K = 0.0f;
@@ -62,7 +62,7 @@ public abstract class y14 extends a4a {
         this.c0 = true;
         this.d0 = 11.0f;
         this.w = z4;
-        this.s = aybVar;
+        this.s = cybVar;
         this.R = runnable;
         this.T = i;
         this.Q = i2;
@@ -79,7 +79,7 @@ public abstract class y14 extends a4a {
             v14 v14Var = new v14(this, context, 2131232137, false);
             this.x = v14Var;
             linearLayout.addView(v14Var);
-            v14Var.setContentDescription(ii6.M0(2131754751, null));
+            v14Var.setContentDescription(ki6.M0(2131754751, null));
         }
         if (i == 3) {
             i3 = 2131232136;
@@ -92,7 +92,7 @@ public abstract class y14 extends a4a {
             v14 v14Var2 = new v14(this, context, i3, false);
             this.y = v14Var2;
             linearLayout2.addView(v14Var2);
-            v14Var2.setContentDescription(ii6.M0(2131746003, null));
+            v14Var2.setContentDescription(ki6.M0(2131746003, null));
             v14Var2.a = -934918565L;
         }
         if (z2) {
@@ -100,7 +100,7 @@ public abstract class y14 extends a4a {
             v14 v14Var3 = new v14(this, context, 2131232131, false);
             this.E = v14Var3;
             linearLayout3.addView(v14Var3);
-            v14Var3.setContentDescription(ii6.M0(2131751134, null));
+            v14Var3.setContentDescription(ki6.M0(2131751134, null));
             v14Var3.setAlpha(0.0f);
             v14Var3.a = 98352451L;
         }
@@ -132,7 +132,7 @@ public abstract class y14 extends a4a {
             v14 v14Var5 = new v14(this, context, 2131232769, true);
             this.F = v14Var5;
             linearLayout5.addView(v14Var5);
-            v14Var5.setContentDescription(ii6.M0(2131745129, null));
+            v14Var5.setContentDescription(ki6.M0(2131745129, null));
             v14Var5.a = 1434631203L;
             v14Var5.setAlpha(0.0f);
         }
@@ -142,21 +142,21 @@ public abstract class y14 extends a4a {
     public static String f(int i) {
         switch (i) {
             case 0:
-                return ii6.M0(2131751154, null);
+                return ki6.M0(2131751154, null);
             case 1:
-                return ii6.M0(2131751153, null);
+                return ki6.M0(2131751153, null);
             case 2:
-                return ii6.M0(2131751152, null);
+                return ki6.M0(2131751152, null);
             case 3:
-                return ii6.M0(2131751151, null);
+                return ki6.M0(2131751151, null);
             case 4:
-                return ii6.M0(2131751150, null);
+                return ki6.M0(2131751150, null);
             case 5:
-                return ii6.M0(2131751149, null);
+                return ki6.M0(2131751149, null);
             case 6:
-                return ii6.M0(2131751148, null);
+                return ki6.M0(2131751148, null);
             case 7:
-                return ii6.M0(2131751147, null);
+                return ki6.M0(2131751147, null);
             default:
                 return null;
         }
@@ -171,7 +171,7 @@ public abstract class y14 extends a4a {
     }
 
     public ColorFilter getEmojiColorFilter() {
-        return eyb.l0(this.s);
+        return gyb.l0(this.s);
     }
 
     public abstract boolean h(int i);
@@ -314,15 +314,15 @@ public abstract class y14 extends a4a {
 
     public final int k() {
         boolean z = this.P;
-        ayb aybVar = this.s;
+        cyb cybVar = this.s;
         if (z) {
-            return hp2.o(eyb.u0(eyb.Fl, aybVar), 12);
+            return hp2.o(gyb.u0(gyb.Fl, cybVar), 12);
         }
         int i = this.T;
         if (i != 5 && i != 7) {
-            return eyb.p1(0.18f, eyb.u0(eyb.yf, aybVar));
+            return gyb.p1(0.18f, gyb.u0(gyb.yf, cybVar));
         }
-        return eyb.p1(0.09f, this.Q);
+        return gyb.p1(0.09f, this.Q);
     }
 
     public final void l(boolean z) {
@@ -350,7 +350,7 @@ public abstract class y14 extends a4a {
                     if (z) {
                         f = 1.0f;
                     }
-                    animate.alpha(f).setDuration(200L).setInterpolator(f73.h).withEndAction(new elc((byte) 16, this, z)).start();
+                    animate.alpha(f).setDuration(200L).setInterpolator(f73.h).withEndAction(new glc((byte) 16, this, z)).start();
                 }
                 this.b.requestLayout();
                 this.a0 = false;

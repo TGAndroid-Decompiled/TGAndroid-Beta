@@ -1,56 +1,132 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public final class nu5 implements oe6 {
-    public static final nu5 b = new nu5(null);
-    public static final z86 c = new z86(nu5.class, (byte) 0);
-    public final Object a;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class nu5 extends FrameLayout {
+    public final mu5 a;
+    public final mf0 b;
+    public AnimatorSet c;
+    public boolean d;
+    public boolean e;
+    public final boolean f;
 
-    public nu5(Object obj) {
-        this.a = obj;
+    public nu5(Activity activity) {
+        super(activity);
+        mu5 mu5Var = new mu5(bm.M(104.0f), bm.M(111.0f), bm.M(12.0f), 8);
+        this.a = mu5Var;
+        mu5Var.b(3.0d);
+        if (!mu5Var.e) {
+            invalidate();
+        }
+        mu5Var.e = true;
+        mf0 mf0Var = new mf0(activity);
+        this.b = mf0Var;
+        addView(mf0Var, l3f.e(135, 135, 17));
+        setWillNotDraw(false);
+        AnimatorSet animatorSet = new AnimatorSet();
+        this.c = animatorSet;
+        animatorSet.playTogether(ObjectAnimator.ofFloat(this, View.SCALE_X, 1.0f, 1.05f, 1.0f, 1.05f, 1.0f), ObjectAnimator.ofFloat(this, View.SCALE_Y, 1.0f, 1.05f, 1.0f, 1.05f, 1.0f));
+        this.c.setInterpolator(f73.g);
+        this.c.setDuration(3000L);
+        boolean e = bf6.e(512);
+        this.f = e;
+        if (e) {
+            this.c.start();
+        }
+        setClipChildren(false);
     }
 
-    @Override
-    public final void b(Runnable runnable, Executor executor) {
-        try {
-            executor.execute(runnable);
-        } catch (Exception e) {
-            Logger a = c.a();
-            Level level = Level.SEVERE;
-            a.log(level, "RuntimeException while executing runnable " + runnable + " with executor " + executor, (Throwable) e);
+    public final void a() {
+        if (this.d) {
+            return;
+        }
+        AnimatorSet animatorSet = this.c;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        this.d = true;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.c = animatorSet2;
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(this, View.SCALE_X, getScaleX(), 1.05f, 1.0f), ObjectAnimator.ofFloat(this, View.SCALE_Y, getScaleY(), 1.05f, 1.0f));
+        this.c.setInterpolator(f73.g);
+        this.c.setDuration(400L);
+        this.c.start();
+    }
+
+    public final void b(boolean z, boolean z2) {
+        ValueAnimator ofFloat;
+        if (this.e != z) {
+            this.e = z;
+            mu5 mu5Var = this.a;
+            if (z) {
+                mu5Var.b(3.0d);
+            }
+            if (mu5Var.h != z) {
+                mu5Var.h = z;
+                ValueAnimator valueAnimator = mu5Var.j;
+                if (valueAnimator != null) {
+                    valueAnimator.removeAllUpdateListeners();
+                    mu5Var.j.cancel();
+                }
+                if (z) {
+                    ofFloat = ValueAnimator.ofFloat(mu5Var.i, 0.0f);
+                    mu5Var.j = ofFloat;
+                    mu5Var.k = (int) (2000.0f / bm.t);
+                } else {
+                    mu5Var.k = 0;
+                    ofFloat = ValueAnimator.ofFloat(mu5Var.i, 1.0f);
+                    mu5Var.j = ofFloat;
+                }
+                ofFloat.addUpdateListener(new nd4(mu5Var, (byte) 21));
+                ValueAnimator valueAnimator2 = mu5Var.j;
+                if (z2) {
+                    valueAnimator2.setDuration(150L);
+                } else {
+                    valueAnimator2.setDuration(1000L);
+                }
+                mu5Var.j.start();
+                invalidate();
+            }
         }
     }
 
     @Override
-    public final boolean cancel(boolean z) {
-        return false;
+    public final void onDraw(Canvas canvas) {
+        if (this.f) {
+            mu5 mu5Var = this.a;
+            mu5Var.c();
+            mu5Var.a(canvas, getWidth() / 2, getHeight() / 2, this);
+        }
+        super.onDraw(canvas);
     }
 
-    @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        timeUnit.getClass();
-        return this.a;
+    public void setAmplitude(double d) {
+        if (this.e) {
+            return;
+        }
+        int i = (d > 1.5d ? 1 : (d == 1.5d ? 0 : -1));
+        mu5 mu5Var = this.a;
+        if (i > 0) {
+            mu5Var.b(d);
+        } else {
+            mu5Var.b(0.0d);
+        }
     }
 
-    @Override
-    public final boolean isCancelled() {
-        return false;
+    public void setRoundRadius(int i) {
+        this.b.setRoundRadius(i);
     }
 
-    @Override
-    public final boolean isDone() {
-        return true;
-    }
-
-    public final String toString() {
-        return super.toString() + "[status=SUCCESS, result=[" + this.a + "]]";
-    }
-
-    @Override
-    public final Object get() {
-        return this.a;
+    public void setShowWaves(boolean z) {
+        mu5 mu5Var = this.a;
+        if (mu5Var.e != z) {
+            invalidate();
+        }
+        mu5Var.e = z;
     }
 }

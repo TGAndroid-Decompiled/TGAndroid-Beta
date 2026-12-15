@@ -6,7 +6,7 @@ import org.telegram.ui.o;
 public final class tt implements View.OnApplyWindowInsetsListener {
     public final byte a;
 
-    public tt(b9a b9aVar) {
+    public tt(d9a d9aVar) {
         this.a = (byte) 3;
     }
 
@@ -21,7 +21,7 @@ public final class tt implements View.OnApplyWindowInsetsListener {
                 view.setPadding(0, 0, 0, windowInsets.getSystemWindowInsetBottom());
                 return windowInsets;
             default:
-                return jaa.e(view, windowInsets);
+                return laa.e(view, windowInsets);
         }
     }
 

@@ -1,5 +1,5 @@
 package defpackage;
-public final class jp2 implements hw4 {
+public final class jp2 implements jw4 {
     public final byte a;
 
     public jp2(byte b) {
@@ -59,11 +59,11 @@ public final class jp2 implements hw4 {
                     b03 b03Var6 = (b03) obj2;
                     return null;
                 }
-                pfc.e();
+                rfc.e();
                 return null;
             default:
                 b03 b03Var7 = (b03) obj2;
-                return (o1c) obj;
+                return (q1c) obj;
         }
     }
 }

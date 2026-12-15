@@ -1,26 +1,35 @@
 package defpackage;
-public final class qqf {
-    public static void a(int i, int i2) {
-        throw new IllegalArgumentException("Length too large: " + i + i2);
+public final class qqf extends puf {
+    private static final qqf zzb;
+    private int zzd;
+    private int zze;
+    private long zzf;
+    private long zzg;
+
+    static {
+        ?? pufVar = new puf();
+        zzb = pufVar;
+        puf.e(qqf.class, pufVar);
     }
 
-    public static void b(int i, int i2, Object obj) {
-        StringBuilder sb = new StringBuilder(i);
-        sb.append(obj);
-        sb.append(i2);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    public static void c(int i, Object obj) {
-        String obj2 = obj.toString();
-        throw new IllegalStateException("Source subfield " + i + ((Object) " is present but null: ") + ((Object) obj2));
-    }
-
-    public static void d(long j) {
-        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
-    }
-
-    public static void e(int i, int i2) {
-        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
+    @Override
+    public final Object h(int i, puf pufVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new ouf(zzb);
+                }
+                return new puf();
+            }
+            return new mwf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဂ\u0001\u0003ဂ\u0002", new Object[]{"zzd", "zze", yle.x, "zzf", "zzg"});
+        }
+        return (byte) 1;
     }
 }

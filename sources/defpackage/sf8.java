@@ -1,78 +1,29 @@
 package defpackage;
+public final class sf8 implements qv7 {
+    public final int a;
+    public final cnc b;
+    public final qv7[] c;
 
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
-import j$.util.Objects;
-public final class sf8 {
-    public CharSequence a;
-    public IconCompat b;
-    public String c;
-    public String d;
-    public boolean e;
-    public boolean f;
-
-    public static sf8 a(Bundle bundle) {
-        IconCompat iconCompat;
-        Bundle bundle2 = bundle.getBundle("icon");
-        CharSequence charSequence = bundle.getCharSequence("name");
-        if (bundle2 != null) {
-            iconCompat = IconCompat.a(bundle2);
-        } else {
-            iconCompat = null;
-        }
-        String string = bundle.getString("uri");
-        String string2 = bundle.getString("key");
-        boolean z = bundle.getBoolean("isBot");
-        boolean z2 = bundle.getBoolean("isImportant");
-        ?? obj = new Object();
-        obj.a = charSequence;
-        obj.b = iconCompat;
-        obj.c = string;
-        obj.d = string2;
-        obj.e = z;
-        obj.f = z2;
-        return obj;
+    public sf8(int i, cnc cncVar, qv7[] qv7VarArr) {
+        this.a = i;
+        this.b = cncVar;
+        this.c = qv7VarArr;
     }
 
-    public final Bundle b() {
-        Bundle bundle;
-        Bundle bundle2 = new Bundle();
-        bundle2.putCharSequence("name", this.a);
-        IconCompat iconCompat = this.b;
-        if (iconCompat != null) {
-            bundle = iconCompat.l();
-        } else {
-            bundle = null;
-        }
-        bundle2.putBundle("icon", bundle);
-        bundle2.putString("uri", this.c);
-        bundle2.putString("key", this.d);
-        bundle2.putBoolean("isBot", this.e);
-        bundle2.putBoolean("isImportant", this.f);
-        return bundle2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == null || !(obj instanceof sf8)) {
-            return false;
-        }
-        sf8 sf8Var = (sf8) obj;
-        String str = this.d;
-        String str2 = sf8Var.d;
-        if (str == null && str2 == null) {
-            if (!Objects.equals(Objects.toString(this.a), Objects.toString(sf8Var.a)) || !Objects.equals(this.c, sf8Var.c) || !Boolean.valueOf(this.e).equals(Boolean.valueOf(sf8Var.e)) || !Boolean.valueOf(this.f).equals(Boolean.valueOf(sf8Var.f))) {
-                return false;
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = uv7.u5;
+        if (i == i3) {
+            int intValue = ((Integer) objArr[0]).intValue();
+            String[] strArr = (String[]) objArr[1];
+            int[] iArr = (int[]) objArr[2];
+            if (intValue == this.a) {
+                cnc cncVar = this.b;
+                if (cncVar != null) {
+                    cncVar.a(iArr);
+                }
+                uv7.e().n(this.c[0], i3);
             }
-            return true;
         }
-        return Objects.equals(str, str2);
-    }
-
-    public final int hashCode() {
-        String str = this.d;
-        if (str != null) {
-            return str.hashCode();
-        }
-        return Objects.hash(this.a, this.c, Boolean.valueOf(this.e), Boolean.valueOf(this.f));
     }
 }

@@ -1,24 +1,69 @@
 package defpackage;
-public final class sv9 implements Runnable {
-    public final byte a;
-    public final uv9 b;
 
-    public sv9(uv9 uv9Var, byte b) {
-        this.a = b;
-        this.b = uv9Var;
+import java.util.Iterator;
+public final class sv9 implements Iterator {
+    public byte a;
+    public Object b;
+    public int c;
+    public int d;
+    public final tv9 e;
+
+    public sv9(tv9 tv9Var) {
+        this.e = tv9Var;
+        this.c = tv9Var.d;
+        this.d = tv9Var.c;
+    }
+
+    public final boolean a() {
+        this.a = (byte) 3;
+        int i = this.c;
+        if (i == 0) {
+            this.a = (byte) 2;
+            return false;
+        }
+        tv9 tv9Var = this.e;
+        Object[] objArr = tv9Var.a;
+        int i2 = this.d;
+        this.b = objArr[i2];
+        this.a = (byte) 1;
+        this.d = (i2 + 1) % tv9Var.b;
+        this.c = i - 1;
+        return true;
     }
 
     @Override
-    public final void run() {
+    public final boolean hasNext() {
         byte b = this.a;
-        uv9 uv9Var = this.b;
-        switch (b) {
-            case 0:
-                uv9Var.g(false);
-                return;
-            default:
-                sv7.f(uv9Var.c).k(313, new Object[0]);
-                return;
+        if (b != 0) {
+            if (b == 1) {
+                return true;
+            }
+            if (b == 2) {
+                return false;
+            }
+            ji6.j("hasNext called when the iterator is in the FAILED state.");
+            return false;
         }
+        return a();
+    }
+
+    @Override
+    public final Object next() {
+        byte b = this.a;
+        if (b == 1) {
+            this.a = (byte) 0;
+            return this.b;
+        } else if (b != 2 && a()) {
+            this.a = (byte) 0;
+            return this.b;
+        } else {
+            j95.p();
+            return null;
+        }
+    }
+
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

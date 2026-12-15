@@ -1,45 +1,63 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextUtils;
-import java.io.File;
-import java.io.IOException;
-import org.telegram.tgnet.TLRPC;
+import android.content.SharedPreferences;
 public final class gy7 {
-    public boolean a;
-    public boolean b;
-    public int c;
-    public int d;
-    public TLRPC.Document e;
-    public String f;
-    public String g;
+    public final int a;
 
-    public final Uri a(int i) {
-        if (!TextUtils.isEmpty(this.g)) {
-            return Uri.fromFile(new File(this.g));
+    public gy7(int i) {
+        this.a = i;
+    }
+
+    public final void a(org.telegram.tgnet.TLRPC.NotificationSound r17, android.content.SharedPreferences.Editor r18, long r19, long r21, int r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gy7.a(org.telegram.tgnet.TLRPC$NotificationSound, android.content.SharedPreferences$Editor, long, long, int):void");
+    }
+
+    public final SharedPreferences b() {
+        return oj7.s1(this.a).Z3;
+    }
+
+    public final int c(int i, long j, long j2, String str) {
+        String p = sx7.p(j, j2, true);
+        SharedPreferences b = b();
+        if (b.contains(str + p)) {
+            return g37.g(str, p, b(), i);
         }
-        TLRPC.Document document = this.e;
-        if (document != null) {
-            String str = document.file_name_fixed;
-            String B = xf4.B(document);
-            if (B != null) {
-                String lowerCase = B.toLowerCase();
-                if (!str.endsWith(lowerCase)) {
-                    str = jo4.x(str, ".", lowerCase);
-                }
-                File file = new File(bm.E0(), str);
-                if (!file.exists()) {
-                    try {
-                        xf4.H(i);
-                        bm.E(xf4.K(this.e), file);
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    }
-                }
-                return Uri.fromFile(file);
-            }
-            return null;
+        return g37.g(str, sx7.p(j, 0L, true), b(), i);
+    }
+
+    public final long d(long j, long j2) {
+        String p = sx7.p(j, j2, true);
+        SharedPreferences b = b();
+        if (b.contains("sound_document_id_" + p)) {
+            SharedPreferences b2 = b();
+            return b2.getLong("sound_document_id_" + p, 0L);
         }
-        return null;
+        String p2 = sx7.p(j, 0L, true);
+        SharedPreferences b3 = b();
+        return b3.getLong("sound_document_id_" + p2, 0L);
+    }
+
+    public final boolean e(long j, long j2) {
+        String p = sx7.p(j, j2, false);
+        SharedPreferences b = b();
+        if (b.contains("custom_" + p)) {
+            SharedPreferences b2 = b();
+            return b2.getBoolean("custom_" + p, false);
+        }
+        String p2 = sx7.p(j, 0L, false);
+        SharedPreferences b3 = b();
+        return b3.getBoolean("custom_" + p2, false);
+    }
+
+    public final String f(long j, long j2) {
+        String p = sx7.p(j, j2, false);
+        SharedPreferences b = b();
+        if (b.contains("sound_path_" + p)) {
+            SharedPreferences b2 = b();
+            return b2.getString("sound_path_" + p, null);
+        }
+        String p2 = sx7.p(j, 0L, false);
+        SharedPreferences b3 = b();
+        return b3.getString("sound_path_" + p2, null);
     }
 }

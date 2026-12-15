@@ -2,14 +2,8 @@ package defpackage;
 
 import android.text.TextPaint;
 import android.text.style.MetricAffectingSpan;
-public class vvb extends MetricAffectingSpan {
-    public final TextPaint a;
-    public final String b;
-
-    public vvb(TextPaint textPaint, String str) {
-        this.a = textPaint;
-        this.b = str;
-    }
+public final class vvb extends MetricAffectingSpan {
+    public TextPaint a;
 
     @Override
     public final void updateDrawState(TextPaint textPaint) {

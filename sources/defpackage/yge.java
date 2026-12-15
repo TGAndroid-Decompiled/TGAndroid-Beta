@@ -1,9 +1,9 @@
 package defpackage;
-public enum yge implements t3f {
-    RESULT_UNKNOWN(0),
-    RESULT_SUCCESS(1),
-    RESULT_FAIL(2),
-    RESULT_SKIPPED(3);
+public enum yge implements v3f {
+    REASON_UNKNOWN(0),
+    REASON_MISSING(1),
+    REASON_UPGRADE(2),
+    REASON_INVALID(3);
     
     public final byte a;
 

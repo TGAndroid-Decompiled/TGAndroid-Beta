@@ -1,29 +1,26 @@
 package defpackage;
-public final class mi9 extends lv5 {
-    public final transient dv5 d;
-    public final transient ni9 e;
 
-    public mi9(dv5 dv5Var, ni9 ni9Var) {
-        this.d = dv5Var;
-        this.e = ni9Var;
+import j$.util.Objects;
+import java.util.AbstractMap;
+public final class mi9 extends bv5 {
+    public final ni9 c;
+
+    public mi9(ni9 ni9Var) {
+        this.c = ni9Var;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.d.get(obj) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final zu5 h() {
-        return this.e;
-    }
-
-    @Override
-    public final int i(int i, Object[] objArr) {
-        return this.e.i(i, objArr);
+    public final Object get(int i) {
+        ni9 ni9Var = this.c;
+        o7f.j(i, ni9Var.h);
+        Object[] objArr = ni9Var.e;
+        int i2 = i << 1;
+        boolean z = ni9Var.f;
+        Object obj = objArr[i2 + (z ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
     @Override
@@ -32,12 +29,7 @@ public final class mi9 extends lv5 {
     }
 
     @Override
-    public final dkc iterator() {
-        return this.e.listIterator(0);
-    }
-
-    @Override
     public final int size() {
-        return this.d.size();
+        return this.c.h;
     }
 }

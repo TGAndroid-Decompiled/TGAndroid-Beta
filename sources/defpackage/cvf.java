@@ -1,48 +1,37 @@
 package defpackage;
-public final class cvf extends xmf {
-    public static final cvf r = new cvf(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
 
-    public cvf(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class cvf extends c4 {
+    public static final Parcelable.Creator<cvf> CREATOR = new rvf((byte) 5);
+    public final boolean a;
+
+    public cvf(boolean z) {
+        this.a = z;
     }
 
-    @Override
-    public final Object get(int i) {
-        rhf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if ((obj instanceof cvf) && this.a == ((cvf) obj).a) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int i() {
-        return this.n;
-    }
-
-    @Override
-    public final int j() {
+    public final int hashCode() {
+        if (this.a) {
+            return 1;
+        }
         return 0;
     }
 
     @Override
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        q9f.s(parcel, r);
     }
 }

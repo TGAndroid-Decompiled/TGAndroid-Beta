@@ -1,144 +1,27 @@
 package defpackage;
+public final class t1b implements vd {
+    public final byte a;
+    public final v4b b;
 
-import android.os.Bundle;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class t1b implements Runnable {
-    public final byte a = 0;
-    public final t4b b;
-    public final TLObject c;
-    public final long d;
-    public final long e;
-    public final TLRPC.TL_error f;
-    public final long h;
-    public final Object n;
-
-    public t1b(t4b t4bVar, de deVar, TLObject tLObject, long j, long j2, long j3, TLRPC.TL_error tL_error) {
-        this.b = t4bVar;
-        this.n = deVar;
-        this.c = tLObject;
-        this.d = j;
-        this.e = j2;
-        this.h = j3;
-        this.f = tL_error;
+    public t1b(v4b v4bVar, byte b) {
+        this.a = b;
+        this.b = v4bVar;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void o(de deVar, int i) {
+        byte b = this.a;
+        v4b v4bVar = this.b;
+        switch (b) {
             case 0:
-                t4b t4bVar = this.b;
-                TLObject tLObject = this.c;
-                long j = this.d;
-                long j2 = this.e;
-                long j3 = this.h;
-                TLRPC.TL_error tL_error = this.f;
-                t4bVar.getClass();
-                ((de) this.n).b(400L);
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    if (tLObject instanceof TLRPC.TL_boolTrue) {
-                        t4bVar.dismiss();
-                        e7b.v(t4bVar.a, false).M(j);
-                        if (j >= 0) {
-                            TLRPC.UserFull Y1 = mj7.s1(t4bVar.a).Y1(j2);
-                            if (Y1 != null) {
-                                int max = Math.max(0, Y1.stargifts_count - 1);
-                                Y1.stargifts_count = max;
-                                if (max <= 0) {
-                                    Y1.flags2 &= -257;
-                                }
-                            }
-                            e7b.v(t4bVar.a, false).L();
-                            e7b.v(t4bVar.a, false).Q(true);
-                            if (!(S instanceof k9b)) {
-                                k9b k9bVar = new k9b();
-                                k9bVar.whenFullyVisible(new h0b(k9bVar, j3, (byte) 1));
-                                S.presentFragment(k9bVar);
-                                return;
-                            }
-                            m41.b0(S).I(2131624224, ii6.M0(2131750170, null), ii6.H(',', "Gift2Converted", (int) j3)).k(true);
-                            return;
-                        }
-                        Bundle bundle = new Bundle();
-                        bundle.putLong("chat_id", -j);
-                        bundle.putBoolean("start_from_monetization", true);
-                        tbb tbbVar = new tbb(bundle);
-                        tu0.g(t4bVar.a).h(j, true);
-                        tu0.g(t4bVar.a).l(j);
-                        tbbVar.whenFullyVisible(new h0b(tbbVar, j3, (byte) 2));
-                        S.presentFragment(tbbVar);
-                        return;
-                    } else if (tL_error != null) {
-                        t4bVar.j().t(m41.W(tL_error.text), null).k(false);
-                        return;
-                    } else {
-                        t4bVar.j().t(ii6.M0(2131743437, null), null).k(false);
-                        return;
-                    }
-                }
+                v4bVar.U1();
+                return;
+            case 1:
+                m1d.P0(v4bVar.a, v4bVar.H0, v4bVar.getContext());
                 return;
             default:
-                t4b t4bVar2 = this.b;
-                TLObject tLObject2 = this.c;
-                long j4 = this.d;
-                long j5 = this.e;
-                zmc zmcVar = (zmc) this.n;
-                TLRPC.TL_error tL_error2 = this.f;
-                long j6 = this.h;
-                if (tLObject2 instanceof TLRPC.TL_payments_paymentResult) {
-                    TLRPC.TL_payments_paymentResult tL_payments_paymentResult = (TLRPC.TL_payments_paymentResult) tLObject2;
-                    mj7.s1(t4bVar2.a).k4(tL_payments_paymentResult.updates.users, false);
-                    mj7.s1(t4bVar2.a).d4(tL_payments_paymentResult.updates.chats, false);
-                    e7b.v(t4bVar2.a, false).Q(false);
-                    e7b.v(t4bVar2.a, false).M(j4);
-                    e7b.v(t4bVar2.a, false).M(j5);
-                    e7b.v(t4bVar2.a, false).L();
-                    zmcVar.a(null);
-                    e S2 = LaunchActivity.S();
-                    if (S2 != null) {
-                        if (j4 >= 0 && j5 >= 0) {
-                            gw1 da = gw1.da(j4);
-                            da.whenFullyVisible(new d2b(t4bVar2, da, j4, (byte) 1));
-                            S2.presentFragment(da);
-                        } else {
-                            e41 I = m41.b0(S2).I(2131624029, ii6.M0(2131749834, null), bm.V2(ii6.a0(null, null, 2131749835, t4bVar2.o1(), si3.s(j4))));
-                            I.u = true;
-                            I.j();
-                        }
-                    }
-                    Utilities.d.b(new h2b(t4bVar2, tL_payments_paymentResult, (byte) 1));
-                    return;
-                } else if (tL_error2 != null && "BALANCE_TOO_LOW".equals(tL_error2.text)) {
-                    if (!mj7.s1(t4bVar2.a).j5()) {
-                        t4bVar2.b2.setLoading(false);
-                        e7b.d0(t4bVar2.getContext(), t4bVar2.H0);
-                        return;
-                    }
-                    e7b v = e7b.v(t4bVar2.a, false);
-                    w40 w40Var = new w40(t4bVar2, j6, j4, zmcVar, (byte) 15);
-                    v.e = false;
-                    v.n(w40Var, false, true);
-                    v.e = true;
-                    return;
-                } else {
-                    zmcVar.a(tL_error2);
-                    t4bVar2.j().g0(tL_error2, false);
-                    return;
-                }
+                v4bVar.U1();
+                return;
         }
-    }
-
-    public t1b(t4b t4bVar, TLObject tLObject, long j, long j2, zmc zmcVar, TLRPC.TL_error tL_error, long j3) {
-        this.b = t4bVar;
-        this.c = tLObject;
-        this.d = j;
-        this.e = j2;
-        this.n = zmcVar;
-        this.f = tL_error;
-        this.h = j3;
     }
 }

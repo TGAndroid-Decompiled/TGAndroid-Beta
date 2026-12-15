@@ -3,7 +3,7 @@ package defpackage;
 import java.util.ArrayList;
 import java.util.List;
 import org.telegram.tgnet.TLRPC;
-public final class cp0 implements zmc {
+public final class cp0 implements cnc {
     public final byte a;
     public final jp0 b;
 

@@ -9,8 +9,8 @@ public final class uy0 extends DrawableWrapper {
     public final byte a = 0;
     public Object b;
 
-    public uy0(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, xv9 xv9Var) {
-        super(xv9Var);
+    public uy0(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, zv9 zv9Var) {
+        super(zv9Var);
         this.b = scrollSlidingTextTabStrip;
     }
 

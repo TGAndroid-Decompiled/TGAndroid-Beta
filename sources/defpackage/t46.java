@@ -1,42 +1,28 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class t46 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final int b;
-    public final owa c;
-    public final Object d;
+import android.view.KeyEvent;
+import org.telegram.tgnet.TLRPC;
+public final class t46 implements m8, ymc {
+    public final m56 a;
 
-    public t46(owa owaVar, Object obj, int i, byte b) {
-        this.a = b;
-        this.c = owaVar;
-        this.d = obj;
-        this.b = i;
+    public t46(m56 m56Var) {
+        this.a = m56Var;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int i = this.b;
-        Object obj = this.d;
-        owa owaVar = this.c;
-        switch (b) {
-            case 0:
-                k56 k56Var = (k56) owaVar;
-                if (k56Var.B1 == ((y46) obj)) {
-                    k56Var.B1 = null;
-                }
-                k56Var.k0(false);
-                k56Var.y0(i);
-                return;
-            default:
-                s58 s58Var = (s58) owaVar;
-                s58Var.P1 = null;
-                if (((boolean[]) obj)[0]) {
-                    s58Var.s0(false);
-                }
-                s58Var.L0(i);
-                return;
+    public final void h(Object obj, TLRPC.Document document, Boolean bool) {
+        c56 Y = this.a.Y(obj, document, true);
+        if (bool.booleanValue()) {
+            Y.setScale(1.5f);
+        }
+    }
+
+    @Override
+    public final void n(KeyEvent keyEvent) {
+        m56 m56Var;
+        o8 o8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (m56Var = this.a).s1) != null && o8Var.isShowing()) {
+            m56Var.s1.d(true);
         }
     }
 }

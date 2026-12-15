@@ -1,12 +1,23 @@
 package defpackage;
-public interface s36 extends q36, iw4 {
-    boolean isExternal();
 
-    boolean isInfix();
+import java.util.List;
+import java.util.Map;
+public interface s36 extends r36 {
+    Object call(Object... objArr);
 
-    boolean isInline();
+    Object callBy(Map map);
 
-    boolean isOperator();
+    List getParameters();
 
-    boolean isSuspend();
+    x36 getReturnType();
+
+    List getTypeParameters();
+
+    y36 getVisibility();
+
+    boolean isAbstract();
+
+    boolean isFinal();
+
+    boolean isOpen();
 }

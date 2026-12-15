@@ -1,11 +1,24 @@
 package defpackage;
-public enum w4c extends c7c {
+public enum w4c extends e7c {
     public w4c() {
-        super("ScriptDataEndTagName", 18);
+        super("ScriptDataLessthanSign", 16);
     }
 
     @Override
-    public final void c(m4c m4cVar, ul1 ul1Var) {
-        c7c.b(m4cVar, ul1Var, c7c.f);
+    public final void c(o4c o4cVar, ul1 ul1Var) {
+        char d = ul1Var.d();
+        if (d != '!') {
+            if (d != '/') {
+                o4cVar.h("<");
+                ul1Var.q();
+                o4cVar.c = e7c.f;
+                return;
+            }
+            o4cVar.e();
+            o4cVar.c = e7c.H;
+            return;
+        }
+        o4cVar.h("<!");
+        o4cVar.c = e7c.J;
     }
 }

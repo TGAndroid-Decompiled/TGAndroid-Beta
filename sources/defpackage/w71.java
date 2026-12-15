@@ -7,7 +7,7 @@ public final class w71 extends ve3 {
     }
 
     @Override
-    public final void P(fh9 fh9Var) {
+    public final void P(hh9 hh9Var) {
         this.F.b.invalidate();
     }
 }

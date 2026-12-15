@@ -3,7 +3,7 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_communities;
-public final class eq2 implements smc {
+public final class eq2 implements vmc {
     public final byte a;
     public final iq2 b;
 
@@ -33,8 +33,8 @@ public final class eq2 implements smc {
                 return;
             default:
                 ArrayList arrayList2 = (ArrayList) obj;
-                tjc tjcVar = (tjc) obj2;
-                arrayList2.add(iic.l(140, iq2Var.s));
+                vjc vjcVar = (vjc) obj2;
+                arrayList2.add(kic.l(140, iq2Var.s));
                 if (bf2.y(1, iq2Var.J)) {
                     TLRPC.Chat chat = iq2Var.J;
                     if (chat != null && (chatPhoto = chat.photo) != null && !(chatPhoto instanceof TLRPC.TL_chatPhotoEmpty)) {
@@ -42,26 +42,26 @@ public final class eq2 implements smc {
                     } else {
                         i = 2131751810;
                     }
-                    iic c = iic.c(141, 2131232522, ii6.M0(i, null));
+                    kic c = kic.c(141, 2131232522, ki6.M0(i, null));
                     c.r = true;
                     arrayList2.add(c);
-                    arrayList2.add(iic.G(2, bm.M(14.0f)));
-                    arrayList2.add(iic.u(0, ii6.M0(2131751833, null)));
-                    arrayList2.add(iic.j(7, iq2Var.r));
-                    arrayList2.add(iic.G(1, bm.M(14.0f)));
+                    arrayList2.add(kic.G(2, bm.M(14.0f)));
+                    arrayList2.add(kic.u(0, ki6.M0(2131751833, null)));
+                    arrayList2.add(kic.j(7, iq2Var.r));
+                    arrayList2.add(kic.G(1, bm.M(14.0f)));
                 }
                 if (bf2.w(2, iq2Var.J)) {
-                    arrayList2.add(iic.u(3, ii6.M0(2131751831, null)));
-                    iic z = iic.z(150, ii6.M0(2131751802, null), ii6.M0(2131751801, null));
+                    arrayList2.add(kic.u(3, ki6.M0(2131751831, null)));
+                    kic z = kic.z(150, ki6.M0(2131751802, null), ki6.M0(2131751801, null));
                     z.N(iq2Var.n);
                     arrayList2.add(z);
-                    iic z2 = iic.z(151, ii6.M0(2131751800, null), ii6.M0(2131751799, null));
+                    kic z2 = kic.z(151, ki6.M0(2131751800, null), ki6.M0(2131751799, null));
                     z2.N(!iq2Var.n);
                     arrayList2.add(z2);
-                    arrayList2.add(iic.G(4, bm.M(14.0f)));
+                    arrayList2.add(kic.G(4, bm.M(14.0f)));
                 }
                 if (bf2.N(iq2Var.J)) {
-                    String M0 = ii6.M0(2131751924, null);
+                    String M0 = ki6.M0(2131751924, null);
                     TLRPC.ChatFull chatFull = iq2Var.K;
                     String str3 = "";
                     if (chatFull == null) {
@@ -69,24 +69,24 @@ public final class eq2 implements smc {
                     } else {
                         str = Integer.toString(chatFull.admins_count);
                     }
-                    arrayList2.add(iic.d(142, 2131232059, M0, str));
-                    String M02 = ii6.M0(2131751854, null);
+                    arrayList2.add(kic.d(142, 2131232059, M0, str));
+                    String M02 = ki6.M0(2131751854, null);
                     TLRPC.ChatFull chatFull2 = iq2Var.K;
                     if (chatFull2 == null) {
                         str2 = "";
                     } else {
                         str2 = Integer.toString(chatFull2.requests_pending);
                     }
-                    arrayList2.add(iic.d(143, 2131231034, M02, str2));
-                    String M03 = ii6.M0(2131751840, null);
+                    arrayList2.add(kic.d(143, 2131231034, M02, str2));
+                    String M03 = ki6.M0(2131751840, null);
                     TLRPC.ChatFull chatFull3 = iq2Var.K;
                     if (chatFull3 != null) {
                         str3 = Integer.toString(chatFull3.kicked_count);
                     }
-                    arrayList2.add(iic.d(144, 2131232425, M03, str3));
+                    arrayList2.add(kic.d(144, 2131232425, M03, str3));
                 }
-                arrayList2.add(iic.G(5, bm.M(14.0f)));
-                iic c2 = iic.c(146, 2131232186, ii6.M0(2131751877, null));
+                arrayList2.add(kic.G(5, bm.M(14.0f)));
+                kic c2 = kic.c(146, 2131232186, ki6.M0(2131751877, null));
                 c2.r = true;
                 arrayList2.add(c2);
                 TLRPC.ChatFull chatFull4 = iq2Var.K;
@@ -95,7 +95,7 @@ public final class eq2 implements smc {
                     while (i2 < size) {
                         TL_communities.CommunityPeer communityPeer = arrayList.get(i2);
                         i2++;
-                        arrayList2.add(iic.x(iq2Var.getMessagesController().b2(si3.n(communityPeer.peer))));
+                        arrayList2.add(kic.x(iq2Var.getMessagesController().b2(si3.n(communityPeer.peer))));
                     }
                     return;
                 }

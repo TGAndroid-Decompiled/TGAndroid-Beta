@@ -1,13 +1,13 @@
 package defpackage;
 
 import android.text.SpannableStringBuilder;
-public final class sk3 extends l79 {
+public final class sk3 extends n79 {
     public final byte f0 = 1;
     public final Object g0;
 
-    public sk3(bac bacVar, SpannableStringBuilder spannableStringBuilder, SpannableStringBuilder spannableStringBuilder2) {
+    public sk3(dac dacVar, SpannableStringBuilder spannableStringBuilder, SpannableStringBuilder spannableStringBuilder2) {
         super(spannableStringBuilder, spannableStringBuilder2);
-        this.g0 = bacVar;
+        this.g0 = dacVar;
     }
 
     @Override
@@ -18,7 +18,7 @@ public final class sk3 extends l79 {
             case 0:
                 return ((nm3) obj).a.getViewOffset();
             default:
-                return ((bac) obj).O.n3;
+                return ((dac) obj).O.n3;
         }
     }
 

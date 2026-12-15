@@ -1,30 +1,34 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class ox6 implements zmc {
+public final class ox6 implements Runnable {
     public final byte a;
-    public final qy6 b;
-    public final TLRPC.StickerSet c;
+    public final py6 b;
+    public final ArrayList c;
+    public final String d;
 
-    public ox6(qy6 qy6Var, TLRPC.StickerSet stickerSet, byte b) {
+    public ox6(py6 py6Var, ArrayList arrayList, String str, byte b) {
         this.a = b;
-        this.b = qy6Var;
-        this.c = stickerSet;
+        this.b = py6Var;
+        this.c = arrayList;
+        this.d = str;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        TLRPC.StickerSet stickerSet = this.c;
-        qy6 qy6Var = this.b;
-        ArrayList arrayList = (ArrayList) obj;
+        String str = this.d;
+        ArrayList arrayList = this.c;
+        py6 py6Var = this.b;
         switch (b) {
             case 0:
-                qy6Var.h1(stickerSet.id, false);
+                bm.f3(new ox6(py6Var, arrayList, str, (byte) 2));
+                return;
+            case 1:
+                py6Var.i(str, arrayList);
                 return;
             default:
-                qy6Var.i1(stickerSet.id, false);
+                py6Var.i(str, arrayList);
                 return;
         }
     }

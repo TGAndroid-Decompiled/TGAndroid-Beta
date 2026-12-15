@@ -1,137 +1,71 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class xc8 extends FrameLayout {
-    public int E;
-    public int F;
-    public gc8 G;
-    public rm0 H;
-    public rm0 I;
-    public boolean J;
-    private Path K;
-    public int L;
-    public final cv a;
-    public final ob6 b;
-    public final js c;
-    public int d;
-    public final gn e;
-    public final ArrayList f;
-    public jc8 h;
-    public final RectF n;
-    public final RectF r;
-    public final RectF s;
-    public final Paint w;
-    public final Paint x;
-    public int y;
+import android.text.style.ReplacementSpan;
+public final class xc8 extends ReplacementSpan {
+    public final byte a;
+    public int b;
+    public final Object c;
 
-    public xc8(Context context, ayb aybVar) {
-        super(context);
-        this.f = new ArrayList();
-        this.n = new RectF();
-        this.r = new RectF();
-        this.s = new RectF();
-        this.w = new Paint(1);
-        this.x = new Paint(1);
-        this.K = new Path();
-        this.L = Integer.MIN_VALUE;
-        cv cvVar = new cv(this, context, aybVar, (byte) 29);
-        this.a = cvVar;
-        cvVar.setClipToPadding(false);
-        cvVar.setClipChildren(false);
-        cvVar.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
-        cvVar.setOverScrollMode(2);
-        cvVar.setHorizontalScrollBarEnabled(false);
-        cvVar.setItemAnimator(null);
-        ob6 ob6Var = new ob6(0, false);
-        this.b = ob6Var;
-        cvVar.setLayoutManager(ob6Var);
-        js jsVar = new js(this, (byte) 6);
-        this.c = jsVar;
-        cvVar.setAdapter(jsVar);
-        cvVar.setOnItemClickListener(new al4(this, (byte) 18));
-        addView(cvVar, j3f.e(-1, -1, 119));
-        setHorizontalScrollBarEnabled(false);
-        setClipToPadding(false);
-        setClipChildren(false);
-        this.e = new gn(cvVar, 0L, 320L, f73.h);
+    public xc8(int i) {
+        this.a = (byte) 1;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.b = i;
+        paint.setColor(gyb.p1(0.3f, gyb.v0(null, gyb.Yd, false)));
     }
 
-    public final void a(int i, boolean z) {
-        int i2 = this.d;
-        this.d = i;
-        if (!z) {
-            this.e.e(true, i);
-        }
-        b(i2);
-        if (i != i2) {
-            b(i);
-        }
-        ArrayList arrayList = this.f;
-        boolean isEmpty = arrayList.isEmpty();
-        cv cvVar = this.a;
-        if (!isEmpty) {
-            int j = Utilities.j(i, arrayList.size() - 1, 0);
-            if (z) {
-                cvVar.D0(j);
-            } else {
-                cvVar.A0(j);
-            }
-        }
-        cvVar.invalidate();
-    }
-
-    public final void b(int i) {
-        int i2;
-        View m = this.b.m(i);
-        if (m instanceof TextView) {
-            TextView textView = (TextView) m;
-            if (i == this.d) {
-                i2 = this.F;
-            } else {
-                i2 = this.E;
-            }
-            textView.setTextColor(i2);
-            m.invalidate();
+    public final void a(int i) {
+        uc8 uc8Var = (uc8) this.c;
+        if (uc8Var != null) {
+            uc8Var.a = i / 2.0f;
+            uc8Var.d();
+            this.b = i;
         }
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        rm0 rm0Var;
-        bu3.g(this.H, 0, 0, getWidth(), getHeight());
-        bu3.g(this.I, 0, 0, getWidth(), getHeight());
-        if (this.J) {
-            rm0Var = this.I;
-        } else {
-            rm0Var = this.H;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                uc8 uc8Var = (uc8) obj;
+                if (uc8Var != null) {
+                    int i6 = (i3 + i5) / 2;
+                    int i7 = this.b;
+                    uc8Var.setBounds((int) (bm.M(3.0f) + f), i6 - this.b, (int) (f + bm.M(5.0f) + i7), i6 + i7);
+                    uc8Var.draw(canvas);
+                    return;
+                }
+                return;
+            default:
+                float M = ((i3 + i5) / 2.0f) + bm.M(1.33f);
+                RectF rectF = bm.P;
+                float M2 = bm.M(6.66f) / 2.0f;
+                rectF.set(f, M - M2, this.b + f, M + M2);
+                Paint paint2 = (Paint) obj;
+                paint2.setColor(gyb.p1(0.3f, gyb.v0(null, gyb.Yd, false)));
+                canvas.drawRoundRect(rectF, M2, M2, paint2);
+                return;
         }
-        rm0Var.draw(canvas);
-        canvas.save();
-        canvas.clipPath(this.K);
-        super.dispatchDraw(canvas);
-        canvas.restore();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return bm.M(3.0f) + bm.M(3.0f) + this.b;
+            default:
+                return this.b;
+        }
     }
 
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        int M = bm.M(3.0f);
-        this.K.rewind();
-        float f = M;
-        this.K.addRoundRect(f, f, i - M, i2 - M, bm.M(18.0f) - M, bm.M(18.0f) - M, Path.Direction.CW);
+    public xc8(boolean z, int i, int i2) {
+        this.a = (byte) 0;
+        this.b = bm.M(21.0f);
+        this.c = z ? uc8.c(i, i2) : uc8.a(i, i2);
     }
 }

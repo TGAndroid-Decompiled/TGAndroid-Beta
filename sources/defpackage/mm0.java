@@ -8,7 +8,7 @@ import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Shader;
 import java.lang.ref.WeakReference;
-public final class mm0 extends p4e {
+public final class mm0 extends r4e {
     public final Paint a;
     public final Paint b;
     public final Matrix c;
@@ -27,12 +27,12 @@ public final class mm0 extends p4e {
     }
 
     @Override
-    public final void b(Canvas canvas, e55 e55Var) {
-        i55 i55Var = (i55) rm0.w(e55Var);
+    public final void b(Canvas canvas, g55 g55Var) {
+        k55 k55Var = (k55) rm0.w(g55Var);
         rm0 rm0Var = this.f;
         qm0 qm0Var = rm0Var.T;
         int i = rm0Var.c;
-        Bitmap bitmap = i55Var.f;
+        Bitmap bitmap = k55Var.f;
         Object obj = this.d.get();
         Paint paint = this.a;
         if (bitmap != obj) {
@@ -51,7 +51,7 @@ public final class mm0 extends p4e {
             rm0Var.g0.c(canvas, 0);
         }
         if (this.e != null && bitmap != null && !bitmap.isRecycled() && i > 0) {
-            Matrix b = i55Var.b();
+            Matrix b = k55Var.b();
             Matrix matrix = this.c;
             matrix.set(b);
             matrix.postTranslate(-rm0Var.d, -rm0Var.e);
@@ -59,7 +59,7 @@ public final class mm0 extends p4e {
             paint.setAlpha(i);
             qm0Var.c(canvas, paint);
         }
-        int p1 = eyb.p1(i / 255.0f, rm0Var.y);
+        int p1 = gyb.p1(i / 255.0f, rm0Var.y);
         if (Color.alpha(p1) > 0) {
             Paint paint2 = this.b;
             paint2.setColor(p1);

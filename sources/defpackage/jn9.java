@@ -1,25 +1,46 @@
 package defpackage;
-public final class jn9 extends w16 {
-    public final x16 e;
 
-    public jn9(x16 x16Var) {
-        this.e = x16Var;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class jn9 extends Binder implements or5 {
+    public static final int b = 0;
+    public final kn9 a;
+
+    public jn9(kn9 kn9Var) {
+        this.a = kn9Var;
+        attachInterface(this, or5.h);
     }
 
     @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        Object v = j().v();
-        boolean z = v instanceof js2;
-        x16 x16Var = this.e;
-        if (z) {
-            x16Var.resumeWith(c9f.a(((js2) v).a));
-        } else {
-            x16Var.resumeWith(gqd.a(v));
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        Object obj;
+        String str = or5.h;
+        if (i >= 1 && i <= 16777215) {
+            parcel.enforceInterface(str);
         }
+        if (i == 1598968902) {
+            parcel2.writeString(str);
+            return true;
+        } else if (i != 1) {
+            return super.onTransact(i, parcel, parcel2, i2);
+        } else {
+            int readInt = parcel.readInt();
+            Parcelable.Creator creator = Bundle.CREATOR;
+            if (parcel.readInt() != 0) {
+                obj = creator.createFromParcel(parcel);
+            } else {
+                obj = null;
+            }
+            this.a.a(readInt, (Bundle) obj);
+            return true;
+        }
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this;
     }
 }

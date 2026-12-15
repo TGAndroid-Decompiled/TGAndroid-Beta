@@ -1,95 +1,78 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.OvalShape;
-import android.widget.FrameLayout;
+import android.view.View;
 import org.telegram.tgnet.tl.TL_stars;
-public final class h3b extends FrameLayout {
-    public final mf0 a;
-    public final m3b b;
-    public final jo c;
-    public TL_stars.starGiftAttributeBackdrop d;
-    public TL_stars.starGiftAttributePattern e;
-    public float f;
+public final class h3b implements View.OnClickListener {
+    public final byte a;
+    public final t3b b;
 
-    public h3b(Context context) {
-        super(context);
-        mf0 mf0Var = new mf0(context);
-        this.a = mf0Var;
-        mf0Var.setRoundRadius(bm.M(13.0f));
-        addView(mf0Var, j3f.d(26, 26.0f, 49, 0.0f, 11.33f, 0.0f, 0.0f));
-        m3b m3bVar = new m3b(context);
-        this.b = m3bVar;
-        m3bVar.e = bm.M(18.0f);
-        m3bVar.a.setStrokeWidth(bm.M(3.0f));
-        addView(m3bVar, j3f.d(48, 48.0f, 49, 0.0f, 0.66f, 0.0f, 0.0f));
-        jo joVar = new jo(context, false, false, false);
-        this.c = joVar;
-        joVar.setTypeface(bm.o());
-        joVar.setGravity(17);
-        joVar.setTextSize(bm.M(12.0f));
-        joVar.setTextColor(-1);
-        addView(joVar, j3f.d(-1, 14.0f, 48, 0.0f, 39.0f, 0.0f, 0.0f));
-        c(false, 0.0f);
-        t9f.a(this);
+    public h3b(t3b t3bVar, byte b) {
+        this.a = b;
+        this.b = t3bVar;
     }
 
-    public final void a(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
-        this.d = stargiftattributebackdrop;
-        this.e = null;
-        mf0 mf0Var = this.a;
-        mf0Var.setScaleX(1.0f);
-        mf0Var.setScaleY(1.0f);
-        if (stargiftattributebackdrop != null) {
-            mf0Var.setAlpha(1.0f);
-            OvalShape ovalShape = new OvalShape();
-            ovalShape.resize(bm.M(26.0f), bm.M(26.0f));
-            ShapeDrawable shapeDrawable = new ShapeDrawable(ovalShape);
-            shapeDrawable.setIntrinsicWidth(bm.M(26.0f));
-            shapeDrawable.setIntrinsicHeight(bm.M(26.0f));
-            shapeDrawable.getPaint().setShader(new RadialGradient(bm.M(13.0f), bm.M(13.0f), bm.M(13.0f), new int[]{stargiftattributebackdrop.center_color | (-16777216), stargiftattributebackdrop.edge_color | (-16777216)}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-            mf0Var.setImageDrawable(shapeDrawable);
-            return;
+    @Override
+    public final void onClick(View view) {
+        r3b r3bVar;
+        byte b = this.a;
+        t3b t3bVar = this.b;
+        switch (b) {
+            case 0:
+                if (t3bVar.Q.getAlpha() >= 1.0f) {
+                    t3bVar.h0.run();
+                    return;
+                }
+                return;
+            case 1:
+                if (t3bVar.Q.getAlpha() >= 1.0f) {
+                    t3bVar.h0.run();
+                    return;
+                }
+                return;
+            case 2:
+                t3bVar.c((j3b) view);
+                return;
+            case 3:
+                t3bVar.c((j3b) view);
+                return;
+            default:
+                r3b r3bVar2 = (r3b) view;
+                if (r3bVar2.n) {
+                    Runnable runnable = t3bVar.i0;
+                    if (runnable != null) {
+                        runnable.run();
+                        return;
+                    }
+                    return;
+                }
+                TL_stars.StarGift starGift = r3bVar2.r;
+                if (starGift == null) {
+                    starGift = null;
+                }
+                boolean z = true;
+                if (starGift != null && !r3bVar2.s) {
+                    r3bVar2.a(null, true);
+                    t3bVar.e(true);
+                    return;
+                }
+                int i = 0;
+                while (true) {
+                    r3b[] r3bVarArr = t3bVar.n;
+                    if (i < r3bVarArr.length && (r3bVar = r3bVarArr[i]) != view) {
+                        if (r3bVar != null) {
+                            TL_stars.StarGift starGift2 = r3bVar.r;
+                            if (starGift2 == null) {
+                                starGift2 = null;
+                            }
+                            if (starGift2 != null) {
+                                z = false;
+                            }
+                        }
+                        i++;
+                    }
+                }
+                t3bVar.g0.a(new wo9(t3bVar, r3bVar2, (byte) 13), Boolean.valueOf(z));
+                return;
         }
-        mf0Var.setAlpha(1.0f);
-        mf0Var.setImageDrawable(eyb.H(bm.M(26.0f), eyb.p1(0.25f, -1)));
-    }
-
-    public final void b(TL_stars.starGiftAttributePattern stargiftattributepattern) {
-        this.d = null;
-        this.e = stargiftattributepattern;
-        mf0 mf0Var = this.a;
-        if (stargiftattributepattern == null) {
-            mf0Var.setAlpha(0.25f);
-            mf0Var.setScaleX(0.75f);
-            mf0Var.setScaleY(0.75f);
-            mf0Var.setTranslationY(0.0f);
-            mf0Var.setAnimatedEmojiDrawable(null);
-            mf0Var.setImageResource(2131231981);
-            return;
-        }
-        mf0Var.setAlpha(1.0f);
-        mf0Var.setScaleX(0.95f);
-        mf0Var.setScaleY(0.95f);
-        mf0Var.setTranslationY(bm.M(2.0f));
-        qm l = qm.l(glc.t0, 9, stargiftattributepattern.document);
-        l.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        mf0Var.setAnimatedEmojiDrawable(l);
-    }
-
-    public final void c(boolean z, float f) {
-        this.f = f;
-        m3b m3bVar = this.b;
-        m3bVar.d = f;
-        if (!z) {
-            m3bVar.b.e(true, f);
-        }
-        m3bVar.invalidate();
-        this.c.c(Math.round(f * 100.0f) + "%", z, true);
     }
 }

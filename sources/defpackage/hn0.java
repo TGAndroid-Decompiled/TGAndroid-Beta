@@ -78,8 +78,8 @@ public final class hn0 {
                 f4 = 0.0f;
             }
             GLES20.glUniform1f(i5, f4);
-            xla.a(dn0Var.h, this.l);
-            xla.a(dn0Var.i, this.m);
+            zla.a(dn0Var.h, this.l);
+            zla.a(dn0Var.i, this.m);
             synchronized (this.k) {
                 GLES20.glUniformMatrix4fv(dn0Var.d, 1, false, this.j, 0);
             }
@@ -97,8 +97,8 @@ public final class hn0 {
                 GLES20.glUniform2f(dn0Var.f, this.a, this.b);
                 GLES20.glUniform2f(dn0Var.g, f2, f3);
                 GLES20.glUniform1i(dn0Var.j, 0);
-                xla.a(dn0Var.h, this.l);
-                xla.a(dn0Var.i, this.m);
+                zla.a(dn0Var.h, this.l);
+                zla.a(dn0Var.i, this.m);
                 GLES20.glUniform1f(dn0Var.k, 0.0f);
                 synchronized (this.k) {
                     GLES20.glUniformMatrix4fv(dn0Var.d, 1, false, this.j, 0);

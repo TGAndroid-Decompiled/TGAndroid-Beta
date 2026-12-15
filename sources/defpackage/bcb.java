@@ -1,22 +1,71 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-public final class bcb extends BasePendingResult {
-    public final byte o;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class bcb {
+    public final om a;
+    public lp2 b;
 
-    public bcb(phd phdVar, byte b) {
-        super(phdVar);
-        this.o = b;
+    public bcb(int i, View view) {
+        this.a = new om(bm.M(i), view);
     }
 
-    @Override
-    public final en9 d(Status status) {
-        switch (this.o) {
-            case 0:
-                return status;
-            default:
-                return new rsd(status, (byte) 0);
+    public final om a(TLObject tLObject, int i, boolean z) {
+        if (tLObject instanceof TLRPC.User) {
+            return b((TLRPC.User) tLObject, null, i, z);
         }
+        if (tLObject instanceof TLRPC.Chat) {
+            return b(null, (TLRPC.Chat) tLObject, i, z);
+        }
+        return b(null, null, i, z);
+    }
+
+    public final om b(TLRPC.User user, TLRPC.Chat chat, int i, boolean z) {
+        om omVar = this.a;
+        if (chat != null) {
+            if (chat.verified) {
+                lp2 lp2Var = this.b;
+                if (lp2Var == null) {
+                    lp2Var = new lp2(gyb.c1, gyb.g1);
+                }
+                this.b = lp2Var;
+                omVar.g(lp2Var, z);
+                omVar.k(null);
+                return omVar;
+            } else if (si3.f(chat.emoji_status) != 0) {
+                omVar.j(si3.f(chat.emoji_status), z);
+                omVar.k(Integer.valueOf(i));
+                return omVar;
+            }
+        }
+        if (user != null) {
+            if (user.verified) {
+                lp2 lp2Var2 = this.b;
+                if (lp2Var2 == null) {
+                    lp2Var2 = new lp2(gyb.c1, gyb.g1);
+                }
+                this.b = lp2Var2;
+                omVar.g(lp2Var2, z);
+                omVar.k(null);
+                return omVar;
+            } else if (si3.f(user.emoji_status) != 0) {
+                omVar.j(si3.f(user.emoji_status), z);
+                omVar.k(Integer.valueOf(i));
+                return omVar;
+            } else if (user.premium) {
+                omVar.g(yt8.d().e, z);
+                omVar.k(Integer.valueOf(i));
+                return omVar;
+            }
+        }
+        omVar.g(null, z);
+        omVar.k(null);
+        return omVar;
+    }
+
+    public bcb(FrameLayout frameLayout) {
+        this(18, frameLayout);
     }
 }

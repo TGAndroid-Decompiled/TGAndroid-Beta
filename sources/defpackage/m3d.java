@@ -1,11 +1,13 @@
 package defpackage;
-public final class m3d {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
+public final class m3d implements Runnable {
+    public final r3d a;
+
+    public m3d(r3d r3dVar) {
+        this.a = r3dVar;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m3d.run():void");
+    }
 }

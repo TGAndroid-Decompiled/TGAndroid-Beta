@@ -13,18 +13,18 @@ public final class qa extends fi0 {
     public final short m;
     public final float n;
     public final float o;
-    public final zu5 p;
-    public final arb q;
+    public final bv5 p;
+    public final crb q;
     public float r;
     public int s;
     public int t;
     public long u;
-    public ys6 v;
+    public at6 v;
 
-    public qa(bcc bccVar, int[] iArr, gd3 gd3Var, long j, long j2, long j3, zu5 zu5Var) {
-        super(0, bccVar, iArr);
+    public qa(dcc dccVar, int[] iArr, gd3 gd3Var, long j, long j2, long j3, bv5 bv5Var) {
+        super(0, dccVar, iArr);
         if (j3 < j) {
-            lqd.f("AdaptiveTrackSelection", "Adjusting minDurationToRetainAfterDiscardMs to be at least minDurationForQualityIncreaseMs");
+            nqd.f("AdaptiveTrackSelection", "Adjusting minDurationToRetainAfterDiscardMs to be at least minDurationForQualityIncreaseMs");
             j3 = j;
         }
         this.h = gd3Var;
@@ -35,8 +35,8 @@ public final class qa extends fi0 {
         this.m = (short) 719;
         this.n = 0.7f;
         this.o = 0.75f;
-        this.p = zu5.q(zu5Var);
-        this.q = arb.a;
+        this.p = bv5.q(bv5Var);
+        this.q = crb.a;
         this.r = 1.0f;
         this.t = 0;
         this.u = -9223372036854775807L;
@@ -48,19 +48,19 @@ public final class qa extends fi0 {
             j += j2;
         }
         for (int i = 0; i < arrayList.size(); i++) {
-            wu5 wu5Var = (wu5) arrayList.get(i);
-            if (wu5Var != null) {
-                wu5Var.c(new pa(j, jArr[i]));
+            yu5 yu5Var = (yu5) arrayList.get(i);
+            if (yu5Var != null) {
+                yu5Var.c(new pa(j, jArr[i]));
             }
         }
     }
 
     public static long y(List list) {
         if (!list.isEmpty()) {
-            ys6 ys6Var = (ys6) n1f.b(list);
-            long j = ys6Var.h;
+            at6 at6Var = (at6) p1f.b(list);
+            long j = at6Var.h;
             if (j != -9223372036854775807L) {
-                long j2 = ys6Var.n;
+                long j2 = at6Var.n;
                 if (j2 != -9223372036854775807L) {
                     return j2 - j;
                 }
@@ -70,23 +70,23 @@ public final class qa extends fi0 {
     }
 
     @Override
-    public final void b(long j, long j2, long j3, List list, zs6[] zs6VarArr) {
+    public final void b(long j, long j2, long j3, List list, bt6[] bt6VarArr) {
         long y;
         int e;
         this.q.getClass();
         long elapsedRealtime = SystemClock.elapsedRealtime();
         int i = this.s;
-        if (i < zs6VarArr.length && zs6VarArr[i].next()) {
-            zs6 zs6Var = zs6VarArr[this.s];
-            y = zs6Var.d() - zs6Var.a();
+        if (i < bt6VarArr.length && bt6VarArr[i].next()) {
+            bt6 bt6Var = bt6VarArr[this.s];
+            y = bt6Var.d() - bt6Var.a();
         } else {
-            int length = zs6VarArr.length;
+            int length = bt6VarArr.length;
             int i2 = 0;
             while (true) {
                 if (i2 < length) {
-                    zs6 zs6Var2 = zs6VarArr[i2];
-                    if (zs6Var2.next()) {
-                        y = zs6Var2.d() - zs6Var2.a();
+                    bt6 bt6Var2 = bt6VarArr[i2];
+                    if (bt6Var2.next()) {
+                        y = bt6Var2.d() - bt6Var2.a();
                         break;
                     }
                     i2++;
@@ -108,10 +108,10 @@ public final class qa extends fi0 {
         if (list.isEmpty()) {
             e = -1;
         } else {
-            e = e(((ys6) n1f.b(list)).d);
+            e = e(((at6) p1f.b(list)).d);
         }
         if (e != -1) {
-            i3 = ((ys6) n1f.b(list)).e;
+            i3 = ((at6) p1f.b(list)).e;
             i4 = e;
         }
         int w = w(elapsedRealtime, 1, x);
@@ -148,34 +148,34 @@ public final class qa extends fi0 {
 
     @Override
     public final int k(long j, List list) {
-        ys6 ys6Var;
+        at6 at6Var;
         int i;
         int i2;
         this.q.getClass();
         long elapsedRealtime = SystemClock.elapsedRealtime();
         long j2 = this.u;
-        if (j2 != -9223372036854775807L && elapsedRealtime - j2 < 1000 && (list.isEmpty() || ((ys6) n1f.b(list)).equals(this.v))) {
+        if (j2 != -9223372036854775807L && elapsedRealtime - j2 < 1000 && (list.isEmpty() || ((at6) p1f.b(list)).equals(this.v))) {
             return list.size();
         }
         this.u = elapsedRealtime;
         if (list.isEmpty()) {
-            ys6Var = null;
+            at6Var = null;
         } else {
-            ys6Var = (ys6) n1f.b(list);
+            at6Var = (at6) p1f.b(list);
         }
-        this.v = ys6Var;
+        this.v = at6Var;
         if (list.isEmpty()) {
             return 0;
         }
         int size = list.size();
-        long H = pmc.H(((ys6) list.get(size - 1)).h - j, this.r);
+        long H = smc.H(((at6) list.get(size - 1)).h - j, this.r);
         long j3 = this.k;
         if (H >= j3) {
             is4 is4Var = this.d[w(elapsedRealtime, -1, x(y(list)))];
             for (int i3 = 0; i3 < size; i3++) {
-                ys6 ys6Var2 = (ys6) list.get(i3);
-                is4 is4Var2 = ys6Var2.d;
-                if (pmc.H(ys6Var2.h - j, this.r) >= j3 && is4Var2.k < is4Var.k && (i = is4Var2.B) != -1 && i <= this.m && (i2 = is4Var2.A) != -1 && i2 <= this.l && i < is4Var.B) {
+                at6 at6Var2 = (at6) list.get(i3);
+                is4 is4Var2 = at6Var2.d;
+                if (smc.H(at6Var2.h - j, this.r) >= j3 && is4Var2.k < is4Var.k && (i = is4Var2.B) != -1 && i <= this.m && (i2 = is4Var2.A) != -1 && i2 <= this.l && i < is4Var.B) {
                     return i3;
                 }
             }
@@ -268,16 +268,16 @@ public final class qa extends fi0 {
     public final long x(long j) {
         long j2;
         long b = (((float) this.h.b()) * this.n) / this.r;
-        zu5 zu5Var = this.p;
-        if (zu5Var.isEmpty()) {
+        bv5 bv5Var = this.p;
+        if (bv5Var.isEmpty()) {
             return b;
         }
         int i = 1;
-        while (i < zu5Var.size() - 1 && ((pa) zu5Var.get(i)).a < b) {
+        while (i < bv5Var.size() - 1 && ((pa) bv5Var.get(i)).a < b) {
             i++;
         }
-        pa paVar = (pa) zu5Var.get(i - 1);
-        pa paVar2 = (pa) zu5Var.get(i);
+        pa paVar = (pa) bv5Var.get(i - 1);
+        pa paVar2 = (pa) bv5Var.get(i);
         long j3 = paVar.a;
         return paVar.b + ((((float) (b - j3)) / ((float) (paVar2.a - j3))) * ((float) (paVar2.b - j2)));
     }

@@ -78,7 +78,7 @@ public class VoIPPermissionActivity extends Activity {
             } else {
                 VoIPPreNotificationService.decline(this, 1);
             }
-            jvc.h(this, new toc(this, (byte) 17), i);
+            lvc.h(this, new tlc(this, (byte) 18), i);
         } else {
             finish();
         }

@@ -20,7 +20,7 @@ public final class ux0 extends AnimatorListenerAdapter {
     @Override
     public final void onAnimationEnd(Animator animator) {
         int i;
-        jg9 adapter;
+        lg9 adapter;
         byte b = this.a;
         Object obj = this.d;
         int i2 = this.c;
@@ -32,54 +32,54 @@ public final class ux0 extends AnimatorListenerAdapter {
                 fy0Var.h();
                 return;
             case 1:
-                ag5 ag5Var = (ag5) obj;
-                ag5Var.M = i3;
-                ag5Var.N = i2;
-                ag5Var.G.setColorFilter(new PorterDuffColorFilter(ag5Var.M, PorterDuff.Mode.MULTIPLY));
-                ag5Var.F.setColor(ag5Var.M);
-                ag5Var.r.setColor(ag5Var.N);
-                ag5Var.K.d(hp2.o(ag5Var.N, 38));
+                cg5 cg5Var = (cg5) obj;
+                cg5Var.M = i3;
+                cg5Var.N = i2;
+                cg5Var.G.setColorFilter(new PorterDuffColorFilter(cg5Var.M, PorterDuff.Mode.MULTIPLY));
+                cg5Var.F.setColor(cg5Var.M);
+                cg5Var.r.setColor(cg5Var.N);
+                cg5Var.K.d(hp2.o(cg5Var.N, 38));
                 return;
             case 2:
-                wg5 wg5Var = (wg5) obj;
-                wg5Var.B0 = i3;
-                wg5Var.C0 = i3;
-                wg5Var.D0 = i2;
-                wg5Var.T.setColor(i2);
-                if (wg5Var.S > 0.0f) {
-                    wg5Var.invalidate();
+                yg5 yg5Var = (yg5) obj;
+                yg5Var.B0 = i3;
+                yg5Var.C0 = i3;
+                yg5Var.D0 = i2;
+                yg5Var.T.setColor(i2);
+                if (yg5Var.S > 0.0f) {
+                    yg5Var.invalidate();
                     return;
                 }
                 return;
             case 3:
-                rsa rsaVar = (rsa) obj;
-                lra[] lraVarArr = rsaVar.n0;
-                rsaVar.M1.e();
-                rsaVar.r1 = false;
-                int[] iArr = rsaVar.p1;
+                tsa tsaVar = (tsa) obj;
+                nra[] nraVarArr = tsaVar.n0;
+                tsaVar.M1.e();
+                tsaVar.r1 = false;
+                int[] iArr = tsaVar.p1;
                 iArr[i3] = i2;
-                for (int i4 = 0; i4 < lraVarArr.length; i4++) {
-                    lra lraVar = lraVarArr[i4];
-                    if (lraVar != null && lraVar.h != null && (((i = lraVar.F) == 0 || rsa.m0(i)) && (adapter = lraVarArr[i4].h.getAdapter()) != null)) {
+                for (int i4 = 0; i4 < nraVarArr.length; i4++) {
+                    nra nraVar = nraVarArr[i4];
+                    if (nraVar != null && nraVar.h != null && (((i = nraVar.F) == 0 || tsa.m0(i)) && (adapter = nraVarArr[i4].h.getAdapter()) != null)) {
                         int b2 = adapter.b();
                         if (i4 == 0) {
-                            rsaVar.w1[0].g(false);
+                            tsaVar.w1[0].g(false);
                         }
-                        lraVarArr[i4].x.x1(iArr[i3]);
-                        lraVarArr[i4].h.d0();
+                        nraVarArr[i4].x.x1(iArr[i3]);
+                        nraVarArr[i4].h.d0();
                         if (adapter.b() == b2) {
-                            bm.Y3(lraVarArr[i4].h);
+                            bm.Y3(nraVarArr[i4].h);
                         } else {
                             adapter.f();
                         }
-                        lraVarArr[i4].n.setVisibility(8);
+                        nraVarArr[i4].n.setVisibility(8);
                     }
                 }
-                rsaVar.i1();
+                tsaVar.i1();
                 return;
             default:
                 if (i3 != i2) {
-                    ((xlb) obj).Q(i3, i2);
+                    ((zlb) obj).Q(i3, i2);
                     return;
                 }
                 return;

@@ -35,7 +35,7 @@ public final class x50 {
     }
 
     public final void a(float f, float f2, float f3, int i, Canvas canvas) {
-        if (!ze6.e(32)) {
+        if (!bf6.e(32)) {
             return;
         }
         Paint paint = this.h;
@@ -48,7 +48,7 @@ public final class x50 {
         float[] fArr;
         float f3;
         int[] iArr;
-        if (ze6.e(32)) {
+        if (bf6.e(32)) {
             int i = 0;
             int i2 = 0;
             while (true) {
@@ -149,17 +149,17 @@ public final class x50 {
         }
     }
 
-    public final void c(Canvas canvas, float f, float f2, boolean z, float f3, ayb aybVar) {
-        if (!ze6.e(32)) {
+    public final void c(Canvas canvas, float f, float f2, boolean z, float f3, cyb cybVar) {
+        if (!bf6.e(32)) {
             return;
         }
         byte b = this.n;
         Paint paint = this.h;
         if (z) {
-            paint.setColor(eyb.u0(eyb.yc, aybVar));
+            paint.setColor(gyb.u0(gyb.yc, cybVar));
             paint.setAlpha((int) (b * f3));
         } else {
-            paint.setColor(eyb.u0(eyb.Te, aybVar));
+            paint.setColor(gyb.u0(gyb.Te, cybVar));
             paint.setAlpha((int) (b * f3));
         }
         b(canvas, f, f2);
@@ -172,7 +172,7 @@ public final class x50 {
         float[] fArr2;
         float[] fArr3;
         float[] fArr4;
-        if (!ze6.e(32)) {
+        if (!bf6.e(32)) {
             return;
         }
         float f3 = 0.0f;
@@ -218,7 +218,7 @@ public final class x50 {
             }
             float f6 = f5 / 6.0f;
             if (f6 > 0.52f) {
-                f2 = e37.z(f6, 0.4f, f4, f2);
+                f2 = g37.z(f6, 0.4f, f4, f2);
             }
         }
         while (true) {

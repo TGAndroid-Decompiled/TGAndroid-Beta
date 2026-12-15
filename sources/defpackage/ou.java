@@ -45,43 +45,43 @@ public final class ou implements RequestDelegate {
                 bm.f3(new pu((o) obj5, this.b, (su) obj4, tLObject, (String) obj3, (nu) obj2, (TLRPC.TL_messages_getWebPage) obj, (byte) 0));
                 return;
             case 1:
-                ri5 ri5Var = (ri5) obj;
-                bm.f3(new pu(tLObject, (de) obj5, (Context) obj4, this.b, (TL_phone.exportGroupCallInvite) obj3, (ayb) obj2, ri5Var));
+                ti5 ti5Var = (ti5) obj;
+                bm.f3(new pu(tLObject, (de) obj5, (Context) obj4, this.b, (TL_phone.exportGroupCallInvite) obj3, (cyb) obj2, ti5Var));
                 return;
             case 2:
                 String str = LaunchActivity.D1;
                 bm.f3(new pu((LaunchActivity) obj5, tLObject, this.b, (om3) obj4, (e) obj2, (TLRPC.User) obj, (String) obj3));
                 return;
             case 3:
-                bm.f3(new kl0(tLObject, (e) obj5, (TLRPC.TL_inputStorePaymentPremiumSubscription) obj4, (pu8) obj3, (oj0) obj2, this.b, tL_error, (TLRPC.TL_payments_canPurchaseStore) obj, (byte) 4));
+                bm.f3(new kl0(tLObject, (e) obj5, (TLRPC.TL_inputStorePaymentPremiumSubscription) obj4, (ru8) obj3, (oj0) obj2, this.b, tL_error, (TLRPC.TL_payments_canPurchaseStore) obj, (byte) 4));
                 return;
             case 4:
                 Context context = (Context) obj5;
-                ayb aybVar = (ayb) obj4;
+                cyb cybVar = (cyb) obj4;
                 byte[] bArr = (byte[]) obj3;
                 e eVar = (e) obj2;
-                uy9 uy9Var = (uy9) obj;
+                wy9 wy9Var = (wy9) obj;
                 if (tLObject != null) {
                     if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) {
-                        bm.f3(new ag7((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject, context, aybVar, bArr, eVar, uy9Var, (byte) 27));
+                        bm.f3(new cg7((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject, context, cybVar, bArr, eVar, wy9Var, (byte) 27));
                         return;
                     } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported) {
-                        bm.g3(new gk9(eVar, context, aybVar, uy9Var, (byte) 0), 200L);
+                        bm.g3(new ik9(eVar, context, cybVar, wy9Var, (byte) 0), 200L);
                         return;
                     } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
-                        bm.g3(new jy8(eVar, i, uy9Var, (byte) 5), 200L);
+                        bm.g3(new ly8(eVar, i, wy9Var, (byte) 5), 200L);
                         return;
                     } else {
                         return;
                     }
                 } else if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                    bm.g3(new gk9(eVar, context, aybVar, uy9Var, (byte) 1), 200L);
+                    bm.g3(new ik9(eVar, context, cybVar, wy9Var, (byte) 1), 200L);
                     return;
                 } else {
                     return;
                 }
             case 5:
-                bm.f3(new pu((rga) obj5, tLObject, (TLRPC.InputFile) obj4, (TLRPC.TL_inputMediaUploadedDocument) obj2, (dga) obj, this.b, (String) obj3, (byte) 17));
+                bm.f3(new pu((tga) obj5, tLObject, (TLRPC.InputFile) obj4, (TLRPC.TL_inputMediaUploadedDocument) obj2, (fga) obj, this.b, (String) obj3, (byte) 17));
                 return;
             default:
                 boolean[] zArr = (boolean[]) obj5;
@@ -90,48 +90,48 @@ public final class ou implements RequestDelegate {
                 ArrayList arrayList = (ArrayList) obj2;
                 Activity activity = (Activity) obj;
                 if (tLObject instanceof TLRPC.TL_updates) {
-                    mj7.s1(i).Z3((TLRPC.TL_updates) tLObject, false);
+                    oj7.s1(i).Z3((TLRPC.TL_updates) tLObject, false);
                 }
                 if (zArr[0] && file.exists() && setcallrating.rating < 4) {
-                    rga.S(k5.a(glc.t0), file.getAbsolutePath(), file.getAbsolutePath(), null, TextUtils.join(" ", arrayList), "text/plain", 4244000L, null, null, null, null, true, null, null);
-                    Toast.makeText(activity, ii6.M0(2131752577, null), 1).show();
+                    tga.S(k5.a(ilc.t0), file.getAbsolutePath(), file.getAbsolutePath(), null, TextUtils.join(" ", arrayList), "text/plain", 4244000L, null, null, null, null, true, null, null);
+                    Toast.makeText(activity, ki6.M0(2131752577, null), 1).show();
                     return;
                 }
                 return;
         }
     }
 
-    public ou(de deVar, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, ayb aybVar, ri5 ri5Var) {
+    public ou(de deVar, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, cyb cybVar, ti5 ti5Var) {
         this.c = deVar;
         this.d = context;
         this.b = i;
         this.e = exportgroupcallinvite;
-        this.f = aybVar;
-        this.g = ri5Var;
+        this.f = cybVar;
+        this.g = ti5Var;
     }
 
-    public ou(rga rgaVar, TLRPC.InputFile inputFile, TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument, dga dgaVar, int i, String str) {
-        this.c = rgaVar;
+    public ou(tga tgaVar, TLRPC.InputFile inputFile, TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument, fga fgaVar, int i, String str) {
+        this.c = tgaVar;
         this.d = inputFile;
         this.f = tL_inputMediaUploadedDocument;
-        this.g = dgaVar;
+        this.g = fgaVar;
         this.b = i;
         this.e = str;
     }
 
-    public ou(Context context, ayb aybVar, byte[] bArr, e eVar, uy9 uy9Var, int i) {
+    public ou(Context context, cyb cybVar, byte[] bArr, e eVar, wy9 wy9Var, int i) {
         this.c = context;
-        this.d = aybVar;
+        this.d = cybVar;
         this.e = bArr;
         this.f = eVar;
-        this.g = uy9Var;
+        this.g = wy9Var;
         this.b = i;
     }
 
-    public ou(e eVar, TLRPC.TL_inputStorePaymentPremiumSubscription tL_inputStorePaymentPremiumSubscription, pu8 pu8Var, oj0 oj0Var, int i, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore) {
+    public ou(e eVar, TLRPC.TL_inputStorePaymentPremiumSubscription tL_inputStorePaymentPremiumSubscription, ru8 ru8Var, oj0 oj0Var, int i, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore) {
         this.c = eVar;
         this.d = tL_inputStorePaymentPremiumSubscription;
-        this.e = pu8Var;
+        this.e = ru8Var;
         this.f = oj0Var;
         this.b = i;
         this.g = tL_payments_canPurchaseStore;

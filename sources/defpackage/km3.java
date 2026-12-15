@@ -17,9 +17,9 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
-public final class km3 extends bn0 implements igb {
+public final class km3 extends bn0 implements kgb {
     public static final int D3 = 0;
-    public qlc A3;
+    public slc A3;
     public int B3;
     public final om3 C3;
     public boolean l3;
@@ -64,13 +64,13 @@ public final class km3 extends bn0 implements igb {
     }
 
     public final void J1(boolean z, ki3 ki3Var) {
-        hoa.m1 = !hoa.m1;
-        SharedPreferences.Editor edit = mj7.e1().edit();
-        edit.putBoolean("archiveHidden", hoa.m1);
+        joa.m1 = !joa.m1;
+        SharedPreferences.Editor edit = oj7.e1().edit();
+        edit.putBoolean("archiveHidden", joa.m1);
         edit.apply();
         om3 om3Var = this.C3;
         UndoView w3 = om3Var.w3();
-        if (hoa.m1) {
+        if (joa.m1) {
             if (ki3Var != null) {
                 om3Var.g2 = true;
                 om3Var.d1 = true;
@@ -100,7 +100,7 @@ public final class km3 extends bn0 implements igb {
     public final void K1() {
         byte b;
         boolean z = false;
-        if (hoa.m1) {
+        if (joa.m1) {
             b = 2;
         } else {
             b = 0;
@@ -118,7 +118,7 @@ public final class km3 extends bn0 implements igb {
 
     @Override
     public final boolean L0(View view) {
-        if ((view instanceof wl5) && !view.isClickable()) {
+        if ((view instanceof yl5) && !view.isClickable()) {
             return false;
         }
         return true;
@@ -219,7 +219,7 @@ public final class km3 extends bn0 implements igb {
         float f2 = 0.0f;
         om3 om3Var = this.C3;
         if (K0 != -1 && nm3Var.e.E == 0 && nm3Var.c.y < 0 && nm3Var.a.getScrollState() != 1) {
-            fh9 M = nm3Var.a.M(K0);
+            hh9 M = nm3Var.a.M(K0);
             if (M == null) {
                 M = nm3Var.a.N(K0, false);
             }
@@ -301,7 +301,7 @@ public final class km3 extends bn0 implements igb {
         if (this.m3 && om3Var.getMessagesController().T1) {
             if (nm3Var.s == 0 && om3Var.y3()) {
                 this.n3 = true;
-                ((ob6) getLayoutManager()).g1(1, (int) om3Var.O);
+                ((qb6) getLayoutManager()).g1(1, (int) om3Var.O);
                 this.n3 = false;
             }
             this.m3 = false;
@@ -314,7 +314,7 @@ public final class km3 extends bn0 implements igb {
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        fh9 fh9Var;
+        hh9 hh9Var;
         int i;
         int i2;
         int i3;
@@ -333,13 +333,13 @@ public final class km3 extends bn0 implements igb {
                 }
                 nm3 nm3Var = this.o3;
                 if (action == 1 || action == 3) {
-                    z06 z06Var = nm3Var.e;
-                    if (z06Var.E != 0) {
+                    b16 b16Var = nm3Var.e;
+                    if (b16Var.E != 0) {
                         mm3 mm3Var = nm3Var.f;
                         if (mm3Var.f) {
                             mm3Var.g = true;
-                            if (z06Var.i(null, 4) != 0 && (fh9Var = nm3Var.f.e) != null) {
-                                View view = fh9Var.a;
+                            if (b16Var.i(null, 4) != 0 && (hh9Var = nm3Var.f.e) != null) {
+                                View view = hh9Var.a;
                                 if (view instanceof ki3) {
                                     ki3 ki3Var = (ki3) view;
                                     long dialogId = ki3Var.getDialogId();
@@ -350,13 +350,13 @@ public final class km3 extends bn0 implements igb {
                                         if (dialog != null) {
                                             if (!bf2.Y(om3Var.getMessagesController().M0(Long.valueOf(-dialogId)))) {
                                                 i = ((e) om3Var).currentAccount;
-                                                if (hoa.m(i) != 1) {
+                                                if (joa.m(i) != 1) {
                                                     i2 = ((e) om3Var).currentAccount;
-                                                    if (hoa.m(i2) != 3) {
+                                                    if (joa.m(i2) != 3) {
                                                         i3 = ((e) om3Var).currentAccount;
-                                                        if (hoa.m(i3) != 0) {
+                                                        if (joa.m(i3) != 0) {
                                                             i4 = ((e) om3Var).currentAccount;
-                                                            if (hoa.m(i4) == 4) {
+                                                            if (joa.m(i4) == 4) {
                                                                 ArrayList arrayList = new ArrayList();
                                                                 arrayList.add(Long.valueOf(dialogId));
                                                                 om3Var.L4(arrayList, 102, true, false, null);
@@ -368,7 +368,7 @@ public final class km3 extends bn0 implements igb {
                                                             om3Var.L4(arrayList2, 100, true, false, null);
                                                         }
                                                     } else if (!om3Var.getMessagesController().p2(dialogId, 0L, null)) {
-                                                        qx7.n(glc.t0).T(dialogId, 3, 0L);
+                                                        sx7.n(ilc.t0).T(dialogId, 3, 0L);
                                                         if (m41.a(om3Var)) {
                                                             m41.z(om3Var, 3, 0, null).j();
                                                         }
@@ -376,7 +376,7 @@ public final class km3 extends bn0 implements igb {
                                                         ArrayList arrayList3 = new ArrayList();
                                                         arrayList3.add(Long.valueOf(dialogId));
                                                         i5 = ((e) om3Var).currentAccount;
-                                                        om3Var.R2 = !mj7.s1(i5).p2(dialogId, 0L, null);
+                                                        om3Var.R2 = !oj7.s1(i5).p2(dialogId, 0L, null);
                                                         if (om3Var.R2 > 0) {
                                                             i6 = 0;
                                                         } else {
@@ -409,11 +409,11 @@ public final class km3 extends bn0 implements igb {
                     }
                 }
                 boolean onTouchEvent = super.onTouchEvent(motionEvent);
-                if (nm3Var.s == 0 && ((action == 1 || action == 3) && nm3Var.w == 2 && om3Var.y3() && ((ob6) getLayoutManager()).K0() == 0)) {
+                if (nm3Var.s == 0 && ((action == 1 || action == 3) && nm3Var.w == 2 && om3Var.y3() && ((qb6) getLayoutManager()).K0() == 0)) {
                     int paddingTop = getPaddingTop();
                     ki3 n3 = om3.n3(nm3Var);
                     if (n3 != null) {
-                        if (hoa.l1) {
+                        if (joa.l1) {
                             f = 76.0f;
                         } else {
                             f = 70.0f;
@@ -441,7 +441,7 @@ public final class km3 extends bn0 implements igb {
                                 n3.h0();
                                 nm3Var.w = (byte) 1;
                                 if (bm.D1()) {
-                                    bm.j2(ii6.M0(2131754919, null));
+                                    bm.j2(ki6.M0(2131754919, null));
                                 }
                             }
                             i8 = 2;
@@ -457,7 +457,7 @@ public final class km3 extends bn0 implements igb {
                             fArr[1] = 0.0f;
                             ValueAnimator ofFloat = ValueAnimator.ofFloat(fArr);
                             ofFloat.addUpdateListener(new h02(this, (byte) 19));
-                            ofFloat.setDuration(Math.max(100L, qs9.w(getViewOffset(), bm.M(72.0f), 120.0f, 350.0f)));
+                            ofFloat.setDuration(Math.max(100L, ss9.w(getViewOffset(), bm.M(72.0f), 120.0f, 350.0f)));
                             ofFloat.setInterpolator(f73.h);
                             setScrollEnabled(false);
                             ofFloat.addListener(new zi2(this, (byte) 12));
@@ -488,8 +488,8 @@ public final class km3 extends bn0 implements igb {
     }
 
     @Override
-    public void setAdapter(jg9 jg9Var) {
-        super.setAdapter(jg9Var);
+    public void setAdapter(lg9 lg9Var) {
+        super.setAdapter(lg9Var);
         this.m3 = true;
     }
 

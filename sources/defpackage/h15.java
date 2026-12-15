@@ -1,106 +1,33 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.view.MotionEvent;
 import android.widget.LinearLayout;
-public final class h15 extends FrameLayout {
-    public final byte a = 0;
-    public float b;
-    public final KeyEvent.Callback c;
+import java.util.HashSet;
+public final class h15 extends LinearLayout implements zxb {
+    public final int a;
+    public final l15 b;
 
-    public h15(Context context, LinearLayout linearLayout) {
+    public h15(l15 l15Var, Context context, int i) {
         super(context);
-        this.b = 1.0f;
-        this.c = linearLayout;
-        addView(linearLayout);
-    }
-
-    public final void a(float f) {
-        this.b = f;
-        setAlpha(Math.max(0.0f, Math.min(1.0f, (Math.max(0.0f, Math.min(1.0f, f)) - 0.15f) / 0.7f)));
-        requestLayout();
-        invalidate();
+        this.b = l15Var;
+        this.a = i;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 0:
-                float f = this.b;
-                if (f >= 1.0f) {
-                    return super.drawChild(canvas, view, j);
-                }
-                float max = Math.max(0.01f, f);
-                canvas.save();
-                canvas.scale(max, max, view.getLeft(), getHeight() / 2.0f);
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            default:
-                return super.drawChild(canvas, view, j);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getActionMasked() == 0 && !bze.a(this, motionEvent, this.a)) {
+            return false;
         }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 1:
-                super.onAttachedToWindow();
-                e41.a(((ccb) this.c).c, new dz(this, (byte) 21));
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
-        }
+    public final void updateColors() {
+        this.b.a();
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 1:
-                super.onDetachedFromWindow();
-                e41.h(((ccb) this.c).c);
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                int round = Math.round(bm.M(4.0f) * this.b);
-                LinearLayout linearLayout = (LinearLayout) this.c;
-                linearLayout.layout(round, 0, linearLayout.getMeasuredWidth() + round, linearLayout.getMeasuredHeight());
-                return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                LinearLayout linearLayout = (LinearLayout) this.c;
-                linearLayout.measure(0, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
-                setMeasuredDimension(Math.round((bm.M(4.0f) + linearLayout.getMeasuredWidth()) * this.b), View.MeasureSpec.getSize(i2));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    public h15(ccb ccbVar, Context context, float f) {
-        super(context);
-        this.c = ccbVar;
-        this.b = f;
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.ArrayList;
-public final class qv0 implements zmc {
+public final class qv0 implements cnc {
     public final byte a;
     public final Object b;
     public final Object c;

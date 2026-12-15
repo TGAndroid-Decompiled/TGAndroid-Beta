@@ -13,7 +13,7 @@ public final class s72 {
     public TextPaint C;
     public final t72 O;
     public t72 a;
-    public uu6 b;
+    public wu6 b;
     public ImageReceiver c;
     public ImageReceiver d;
     public boolean e;
@@ -21,7 +21,7 @@ public final class s72 {
     public float m;
     public float n;
     public float o;
-    public cza s;
+    public eza s;
     public Bitmap v;
     public RectF f = null;
     public final RectF g = new RectF();
@@ -92,13 +92,13 @@ public final class s72 {
         return s72Var;
     }
 
-    public final void d(p72 p72Var, ta7 ta7Var, boolean z) {
+    public final void d(p72 p72Var, va7 va7Var, boolean z) {
         float f;
         float f2;
         float f3;
         RectF rectF = this.g;
-        if (p72Var != null && ta7Var != null) {
-            this.i = ta7Var.l;
+        if (p72Var != null && va7Var != null) {
+            this.i = va7Var.l;
             RectF rectF2 = this.q;
             if (z) {
                 float c = c();
@@ -113,16 +113,16 @@ public final class s72 {
                 this.j = bm.U1(this.j, this.k, c);
                 this.h = SystemClock.elapsedRealtime();
             }
-            float f4 = ta7Var.o;
+            float f4 = va7Var.o;
             float f5 = p72Var.b;
             float f6 = f4 / f5;
-            float f7 = ta7Var.n;
+            float f7 = va7Var.n;
             float f8 = p72Var.a;
             float f9 = f7 / f8;
             this.k = 1.0f;
-            rectF.set(f6, f9, (ta7Var.e / f5) + f6, (ta7Var.f / f8) + f9);
+            rectF.set(f6, f9, (va7Var.e / f5) + f6, (va7Var.f / f8) + f9);
             float M = bm.M(2.0f);
-            float M2 = bm.M(hoa.U0 - 1);
+            float M2 = bm.M(joa.U0 - 1);
             int i = this.i;
             if ((i & 5) == 5) {
                 f = M2;
@@ -209,11 +209,11 @@ public final class s72 {
         return rectF2;
     }
 
-    public final void f(uu6 uu6Var) {
+    public final void f(wu6 wu6Var) {
         u72 u72Var = this.O.z;
-        this.b = uu6Var;
-        if (uu6Var.b) {
-            this.r = bm.h0(uu6Var.E, false, false);
+        this.b = wu6Var;
+        if (wu6Var.b) {
+            this.r = bm.h0(wu6Var.E, false, false);
         } else {
             this.r = null;
         }
@@ -222,28 +222,28 @@ public final class s72 {
             this.c = new ImageReceiver(u72Var);
             this.d = new ImageReceiver(u72Var);
             imageReceiver = this.c;
-            imageReceiver.h1 = new q11(this, uu6Var, (byte) 27);
+            imageReceiver.h1 = new q11(this, wu6Var, (byte) 27);
         }
         ImageReceiver imageReceiver2 = imageReceiver;
-        int i = uu6Var.C;
-        String str = uu6Var.c;
+        int i = wu6Var.C;
+        String str = wu6Var.c;
         if (str != null) {
-            imageReceiver2.Z(tt5.g(str), null, null, null, eyb.L4, 0L, null, null, 0);
-        } else if (uu6Var.I != null) {
-            if (uu6Var.b) {
-                StringBuilder l = qs9.l(i, "vthumb://", ":");
-                l.append(uu6Var.I);
-                imageReceiver2.Z(tt5.g(l.toString()), null, null, null, eyb.L4, 0L, null, null, 0);
+            imageReceiver2.Z(vt5.g(str), null, null, null, gyb.L4, 0L, null, null, 0);
+        } else if (wu6Var.I != null) {
+            if (wu6Var.b) {
+                StringBuilder l = ss9.l(i, "vthumb://", ":");
+                l.append(wu6Var.I);
+                imageReceiver2.Z(vt5.g(l.toString()), null, null, null, gyb.L4, 0L, null, null, 0);
                 this.c.u0 = true;
                 return;
             }
-            imageReceiver2.o0(uu6Var.J, 0, true);
+            imageReceiver2.o0(wu6Var.J, 0, true);
             ImageReceiver imageReceiver3 = this.c;
-            StringBuilder l2 = qs9.l(i, "thumb://", ":");
-            l2.append(uu6Var.I);
-            imageReceiver3.Z(tt5.g(l2.toString()), null, null, null, eyb.L4, 0L, null, null, 0);
+            StringBuilder l2 = ss9.l(i, "thumb://", ":");
+            l2.append(wu6Var.I);
+            imageReceiver3.Z(vt5.g(l2.toString()), null, null, null, gyb.L4, 0L, null, null, 0);
         } else {
-            imageReceiver2.g0(eyb.L4);
+            imageReceiver2.g0(gyb.L4);
         }
     }
 }

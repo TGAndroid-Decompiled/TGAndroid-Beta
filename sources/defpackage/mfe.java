@@ -1,3 +1,4 @@
 package defpackage;
-public final class mfe extends kkc {
+public interface mfe {
+    Object zza();
 }

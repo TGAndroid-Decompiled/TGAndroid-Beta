@@ -25,16 +25,16 @@ public final class gg2 implements View.OnClickListener {
                 ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = b32Var.p1;
                 jo joVar = vg2Var.P1;
                 if (p22Var == chatAttachAlertPhotoLayout) {
-                    joVar.setText(ii6.M0(2131752097, null));
+                    joVar.setText(ki6.M0(2131752097, null));
                     b32 b32Var2 = vg2Var.N1;
                     if (b32Var2.x1 == null) {
                         p22[] p22VarArr = b32Var2.F1;
                         Context context = b32Var2.getContext();
-                        ayb aybVar = b32Var2.a;
-                        ?? p22Var2 = new p22(b32Var2, aybVar, context);
+                        cyb cybVar = b32Var2.a;
+                        ?? p22Var2 = new p22(b32Var2, cybVar, context);
                         p22Var2.K = bm.M(80.0f);
                         p22Var2.N = (byte) 3;
-                        cv cvVar = new cv(p22Var2, context, aybVar, (byte) 7);
+                        cv cvVar = new cv(p22Var2, context, cybVar, (byte) 7);
                         p22Var2.J = cvVar;
                         uz0 uz0Var = new uz0(p22Var2, context);
                         p22Var2.M = uz0Var;
@@ -43,8 +43,8 @@ public final class gg2 implements View.OnClickListener {
                         cvVar.setItemAnimator(null);
                         cvVar.setLayoutAnimation(null);
                         cvVar.setVerticalScrollBarEnabled(false);
-                        gzb.l(cvVar, 21, eyb.u5, aybVar);
-                        p22Var2.addView(cvVar, j3f.c(-1.0f, -1));
+                        izb.l(cvVar, 21, gyb.u5, cybVar);
+                        p22Var2.addView(cvVar, l3f.c(-1.0f, -1));
                         p22Var2.a(cvVar);
                         cvVar.setOnScrollListener(new y(p22Var2, (byte) 18));
                         js0 js0Var = new js0(p22Var2, p22Var2.K, (byte) 1);
@@ -64,7 +64,7 @@ public final class gg2 implements View.OnClickListener {
                     uz0Var2.f();
                     return;
                 }
-                joVar.setText(ii6.M0(2131745171, null));
+                joVar.setText(ki6.M0(2131745171, null));
                 b32 b32Var3 = vg2Var.N1;
                 b32Var3.d1(b32Var3.p1);
                 return;

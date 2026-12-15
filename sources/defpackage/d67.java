@@ -1,7 +1,4 @@
 package defpackage;
-
-import android.os.Handler;
-public final class d67 {
-    public Handler a;
-    public e67 b;
+public interface d67 {
+    void a(bi0 bi0Var, l2c l2cVar);
 }

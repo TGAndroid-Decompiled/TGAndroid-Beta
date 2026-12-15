@@ -22,7 +22,7 @@ public final class iw2 implements Runnable {
             case 0:
                 if (user != null && tw2Var.N == null && tw2Var.O == null) {
                     if (user.phone == null && (str = tw2Var.M) != null) {
-                        user.phone = wf8.i(str, false);
+                        user.phone = yf8.i(str, false);
                     }
                     tw2Var.b.setText(user.first_name);
                     zw3 zw3Var = tw2Var.b.d;

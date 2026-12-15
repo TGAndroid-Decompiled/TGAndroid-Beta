@@ -1,4 +1,6 @@
 package defpackage;
-public interface yl7 {
-    void a(String str);
+public final class yl7 {
+    public int a;
+    public int b;
+    public int c;
 }

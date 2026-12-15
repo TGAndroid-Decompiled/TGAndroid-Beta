@@ -4,14 +4,14 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Path;
 import android.view.View;
-public final class r00 extends p4b {
+public final class r00 extends r4b {
     Path I0;
     public final float[] J0;
     public final short K0;
     public final w00 L0;
 
-    public r00(w00 w00Var, Context context, ayb aybVar, uz uzVar, f20 f20Var, f20 f20Var2, f20 f20Var3, f20 f20Var4, f20 f20Var5, f20 f20Var6, int i) {
-        super(context, aybVar, uzVar, f20Var, null, f20Var2, f20Var3, f20Var4, f20Var5, f20Var6);
+    public r00(w00 w00Var, Context context, cyb cybVar, uz uzVar, f20 f20Var, f20 f20Var2, f20 f20Var3, f20 f20Var4, f20 f20Var5, f20 f20Var6, int i) {
+        super(context, cybVar, uzVar, f20Var, null, f20Var2, f20Var3, f20Var4, f20Var5, f20Var6);
         this.L0 = w00Var;
         this.K0 = i;
         this.I0 = new Path();

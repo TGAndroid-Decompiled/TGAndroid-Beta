@@ -1,32 +1,17 @@
 package defpackage;
+public final class eyd implements iz7 {
+    public static final eyd a = new Object();
 
-import j$.util.Objects;
-public final class eyd extends yud {
-    public final transient Object[] c;
-    public final transient boolean d;
-    public final transient int e;
-
-    public eyd(int i, int i2, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-        this.e = i2;
+    static {
+        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)));
     }
 
     @Override
-    public final Object get(int i) {
-        ggf.a(i, this.e);
-        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final boolean l() {
-        return true;
-    }
-
-    @Override
-    public final int size() {
-        return this.e;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

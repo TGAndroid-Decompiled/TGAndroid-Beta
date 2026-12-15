@@ -11,7 +11,7 @@ public final class ks4 {
             this.b = (byte) (i & 7);
             return;
         }
-        jd8.h();
+        ld8.h();
         throw null;
     }
 

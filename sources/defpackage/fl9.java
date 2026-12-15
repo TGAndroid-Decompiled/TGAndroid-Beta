@@ -1,15 +1,44 @@
 package defpackage;
-public final class fl9 implements zmc {
-    public final byte a;
-    public final im9 b;
 
-    public fl9(im9 im9Var, byte b) {
-        this.a = b;
-        this.b = im9Var;
-    }
+import java.io.BufferedInputStream;
+import java.io.IOException;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
+public abstract class fl9 {
+    public static final long[] a;
 
-    @Override
-    public final void a(java.lang.Object r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fl9.a(java.lang.Object):void");
+    static {
+        try {
+            BufferedInputStream bufferedInputStream = new BufferedInputStream(a.b.getResources().getAssets().open("lottie_meta.bin"));
+            try {
+                int available = bufferedInputStream.available();
+                if (available % 8 == 0) {
+                    int i = available / 8;
+                    long[] jArr = new long[i];
+                    SerializedData serializedData = new SerializedData(bufferedInputStream);
+                    for (int i2 = 0; i2 < i; i2++) {
+                        jArr[i2] = serializedData.readInt64(true);
+                    }
+                    bufferedInputStream.close();
+                    a = jArr;
+                    return;
+                }
+                throw new IllegalStateException("lottie_meta.bin has invalid size: " + available);
+            } catch (Throwable th) {
+                try {
+                    bufferedInputStream.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+                throw th;
+            }
+        } catch (IOException e) {
+            rfc.h("Unable to load lottie_meta.bin", e);
+        } catch (RuntimeException e2) {
+            if (o21.a) {
+                cg4.e("Unable to load lottie_meta.bin", e2);
+            }
+            throw e2;
+        }
     }
 }

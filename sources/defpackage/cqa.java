@@ -1,40 +1,58 @@
 package defpackage;
 
-import android.graphics.Point;
-import org.telegram.ui.ActionBar.e;
-public final class cqa implements vf9 {
-    public final rpa a;
-    public final rsa b;
+import android.os.Bundle;
+import java.util.ArrayList;
+public final class cqa extends gw1 {
+    public boolean Yd;
+    public final int Zd;
+    public final tsa ae;
 
-    public cqa(rsa rsaVar, rpa rpaVar) {
-        this.b = rsaVar;
-        this.a = rpaVar;
+    public cqa(tsa tsaVar, Bundle bundle, int i) {
+        super(bundle);
+        this.ae = tsaVar;
+        this.Zd = i;
+        this.Yd = true;
     }
 
     @Override
-    public final void e() {
-        e eVar = this.b.y1;
-        if (eVar != null) {
-            Point point = bm.q;
-            if (point.x > point.y) {
-                eVar.finishPreviewFragment();
+    public final void onTransitionAnimationStart(boolean z, boolean z2) {
+        tsa tsaVar = this.ae;
+        fsa fsaVar = tsaVar.V;
+        if (this.Yd) {
+            if (this.k0 != null) {
+                ya("");
+                this.k0.P(fsaVar.x, false);
             }
-        }
-    }
-
-    @Override
-    public final boolean mo5g(float r17, float r18, int r19, android.view.View r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cqa.mo5g(float, float, int, android.view.View):boolean");
-    }
-
-    @Override
-    public final void h(float f) {
-        e eVar = this.b.y1;
-        if (eVar != null) {
-            Point point = bm.q;
-            if (point.x > point.y) {
-                eVar.movePreviewFragment(f);
+            ht1 ht1Var = this.D1;
+            if (ht1Var != null) {
+                ht1Var.e(fsaVar.y, false);
             }
+            sy6 mediaDataController = tsaVar.y1.getMediaDataController();
+            int classGuid = getClassGuid();
+            ae9 ae9Var = fsaVar.y;
+            String str = fsaVar.x;
+            ArrayList arrayList = fsaVar.n;
+            ArrayList arrayList2 = fsaVar.h;
+            int i = fsaVar.w;
+            boolean z3 = fsaVar.s;
+            mediaDataController.R0 = ae9Var;
+            mediaDataController.e1 = str;
+            boolean[] zArr = mediaDataController.Y0;
+            zArr[0] = z3;
+            zArr[1] = true;
+            ArrayList arrayList3 = mediaDataController.a1;
+            arrayList3.clear();
+            arrayList3.addAll(arrayList2);
+            mediaDataController.b1.clear();
+            mediaDataController.b1.addAll(arrayList);
+            mediaDataController.n2();
+            int[] iArr = mediaDataController.X0;
+            iArr[0] = i;
+            iArr[1] = 0;
+            mediaDataController.f1 = this.Zd;
+            mediaDataController.getNotificationCenter().k(uv7.J0, Integer.valueOf(classGuid), 0, Integer.valueOf(mediaDataController.e0()), Long.valueOf(mediaDataController.getUserConfig().e()), Integer.valueOf(mediaDataController.f1), Integer.valueOf(mediaDataController.k0()), Boolean.TRUE);
+            this.Yd = false;
         }
+        super.onTransitionAnimationStart(z, z2);
     }
 }

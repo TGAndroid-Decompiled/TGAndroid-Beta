@@ -1,12 +1,32 @@
 package defpackage;
-public final class eqb {
-    public final float a;
-    public final float b;
-    public final float c;
 
-    public eqb(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
+import org.webrtc.SurfaceTextureHelper;
+public final class eqb implements Runnable {
+    public final byte a;
+    public final SurfaceTextureHelper b;
+
+    public eqb(SurfaceTextureHelper surfaceTextureHelper, byte b) {
+        this.a = b;
+        this.b = surfaceTextureHelper;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        SurfaceTextureHelper surfaceTextureHelper = this.b;
+        switch (b) {
+            case 0:
+                SurfaceTextureHelper.c(surfaceTextureHelper);
+                return;
+            case 1:
+                SurfaceTextureHelper.b(surfaceTextureHelper);
+                return;
+            case 2:
+                SurfaceTextureHelper.a(surfaceTextureHelper);
+                return;
+            default:
+                SurfaceTextureHelper.g(surfaceTextureHelper);
+                return;
+        }
     }
 }

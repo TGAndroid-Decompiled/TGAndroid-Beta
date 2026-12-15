@@ -23,7 +23,7 @@ public final class eg2 implements Runnable {
                 return;
             case 2:
                 gw1 gw1Var = vg2Var.q1;
-                e f0 = tbb.f0(gw1Var.getMessagesController().M0(Long.valueOf(-gw1Var.a())), true);
+                e f0 = vbb.f0(gw1Var.getMessagesController().M0(Long.valueOf(-gw1Var.a())), true);
                 ?? obj = new Object();
                 obj.a = true;
                 f0.setResourceProvider(gw1Var.getResourceProvider());

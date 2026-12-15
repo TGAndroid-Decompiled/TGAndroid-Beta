@@ -1,121 +1,119 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-public final class hac extends e {
-    public fac a;
-    public eg9 b;
-    public long c;
-    public ArrayList d;
-    public HashSet e;
+public final class hac extends oa {
+    public final jac d;
 
-    public final void a0(int i) {
-        ey7 ey7Var = getNotificationsController().h0;
-        ey7Var.getClass();
-        String p = qx7.p(this.c, i, true);
-        SharedPreferences.Editor edit = ey7Var.b().edit();
-        SharedPreferences.Editor remove = edit.remove("notify2_" + p);
-        SharedPreferences.Editor remove2 = remove.remove("custom_" + p);
-        SharedPreferences.Editor remove3 = remove2.remove("notifyuntil_" + p);
-        SharedPreferences.Editor remove4 = remove3.remove("content_preview_" + p);
-        SharedPreferences.Editor remove5 = remove4.remove("silent_" + p);
-        remove5.remove("stories_" + p).apply();
-        TL_account.updateNotifySettings updatenotifysettings = new TL_account.updateNotifySettings();
-        updatenotifysettings.settings = new TLRPC.TL_inputPeerNotifySettings();
-        TLRPC.TL_inputNotifyForumTopic tL_inputNotifyForumTopic = new TLRPC.TL_inputNotifyForumTopic();
-        tL_inputNotifyForumTopic.peer = getMessagesController().j1(this.c);
-        tL_inputNotifyForumTopic.top_msg_id = i;
-        updatenotifysettings.peer = tL_inputNotifyForumTopic;
-        getConnectionsManager().sendRequest(updatenotifysettings, new eh2((byte) 0));
+    public hac(jac jacVar) {
+        this.d = jacVar;
     }
 
-    public final void b0() {
-        ArrayList arrayList;
-        ArrayList arrayList2 = this.d;
-        if (!this.isPaused && this.a != null) {
-            arrayList = new ArrayList();
-            arrayList.addAll(arrayList2);
-        } else {
-            arrayList = null;
+    @Override
+    public final boolean D(hh9 hh9Var) {
+        int i = hh9Var.f;
+        if (i == 1 || i == 2 || i == 4) {
+            return true;
         }
-        arrayList2.clear();
-        arrayList2.add(new gac(1, null));
-        ArrayList l = getMessagesController().j4.l(-this.c);
-        int i = 0;
-        if (l != null) {
-            int i2 = 0;
-            while (i < l.size()) {
-                if (this.e.contains(Integer.valueOf(((TLRPC.TL_forumTopic) l.get(i)).id))) {
-                    arrayList2.add(new gac(2, (TLRPC.TL_forumTopic) l.get(i)));
-                    i2 = 1;
-                }
-                i++;
+        return false;
+    }
+
+    @Override
+    public final int b() {
+        return this.d.d.size();
+    }
+
+    @Override
+    public final int d(int i) {
+        return ((iac) this.d.d.get(i)).a;
+    }
+
+    @Override
+    public final void t(hh9 hh9Var, int i) {
+        long j;
+        String M0;
+        jac jacVar = this.d;
+        ArrayList arrayList = jacVar.d;
+        if (((iac) arrayList.get(i)).a == 2) {
+            k8c k8cVar = (k8c) hh9Var.a;
+            long j2 = jacVar.c;
+            TLRPC.TL_forumTopic tL_forumTopic = ((iac) arrayList.get(i)).c;
+            mf0 mf0Var = k8cVar.b;
+            boolean z = false;
+            ps4.p(mf0Var, tL_forumTopic, false, false, null);
+            if (mf0Var != null && mf0Var.getImageReceiver() != null && (mf0Var.getImageReceiver().t() instanceof os4)) {
+                ((os4) mf0Var.getImageReceiver().t()).a(gyb.v0(null, gyb.W8, false));
             }
-            i = i2;
+            k8cVar.c.setText(tL_forumTopic.title);
+            TextView textView = k8cVar.d;
+            oj7 s1 = oj7.s1(ilc.t0);
+            if (s1.getMessagesController().p2(j2, tL_forumTopic.id, null)) {
+                int i2 = s1.Z3.getInt("notifyuntil_" + sx7.p(j2, j, false), 0);
+                if (i2 >= s1.getConnectionsManager().getCurrentTime()) {
+                    M0 = ki6.a0("NotificationsMutedForHint", null, 2131747542, ki6.c0(i2));
+                } else {
+                    M0 = ki6.M0(2131747543, null);
+                }
+            } else {
+                M0 = ki6.M0(2131747498, null);
+            }
+            textView.setText(M0);
+            if (i == arrayList.size() - 1 || ((iac) arrayList.get(i + 1)).a == 2) {
+                z = true;
+            }
+            k8cVar.a = z;
         }
-        if (i != 0) {
-            arrayList2.add(new gac(3, null));
-            arrayList2.add(new gac(4, null));
+    }
+
+    @Override
+    public final hh9 x(ViewGroup viewGroup, int i) {
+        avb avbVar;
+        View view = null;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i == 4) {
+                        avb avbVar2 = new avb(viewGroup.getContext());
+                        avbVar2.k(ki6.M0(2131747557, null), false);
+                        avbVar2.g(-1, gyb.j7);
+                        izb.h(gyb.X5, null, avbVar2);
+                        avbVar = avbVar2;
+                    }
+                    return g37.h(view, view, -1, -2);
+                }
+                avbVar = new cma(viewGroup.getContext(), (ss9) null);
+            } else {
+                Context context = viewGroup.getContext();
+                ?? frameLayout = new FrameLayout(context);
+                mf0 mf0Var = new mf0(context);
+                frameLayout.b = mf0Var;
+                frameLayout.addView(mf0Var, l3f.d(30, 30.0f, 16, 20.0f, 0.0f, 0.0f, 0.0f));
+                TextView textView = new TextView(context);
+                frameLayout.c = textView;
+                zu2.s(textView, gyb.A6, null, 1, 16.0f);
+                textView.setMaxLines(1);
+                frameLayout.addView(textView, l3f.d(-1, -2.0f, 0, 72.0f, 8.0f, 12.0f, 0.0f));
+                TextView textView2 = new TextView(context);
+                frameLayout.d = textView2;
+                izb.X(textView2, gyb.s6, null);
+                textView2.setTextSize(1, 14.0f);
+                frameLayout.addView(textView2, l3f.d(-1, -2.0f, 0, 72.0f, 32.0f, 12.0f, 0.0f));
+                izb.h(gyb.X5, null, frameLayout);
+                avbVar = frameLayout;
+            }
+        } else {
+            avb avbVar3 = new avb(viewGroup.getContext());
+            avbVar3.o(2131232109, ki6.M0(2131747565, null), true);
+            avbVar3.g(gyb.p6, gyb.o6);
+            izb.h(gyb.X5, null, avbVar3);
+            avbVar = avbVar3;
         }
-        arrayList2.add(new gac(3, null));
-        fac facVar = this.a;
-        if (facVar != null) {
-            facVar.E(arrayList, arrayList2);
-        }
-    }
-
-    @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        this.simpleActionBar.setBackButtonDrawable(new pe0(false));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new pw8(this, (byte) 22));
-        this.simpleActionBar.setTitle(ii6.M0(2131747554, null));
-        eg9 eg9Var = new eg9(context, null);
-        this.b = eg9Var;
-        eg9Var.y1();
-        this.b.setSectionsDrawBackground(true);
-        ve3 ve3Var = new ve3();
-        ve3Var.C = false;
-        ve3Var.m = false;
-        this.b.setItemAnimator(ve3Var);
-        this.b.setLayoutManager(new ob6());
-        eg9 eg9Var2 = this.b;
-        fac facVar = new fac(this);
-        this.a = facVar;
-        eg9Var2.setAdapter(facVar);
-        this.b.setOnItemClickListener(new eac(this));
-        frameLayout.addView(this.b);
-        return this.fragmentView;
-    }
-
-    @Override
-    public final eg9 getListViewForSimpleGlass() {
-        return this.b;
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        this.c = this.arguments.getLong("dialog_id");
-        b0();
-        return super.onFragmentCreate();
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+        view = avbVar;
+        return g37.h(view, view, -1, -2);
     }
 }

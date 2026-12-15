@@ -23,7 +23,7 @@ public final class dw3 implements SensorEventListener {
     public final PowerManager.WakeLock h;
     public boolean n;
     public boolean r;
-    public vpc s;
+    public xpc s;
     public boolean w;
     public long x;
     public int y;
@@ -55,8 +55,8 @@ public final class dw3 implements SensorEventListener {
 
     public final void a() {
         int i;
-        vpc vpcVar = this.s;
-        if (vpcVar == null) {
+        xpc xpcVar = this.s;
+        if (xpcVar == null) {
             return;
         }
         if (this.r) {
@@ -64,7 +64,7 @@ public final class dw3 implements SensorEventListener {
         } else {
             i = 3;
         }
-        vpcVar.w0(i);
+        xpcVar.w0(i);
     }
 
     @Override

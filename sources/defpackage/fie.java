@@ -1,17 +1,17 @@
 package defpackage;
+public final class fie implements iz7 {
+    public static final fie a = new Object();
 
-import com.google.android.gms.common.api.Status;
-public final class fie implements en9 {
-    public final Status a;
-    public final int b;
-
-    public fie(Status status, int i) {
-        this.a = status;
-        this.b = i;
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final Status a() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

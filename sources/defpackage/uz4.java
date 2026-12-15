@@ -1,25 +1,8 @@
 package defpackage;
+public final class uz4 {
+    public final x43 a;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class uz4 implements jab {
-    public final TaskCompletionSource a;
-
-    public uz4(TaskCompletionSource taskCompletionSource) {
-        this.a = taskCompletionSource;
-    }
-
-    @Override
-    public final boolean a(Exception exc) {
-        return false;
-    }
-
-    @Override
-    public final boolean b(rb0 rb0Var) {
-        int i = rb0Var.b;
-        if (i == 3 || i == 4 || i == 5) {
-            this.a.trySetResult(rb0Var.a);
-            return true;
-        }
-        return false;
+    public uz4(x43 x43Var) {
+        this.a = x43Var;
     }
 }

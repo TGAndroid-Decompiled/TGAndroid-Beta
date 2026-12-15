@@ -1,37 +1,39 @@
 package defpackage;
+public final class vpb implements tpb {
+    public static final u50 d = new u50((byte) 7);
+    public final Object a = new Object();
+    public volatile tpb b;
+    public Object c;
 
-import android.app.AlertDialog;
-import android.app.Dialog;
-import android.content.Context;
-import android.content.DialogInterface;
-public class vpb extends pi3 {
-    public AlertDialog B0;
-    public DialogInterface.OnCancelListener C0;
-    public AlertDialog D0;
-
-    @Override
-    public final Dialog P() {
-        AlertDialog alertDialog = this.B0;
-        if (alertDialog == null) {
-            this.s0 = false;
-            AlertDialog alertDialog2 = this.D0;
-            if (alertDialog2 == null) {
-                Context n = n();
-                l7f.h(n);
-                AlertDialog create = new AlertDialog.Builder(n).create();
-                this.D0 = create;
-                return create;
-            }
-            return alertDialog2;
-        }
-        return alertDialog;
+    public vpb(tpb tpbVar) {
+        this.b = tpbVar;
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        DialogInterface.OnCancelListener onCancelListener = this.C0;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(dialogInterface);
+    public final Object get() {
+        tpb tpbVar = this.b;
+        u50 u50Var = d;
+        if (tpbVar != u50Var) {
+            synchronized (this.a) {
+                if (this.b != u50Var) {
+                    Object obj = this.b.get();
+                    this.c = obj;
+                    this.b = u50Var;
+                    return obj;
+                }
+            }
         }
+        return this.c;
+    }
+
+    public final String toString() {
+        Object obj = this.b;
+        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
+        if (obj == d) {
+            obj = "<supplier that returned " + this.c + ">";
+        }
+        sb.append(obj);
+        sb.append(")");
+        return sb.toString();
     }
 }

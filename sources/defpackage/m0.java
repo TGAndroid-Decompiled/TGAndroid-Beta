@@ -11,7 +11,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_aicompose;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.m;
-public final class m0 implements vd, wz7, m8, r03, tf9, my7, ny7, od6, p7a, u32, yt5, imc, bk {
+public final class m0 implements vd, yz7, m8, r03, vf9, oy7, py7, qd6, r7a, u32, au5, lmc, bk {
     public final byte a;
     public final Object b;
 
@@ -66,11 +66,11 @@ public final class m0 implements vd, wz7, m8, r03, tf9, my7, ny7, od6, p7a, u32,
     @Override
     public final void f(float f) {
         yu yuVar = (yu) this.b;
-        bb7 bb7Var = yuVar.N;
-        if (bb7Var == null) {
+        db7 db7Var = yuVar.N;
+        if (db7Var == null) {
             return;
         }
-        bb7Var.b0 = f;
+        db7Var.b0 = f;
         MediaController.y().f0(yuVar.N, f);
     }
 
@@ -85,13 +85,13 @@ public final class m0 implements vd, wz7, m8, r03, tf9, my7, ny7, od6, p7a, u32,
     }
 
     @Override
-    public final void k(py7 py7Var, int i) {
+    public final void k(ry7 ry7Var, int i) {
         mj mjVar = (mj) this.b;
         try {
             if (i == 0) {
-                mjVar.setText(ii6.M0(2131751393, null));
+                mjVar.setText(ki6.M0(2131751393, null));
             } else {
-                mjVar.setText(ii6.M0(2131745174, null));
+                mjVar.setText(ki6.M0(2131745174, null));
             }
         } catch (Exception unused) {
         }
@@ -177,7 +177,7 @@ public final class m0 implements vd, wz7, m8, r03, tf9, my7, ny7, od6, p7a, u32,
                 ((yg2) obj).run();
                 return;
             case 17:
-                ((cg7) obj).run();
+                ((eg7) obj).run();
                 return;
         }
     }
@@ -193,8 +193,8 @@ public final class m0 implements vd, wz7, m8, r03, tf9, my7, ny7, od6, p7a, u32,
     }
 
     @Override
-    public final defpackage.pdd r1(android.view.View r22, defpackage.pdd r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m0.r1(android.view.View, pdd):pdd");
+    public final defpackage.rdd r1(android.view.View r22, defpackage.rdd r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m0.r1(android.view.View, rdd):rdd");
     }
 
     @Override

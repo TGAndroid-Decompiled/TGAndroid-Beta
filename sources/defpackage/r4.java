@@ -21,10 +21,10 @@ public class r4 {
         this.b = new q4(this);
     }
 
-    public yi9 a(View view) {
+    public aj9 a(View view) {
         AccessibilityNodeProvider accessibilityNodeProvider = this.a.getAccessibilityNodeProvider(view);
         if (accessibilityNodeProvider != null) {
-            return new yi9(accessibilityNodeProvider);
+            return new aj9(accessibilityNodeProvider);
         }
         return null;
     }
@@ -68,11 +68,11 @@ public class r4 {
                             Log.e("A11yActionCompat", "Failed to execute command with argument class ViewCommandArgument: ".concat(cls.getName()), e);
                         }
                     }
-                    ct7 ct7Var = (ct7) v64Var.b;
-                    ki7 ki7Var = (ki7) v64Var.c;
-                    if (!ct7Var.y) {
-                        ct7Var.setRefreshing(true);
-                        ki7Var.run();
+                    et7 et7Var = (et7) v64Var.b;
+                    mi7 mi7Var = (mi7) v64Var.c;
+                    if (!et7Var.y) {
+                        et7Var.setRefreshing(true);
+                        mi7Var.run();
                     }
                     z = true;
                 }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class dz3 extends qb6 {
+public final class dz3 extends sb6 {
     public final byte q;
     public final Object r;
 
@@ -27,7 +27,7 @@ public final class dz3 extends qb6 {
             default:
                 return;
             case 4:
-                ((naa) obj).y1 = true;
+                ((paa) obj).y1 = true;
                 return;
         }
     }
@@ -47,13 +47,13 @@ public final class dz3 extends qb6 {
                 ((q34) obj).Q.g0 = false;
                 return;
             case 3:
-                ((a9a) obj).R.y1 = false;
+                ((c9a) obj).R.y1 = false;
                 return;
             case 4:
-                ((naa) obj).y1 = false;
+                ((paa) obj).y1 = false;
                 return;
             default:
-                ((a9a) obj).R.y1 = false;
+                ((c9a) obj).R.y1 = false;
                 return;
         }
     }

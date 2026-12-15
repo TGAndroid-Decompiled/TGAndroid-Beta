@@ -1,147 +1,80 @@
 package defpackage;
 
-import j$.util.Objects;
+import j$.util.Collection;
 import java.util.Arrays;
-import java.util.Collection;
-import java.util.Set;
-import java.util.SortedSet;
-public abstract class lv5 extends tu5 implements Set, j$.util.Set {
-    public static final int c = 0;
-    public transient zu5 b;
-
-    public static int o(int i) {
-        int max = Math.max(i, 2);
-        boolean z = true;
-        if (max < 751619276) {
-            int highestOneBit = Integer.highestOneBit(max - 1) << 1;
-            while (highestOneBit * 0.7d < max) {
-                highestOneBit <<= 1;
-            }
-            return highestOneBit;
-        }
-        if (max >= 1073741824) {
-            z = false;
-        }
-        m7f.e("collection too large", z);
-        return 1073741824;
-    }
-
-    public static lv5 p(int i, Object... objArr) {
-        if (i != 0) {
-            if (i != 1) {
-                int o = o(i);
-                Object[] objArr2 = new Object[o];
-                int i2 = o - 1;
-                int i3 = 0;
-                int i4 = 0;
-                for (int i5 = 0; i5 < i; i5++) {
-                    Object obj = objArr[i5];
-                    if (obj != null) {
-                        int hashCode = obj.hashCode();
-                        int a = oze.a(hashCode);
-                        while (true) {
-                            int i6 = a & i2;
-                            Object obj2 = objArr2[i6];
-                            if (obj2 == null) {
-                                objArr[i4] = obj;
-                                objArr2[i6] = obj;
-                                i3 += hashCode;
-                                i4++;
-                                break;
-                            } else if (obj2.equals(obj)) {
-                                break;
-                            } else {
-                                a++;
-                            }
-                        }
-                    } else {
-                        zad.f(qs9.j(i5, "at index "));
-                        return null;
-                    }
-                }
-                Arrays.fill(objArr, i4, i, (Object) null);
-                if (i4 == 1) {
-                    Object obj3 = objArr[0];
-                    Objects.requireNonNull(obj3);
-                    return new gwa(obj3);
-                } else if (o(i4) < o / 2) {
-                    return p(i4, objArr);
-                } else {
-                    int length = objArr.length;
-                    if (i4 < (length >> 1) + (length >> 2)) {
-                        objArr = Arrays.copyOf(objArr, i4);
-                    }
-                    return new qi9(i3, i2, i4, objArr, objArr2);
-                }
-            }
-            Object obj4 = objArr[0];
-            Objects.requireNonNull(obj4);
-            return new gwa(obj4);
-        }
-        return qi9.s;
-    }
-
-    public static lv5 q(Collection collection) {
-        if ((collection instanceof lv5) && !(collection instanceof SortedSet)) {
-            lv5 lv5Var = (lv5) collection;
-            if (!lv5Var.m()) {
-                return lv5Var;
-            }
-        }
-        Object[] array = collection.toArray();
-        return p(array.length, array);
-    }
-
-    public static lv5 s(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, Object... objArr) {
-        boolean z;
-        if (objArr.length <= 2147483641) {
-            z = true;
-        } else {
-            z = false;
-        }
-        m7f.e("the total number of elements must fit in an int", z);
-        int length = objArr.length + 6;
-        Object[] objArr2 = new Object[length];
-        objArr2[0] = obj;
-        objArr2[1] = obj2;
-        objArr2[2] = obj3;
-        objArr2[3] = obj4;
-        objArr2[4] = obj5;
-        objArr2[5] = obj6;
-        System.arraycopy(objArr, 0, objArr2, 6, objArr.length);
-        return p(length, objArr2);
-    }
+public abstract class lv5 extends vu5 implements Collection, java.util.Collection {
+    public static final int d = 0;
+    public transient li9 b;
+    public transient nv5 c;
 
     @Override
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if ((obj instanceof lv5) && (this instanceof qi9) && (((lv5) obj) instanceof qi9) && ((qi9) this).e != obj.hashCode()) {
+        if (obj != this) {
+            if (obj instanceof lv5) {
+                lv5 lv5Var = (lv5) obj;
+                ri9 ri9Var = (ri9) this;
+                if (ri9Var.size() == lv5Var.size() && o().size() == lv5Var.o().size()) {
+                    for (ez7 ez7Var : lv5Var.o()) {
+                        if (ri9Var.e.b(ez7Var.a) != ez7Var.a()) {
+                            return false;
+                        }
+                    }
+                    return true;
+                }
+                return false;
+            }
             return false;
         }
-        return baf.a(this, obj);
+        return true;
     }
 
     @Override
-    public zu5 h() {
-        zu5 zu5Var = this.b;
-        if (zu5Var == null) {
-            zu5 r = r();
-            this.b = r;
-            return r;
+    public final bv5 h() {
+        li9 li9Var = this.b;
+        if (li9Var == null) {
+            bv5 h = super.h();
+            this.b = (li9) h;
+            return h;
         }
-        return zu5Var;
+        return li9Var;
     }
 
     @Override
-    public int hashCode() {
-        return baf.c(this);
+    public final int hashCode() {
+        return daf.c(o());
     }
 
-    public zu5 r() {
-        Object[] array = toArray(tu5.a);
-        xu5 xu5Var = zu5.b;
-        return zu5.o(array.length, array);
+    @Override
+    public final int i(int i, Object[] objArr) {
+        fkc n = o().n();
+        while (n.hasNext()) {
+            ez7 ez7Var = (ez7) n.next();
+            Arrays.fill(objArr, i, ez7Var.a() + i, ez7Var.a);
+            i += ez7Var.a();
+        }
+        return i;
+    }
+
+    @Override
+    public final fkc iterator() {
+        return new iv5(o().n());
+    }
+
+    public final nv5 o() {
+        nv5 nv5Var = this.c;
+        if (nv5Var == null) {
+            if (isEmpty()) {
+                nv5Var = si9.s;
+            } else {
+                nv5Var = new kv5(this, (byte) 0);
+            }
+            this.c = nv5Var;
+        }
+        return nv5Var;
+    }
+
+    @Override
+    public final String toString() {
+        return o().toString();
     }
 }

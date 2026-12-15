@@ -24,7 +24,7 @@ public final class hz3 implements gz2 {
     }
 
     @Override
-    public final t06 G(ViewGroup viewGroup) {
+    public final v06 G(ViewGroup viewGroup) {
         return null;
     }
 
@@ -109,7 +109,7 @@ public final class hz3 implements gz2 {
     }
 
     @Override
-    public final bb7 x() {
+    public final db7 x() {
         return null;
     }
 
@@ -127,7 +127,7 @@ public final class hz3 implements gz2 {
     }
 
     @Override
-    public final void J(kga kgaVar) {
+    public final void J(mga mgaVar) {
     }
 
     @Override

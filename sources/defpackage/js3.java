@@ -7,10 +7,10 @@ public final class js3 extends y1 {
         this.a = b;
         switch (b) {
             case 1:
-                this.b = new sp6();
+                this.b = new up6();
                 return;
             default:
-                this.b = new sp6();
+                this.b = new up6();
                 return;
         }
     }
@@ -38,7 +38,7 @@ public final class js3 extends y1 {
             case 0:
                 return (is3) rl0Var;
             default:
-                return (oxb) rl0Var;
+                return (qxb) rl0Var;
         }
     }
 

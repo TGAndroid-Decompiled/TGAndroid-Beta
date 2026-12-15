@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
-public final class sb2 extends dg9 {
+public final class sb2 extends fg9 {
     public final tb2 c;
 
     public sb2(tb2 tb2Var) {
@@ -11,8 +11,8 @@ public final class sb2 extends dg9 {
     }
 
     @Override
-    public final boolean D(fh9 fh9Var) {
-        if (fh9Var.f == 1) {
+    public final boolean D(hh9 hh9Var) {
+        if (hh9Var.f == 1) {
             return true;
         }
         return false;
@@ -35,16 +35,16 @@ public final class sb2 extends dg9 {
     }
 
     @Override
-    public final void t(fh9 fh9Var, int i) {
+    public final void t(hh9 hh9Var, int i) {
         tb2 tb2Var = this.c;
         ub2 ub2Var = tb2Var.j3;
-        int i2 = fh9Var.f;
-        View view = fh9Var.a;
+        int i2 = hh9Var.f;
+        View view = hh9Var.a;
         if (i2 != 0) {
             boolean z = true;
             if (i2 != 1) {
                 if (i2 == 2) {
-                    ((ovb) view).setText(ii6.M0(2131743201, null));
+                    ((qvb) view).setText(ki6.M0(2131743201, null));
                     return;
                 }
                 return;
@@ -64,24 +64,24 @@ public final class sb2 extends dg9 {
             }
             return;
         }
-        wl5 wl5Var = (wl5) view;
-        gzb.h(eyb.X5, tb2Var.o2, wl5Var);
-        wl5Var.setText(ii6.M0(2131743202, null));
+        yl5 yl5Var = (yl5) view;
+        izb.h(gyb.X5, tb2Var.o2, yl5Var);
+        yl5Var.setText(ki6.M0(2131743202, null));
     }
 
     @Override
-    public final fh9 x(ViewGroup viewGroup, int i) {
+    public final hh9 x(ViewGroup viewGroup, int i) {
         tb2 tb2Var = this.c;
-        ayb aybVar = tb2Var.o2;
+        cyb cybVar = tb2Var.o2;
         if (i != 0) {
             if (i != 1) {
                 if (i != 2) {
                     return null;
                 }
-                return new fh9(new ovb(12, aybVar, tb2Var.getContext()));
+                return new hh9(new qvb(12, cybVar, tb2Var.getContext()));
             }
-            return new fh9(new ag1(this, tb2Var.getContext(), aybVar));
+            return new hh9(new ag1(this, tb2Var.getContext(), cybVar));
         }
-        return new fh9(new wl5(tb2Var.getContext(), aybVar));
+        return new hh9(new yl5(tb2Var.getContext(), cybVar));
     }
 }

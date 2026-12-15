@@ -64,14 +64,14 @@ public final class po3 implements GLSurfaceView.Renderer {
         } else {
             try {
                 long nanoTime = System.nanoTime();
-                xw4 xw4Var = this.d.a;
+                zw4 zw4Var = this.d.a;
                 long j = this.a;
                 if (j == 0) {
                     min = 0.016666668f;
                 } else {
                     min = Math.min(0.1f, ((float) (nanoTime - j)) / 1.0E9f);
                 }
-                xw4Var.G = min;
+                zw4Var.G = min;
                 this.a = nanoTime;
                 ro3 ro3Var = this.d;
                 ro3Var.a.c.A = ro3Var.x;
@@ -145,10 +145,10 @@ public final class po3 implements GLSurfaceView.Renderer {
         this.b = false;
         this.a = 0L;
         this.d.r = false;
-        xw4 xw4Var = this.d.a;
-        xw4Var.c = null;
+        zw4 zw4Var = this.d.a;
+        zw4Var.c = null;
         try {
-            xw4Var.onSurfaceCreated(gl10, eGLConfig);
+            zw4Var.onSurfaceCreated(gl10, eGLConfig);
         } catch (RuntimeException e) {
             cg4.g(e, true);
             this.d.r = true;

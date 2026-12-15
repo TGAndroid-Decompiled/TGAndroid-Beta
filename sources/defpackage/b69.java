@@ -1,4 +1,3 @@
 package defpackage;
-public interface b69 {
-    Object get();
+public interface b69 extends c69 {
 }

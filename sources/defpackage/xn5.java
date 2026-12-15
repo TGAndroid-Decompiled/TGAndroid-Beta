@@ -1,6 +1,5 @@
 package defpackage;
-public interface xn5 {
-    x68 a(tn5 tn5Var, pn5 pn5Var);
 
-    x68 c();
+import java.io.IOException;
+public final class xn5 extends IOException {
 }

@@ -1,48 +1,57 @@
 package defpackage;
 
-import android.text.TextPaint;
-public final class jic extends mic {
-    public static boolean h = true;
-    public final int e;
-    public final xwb f;
+import android.content.Context;
+import android.util.LongSparseArray;
+import android.view.View;
+import java.util.HashMap;
+public abstract class jic {
+    public final int a;
 
-    public jic(String str, int i, xwb xwbVar) {
-        super(str, (xwb) null);
-        this.e = i;
-        this.f = xwbVar;
+    public jic() {
+        int i = kic.K;
+        kic.K = i + 1;
+        this.a = i;
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        int i;
-        int i2;
-        super.updateDrawState(textPaint);
-        int i3 = this.e;
-        if (i3 == 2) {
-            textPaint.setColor(-1);
-        } else {
-            boolean z = h;
-            if (i3 == 1) {
-                if (z) {
-                    i2 = eyb.Sc;
-                } else {
-                    i2 = eyb.Qc;
-                }
-                textPaint.setColor(eyb.v0(null, i2, false));
-            } else {
-                if (z) {
-                    i = eyb.Rc;
-                } else {
-                    i = eyb.Pc;
-                }
-                textPaint.setColor(eyb.v0(null, i, false));
-            }
+    public static void h(jic jicVar) {
+        if (kic.M == null) {
+            kic.M = new HashMap();
         }
-        xwb xwbVar = this.f;
-        if (xwbVar != null) {
-            xwbVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
+        if (kic.L == null) {
+            kic.L = new LongSparseArray();
         }
+        Class<?> cls = jicVar.getClass();
+        if (!kic.M.containsKey(cls)) {
+            kic.M.put(cls, jicVar);
+            kic.L.put(jicVar.a, jicVar);
+        }
+    }
+
+    public boolean c(kic kicVar, kic kicVar2) {
+        return kicVar.K(kicVar2);
+    }
+
+    public View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        o5 o5Var = new o5(i, cybVar, context);
+        o5Var.setLayoutParams(l3f.c(-2.0f, -1));
+        return o5Var;
+    }
+
+    public boolean e(kic kicVar, kic kicVar2) {
+        return kicVar.L(kicVar2);
+    }
+
+    public boolean f() {
+        return !(this instanceof ws9);
+    }
+
+    public boolean g() {
+        return this instanceof j32;
+    }
+
+    public void a(gg9 gg9Var, View view, kic kicVar) {
+    }
+
+    public void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
     }
 }

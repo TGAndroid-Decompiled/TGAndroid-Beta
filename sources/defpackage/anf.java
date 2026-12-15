@@ -1,17 +1,45 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-public final class anf implements en9 {
-    public final Status a;
-    public final nkd b;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Map;
+public final class anf implements Iterator {
+    public Map.Entry a;
+    public final Iterator b;
 
-    public anf(Status status, nkd nkdVar) {
-        this.a = status;
-        this.b = nkdVar;
+    public anf(rff rffVar, Iterator it) {
+        this.b = it;
     }
 
     @Override
-    public final Status a() {
-        return this.a;
+    public final boolean hasNext() {
+        return this.b.hasNext();
+    }
+
+    @Override
+    public final Object next() {
+        Map.Entry entry = (Map.Entry) this.b.next();
+        this.a = entry;
+        return entry.getKey();
+    }
+
+    @Override
+    public final void remove() {
+        boolean z;
+        Map.Entry entry = this.a;
+        if (entry != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            Collection collection = (Collection) entry.getValue();
+            this.b.remove();
+            collection.size();
+            collection.clear();
+            this.a = null;
+            return;
+        }
+        vrb.b("no calls to next() since the last call to remove()");
     }
 }

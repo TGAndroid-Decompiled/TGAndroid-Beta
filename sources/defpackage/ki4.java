@@ -25,21 +25,21 @@ public final class ki4 extends e {
     public kr4 P;
     public yh4 Q;
     public final wy3 R;
-    public uyb a;
+    public wyb a;
     public ji4 b;
-    public final ri7 c;
+    public final ti7 c;
     public final TL_chatlists.TL_exportedChatlistInvite d;
     public final ArrayList e;
     public final ArrayList f;
     public final ArrayList h;
-    public fva n;
+    public hva n;
     public int r;
     public long s;
     public long w;
-    public zmc x;
-    public zmc y;
+    public cnc x;
+    public cnc y;
 
-    public ki4(ri7 ri7Var, TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
+    public ki4(ti7 ti7Var, TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
         super(null);
         this.e = new ArrayList();
         this.f = new ArrayList();
@@ -55,7 +55,7 @@ public final class ki4 extends e {
         this.N = -1;
         this.O = -1;
         this.R = new wy3(this, (byte) 23);
-        this.c = ri7Var;
+        this.c = ti7Var;
         this.d = tL_exportedChatlistInvite;
     }
 
@@ -65,11 +65,11 @@ public final class ki4 extends e {
         }
         if (z) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = ii6.M0(2131743393, null);
+            String M0 = ki6.M0(2131743393, null);
             de deVar = alertDialog$Builder.a;
             deVar.S = M0;
-            deVar.U = ii6.M0(2131743392, null);
-            alertDialog$Builder.j(ii6.M0(2131754201, null), new vd(this) {
+            deVar.U = ki6.M0(2131743392, null);
+            alertDialog$Builder.j(ki6.M0(2131754201, null), new vd(this) {
                 public final ki4 b;
 
                 {
@@ -90,7 +90,7 @@ public final class ki4 extends e {
                     }
                 }
             });
-            alertDialog$Builder.g(ii6.M0(2131747222, null), new vd(this) {
+            alertDialog$Builder.g(ki6.M0(2131747222, null), new vd(this) {
                 public final ki4 b;
 
                 {
@@ -118,13 +118,13 @@ public final class ki4 extends e {
 
     public final void b0() {
         boolean z;
-        fva fvaVar = this.n;
+        hva hvaVar = this.n;
         if (this.G && !this.e.isEmpty()) {
             z = true;
         } else {
             z = false;
         }
-        fvaVar.a(z, true);
+        hvaVar.a(z, true);
     }
 
     public final void c0() {
@@ -176,7 +176,7 @@ public final class ki4 extends e {
         } else {
             i = 2131745304;
         }
-        kr4Var.a(ii6.M0(i, null), new qg7(this, kr4Var, z, (byte) 19));
+        kr4Var.a(ki6.M0(i, null), new sg7(this, kr4Var, z, (byte) 19));
         this.G = true;
         c0();
         b0();
@@ -184,10 +184,10 @@ public final class ki4 extends e {
         m0();
         for (int i2 = 0; i2 < this.a.getChildCount(); i2++) {
             View childAt = this.a.getChildAt(i2);
-            if (childAt instanceof kj5) {
+            if (childAt instanceof mj5) {
                 Object tag = childAt.getTag();
                 if (tag instanceof Long) {
-                    ((kj5) childAt).c(arrayList.contains((Long) tag), true);
+                    ((mj5) childAt).c(arrayList.contains((Long) tag), true);
                 }
             }
         }
@@ -218,7 +218,7 @@ public final class ki4 extends e {
         String M0;
         String str;
         ki4 ki4Var;
-        if (getParentActivity() != null && (view instanceof kj5)) {
+        if (getParentActivity() != null && (view instanceof mj5)) {
             Long l = (Long) this.h.get(i - this.M);
             long longValue = l.longValue();
             ArrayList arrayList = this.e;
@@ -226,18 +226,18 @@ public final class ki4 extends e {
                 arrayList.remove(l);
                 this.G = true;
                 b0();
-                ((kj5) view).c(false, true);
+                ((mj5) view).c(false, true);
                 ki4Var = this;
             } else if (this.f.contains(l)) {
                 if (arrayList.size() + 1 > e0()) {
-                    showDialog(new cb6(4, this.currentAccount, null, getParentActivity(), this));
+                    showDialog(new eb6(4, this.currentAccount, null, getParentActivity(), this));
                     return;
                 }
                 ki4Var = this;
                 arrayList.add(l);
                 ki4Var.G = true;
                 ki4Var.b0();
-                ((kj5) view).c(true, true);
+                ((mj5) view).c(true, true);
             } else {
                 int i2 = -this.r;
                 this.r = i2;
@@ -248,22 +248,22 @@ public final class ki4 extends e {
                     arrayList2.add(getMessagesController().X1(l));
                     TLRPC.User X1 = getMessagesController().X1(l);
                     if (X1 != null && X1.bot) {
-                        str = ii6.M0(2131750729, null);
+                        str = ki6.M0(2131750729, null);
                     } else {
-                        str = ii6.M0(2131750697, null);
+                        str = ki6.M0(2131750697, null);
                     }
                 } else {
                     TLRPC.Chat M02 = getMessagesController().M0(Long.valueOf(-longValue));
                     if (bf2.V(M02)) {
                         if (bf2.t0(M02)) {
-                            M0 = ii6.M0(2131750727, null);
+                            M0 = ki6.M0(2131750727, null);
                         } else {
-                            M0 = ii6.M0(2131750700, null);
+                            M0 = ki6.M0(2131750700, null);
                         }
                     } else if (bf2.t0(M02)) {
-                        M0 = ii6.M0(2131750716, null);
+                        M0 = ki6.M0(2131750716, null);
                     } else {
-                        M0 = ii6.M0(2131750699, null);
+                        M0 = ki6.M0(2131750699, null);
                     }
                     arrayList2.add(M02);
                     str = M0;
@@ -283,7 +283,7 @@ public final class ki4 extends e {
     }
 
     @Override
-    public final eg9 getListViewForSimpleGlass() {
+    public final gg9 getListViewForSimpleGlass() {
         return this.a;
     }
 
@@ -293,15 +293,15 @@ public final class ki4 extends e {
         this.E = false;
         if (tL_error != null) {
             if ("INVITES_TOO_MUCH".equals(tL_error.text)) {
-                showDialog(new cb6(12, this.currentAccount, null, getParentActivity(), this));
+                showDialog(new eb6(12, this.currentAccount, null, getParentActivity(), this));
                 return;
             }
             ki4Var = this;
             if ("INVITE_PEERS_TOO_MUCH".equals(tL_error.text)) {
-                ki4Var.showDialog(new cb6(4, ki4Var.currentAccount, null, ki4Var.getParentActivity(), ki4Var));
+                ki4Var.showDialog(new eb6(4, ki4Var.currentAccount, null, ki4Var.getParentActivity(), ki4Var));
                 return;
             } else if ("CHATLISTS_TOO_MUCH".equals(tL_error.text)) {
-                ki4Var.showDialog(new cb6(13, ki4Var.currentAccount, null, ki4Var.getParentActivity(), ki4Var));
+                ki4Var.showDialog(new eb6(13, ki4Var.currentAccount, null, ki4Var.getParentActivity(), ki4Var));
                 return;
             }
         } else {
@@ -337,9 +337,9 @@ public final class ki4 extends e {
                 tL_chatlists_editExportedInvite.peers.add(getMessagesController().j1(((Long) arrayList.get(i2)).longValue()));
             }
             getConnectionsManager().sendRequest(tL_chatlists_editExportedInvite, new vh4(this, (byte) 1));
-            zmc zmcVar = this.y;
-            if (zmcVar != null) {
-                zmcVar.a(tL_exportedChatlistInvite);
+            cnc cncVar = this.y;
+            if (cncVar != null) {
+                cncVar.a(tL_exportedChatlistInvite);
             }
         }
     }
@@ -359,33 +359,33 @@ public final class ki4 extends e {
             str = tL_exportedChatlistInvite.title;
         }
         if (TextUtils.isEmpty(str)) {
-            str2 = ii6.M0(2131750663, null);
+            str2 = ki6.M0(2131750663, null);
         } else {
             str2 = tL_exportedChatlistInvite.title;
         }
         String str3 = str2;
-        cva cvaVar = this.simpleActionBar;
+        eva evaVar = this.simpleActionBar;
         if (z) {
-            cvaVar.getClass();
+            evaVar.getClass();
             f73 f73Var = f73.h;
-            if (!cvaVar.N()) {
-                cvaVar.setTitle(str3);
+            if (!evaVar.N()) {
+                evaVar.setTitle(str3);
                 return;
             } else {
-                cvaVar.c.f(str3, false, 220L, f73Var);
+                evaVar.c.f(str3, false, 220L, f73Var);
                 return;
             }
         }
-        cvaVar.setTitle(str3);
+        evaVar.setTitle(str3);
     }
 
     public final void k0(boolean z) {
         if (!z) {
             bm.r(this.R);
         }
-        fva fvaVar = this.n;
-        if (fvaVar != null) {
-            fvaVar.b(z);
+        hva hvaVar = this.n;
+        if (hvaVar != null) {
+            hvaVar.b(z);
         }
     }
 
@@ -397,9 +397,9 @@ public final class ki4 extends e {
             ArrayList arrayList = this.e;
             boolean z2 = false;
             if (arrayList.size() <= 0) {
-                G = ii6.N0("FilterInviteHeaderChatsEmpty");
+                G = ki6.N0("FilterInviteHeaderChatsEmpty");
             } else {
-                G = ii6.G(arrayList.size(), "FilterInviteHeaderChats", new Object[0]);
+                G = ki6.G(arrayList.size(), "FilterInviteHeaderChats", new Object[0]);
             }
             kr4Var.b(G, z);
             ArrayList arrayList2 = this.f;
@@ -413,7 +413,7 @@ public final class ki4 extends e {
                 } else {
                     i = 2131751416;
                 }
-                kr4Var2.a(ii6.M0(i, null), new elc((byte) 19, this, z2));
+                kr4Var2.a(ki6.M0(i, null), new glc((byte) 19, this, z2));
             } else {
                 this.P.a("", null);
             }
@@ -430,24 +430,24 @@ public final class ki4 extends e {
         }
         byte b = 0;
         if (this.d == null) {
-            String M0 = ii6.M0(2131750709, null);
-            lza lzaVar = yh4Var.a;
-            lzaVar.setText(M0);
-            lzaVar.s = (byte) 0;
+            String M0 = ki6.M0(2131750709, null);
+            nza nzaVar = yh4Var.a;
+            nzaVar.setText(M0);
+            nzaVar.s = (byte) 0;
             return;
         }
         Paint.FontMetricsInt fontMetricsInt = yh4Var.getSubtitleTextView().getPaint().getFontMetricsInt();
-        ri7 ri7Var = this.c;
-        Spannable E5 = bb7.E5(ry3.m(ri7Var.b, fontMetricsInt, false, null, 0), ri7Var.c, fontMetricsInt, false);
+        ti7 ti7Var = this.c;
+        Spannable E5 = db7.E5(ry3.m(ti7Var.b, fontMetricsInt, false, null, 0), ti7Var.c, fontMetricsInt, false);
         yh4 yh4Var2 = this.Q;
-        SpannableStringBuilder U2 = bm.U2(ii6.F("FilterInviteHeader", this.e.size(), E5));
-        boolean z = ri7Var.n;
-        lza lzaVar2 = yh4Var2.a;
-        lzaVar2.setText(U2);
+        SpannableStringBuilder U2 = bm.U2(ki6.F("FilterInviteHeader", this.e.size(), E5));
+        boolean z = ti7Var.n;
+        nza nzaVar2 = yh4Var2.a;
+        nzaVar2.setText(U2);
         if (z) {
             b = 26;
         }
-        lzaVar2.s = b;
+        nzaVar2.s = b;
     }
 
     @Override

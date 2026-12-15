@@ -9,8 +9,8 @@ public final class qs4 {
     public final yd2 a;
     public final e61 d;
     public int f;
-    public xv9 g;
-    public oh6 h;
+    public zv9 g;
+    public qh6 h;
     public final Path b = new Path();
     public final Rect c = new Rect();
     public final RectF e = new RectF();
@@ -23,31 +23,31 @@ public final class qs4 {
     public final void a(Canvas canvas, boolean z) {
         canvas.save();
         canvas.clipPath(this.b);
-        xv9 xv9Var = this.g;
+        zv9 zv9Var = this.g;
         Rect rect = this.c;
-        if (xv9Var != null) {
-            xv9Var.setBounds(rect);
+        if (zv9Var != null) {
+            zv9Var.setBounds(rect);
             this.g.draw(canvas);
         }
-        oh6 oh6Var = this.h;
+        qh6 qh6Var = this.h;
         if (z) {
-            if (oh6Var == null) {
-                oh6 oh6Var2 = new oh6();
-                this.h = oh6Var2;
-                oh6Var2.D = true;
-            } else if (oh6Var.c() || this.h.d()) {
-                oh6 oh6Var3 = this.h;
-                oh6Var3.b = -1L;
-                oh6Var3.c = -1L;
+            if (qh6Var == null) {
+                qh6 qh6Var2 = new qh6();
+                this.h = qh6Var2;
+                qh6Var2.D = true;
+            } else if (qh6Var.c() || this.h.d()) {
+                qh6 qh6Var3 = this.h;
+                qh6Var3.b = -1L;
+                qh6Var3.c = -1L;
             }
-        } else if (oh6Var != null && !oh6Var.d() && !this.h.c()) {
+        } else if (qh6Var != null && !qh6Var.d() && !this.h.c()) {
             this.h.a();
         }
         canvas.restore();
-        oh6 oh6Var4 = this.h;
-        if (oh6Var4 != null && !oh6Var4.c()) {
+        qh6 qh6Var4 = this.h;
+        if (qh6Var4 != null && !qh6Var4.c()) {
             this.h.m(this.b);
-            this.h.h(eyb.p1(0.7f, this.f), eyb.p1(1.3f, this.f), eyb.p1(1.5f, this.f), eyb.p1(2.0f, this.f));
+            this.h.h(gyb.p1(0.7f, this.f), gyb.p1(1.3f, this.f), gyb.p1(1.5f, this.f), gyb.p1(2.0f, this.f));
             this.h.setBounds(rect);
             canvas.save();
             this.h.draw(canvas);
@@ -60,10 +60,10 @@ public final class qs4 {
         float B;
         float f;
         float M;
-        int M2 = bm.M(4.0f) + (((int) eyb.R2.getTextSize()) << 1);
-        float max = Math.max(0, Math.min(6, hoa.U0) - 1);
-        float min = Math.min(9, hoa.U0);
-        float min2 = Math.min(3, hoa.U0);
+        int M2 = bm.M(4.0f) + (((int) gyb.R2.getTextSize()) << 1);
+        float max = Math.max(0, Math.min(6, joa.U0) - 1);
+        float min = Math.min(9, joa.U0);
+        float min2 = Math.min(3, joa.U0);
         float f2 = -bm.M(o40.B(min, 9.0f, 2.66f, 4.0f));
         float f3 = -bm.M(3.0f);
         float M3 = bm.M(5.0f) + M2;
@@ -71,7 +71,7 @@ public final class qs4 {
         float lineWidth2 = staticLayoutArr[1].getLineWidth(0) + bm.M(B);
         this.b.rewind();
         if (!z) {
-            max = hoa.U0 / 2.0f;
+            max = joa.U0 / 2.0f;
         }
         float M4 = bm.M(max) << 1;
         RectF rectF = this.e;
@@ -127,11 +127,11 @@ public final class qs4 {
 
     public final void c(int i) {
         if (this.f != i) {
-            xv9 xv9Var = this.g;
-            if (xv9Var == null) {
-                this.g = eyb.c0(i, 2, -1);
+            zv9 zv9Var = this.g;
+            if (zv9Var == null) {
+                this.g = gyb.c0(i, 2, -1);
             } else {
-                eyb.F1(xv9Var, i, true);
+                gyb.F1(zv9Var, i, true);
             }
             this.g.setCallback(this.a);
             this.f = i;
@@ -139,17 +139,17 @@ public final class qs4 {
     }
 
     public final void d(boolean z) {
-        xv9 xv9Var;
+        zv9 zv9Var;
         Rect rect = this.c;
         float centerX = rect.centerX();
         float centerY = rect.centerY();
         this.d.c(z);
-        if (z && (xv9Var = this.g) != null) {
-            xv9Var.setHotspot(centerX, centerY);
+        if (z && (zv9Var = this.g) != null) {
+            zv9Var.setHotspot(centerX, centerY);
         }
-        xv9 xv9Var2 = this.g;
-        if (xv9Var2 != null) {
-            xv9Var2.setState(z ? new int[]{16842910, 16842919} : new int[0]);
+        zv9 zv9Var2 = this.g;
+        if (zv9Var2 != null) {
+            zv9Var2.setState(z ? new int[]{16842910, 16842919} : new int[0]);
         }
         this.a.invalidate();
     }

@@ -4,7 +4,7 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import java.util.ArrayList;
-public abstract class fu3 implements ov7 {
+public abstract class fu3 implements qv7 {
     public static qd M;
     public final ur3 E;
     public boolean F;
@@ -118,10 +118,10 @@ public abstract class fu3 implements ov7 {
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         int i3;
-        if (i == sv7.l1) {
+        if (i == uv7.l1) {
             Integer num = (Integer) objArr[0];
             if (this.h < num.intValue()) {
-                if (num.intValue() != 512 || hoa.o() < 2) {
+                if (num.intValue() != 512 || joa.o() < 2) {
                     int intValue = this.n | num.intValue();
                     this.n = intValue;
                     if (intValue != 0 && !this.r) {
@@ -129,7 +129,7 @@ public abstract class fu3 implements ov7 {
                     }
                 }
             }
-        } else if (i == sv7.m1) {
+        } else if (i == uv7.m1) {
             Integer num2 = (Integer) objArr[0];
             if (this.h < num2.intValue() && (i3 = this.n) != 0) {
                 int i4 = i3 & (~num2.intValue());
@@ -147,13 +147,13 @@ public abstract class fu3 implements ov7 {
         }
         this.a = true;
         this.F = false;
-        int i = sv7.e().p & (~this.h);
+        int i = uv7.e().p & (~this.h);
         this.n = i;
         if (i == 0 && this.r) {
             this.r = false;
         }
-        sv7.e().b(this, sv7.l1);
-        sv7.e().b(this, sv7.m1);
+        uv7.e().b(this, uv7.l1);
+        uv7.e().b(this, uv7.m1);
     }
 
     public final void f() {
@@ -164,8 +164,8 @@ public abstract class fu3 implements ov7 {
             j();
         }
         this.a = false;
-        sv7.e().n(this, sv7.l1);
-        sv7.e().n(this, sv7.m1);
+        uv7.e().n(this, uv7.l1);
+        uv7.e().n(this, uv7.m1);
     }
 
     public abstract void g();
@@ -203,7 +203,7 @@ public abstract class fu3 implements ov7 {
     public final void l(int i) {
         this.h = (byte) 7;
         if (this.a) {
-            this.n = sv7.e().p & (~this.h);
+            this.n = uv7.e().p & (~this.h);
         }
     }
 

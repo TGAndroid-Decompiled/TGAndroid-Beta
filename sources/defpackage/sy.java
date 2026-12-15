@@ -83,7 +83,7 @@ public final class sy extends MediaCodec.Callback {
         synchronized (this.a) {
             this.d.a(i);
             w64 w64Var = this.o;
-            if (w64Var != null && (v94Var = ((kt6) w64Var.a).Y) != null) {
+            if (w64Var != null && (v94Var = ((mt6) w64Var.a).Y) != null) {
                 v94Var.a();
             }
         }
@@ -102,7 +102,7 @@ public final class sy extends MediaCodec.Callback {
             this.e.a(i);
             this.f.add(bufferInfo);
             w64 w64Var = this.o;
-            if (w64Var != null && (v94Var = ((kt6) w64Var.a).Y) != null) {
+            if (w64Var != null && (v94Var = ((mt6) w64Var.a).Y) != null) {
                 v94Var.a();
             }
         }

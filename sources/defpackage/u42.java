@@ -3,13 +3,13 @@ package defpackage;
 import android.content.Context;
 import android.view.ViewPropertyAnimator;
 import android.widget.TextView;
-public final class u42 extends xcb {
+public final class u42 extends zcb {
     public final byte L = 1;
     public final Object M;
 
-    public u42(bac bacVar, Context context, ro4 ro4Var) {
+    public u42(dac dacVar, Context context, ro4 ro4Var) {
         super(context, ro4Var, 0, null);
-        this.M = bacVar;
+        this.M = dacVar;
     }
 
     @Override
@@ -17,19 +17,19 @@ public final class u42 extends xcb {
         switch (this.L) {
             case 2:
                 super.e(z, z2);
-                bac bacVar = (bac) this.M;
-                f8c f8cVar = bacVar.n;
+                dac dacVar = (dac) this.M;
+                h8c h8cVar = dacVar.n;
                 float f = 1.0f;
                 if (z2) {
-                    ViewPropertyAnimator animate = ((TextView) f8cVar.d).animate();
+                    ViewPropertyAnimator animate = ((TextView) h8cVar.d).animate();
                     if (z) {
                         f = 0.0f;
                     }
                     animate.alpha(f).start();
                     return;
                 }
-                ((TextView) f8cVar.d).animate().cancel();
-                TextView textView = (TextView) bacVar.n.d;
+                ((TextView) h8cVar.d).animate().cancel();
+                TextView textView = (TextView) dacVar.n.d;
                 if (z) {
                     f = 0.0f;
                 }
@@ -55,8 +55,8 @@ public final class u42 extends xcb {
     public final void onMeasure(int i, int i2) {
         switch (this.L) {
             case 1:
-                yca ycaVar = ((uca) this.M).d;
-                super.onMeasure(i, dt8.f(ycaVar.e, ycaVar.n - ycaVar.r.getPaddingTop(), 1073741824));
+                ada adaVar = ((wca) this.M).d;
+                super.onMeasure(i, ft8.f(adaVar.e, adaVar.n - adaVar.r.getPaddingTop(), 1073741824));
                 return;
             default:
                 super.onMeasure(i, i2);
@@ -76,13 +76,13 @@ public final class u42 extends xcb {
         }
     }
 
-    public u42(int i, s83 s83Var, uca ucaVar, Context context) {
+    public u42(int i, s83 s83Var, wca wcaVar, Context context) {
         super(context, null, i, s83Var);
-        this.M = ucaVar;
+        this.M = wcaVar;
     }
 
-    public u42(h52 h52Var, Context context, ro4 ro4Var, ayb aybVar) {
-        super(context, ro4Var, 1, aybVar);
+    public u42(h52 h52Var, Context context, ro4 ro4Var, cyb cybVar) {
+        super(context, ro4Var, 1, cybVar);
         this.M = h52Var;
     }
 }

@@ -1,331 +1,279 @@
 package defpackage;
 
-import android.content.SharedPreferences;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
-import android.util.Base64;
-import j$.util.Objects;
-import java.io.UnsupportedEncodingException;
-import java.net.IDN;
-import java.net.URLEncoder;
-import java.util.Locale;
-import java.util.regex.Pattern;
-public final class p69 {
-    public static final Pattern g = Pattern.compile("[A-Za-z0-9][A-Za-z0-9_-]*(/[A-Za-z0-9][A-Za-z0-9_-]*)*");
-    public static final Pattern h = Pattern.compile("[A-Za-z0-9_-]+");
-    public static final p69 i = a().c();
-    public final int a;
-    public final String b;
-    public final int c;
-    public final String d;
-    public final String e;
-    public final String f;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.ui.ProxyListActivity;
+public final class p69 extends FrameLayout implements zxb {
+    public final TextView a;
+    public final TextView b;
+    public final ImageView c;
+    public ioa d;
+    public Drawable e;
+    public final yi2 f;
+    public boolean h;
+    public boolean n;
+    public int r;
+    public final ProxyListActivity s;
 
-    public p69(dd6 dd6Var) {
-        int i2 = dd6Var.a;
-        this.a = i2;
-        this.b = (String) dd6Var.c;
-        if (i2 == 3) {
-            this.f = (String) dd6Var.f;
-            this.c = 0;
-            this.d = "";
-            this.e = "";
-        } else if (i2 == 2) {
-            this.f = (String) dd6Var.f;
-            this.c = dd6Var.b;
-            this.d = "";
-            this.e = "";
-        } else if (i2 == 1) {
-            this.f = "";
-            this.c = dd6Var.b;
-            this.d = (String) dd6Var.d;
-            this.e = (String) dd6Var.e;
-        } else {
-            jd8.h();
-            throw null;
-        }
-    }
-
-    public static dd6 a() {
-        ?? obj = new Object();
-        obj.a = 1;
-        obj.c = "";
-        obj.d = "";
-        obj.e = "";
-        obj.f = "";
-        return obj;
-    }
-
-    public static String b(String str) {
-        if (!TextUtils.isEmpty(str) && h.matcher(str).matches()) {
-            try {
-                byte[] decode = Base64.decode(str, 11);
-                if (decode.length >= 17 && (decode[0] & 255) == 112) {
-                    char[] cArr = new char[(decode.length - 1) << 1];
-                    char[] cArr2 = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
-                    for (int i2 = 1; i2 < decode.length; i2++) {
-                        byte b = decode[i2];
-                        int i3 = (i2 - 1) << 1;
-                        cArr[i3] = cArr2[(b & 255) >>> 4];
-                        cArr[i3 + 1] = cArr2[b & 15];
-                    }
-                    String str2 = new String(cArr);
-                    if (!h(str2)) {
-                        return null;
-                    }
-                    if (Base64.encodeToString(decode, 11).equals(str)) {
-                        return str2;
-                    }
-                }
-            } catch (IllegalArgumentException unused) {
-            }
-        }
-        return null;
-    }
-
-    public static p69 c(SharedPreferences sharedPreferences) {
+    public p69(ProxyListActivity proxyListActivity, Context context) {
+        super(context);
+        int i;
         int i2;
-        String str = "";
-        String string = sharedPreferences.getString("proxy_ip", "");
-        String string2 = sharedPreferences.getString("proxy_user", "");
-        String string3 = sharedPreferences.getString("proxy_pass", "");
-        String string4 = sharedPreferences.getString("proxy_secret", "");
-        int i3 = sharedPreferences.getInt("proxy_port", 1080);
-        int i4 = 2;
-        if (TextUtils.isEmpty(string4)) {
-            i2 = 1;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        this.s = proxyListActivity;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        izb.X(textView, gyb.A6, null);
+        ft8.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        if (ki6.a0) {
+            i = 5;
         } else {
-            i2 = 2;
+            i = 3;
         }
-        int F = dt8.F(i2);
-        if (F != 1) {
-            if (F != 2) {
-                i4 = 0;
-            }
+        textView.setGravity(i | 16);
+        boolean z = ki6.a0;
+        if (z) {
+            i2 = 5;
         } else {
-            i4 = 1;
+            i2 = 3;
         }
-        int f = f(sharedPreferences.getInt("proxy_type", i4));
-        dd6 a = a();
-        if (string == null) {
-            string = "";
-        }
-        a.c = string;
-        if (string2 == null) {
-            string2 = "";
-        }
-        a.d = string2;
-        if (string3 == null) {
-            string3 = "";
-        }
-        a.e = string3;
-        if (string4 != null) {
-            str = string4;
-        }
-        a.f = str;
-        a.b = i3;
-        a.o(f);
-        return a.c();
-    }
-
-    public static defpackage.p69 d(android.net.Uri r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p69.d(android.net.Uri):p69");
-    }
-
-    public static int f(int i2) {
-        if (i2 != 0) {
-            if (i2 == 1) {
-                return 2;
-            }
-            if (i2 == 2) {
-                return 3;
-            }
-        }
-        return 1;
-    }
-
-    public static boolean h(String str) {
-        if (str != null) {
-            if (str.length() == 32) {
-                for (int i2 = 0; i2 < str.length(); i2++) {
-                    if (Character.digit(str.charAt(i2), 16) < 0) {
-                        return false;
-                    }
-                }
-                return true;
-            } else if (str.length() == 34 && str.regionMatches(true, 0, "dd", 0, 2)) {
-                for (int i3 = 2; i3 < str.length(); i3++) {
-                    if (Character.digit(str.charAt(i3), 16) < 0) {
-                        return false;
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final String e() {
-        StringBuilder sb;
-        boolean z;
-        String str = this.e;
-        String str2 = this.d;
-        String str3 = this.b;
-        String str4 = this.f;
-        int i2 = this.a;
-        int F = dt8.F(i2);
-        if (F != 1) {
-            if (F != 2) {
-                sb = new StringBuilder("https://t.me/socks?");
-            } else {
-                sb = new StringBuilder("https://t.me/webproxy?");
-            }
+        int i9 = i2 | 48;
+        if (z) {
+            i3 = 56;
         } else {
-            sb = new StringBuilder("https://t.me/proxy?");
+            i3 = 21;
         }
-        try {
-            sb.append("server=");
-            sb.append(URLEncoder.encode(str3, "UTF-8"));
-            if (i2 != 3) {
-                sb.append("&port=");
-                sb.append(this.c);
-            }
-            if (!TextUtils.isEmpty(str2)) {
-                sb.append("&user=");
-                sb.append(URLEncoder.encode(str2, "UTF-8"));
-            }
-            if (!TextUtils.isEmpty(str)) {
-                sb.append("&pass=");
-                sb.append(URLEncoder.encode(str, "UTF-8"));
-            }
-            if (!TextUtils.isEmpty(str4)) {
-                if (i2 == 3) {
-                    if (str3 != null && str3.indexOf(47) >= 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (z && h(str4)) {
-                        int length = str4.length() / 2;
-                        byte[] bArr = new byte[length];
-                        for (int i3 = 0; i3 < length; i3++) {
-                            int i4 = i3 << 1;
-                            bArr[i3] = (byte) ((Character.digit(str4.charAt(i4), 16) << 4) | Character.digit(str4.charAt(i4 + 1), 16));
-                        }
-                        byte[] bArr2 = new byte[length + 1];
-                        bArr2[0] = 112;
-                        System.arraycopy(bArr, 0, bArr2, 1, length);
-                        str4 = Base64.encodeToString(bArr2, 11);
-                    }
-                }
-                sb.append("&secret=");
-                sb.append(URLEncoder.encode(str4, "UTF-8"));
-            }
-        } catch (UnsupportedEncodingException unused) {
-        }
-        return sb.toString();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof p69) {
-                p69 p69Var = (p69) obj;
-                if (this.c == p69Var.c && this.a == p69Var.a && Objects.equals(this.b, p69Var.b) && Objects.equals(this.d, p69Var.d) && Objects.equals(this.e, p69Var.e) && Objects.equals(this.f, p69Var.f)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final boolean g() {
-        boolean z;
-        String str;
-        String str2;
-        String str3 = this.b;
-        if (!TextUtils.isEmpty(str3)) {
-            if (this.a == 3) {
-                if (!TextUtils.isEmpty(str3)) {
-                    int indexOf = str3.indexOf(47);
-                    if (indexOf >= 0) {
-                        str = str3.substring(0, indexOf);
-                        str2 = str3.substring(indexOf + 1);
-                    } else {
-                        str = str3;
-                        str2 = null;
-                    }
-                    if (!TextUtils.isEmpty(str) && str.indexOf(58) < 0 && str.indexOf(63) < 0 && str.indexOf(35) < 0 && (str2 == null || (str2.length() <= 128 && g.matcher(str2).matches()))) {
-                        try {
-                            z = str.equals(IDN.toASCII(str, 3).toLowerCase(Locale.US));
-                        } catch (IllegalArgumentException unused) {
-                        }
-                        if (!z && h(this.f)) {
-                            return true;
-                        }
-                    }
-                }
-                z = false;
-                return !z ? false : false;
-            } else if (this.c > 0) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(dt8.b(this.a), this.b, Integer.valueOf(this.c), this.d, this.e, this.f);
-    }
-
-    public final void i(SharedPreferences.Editor editor) {
-        int i2;
-        int i3 = this.a;
-        int F = dt8.F(i3);
-        if (F != 1) {
-            if (F != 2) {
-                i2 = 0;
-            } else {
-                i2 = 2;
-            }
+        float f = i3;
+        if (z) {
+            i4 = 21;
         } else {
-            i2 = 1;
+            i4 = 56;
         }
-        editor.putInt("proxy_type", i2);
-        editor.putString("proxy_ip", this.b);
-        int F2 = dt8.F(i3);
-        int i4 = this.c;
-        if (F2 != 0) {
-            String str = this.f;
-            if (F2 != 1) {
-                if (F2 != 2) {
-                    return;
-                }
-                editor.putString("proxy_secret", str);
-                editor.remove("proxy_port");
-                editor.remove("proxy_pass");
-                editor.remove("proxy_user");
-                return;
-            }
-            editor.putString("proxy_secret", str);
-            editor.putInt("proxy_port", i4);
-            editor.remove("proxy_pass");
-            editor.remove("proxy_user");
+        addView(textView, l3f.d(-2, -2.0f, i9, f, 10.0f, i4, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextSize(1, 13.0f);
+        if (ki6.a0) {
+            i5 = 5;
+        } else {
+            i5 = 3;
+        }
+        textView2.setGravity(i5);
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setCompoundDrawablePadding(bm.M(6.0f));
+        textView2.setEllipsize(truncateAt);
+        textView2.setPadding(0, 0, 0, 0);
+        boolean z2 = ki6.a0;
+        if (z2) {
+            i6 = 5;
+        } else {
+            i6 = 3;
+        }
+        int i10 = i6 | 48;
+        if (z2) {
+            i7 = 56;
+        } else {
+            i7 = 21;
+        }
+        addView(textView2, l3f.d(-2, -2.0f, i10, i7, 35.0f, z2 ? 21 : 56, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setImageResource(2131232195);
+        izb.s(imageView, gyb.u6, null, PorterDuff.Mode.MULTIPLY);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setContentDescription(ki6.M0(2131751294, null));
+        if (ki6.a0) {
+            i8 = 3;
+        } else {
+            i8 = 5;
+        }
+        addView(imageView, l3f.d(48, 48.0f, i8 | 48, 8.0f, 8.0f, 8.0f, 0.0f));
+        imageView.setOnClickListener(new su8(this, (byte) 8));
+        yi2 yi2Var = new yi2(21, null, context);
+        this.f = yi2Var;
+        yi2Var.b(gyb.c7, gyb.a7, gyb.e7);
+        yi2Var.setDrawBackgroundAsArc(14);
+        yi2Var.setVisibility(8);
+        addView(yi2Var, l3f.d(24, 24.0f, (ki6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 8.0f, 0.0f));
+        setWillNotDraw(false);
+    }
+
+    public final void a(boolean z, boolean z2) {
+        int M;
+        int i;
+        if (this.n == z && z2) {
             return;
         }
-        editor.putInt("proxy_port", i4);
-        editor.remove("proxy_secret");
-        String str2 = this.e;
-        if (TextUtils.isEmpty(str2)) {
-            editor.remove("proxy_pass");
+        this.n = z;
+        if (ki6.a0) {
+            M = -bm.M(32.0f);
         } else {
-            editor.putString("proxy_pass", str2);
+            M = bm.M(32.0f);
         }
-        String str3 = this.d;
-        if (TextUtils.isEmpty(str3)) {
-            editor.remove("proxy_user");
+        float f = M;
+        int i2 = 0;
+        float f2 = 0.0f;
+        float f3 = 1.0f;
+        if (!z2) {
+            if (!z) {
+                f = 0.0f;
+            }
+            this.a.setTranslationX(f);
+            this.b.setTranslationX(f);
+            ImageView imageView = this.c;
+            imageView.setTranslationX(f);
+            boolean z3 = ki6.a0;
+            int M2 = bm.M(32.0f);
+            if (!z3) {
+                M2 = -M2;
+            }
+            yi2 yi2Var = this.f;
+            yi2Var.setTranslationX(M2 + f);
+            if (z) {
+                i = 8;
+            } else {
+                i = 0;
+            }
+            imageView.setVisibility(i);
+            imageView.setAlpha(1.0f);
+            imageView.setScaleX(1.0f);
+            imageView.setScaleY(1.0f);
+            if (!z) {
+                i2 = 8;
+            }
+            yi2Var.setVisibility(i2);
+            yi2Var.setAlpha(1.0f);
+            yi2Var.setScaleX(1.0f);
+            yi2Var.setScaleY(1.0f);
+            return;
+        }
+        if (z) {
+            f3 = 0.0f;
+            f2 = 1.0f;
+        }
+        ValueAnimator duration = ValueAnimator.ofFloat(f3, f2).setDuration(200L);
+        duration.setInterpolator(f73.f);
+        duration.addUpdateListener(new yn1(this, f, (byte) 7));
+        duration.addListener(new gj4((byte) 26, this, z));
+        duration.start();
+    }
+
+    public final void b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p69.b():void");
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        b();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (ki6.a0) {
+            M = 0.0f;
         } else {
-            editor.putString("proxy_user", str3);
+            M = bm.M(20.0f);
         }
+        float f = M;
+        float measuredHeight = getMeasuredHeight() - 1;
+        int measuredWidth = getMeasuredWidth();
+        if (ki6.a0) {
+            i = bm.M(20.0f);
+        } else {
+            i = 0;
+        }
+        canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, gyb.h0);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(64.0f) + 1, 1073741824));
+    }
+
+    public void setChecked(boolean z) {
+        TextView textView = this.b;
+        if (z) {
+            Drawable drawable = this.e;
+            if (drawable == null) {
+                drawable = getResources().getDrawable(2131232651).mutate();
+                this.e = drawable;
+            }
+            if (drawable != null) {
+                drawable.setColorFilter(new PorterDuffColorFilter(this.r, PorterDuff.Mode.MULTIPLY));
+            }
+            boolean z2 = ki6.a0;
+            Drawable drawable2 = this.e;
+            if (z2) {
+                textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, drawable2, (Drawable) null);
+                return;
+            } else {
+                textView.setCompoundDrawablesWithIntrinsicBounds(drawable2, (Drawable) null, (Drawable) null, (Drawable) null);
+                return;
+            }
+        }
+        textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, (Drawable) null, (Drawable) null);
+    }
+
+    public void setProxy(ioa ioaVar) {
+        String str;
+        r69 r69Var = ioaVar.a;
+        if (r69Var.a == 3) {
+            str = o40.l(new StringBuilder(), r69Var.b, " (WEB)");
+        } else {
+            str = r69Var.b + ":" + ioaVar.a.c;
+        }
+        this.a.setText(str);
+        this.d = ioaVar;
+    }
+
+    public void setValue(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    @Override
+    public final void updateColors() {
+        int v0;
+        TextView textView = this.b;
+        if (textView != null) {
+            try {
+                if ((textView.getTag() instanceof Integer) && (v0 = gyb.v0(null, ((Integer) textView.getTag()).intValue(), false)) != this.r) {
+                    this.r = v0;
+                    textView.setTextColor(v0);
+                    Drawable drawable = this.e;
+                    if (drawable != null) {
+                        drawable.setColorFilter(new PorterDuffColorFilter(this.r, PorterDuff.Mode.MULTIPLY));
+                    }
+                }
+            } catch (Exception e) {
+                cg4.g(e, true);
+            }
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

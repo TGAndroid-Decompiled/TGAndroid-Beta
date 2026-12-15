@@ -1,44 +1,68 @@
 package defpackage;
 
-import android.graphics.RectF;
-public final class cma {
-    public final d21 a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public boolean l;
+import android.content.Context;
+import android.view.View;
+public final class cma extends View {
+    public int a;
+    public final int b;
+    public boolean c;
+    public boolean d;
 
-    public cma(d21 d21Var) {
-        this.a = d21Var;
+    public cma(Context context, ss9 ss9Var) {
+        super(context);
+        this.c = true;
+        this.d = true;
+        this.a = 12;
+        int i = this.b;
+        if (i == 0) {
+            setBackground(null);
+        } else {
+            setBackgroundColor(i);
+        }
     }
 
-    public final void a(RectF rectF) {
-        d21 d21Var = this.a;
-        if (d21Var.n() == 4) {
-            float f = this.b;
-            float f2 = this.k;
-            float f3 = this.c;
-            rectF.set(f - f2, f3 - f2, f + f2, f3 + f2);
-            rectF.union(this.d, this.e);
-            rectF.union(this.i, this.j);
-        } else {
-            float max = Math.max(Math.abs(this.d), Math.abs(this.e));
-            float f4 = this.b;
-            float f5 = max * 1.42f;
-            float f6 = this.c;
-            rectF.set(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
-            if (d21Var.n() == 3) {
-                rectF.union(this.i, this.j);
+    private int getBackgroundResId() {
+        boolean z = this.c;
+        boolean z2 = this.d;
+        if (z) {
+            if (z2) {
+                return 2131231235;
             }
+            return 2131231236;
+        } else if (z2) {
+            return 2131231237;
+        } else {
+            return 2131232823;
         }
-        float f7 = (-this.f) - 3.0f;
-        rectF.inset(f7, f7);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(this.a), 1073741824));
+    }
+
+    public void setSize(int i) {
+        this.a = i;
+    }
+
+    public cma(Context context, Object obj) {
+        this(context, (ss9) null);
+    }
+
+    public cma(Context context) {
+        this(context, (ss9) null);
+    }
+
+    public cma(Context context, int i, int i2) {
+        super(context);
+        this.c = true;
+        this.d = true;
+        this.b = i;
+        this.a = 12;
+        if (i == 0) {
+            setBackground(null);
+        } else {
+            setBackgroundColor(i);
+        }
     }
 }

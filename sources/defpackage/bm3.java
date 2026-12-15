@@ -5,8 +5,8 @@ import android.view.MotionEvent;
 public final class bm3 extends pu4 {
     public final byte L;
 
-    public bm3(Context context, ayb aybVar, byte b) {
-        super(context, aybVar);
+    public bm3(Context context, cyb cybVar, byte b) {
+        super(context, cybVar);
         this.L = b;
     }
 

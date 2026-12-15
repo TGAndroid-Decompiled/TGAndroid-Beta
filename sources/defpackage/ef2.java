@@ -13,8 +13,8 @@ public final class ef2 extends lm1 {
     public StaticLayout y0;
     public int z0;
 
-    public ef2(ayb aybVar, Context context, boolean z) {
-        super(aybVar, context, z);
+    public ef2(cyb cybVar, Context context, boolean z) {
+        super(cybVar, context, z);
         this.A0 = new RectF();
     }
 
@@ -36,7 +36,7 @@ public final class ef2 extends lm1 {
             return super.G(i, textPaint, charSequence);
         }
         CharSequence j0 = j0(charSequence, textPaint);
-        StaticLayout staticLayout = new StaticLayout(ry3.n(bm.V2(ii6.M0(2131743922, null)), textPaint.getFontMetricsInt(), false, null, 0, 1.0f, 0), textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        StaticLayout staticLayout = new StaticLayout(ry3.n(bm.V2(ki6.M0(2131743922, null)), textPaint.getFontMetricsInt(), false, null, 0, 1.0f, 0), textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
         this.y0 = staticLayout;
         this.z0 = bm.M(12.0f) + staticLayout.getHeight();
         return new StaticLayout(j0, textPaint, i, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
@@ -99,7 +99,7 @@ public final class ef2 extends lm1 {
     }
 
     @Override
-    public ta7 getCurrentPosition() {
+    public va7 getCurrentPosition() {
         return null;
     }
 

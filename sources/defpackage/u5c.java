@@ -1,63 +1,46 @@
 package defpackage;
-public enum u5c extends c7c {
+public enum u5c extends e7c {
     public u5c() {
-        super("AttributeValue_unquoted", 39);
+        super("AttributeValue_singleQuoted", 38);
     }
 
     @Override
-    public final void c(m4c m4cVar, ul1 ul1Var) {
-        String h = ul1Var.h(c7c.I0);
-        if (h.length() > 0) {
-            m4cVar.i.w(h);
+    public final void c(o4c o4cVar, ul1 ul1Var) {
+        String g = ul1Var.g(e7c.F0);
+        int length = g.length();
+        i4c i4cVar = o4cVar.i;
+        if (length > 0) {
+            i4cVar.w(g);
+        } else {
+            i4cVar.j = true;
         }
         char d = ul1Var.d();
         if (d != 0) {
-            if (d != ' ') {
-                if (d != '\"' && d != '`') {
-                    x4c x4cVar = c7c.a;
-                    if (d != 65535) {
-                        if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                            if (d != '&') {
-                                if (d != '\'') {
-                                    switch (d) {
-                                        case '<':
-                                        case '=':
-                                            break;
-                                        case '>':
-                                            m4cVar.k();
-                                            m4cVar.c = x4cVar;
-                                            return;
-                                        default:
-                                            m4cVar.i.v(d);
-                                            return;
-                                    }
-                                }
-                            } else {
-                                int[] c = m4cVar.c('>', true);
-                                g4c g4cVar = m4cVar.i;
-                                if (c != null) {
-                                    g4cVar.x(c);
-                                    return;
-                                } else {
-                                    g4cVar.v('&');
-                                    return;
-                                }
-                            }
-                        }
+            if (d != 65535) {
+                if (d != '&') {
+                    if (d != '\'') {
+                        o4cVar.i.v(d);
+                        return;
                     } else {
-                        m4cVar.l(this);
-                        m4cVar.c = x4cVar;
+                        o4cVar.c = e7c.e0;
                         return;
                     }
                 }
-                m4cVar.m(this);
-                m4cVar.i.v(d);
-                return;
+                int[] c = o4cVar.c('\'', true);
+                i4c i4cVar2 = o4cVar.i;
+                if (c != null) {
+                    i4cVar2.x(c);
+                    return;
+                } else {
+                    i4cVar2.v('&');
+                    return;
+                }
             }
-            m4cVar.c = c7c.X;
+            o4cVar.l(this);
+            o4cVar.c = e7c.a;
             return;
         }
-        m4cVar.m(this);
-        m4cVar.i.v((char) 65533);
+        o4cVar.m(this);
+        o4cVar.i.v((char) 65533);
     }
 }

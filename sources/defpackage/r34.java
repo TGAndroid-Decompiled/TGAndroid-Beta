@@ -11,7 +11,7 @@ public final class r34 extends yp {
         p54 p54Var = this.c;
         z34 z34Var = p54Var.S;
         q34 q34Var = p54Var.R;
-        jg9 adapter = p54Var.Q.getAdapter();
+        lg9 adapter = p54Var.Q.getAdapter();
         p44 p44Var = p54Var.T;
         if (adapter == p44Var) {
             int d = p44Var.d(i);

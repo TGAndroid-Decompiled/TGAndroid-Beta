@@ -4,7 +4,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class bg1 extends dg9 {
+public final class bg1 extends fg9 {
     public final ig1 c;
 
     public bg1(ig1 ig1Var) {
@@ -12,8 +12,8 @@ public final class bg1 extends dg9 {
     }
 
     @Override
-    public final boolean D(fh9 fh9Var) {
-        if (fh9Var.f == 4) {
+    public final boolean D(hh9 hh9Var) {
+        if (hh9Var.f == 4) {
             return true;
         }
         return false;
@@ -23,14 +23,14 @@ public final class bg1 extends dg9 {
     public final int b() {
         int i;
         ig1 ig1Var = this.c;
-        eg9 eg9Var = ig1Var.b;
+        gg9 gg9Var = ig1Var.b;
         ArrayList arrayList = ig1Var.w;
-        if (eg9Var != null) {
-            ArrayList arrayList2 = eg9Var.L2;
+        if (gg9Var != null) {
+            ArrayList arrayList2 = gg9Var.L2;
             if (arrayList2 != null) {
                 arrayList2.clear();
             } else {
-                eg9Var.L2 = new ArrayList();
+                gg9Var.L2 = new ArrayList();
             }
             if (arrayList.size() > 0) {
                 ig1Var.b.L2.add(Long.valueOf(bm.x2(3, arrayList.size() + 3)));
@@ -65,14 +65,14 @@ public final class bg1 extends dg9 {
     }
 
     @Override
-    public final void t(fh9 fh9Var, int i) {
+    public final void t(hh9 hh9Var, int i) {
         int i2;
         int i3;
         boolean z;
         ig1 ig1Var = this.c;
         long j = ig1Var.y;
-        int i4 = fh9Var.f;
-        View view = fh9Var.a;
+        int i4 = hh9Var.f;
+        View view = hh9Var.a;
         if (i4 != 0) {
             if (i4 != 2) {
                 if (i4 != 3) {
@@ -101,16 +101,16 @@ public final class bg1 extends dg9 {
                 ig1Var.n = false;
                 return;
             }
-            ovb ovbVar = (ovb) view;
+            qvb qvbVar = (qvb) view;
             if (j != 0) {
                 i3 = 2131752912;
             } else {
                 i3 = 2131743199;
             }
-            ovbVar.setText(ii6.M0(i3, null));
+            qvbVar.setText(ki6.M0(i3, null));
             return;
         }
-        wl5 wl5Var = (wl5) view;
+        yl5 yl5Var = (yl5) view;
         if (i == 0) {
             if (j != 0) {
                 i2 = 2131752960;
@@ -120,11 +120,11 @@ public final class bg1 extends dg9 {
         } else {
             i2 = 2131743200;
         }
-        wl5Var.setText(ii6.M0(i2, null));
+        yl5Var.setText(ki6.M0(i2, null));
     }
 
     @Override
-    public final fh9 x(ViewGroup viewGroup, int i) {
+    public final hh9 x(ViewGroup viewGroup, int i) {
         ig1 ig1Var = this.c;
         if (i != 0) {
             if (i != 1) {
@@ -133,16 +133,16 @@ public final class bg1 extends dg9 {
                         if (i != 4) {
                             return null;
                         }
-                        return new fh9(new ag1(this, ig1Var.getParentActivity(), ig1Var.getResourceProvider()));
+                        return new hh9(new ag1(this, ig1Var.getParentActivity(), ig1Var.getResourceProvider()));
                     }
-                    return new fh9(new cg1(ig1Var, ig1Var.getParentActivity()));
+                    return new hh9(new cg1(ig1Var, ig1Var.getParentActivity()));
                 }
-                return new fh9(new ovb(ig1Var.getParentActivity()));
+                return new hh9(new qvb(ig1Var.getParentActivity()));
             }
             hg1 hg1Var = new hg1(ig1Var, ig1Var.getParentActivity());
             hg1Var.setTag(-33024);
-            return new fh9(hg1Var);
+            return new hh9(hg1Var);
         }
-        return new fh9(new wl5(ig1Var.getParentActivity()));
+        return new hh9(new yl5(ig1Var.getParentActivity()));
     }
 }

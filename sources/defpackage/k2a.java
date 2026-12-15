@@ -1,76 +1,56 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class k2a {
-    public long a;
-    public boolean b;
-    public int c;
-    public bb7 d;
-    public int e;
-    public long f;
-    public long g;
-    public long h;
-    public boolean i;
-    public int j;
-    public int k;
+import android.content.SharedPreferences;
+import android.util.LongSparseArray;
+public final class k2a extends j2a {
+    public byte d;
 
-    public static k2a a(int i, TLRPC.Message message) {
-        ?? obj = new Object();
-        obj.a = bb7.R1(glc.h(i).e(), message);
-        obj.b = false;
-        obj.c = message.id;
-        obj.d = new bb7(i, message, null, null, null, null, null, false, false, 0L, false, false, true, 0);
-        return obj;
+    public static k2a d(String str, SharedPreferences sharedPreferences) {
+        ?? j2aVar = new j2a();
+        j2aVar.a = sharedPreferences.getBoolean(str.concat("_save_gallery_photo"), false);
+        j2aVar.b = sharedPreferences.getBoolean(str.concat("_save_gallery_video"), false);
+        j2aVar.c = sharedPreferences.getLong(str.concat("_save_gallery_limitVideo"), 104857600L);
+        return j2aVar;
     }
 
-    public static k2a b(int i, TLRPC.savedDialog saveddialog, ArrayList arrayList) {
-        TLRPC.Message message;
-        ?? obj = new Object();
-        obj.a = si3.n(saveddialog.peer);
-        obj.b = saveddialog.pinned;
-        obj.c = saveddialog.top_message;
-        obj.f = saveddialog.unread_count;
-        obj.g = saveddialog.read_inbox_max_id;
-        obj.h = saveddialog.read_outbox_max_id;
-        int i2 = 0;
-        while (true) {
-            if (i2 < arrayList.size()) {
-                message = (TLRPC.Message) arrayList.get(i2);
-                if (obj.c == message.id) {
-                    break;
+    @Override
+    public final void b() {
+        super.b();
+        t9f.f(this.d);
+    }
+
+    public final CharSequence c(int i) {
+        StringBuilder sb = new StringBuilder();
+        if (a()) {
+            if (this.a) {
+                sb.append(ki6.M0(2131745560, null));
+            }
+            if (this.b) {
+                if (sb.length() != 0) {
+                    sb.append(", ");
                 }
-                i2++;
-            } else {
-                message = null;
-                break;
+                sb.append(ki6.M0(2131745553, null));
+                long j = this.c;
+                if (j > 0 && j < 4194304000L) {
+                    sb.append(" (");
+                    sb.append(bm.j0(this.c, true, false));
+                    sb.append(")");
+                }
             }
+        } else {
+            sb.append(ki6.M0(2131745561, null));
         }
-        TLRPC.Message message2 = message;
-        if (message2 != null) {
-            obj.d = new bb7(i, message2, null, null, null, null, null, false, false, 0L, false, false, true, 0);
+        LongSparseArray l = ilc.h(i).l(this.d);
+        if (l.size() != 0) {
+            if (sb.length() != 0) {
+                sb.append(", ");
+            }
+            sb.append(ki6.G(l.size(), "Exception", Integer.valueOf(l.size())));
         }
-        return obj;
+        return sb;
     }
 
-    public final int c() {
-        TLRPC.Message message;
-        bb7 bb7Var = this.d;
-        if (bb7Var != null && (message = bb7Var.k) != null) {
-            if ((message.flags & 32768) != 0) {
-                return message.edit_date;
-            }
-            return message.date;
-        }
-        return this.j;
-    }
-
-    public final boolean d() {
-        TLRPC.Message message;
-        bb7 bb7Var = this.d;
-        if (bb7Var != null && (message = bb7Var.k) != null && (message.action instanceof TLRPC.TL_messageActionHistoryClear)) {
-            return true;
-        }
-        return false;
+    public final void e(String str, SharedPreferences sharedPreferences) {
+        sharedPreferences.edit().putBoolean(str.concat("_save_gallery_photo"), this.a).putBoolean(str.concat("_save_gallery_video"), this.b).putLong(str.concat("_save_gallery_limitVideo"), this.c).apply();
     }
 }

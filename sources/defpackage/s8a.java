@@ -1,44 +1,34 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class s8a implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final naa b;
-    public final boolean c;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
+public final class s8a implements vd, jf9 {
+    public final paa a;
 
-    public s8a(naa naaVar, boolean z, byte b) {
-        this.a = b;
-        this.b = naaVar;
-        this.c = z;
+    public s8a(paa paaVar) {
+        this.a = paaVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        boolean z = this.c;
-        naa naaVar = this.b;
-        switch (b) {
-            case 0:
-                j9a j9aVar = naaVar.i0;
-                z8a z8aVar = naaVar.j0;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue = 1.0f - floatValue;
-                }
-                float f = 1.0f - floatValue;
-                j9aVar.setAlpha(f);
-                j9aVar.setTranslationY(bm.M(8.0f) * floatValue);
-                z8aVar.setAlpha(floatValue);
-                z8aVar.setTranslationY(bm.M(8.0f) * f);
-                naaVar.k0.setAlpha(z8aVar.getAlpha() * floatValue);
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue2 = 1.0f - floatValue2;
-                }
-                naaVar.k0.setAlpha(naaVar.j0.getAlpha() * floatValue2);
-                return;
+    public final void e() {
+        this.a.l();
+    }
+
+    @Override
+    public final void o(de deVar, int i) {
+        paa paaVar = this.a;
+        int i2 = paaVar.W;
+        ConnectionsManager.getInstance(i2).sendRequest(new TL_account.clearRecentEmojiStatuses(), null);
+        sy6 d0 = sy6.d0(i2);
+        ArrayList[] arrayListArr = d0.F0;
+        ArrayList arrayList = arrayListArr[0];
+        if (arrayList != null) {
+            arrayList.clear();
         }
+        d0.E0[0] = 0;
+        d0.getMessagesStorage().a.b(new rv6(d0, (byte) 9));
+        ArrayList arrayList2 = arrayListArr[0];
+        paaVar.B(false, true, true);
     }
 }

@@ -1,30 +1,15 @@
 package defpackage;
-public final class ob7 implements Runnable {
+public final class ob7 implements cnc {
     public final byte a;
-    public final xb7 b;
+    public final Object b;
 
-    public ob7(xb7 xb7Var, byte b) {
+    public ob7(Object obj, byte b) {
         this.a = b;
-        this.b = xb7Var;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        xb7 xb7Var = this.b;
-        switch (b) {
-            case 0:
-                boolean z = xb7Var.d0.d.r;
-                cv cvVar = xb7Var.f;
-                if (z) {
-                    cvVar.C0(-cvVar.computeVerticalScrollOffset(), 250, cd2.V);
-                    return;
-                }
-                cvVar.C0(cvVar.computeVerticalScrollRange() - (cvVar.computeVerticalScrollExtent() + cvVar.computeVerticalScrollOffset()), 250, cd2.V);
-                return;
-            default:
-                xb7Var.g(true, false);
-                return;
-        }
+    public final void a(java.lang.Object r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ob7.a(java.lang.Object):void");
     }
 }

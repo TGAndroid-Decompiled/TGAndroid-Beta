@@ -2,10 +2,10 @@ package defpackage;
 
 import java.util.ArrayList;
 public final class aa {
-    public final q96 a;
+    public final s96 a;
     public final ArrayList b = new ArrayList();
 
-    public aa(q96 q96Var) {
-        this.a = q96Var;
+    public aa(s96 s96Var) {
+        this.a = s96Var;
     }
 }

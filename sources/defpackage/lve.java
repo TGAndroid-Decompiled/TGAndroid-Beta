@@ -1,10 +1,17 @@
 package defpackage;
+public final class lve implements iz7 {
+    public static final lve a = new Object();
 
-import android.text.InputFilter;
-public abstract class lve {
-    public abstract InputFilter[] a(InputFilter[] inputFilterArr);
+    static {
+        n4c.y(n4c.p(byd.class, new wvd(1)));
+    }
 
-    public abstract void b(boolean z);
-
-    public abstract void c(boolean z);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

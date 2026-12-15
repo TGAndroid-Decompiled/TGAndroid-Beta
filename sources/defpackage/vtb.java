@@ -1,51 +1,34 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-public final class vtb extends nwa {
-    public final lp3 U;
-    public final ttb V;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class vtb extends ReplacementSpan {
+    public float a;
+    public final String b;
+    public final int c;
+    public final Paint d;
 
-    public vtb(Context context, ttb ttbVar) {
-        super(context, null);
-        this.V = ttbVar;
-        this.U = new lp3((byte) 8);
+    public vtb(int i, Paint paint, String str) {
+        this.b = str;
+        this.c = i;
+        this.d = paint;
     }
 
     @Override
-    public final boolean H() {
-        return false;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2 = (i3 + i5) / 2.0f;
+        paint.setColor(this.c);
+        float M = bm.M(19.0f) / 2.0f;
+        canvas.drawRoundRect(f, f2 - M, f + this.a + bm.M(11.33f), f2 + M, M, M, this.d);
+        canvas.drawText(this.b, bm.O(5.66f) + f, i5 - bm.M(6.0f), paint);
     }
 
     @Override
-    public final boolean I() {
-        return false;
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.V) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.save();
-            RectF rectF = bm.P;
-            rectF.set(0.0f, 0.0f, bm.M(45.0f), getHeight());
-            this.U.q(canvas, rectF, 0, 1.0f);
-            canvas.restore();
-            canvas.restore();
-            return drawChild;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(bm.q.x, 1073741824);
-        ttb ttbVar = this.V;
-        ttbVar.measure(makeMeasureSpec, i2);
-        setMeasuredDimension(View.MeasureSpec.getSize(i), ttbVar.getMeasuredHeight() + bm.M(24.0f));
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        float O = bm.O(11.33f);
+        float measureText = paint.measureText(this.b);
+        this.a = measureText;
+        return (int) (O + measureText);
     }
 }

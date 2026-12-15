@@ -16,18 +16,18 @@ public final class pj0 {
     public Object e;
     public Object f;
 
-    public pj0(Context context, mj0 mj0Var, sgc sgcVar) {
+    public pj0(Context context, mj0 mj0Var, ugc ugcVar) {
         this.a = context;
         this.c = mj0Var;
-        this.d = sgcVar;
-        this.e = new zqf(this, true);
-        this.f = new zqf(this, false);
+        this.d = ugcVar;
+        this.e = new brf(this, true);
+        this.f = new brf(this, false);
     }
 
     public final void a() {
         this.a = null;
-        if (((kea) this.f) != null) {
-            Utilities.e.a((kea) this.f);
+        if (((mea) this.f) != null) {
+            Utilities.e.a((mea) this.f);
         }
         Bitmap bitmap = (Bitmap) this.c;
         if (bitmap != null && !bitmap.isRecycled()) {
@@ -36,11 +36,11 @@ public final class pj0 {
         this.c = null;
     }
 
-    public final Bitmap b(wt5 wt5Var) {
-        if (wt5Var == null) {
+    public final Bitmap b(yt5 yt5Var) {
+        if (yt5Var == null) {
             return null;
         }
-        return c(wt5Var.c, wt5Var.a, wt5Var.e, 0, false);
+        return c(yt5Var.c, yt5Var.a, yt5Var.e, 0, false);
     }
 
     public final Bitmap c(Bitmap bitmap, String str, int i, int i2, boolean z) {
@@ -50,18 +50,18 @@ public final class pj0 {
                 if (bitmap2 != null) {
                     return bitmap2;
                 }
-                if (((kea) this.f) != null) {
+                if (((mea) this.f) != null) {
                     return null;
                 }
             }
-            if (((kea) this.f) != null) {
-                Utilities.e.a((kea) this.f);
+            if (((mea) this.f) != null) {
+                Utilities.e.a((mea) this.f);
             }
             this.a = str;
             tr3 tr3Var = Utilities.e;
-            kea keaVar = new kea(this, bitmap, i, i2, str, z);
-            this.f = keaVar;
-            tr3Var.b(keaVar);
+            mea meaVar = new mea(this, bitmap, i, i2, str, z);
+            this.f = meaVar;
+            tr3Var.b(meaVar);
             return (Bitmap) this.c;
         }
         return null;

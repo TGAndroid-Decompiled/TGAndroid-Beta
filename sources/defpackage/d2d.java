@@ -1,32 +1,26 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class d2d extends AnimatorListenerAdapter {
-    public final b32 a;
-    public final q2d b;
-    public final e2d c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+public final class d2d extends FrameLayout {
+    public final g2d a;
 
-    public d2d(e2d e2dVar, b32 b32Var, q2d q2dVar) {
-        this.c = e2dVar;
-        this.a = b32Var;
-        this.b = q2dVar;
+    public d2d(g2d g2dVar, Context context) {
+        super(context);
+        this.a = g2dVar;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        this.c.a(false);
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        this.c.a(true);
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        if (this.a != null) {
-            bm.w1(this.b);
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(-getLeft(), -getTop());
+        z4d z4dVar = this.a.j;
+        z4dVar.c(canvas);
+        canvas.restore();
+        super.dispatchDraw(canvas);
+        if (z4dVar.d()) {
+            postInvalidateOnAnimation();
         }
     }
 }

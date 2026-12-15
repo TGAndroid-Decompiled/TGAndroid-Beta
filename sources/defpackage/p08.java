@@ -1,4 +1,8 @@
 package defpackage;
-public interface p08 {
-    void a();
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+@Retention(RetentionPolicy.RUNTIME)
+public @interface p08 {
+    q96 value();
 }

@@ -1,9 +1,9 @@
 package defpackage;
-public abstract class us4 implements y7a {
-    public final y7a a;
+public abstract class us4 implements a8a {
+    public final a8a a;
 
-    public us4(y7a y7aVar) {
-        this.a = y7aVar;
+    public us4(a8a a8aVar) {
+        this.a = a8aVar;
     }
 
     @Override
@@ -17,7 +17,7 @@ public abstract class us4 implements y7a {
     }
 
     @Override
-    public x7a f(long j) {
+    public z7a f(long j) {
         return this.a.f(j);
     }
 

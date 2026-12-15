@@ -1,12 +1,17 @@
 package defpackage;
-public final class tje {
-    public final Object a;
-    public final Object b;
-    public final Object c;
+public final class tje implements iz7 {
+    public static final tje a = new Object();
 
-    public tje(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+    static {
+        n4c.y(n4c.p(byd.class, new wvd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

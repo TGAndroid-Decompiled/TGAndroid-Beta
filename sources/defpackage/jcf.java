@@ -1,17 +1,28 @@
 package defpackage;
-public final class jcf implements gz7 {
-    public static final jcf a = new Object();
+public final class jcf {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final evf e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-    static {
-        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public jcf(j8f j8fVar) {
+        this.a = j8fVar.a;
+        this.b = j8fVar.b;
+        this.c = j8fVar.c;
+        this.d = j8fVar.d;
+        this.e = (evf) j8fVar.k;
+        this.f = j8fVar.e;
+        this.g = j8fVar.f;
+        this.h = j8fVar.g;
+        this.i = j8fVar.h;
+        this.j = j8fVar.i;
+        this.k = j8fVar.j;
     }
 }

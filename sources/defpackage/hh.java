@@ -11,7 +11,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class hh implements smc {
+public final class hh implements vmc {
     public final byte a = 0;
     public final Object b;
     public final int c;
@@ -49,7 +49,7 @@ public final class hh implements smc {
                 Integer num = (Integer) obj;
                 String str = (String) obj2;
                 TL_account.reportProfilePhoto reportprofilephoto = new TL_account.reportProfilePhoto();
-                reportprofilephoto.peer = mj7.s1(i5).j1(j);
+                reportprofilephoto.peer = oj7.s1(i5).j1(j);
                 TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
                 tL_inputPhoto.id = photo.id;
                 tL_inputPhoto.file_reference = photo.file_reference;
@@ -74,71 +74,71 @@ public final class hh implements smc {
                 return;
             case 1:
                 Context context2 = (Context) obj4;
-                ayb aybVar = (ayb) obj5;
-                w25 w25Var = (w25) obj3;
-                b05 b05Var = (b05) obj;
+                cyb cybVar = (cyb) obj5;
+                y25 y25Var = (y25) obj3;
+                d05 d05Var = (d05) obj;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (b05Var != null) {
+                if (d05Var != null) {
                     int i6 = this.c;
-                    glc.h(i6);
-                    long n = si3.n(b05Var.e.peer);
+                    ilc.h(i6);
+                    long n = si3.n(d05Var.e.peer);
                     long j2 = this.d;
                     if (j2 != n && j2 != 0 && n != 0) {
-                        g00 g00Var = new g00(context2, i6, b05Var, j2, w25Var);
+                        g00 g00Var = new g00(context2, i6, d05Var, j2, y25Var);
                         if (i2 >= 0) {
-                            M0 = mj7.s1(i6).X1(Long.valueOf(n));
+                            M0 = oj7.s1(i6).X1(Long.valueOf(n));
                         } else {
-                            M0 = mj7.s1(i6).M0(Long.valueOf(-n));
+                            M0 = oj7.s1(i6).M0(Long.valueOf(-n));
                         }
                         if (i >= 0) {
-                            M02 = mj7.s1(i6).X1(Long.valueOf(j2));
+                            M02 = oj7.s1(i6).X1(Long.valueOf(j2));
                         } else {
-                            M02 = mj7.s1(i6).M0(Long.valueOf(-j2));
+                            M02 = oj7.s1(i6).M0(Long.valueOf(-j2));
                         }
-                        LinearLayout i7 = qs9.i(context2, 1);
-                        i7.addView(new s4b(context2, M0, M02), j3f.t(-1, -2, 48, 0, -4, 0, 0));
+                        LinearLayout i7 = ss9.i(context2, 1);
+                        i7.addView(new u4b(context2, M0, M02), l3f.t(-1, -2, 48, 0, -4, 0, 0));
                         TextView textView = new TextView(context2);
-                        sv7.i(textView);
-                        textView.setText(ii6.M0(2131750256, null));
-                        int i8 = eyb.d5;
-                        zu2.s(textView, i8, aybVar, 1, 20.0f);
-                        if (ii6.a0) {
+                        uv7.i(textView);
+                        textView.setText(ki6.M0(2131750256, null));
+                        int i8 = gyb.d5;
+                        zu2.s(textView, i8, cybVar, 1, 20.0f);
+                        if (ki6.a0) {
                             i3 = 5;
                         } else {
                             i3 = 3;
                         }
                         textView.setGravity(i3);
-                        if (ii6.a0) {
+                        if (ki6.a0) {
                             i4 = 5;
                         } else {
                             i4 = 3;
                         }
-                        i7.addView(textView, j3f.d(-2, -2.0f, i4 | 48, 24.0f, 19.0f, 24.0f, 2.0f));
+                        i7.addView(textView, l3f.d(-2, -2.0f, i4 | 48, 24.0f, 19.0f, 24.0f, 2.0f));
                         TextView textView2 = new TextView(context2);
-                        gzb.X(textView2, i8, aybVar);
+                        izb.X(textView2, i8, cybVar);
                         textView2.setTextSize(1, 16.0f);
-                        qs9.q(null, null, 2131750255, new Object[]{si3.s(n), si3.s(j2)}, textView2);
-                        i7.addView(textView2, j3f.t(-1, -2, 48, 24, 4, 24, 4));
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, aybVar, context2);
+                        ss9.q(null, null, 2131750255, new Object[]{si3.s(n), si3.s(j2)}, textView2);
+                        i7.addView(textView2, l3f.t(-1, -2, 48, 24, 4, 24, 4));
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cybVar, context2);
                         alertDialog$Builder.n(i7);
-                        alertDialog$Builder.j(ii6.M0(2131751730, null), new m0(g00Var, (byte) 23));
-                        alertDialog$Builder.g(ii6.M0(2131752564, null), null);
+                        alertDialog$Builder.j(ki6.M0(2131751730, null), new m0(g00Var, (byte) 23));
+                        alertDialog$Builder.g(ki6.M0(2131752564, null), null);
                         alertDialog$Builder.a.show();
                         return;
-                    } else if (b05Var.e.bid_date > 0 && !b05Var.f()) {
-                        e00 e00Var = new e00(context2, aybVar, null, b05Var);
-                        e00Var.e2 = w25Var;
+                    } else if (d05Var.e.bid_date > 0 && !d05Var.f()) {
+                        e00 e00Var = new e00(context2, cybVar, null, d05Var);
+                        e00Var.e2 = y25Var;
                         e00Var.show();
                         return;
                     } else {
-                        new p00(context2, aybVar, j2, b05Var.d, w25Var).show();
+                        new p00(context2, cybVar, j2, d05Var.d, y25Var).show();
                         return;
                     }
                 }
                 return;
             case 2:
-                fb5 fb5Var = (fb5) obj5;
-                zmc zmcVar = (zmc) obj4;
+                ib5 ib5Var = (ib5) obj5;
+                cnc cncVar = (cnc) obj4;
                 JSONObject jSONObject = (JSONObject) obj3;
                 TLRPC.Bool bool = (TLRPC.Bool) obj;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
@@ -149,35 +149,35 @@ public final class hh implements smc {
                     if (optBoolean) {
                         TL_wallet.tonConnectCloseSession tonconnectclosesession = new TL_wallet.tonConnectCloseSession();
                         tonconnectclosesession.session_id = j3;
-                        fb5Var.f.sendRequestTyped(tonconnectclosesession, new tc((byte) 0), new ua5(fb5Var, zmcVar, j3, i9, (byte) 1));
+                        ib5Var.f.sendRequestTyped(tonconnectclosesession, new tc((byte) 0), new xa5(ib5Var, cncVar, j3, i9, (byte) 1));
                         return;
                     }
-                    fb5Var.d(i9, j3, zmcVar);
+                    ib5Var.d(i9, j3, cncVar);
                     return;
                 }
-                zmcVar.a(fb5.z(tL_error2, "submitResponse"));
+                cncVar.a(ib5.z(tL_error2, "submitResponse"));
                 return;
             default:
-                a99 a99Var = (a99) obj5;
-                z89 z89Var = (z89) obj3;
+                c99 c99Var = (c99) obj5;
+                b99 b99Var = (b99) obj3;
                 TLRPC.Bool bool2 = (TLRPC.Bool) obj;
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                if (a99Var.x == ((int[]) obj4)[0]) {
-                    a99Var.x = 0;
+                if (c99Var.x == ((int[]) obj4)[0]) {
+                    c99Var.x = 0;
                 }
-                if (z89Var != null && a99.h(i5).get(j) == z89Var) {
+                if (b99Var != null && c99.h(i5).get(j) == b99Var) {
                     if (tL_error3 == null) {
-                        z89Var.b = SystemClock.elapsedRealtime();
+                        b99Var.b = SystemClock.elapsedRealtime();
                     } else {
-                        a99.h(i5).remove(j);
+                        c99.h(i5).remove(j);
                     }
                 }
                 if (tL_error3 != null) {
                     cg4.d("QrShare: setShareTheme " + tL_error3.text);
-                    if (!a99Var.F) {
-                        k99 k99Var = a99Var.b;
-                        k99Var.getClass();
-                        k99Var.d1(2131232446, ii6.M0(2131751064, null), null);
+                    if (!c99Var.F) {
+                        m99 m99Var = c99Var.b;
+                        m99Var.getClass();
+                        m99Var.d1(2131232446, ki6.M0(2131751064, null), null);
                         return;
                     }
                     return;
@@ -186,27 +186,27 @@ public final class hh implements smc {
         }
     }
 
-    public hh(fb5 fb5Var, zmc zmcVar, JSONObject jSONObject, long j, int i) {
-        this.e = fb5Var;
-        this.b = zmcVar;
+    public hh(ib5 ib5Var, cnc cncVar, JSONObject jSONObject, long j, int i) {
+        this.e = ib5Var;
+        this.b = cncVar;
         this.f = jSONObject;
         this.d = j;
         this.c = i;
     }
 
-    public hh(a99 a99Var, int[] iArr, z89 z89Var, int i, long j) {
-        this.e = a99Var;
+    public hh(c99 c99Var, int[] iArr, b99 b99Var, int i, long j) {
+        this.e = c99Var;
         this.b = iArr;
-        this.f = z89Var;
+        this.f = b99Var;
         this.c = i;
         this.d = j;
     }
 
-    public hh(Context context, ayb aybVar, int i, long j, w25 w25Var) {
+    public hh(Context context, cyb cybVar, int i, long j, y25 y25Var) {
         this.b = context;
-        this.e = aybVar;
+        this.e = cybVar;
         this.c = i;
         this.d = j;
-        this.f = w25Var;
+        this.f = y25Var;
     }
 }

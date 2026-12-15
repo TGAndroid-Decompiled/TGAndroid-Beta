@@ -1,41 +1,11 @@
 package defpackage;
+public final class iyc {
+    public String a;
+    public long b;
+    public long c = -1;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-public final class iyc extends View {
-    public final byte a;
-    public final kyc b;
-
-    public iyc(kyc kycVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = kycVar;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        int i = -1;
-        kyc kycVar = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = bm.P;
-                rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                if (!kycVar.j0) {
-                    i = kycVar.k0;
-                }
-                kycVar.j(canvas, rectF, i, 1.0f);
-                return;
-            default:
-                RectF rectF2 = bm.P;
-                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
-                if (!kycVar.j0) {
-                    i = kycVar.k0;
-                }
-                kycVar.e(canvas, rectF2, i, 1.0f);
-                return;
-        }
+    public iyc(String str, long j) {
+        this.a = str;
+        this.b = j;
     }
 }

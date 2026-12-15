@@ -1,57 +1,71 @@
 package defpackage;
 
-import java.io.File;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
+import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 public final class qu7 implements Runnable {
     public final byte a;
-    public final ru7 b;
+    public final vu7 b;
+    public final TLRPC.Message c;
 
-    public qu7(ru7 ru7Var, byte b) {
+    public qu7(vu7 vu7Var, TLRPC.Message message, byte b) {
         this.a = b;
-        this.b = ru7Var;
+        this.b = vu7Var;
+        this.c = message;
     }
 
     @Override
     public final void run() {
-        int i;
         byte b = this.a;
-        ru7 ru7Var = this.b;
+        TLRPC.Message message = this.c;
+        vu7 vu7Var = this.b;
         switch (b) {
             case 0:
-                ru7Var.f = null;
-                Utilities.e.b(new gl7(ru7Var, new ArrayList(ru7Var.b.entrySet()), (byte) 18));
+                if (vu7Var.e(message, vu7.l(vu7Var.a))) {
+                    vu7Var.b.a(message);
+                    return;
+                } else {
+                    vu7Var.b(message, new qu7(vu7Var, message, (byte) 3));
+                    return;
+                }
+            case 1:
+                vu7Var.getClass();
+                vu7Var.b(message, new qu7(vu7Var, message, (byte) 2));
+                return;
+            case 2:
+                ArrayList arrayList = vu7Var.i;
+                HashSet hashSet = vu7Var.e;
+                ps7 ps7Var = vu7Var.b;
+                String l = vu7.l(vu7Var.a);
+                if (vu7Var.e(message, l)) {
+                    ps7Var.a(message);
+                    return;
+                }
+                String a = vu7.a(message, l);
+                if (vu7Var.m((String) vu7Var.c.get(vu7.g(message)), l) && !vu7Var.f.contains(a) && !hashSet.contains(a)) {
+                    hashSet.add(a);
+                    arrayList.add(message);
+                    ps7Var.a(message);
+                    vu7Var.k = message.message.length() + vu7Var.k;
+                    if (arrayList.size() < 20 && vu7Var.k < 32000) {
+                        if (vu7Var.j == null) {
+                            da7 da7Var = new da7(vu7Var, (byte) 21);
+                            vu7Var.j = da7Var;
+                            bm.g3(da7Var, 80L);
+                            return;
+                        }
+                        return;
+                    }
+                    da7 da7Var2 = vu7Var.j;
+                    if (da7Var2 != null) {
+                        bm.r(da7Var2);
+                    }
+                    vu7Var.c();
+                    return;
+                }
                 return;
             default:
-                LinkedHashMap linkedHashMap = new LinkedHashMap();
-                try {
-                    File a = ru7Var.a();
-                    if (a.exists()) {
-                        SerializedData serializedData = new SerializedData(a);
-                        if (serializedData.readInt32(false) == 1) {
-                            i = serializedData.readInt32(false);
-                        } else {
-                            i = 0;
-                        }
-                        for (int i2 = 0; i2 < i; i2++) {
-                            String readString = serializedData.readString(false);
-                            ?? obj = new Object();
-                            obj.a = serializedData.readString(false);
-                            TLRPC.TL_textWithEntities TLdeserialize = TLRPC.TL_textWithEntities.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-                            obj.b = TLdeserialize;
-                            if (readString != null && TLdeserialize != null) {
-                                linkedHashMap.put(readString, obj);
-                            }
-                        }
-                        serializedData.cleanup();
-                    }
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                }
-                bm.f3(new gl7(ru7Var, linkedHashMap, (byte) 19));
+                vu7Var.b.a(message);
                 return;
         }
     }

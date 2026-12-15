@@ -1,144 +1,35 @@
 package defpackage;
+public abstract class ks5 {
+    public static final li9 a;
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class ks5 extends e {
-    public k7a a;
-    public int b;
-
-    @Override
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(eyb.U6));
-        hashSet.add(Integer.valueOf(eyb.X5));
-        hashSet.add(Integer.valueOf(eyb.A6));
-        hashSet.add(Integer.valueOf(eyb.v6));
-        hashSet.add(Integer.valueOf(eyb.D6));
+    static {
+        zu5 zu5Var = bv5.b;
+        Object[] objArr = new Object[192];
+        objArr[0] = "Blues";
+        objArr[1] = "Classic Rock";
+        objArr[2] = "Country";
+        objArr[3] = "Dance";
+        objArr[4] = "Disco";
+        objArr[5] = "Funk";
+        objArr[6] = "Grunge";
+        objArr[7] = "Hip-Hop";
+        objArr[8] = "Jazz";
+        objArr[9] = "Metal";
+        objArr[10] = "New Age";
+        objArr[11] = "Oldies";
+        System.arraycopy(new String[]{"Other", "Pop", "R&B", "Rap", "Reggae", "Rock", "Techno", "Industrial", "Alternative", "Ska", "Death Metal", "Pranks", "Soundtrack", "Euro-Techno", "Ambient", "Trip-Hop", "Vocal", "Jazz+Funk", "Fusion", "Trance", "Classical", "Instrumental", "Acid", "House", "Game", "Sound Clip", "Gospel", "Noise", "AlternRock", "Bass", "Soul", "Punk", "Space", "Meditative", "Instrumental Pop", "Instrumental Rock", "Ethnic", "Gothic", "Darkwave", "Techno-Industrial", "Electronic", "Pop-Folk", "Eurodance", "Dream", "Southern Rock", "Comedy", "Cult", "Gangsta", "Top 40", "Christian Rap", "Pop/Funk", "Jungle", "Native American", "Cabaret", "New Wave", "Psychadelic", "Rave", "Showtunes", "Trailer", "Lo-Fi", "Tribal", "Acid Punk", "Acid Jazz", "Polka", "Retro", "Musical", "Rock & Roll", "Hard Rock", "Folk", "Folk-Rock", "National Folk", "Swing", "Fast Fusion", "Bebob", "Latin", "Revival", "Celtic", "Bluegrass", "Avantgarde", "Gothic Rock", "Progressive Rock", "Psychedelic Rock", "Symphonic Rock", "Slow Rock", "Big Band", "Chorus", "Easy Listening", "Acoustic", "Humour", "Speech", "Chanson", "Opera", "Chamber Music", "Sonata", "Symphony", "Booty Bass", "Primus", "Porn Groove", "Satire", "Slow Jam", "Club", "Tango", "Samba", "Folklore", "Ballad", "Power Ballad", "Rhythmic Soul", "Freestyle", "Duet", "Punk Rock", "Drum Solo", "A capella", "Euro-House", "Dance Hall", "Goa", "Drum & Bass", "Club-House", "Hardcore", "Terror", "Indie", "BritPop", "Afro-Punk", "Polsk Punk", "Beat", "Christian Gangsta Rap", "Heavy Metal", "Black Metal", "Crossover", "Contemporary Christian", "Christian Rock", "Merengue", "Salsa", "Thrash Metal", "Anime", "Jpop", "Synthpop", "Abstract", "Art Rock", "Baroque", "Bhangra", "Big beat", "Breakbeat", "Chillout", "Downtempo", "Dub", "EBM", "Eclectic", "Electro", "Electroclash", "Emo", "Experimental", "Garage", "Global", "IDM", "Illbient", "Industro-Goth", "Jam Band", "Krautrock", "Leftfield", "Lounge", "Math Rock", "New Romantic", "Nu-Breakz", "Post-Punk", "Post-Rock", "Psytrance", "Shoegaze", "Space Rock", "Trop Rock", "World Music", "Neoclassical", "Audiobook", "Audio theatre", "Neue Deutsche Welle", "Podcast", "Indie-Rock", "G-Funk", "Dubstep", "Garage Rock", "Psybient"}, 0, objArr, 12, 180);
+        f6f.a(192, objArr);
+        a = bv5.o(192, objArr);
     }
 
-    @Override
-    public final View createView(Context context) {
-        this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(ii6.M0(2131751091, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new ui2(this, (byte) 29));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        u1 u1Var = new u1(context, (byte) 9);
-        u1Var.setOrientation(1);
-        k7a k7aVar = new k7a(context, u1Var, this.resourceProvider, false);
-        this.a = k7aVar;
-        k7aVar.setFillViewport(true);
-        this.a.setVerticalScrollBarEnabled(false);
-        gzb.h(eyb.U6, this.resourceProvider, this.a);
-        this.a.addView(u1Var, new FrameLayout.LayoutParams(-1, -2));
-        frameLayout.addView(this.a, j3f.c(-1.0f, -1));
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        frameLayout2.setTag(-33024);
-        frameLayout2.setPadding(0, bm.M(8.0f), 0, bm.M(12.0f));
-        u1Var.addView(frameLayout2, j3f.o(-1, -2));
-        d83 d83Var = new d83(this, context, frameLayout2, (byte) 1);
-        d83Var.setScaleType(ImageView.ScaleType.FIT_XY);
-        this.a.addOnLayoutChangeListener(new bm1(d83Var, (byte) 5));
-        frameLayout2.addView(d83Var, j3f.e(-1, -2, 1));
-        TextView textView = new TextView(context);
-        gzb.h(eyb.X5, this.resourceProvider, textView);
-        gzb.X(textView, eyb.A6, this.resourceProvider);
-        textView.setGravity(17);
-        textView.setTypeface(Typeface.MONOSPACE);
-        textView.setTextSize(1, 16.0f);
-        textView.setLineSpacing(bm.M(2.0f), 1.0f);
-        textView.setPadding(bm.M(16.0f), bm.M(16.0f), bm.M(16.0f), bm.M(16.0f));
-        u1Var.addView(textView, j3f.o(-1, -2));
-        TextView textView2 = new TextView(context);
-        textView2.setTag(-33024);
-        gzb.X(textView2, eyb.v6, this.resourceProvider);
-        gzb.G(textView2, eyb.D6, this.resourceProvider);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setLinksClickable(true);
-        textView2.setClickable(true);
-        textView2.setGravity(17);
-        textView2.setMovementMethod(new xl((byte) 2));
-        textView2.setPadding(bm.M(16.0f), bm.M(12.0f), bm.M(16.0f), bm.M(12.0f));
-        u1Var.addView(textView2, j3f.o(-1, -2));
-        TLRPC.EncryptedChat a1 = mj7.s1(this.currentAccount).a1(Integer.valueOf(this.b));
-        if (a1 != null) {
-            ls5 ls5Var = new ls5();
-            d83Var.setImageDrawable(ls5Var);
-            byte[] bArr = a1.key_hash;
-            ls5Var.a = bArr;
-            if (bArr == null) {
-                byte[] bArr2 = new byte[16];
-                System.arraycopy(Utilities.n(a1.auth_key), 0, bArr2, 0, 16);
-                ls5Var.a = bArr2;
-                a1.key_hash = bArr2;
+    public static String a(int i) {
+        if (i >= 0) {
+            li9 li9Var = a;
+            if (i < li9Var.d) {
+                return (String) li9Var.get(i);
             }
-            ls5Var.invalidateSelf();
-            TLRPC.User X1 = mj7.s1(this.currentAccount).X1(Long.valueOf(a1.user_id));
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            byte[] bArr3 = a1.key_hash;
-            if (bArr3.length > 16) {
-                String f = Utilities.f(bArr3);
-                for (int i = 0; i < 32; i++) {
-                    if (i != 0) {
-                        if (i % 8 == 0) {
-                            spannableStringBuilder.append('\n');
-                        } else if (i % 4 == 0) {
-                            spannableStringBuilder.append(' ');
-                        }
-                    }
-                    int i2 = i << 1;
-                    spannableStringBuilder.append((CharSequence) f.substring(i2, i2 + 2));
-                    if (i % 8 != 7) {
-                        spannableStringBuilder.append(' ');
-                    }
-                }
-            }
-            textView.setText(spannableStringBuilder.toString());
-            spannableStringBuilder.clear();
-            String str = X1.first_name;
-            spannableStringBuilder.append((CharSequence) bm.V2(ii6.a0("EncryptionKeyDescription", null, 2131751090, str, str)));
-            int indexOf = spannableStringBuilder.toString().indexOf("telegram.org");
-            if (indexOf != -1) {
-                spannableStringBuilder.setSpan(new oic(ii6.M0(2131751089, null), null), indexOf, indexOf + 12, 33);
-            }
-            textView2.setText(spannableStringBuilder);
+            return null;
         }
-        return this.fragmentView;
-    }
-
-    @Override
-    public final k7a getScrollViewForSimpleGlass() {
-        return this.a;
-    }
-
-    @Override
-    public final ArrayList getThemeDescriptions() {
-        return new ArrayList();
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        this.b = getArguments().getInt("chat_id");
-        return super.onFragmentCreate();
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+        return null;
     }
 }

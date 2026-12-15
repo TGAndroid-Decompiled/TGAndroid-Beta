@@ -1,7 +1,7 @@
 package defpackage;
-public final class qn0 implements u36 {
+public final class qn0 implements w36 {
     public static final qn0 a = new Object();
-    public static final mv8 b = new mv8("kotlin.Boolean", lv8.b);
+    public static final ov8 b = new ov8("kotlin.Boolean", nv8.b);
 
     @Override
     public final void b(k40 k40Var, Object obj) {
@@ -14,12 +14,12 @@ public final class qn0 implements u36 {
     }
 
     @Override
-    public final Object c(awf awfVar) {
+    public final Object c(cwf cwfVar) {
         boolean z;
         boolean z2;
-        lcc lccVar = (lcc) awfVar.d;
-        int t = lccVar.t();
-        String str = (String) lccVar.f;
+        ncc nccVar = (ncc) cwfVar.d;
+        int t = nccVar.t();
+        String str = (String) nccVar.f;
         if (t != str.length()) {
             if (str.charAt(t) == '\"') {
                 t++;
@@ -27,46 +27,46 @@ public final class qn0 implements u36 {
             } else {
                 z = false;
             }
-            int r = lccVar.r(t);
+            int r = nccVar.r(t);
             if (r < str.length() && r != -1) {
                 int i = r + 1;
                 int charAt = str.charAt(r) | ' ';
                 if (charAt != 102) {
                     if (charAt == 116) {
-                        lccVar.f(i, "rue");
+                        nccVar.f(i, "rue");
                         z2 = true;
                     } else {
-                        lcc.m(lccVar, "Expected valid boolean literal prefix, but had '" + lccVar.k() + '\'', 0, 6);
+                        ncc.m(nccVar, "Expected valid boolean literal prefix, but had '" + nccVar.k() + '\'', 0, 6);
                         throw null;
                     }
                 } else {
-                    lccVar.f(i, "alse");
+                    nccVar.f(i, "alse");
                     z2 = false;
                 }
                 if (z) {
-                    if (lccVar.b != str.length()) {
-                        if (str.charAt(lccVar.b) == '\"') {
-                            lccVar.b++;
+                    if (nccVar.b != str.length()) {
+                        if (str.charAt(nccVar.b) == '\"') {
+                            nccVar.b++;
                         } else {
-                            lcc.m(lccVar, "Expected closing quotation mark", 0, 6);
+                            ncc.m(nccVar, "Expected closing quotation mark", 0, 6);
                             throw null;
                         }
                     } else {
-                        lcc.m(lccVar, "EOF", 0, 6);
+                        ncc.m(nccVar, "EOF", 0, 6);
                         throw null;
                     }
                 }
                 return Boolean.valueOf(z2);
             }
-            lcc.m(lccVar, "EOF", 0, 6);
+            ncc.m(nccVar, "EOF", 0, 6);
             throw null;
         }
-        lcc.m(lccVar, "EOF", 0, 6);
+        ncc.m(nccVar, "EOF", 0, 6);
         throw null;
     }
 
     @Override
-    public final pha d() {
+    public final rha d() {
         return b;
     }
 }

@@ -1,36 +1,44 @@
 package defpackage;
 
+import android.graphics.Bitmap;
 import android.os.Parcel;
 import android.os.Parcelable;
+import java.util.ArrayList;
 public final class nvf extends c4 {
-    public static final Parcelable.Creator<nvf> CREATOR = new pvf((byte) 0);
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
+    public static final Parcelable.Creator<nvf> CREATOR = new wff((byte) 29);
+    public final ArrayList a;
+    public final float[] b;
+    public final Bitmap c;
+    public final ArrayList d;
 
-    public nvf(boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = z4;
-        this.e = z5;
+    public nvf(ArrayList arrayList, float[] fArr, Bitmap bitmap, ArrayList arrayList2) {
+        this.a = arrayList;
+        this.b = fArr;
+        this.c = bitmap;
+        this.d = arrayList2;
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        o9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        o9f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        o9f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        o9f.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        o9f.s(parcel, r);
+        int r = q9f.r(parcel, 20293);
+        q9f.p(parcel, 1, this.a);
+        float[] fArr = this.b;
+        if (fArr != null) {
+            int r2 = q9f.r(parcel, 2);
+            parcel.writeFloatArray(fArr);
+            q9f.s(parcel, r2);
+        }
+        q9f.k(parcel, 3, this.c, i);
+        ArrayList arrayList = this.d;
+        if (arrayList != null) {
+            int r3 = q9f.r(parcel, 4);
+            int size = arrayList.size();
+            parcel.writeInt(size);
+            for (int i2 = 0; i2 < size; i2++) {
+                parcel.writeFloat(((Float) arrayList.get(i2)).floatValue());
+            }
+            q9f.s(parcel, r3);
+        }
+        q9f.s(parcel, r);
     }
 }

@@ -22,20 +22,20 @@ public final class y34 implements Runnable {
             case 0:
                 p54 p54Var = ((z34) obj).G;
                 try {
-                    qb6 qb6Var = new qb6(p54Var.Q.getContext(), 0, f);
-                    qb6Var.a = i;
-                    p54Var.R.v0(qb6Var);
+                    sb6 sb6Var = new sb6(p54Var.Q.getContext(), 0, f);
+                    sb6Var.a = i;
+                    p54Var.R.v0(sb6Var);
                     return;
                 } catch (Exception e) {
                     cg4.g(e, true);
                     return;
                 }
             default:
-                naa naaVar = (naa) obj;
+                paa paaVar = (paa) obj;
                 try {
-                    qb6 qb6Var2 = new qb6(naaVar.i0.getContext(), 0, f);
-                    qb6Var2.a = i;
-                    naaVar.s0.v0(qb6Var2);
+                    sb6 sb6Var2 = new sb6(paaVar.i0.getContext(), 0, f);
+                    sb6Var2.a = i;
+                    paaVar.s0.v0(sb6Var2);
                     return;
                 } catch (Exception e2) {
                     cg4.g(e2, true);

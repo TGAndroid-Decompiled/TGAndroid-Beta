@@ -5,7 +5,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.View;
 import java.util.HashSet;
-public final class zy0 extends View implements xxb {
+public final class zy0 extends View implements zxb {
     public final bz0 a;
 
     public zy0(bz0 bz0Var, Context context) {
@@ -32,7 +32,7 @@ public final class zy0 extends View implements xxb {
             mz0 mz0Var = bz0Var.a;
             if (mz0Var != null) {
                 boolean z = false;
-                int e = mz0Var.e(eyb.v0(null, eyb.U6, false));
+                int e = mz0Var.e(gyb.v0(null, gyb.U6, false));
                 if (paint.getColor() != e) {
                     paint.setColor(e);
                     invalidate();

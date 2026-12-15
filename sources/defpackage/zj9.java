@@ -1,20 +1,28 @@
 package defpackage;
-public final class zj9 {
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final boolean e;
 
-    public zj9(float f, float f2, float f3, float f4) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
-        this.d = f4;
+import android.view.animation.Interpolator;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+public final class zj9 implements Iterable {
+    public final ud6 a;
+
+    public zj9(yj9 yj9Var, Interpolator interpolator, long j) {
+        this.a = new ud6(new rq4(this, yj9Var, false, (byte) 21), interpolator, j);
     }
 
-    public zj9(float f, float f2, float f3, float f4, int i) {
-        this(f, f2, f3, f4);
-        this.e = true;
+    public final void h(Object obj, boolean z) {
+        List list;
+        if (obj != null) {
+            list = Collections.singletonList(obj);
+        } else {
+            list = null;
+        }
+        this.a.m(list, z);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.a.b.iterator();
     }
 }

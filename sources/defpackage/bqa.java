@@ -1,46 +1,34 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class bqa extends vg9 {
-    public final rpa a;
-    public final spa b;
-    public final rsa c;
+import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class bqa implements ij5 {
+    public final tsa a;
 
-    public bqa(rsa rsaVar, rpa rpaVar, spa spaVar) {
-        this.c = rsaVar;
-        this.a = rpaVar;
-        this.b = spaVar;
+    public bqa(tsa tsaVar) {
+        this.a = tsaVar;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        boolean z;
-        if (i != 0) {
-            z = true;
-        } else {
-            z = false;
+    public final void a(jj5 jj5Var, long j) {
+        Bundle bundle = new Bundle();
+        bundle.putLong("chat_id", j);
+        bundle.putBoolean("just_created_chat", true);
+        jj5Var.presentFragment(new gw1(bundle), true);
+        gra graVar = this.a.S;
+        e eVar = graVar.r.y1;
+        if (graVar.n != 0) {
+            eVar.getConnectionsManager().cancelRequest(graVar.n, true);
+            graVar.n = 0;
         }
-        this.c.e1 = z;
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        int i3;
-        int i4;
-        rsa rsaVar = this.c;
-        gsa[] gsaVarArr = rsaVar.w1;
-        spa spaVar = this.b;
-        rpa rpaVar = this.a;
-        rsaVar.A(rpaVar, (eg9) recyclerView, spaVar);
-        if (i2 != 0 && ((i4 = rsaVar.n0[0].F) == 0 || i4 == 5)) {
-            gsaVarArr[0].a.isEmpty();
-        }
-        if (i2 != 0 && ((i3 = rpaVar.F) == 0 || rsa.m0(i3))) {
-            rsa.q1(rpaVar, gsaVarArr, true);
-        }
-        rpaVar.h.R0(true);
-        if (rpaVar.G != null) {
-            rpaVar.invalidate();
+        graVar.d.clear();
+        graVar.e = false;
+        graVar.h = false;
+        graVar.E(0L);
+        TLRPC.User X1 = eVar.getMessagesController().X1(Long.valueOf(graVar.F()));
+        if (X1 != null) {
+            eVar.getMessagesController().f3(X1, eVar.getClassGuid(), true, null);
         }
     }
 }

@@ -1,28 +1,38 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class mab implements RequestDelegate {
-    public final byte a;
-    public final tbb b;
+import java.nio.ByteBuffer;
+public final class mab extends dk2 {
+    public static final yl4 h;
+    public static final yl4 n;
+    public long[] f;
 
-    public mab(tbb tbbVar, byte b) {
-        this.a = b;
-        this.b = tbbVar;
+    static {
+        sb4 sb4Var = new sb4(mab.class, "StaticChunkOffsetBox.java");
+        h = sb4Var.e(sb4Var.d("getChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "", "", "[J"));
+        n = sb4Var.e(sb4Var.d("setChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "[J", "chunkOffsets", "void"));
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        tbb tbbVar = this.b;
-        switch (b) {
-            case 0:
-                tbbVar.j0(tLObject);
-                return;
-            default:
-                tbbVar.k0(tLObject);
-                return;
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = r6e.a(k1f.g(byteBuffer));
+        this.f = new long[a];
+        for (int i = 0; i < a; i++) {
+            this.f[i] = k1f.g(byteBuffer);
         }
+    }
+
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.f.length);
+        for (long j : this.f) {
+            byteBuffer.putInt((int) j);
+        }
+    }
+
+    @Override
+    public final long getContentSize() {
+        return (this.f.length << 2) + 8;
     }
 }

@@ -1,18 +1,46 @@
 package defpackage;
-public final class odf implements gz7 {
-    public static final odf a = new Object();
-    public static final se4 b = new se4("width", o40.o(l4c.p(zxd.class, new uvd(1))));
-    public static final se4 c = new se4("height", o40.o(l4c.p(zxd.class, new uvd(2))));
-    public static final se4 d = new se4("startX", o40.o(l4c.p(zxd.class, new uvd(3))));
-    public static final se4 e = new se4("startY", o40.o(l4c.p(zxd.class, new uvd(4))));
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        dsf dsfVar = (dsf) obj;
-        hz7 hz7Var = (hz7) obj2;
-        hz7Var.a(b, dsfVar.a);
-        hz7Var.a(c, dsfVar.b);
-        hz7Var.a(d, dsfVar.c);
-        hz7Var.a(e, dsfVar.d);
+import android.app.AppOpsManager;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.util.Log;
+public abstract class odf {
+    public static boolean a(Context context, int i) {
+        if (b(i, context, "com.google.android.gms")) {
+            try {
+                PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.google.android.gms", 64);
+                e75 a = e75.a(context);
+                if (packageInfo != null) {
+                    if (!e75.b(packageInfo, false)) {
+                        if (e75.b(packageInfo, true)) {
+                            if (!a75.b(a.a)) {
+                                Log.w("GoogleSignatureVerifier", "Test-keys aren't accepted on this build.");
+                                return false;
+                            }
+                        }
+                    }
+                    return true;
+                }
+            } catch (PackageManager.NameNotFoundException unused) {
+                if (Log.isLoggable("UidVerifier", 3)) {
+                    Log.d("UidVerifier", "Package manager can't find google play services package, defaulting to false");
+                }
+            }
+        }
+        return false;
+    }
+
+    public static boolean b(int i, Context context, String str) {
+        try {
+            AppOpsManager appOpsManager = (AppOpsManager) led.a(context).a.getSystemService("appops");
+            if (appOpsManager != null) {
+                appOpsManager.checkPackage(i, str);
+                return true;
+            }
+            throw new NullPointerException("context.getSystemService(Context.APP_OPS_SERVICE) is null");
+        } catch (SecurityException unused) {
+            return false;
+        }
     }
 }

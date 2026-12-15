@@ -15,7 +15,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Locale;
 import org.telegram.messenger.a;
-public final class y03 extends zf9 {
+public final class y03 extends bg9 {
     public final Context r;
     public final HashMap s = new HashMap();
     public final ArrayList w = new ArrayList();
@@ -71,8 +71,8 @@ public final class y03 extends zf9 {
             }
         }
         if (Build.VERSION.SDK_INT >= 24) {
-            if (ii6.D0().y != null) {
-                locale = ii6.D0().y;
+            if (ki6.D0().y != null) {
+                locale = ki6.D0().y;
             } else {
                 locale = Locale.getDefault();
             }
@@ -99,7 +99,7 @@ public final class y03 extends zf9 {
     }
 
     @Override
-    public final void G(eg9 eg9Var, float f, int[] iArr) {
+    public final void G(gg9 gg9Var, float f, int[] iArr) {
         iArr[0] = (int) (b() * f);
         iArr[1] = 0;
     }
@@ -133,7 +133,7 @@ public final class y03 extends zf9 {
     }
 
     @Override
-    public final boolean V(int i, int i2, fh9 fh9Var) {
+    public final boolean V(int i, int i2, hh9 hh9Var) {
         if (i2 < ((ArrayList) this.s.get(this.w.get(i))).size()) {
             return true;
         }
@@ -141,16 +141,16 @@ public final class y03 extends zf9 {
     }
 
     @Override
-    public final void W(int i, int i2, fh9 fh9Var) {
-        if (fh9Var.f == 0) {
+    public final void W(int i, int i2, hh9 hh9Var) {
+        if (hh9Var.f == 0) {
             x03 x03Var = (x03) ((ArrayList) this.s.get(this.w.get(i))).get(i2);
-            wwb wwbVar = (wwb) fh9Var.a;
+            ywb ywbVar = (ywb) hh9Var.a;
             String str = null;
-            CharSequence m = ry3.m(b13.b0(x03Var), wwbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
+            CharSequence m = ry3.m(b13.b0(x03Var), ywbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
             if (this.x.h) {
                 str = "+" + x03Var.c;
             }
-            wwbVar.c(m, str, false, false);
+            ywbVar.c(m, str, false, false);
         }
     }
 
@@ -169,7 +169,7 @@ public final class y03 extends zf9 {
     }
 
     @Override
-    public final fh9 x(ViewGroup viewGroup, int i) {
+    public final hh9 x(ViewGroup viewGroup, int i) {
         View a0;
         Context context = this.r;
         if (i != 0) {
@@ -178,6 +178,6 @@ public final class y03 extends zf9 {
         } else {
             a0 = b13.a0(context);
         }
-        return new fh9(a0);
+        return new hh9(a0);
     }
 }

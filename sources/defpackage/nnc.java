@@ -1,59 +1,43 @@
 package defpackage;
+public final class nnc {
+    public float a;
+    public float b;
+    public float c;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class nnc extends c4 {
-    public static final Parcelable.Creator<nnc> CREATOR = new k5e((byte) 7);
-    public final String a;
-    public final String b;
-
-    public nnc(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public nnc(float f) {
+        d(f);
     }
 
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            String str = this.a;
-            if (str != null) {
-                jSONObject.put("adTagUrl", str);
-            }
-            String str2 = this.b;
-            if (str2 != null) {
-                jSONObject.put("adsResponse", str2);
-            }
-        } catch (JSONException unused) {
-        }
-        return jSONObject;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof nnc)) {
-            return false;
-        }
-        nnc nncVar = (nnc) obj;
-        if (ef1.d(this.a, nncVar.a) && ef1.d(this.b, nncVar.b)) {
+    public final boolean a(float f) {
+        float f2 = this.b;
+        float z = jo4.z(this.c, f2, f, f2);
+        if (this.a != z) {
+            this.a = z;
             return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    public final boolean b(float f) {
+        if (this.c != f) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.l(parcel, 2, this.a);
-        o9f.l(parcel, 3, this.b);
-        o9f.s(parcel, r);
+    public final void c(boolean z) {
+        if (z) {
+            float f = this.c;
+            this.a = f;
+            this.b = f;
+            return;
+        }
+        this.b = this.a;
+    }
+
+    public final void d(float f) {
+        this.b = f;
+        this.c = f;
+        this.a = f;
     }
 }

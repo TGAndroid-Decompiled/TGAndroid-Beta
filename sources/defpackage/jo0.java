@@ -6,22 +6,22 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
 import android.view.MotionEvent;
-public final class jo0 extends ftc {
+public final class jo0 extends htc {
     private final Path W;
     public final Paint a0;
     public boolean b0;
     public boolean c0;
     public final boolean d0;
-    public final sba e0;
-    public final ayb f0;
+    public final uba e0;
+    public final cyb f0;
     public final jp0 g0;
     public final mo0 h0;
 
-    public jo0(mo0 mo0Var, Context context, sba sbaVar, ayb aybVar, jp0 jp0Var) {
+    public jo0(mo0 mo0Var, Context context, uba ubaVar, cyb cybVar, jp0 jp0Var) {
         super(context, null);
         this.h0 = mo0Var;
-        this.e0 = sbaVar;
-        this.f0 = aybVar;
+        this.e0 = ubaVar;
+        this.f0 = cybVar;
         this.g0 = jp0Var;
         this.W = new Path();
         this.a0 = new Paint(1);
@@ -43,7 +43,7 @@ public final class jo0 extends ftc {
         float f;
         mo0 mo0Var = this.h0;
         jo0 jo0Var = mo0Var.h1;
-        int u0 = eyb.u0(eyb.b5, this.f0);
+        int u0 = gyb.u0(gyb.b5, this.f0);
         Paint paint = this.a0;
         paint.setColor(u0);
         if (this.b0) {
@@ -56,9 +56,9 @@ public final class jo0 extends ftc {
                 i = 0;
             }
             int M = bm.M(10.0f) + Math.max(i3, i4 - i);
-            sba sbaVar = this.e0;
-            int i5 = sbaVar.k2;
-            if (sbaVar.d2.c == 1.0f) {
+            uba ubaVar = this.e0;
+            int i5 = ubaVar.k2;
+            if (ubaVar.d2.c == 1.0f) {
                 i2 = bm.m;
             } else {
                 i2 = 0;

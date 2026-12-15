@@ -6,7 +6,7 @@ import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.view.ViewTreeObserver;
 import android.widget.ListAdapter;
-public final class cr extends je6 implements er {
+public final class cr extends le6 implements er {
     public CharSequence T;
     public zq U;
     public final Rect V;
@@ -82,7 +82,7 @@ public final class cr extends je6 implements er {
         Rect rect = frVar.n;
         if (background != null) {
             background.getPadding(rect);
-            if (ptc.a(frVar)) {
+            if (rtc.a(frVar)) {
                 i = rect.right;
             } else {
                 i = -rect.left;
@@ -108,7 +108,7 @@ public final class cr extends je6 implements er {
         } else {
             q(i3);
         }
-        if (ptc.a(frVar)) {
+        if (rtc.a(frVar)) {
             i2 = (((width - paddingRight) - this.e) - this.W) + i;
         } else {
             i2 = paddingLeft + this.W + i;

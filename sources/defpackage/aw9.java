@@ -1,36 +1,27 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class aw9 extends c4 {
-    public static final Parcelable.Creator<aw9> CREATOR = new okd((byte) 17);
-    public final int a;
-    public final boolean b;
-    public final boolean c;
-    public final int d;
-    public final int e;
+import org.json.JSONObject;
+public abstract class aw9 {
+    public static final xl4 a;
 
-    public aw9(int i, int i2, int i3, boolean z, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = z2;
-        this.d = i2;
-        this.e = i3;
+    static {
+        k36 k36Var = new k36();
+        x80 x80Var = x80.a;
+        k36Var.a(aw9.class, x80Var);
+        k36Var.a(tb0.class, x80Var);
+        a = new xl4(k36Var, (byte) 12);
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        o9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        o9f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        o9f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        o9f.q(parcel, 5, 4);
-        parcel.writeInt(this.e);
-        o9f.s(parcel, r);
+    public static tb0 a(String str) {
+        JSONObject jSONObject = new JSONObject(str);
+        String string = jSONObject.getString("rolloutId");
+        String string2 = jSONObject.getString("parameterKey");
+        String string3 = jSONObject.getString("parameterValue");
+        String string4 = jSONObject.getString("variantId");
+        long j = jSONObject.getLong("templateVersion");
+        if (string3.length() > 256) {
+            string3 = string3.substring(0, 256);
+        }
+        return new tb0(string, string2, string3, string4, j);
     }
 }

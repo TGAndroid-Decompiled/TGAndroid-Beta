@@ -1,9 +1,17 @@
 package defpackage;
+public final class p4e implements iz7 {
+    public static final p4e a = new Object();
 
-import android.graphics.Canvas;
-public abstract class p4e {
-    public abstract void b(Canvas canvas, e55 e55Var);
+    static {
+        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)));
+    }
 
-    public void a() {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

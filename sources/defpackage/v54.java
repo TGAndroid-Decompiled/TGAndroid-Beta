@@ -31,7 +31,7 @@ public final class v54 implements d03, Serializable {
     }
 
     @Override
-    public final Object fold(Object obj, hw4 hw4Var) {
+    public final Object fold(Object obj, jw4 jw4Var) {
         return obj;
     }
 }

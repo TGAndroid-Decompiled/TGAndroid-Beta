@@ -42,7 +42,7 @@ public final class v90 {
         if ((this.m & 4) == 0) {
             sb.append(" generatorType");
         }
-        trb.b(zu2.m("Missing required properties:", sb));
+        vrb.b(zu2.m("Missing required properties:", sb));
         return null;
     }
 }

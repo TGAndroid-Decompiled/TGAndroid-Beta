@@ -1,36 +1,101 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.b;
+import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
-public final class g85 implements umc {
-    public final c a;
-    public final kp1 b;
-    public final rga c;
-    public final bb7 d;
-    public final TL_wallet.walletTransaction e;
-    public final String f;
-    public final b g;
-    public final long h;
-    public final TLRPC.User i;
-    public final x85 j;
+public final class g85 implements Runnable {
+    public final byte a;
+    public final c b;
+    public final boolean[] c;
+    public final vmc d;
+    public final hb5 e;
 
-    public g85(c cVar, kp1 kp1Var, rga rgaVar, bb7 bb7Var, TL_wallet.walletTransaction wallettransaction, String str, b bVar, long j, TLRPC.User user, x85 x85Var) {
-        this.a = cVar;
-        this.b = kp1Var;
-        this.c = rgaVar;
-        this.d = bb7Var;
-        this.e = wallettransaction;
-        this.f = str;
-        this.g = bVar;
-        this.h = j;
-        this.i = user;
-        this.j = x85Var;
+    public g85(c cVar, boolean[] zArr, vmc vmcVar, hb5 hb5Var, byte b) {
+        this.a = b;
+        this.b = cVar;
+        this.c = zArr;
+        this.d = vmcVar;
+        this.e = hb5Var;
     }
 
     @Override
-    public final void a(java.lang.Object r27, java.lang.Object r28, java.lang.Object r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g85.a(java.lang.Object, java.lang.Object, java.lang.Object):void");
+    public final void run() {
+        byte b = this.a;
+        hb5 hb5Var = this.e;
+        final vmc vmcVar = this.d;
+        final boolean[] zArr = this.c;
+        c cVar = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    WalletEngine2 walletEngine2 = cVar.b;
+                    if (walletEngine2 == null) {
+                        vmcVar.a(null, "NULL_ENGINE");
+                        return;
+                    } else {
+                        walletEngine2.previewTonConnect(hb5Var, new vmc() {
+                            @Override
+                            public final void a(Object obj, Object obj2) {
+                                byte b2 = r1;
+                                vmc vmcVar2 = vmcVar;
+                                boolean[] zArr2 = zArr;
+                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                                String str = (String) obj2;
+                                switch (b2) {
+                                    case 0:
+                                        if (!zArr2[0]) {
+                                            vmcVar2.a(wallettransaction, str);
+                                            return;
+                                        }
+                                        return;
+                                    default:
+                                        if (!zArr2[0]) {
+                                            vmcVar2.a(wallettransaction, str);
+                                            return;
+                                        }
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                    }
+                }
+                return;
+            default:
+                if (!zArr[0]) {
+                    WalletEngine2 walletEngine22 = cVar.b;
+                    if (walletEngine22 == null) {
+                        vmcVar.a(null, "NULL_ENGINE");
+                        return;
+                    } else {
+                        walletEngine22.previewTonConnect(hb5Var, new vmc() {
+                            @Override
+                            public final void a(Object obj, Object obj2) {
+                                byte b2 = r1;
+                                vmc vmcVar2 = vmcVar;
+                                boolean[] zArr2 = zArr;
+                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                                String str = (String) obj2;
+                                switch (b2) {
+                                    case 0:
+                                        if (!zArr2[0]) {
+                                            vmcVar2.a(wallettransaction, str);
+                                            return;
+                                        }
+                                        return;
+                                    default:
+                                        if (!zArr2[0]) {
+                                            vmcVar2.a(wallettransaction, str);
+                                            return;
+                                        }
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                    }
+                }
+                return;
+        }
     }
 }

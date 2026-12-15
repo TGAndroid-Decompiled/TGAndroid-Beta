@@ -11,7 +11,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.Executor;
-public final class f43 implements tv4 {
+public final class f43 implements vv4 {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -30,7 +30,7 @@ public final class f43 implements tv4 {
     public final Object invoke(Object obj) {
         Object obj2;
         byte b = this.a;
-        ojc ojcVar = ojc.a;
+        qjc qjcVar = qjc.a;
         Object obj3 = this.d;
         Object obj4 = this.c;
         Object obj5 = this.e;
@@ -51,7 +51,7 @@ public final class f43 implements tv4 {
                         if (!y53.a(cancellationSignal)) {
                             executor.execute(new d43(a53Var, (byte) 1));
                         }
-                        return ojcVar;
+                        return qjcVar;
                     }
                 } else {
                     Intent intent = new Intent(context, HiddenActivity.class);
@@ -66,20 +66,20 @@ public final class f43 implements tv4 {
                             if (executor2 != null) {
                                 executor2.execute(new e43(k43Var, (byte) 0));
                             } else {
-                                ey5.e("executor");
+                                gy5.e("executor");
                                 throw null;
                             }
                         }
                     }
                 }
                 if (v33Var != null) {
-                    w33 a = jqe.a(v33Var.a, v33Var.b);
+                    w33 a = lqe.a(v33Var.a, v33Var.b);
                     if (a instanceof n43) {
                         CredentialProviderPlayServicesImpl.Companion.getClass();
                         if (!y53.a(cancellationSignal)) {
                             executor.execute(new ty2(a53Var, (n43) a, (byte) 9));
                         }
-                        return ojcVar;
+                        return qjcVar;
                     }
                 }
                 if (pendingIntent == null) {
@@ -88,19 +88,19 @@ public final class f43 implements tv4 {
                         executor.execute(new d43(a53Var, (byte) 0));
                     }
                 }
-                return ojcVar;
+                return qjcVar;
             case 1:
                 CancellationSignal cancellationSignal2 = (CancellationSignal) obj6;
-                nz4 nz4Var = (nz4) obj5;
-                Context context2 = nz4Var.e;
+                pz4 pz4Var = (pz4) obj5;
+                Context context2 = pz4Var.e;
                 Executor executor3 = (Executor) obj4;
                 a53 a53Var2 = (a53) obj3;
-                gf8 gf8Var = (gf8) obj;
+                if8 if8Var = (if8) obj;
                 CredentialProviderPlayServicesImpl.Companion.getClass();
                 if (!y53.a(cancellationSignal2)) {
                     Intent intent2 = new Intent(context2, HiddenActivity.class);
-                    k53.a(nz4Var.i, intent2, "BEGIN_SIGN_IN");
-                    intent2.putExtra("EXTRA_FLOW_PENDING_INTENT", gf8Var.a);
+                    k53.a(pz4Var.i, intent2, "BEGIN_SIGN_IN");
+                    intent2.putExtra("EXTRA_FLOW_PENDING_INTENT", if8Var.a);
                     try {
                         context2.startActivity(intent2);
                     } catch (Exception unused2) {
@@ -110,37 +110,37 @@ public final class f43 implements tv4 {
                         }
                     }
                 }
-                return ojcVar;
+                return qjcVar;
             default:
                 String str = (String) obj5;
                 String str2 = (String) obj4;
-                us8 us8Var = (us8) obj3;
-                eq7 eq7Var = (eq7) obj;
-                ((em5) obj6).getClass();
-                us8 us8Var2 = em5.c;
-                us8 us8Var3 = em5.d;
+                ws8 ws8Var = (ws8) obj3;
+                gq7 gq7Var = (gq7) obj;
+                ((gm5) obj6).getClass();
+                ws8 ws8Var2 = gm5.c;
+                ws8 ws8Var3 = gm5.d;
                 String str3 = "";
-                if (((String) s1f.a(eq7Var, us8Var3, "")).equals(str)) {
-                    us8 d = em5.d(eq7Var, str);
+                if (((String) u1f.a(gq7Var, ws8Var3, "")).equals(str)) {
+                    ws8 d = gm5.d(gq7Var, str);
                     if (d != null && !d.a.equals(str2)) {
-                        em5.f(eq7Var, str);
-                        HashSet hashSet = new HashSet((Collection) s1f.a(eq7Var, us8Var, new HashSet()));
+                        gm5.f(gq7Var, str);
+                        HashSet hashSet = new HashSet((Collection) u1f.a(gq7Var, ws8Var, new HashSet()));
                         hashSet.add(str);
-                        eq7Var.d(us8Var, hashSet);
+                        gq7Var.d(ws8Var, hashSet);
                     }
                     return null;
                 }
-                long longValue = ((Long) s1f.a(eq7Var, us8Var2, 0L)).longValue();
+                long longValue = ((Long) u1f.a(gq7Var, ws8Var2, 0L)).longValue();
                 if (longValue + 1 == 30) {
-                    long longValue2 = ((Long) s1f.a(eq7Var, us8Var2, 0L)).longValue();
+                    long longValue2 = ((Long) u1f.a(gq7Var, ws8Var2, 0L)).longValue();
                     Set hashSet2 = new HashSet();
                     String str4 = null;
-                    for (Map.Entry entry : eq7Var.a().entrySet()) {
+                    for (Map.Entry entry : gq7Var.a().entrySet()) {
                         if (entry.getValue() instanceof Set) {
                             Set<String> set = (Set) entry.getValue();
                             for (String str5 : set) {
                                 if (str4 == null || str4.compareTo(str5) > 0) {
-                                    str3 = ((us8) entry.getKey()).a;
+                                    str3 = ((ws8) entry.getKey()).a;
                                     str4 = str5;
                                     hashSet2 = set;
                                 }
@@ -151,17 +151,17 @@ public final class f43 implements tv4 {
                     HashSet hashSet3 = new HashSet(hashSet2);
                     hashSet3.remove(str4);
                     str3.getClass();
-                    eq7Var.d(new us8(str3), hashSet3);
+                    gq7Var.d(new ws8(str3), hashSet3);
                     longValue = longValue2 - 1;
-                    eq7Var.d(us8Var2, Long.valueOf(longValue));
+                    gq7Var.d(ws8Var2, Long.valueOf(longValue));
                 } else {
                     obj2 = null;
                 }
-                HashSet hashSet4 = new HashSet((Collection) s1f.a(eq7Var, us8Var, new HashSet()));
+                HashSet hashSet4 = new HashSet((Collection) u1f.a(gq7Var, ws8Var, new HashSet()));
                 hashSet4.add(str);
-                eq7Var.d(us8Var, hashSet4);
-                eq7Var.d(us8Var2, Long.valueOf(longValue + 1));
-                eq7Var.d(us8Var3, str);
+                gq7Var.d(ws8Var, hashSet4);
+                gq7Var.d(ws8Var2, Long.valueOf(longValue + 1));
+                gq7Var.d(ws8Var3, str);
                 return obj2;
         }
     }

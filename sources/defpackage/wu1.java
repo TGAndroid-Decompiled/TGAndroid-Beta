@@ -8,15 +8,15 @@ import java.util.List;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
-public final class wu1 implements vl8 {
+public final class wu1 implements xl8 {
     public final TL_iv.RichMessage a;
     public final ArrayList b;
-    public final bb7 c;
+    public final db7 c;
 
-    public wu1(TL_iv.RichMessage richMessage, ArrayList arrayList, bb7 bb7Var) {
+    public wu1(TL_iv.RichMessage richMessage, ArrayList arrayList, db7 db7Var) {
         this.a = richMessage;
         this.b = arrayList;
-        this.c = bb7Var;
+        this.c = db7Var;
     }
 
     @Override
@@ -28,7 +28,7 @@ public final class wu1 implements vl8 {
                 if (pageBlock instanceof TL_iv.pageBlockVideo) {
                     TLRPC.Document b = zx.b(this.a, ((TL_iv.pageBlockVideo) pageBlock).video_id);
                     if (b != null) {
-                        return bb7.M4(b);
+                        return db7.M4(b);
                     }
                     return false;
                 }
@@ -148,29 +148,29 @@ public final class wu1 implements vl8 {
 
     @Override
     public final void h(TL_iv.PageBlock pageBlock) {
-        du9 du9Var = this.c.y2;
-        if (du9Var != null) {
-            ArrayList arrayList = du9Var.g;
+        gu9 gu9Var = this.c.y2;
+        if (gu9Var != null) {
+            ArrayList arrayList = gu9Var.g;
             if (pageBlock != null) {
                 for (int i = 0; i < arrayList.size(); i++) {
-                    zs9 zs9Var = (zs9) arrayList.get(i);
-                    if (zs9Var instanceof qt9) {
-                        qt9 qt9Var = (qt9) zs9Var;
-                        ArrayList arrayList2 = qt9Var.a0;
+                    bt9 bt9Var = (bt9) arrayList.get(i);
+                    if (bt9Var instanceof st9) {
+                        st9 st9Var = (st9) bt9Var;
+                        ArrayList arrayList2 = st9Var.a0;
                         for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                            if (((ts9) arrayList2.get(i2)).b == pageBlock) {
+                            if (((vs9) arrayList2.get(i2)).b == pageBlock) {
                                 int max = Math.max(0, Math.min(i2, arrayList2.size() - 1));
-                                ValueAnimator valueAnimator = qt9Var.n0;
+                                ValueAnimator valueAnimator = st9Var.n0;
                                 if (valueAnimator != null) {
                                     valueAnimator.cancel();
-                                    qt9Var.n0 = null;
+                                    st9Var.n0 = null;
                                 }
-                                if (qt9Var.d0 != max || qt9Var.e0 != 0.0f) {
-                                    qt9Var.d0 = max;
-                                    qt9Var.e0 = 0.0f;
-                                    qt9Var.f0 = false;
-                                    qt9Var.g0 = false;
-                                    View view = qt9Var.Y;
+                                if (st9Var.d0 != max || st9Var.e0 != 0.0f) {
+                                    st9Var.d0 = max;
+                                    st9Var.e0 = 0.0f;
+                                    st9Var.f0 = false;
+                                    st9Var.g0 = false;
+                                    View view = st9Var.Y;
                                     if (view != null) {
                                         view.invalidate();
                                         return;

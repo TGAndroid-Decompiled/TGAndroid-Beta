@@ -4,8 +4,8 @@ import android.app.Activity;
 public final class er1 extends lm1 {
     public final gw1 y0;
 
-    public er1(gw1 gw1Var, ayb aybVar, Activity activity) {
-        super(aybVar, activity, false);
+    public er1(gw1 gw1Var, cyb cybVar, Activity activity) {
+        super(cybVar, activity, false);
         this.y0 = gw1Var;
     }
 

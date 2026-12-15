@@ -1,58 +1,17 @@
 package defpackage;
+public final class nle implements iz7 {
+    public static final nle a = new Object();
 
-import java.util.Iterator;
-import java.util.Map;
-public final class nle extends jke {
-    public final transient and s;
-    public final transient Object[] w;
-    public final transient int x;
-
-    public nle(and andVar, Object[] objArr, int i) {
-        super((byte) 5);
-        this.s = andVar;
-        this.w = objArr;
-        this.x = i;
-    }
-
-    public final nje A() {
-        return new hle(this);
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.s.get(key))) {
-                return true;
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        nje njeVar = this.n;
-        if (njeVar == null) {
-            njeVar = A();
-            this.n = njeVar;
-        }
-        return njeVar.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        nje njeVar = this.n;
-        if (njeVar == null) {
-            njeVar = A();
-            this.n = njeVar;
-        }
-        return njeVar.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.x;
+        throw new ClassCastException();
     }
 }

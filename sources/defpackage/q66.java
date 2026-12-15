@@ -2,49 +2,123 @@ package defpackage;
 
 import android.os.Bundle;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 public final class q66 implements Runnable {
     public final byte a = 1;
     public final LaunchActivity b;
-    public final byte[] c;
+    public final TLObject c;
     public final int d;
-    public final Integer e;
-    public final String f;
-    public final int h;
-    public final long n;
-    public final Object r;
-    public final Object s;
-    public final Object w;
+    public final String e;
+    public final TLRPC.TL_error f;
+    public final d86 h;
 
-    public q66(LaunchActivity launchActivity, Bundle bundle, byte[] bArr, int i, Integer num, String str, int i2, long j, su suVar, e eVar) {
+    public q66(LaunchActivity launchActivity, TLObject tLObject, int i, String str, TLRPC.TL_error tL_error, d86 d86Var) {
         this.b = launchActivity;
-        this.r = bundle;
-        this.c = bArr;
+        this.c = tLObject;
         this.d = i;
-        this.e = num;
-        this.f = str;
-        this.h = i2;
-        this.n = j;
-        this.s = suVar;
-        this.w = eVar;
+        this.e = str;
+        this.f = tL_error;
+        this.h = d86Var;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q66.run():void");
+        m41 b0;
+        int i;
+        int i2;
+        String str;
+        byte b = this.a;
+        d86 d86Var = this.h;
+        TLRPC.TL_error tL_error = this.f;
+        String str2 = this.e;
+        TLObject tLObject = this.c;
+        switch (b) {
+            case 0:
+                String str3 = LaunchActivity.D1;
+                if (tL_error != null) {
+                    e S = LaunchActivity.S();
+                    if (S != null) {
+                        if ("STARGIFT_ALREADY_BURNED".equalsIgnoreCase(tL_error.text)) {
+                            b0 = m41.b0(S);
+                            i = 2131624021;
+                            i2 = 2131743438;
+                        } else {
+                            b0 = m41.b0(S);
+                            i = 2131624012;
+                            i2 = 2131743439;
+                        }
+                        zu2.u(null, i2, b0, i, 36);
+                    } else {
+                        return;
+                    }
+                } else if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
+                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
+                    LaunchActivity launchActivity = this.b;
+                    oj7.s1(launchActivity.P).k4(tL_payments_uniqueStarGift.users, false);
+                    oj7.s1(launchActivity.P).d4(tL_payments_uniqueStarGift.chats, false);
+                    e S2 = LaunchActivity.S();
+                    TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
+                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                        v4b v4bVar = new v4b(launchActivity, this.d, 0L, null, null);
+                        v4bVar.i2(str2, (TL_stars.TL_starGiftUnique) starGift, null);
+                        if (S2 != null) {
+                            if (S2.getLastStoryViewer() != null && S2.getLastStoryViewer().K0) {
+                                S2.getLastStoryViewer().t(v4bVar);
+                            } else {
+                                S2.showDialog(v4bVar);
+                            }
+                        } else {
+                            v4bVar.show();
+                        }
+                    }
+                }
+                try {
+                    d86Var.run();
+                    return;
+                } catch (Exception e) {
+                    cg4.g(e, true);
+                    return;
+                }
+            default:
+                String str4 = LaunchActivity.D1;
+                boolean z = tLObject instanceof TLRPC.User;
+                LaunchActivity launchActivity2 = this.b;
+                if (z) {
+                    TLRPC.User user = (TLRPC.User) tLObject;
+                    oj7.s1(this.d).j4(user, false, false);
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("user_id", user.id);
+                    launchActivity2.t0(new gw1(bundle));
+                } else {
+                    StringBuilder p = ft8.p("cant import contact token. token=", str2, " err=");
+                    if (tL_error == null) {
+                        str = null;
+                    } else {
+                        str = tL_error.text;
+                    }
+                    p.append(str);
+                    cg4.d(p.toString());
+                    n4c.x(null, 2131747780, m41.b0((e) o40.h(1, launchActivity2.e0)), null);
+                }
+                try {
+                    d86Var.run();
+                    return;
+                } catch (Exception e2) {
+                    cg4.g(e2, true);
+                    return;
+                }
+        }
     }
 
-    public q66(LaunchActivity launchActivity, TLObject tLObject, Integer num, Integer num2, byte[] bArr, long j, Runnable runnable, String str, int i, int i2) {
+    public q66(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, String str, d86 d86Var) {
         this.b = launchActivity;
-        this.r = tLObject;
-        this.e = num;
-        this.s = num2;
-        this.c = bArr;
-        this.n = j;
-        this.w = runnable;
-        this.f = str;
+        this.f = tL_error;
+        this.c = tLObject;
         this.d = i;
-        this.h = i2;
+        this.e = str;
+        this.h = d86Var;
     }
 }

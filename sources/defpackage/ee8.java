@@ -1,68 +1,175 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-public final class ee8 extends una {
-    public final ff8 Q2;
+import org.telegram.tgnet.tl.TL_stories;
+public final class ee8 implements v22 {
+    public final hf8 a;
 
-    public ee8(ff8 ff8Var, Context context, String str, String str2, boolean z, yv0 yv0Var) {
-        super(context, null, null, str, null, false, str2, null, false, false, z, null, yv0Var);
-        this.Q2 = ff8Var;
+    public ee8(hf8 hf8Var) {
+        this.a = hf8Var;
     }
 
     @Override
-    public final void F() {
-        super.F();
-        this.Q2.A2 = null;
+    public final void A(p1 p1Var) {
+        uv7.f(this.a.d2).d(p1Var);
     }
 
     @Override
-    public final void G0(uo6 uo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+    public final void C1(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        TL_stories.StoryItem storyItem;
+        boolean z5;
+        boolean z6;
+        k5 accountInstance;
+        int i4;
         String str;
-        if (!z) {
-            return;
-        }
-        ff8 ff8Var = this.Q2;
-        m41 m41Var = new m41(ff8Var.D0, this.H0);
-        if (uo6Var.m() == 1) {
-            long j = uo6Var.j(0);
-            if (j == glc.h(this.a).n) {
-                e41 G = m41Var.G(2131624188, 5000, bm.V2(ii6.a0(null, null, 2131744020, new Object[0])));
-                G.s = false;
-                G.j();
-            } else {
-                int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                int i3 = this.a;
-                if (i2 < 0) {
-                    TLRPC.Chat M0 = mj7.s1(i3).M0(Long.valueOf(-j));
-                    if (tL_forumTopic != null) {
-                        str = tL_forumTopic.title;
-                    } else {
-                        str = M0.title;
-                    }
-                    e41 G2 = m41Var.G(2131624029, 5000, bm.V2(ii6.a0(null, null, 2131744033, str)));
-                    G2.s = false;
-                    G2.j();
-                } else {
-                    e41 G3 = m41Var.G(2131624029, 5000, bm.V2(ii6.a0(null, null, 2131744033, mj7.s1(i3).X1(Long.valueOf(j)).first_name)));
-                    G3.s = false;
-                    G3.j();
+        String str2;
+        hf8 hf8Var = this.a;
+        if (hf8Var.k0.n0 && (storyItem = hf8Var.p1.a) != null && !(storyItem instanceof TL_stories.TL_storyItemSkipped)) {
+            if (i != 8 && i != 7 && (i != 4 || hf8Var.j2.p1.getSelectedPhotos().isEmpty())) {
+                o51 o51Var = hf8Var.j2;
+                if (o51Var != null) {
+                    o51Var.Y(i);
+                    return;
                 }
+                return;
             }
-        } else {
-            e41 Q = m41Var.Q(2131624029, 36, bm.V2(ii6.G(uo6Var.m(), "StorySharedToManyChats", Integer.valueOf(uo6Var.m()))));
-            Q.s = false;
-            Q.j();
-        }
-        try {
-            ff8Var.performHapticFeedback(3);
-        } catch (Exception unused) {
+            boolean z7 = true;
+            if (i != 8) {
+                hf8Var.j2.W(true);
+            }
+            HashMap<Object, Object> selectedPhotos = hf8Var.j2.p1.getSelectedPhotos();
+            ArrayList<Object> selectedPhotosOrder = hf8Var.j2.p1.getSelectedPhotosOrder();
+            if (!selectedPhotos.isEmpty()) {
+                int i5 = 0;
+                int i6 = 0;
+                while (i6 < Math.ceil(selectedPhotos.size() / 10.0f)) {
+                    int i7 = i6 * 10;
+                    int min = Math.min(10, selectedPhotos.size() - i7);
+                    ArrayList arrayList = new ArrayList();
+                    for (int i8 = i5; i8 < min; i8++) {
+                        int i9 = i7 + i8;
+                        if (i9 < selectedPhotosOrder.size()) {
+                            wu6 wu6Var = (wu6) selectedPhotos.get(selectedPhotosOrder.get(i9));
+                            ?? obj = new Object();
+                            boolean z8 = wu6Var.b;
+                            if (!z8 && (str2 = wu6Var.h) != null) {
+                                obj.c = str2;
+                            } else {
+                                String str3 = wu6Var.I;
+                                if (str3 != null) {
+                                    obj.c = str3;
+                                }
+                            }
+                            obj.e = wu6Var.c;
+                            obj.f = wu6Var.g;
+                            obj.o = z8;
+                            CharSequence charSequence = wu6Var.a;
+                            if (charSequence != null) {
+                                str = charSequence.toString();
+                            } else {
+                                str = null;
+                            }
+                            obj.d = str;
+                            obj.i = wu6Var.n;
+                            obj.j = wu6Var.r;
+                            obj.h = wu6Var.x;
+                            obj.k = wu6Var.s;
+                            obj.r = wu6Var.L;
+                            obj.t = tga.h(wu6Var.a);
+                            obj.u = wu6Var.M;
+                            arrayList.add(obj);
+                            wu6Var.e();
+                        }
+                    }
+                    if (i6 == 0) {
+                        z6 = ((sga) arrayList.get(i5)).t;
+                    } else {
+                        z6 = i5;
+                    }
+                    HashMap<Object, Object> hashMap = selectedPhotos;
+                    accountInstance = hf8Var.getAccountInstance();
+                    ArrayList<Object> arrayList2 = selectedPhotosOrder;
+                    boolean z9 = i5;
+                    long j3 = hf8Var.c1;
+                    if (i != 4 && !z4) {
+                        i4 = z9 ? 1 : 0;
+                    } else {
+                        i4 = z9 ? 1 : 0;
+                        z9 = 1;
+                    }
+                    tga.W(accountInstance, arrayList, j3, null, null, storyItem, null, z9, z, null, null, z2, i2, i3, z6, null, null, 0L, false, 0L, hf8Var.C1.getSendMonoForumPeerId(), hf8Var.C1.getSendMessageSuggestionParams(), null, false);
+                    i6++;
+                    z7 = true;
+                    selectedPhotos = hashMap;
+                    selectedPhotosOrder = arrayList2;
+                    i5 = i4;
+                }
+                boolean z10 = z7;
+                int i10 = i5;
+                hf8Var.C1.setFieldText("");
+                if (j2 <= 0) {
+                    z5 = z10;
+                } else {
+                    z5 = i10;
+                }
+                hf8Var.U(z5);
+            }
         }
     }
 
     @Override
-    public final void H0(View view) {
-        this.Q2.V0();
+    public final void M0() {
+        this.a.C1.V();
+    }
+
+    @Override
+    public final boolean U1() {
+        return false;
+    }
+
+    @Override
+    public final boolean V() {
+        return this.a.A0();
+    }
+
+    @Override
+    public final void V0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+        k5 accountInstance;
+        Editable editable2;
+        boolean z3;
+        hf8 hf8Var = this.a;
+        TL_stories.StoryItem storyItem = hf8Var.p1.a;
+        if (storyItem != null && !(storyItem instanceof TL_stories.TL_storyItemSkipped)) {
+            accountInstance = hf8Var.getAccountInstance();
+            if (editable != null) {
+                editable2 = editable;
+            } else {
+                editable2 = null;
+            }
+            long j3 = hf8Var.c1;
+            tr3 tr3Var = tga.J;
+            new Thread(new pea(null, arrayList, j3, accountInstance, editable2, false, null, null, null, null, z, i, i2, storyItem, null, j, z2, j2, null)).start();
+            if (j2 <= 0) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            hf8Var.U(z3);
+        }
+    }
+
+    @Override
+    public final void B0() {
+    }
+
+    @Override
+    public final void T0(Object obj) {
+    }
+
+    @Override
+    public final void i1(TLRPC.User user) {
     }
 }

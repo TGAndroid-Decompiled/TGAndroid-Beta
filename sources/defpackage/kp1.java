@@ -30,7 +30,7 @@ public final class kp1 implements Runnable {
     private final void a() {
         nr4 nr4Var = (nr4) this.b;
         TLObject tLObject = (TLObject) this.c;
-        zmc zmcVar = (zmc) this.e;
+        cnc cncVar = (cnc) this.e;
         int i = -1;
         nr4Var.q2 = -1;
         e eVar = nr4Var.n1;
@@ -59,7 +59,7 @@ public final class kp1 implements Runnable {
                 }
             }
             if (nr4Var.Q1 instanceof TL_chatlists.TL_chatlists_chatlistInvite) {
-                eVar.getMessagesController().k3(true, new u71(nr4Var, zmcVar, i, (byte) 2));
+                eVar.getMessagesController().k3(true, new u71(nr4Var, cncVar, i, (byte) 2));
                 return;
             }
             if (nr4Var.R1 != null) {
@@ -67,7 +67,7 @@ public final class kp1 implements Runnable {
             }
             nr4Var.r2 = true;
             nr4Var.dismiss();
-            zmcVar.a(Integer.valueOf(i));
+            cncVar.a(Integer.valueOf(i));
             return;
         }
         nr4Var.c2.a(false);
@@ -76,7 +76,7 @@ public final class kp1 implements Runnable {
     private final void b() {
         TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) this.d;
         b bVar = (b) this.e;
-        ((z85) this.c).close();
+        ((b95) this.c).close();
         c.S("disable backup: fail!");
         wallettransaction.pending = false;
         wallettransaction.failed = true;
@@ -87,7 +87,7 @@ public final class kp1 implements Runnable {
     }
 
     private final void c() {
-        u85 u85Var;
+        w85 w85Var;
         c cVar = (c) this.b;
         TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) this.c;
         TL_wallet.nftItem nftitem = (TL_wallet.nftItem) this.d;
@@ -98,12 +98,12 @@ public final class kp1 implements Runnable {
         wallettransaction.pending = false;
         wallettransaction.failed = true;
         cVar.r.remove(wallettransaction);
-        zmc zmcVar = (zmc) cVar.q.remove(wallettransaction);
-        if (zmcVar != null) {
-            zmcVar.a(Boolean.FALSE);
+        cnc cncVar = (cnc) cVar.q.remove(wallettransaction);
+        if (cncVar != null) {
+            cncVar.a(Boolean.FALSE);
         }
-        if (nftitem != null && (u85Var = cVar.o) != null) {
-            u85Var.h(wallettransaction);
+        if (nftitem != null && (w85Var = cVar.o) != null) {
+            w85Var.h(wallettransaction);
         }
         bVar.l();
         bVar.j();
@@ -113,35 +113,35 @@ public final class kp1 implements Runnable {
 
     private final void d() {
         byte[] bArr = (byte[]) this.b;
-        m85 m85Var = (m85) this.c;
+        o85 o85Var = (o85) this.c;
         String str = (String) this.d;
-        xa5 xa5Var = (xa5) this.e;
+        ab5 ab5Var = (ab5) this.e;
         if (bArr == null) {
-            m85Var.a(str);
+            o85Var.a(str);
         } else {
-            xa5Var.a(bArr);
+            ab5Var.a(bArr);
         }
     }
 
     private final void e() {
         String h;
         JSONObject jSONObject;
-        fb5 fb5Var = (fb5) this.b;
-        z85 z85Var = (z85) this.c;
-        bb5 bb5Var = (bb5) this.d;
-        m85 m85Var = (m85) this.e;
+        ib5 ib5Var = (ib5) this.b;
+        b95 b95Var = (b95) this.c;
+        eb5 eb5Var = (eb5) this.d;
+        o85 o85Var = (o85) this.e;
         try {
-            jSONObject = WalletEngine2.signData(z85Var, bb5Var.a, bb5Var.h, bb5Var.g, new JSONObject(bb5Var.k), fb5.n(bb5Var.a.manifest.url), fb5Var.f.getCurrentTime());
+            jSONObject = WalletEngine2.signData(b95Var, eb5Var.a, eb5Var.h, eb5Var.g, new JSONObject(eb5Var.k), ib5.n(eb5Var.a.manifest.url), ib5Var.f.getCurrentTime());
             h = null;
         } catch (Exception e) {
-            h = fb5.h("sign data", e);
+            h = ib5.h("sign data", e);
             jSONObject = null;
         }
-        bm.f3(new ag7(fb5Var, bb5Var, z85Var, m85Var, jSONObject, h, (byte) 15));
+        bm.f3(new cg7(ib5Var, eb5Var, b95Var, o85Var, jSONObject, h, (byte) 15));
     }
 
     private final void f() {
-        ((fb5) this.b).l((TL_wallet.tonConnectSession) this.c, (String) this.d, (g82) this.e);
+        ((ib5) this.b).l((TL_wallet.tonConnectSession) this.c, (String) this.d, (g82) this.e);
     }
 
     @Override

@@ -22,7 +22,7 @@ public final class o53 implements Runnable {
                     a53Var.M(o33Var);
                     return;
                 } else {
-                    ey5.e("callback");
+                    gy5.e("callback");
                     throw null;
                 }
             case 1:
@@ -31,7 +31,7 @@ public final class o53 implements Runnable {
                     a53Var2.M(o33Var);
                     return;
                 } else {
-                    ey5.e("callback");
+                    gy5.e("callback");
                     throw null;
                 }
             default:
@@ -40,7 +40,7 @@ public final class o53 implements Runnable {
                     a53Var3.M(o33Var);
                     return;
                 } else {
-                    ey5.e("callback");
+                    gy5.e("callback");
                     throw null;
                 }
         }

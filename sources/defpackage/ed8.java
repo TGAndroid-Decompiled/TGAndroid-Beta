@@ -2,34 +2,35 @@ package defpackage;
 
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.PeerConnection;
-import org.webrtc.SdpObserver;
-import org.webrtc.SessionDescription;
-public final class ed8 implements NativeLifecycleLock.NativeRunnable {
+import org.webrtc.RTCStatsCollectorCallback;
+public final class ed8 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeRunnable {
     public final byte a;
     public final PeerConnection b;
-    public final SdpObserver c;
-    public final SessionDescription d;
+    public final RTCStatsCollectorCallback c;
 
-    public ed8(PeerConnection peerConnection, SdpObserver sdpObserver, SessionDescription sessionDescription, byte b) {
+    public ed8(PeerConnection peerConnection, RTCStatsCollectorCallback rTCStatsCollectorCallback, byte b) {
         this.a = b;
         this.b = peerConnection;
-        this.c = sdpObserver;
-        this.d = sessionDescription;
+        this.c = rTCStatsCollectorCallback;
+    }
+
+    @Override
+    public final void run(long j) {
+        byte b = this.a;
+        RTCStatsCollectorCallback rTCStatsCollectorCallback = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$getStats$36(rTCStatsCollectorCallback, j);
+                return;
+            default:
+                peerConnection.lambda$getStats$34(rTCStatsCollectorCallback, j);
+                return;
+        }
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        SessionDescription sessionDescription = this.d;
-        SdpObserver sdpObserver = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                peerConnection.lambda$setLocalDescription$7(sdpObserver, sessionDescription);
-                return;
-            default:
-                peerConnection.lambda$setRemoteDescription$8(sdpObserver, sessionDescription);
-                return;
-        }
+        this.b.lambda$getStats$33(this.c);
     }
 }

@@ -9,39 +9,39 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
 import java.util.HashSet;
-public final class zs4 extends FrameLayout implements xxb {
-    public final ayb a;
+public final class zs4 extends FrameLayout implements zxb {
+    public final cyb a;
     public final ImageView b;
     public final TextView c;
     public int d;
     public boolean e;
 
-    public zs4(Context context, ayb aybVar) {
+    public zs4(Context context, cyb cybVar) {
         super(context);
-        this.a = aybVar;
+        this.a = cybVar;
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(2131232067);
-        addView(imageView, j3f.d(48, 48.0f, 8388627, 6.0f, 0.0f, 0.0f, 0.0f));
+        addView(imageView, l3f.d(48, 48.0f, 8388627, 6.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.c = textView;
-        textView.setText(ii6.M0(2131751125, null));
+        textView.setText(ki6.M0(2131751125, null));
         textView.setTextSize(1, 15.0f);
         textView.setTypeface(bm.o());
         textView.setSingleLine(true);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, j3f.d(-2, -2.0f, 8388627, 50.0f, 0.0f, 16.0f, 0.0f));
+        addView(textView, l3f.d(-2, -2.0f, 8388627, 50.0f, 0.0f, 16.0f, 0.0f));
         updateColors();
     }
 
     public final int a(float f) {
-        return hp2.o(eyb.u0(eyb.Fl, this.a), (int) (f * 255.0f));
+        return hp2.o(gyb.u0(gyb.Fl, this.a), (int) (f * 255.0f));
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(eyb.Fl));
+        hashSet.add(Integer.valueOf(gyb.Fl));
     }
 
     public void setOnBackClickListener(View.OnClickListener onClickListener) {
@@ -61,9 +61,9 @@ public final class zs4 extends FrameLayout implements xxb {
         ImageView imageView = this.b;
         imageView.setColorFilter(porterDuffColorFilter);
         if (imageView.getBackground() != null) {
-            eyb.F1(imageView.getBackground(), a(0.1f), true);
+            gyb.F1(imageView.getBackground(), a(0.1f), true);
         } else {
-            imageView.setBackground(eyb.c0(a(0.1f), 1, -1));
+            imageView.setBackground(gyb.c0(a(0.1f), 1, -1));
         }
     }
 }

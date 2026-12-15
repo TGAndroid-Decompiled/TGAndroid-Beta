@@ -1,10 +1,10 @@
 package defpackage;
 public interface ai1 {
-    void a(iud iudVar);
+    void a(kud kudVar);
 
-    void b(iud iudVar);
+    void b(kud kudVar);
 
-    void c(iud iudVar);
+    void c(kud kudVar);
 
-    void d(iud iudVar);
+    void d(kud kudVar);
 }

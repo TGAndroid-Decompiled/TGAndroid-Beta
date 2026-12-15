@@ -3,25 +3,25 @@ package defpackage;
 import java.util.List;
 public final class f4 implements cb4 {
     public final g4 a = new g4("audio/ac3");
-    public final t68 b = new t68(2786);
+    public final v68 b = new v68(2786);
     public boolean c;
 
     @Override
     public final int b(db4 db4Var, e31 e31Var) {
-        t68 t68Var = this.b;
-        int read = ((yd3) db4Var).read(t68Var.a, 0, 2786);
+        v68 v68Var = this.b;
+        int read = ((yd3) db4Var).read(v68Var.a, 0, 2786);
         if (read == -1) {
             return -1;
         }
-        t68Var.N(0);
-        t68Var.M(read);
+        v68Var.N(0);
+        v68Var.M(read);
         boolean z = this.c;
         g4 g4Var = this.a;
         if (!z) {
             g4Var.o = 0L;
             this.c = true;
         }
-        g4Var.b(t68Var);
+        g4Var.b(v68Var);
         return 0;
     }
 
@@ -29,17 +29,17 @@ public final class f4 implements cb4 {
     public final boolean c(db4 db4Var) {
         yd3 yd3Var;
         int a;
-        t68 t68Var = new t68(10);
+        v68 v68Var = new v68(10);
         int i = 0;
         while (true) {
             yd3Var = (yd3) db4Var;
-            yd3Var.f(t68Var.a, 0, 10, false);
-            t68Var.N(0);
-            if (t68Var.D() != 4801587) {
+            yd3Var.f(v68Var.a, 0, 10, false);
+            v68Var.N(0);
+            if (v68Var.D() != 4801587) {
                 break;
             }
-            t68Var.O(3);
-            int z = t68Var.z();
+            v68Var.O(3);
+            int z = v68Var.z();
             i += z + 10;
             yd3Var.a(z, false);
         }
@@ -48,9 +48,9 @@ public final class f4 implements cb4 {
         int i2 = 0;
         int i3 = i;
         while (true) {
-            yd3Var.f(t68Var.a, 0, 6, false);
-            t68Var.N(0);
-            if (t68Var.H() != 2935) {
+            yd3Var.f(v68Var.a, 0, 6, false);
+            v68Var.N(0);
+            if (v68Var.H() != 2935) {
                 yd3Var.f = 0;
                 i3++;
                 if (i3 - i >= 8192) {
@@ -63,7 +63,7 @@ public final class f4 implements cb4 {
                 if (i2 >= 4) {
                     return true;
                 }
-                byte[] bArr = t68Var.a;
+                byte[] bArr = v68Var.a;
                 if (bArr.length < 6) {
                     a = -1;
                 } else if (((bArr[5] & 248) >> 3) > 10) {
@@ -89,13 +89,13 @@ public final class f4 implements cb4 {
 
     @Override
     public final List e() {
-        xu5 xu5Var = zu5.b;
-        return ji9.e;
+        zu5 zu5Var = bv5.b;
+        return li9.e;
     }
 
     @Override
     public final void f(eb4 eb4Var) {
-        this.a.h(eb4Var, new vgc(0, 1));
+        this.a.h(eb4Var, new xgc(0, 1));
         eb4Var.C();
         eb4Var.w0(new zd0(-9223372036854775807L));
     }

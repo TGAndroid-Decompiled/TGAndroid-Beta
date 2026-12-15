@@ -18,39 +18,39 @@ public final class kr4 extends FrameLayout {
         this.a = joVar;
         joVar.setTextSize(bm.M(15.0f));
         joVar.setTypeface(bm.o());
-        int i4 = eyb.F6;
-        gzb.U(joVar, i4, null);
-        if (ii6.a0) {
+        int i4 = gyb.F6;
+        izb.U(joVar, i4, null);
+        if (ki6.a0) {
             i = 5;
         } else {
             i = 3;
         }
         joVar.setGravity(i);
-        if (ii6.a0) {
+        if (ki6.a0) {
             i2 = 5;
         } else {
             i2 = 3;
         }
-        addView(joVar, j3f.d(-1, 20.0f, i2 | 80, 21.0f, 15.0f, 21.0f, 2.0f));
+        addView(joVar, l3f.d(-1, 20.0f, i2 | 80, 21.0f, 15.0f, 21.0f, 2.0f));
         jo joVar2 = new jo(context, true, true, true);
         this.b = joVar2;
         joVar2.b(0.45f, 250L, f73.h);
         joVar2.setTextSize(bm.M(15.0f));
-        gzb.U(joVar2, i4, null);
-        if (ii6.a0) {
+        izb.U(joVar2, i4, null);
+        if (ki6.a0) {
             i3 = 3;
         } else {
             i3 = 5;
         }
         joVar2.setGravity(i3);
-        addView(joVar2, j3f.d(-2, 20.0f, (ii6.a0 ? 3 : 5) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
-        WeakHashMap weakHashMap = trc.a;
-        new hrc(2131296686, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
+        addView(joVar2, l3f.d(-2, 20.0f, (ki6.a0 ? 3 : 5) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
+        WeakHashMap weakHashMap = vrc.a;
+        new jrc(2131296686, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
     }
 
     public final void a(String str, Runnable runnable) {
         jo joVar = this.b;
-        joVar.c(str, !ii6.a0, true);
+        joVar.c(str, !ki6.a0, true);
         joVar.setOnClickListener(new xn3(runnable, (byte) 3));
     }
 
@@ -59,7 +59,7 @@ public final class kr4 extends FrameLayout {
         jo joVar = this.a;
         if (z) {
             joVar.a();
-            if (!ii6.a0) {
+            if (!ki6.a0) {
                 z2 = true;
                 joVar.c(str, z2, true);
             }

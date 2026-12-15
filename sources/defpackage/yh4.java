@@ -3,9 +3,9 @@ package defpackage;
 import android.view.View;
 import android.widget.FrameLayout;
 public final class yh4 extends FrameLayout {
-    public lza a;
+    public nza a;
 
-    public lza getSubtitleTextView() {
+    public nza getSubtitleTextView() {
         return this.a;
     }
 

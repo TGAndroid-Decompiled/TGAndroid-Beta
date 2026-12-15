@@ -1,34 +1,36 @@
 package defpackage;
-public final class bef implements b69 {
-    public final byte a;
-    public final ofc b;
 
-    public bef(ofc ofcVar, byte b) {
-        this.a = b;
-        this.b = ofcVar;
-    }
-
-    @Override
-    public final Object get() {
-        byte b = this.a;
-        ofc ofcVar = this.b;
-        switch (b) {
-            case 0:
-                return ofcVar.a("FIREBASE_ML_SDK", new o64("json"), aff.y);
-            case 1:
-                return ofcVar.a("FIREBASE_ML_SDK", new o64("proto"), in7.x);
-            case 2:
-                return ofcVar.a("FIREBASE_ML_SDK", new o64("json"), wtf.y);
-            case 3:
-                return ofcVar.a("FIREBASE_ML_SDK", new o64("proto"), aif.E);
-            case 4:
-                return ofcVar.a("FIREBASE_ML_SDK", new o64("json"), am5.E);
-            case 5:
-                return ofcVar.a("FIREBASE_ML_SDK", new o64("proto"), bm2.E);
-            case 6:
-                return ofcVar.a("FIREBASE_ML_SDK", new o64("json"), wle.y);
-            default:
-                return ofcVar.a("FIREBASE_ML_SDK", new o64("proto"), in7.E);
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+public abstract class bef {
+    public static gsc a(View view, isc iscVar) {
+        gsc gscVar = iscVar.b;
+        if (gscVar != null) {
+            return gscVar;
         }
+        View rootView = view.getRootView();
+        if (view != rootView) {
+            if (!(rootView instanceof ViewGroup)) {
+                return null;
+            }
+            ViewGroup viewGroup = (ViewGroup) rootView;
+            gsc gscVar2 = (gsc) viewGroup.getTag(2131296698);
+            if (gscVar2 == null) {
+                ls1 ls1Var = new ls1(viewGroup.getContext());
+                gsc gscVar3 = new gsc(ls1Var);
+                viewGroup.setTag(2131296698, gscVar3);
+                if (viewGroup instanceof FrameLayout) {
+                    viewGroup.addView(ls1Var, new FrameLayout.LayoutParams(1, 1, 17));
+                } else {
+                    viewGroup.addView(ls1Var, new ViewGroup.LayoutParams(1, 1));
+                }
+                gscVar2 = gscVar3;
+            }
+            iscVar.b = gscVar2;
+            return gscVar2;
+        }
+        ji6.j("Cannot add OnPostDrawListener to root view");
+        return null;
     }
 }

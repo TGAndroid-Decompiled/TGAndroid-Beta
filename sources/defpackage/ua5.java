@@ -1,111 +1,93 @@
 package defpackage;
+public final class ua5 implements cnc {
+    public final byte a = 0;
+    public final o61 b;
+    public final o61 c;
+    public final jr7 d;
+    public final cyb e;
+    public final eb5 f;
+    public final Object g;
+    public final Object h;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public final class ua5 implements smc {
-    public final byte a;
-    public final fb5 b;
-    public final long c;
-    public final int d;
-    public final Object e;
-
-    public ua5(fb5 fb5Var, Object obj, long j, int i, byte b) {
-        this.a = b;
-        this.b = fb5Var;
-        this.e = obj;
-        this.c = j;
-        this.d = i;
+    public ua5(o61 o61Var, o61 o61Var2, ib5 ib5Var, eb5 eb5Var, jr7 jr7Var, cyb cybVar, pj4 pj4Var) {
+        this.b = o61Var;
+        this.c = o61Var2;
+        this.g = ib5Var;
+        this.f = eb5Var;
+        this.d = jr7Var;
+        this.e = cybVar;
+        this.h = pj4Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        final long j;
-        final int i;
-        final TL_wallet.tonConnectRequest tonconnectrequest;
-        TL_wallet.tonConnectSession tonconnectsession;
+    public final void a(Object obj) {
+        o61 o61Var;
+        boolean z;
         byte b = this.a;
-        Object obj3 = this.e;
+        boolean z2 = false;
+        Object obj2 = this.h;
+        Object obj3 = this.g;
         switch (b) {
             case 0:
-                final la5 la5Var = (la5) obj3;
-                final TL_wallet.tonConnectPending tonconnectpending = (TL_wallet.tonConnectPending) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                final fb5 fb5Var = this.b;
-                c cVar = fb5Var.b;
-                byte[] bArr = null;
-                if (tL_error == null && tonconnectpending != null) {
-                    ArrayList<TL_wallet.tonConnectRequest> arrayList = tonconnectpending.requests;
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (true) {
-                        j = this.c;
-                        i = this.d;
-                        if (i2 < size) {
-                            TL_wallet.tonConnectRequest tonconnectrequest2 = arrayList.get(i2);
-                            i2++;
-                            TL_wallet.tonConnectRequest tonconnectrequest3 = tonconnectrequest2;
-                            if (tonconnectrequest3.session_id == j && tonconnectrequest3.msg_id == i) {
-                                tonconnectrequest = tonconnectrequest3;
-                            }
-                        } else {
-                            tonconnectrequest = null;
-                        }
-                    }
-                    if (tonconnectrequest != null && (tonconnectsession = tonconnectpending.session) != null && tonconnectsession.id == j && tonconnectrequest.expires > fb5Var.f.getCurrentTime()) {
-                        final String y = cVar.y();
-                        if (cVar.E() != null) {
-                            bArr = (byte[]) cVar.E().clone();
-                        }
-                        final byte[] bArr2 = bArr;
-                        cVar.F(true, false, false, new smc() {
-                            @Override
-                            public final void a(Object obj4, Object obj5) {
-                                fb5 fb5Var2 = fb5.this;
-                                la5 la5Var2 = la5Var;
-                                TL_wallet.tonConnectPending tonconnectpending2 = tonconnectpending;
-                                TL_wallet.tonConnectRequest tonconnectrequest4 = tonconnectrequest;
-                                String str = y;
-                                byte[] bArr3 = bArr2;
-                                long j2 = j;
-                                int i3 = i;
-                                z85 z85Var = (z85) obj4;
-                                String str2 = (String) obj5;
-                                fb5Var2.getClass();
-                                if (z85Var != null && str2 == null) {
-                                    z85 b2 = z85Var.b();
-                                    Utilities.e.b(new mt0(fb5Var2, tonconnectpending2, tonconnectrequest4, b2, str, bArr3, new xg2(b2, la5Var2, (byte) 23), j2, i3));
-                                    return;
-                                }
-                                fb5Var2.h = false;
-                                if (str2 == null) {
-                                    str2 = "Recovery phrase is unavailable";
-                                }
-                                la5Var2.a(null, str2);
-                            }
-                        });
-                        return;
-                    }
-                    fb5Var.h = false;
-                    la5Var.a(null, "This request has expired or has already been answered");
-                    return;
+                ib5 ib5Var = (ib5) obj3;
+                pj4 pj4Var = (pj4) obj2;
+                Boolean bool = (Boolean) obj;
+                o61 o61Var2 = this.b;
+                o61Var2.setEnabled(false);
+                o61 o61Var3 = this.c;
+                o61Var3.setEnabled(false);
+                if (bool.booleanValue()) {
+                    o61Var = o61Var3;
+                } else {
+                    o61Var = o61Var2;
                 }
-                fb5Var.h = false;
-                la5Var.a(null, fb5.z(tL_error, "getPending"));
+                o61Var.setLoading(true);
+                boolean booleanValue = bool.booleanValue();
+                jr7 jr7Var = this.d;
+                cyb cybVar = this.e;
+                eb5 eb5Var = this.f;
+                ib5Var.e(eb5Var, booleanValue, new wa5(o61Var2, o61Var3, jr7Var, cybVar, pj4Var, eb5Var));
                 return;
             default:
-                zmc zmcVar = (zmc) obj3;
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (tL_error2 == null && (bool instanceof TLRPC.TL_boolTrue)) {
-                    this.b.d(this.d, this.c, zmcVar);
+                boolean[] zArr = (boolean[]) obj3;
+                boolean[] zArr2 = (boolean[]) obj2;
+                String str = (String) obj;
+                o61 o61Var4 = this.b;
+                o61Var4.setLoading(false);
+                o61 o61Var5 = this.c;
+                o61Var5.setLoading(false);
+                jr7 jr7Var2 = this.d;
+                if (str == null) {
+                    jr7Var2.dismiss();
+                    return;
+                } else if (zArr[0]) {
+                    m41.c0(str);
                     return;
                 } else {
-                    zmcVar.a(fb5.z(tL_error2, "closeSession"));
+                    m41.d0(str, jr7Var2.E, this.e);
+                    eb5 eb5Var2 = this.f;
+                    if (!eb5Var2.n && zArr2[0]) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    o61Var4.setEnabled(z);
+                    if (!eb5Var2.n && !eb5Var2.o) {
+                        z2 = true;
+                    }
+                    o61Var5.setEnabled(z2);
                     return;
                 }
         }
+    }
+
+    public ua5(o61 o61Var, o61 o61Var2, jr7 jr7Var, boolean[] zArr, cyb cybVar, eb5 eb5Var, boolean[] zArr2) {
+        this.b = o61Var;
+        this.c = o61Var2;
+        this.d = jr7Var;
+        this.g = zArr;
+        this.e = cybVar;
+        this.f = eb5Var;
+        this.h = zArr2;
     }
 }

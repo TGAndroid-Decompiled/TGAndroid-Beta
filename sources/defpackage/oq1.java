@@ -7,8 +7,8 @@ public final class oq1 implements ViewTreeObserver.OnPreDrawListener {
     public final Object c;
     public final Object d;
 
-    public oq1(vf5 vf5Var, af2 af2Var, boolean z) {
-        this.d = vf5Var;
+    public oq1(xf5 xf5Var, af2 af2Var, boolean z) {
+        this.d = xf5Var;
         this.c = af2Var;
         this.b = z;
     }
@@ -35,23 +35,23 @@ public final class oq1 implements ViewTreeObserver.OnPreDrawListener {
                 this.b = true;
                 return gw1Var.N6();
             default:
-                vf5 vf5Var = (vf5) obj2;
-                ef5 ef5Var = vf5Var.F1;
-                ef5Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                vf5Var.e4 = null;
+                xf5 xf5Var = (xf5) obj2;
+                gf5 gf5Var = xf5Var.F1;
+                gf5Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                xf5Var.e4 = null;
                 af2 af2Var = (af2) obj;
-                vf5Var.P3.h(af2Var);
-                if (vf5Var.h2) {
-                    vf5Var.h2 = false;
-                    vf5Var.y0(true);
+                xf5Var.P3.h(af2Var);
+                if (xf5Var.h2) {
+                    xf5Var.h2 = false;
+                    xf5Var.y0(true);
                     if (this.b && af2Var != null) {
-                        ef5Var.A0(0);
+                        gf5Var.A0(0);
                     }
-                    vf5Var.h2 = true;
+                    xf5Var.h2 = true;
                 } else {
-                    vf5Var.y0(true);
+                    xf5Var.y0(true);
                 }
-                vf5Var.b.requestLayout();
+                xf5Var.b.requestLayout();
                 return false;
         }
     }

@@ -31,11 +31,11 @@ public final class sf4 implements Runnable {
     public final void run() {
         int Q;
         int i;
-        gt5 gt5Var;
-        tt5 tt5Var;
+        it5 it5Var;
+        vt5 vt5Var;
         TLRPC.Document document;
-        l7a l7aVar;
-        n8d n8dVar;
+        n7a n7aVar;
+        p8d p8dVar;
         TLRPC.FileLocation fileLocation;
         String str;
         String file;
@@ -60,7 +60,7 @@ public final class sf4 implements Runnable {
                     ((ArrayList) zf4Var.d).remove(hf4Var);
                     zf4Var.a(hf4Var);
                     zf4Var.b(false);
-                    StringBuilder p = dt8.p("update priority ", str3, " position in queue ");
+                    StringBuilder p = ft8.p("update priority ", str3, " position in queue ");
                     p.append(((ArrayList) hf4Var.e1.d).indexOf(hf4Var));
                     p.append(" account=");
                     o40.q(xf4Var.currentAccount, p);
@@ -68,14 +68,14 @@ public final class sf4 implements Runnable {
                 }
                 return;
             case 1:
-                ((s39) ((sh3) obj2).c).i(b2, (Serializable) obj);
+                ((u39) ((sh3) obj2).c).i(b2, (Serializable) obj);
                 return;
             case 2:
                 mu3 mu3Var = (mu3) obj2;
                 ((nu3) obj).n(mu3Var.a, mu3Var.b, b2);
                 return;
             case 3:
-                st5 st5Var = (st5) obj2;
+                ut5 ut5Var = (ut5) obj2;
                 ImageReceiver imageReceiver = (ImageReceiver) obj;
                 for (int i5 = 0; i5 < 3; i5++) {
                     if (i5 == 0) {
@@ -86,111 +86,111 @@ public final class sf4 implements Runnable {
                         i = 3;
                     }
                     int A = imageReceiver.A(i);
-                    if (A != 0 && (gt5Var = (gt5) st5Var.k.get(A)) != null && (tt5Var = gt5Var.i) != null) {
-                        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = tt5Var.f;
+                    if (A != 0 && (it5Var = (it5) ut5Var.k.get(A)) != null && (vt5Var = it5Var.i) != null) {
+                        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = vt5Var.f;
                         if (tL_fileLocationToBeDeprecated != null) {
-                            str = gt5Var.g;
+                            str = it5Var.g;
                             document = null;
-                            l7aVar = null;
-                            n8dVar = null;
+                            n7aVar = null;
+                            p8dVar = null;
                             fileLocation = tL_fileLocationToBeDeprecated;
                         } else {
-                            TLRPC.Document document2 = tt5Var.i;
+                            TLRPC.Document document2 = vt5Var.i;
                             if (document2 != null) {
-                                l7aVar = null;
-                                n8dVar = null;
+                                n7aVar = null;
+                                p8dVar = null;
                                 fileLocation = null;
                                 str = 0;
                                 document = document2;
                             } else {
-                                l7a l7aVar2 = tt5Var.h;
-                                if (l7aVar2 != null) {
+                                n7a n7aVar2 = vt5Var.h;
+                                if (n7aVar2 != null) {
                                     document = null;
-                                    n8dVar = null;
+                                    p8dVar = null;
                                     fileLocation = null;
                                     str = 0;
-                                    l7aVar = l7aVar2;
+                                    n7aVar = n7aVar2;
                                 } else {
-                                    n8d n8dVar2 = tt5Var.v;
-                                    if (n8dVar2 != null) {
-                                        n8dVar = n8dVar2;
+                                    p8d p8dVar2 = vt5Var.v;
+                                    if (p8dVar2 != null) {
+                                        p8dVar = p8dVar2;
                                         document = null;
-                                        l7aVar = null;
+                                        n7aVar = null;
                                         fileLocation = null;
                                     } else {
                                         document = null;
-                                        l7aVar = null;
-                                        n8dVar = null;
+                                        n7aVar = null;
+                                        p8dVar = null;
                                         fileLocation = null;
                                     }
                                     str = fileLocation;
                                 }
                             }
                         }
-                        xf4.H(gt5Var.o).i(this.b, document, l7aVar, n8dVar, fileLocation, str);
+                        xf4.H(it5Var.o).i(this.b, document, n7aVar, p8dVar, fileLocation, str);
                     }
                 }
                 return;
             case 4:
-                st5 st5Var2 = (st5) obj2;
-                jt5 jt5Var = (jt5) obj;
-                LinkedList linkedList = st5Var2.B;
-                HashMap hashMap = st5Var2.C;
-                if (jt5Var != null) {
-                    File file2 = jt5Var.b;
-                    st5Var2.E--;
-                    int i6 = jt5Var.h;
-                    String str4 = jt5Var.a;
+                ut5 ut5Var2 = (ut5) obj2;
+                lt5 lt5Var = (lt5) obj;
+                LinkedList linkedList = ut5Var2.B;
+                HashMap hashMap = ut5Var2.C;
+                if (lt5Var != null) {
+                    File file2 = lt5Var.b;
+                    ut5Var2.E--;
+                    int i6 = lt5Var.h;
+                    String str4 = lt5Var.a;
                     if (b2 == 1) {
-                        if (jt5Var.f) {
-                            jt5 jt5Var2 = new jt5(st5Var2, jt5Var.a, file2, jt5Var.c, jt5Var.h);
-                            st5Var2 = st5Var2;
-                            sj5 sj5Var = new sj5(st5Var2, jt5Var2, (byte) 9);
-                            st5Var2.D.put(str4, sj5Var);
-                            bm.g3(sj5Var, 1000L);
+                        if (lt5Var.f) {
+                            lt5 lt5Var2 = new lt5(ut5Var2, lt5Var.a, file2, lt5Var.c, lt5Var.h);
+                            ut5Var2 = ut5Var2;
+                            uj5 uj5Var = new uj5(ut5Var2, lt5Var2, (byte) 9);
+                            ut5Var2.D.put(str4, uj5Var);
+                            bm.g3(uj5Var, 1000L);
                         } else {
                             hashMap.remove(str4);
-                            sv7.f(i6).k(139, str4, 0);
+                            uv7.f(i6).k(139, str4, 0);
                         }
                     } else if (b2 == 2) {
                         hashMap.remove(str4);
-                        File file3 = new File(xf4.A(4), Utilities.a(str4) + "." + jt5Var.c);
+                        File file3 = new File(xf4.A(4), Utilities.a(str4) + "." + lt5Var.c);
                         if (file2.renameTo(file3)) {
                             file = file3.toString();
                         } else {
                             file = file2.toString();
                         }
-                        sv7.f(i6).k(138, str4, file);
+                        uv7.f(i6).k(138, str4, file);
                     }
                 }
-                while (st5Var2.E < 2 && !linkedList.isEmpty()) {
-                    ((jt5) linkedList.poll()).executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, null, null, null);
-                    st5Var2.E++;
+                while (ut5Var2.E < 2 && !linkedList.isEmpty()) {
+                    ((lt5) linkedList.poll()).executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, null, null, null);
+                    ut5Var2.E++;
                 }
                 return;
             case 5:
-                ck6 ck6Var = (ck6) obj2;
-                bk6 bk6Var = (bk6) obj;
+                ek6 ek6Var = (ek6) obj2;
+                dk6 dk6Var = (dk6) obj;
                 try {
                     if (b2 == 2) {
-                        ck6Var.getMessagesStorage().b.executeFast("DELETE FROM sharing_locations WHERE 1").stepThis().dispose();
+                        ek6Var.getMessagesStorage().b.executeFast("DELETE FROM sharing_locations WHERE 1").stepThis().dispose();
                     } else if (b2 == 1) {
-                        if (bk6Var != null) {
-                            ck6Var.getMessagesStorage().b.executeFast("DELETE FROM sharing_locations WHERE uid = " + bk6Var.a).stepThis().dispose();
+                        if (dk6Var != null) {
+                            ek6Var.getMessagesStorage().b.executeFast("DELETE FROM sharing_locations WHERE uid = " + dk6Var.a).stepThis().dispose();
                         } else {
                             return;
                         }
-                    } else if (bk6Var != null) {
-                        SQLitePreparedStatement executeFast = ck6Var.getMessagesStorage().b.executeFast("REPLACE INTO sharing_locations VALUES(?, ?, ?, ?, ?, ?)");
+                    } else if (dk6Var != null) {
+                        SQLitePreparedStatement executeFast = ek6Var.getMessagesStorage().b.executeFast("REPLACE INTO sharing_locations VALUES(?, ?, ?, ?, ?, ?)");
                         executeFast.requery();
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(bk6Var.h.k.getObjectSize());
-                        bk6Var.h.k.serializeToStream(nativeByteBuffer);
-                        executeFast.bindLong(1, bk6Var.a);
-                        executeFast.bindInteger(2, bk6Var.b);
-                        executeFast.bindInteger(3, bk6Var.c);
-                        executeFast.bindInteger(4, bk6Var.d);
+                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(dk6Var.h.k.getObjectSize());
+                        dk6Var.h.k.serializeToStream(nativeByteBuffer);
+                        executeFast.bindLong(1, dk6Var.a);
+                        executeFast.bindInteger(2, dk6Var.b);
+                        executeFast.bindInteger(3, dk6Var.c);
+                        executeFast.bindInteger(4, dk6Var.d);
                         executeFast.bindByteBuffer(5, nativeByteBuffer);
-                        executeFast.bindInteger(6, bk6Var.f);
+                        executeFast.bindInteger(6, dk6Var.f);
                         executeFast.step();
                         executeFast.dispose();
                         nativeByteBuffer.reuse();
@@ -203,7 +203,7 @@ public final class sf4 implements Runnable {
                     return;
                 }
             case 6:
-                qy6 qy6Var = (qy6) obj2;
+                sy6 sy6Var = (sy6) obj2;
                 TLRPC.Document document3 = (TLRPC.Document) obj;
                 if (b2 == 0) {
                     i4 = 3;
@@ -213,18 +213,18 @@ public final class sf4 implements Runnable {
                     i4 = 7;
                 }
                 try {
-                    qy6Var.getMessagesStorage().b.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document3.id + "' AND type = " + i4).stepThis().dispose();
+                    sy6Var.getMessagesStorage().b.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document3.id + "' AND type = " + i4).stepThis().dispose();
                     return;
                 } catch (Exception e2) {
                     cg4.g(e2, true);
                     return;
                 }
             case 7:
-                qy6 qy6Var2 = (qy6) obj2;
+                sy6 sy6Var2 = (sy6) obj2;
                 TL_account.TL_emojiStatuses tL_emojiStatuses = (TL_account.TL_emojiStatuses) obj;
                 try {
-                    qy6Var2.getMessagesStorage().b.executeFast("DELETE FROM emoji_statuses WHERE type = " + ((int) b2)).stepThis().dispose();
-                    SQLitePreparedStatement executeFast2 = qy6Var2.getMessagesStorage().b.executeFast("INSERT INTO emoji_statuses VALUES(?, ?)");
+                    sy6Var2.getMessagesStorage().b.executeFast("DELETE FROM emoji_statuses WHERE type = " + ((int) b2)).stepThis().dispose();
+                    SQLitePreparedStatement executeFast2 = sy6Var2.getMessagesStorage().b.executeFast("INSERT INTO emoji_statuses VALUES(?, ?)");
                     executeFast2.requery();
                     NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(tL_emojiStatuses.getObjectSize());
                     tL_emojiStatuses.serializeToStream(nativeByteBuffer2);
@@ -236,39 +236,39 @@ public final class sf4 implements Runnable {
                 } catch (Exception e3) {
                     cg4.g(e3, true);
                 }
-                qy6Var2.I0[b2] = false;
+                sy6Var2.I0[b2] = false;
                 return;
             case 8:
-                qy6 qy6Var3 = (qy6) obj2;
+                sy6 sy6Var3 = (sy6) obj2;
                 TLRPC.StickerSet stickerSet = (TLRPC.StickerSet) obj;
-                qy6Var3.U.l(stickerSet.id);
-                qy6Var3.d1(this.b, false, true, false, new ox6(qy6Var3, stickerSet, (byte) 1));
+                sy6Var3.U.l(stickerSet.id);
+                sy6Var3.d1(this.b, false, true, false, new qx6(sy6Var3, stickerSet, (byte) 1));
                 return;
             case 9:
                 Pair pair = (Pair) obj;
-                ((k67) obj2).b.i.n(((Integer) pair.first).intValue(), (a67) pair.second, b2);
+                ((m67) obj2).b.i.n(((Integer) pair.first).intValue(), (c67) pair.second, b2);
                 return;
             case 10:
-                mj7 mj7Var = (mj7) obj2;
+                oj7 oj7Var = (oj7) obj2;
                 zq2 zq2Var = (zq2) obj;
                 if (zq2Var != null) {
                     zq2Var.a(Integer.valueOf(b2), null);
                 }
-                mj7Var.getNotificationCenter().k(2, 8192);
+                oj7Var.getNotificationCenter().k(2, 8192);
                 return;
             case 11:
-                am7 am7Var = (am7) obj2;
-                am7Var.i1((TLRPC.messages_Dialogs) obj, b2);
+                cm7 cm7Var = (cm7) obj2;
+                cm7Var.i1((TLRPC.messages_Dialogs) obj, b2);
                 try {
-                    am7Var.a.b(new yj7(am7Var, (byte) 26));
+                    cm7Var.a.b(new ak7(cm7Var, (byte) 26));
                     return;
                 } catch (Exception e4) {
-                    am7Var.p(e4, true);
+                    cm7Var.p(e4, true);
                     return;
                 }
             case 12:
                 ArrayList arrayList2 = (ArrayList) obj;
-                lt3 downloadController = ((am7) obj2).getDownloadController();
+                lt3 downloadController = ((cm7) obj2).getDownloadController();
                 HashMap hashMap2 = downloadController.f;
                 if (!arrayList2.isEmpty()) {
                     if (b2 == 1) {
@@ -305,7 +305,7 @@ public final class sf4 implements Runnable {
                                 } else {
                                     i3 = 0;
                                 }
-                                downloadController.getFileLoader().X(tt5.i(photoSize, photo), mt3Var.f, null, 0, i3);
+                                downloadController.getFileLoader().X(vt5.i(photoSize, photo), mt3Var.f, null, 0, i3);
                             } else if (tLObject2 instanceof TLRPC.Document) {
                                 TLRPC.Document document4 = (TLRPC.Document) tLObject2;
                                 xf4 fileLoader = downloadController.getFileLoader();
@@ -326,14 +326,14 @@ public final class sf4 implements Runnable {
                 }
                 return;
             case 13:
-                ((s98) obj2).y1((l7a) obj, b2);
+                ((u98) obj2).y1((n7a) obj, b2);
                 return;
             default:
                 wl0 wl0Var = (wl0) obj;
-                gv9 gv9Var = ((bv9) obj2).a;
-                if (gv9Var.E != null) {
-                    gv9.c(wl0Var.b, "");
-                    ((uq9) gv9Var.E).c(wl0Var, b2);
+                jv9 jv9Var = ((ev9) obj2).a;
+                if (jv9Var.E != null) {
+                    jv9.c(wl0Var.b, "");
+                    ((wq9) jv9Var.E).c(wl0Var, b2);
                     return;
                 }
                 return;

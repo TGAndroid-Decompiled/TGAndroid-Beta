@@ -1,15 +1,10 @@
 package defpackage;
 
 import android.view.View;
-public final class xaa implements View.OnLayoutChangeListener {
-    public final bba a;
-
-    public xaa(bba bbaVar) {
-        this.a = bbaVar;
-    }
-
+import android.widget.FrameLayout;
+public final class xaa extends FrameLayout {
     @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        this.a.V0();
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(240.0f), 1073741824));
     }
 }

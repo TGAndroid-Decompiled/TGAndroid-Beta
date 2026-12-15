@@ -1,43 +1,42 @@
 package defpackage;
-public enum q4c extends c7c {
-    public q4c() {
-        super("RCDATAEndTagName", 12);
-    }
 
-    public static void e(m4c m4cVar, ul1 ul1Var) {
-        m4cVar.h("</".concat(m4cVar.h.toString()));
-        ul1Var.q();
-        m4cVar.c = c7c.c;
+import java.util.Locale;
+public enum q4c extends e7c {
+    public q4c() {
+        super("RcdataLessthanSign", 10);
     }
 
     @Override
-    public final void c(m4c m4cVar, ul1 ul1Var) {
-        if (ul1Var.o()) {
-            String e = ul1Var.e();
-            m4cVar.i.y(e);
-            m4cVar.h.append(e);
+    public final void c(o4c o4cVar, ul1 ul1Var) {
+        String str;
+        if (ul1Var.m('/')) {
+            o4cVar.e();
+            o4cVar.a(e7c.w);
             return;
         }
-        char d = ul1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '/') {
-                if (d != '>') {
-                    e(m4cVar, ul1Var);
-                } else if (m4cVar.n()) {
-                    m4cVar.k();
-                    m4cVar.c = c7c.a;
+        if (ul1Var.o() && o4cVar.o != null) {
+            String str2 = "</" + o4cVar.o;
+            Locale locale = Locale.ENGLISH;
+            String lowerCase = str2.toLowerCase(locale);
+            String upperCase = str2.toUpperCase(locale);
+            if (ul1Var.p(lowerCase) <= -1 && ul1Var.p(upperCase) <= -1) {
+                i4c d = o4cVar.d(false);
+                String str3 = o4cVar.o;
+                d.e = str3;
+                if (str3 != null) {
+                    str = str3.toLowerCase(locale);
                 } else {
-                    e(m4cVar, ul1Var);
+                    str = "";
                 }
-            } else if (m4cVar.n()) {
-                m4cVar.c = c7c.f0;
-            } else {
-                e(m4cVar, ul1Var);
+                d.f = str;
+                o4cVar.i = d;
+                o4cVar.k();
+                ul1Var.q();
+                o4cVar.c = e7c.a;
+                return;
             }
-        } else if (m4cVar.n()) {
-            m4cVar.c = c7c.X;
-        } else {
-            e(m4cVar, ul1Var);
         }
+        o4cVar.h("<");
+        o4cVar.c = e7c.c;
     }
 }

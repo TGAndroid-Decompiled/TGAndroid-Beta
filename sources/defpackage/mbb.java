@@ -1,36 +1,25 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class mbb {
-    public TLRPC.User a;
-    public String b;
+public final class mbb extends xf2 {
+    public final boolean[] d1;
+    public final vbb e1;
+    public final obb f1;
 
-    public static TLRPC.User a(ArrayList arrayList, long j) {
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            TLRPC.User user = (TLRPC.User) obj;
-            if (user.id == j) {
-                return user;
+    public mbb(obb obbVar, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z, boolean[] zArr, vbb vbbVar) {
+        super(j, j2, tL_chatAdminRights, null, tL_chatBannedRights, str, 0, true, z, null);
+        this.f1 = obbVar;
+        this.d1 = zArr;
+        this.e1 = vbbVar;
+    }
+
+    @Override
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        if (!z && z2 && this.d1[0]) {
+            vbb vbbVar = this.e1;
+            if (m41.a(vbbVar)) {
+                m41.C(this.f1.a.first_name, vbbVar).j();
             }
         }
-        return null;
-    }
-
-    public final void b(e eVar) {
-        Bundle bundle = new Bundle();
-        bundle.putLong("user_id", this.a.id);
-        mj7.s1(glc.t0).j4(this.a, false, false);
-        eVar.presentFragment(new ProfileActivity(bundle, null));
-    }
-
-    public final void c(final org.telegram.tgnet.TLRPC.ChatFull r17, final defpackage.tbb r18, final defpackage.de[] r19, boolean r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mbb.c(org.telegram.tgnet.TLRPC$ChatFull, tbb, de[], boolean):void");
     }
 }

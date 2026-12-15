@@ -37,6 +37,6 @@ public final class mm4 {
 
     public final void b(String str, String str2) {
         ne1 ne1Var = this.a;
-        ((y23) ((w37) ne1Var.n).b).a(new ip1(ne1Var, str, str2, (byte) 29));
+        ((y23) ((y37) ne1Var.n).b).a(new ip1(ne1Var, str, str2, (byte) 29));
     }
 }

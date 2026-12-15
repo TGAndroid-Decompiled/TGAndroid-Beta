@@ -1,31 +1,17 @@
 package defpackage;
-public final class nme extends ene {
-    public final char[] e;
+public final class nme implements iz7 {
+    public static final nme a = new Object();
 
-    public nme(hme hmeVar) {
-        super(hmeVar, (Character) null);
-        this.e = new char[512];
-        if (hmeVar.b.length == 16) {
-            for (int i = 0; i < 256; i++) {
-                char[] cArr = this.e;
-                char[] cArr2 = hmeVar.b;
-                cArr[i] = cArr2[i >>> 4];
-                cArr[i | 256] = cArr2[i & 15];
-            }
-            return;
-        }
-        jd8.h();
-        throw null;
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)));
     }
 
     @Override
-    public final void a(StringBuilder sb, byte[] bArr, int i) {
-        mgf.b(0, i, bArr.length);
-        for (int i2 = 0; i2 < i; i2++) {
-            int i3 = bArr[i2] & 255;
-            char[] cArr = this.e;
-            sb.append(cArr[i3]);
-            sb.append(cArr[i3 | 256]);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

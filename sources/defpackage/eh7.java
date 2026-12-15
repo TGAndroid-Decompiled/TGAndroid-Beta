@@ -1,29 +1,17 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public final class eh7 implements Runnable {
+public final class eh7 implements vmc {
     public final byte a;
-    public final xi7 b;
-    public final TLRPC.TL_error c;
+    public final Object b;
+    public final Object c;
 
-    public eh7(xi7 xi7Var, TLRPC.TL_error tL_error, byte b) {
+    public eh7(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = xi7Var;
-        this.c = tL_error;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        xi7 xi7Var = this.b;
-        switch (b) {
-            case 0:
-                xi7Var.b(tL_error);
-                return;
-            default:
-                xi7Var.b(tL_error);
-                return;
-        }
+    public final void a(java.lang.Object r31, java.lang.Object r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.eh7.a(java.lang.Object, java.lang.Object):void");
     }
 }

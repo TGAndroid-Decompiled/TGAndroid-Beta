@@ -21,13 +21,13 @@ public final class ok4 extends AnimatorListenerAdapter {
             default:
                 ro4 ro4Var = e52Var.b;
                 ro4Var.setAlpha(1.0f);
-                qg9.w0(ro4Var);
+                sg9.w0(ro4Var);
                 ((zk4) e52Var.d).b.removeView(ro4Var);
                 return;
         }
     }
 
-    public ok4(e52 e52Var, qg9 qg9Var) {
+    public ok4(e52 e52Var, sg9 sg9Var) {
         this.b = e52Var;
     }
 }

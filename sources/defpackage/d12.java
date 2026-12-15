@@ -23,7 +23,7 @@ public final class d12 extends jn {
         if (rm0Var != null) {
             rm0Var.updateColors();
         }
-        eyb.v0(null, eyb.X5, false);
+        gyb.v0(null, gyb.X5, false);
         invalidate();
     }
 
@@ -42,12 +42,12 @@ public final class d12 extends jn {
             rm0Var.draw(canvas2);
         }
         FragmentContextView fragmentContextView3 = this.y;
-        sd6 sd6Var = this.c;
+        ud6 ud6Var = this.c;
         if (fragmentContextView3 != null && ((currentStyle = fragmentContextView3.getCurrentStyle()) == 3 || currentStyle == 1)) {
             int entriesCount = getEntriesCount();
             boolean z2 = false;
             for (int i = 0; i < entriesCount; i++) {
-                pd6 i2 = sd6Var.i(i);
+                rd6 i2 = ud6Var.i(i);
                 float paddingTop = getPaddingTop() + i2.b().top;
                 View view = ((in) i2.a).a;
                 float c = i2.c();
@@ -73,16 +73,16 @@ public final class d12 extends jn {
         int entriesCount2 = getEntriesCount();
         int i4 = 0;
         while (i4 < entriesCount2) {
-            pd6 i5 = sd6Var.i(i4);
+            rd6 i5 = ud6Var.i(i4);
             float paddingTop2 = getPaddingTop() + i5.b().top;
             View view2 = ((in) i5.a).a;
             float min = Math.min(1.0f, i5.c.a) * i5.c();
             if (min > 0.0f && (!z || (fragmentContextView = this.y) == null || (fragmentContextView != view2 && fragmentContextView.getParent() != view2))) {
-                int alpha = eyb.h0.getAlpha();
-                eyb.h0.setAlpha((int) (alpha * min));
+                int alpha = gyb.h0.getAlpha();
+                gyb.h0.setAlpha((int) (alpha * min));
                 float f = 1.0f - min;
-                canvas2.drawLine(getPaddingLeft() + (bm.M(16.0f) * f), paddingTop2, getWidth() - ((bm.M(16.0f) * f) + getPaddingRight()), paddingTop2, eyb.h0);
-                eyb.h0.setAlpha(alpha);
+                canvas2.drawLine(getPaddingLeft() + (bm.M(16.0f) * f), paddingTop2, getWidth() - ((bm.M(16.0f) * f) + getPaddingRight()), paddingTop2, gyb.h0);
+                gyb.h0.setAlpha(alpha);
             }
             i4++;
             canvas2 = canvas;

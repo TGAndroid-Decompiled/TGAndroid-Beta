@@ -1,43 +1,23 @@
 package defpackage;
-public final class j6d implements Runnable {
-    public final byte a = 1;
-    public final l6d b;
-    public final k6d c;
-    public final z5d d;
 
-    public j6d(l6d l6dVar, z5d z5dVar, k6d k6dVar) {
-        this.b = l6dVar;
-        this.d = z5dVar;
-        this.c = k6dVar;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import java.util.List;
+public final class j6d extends BitmapDrawable {
+    public final List a;
+
+    public j6d(Bitmap bitmap, List list) {
+        super(bitmap);
+        this.a = list;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        z5d z5dVar = this.d;
-        k6d k6dVar = this.c;
-        l6d l6dVar = this.b;
-        switch (b) {
-            case 0:
-                if (z5dVar != null) {
-                    l6dVar.a(k6dVar, z5dVar);
-                    return;
-                } else if (k6dVar.e != null) {
-                    l6dVar.c(k6dVar);
-                    return;
-                } else {
-                    l6dVar.e(k6dVar);
-                    return;
-                }
-            default:
-                l6dVar.a(k6dVar, z5dVar);
-                return;
+    public static BitmapDrawable a(Bitmap bitmap, List list) {
+        if (bitmap == null) {
+            return null;
         }
-    }
-
-    public j6d(l6d l6dVar, k6d k6dVar, z5d z5dVar) {
-        this.b = l6dVar;
-        this.c = k6dVar;
-        this.d = z5dVar;
+        if (list != null && !list.isEmpty()) {
+            return new j6d(bitmap, list);
+        }
+        return new BitmapDrawable(bitmap);
     }
 }

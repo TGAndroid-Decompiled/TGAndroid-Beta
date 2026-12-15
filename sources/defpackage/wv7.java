@@ -1,12 +1,42 @@
 package defpackage;
 
-import android.app.Notification;
 import android.app.PendingIntent;
-public abstract class wv7 {
-    public static Notification.MediaStyle a(Notification.MediaStyle mediaStyle, CharSequence charSequence, int i, PendingIntent pendingIntent, Boolean bool) {
-        if (bool.booleanValue()) {
-            mediaStyle.setRemotePlaybackInfo(charSequence, i, pendingIntent);
+import android.os.Bundle;
+import androidx.core.graphics.drawable.IconCompat;
+public final class wv7 {
+    public final Bundle a;
+    public IconCompat b;
+    public final vi9[] c;
+    public final boolean d;
+    public final boolean e;
+    public final byte f;
+    public final int g;
+    public final CharSequence h;
+    public final PendingIntent i;
+
+    public wv7(IconCompat iconCompat, CharSequence charSequence, PendingIntent pendingIntent, Bundle bundle, vi9[] vi9VarArr, boolean z, int i, boolean z2) {
+        this.e = true;
+        this.b = iconCompat;
+        if (iconCompat != null && iconCompat.i() == 2) {
+            this.g = iconCompat.g();
         }
-        return mediaStyle;
+        this.h = hw7.c(charSequence);
+        this.i = pendingIntent;
+        this.a = bundle;
+        this.c = vi9VarArr;
+        this.d = z;
+        this.f = i;
+        this.e = z2;
+    }
+
+    public final IconCompat a() {
+        int i;
+        IconCompat iconCompat = this.b;
+        if (iconCompat == null && (i = this.g) != 0) {
+            IconCompat e = IconCompat.e(null, "", i);
+            this.b = e;
+            return e;
+        }
+        return iconCompat;
     }
 }

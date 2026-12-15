@@ -11,18 +11,18 @@ public final class lq1 extends AnimatorListenerAdapter {
     public final boolean b;
     public final mf0 c;
     public final fw1 d;
-    public final wva e;
+    public final yva e;
     public final boolean f;
     public final uv1 h;
     public final gw1 n;
 
-    public lq1(gw1 gw1Var, boolean z, boolean z2, mf0 mf0Var, fw1 fw1Var, wva wvaVar, boolean z3, uv1 uv1Var) {
+    public lq1(gw1 gw1Var, boolean z, boolean z2, mf0 mf0Var, fw1 fw1Var, yva yvaVar, boolean z3, uv1 uv1Var) {
         this.n = gw1Var;
         this.a = z;
         this.b = z2;
         this.c = mf0Var;
         this.d = fw1Var;
-        this.e = wvaVar;
+        this.e = yvaVar;
         this.f = z3;
         this.h = uv1Var;
     }

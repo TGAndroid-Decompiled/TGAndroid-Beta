@@ -38,8 +38,8 @@ public final class x71 extends j91 {
         }
     }
 
-    public x71(l81 l81Var, Context context, l81 l81Var2, m45 m45Var, iua iuaVar) {
-        super(context, l81Var2, m45Var, iuaVar);
+    public x71(l81 l81Var, Context context, l81 l81Var2, o45 o45Var, kua kuaVar) {
+        super(context, l81Var2, o45Var, kuaVar);
         this.J = l81Var;
     }
 }

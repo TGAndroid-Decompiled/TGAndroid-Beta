@@ -1,13 +1,26 @@
 package defpackage;
-public final class e6a extends ve3 {
-    public final vl3 F;
 
-    public e6a(vl3 vl3Var) {
-        this.F = vl3Var;
+import androidx.recyclerview.widget.RecyclerView;
+public final class e6a extends xg9 {
+    public final byte a;
+    public final vl3 b;
+
+    public e6a(vl3 vl3Var, byte b) {
+        this.a = b;
+        this.b = vl3Var;
     }
 
     @Override
-    public final void P(fh9 fh9Var) {
-        this.F.invalidate();
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        vl3 vl3Var = this.b;
+        switch (b) {
+            case 0:
+                vl3Var.T();
+                return;
+            default:
+                vl3Var.T();
+                return;
+        }
     }
 }

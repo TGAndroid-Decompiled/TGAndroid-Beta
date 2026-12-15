@@ -17,9 +17,9 @@ public final class oo0 implements RequestDelegate {
     public final Object c;
     public final Object d;
 
-    public oo0(mj7 mj7Var, tv0 tv0Var, wn0 wn0Var) {
+    public oo0(oj7 oj7Var, tv0 tv0Var, wn0 wn0Var) {
         this.a = (byte) 3;
-        this.b = mj7Var;
+        this.b = oj7Var;
         this.c = tv0Var;
         this.d = wn0Var;
     }
@@ -32,45 +32,45 @@ public final class oo0 implements RequestDelegate {
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                bm.f3(new wg7(tL_error, (zmc) obj3, tLObject, (mj7) obj, (zmc) obj2, (byte) 3));
+                bm.f3(new yg7(tL_error, (cnc) obj3, tLObject, (oj7) obj, (cnc) obj2, (byte) 3));
                 return;
             case 1:
-                bm.f3(new wg7(tL_error, (zmc) ((y0) obj3), tLObject, (mj7) obj, (zmc) ((rd) obj2), (byte) 2));
+                bm.f3(new yg7(tL_error, (cnc) ((y0) obj3), tLObject, (oj7) obj, (cnc) ((rd) obj2), (byte) 2));
                 return;
             case 2:
                 cp0 cp0Var = (cp0) obj3;
-                mj7 mj7Var = (mj7) obj;
+                oj7 oj7Var = (oj7) obj;
                 fp0 fp0Var = (fp0) obj2;
                 if (tL_error != null) {
                     bm.f3(new d40(cp0Var, tL_error, (byte) 11));
                     return;
                 } else if (tLObject != null) {
-                    mj7Var.Z3((TLRPC.Updates) tLObject, false);
+                    oj7Var.Z3((TLRPC.Updates) tLObject, false);
                     bm.f3(new uz(fp0Var, (byte) 19));
                     return;
                 } else {
                     return;
                 }
             case 3:
-                bm.f3(new wg7(tLObject, (mj7) obj, (tv0) obj3, (wn0) obj2, tL_error));
+                bm.f3(new yg7(tLObject, (oj7) obj, (tv0) obj3, (wn0) obj2, tL_error));
                 return;
             case 4:
-                bm.f3(new cg7((up0) obj3, (CountDownLatch) obj2, tLObject, (kp0) obj, (byte) 11));
+                bm.f3(new eg7((up0) obj3, (CountDownLatch) obj2, tLObject, (kp0) obj, (byte) 11));
                 return;
             case 5:
-                bm.f3(new cg7((up0) obj3, (CountDownLatch) obj2, tLObject, (kp0) obj, (byte) 10));
+                bm.f3(new eg7((up0) obj3, (CountDownLatch) obj2, tLObject, (kp0) obj, (byte) 10));
                 return;
             case 6:
-                bm.f3(new cg7((o61) obj3, tLObject, (vy0) obj2, (zu0) obj, (byte) 14));
+                bm.f3(new eg7((o61) obj3, tLObject, (vy0) obj2, (zu0) obj, (byte) 14));
                 return;
             case 7:
-                bm.f3(new wg7((zw0) obj3, tL_error, (String) obj2, (TLRPC.TL_inputInvoiceSlug) obj, tLObject, (byte) 5));
+                bm.f3(new yg7((zw0) obj3, tL_error, (String) obj2, (TLRPC.TL_inputInvoiceSlug) obj, tLObject, (byte) 5));
                 return;
             case 8:
-                bm.f3(new wg7((zw0) obj3, tLObject, (String[]) obj2, tL_error, (de) obj));
+                bm.f3(new yg7((zw0) obj3, tLObject, (String[]) obj2, tL_error, (de) obj));
                 return;
             case 9:
-                bm.f3(new cg7((a61) obj3, tLObject, (TL_account.TL_businessChatLink) obj2, (nx1) obj, (byte) 16));
+                bm.f3(new eg7((a61) obj3, tLObject, (TL_account.TL_businessChatLink) obj2, (nx1) obj, (byte) 16));
                 return;
             case 10:
                 final ig1 ig1Var = (ig1) obj3;
@@ -110,7 +110,7 @@ public final class oo0 implements RequestDelegate {
                     });
                     return;
                 } else if (!"USERNAME_PURCHASE_AVAILABLE".equals(tL_error.text) && !"USERNAME_INVALID".equals(tL_error.text)) {
-                    bm.f3(new cg7(ig1Var, deVar, tL_error, updateusername, (byte) 22));
+                    bm.f3(new eg7(ig1Var, deVar, tL_error, updateusername, (byte) 22));
                     return;
                 } else {
                     bm.f3(new Runnable() {
@@ -143,19 +143,19 @@ public final class oo0 implements RequestDelegate {
                     return;
                 }
             case 11:
-                bm.f3(new wg7((e) ((ig1) obj3), (String) obj2, tL_error, tLObject, (TLObject) ((TL_account.checkUsername) obj), (byte) 13));
+                bm.f3(new yg7((e) ((ig1) obj3), (String) obj2, tL_error, tLObject, (TLObject) ((TL_account.checkUsername) obj), (byte) 13));
                 return;
             case 12:
-                bm.f3(new cg7((fi1) obj3, (CountDownLatch) obj2, tLObject, (ci1) obj, (byte) 26));
+                bm.f3(new eg7((fi1) obj3, (CountDownLatch) obj2, tLObject, (ci1) obj, (byte) 26));
                 return;
             case 13:
-                bm.f3(new cg7((fi1) obj3, (CountDownLatch) obj2, tLObject, (ci1) obj, (byte) 25));
+                bm.f3(new eg7((fi1) obj3, (CountDownLatch) obj2, tLObject, (ci1) obj, (byte) 25));
                 return;
             case 14:
-                bm.f3(new wg7((e) ((sj1) obj3), (String) obj2, tL_error, tLObject, (TLObject) ((TLRPC.TL_channels_checkUsername) obj), (byte) 16));
+                bm.f3(new yg7((e) ((sj1) obj3), (String) obj2, tL_error, tLObject, (TLObject) ((TLRPC.TL_channels_checkUsername) obj), (byte) 16));
                 return;
             case 15:
-                bm.f3(new cg7((gw1) obj3, (kr1) obj2, tLObject, (qv0) obj, (byte) 28));
+                bm.f3(new eg7((gw1) obj3, (kr1) obj2, tLObject, (qv0) obj, (byte) 28));
                 return;
             case 16:
                 gw1 gw1Var = (gw1) obj3;
@@ -173,7 +173,7 @@ public final class oo0 implements RequestDelegate {
                 long[] jArr = (long[]) obj;
                 bm.r((kp1) obj2);
                 gw1Var2.v5.k.voiceTranscriptionRated = true;
-                gw1Var2.getMessagesStorage().h2(bb7.B0(gw1Var2.v5.k), gw1Var2.v5.f1(), gw1Var2.v5.k);
+                gw1Var2.getMessagesStorage().h2(db7.B0(gw1Var2.v5.k), gw1Var2.v5.f1(), gw1Var2.v5.k);
                 oo1 oo1Var = new oo1(gw1Var2, (byte) 23);
                 long j = 0;
                 if (jArr[0] > 0) {
@@ -182,39 +182,39 @@ public final class oo0 implements RequestDelegate {
                 bm.g3(oo1Var, j);
                 return;
             case 18:
-                bm.f3(new wg7((e) ((ub2) obj3), (String) obj2, tL_error, tLObject, (TLObject) ((TLRPC.TL_channels_checkUsername) obj), (byte) 22));
+                bm.f3(new yg7((e) ((ub2) obj3), (String) obj2, tL_error, tLObject, (TLObject) ((TLRPC.TL_channels_checkUsername) obj), (byte) 22));
                 return;
             case 19:
                 bm.f3(new ip1((ni2) obj3, (TL_account.TL_connectedBot) obj2, (TL_account.TL_businessBotRecipients) obj, (byte) 21));
                 return;
             case 20:
-                bm.f3(new wg7((iz2) obj3, tL_error, tLObject, (ArrayList) obj2, (TLRPC.TL_messages_getMyStickers) obj, (byte) 26));
+                bm.f3(new yg7((iz2) obj3, tL_error, tLObject, (ArrayList) obj2, (TLRPC.TL_messages_getMyStickers) obj, (byte) 26));
                 return;
             case 21:
                 om3 om3Var = (om3) obj3;
                 om3Var.getClass();
-                bm.f3(new wg7((byte) 27, om3Var, tLObject, (TLRPC.UserFull) obj2, (TL_account.TL_birthday) obj, tL_error));
+                bm.f3(new yg7((byte) 27, om3Var, tLObject, (TLRPC.UserFull) obj2, (TL_account.TL_birthday) obj, tL_error));
                 return;
             case 22:
                 bm.f3(new rj3((om3) obj3, (TLRPC.TL_attachMenuBot) obj2, (LaunchActivity) obj, (byte) 1));
                 return;
             case 23:
-                bm.f3(new kp1((m44) obj3, (de[]) obj2, tLObject, (ckd) obj, false, (byte) 15));
+                bm.f3(new kp1((m44) obj3, (de[]) obj2, tLObject, (ekd) obj, false, (byte) 15));
                 return;
             case 24:
                 bm.f3(new kp1((j54) obj3, (TLRPC.TL_messages_getStickers) obj2, tLObject, (Runnable) obj, false, (byte) 16));
                 return;
             case 25:
-                bm.f3(new pj4((il4) obj3, (de) obj2, (ri7) obj, (byte) 1));
+                bm.f3(new pj4((il4) obj3, (de) obj2, (ti7) obj, (byte) 1));
                 return;
             case 26:
                 bm.f3(new pj4((nr4) obj3, (e) obj2, (ArrayList) obj, (byte) 2));
                 return;
             case 27:
-                bm.f3(new m25((Object) ((u25) obj3), (Object) tLObject, (Object) ((TLRPC.UserFull) obj2), (Object) ((TL_account.TL_birthday) obj), (Object) tL_error, (byte) 0));
+                bm.f3(new o25((Object) ((w25) obj3), (Object) tLObject, (Object) ((TLRPC.UserFull) obj2), (Object) ((TL_account.TL_birthday) obj), (Object) tL_error, (byte) 0));
                 return;
             case 28:
-                vf5 vf5Var = (vf5) obj3;
+                xf5 xf5Var = (xf5) obj3;
                 TLRPC.Chat chat = (TLRPC.Chat) obj2;
                 TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj;
                 if (tLObject != null) {
@@ -224,28 +224,28 @@ public final class oo0 implements RequestDelegate {
                         if (i < updates.updates.size()) {
                             TLRPC.Update update = updates.updates.get(i);
                             if (update instanceof TL_update.TL_updateGroupCall) {
-                                bm.f3(new hb5(vf5Var, chat, inputPeer, (TL_update.TL_updateGroupCall) update, (byte) 1));
+                                bm.f3(new kb5(xf5Var, chat, inputPeer, (TL_update.TL_updateGroupCall) update, (byte) 1));
                             } else {
                                 i++;
                             }
                         }
                     }
-                    mj7.s1(vf5Var.j1.a).Z3(updates, false);
+                    oj7.s1(xf5Var.j1.a).Z3(updates, false);
                     return;
                 }
-                bm.f3(new si4(vf5Var, tL_error, (byte) 25));
+                bm.f3(new si4(xf5Var, tL_error, (byte) 25));
                 return;
             default:
-                bm.f3(new m25((Object) ((vf5) obj3), (Object) ((de) obj2), tLObject, (TLObject) ((TL_phone.exportGroupCallInvite) obj), tL_error, (byte) 5));
+                bm.f3(new o25((Object) ((xf5) obj3), (Object) ((de) obj2), tLObject, (TLObject) ((TL_phone.exportGroupCallInvite) obj), tL_error, (byte) 5));
                 return;
         }
     }
 
-    public oo0(zmc zmcVar, mj7 mj7Var, zmc zmcVar2, byte b) {
+    public oo0(cnc cncVar, oj7 oj7Var, cnc cncVar2, byte b) {
         this.a = b;
-        this.c = zmcVar;
-        this.b = mj7Var;
-        this.d = zmcVar2;
+        this.c = cncVar;
+        this.b = oj7Var;
+        this.d = cncVar2;
     }
 
     public oo0(Object obj, Object obj2, Object obj3, byte b) {

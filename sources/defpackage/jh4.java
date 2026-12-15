@@ -21,21 +21,21 @@ public final class jh4 extends z1 {
 
     @Override
     public final void _parseDetails(ByteBuffer byteBuffer) {
-        this.a = i1f.b(byteBuffer);
-        this.b = i1f.g(byteBuffer);
+        this.a = k1f.b(byteBuffer);
+        this.b = k1f.g(byteBuffer);
         int remaining = byteBuffer.remaining() / 4;
         this.c = new LinkedList();
         for (int i = 0; i < remaining; i++) {
-            this.c.add(i1f.b(byteBuffer));
+            this.c.add(k1f.b(byteBuffer));
         }
     }
 
     @Override
     public final void getContent(ByteBuffer byteBuffer) {
-        byteBuffer.put(c06.d(this.a));
+        byteBuffer.put(e06.d(this.a));
         byteBuffer.putInt((int) this.b);
         for (String str : this.c) {
-            byteBuffer.put(c06.d(str));
+            byteBuffer.put(e06.d(str));
         }
     }
 

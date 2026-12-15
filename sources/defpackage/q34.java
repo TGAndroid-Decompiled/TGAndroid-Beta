@@ -1,7 +1,7 @@
 package defpackage;
 
 import androidx.recyclerview.widget.RecyclerView;
-public final class q34 extends bc5 {
+public final class q34 extends dc5 {
     public final p54 Q;
 
     public q34(p54 p54Var) {
@@ -10,7 +10,7 @@ public final class q34 extends bc5 {
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, ch9 ch9Var, int i) {
+    public final void u0(RecyclerView recyclerView, eh9 eh9Var, int i) {
         try {
             dz3 dz3Var = new dz3((byte) 2, recyclerView.getContext(), this);
             dz3Var.a = i;

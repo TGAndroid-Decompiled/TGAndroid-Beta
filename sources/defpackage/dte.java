@@ -1,17 +1,12 @@
 package defpackage;
-public final class dte implements gz7 {
-    public static final dte a = new Object();
 
-    static {
-        l4c.y(l4c.p(zxd.class, new uvd(1)));
+import java.util.Date;
+public abstract class dte {
+    public static long a(Date date) {
+        return (date.getTime() / 1000) + 2082844800;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static Date b(long j) {
+        return new Date((j - 2082844800) * 1000);
     }
 }

@@ -7,7 +7,7 @@ public final class ef3 implements cb4 {
 
     public ef3() {
         this.a = (byte) 1;
-        this.b = new mo7(uob.B, 16);
+        this.b = new oo7(wob.B, 16);
     }
 
     @Override
@@ -16,7 +16,7 @@ public final class ef3 implements cb4 {
             case 0:
                 return this;
             default:
-                return (mo7) this.b;
+                return (oo7) this.b;
         }
     }
 
@@ -29,7 +29,7 @@ public final class ef3 implements cb4 {
                 }
                 return 0;
             default:
-                return ((mo7) this.b).b(db4Var, e31Var);
+                return ((oo7) this.b).b(db4Var, e31Var);
         }
     }
 
@@ -39,7 +39,7 @@ public final class ef3 implements cb4 {
             case 0:
                 return true;
             default:
-                return ((mo7) this.b).c(db4Var);
+                return ((oo7) this.b).c(db4Var);
         }
     }
 
@@ -49,7 +49,7 @@ public final class ef3 implements cb4 {
             case 0:
                 return;
             default:
-                ((mo7) this.b).d(j, j2);
+                ((oo7) this.b).d(j, j2);
                 return;
         }
     }
@@ -58,10 +58,10 @@ public final class ef3 implements cb4 {
     public final List e() {
         switch (this.a) {
             case 0:
-                xu5 xu5Var = zu5.b;
-                return ji9.e;
+                zu5 zu5Var = bv5.b;
+                return li9.e;
             default:
-                return ((mo7) this.b).m;
+                return ((oo7) this.b).m;
         }
     }
 
@@ -71,17 +71,17 @@ public final class ef3 implements cb4 {
         Object obj = this.b;
         switch (b) {
             case 0:
-                fcc m0 = eb4Var.m0(0, 3);
+                hcc m0 = eb4Var.m0(0, 3);
                 eb4Var.w0(new zd0(-9223372036854775807L));
                 eb4Var.C();
                 is4 is4Var = (is4) obj;
                 hs4 a = is4Var.a();
-                a.s = um7.n("text/x-unknown");
+                a.s = wm7.n("text/x-unknown");
                 a.k = is4Var.t;
-                l4c.v(a, m0);
+                n4c.v(a, m0);
                 return;
             default:
-                ((mo7) obj).f(new lx8(eb4Var, (byte) 12));
+                ((oo7) obj).f(new nx8(eb4Var, (byte) 12));
                 return;
         }
     }

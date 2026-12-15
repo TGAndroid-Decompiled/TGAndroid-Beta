@@ -9,8 +9,8 @@ public final class ut3 implements d03 {
     }
 
     @Override
-    public final Object fold(Object obj, hw4 hw4Var) {
-        return this.a.fold(obj, hw4Var);
+    public final Object fold(Object obj, jw4 jw4Var) {
+        return this.a.fold(obj, jw4Var);
     }
 
     @Override

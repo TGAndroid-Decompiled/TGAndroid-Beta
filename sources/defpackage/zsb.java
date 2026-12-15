@@ -1,32 +1,36 @@
 package defpackage;
-public final class zsb {
-    public final int a;
-    public final int b;
+public class zsb {
+    public int a;
+    public int b;
+    public int c;
 
-    public zsb(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public zsb() {
+        c();
     }
 
-    public final int a() {
-        return this.b - this.a;
+    public int a(itb itbVar, btb btbVar, usb usbVar, int i, boolean z) {
+        return this.a - usbVar.a(btbVar, i);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || zsb.class != obj.getClass()) {
-            return false;
-        }
-        zsb zsbVar = (zsb) obj;
-        if (this.b == zsbVar.b && this.a == zsbVar.a) {
-            return true;
-        }
-        return false;
+    public void b(int i, int i2) {
+        this.a = Math.max(this.a, i);
+        this.b = Math.max(this.b, i2);
     }
 
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
+    public void c() {
+        this.a = Integer.MIN_VALUE;
+        this.b = Integer.MIN_VALUE;
+        this.c = 2;
+    }
+
+    public int d(boolean z) {
+        if (!z) {
+            int i = this.c;
+            usb usbVar = itb.U;
+            if ((i & 2) != 0) {
+                return 100000;
+            }
+        }
+        return this.a + this.b;
     }
 }

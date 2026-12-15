@@ -1,113 +1,37 @@
 package defpackage;
+public final class c2a {
+    public final long a;
+    public final long b;
+    public final long c;
 
-import android.os.Bundle;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.SaveToGallerySettingsActivity;
-public final class c2a implements tf9, vf9, im3 {
-    public final SaveToGallerySettingsActivity a;
-
-    public c2a(SaveToGallerySettingsActivity saveToGallerySettingsActivity) {
-        this.a = saveToGallerySettingsActivity;
+    public c2a(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
     }
 
-    @Override
-    public final boolean G() {
-        return false;
-    }
-
-    @Override
-    public final void g(float f, float f2, int i, View view) {
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
-        ArrayList arrayList = saveToGallerySettingsActivity.s;
-        if (i == saveToGallerySettingsActivity.e) {
-            h2a d0 = saveToGallerySettingsActivity.d0();
-            d0.a = !d0.a;
-            saveToGallerySettingsActivity.e0();
-            saveToGallerySettingsActivity.f0();
-        } else if (i == saveToGallerySettingsActivity.f) {
-            h2a d02 = saveToGallerySettingsActivity.d0();
-            d02.b = !d02.b;
-            saveToGallerySettingsActivity.e0();
-            saveToGallerySettingsActivity.f0();
-        } else if (((e2a) arrayList.get(i)).a == 1) {
-            Bundle bundle = new Bundle();
-            bundle.putBoolean("onlySelect", true);
-            bundle.putBoolean("checkCanWrite", false);
-            int i2 = saveToGallerySettingsActivity.a;
-            if (i2 == 2) {
-                bundle.putInt("dialogsType", 6);
-            } else if (i2 == 4) {
-                bundle.putInt("dialogsType", 5);
-            } else {
-                bundle.putInt("dialogsType", 4);
-            }
-            bundle.putBoolean("allowGlobalSearch", false);
-            om3 om3Var = new om3(bundle);
-            om3Var.E2 = new c2a(saveToGallerySettingsActivity);
-            saveToGallerySettingsActivity.presentFragment(om3Var);
-        } else if (((e2a) arrayList.get(i)).a == 2) {
-            Bundle bundle2 = new Bundle();
-            bundle2.putLong("dialog_id", ((e2a) arrayList.get(i)).c.d);
-            bundle2.putInt("type", saveToGallerySettingsActivity.a);
-            saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle2));
-        } else if (((e2a) arrayList.get(i)).a == 4) {
-            de deVar = dk.L(saveToGallerySettingsActivity.getParentActivity(), ii6.M0(2131747555, null), ii6.M0(2131747556, null), ii6.M0(2131751557, null), new jv9(saveToGallerySettingsActivity, (byte) 9), null).a;
-            deVar.show();
-            deVar.i();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override
-    public final boolean r(om3 om3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, bac bacVar) {
-        Bundle bundle = new Bundle();
-        bundle.putLong("dialog_id", ((zl7) arrayList.get(0)).a);
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
-        bundle.putInt("type", saveToGallerySettingsActivity.a);
-        saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle), true);
-        return true;
-    }
-
-    @Override
-    public final boolean v(om3 om3Var) {
-        return false;
-    }
-
-    @Override
-    public final boolean z(View view) {
-        return false;
-    }
-
-    @Override
-    public final void e() {
-    }
-
-    @Override
-    public final void h(float f) {
-    }
-
-    @Override
-    public final void l(View view, float f, float f2) {
-    }
-
-    @Override
-    public final boolean mo5g(float f, float f2, int i, View view) {
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
-        ArrayList arrayList = saveToGallerySettingsActivity.s;
-        if (((e2a) arrayList.get(i)).a == 2) {
-            g2a g2aVar = ((e2a) arrayList.get(i)).c;
-            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(saveToGallerySettingsActivity.getParentActivity(), null);
-            c8 c = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232116, ii6.M0(2131751239, null), false, null);
-            c8 c2 = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232118, ii6.M0(2131751501, null), false, null);
-            int i2 = eyb.j7;
-            c2.d(eyb.v0(null, i2, false), eyb.v0(null, i2, false));
-            o8 N = dk.N(saveToGallerySettingsActivity, actionBarPopupWindow$ActionBarPopupWindowLayout, view, f, f2);
-            actionBarPopupWindow$ActionBarPopupWindowLayout.setParentWindow(N);
-            c.setOnClickListener(new ue(saveToGallerySettingsActivity, N, i, (byte) 14));
-            c2.setOnClickListener(new ux4(saveToGallerySettingsActivity, N, g2aVar, (byte) 20));
+        if (obj == null || c2a.class != obj.getClass()) {
+            return false;
+        }
+        c2a c2aVar = (c2a) obj;
+        if (this.a == c2aVar.a && this.c == c2aVar.c && this.b == c2aVar.b) {
             return true;
         }
         return false;
+    }
+
+    public final int hashCode() {
+        long j = this.a;
+        long j2 = this.b;
+        long j3 = this.c;
+        return (((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)));
+    }
+
+    public final String toString() {
+        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
     }
 }

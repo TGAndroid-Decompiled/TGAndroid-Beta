@@ -15,7 +15,7 @@ public final class sm3 implements Runnable {
         switch (b) {
             case 0:
                 for (nm3 nm3Var : ym3Var.S.f0) {
-                    ((ob6) nm3Var.a.getLayoutManager()).u = false;
+                    ((qb6) nm3Var.a.getLayoutManager()).u = false;
                 }
                 return;
             default:

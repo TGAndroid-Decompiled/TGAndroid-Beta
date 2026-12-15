@@ -7,9 +7,9 @@ public final class gb4 {
     public final List b;
     public final List c;
 
-    public gb4(int i, p56[] p56VarArr, wtf[] wtfVarArr) {
+    public gb4(int i, r56[] r56VarArr, ytf[] ytfVarArr) {
         this.a = i;
-        this.b = Arrays.asList(p56VarArr);
-        this.c = Arrays.asList(wtfVarArr);
+        this.b = Arrays.asList(r56VarArr);
+        this.c = Arrays.asList(ytfVarArr);
     }
 }

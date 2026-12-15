@@ -44,7 +44,7 @@ public final class le3 extends ah0 {
             try {
                 httpURLConnection.disconnect();
             } catch (Exception e) {
-                lqd.d("DefaultHttpDataSource", "Unexpected error while disconnecting", e);
+                nqd.d("DefaultHttpDataSource", "Unexpected error while disconnecting", e);
             }
         }
     }
@@ -55,18 +55,18 @@ public final class le3 extends ah0 {
                 URL url2 = new URL(url, str);
                 String protocol = url2.getProtocol();
                 if (!"https".equals(protocol) && !"http".equals(protocol)) {
-                    throw new vo5(o40.j("Unsupported protocol redirect: ", protocol), 2001);
+                    throw new xo5(o40.j("Unsupported protocol redirect: ", protocol), 2001);
                 }
                 if (!this.a && !protocol.equals(url.getProtocol())) {
                     String protocol2 = url.getProtocol();
-                    throw new vo5("Disallowed cross-protocol redirect (" + protocol2 + " to " + protocol + ")", 2001);
+                    throw new xo5("Disallowed cross-protocol redirect (" + protocol2 + " to " + protocol + ")", 2001);
                 }
                 return url2;
             } catch (MalformedURLException e) {
-                throw new vo5(e, 2001, 1);
+                throw new xo5(e, 2001, 1);
             }
         }
-        throw new vo5("Null location redirect", 2001);
+        throw new xo5("Null location redirect", 2001);
     }
 
     @Override
@@ -77,8 +77,8 @@ public final class le3 extends ah0 {
                 try {
                     inputStream.close();
                 } catch (IOException e) {
-                    String str = pmc.a;
-                    throw new vo5(e, 2000, 3);
+                    String str = smc.a;
+                    throw new xo5(e, 2000, 3);
                 }
             }
         } finally {
@@ -133,7 +133,7 @@ public final class le3 extends ah0 {
                 i = i2;
                 b2 = 1;
             } else {
-                throw new vo5(new NoRouteToHostException(qs9.j(i2, "Too many redirects: ")), 2001, 1);
+                throw new xo5(new NoRouteToHostException(ss9.j(i2, "Too many redirects: ")), 2001, 1);
             }
         }
         return j;
@@ -143,7 +143,7 @@ public final class le3 extends ah0 {
     public final Map getResponseHeaders() {
         HttpURLConnection httpURLConnection = this.n;
         if (httpURLConnection == null) {
-            return oi9.h;
+            return qi9.h;
         }
         return new ke3(httpURLConnection.getHeaderFields());
     }
@@ -176,11 +176,11 @@ public final class le3 extends ah0 {
         for (Map.Entry entry : hashMap.entrySet()) {
             httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
         }
-        Pattern pattern = ap5.a;
+        Pattern pattern = cp5.a;
         if (j == 0 && j2 == -1) {
             sb = null;
         } else {
-            StringBuilder o = dt8.o(j, "bytes=", "-");
+            StringBuilder o = ft8.o(j, "bytes=", "-");
             if (j2 != -1) {
                 o.append((j + j2) - 1);
             }
@@ -212,7 +212,7 @@ public final class le3 extends ah0 {
                 if (i == 3) {
                     str2 = "HEAD";
                 } else {
-                    trb.a();
+                    vrb.a();
                     return null;
                 }
             } else {
@@ -239,17 +239,17 @@ public final class le3 extends ah0 {
             byte[] bArr = new byte[4096];
             while (j > 0) {
                 InputStream inputStream = this.r;
-                String str = pmc.a;
+                String str = smc.a;
                 int read = inputStream.read(bArr, 0, (int) Math.min(j, 4096L));
                 if (!Thread.currentThread().isInterrupted()) {
                     if (read != -1) {
                         j -= read;
                         bytesTransferred(read);
                     } else {
-                        throw new vo5();
+                        throw new xo5();
                     }
                 } else {
-                    throw new vo5(new InterruptedIOException(), 2000, 1);
+                    throw new xo5(new InterruptedIOException(), 2000, 1);
                 }
             }
         }
@@ -275,7 +275,7 @@ public final class le3 extends ah0 {
                 return -1;
             }
             InputStream inputStream = this.r;
-            String str = pmc.a;
+            String str = smc.a;
             int read = inputStream.read(bArr, i, i2);
             if (read != -1) {
                 this.y += read;
@@ -284,8 +284,8 @@ public final class le3 extends ah0 {
             }
             return -1;
         } catch (IOException e) {
-            String str2 = pmc.a;
-            throw vo5.a(e, 2);
+            String str2 = smc.a;
+            throw xo5.a(e, 2);
         }
     }
 }

@@ -1,28 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_update;
 public final class jea implements Runnable {
     public final byte a;
-    public final rga b;
-    public final TLRPC.Updates c;
+    public final tga b;
+    public final TL_update.TL_updateNewChannelMessage c;
 
-    public jea(rga rgaVar, TLRPC.Updates updates, byte b) {
+    public jea(tga tgaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, byte b) {
         this.a = b;
-        this.b = rgaVar;
-        this.c = updates;
+        this.b = tgaVar;
+        this.c = tL_updateNewChannelMessage;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TLRPC.Updates updates = this.c;
-        rga rgaVar = this.b;
+        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
+        tga tgaVar = this.b;
         switch (b) {
             case 0:
-                rgaVar.getMessagesController().Z3(updates, false);
+                tgaVar.getMessagesController().W3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
                 return;
             default:
-                rgaVar.getMessagesController().Z3(updates, false);
+                tgaVar.getMessagesController().W3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
                 return;
         }
     }

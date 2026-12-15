@@ -17,7 +17,7 @@ public enum q74 implements Parcelable {
     NOT_ALLOWED_ERR(35),
     ATTESTATION_NOT_PRIVATE_ERR(36);
     
-    public static final Parcelable.Creator<q74> CREATOR = new pvf((byte) 7);
+    public static final Parcelable.Creator<q74> CREATOR = new rvf((byte) 7);
     public final byte a;
 
     q74(int i) {

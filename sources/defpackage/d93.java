@@ -14,12 +14,12 @@ import java.util.List;
 import java.util.Map;
 public final class d93 extends bi0 {
     public final HashMap A;
-    public zu5 B;
-    public qi6 C;
+    public bv5 B;
+    public si6 C;
     public final Uri D;
     public ca3 E;
-    public w37 F;
-    public ddc G;
+    public y37 F;
+    public fdc G;
     public IOException H;
     public Handler I;
     public u83 J;
@@ -30,57 +30,57 @@ public final class d93 extends bi0 {
     public int O;
     public long P;
     public int Q;
-    public lz6 R;
-    public fz6 S;
+    public nz6 R;
+    public hz6 S;
     public final boolean i;
     public final aa3 j;
     public final vj2 k;
-    public final in7 l;
+    public final kn7 l;
     public final pu3 m;
-    public final aif n;
-    public final aia o;
+    public final cif n;
+    public final cia o;
     public final short p;
     public final int q;
     public final kq r;
-    public final x68 s;
+    public final z68 s;
     public final pv2 t;
     public final Object u;
     public final SparseArray v;
     public final z83 w;
     public final z83 x;
-    public final zv9 y;
-    public final kh6 z;
+    public final bw9 y;
+    public final mh6 z;
 
     static {
-        mz6.a("media3.exoplayer.dash");
+        oz6.a("media3.exoplayer.dash");
     }
 
-    public d93(lz6 lz6Var, aa3 aa3Var, x68 x68Var, vj2 vj2Var, in7 in7Var, pu3 pu3Var, aif aifVar, long j, long j2) {
-        this.R = lz6Var;
-        this.S = lz6Var.c;
-        Uri uri = lz6Var.b.a;
+    public d93(nz6 nz6Var, aa3 aa3Var, z68 z68Var, vj2 vj2Var, kn7 kn7Var, pu3 pu3Var, cif cifVar, long j, long j2) {
+        this.R = nz6Var;
+        this.S = nz6Var.c;
+        Uri uri = nz6Var.b.a;
         this.D = uri;
         this.J = null;
         this.j = aa3Var;
-        this.s = x68Var;
+        this.s = z68Var;
         this.k = vj2Var;
         this.m = pu3Var;
-        this.n = aifVar;
+        this.n = cifVar;
         this.p = (int) j;
         this.q = (int) j2;
-        this.l = in7Var;
-        this.o = new aia((byte) 3);
+        this.l = kn7Var;
+        this.o = new cia((byte) 3);
         this.i = false;
         this.r = b(null);
         this.u = new Object();
-        this.B = zu5.u(new qi6(uri));
+        this.B = bv5.u(new si6(uri));
         this.A = new HashMap();
         this.v = new SparseArray();
-        this.y = new zv9(this, (byte) 28);
+        this.y = new bw9(this, (byte) 28);
         this.P = -9223372036854775807L;
         this.N = -9223372036854775807L;
         this.t = new pv2(this);
-        this.z = new yi9(this);
+        this.z = new aj9(this);
         this.w = new Runnable(this) {
             public final d93 b;
 
@@ -135,8 +135,8 @@ public final class d93 extends bi0 {
         };
     }
 
-    public static boolean v(mf8 mf8Var) {
-        List list = mf8Var.c;
+    public static boolean v(of8 of8Var) {
+        List list = of8Var.c;
         for (int i = 0; i < list.size(); i++) {
             int i2 = ((ia) list.get(i)).b;
             if (i2 == 1 || i2 == 2) {
@@ -146,15 +146,15 @@ public final class d93 extends bi0 {
         return false;
     }
 
-    public final void A(j5 j5Var, x68 x68Var) {
+    public final void A(j5 j5Var, z68 z68Var) {
         ca3 ca3Var = this.E;
         Uri parse = Uri.parse(j5Var.c);
         Map map = Collections.EMPTY_MAP;
-        m7f.l(parse, "The uri must be set.");
-        this.F.s0(new y68(ca3Var, new ia3(parse, 1, null, map, 0L, -1L, null, 1), 5, x68Var), new a93(this), 1);
+        o7f.l(parse, "The uri must be set.");
+        this.F.s0(new a78(ca3Var, new ia3(parse, 1, null, map, 0L, -1L, null, 1), 5, z68Var), new a93(this), 1);
     }
 
-    public final qi6 B() {
+    public final si6 B() {
         long elapsedRealtime = SystemClock.elapsedRealtime();
         HashMap hashMap = this.A;
         Iterator it = hashMap.entrySet().iterator();
@@ -163,41 +163,41 @@ public final class d93 extends bi0 {
                 it.remove();
             }
         }
-        qi6 qi6Var = this.C;
-        if (qi6Var != null && !hashMap.containsKey(qi6Var.b)) {
+        si6 si6Var = this.C;
+        if (si6Var != null && !hashMap.containsKey(si6Var.b)) {
             for (int i = 0; i < this.B.size(); i++) {
-                qi6 qi6Var2 = (qi6) this.B.get(i);
-                if (qi6Var2.b.equals(this.C.b)) {
-                    this.C = qi6Var2;
-                    return qi6Var2;
+                si6 si6Var2 = (si6) this.B.get(i);
+                if (si6Var2.b.equals(this.C.b)) {
+                    this.C = si6Var2;
+                    return si6Var2;
                 }
             }
         }
-        qi6 qi6Var3 = (qi6) this.B.get(0);
-        qi6Var3.getClass();
+        si6 si6Var3 = (si6) this.B.get(0);
+        si6Var3.getClass();
         long j = Long.MAX_VALUE;
         for (int i2 = 0; i2 < this.B.size(); i2++) {
-            qi6 qi6Var4 = (qi6) this.B.get(i2);
-            Long l = (Long) hashMap.get(qi6Var4.b);
+            si6 si6Var4 = (si6) this.B.get(i2);
+            Long l = (Long) hashMap.get(si6Var4.b);
             if (l == null) {
-                this.C = qi6Var4;
-                return qi6Var4;
+                this.C = si6Var4;
+                return si6Var4;
             }
             if (l.longValue() < j) {
                 j = l.longValue();
-                qi6Var3 = qi6Var4;
+                si6Var3 = si6Var4;
             }
         }
-        this.C = qi6Var3;
-        return qi6Var3;
+        this.C = si6Var3;
+        return si6Var3;
     }
 
-    public final synchronized void C(fz6 fz6Var) {
-        this.S = fz6Var;
+    public final synchronized void C(hz6 hz6Var) {
+        this.S = hz6Var;
     }
 
     public final void D() {
-        qi6 B;
+        si6 B;
         this.I.removeCallbacks(this.w);
         if (this.F.T()) {
             return;
@@ -212,42 +212,42 @@ public final class d93 extends bi0 {
         Uri uri = B.a;
         this.K = false;
         Map map = Collections.EMPTY_MAP;
-        m7f.l(uri, "The uri must be set.");
-        y68 y68Var = new y68(this.E, new ia3(uri, 1, null, map, 0L, -1L, null, 1), 4, this.s);
+        o7f.l(uri, "The uri must be set.");
+        a78 a78Var = new a78(this.E, new ia3(uri, 1, null, map, 0L, -1L, null, 1), 4, this.s);
         pv2 pv2Var = this.t;
         this.n.getClass();
-        this.F.s0(y68Var, pv2Var, 3);
+        this.F.s0(a78Var, pv2Var, 3);
     }
 
     @Override
-    public final boolean a(lz6 lz6Var) {
-        gz6 gz6Var = i().b;
-        gz6Var.getClass();
-        gz6 gz6Var2 = lz6Var.b;
-        if (gz6Var2 != null && gz6Var2.a.equals(gz6Var.a) && gz6Var2.e.equals(gz6Var.e) && Objects.equals(gz6Var2.c, gz6Var.c)) {
+    public final boolean a(nz6 nz6Var) {
+        iz6 iz6Var = i().b;
+        iz6Var.getClass();
+        iz6 iz6Var2 = nz6Var.b;
+        if (iz6Var2 != null && iz6Var2.a.equals(iz6Var.a) && iz6Var2.e.equals(iz6Var.e) && Objects.equals(iz6Var2.c, iz6Var.c)) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final d07 c(a67 a67Var, w37 w37Var, long j) {
-        int intValue = ((Integer) a67Var.a).intValue() - this.Q;
-        kq b = b(a67Var);
-        mu3 mu3Var = new mu3(this.d.c, 0, a67Var);
+    public final f07 c(c67 c67Var, y37 y37Var, long j) {
+        int intValue = ((Integer) c67Var.a).intValue() - this.Q;
+        kq b = b(c67Var);
+        mu3 mu3Var = new mu3(this.d.c, 0, c67Var);
         int i = this.Q + intValue;
         u83 u83Var = this.J;
-        ddc ddcVar = this.G;
+        fdc fdcVar = this.G;
         long j2 = this.N;
-        dp8 dp8Var = this.g;
-        dp8Var.getClass();
-        y83 y83Var = new y83(i, u83Var, this.o, intValue, this.k, ddcVar, this.m, mu3Var, this.n, b, j2, this.z, w37Var, this.l, this.y, dp8Var);
+        fp8 fp8Var = this.g;
+        fp8Var.getClass();
+        y83 y83Var = new y83(i, u83Var, this.o, intValue, this.k, fdcVar, this.m, mu3Var, this.n, b, j2, this.z, y37Var, this.l, this.y, fp8Var);
         this.v.put(i, y83Var);
         return y83Var;
     }
 
     @Override
-    public final synchronized lz6 i() {
+    public final synchronized nz6 i() {
         return this.R;
     }
 
@@ -257,30 +257,30 @@ public final class d93 extends bi0 {
     }
 
     @Override
-    public final void m(ddc ddcVar) {
-        this.G = ddcVar;
+    public final void m(fdc fdcVar) {
+        this.G = fdcVar;
         Looper myLooper = Looper.myLooper();
-        dp8 dp8Var = this.g;
-        dp8Var.getClass();
+        fp8 fp8Var = this.g;
+        fp8Var.getClass();
         pu3 pu3Var = this.m;
-        pu3Var.n(myLooper, dp8Var);
+        pu3Var.n(myLooper, fp8Var);
         pu3Var.a();
         if (this.i) {
             z(false);
             return;
         }
         this.E = this.j.createDataSource();
-        this.F = new w37("DashMediaSource");
-        this.I = pmc.q(null);
+        this.F = new y37("DashMediaSource");
+        this.I = smc.q(null);
         D();
     }
 
     @Override
-    public final void o(d07 d07Var) {
-        y83 y83Var = (y83) d07Var;
-        bp8 bp8Var = y83Var.y;
-        bp8Var.r = true;
-        bp8Var.d.removeCallbacksAndMessages(null);
+    public final void o(f07 f07Var) {
+        y83 y83Var = (y83) f07Var;
+        dp8 dp8Var = y83Var.y;
+        dp8Var.r = true;
+        dp8Var.d.removeCallbacksAndMessages(null);
         for (gk2 gk2Var : y83Var.I) {
             gk2Var.F(y83Var);
         }
@@ -292,16 +292,16 @@ public final class d93 extends bi0 {
     public final void q() {
         this.K = false;
         this.E = null;
-        w37 w37Var = this.F;
-        if (w37Var != null) {
-            w37Var.d0(null);
+        y37 y37Var = this.F;
+        if (y37Var != null) {
+            y37Var.d0(null);
             this.F = null;
         }
         C(i().c);
         this.L = 0L;
         this.M = 0L;
         synchronized (this.u) {
-            this.B = zu5.u(new qi6(this.D));
+            this.B = bv5.u(new si6(this.D));
             this.A.clear();
             this.C = null;
         }
@@ -315,54 +315,54 @@ public final class d93 extends bi0 {
         this.O = 0;
         this.P = -9223372036854775807L;
         this.v.clear();
-        aia aiaVar = this.o;
-        ((HashMap) aiaVar.b).clear();
-        ((HashMap) aiaVar.c).clear();
-        ((HashMap) aiaVar.d).clear();
+        cia ciaVar = this.o;
+        ((HashMap) ciaVar.b).clear();
+        ((HashMap) ciaVar.c).clear();
+        ((HashMap) ciaVar.d).clear();
         this.m.release();
     }
 
     @Override
-    public final synchronized void t(lz6 lz6Var) {
-        this.R = lz6Var;
-        this.S = lz6Var.c;
+    public final synchronized void t(nz6 nz6Var) {
+        this.R = nz6Var;
+        this.S = nz6Var.c;
     }
 
-    public final synchronized fz6 u() {
+    public final synchronized hz6 u() {
         return this.S;
     }
 
     public final void w() {
         boolean z;
-        w37 w37Var = this.F;
+        y37 y37Var = this.F;
         a93 a93Var = new a93(this);
-        synchronized (zsd.b) {
-            z = zsd.c;
+        synchronized (btd.b) {
+            z = btd.c;
         }
         if (z) {
             a93Var.a();
             return;
         }
-        if (w37Var == null) {
-            w37Var = new w37("SntpClient");
+        if (y37Var == null) {
+            y37Var = new y37("SntpClient");
         }
-        w37Var.s0(new am5((byte) 26), new s89(a93Var, (byte) 12), 1);
+        y37Var.s0(new cm5((byte) 26), new u89(a93Var, (byte) 12), 1);
     }
 
-    public final void x(y68 y68Var, long j, long j2) {
-        bh6 bh6Var = new bh6(y68Var.a, y68Var.b, j);
-        ybb ybbVar = y68Var.d;
-        bh6Var.d = ybbVar.c;
-        bh6Var.e = ybbVar.d;
-        bh6Var.f = j2;
-        bh6Var.g = ybbVar.b;
-        ch6 ch6Var = new ch6(bh6Var);
+    public final void x(a78 a78Var, long j, long j2) {
+        dh6 dh6Var = new dh6(a78Var.a, a78Var.b, j);
+        acb acbVar = a78Var.d;
+        dh6Var.d = acbVar.c;
+        dh6Var.e = acbVar.d;
+        dh6Var.f = j2;
+        dh6Var.g = acbVar.b;
+        eh6 eh6Var = new eh6(dh6Var);
         this.n.getClass();
-        this.r.o(ch6Var, y68Var.c, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L);
+        this.r.o(eh6Var, a78Var.c, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L);
     }
 
     public final void y(IOException iOException) {
-        lqd.d("DashMediaSource", "Failed to resolve time offset.", iOException);
+        nqd.d("DashMediaSource", "Failed to resolve time offset.", iOException);
         this.N = System.currentTimeMillis() - SystemClock.elapsedRealtime();
         z(true);
     }

@@ -11,8 +11,8 @@ import org.telegram.ui.ActionBar.e;
 public abstract class ci4 extends FrameLayout {
     public float[] E;
     public FrameLayout a;
-    public wva b;
-    public wva c;
+    public yva b;
+    public yva c;
     public ImageView d;
     public bi4 e;
     public ac f;

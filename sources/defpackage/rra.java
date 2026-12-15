@@ -1,7 +1,8 @@
 package defpackage;
-public final class rra {
-    public String a;
-    public int b;
-    public int c;
-    public int d;
+public interface rra {
+    c8 B0(String str);
+
+    c8 e2(int i, Runnable runnable, String str, boolean z, boolean z2);
+
+    void w0();
 }

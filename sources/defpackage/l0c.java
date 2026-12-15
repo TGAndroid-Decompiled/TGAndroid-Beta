@@ -1,26 +1,28 @@
 package defpackage;
+public final class l0c implements s0c {
+    public boolean a;
+    public final gw1 b;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class l0c extends una {
-    public final n0c Q2;
-
-    public l0c(n0c n0cVar, Activity activity, String str, String str2) {
-        super(activity, null, str, false, str2, false, null);
-        this.Q2 = n0cVar;
+    public l0c(gw1 gw1Var, boolean z) {
+        this.b = gw1Var;
+        this.a = z;
     }
 
     @Override
-    public final void G0(uo6 uo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
-            return;
-        }
-        int m = uo6Var.m();
-        y0c y0cVar = this.Q2.a;
-        if (m == 1) {
-            y0cVar.n0.m(((TLRPC.Dialog) uo6Var.n(0)).id, Integer.valueOf(i), 61);
-        } else {
-            y0cVar.n0.k(0L, 61, Integer.valueOf(i), Integer.valueOf(uo6Var.m()), null, null);
-        }
+    public final void N(boolean z) {
+        boolean z2 = !this.a;
+        this.a = z2;
+        ew1 ew1Var = this.b.Ga;
+        ew1Var.r(ew1Var.f, ew1Var.g, z, Boolean.valueOf(z2), false);
+    }
+
+    @Override
+    public final boolean a() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
     }
 }

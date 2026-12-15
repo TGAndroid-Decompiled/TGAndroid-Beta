@@ -1,71 +1,35 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
-import android.webkit.WebView;
+import android.os.AsyncTask;
 import org.telegram.ui.p;
-public final class lb8 extends WebView {
-    public final byte a = 1;
-    public final Object b;
+public final class lb8 extends AsyncTask {
+    public final ne1 a;
+    public final p b;
 
-    public lb8(p pVar, Context context) {
-        super(context);
+    public lb8(p pVar, ne1 ne1Var) {
         this.b = pVar;
+        this.a = ne1Var;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 1:
-                bm.u((Activity) this.b, true);
-                super.onAttachedToWindow();
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
-        }
+    public final java.lang.Object doInBackground(java.lang.Object[] r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lb8.doInBackground(java.lang.Object[]):java.lang.Object");
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 1:
-                bm.u((Activity) this.b, false);
-                super.onDetachedFromWindow();
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
+    public final void onPostExecute(Object obj) {
+        String str = (String) obj;
+        p pVar = this.b;
+        if (pVar.R0) {
+            return;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, i2);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
+        if (str == null) {
+            dk.t0(ki6.M0(2131747046, null), pVar);
+        } else {
+            pVar.x0 = str;
+            pVar.j0();
         }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                ((ViewGroup) ((p) this.b).fragmentView).requestDisallowInterceptTouchEvent(true);
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    public lb8(Activity activity, Activity activity2) {
-        super(activity);
-        this.b = activity2;
+        pVar.O0(true, false);
+        pVar.K0(false);
     }
 }

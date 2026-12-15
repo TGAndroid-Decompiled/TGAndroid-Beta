@@ -4,11 +4,11 @@ import android.content.Context;
 import android.graphics.Rect;
 import android.view.MotionEvent;
 import android.view.View;
-public final class mb2 extends k7a {
+public final class mb2 extends m7a {
     public final ub2 O;
 
-    public mb2(ub2 ub2Var, Context context, u1 u1Var, ayb aybVar) {
-        super(context, u1Var, aybVar, false);
+    public mb2(ub2 ub2Var, Context context, u1 u1Var, cyb cybVar) {
+        super(context, u1Var, cybVar, false);
         this.O = ub2Var;
     }
 

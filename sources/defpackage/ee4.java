@@ -72,22 +72,22 @@ public abstract class ee4 {
         }
     }
 
-    public static boolean d(eg9 eg9Var) {
-        if (eg9Var != null && eg9Var.isShown() && eg9Var.getWidth() > 0) {
+    public static boolean d(gg9 gg9Var) {
+        if (gg9Var != null && gg9Var.isShown() && gg9Var.getWidth() > 0) {
             float f2 = 1.0f;
-            eg9 eg9Var2 = eg9Var;
-            while (eg9Var2 != 0) {
-                f2 *= eg9Var2.getAlpha();
-                if (eg9Var2.getParent() instanceof View) {
-                    eg9Var2 = (View) eg9Var2.getParent();
+            gg9 gg9Var2 = gg9Var;
+            while (gg9Var2 != 0) {
+                f2 *= gg9Var2.getAlpha();
+                if (gg9Var2.getParent() instanceof View) {
+                    gg9Var2 = (View) gg9Var2.getParent();
                 } else {
-                    eg9Var2 = 0;
+                    gg9Var2 = 0;
                 }
             }
             int[] iArr = new int[2];
-            eg9Var.getLocationInWindow(iArr);
+            gg9Var.getLocationInWindow(iArr);
             if (f2 >= 0.5f) {
-                if (Math.min(eg9Var.getWidth() + iArr[0], eg9Var.getRootView().getWidth()) - Math.max(iArr[0], 0) >= eg9Var.getWidth() / 2.0f) {
+                if (Math.min(gg9Var.getWidth() + iArr[0], gg9Var.getRootView().getWidth()) - Math.max(iArr[0], 0) >= gg9Var.getWidth() / 2.0f) {
                     return true;
                 }
             }
@@ -97,10 +97,10 @@ public abstract class ee4 {
 
     public static boolean e(e eVar) {
         Activity parentActivity;
-        gr5 parentLayout;
+        ir5 parentLayout;
         LaunchActivity launchActivity;
         ActionBarLayout actionBarLayout;
-        gr5 gr5Var = null;
+        ir5 ir5Var = null;
         if (eVar == null) {
             parentActivity = null;
         } else {
@@ -131,12 +131,12 @@ public abstract class ee4 {
         if (launchActivity != null) {
             ArrayList arrayList = launchActivity.Q;
             if (!arrayList.isEmpty()) {
-                gr5Var = (gr5) o40.h(1, arrayList);
+                ir5Var = (ir5) o40.h(1, arrayList);
             }
         }
-        if (parentLayout != null && parentLayout.getSafeLastFragment() == eVar && !e.hasSheets(eVar) && !b(eVar) && !hoa.B) {
+        if (parentLayout != null && parentLayout.getSafeLastFragment() == eVar && !e.hasSheets(eVar) && !b(eVar) && !joa.B) {
             if (actionBarLayout == null || actionBarLayout == parentLayout || actionBarLayout.getLastFragment() == null) {
-                if (gr5Var == null || gr5Var == parentLayout) {
+                if (ir5Var == null || ir5Var == parentLayout) {
                     if (!PhotoViewer.C0() || !PhotoViewer.r0().V0()) {
                         return true;
                     }
@@ -149,21 +149,21 @@ public abstract class ee4 {
         return false;
     }
 
-    public static String f(bb7 bb7Var) {
-        if (!bb7Var.u4() && !bb7Var.L2()) {
-            if (bb7Var.i4()) {
+    public static String f(db7 db7Var) {
+        if (!db7Var.u4() && !db7Var.L2()) {
+            if (db7Var.i4()) {
                 return "round";
             }
-            if (bb7.v3(bb7Var.k)) {
+            if (db7.v3(db7Var.k)) {
                 return "gif";
             }
-            if (bb7.N4(bb7Var.k)) {
+            if (db7.N4(db7Var.k)) {
                 return "video";
             }
-            if (bb7.T4(bb7Var.k)) {
+            if (db7.T4(db7Var.k)) {
                 return "voice";
             }
-            if (bb7Var.F0() != null) {
+            if (db7Var.F0() != null) {
                 return "document";
             }
             return "photo";
@@ -185,7 +185,7 @@ public abstract class ee4 {
 
     public static String i(int i2) {
         String str;
-        glc h2 = glc.h(i2);
+        ilc h2 = ilc.h(i2);
         if (h2.o()) {
             StringBuilder sb = new StringBuilder();
             sb.append(h2.e());
@@ -206,7 +206,7 @@ public abstract class ee4 {
         if (j3 != 0) {
             M0 = null;
         } else {
-            M0 = mj7.s1(i2).M0(Long.valueOf(-j2));
+            M0 = oj7.s1(i2).M0(Long.valueOf(-j2));
         }
         if (M0 != null && !M0.min) {
             long j5 = M0.access_hash;
@@ -221,7 +221,7 @@ public abstract class ee4 {
             return tL_inputPeerChannel;
         }
         if (j4 != 0) {
-            inputPeer = mj7.s1(i2).j1(j4);
+            inputPeer = oj7.s1(i2).j1(j4);
         } else {
             inputPeer = null;
         }
@@ -240,7 +240,7 @@ public abstract class ee4 {
             return 0;
         }
         int[] iArr = {0};
-        int sendRequestSync = ConnectionsManager.getInstance(i2).sendRequestSync(tLMethod, new xh7(i2, iArr, requestDelegate, (byte) 5), null, null, 2, Integer.MAX_VALUE, 1, true);
+        int sendRequestSync = ConnectionsManager.getInstance(i2).sendRequestSync(tLMethod, new zh7(i2, iArr, requestDelegate, (byte) 5), null, null, 2, Integer.MAX_VALUE, 1, true);
         iArr[0] = sendRequestSync;
         j.a.add(new int[]{i2, sendRequestSync, i3});
         return iArr[0];
@@ -257,7 +257,7 @@ public abstract class ee4 {
         if (launchActivity != null) {
             ArrayList arrayList = launchActivity.Q;
             if (!arrayList.isEmpty()) {
-                return ((gr5) o40.h(1, arrayList)).getLastFragment();
+                return ((ir5) o40.h(1, arrayList)).getLastFragment();
             }
             actionBarLayout = launchActivity.q0;
         } else {

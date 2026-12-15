@@ -20,7 +20,7 @@ public final class tu1 extends kb {
         boolean z2;
         boolean z3;
         gw1 gw1Var = this.x.o0;
-        gr5 parentLayout = gw1Var.getParentLayout();
+        ir5 parentLayout = gw1Var.getParentLayout();
         if (!gw1Var.rb) {
             z = ((e) gw1Var).inPreviewMode;
             if (!z) {
@@ -54,7 +54,7 @@ public final class tu1 extends kb {
     public final void e(float f, float f2, boolean z) {
         a aVar;
         int i;
-        vm5 vm5Var;
+        xm5 xm5Var;
         uu1 uu1Var = this.x;
         gw1 gw1Var = uu1Var.o0;
         if (gw1Var.getParentLayout() == null || !((ActionBarLayout) gw1Var.getParentLayout()).n) {
@@ -74,13 +74,13 @@ public final class tu1 extends kb {
                     }
                     nt1Var.setTranslationY(f3 + i);
                 }
-                vm5 vm5Var2 = gw1Var.L1;
-                if (vm5Var2 != null) {
-                    vm5Var2.setTranslationY(f);
+                xm5 xm5Var2 = gw1Var.L1;
+                if (xm5Var2 != null) {
+                    xm5Var2.setTranslationY(f);
                 }
-                vm5 vm5Var3 = gw1Var.K1;
-                if (vm5Var3 != null) {
-                    vm5Var3.setTranslationY(f);
+                xm5 xm5Var3 = gw1Var.K1;
+                if (xm5Var3 != null) {
+                    xm5Var3.setTranslationY(f);
                 }
                 FrameLayout frameLayout = gw1Var.f1;
                 if (frameLayout != null) {
@@ -120,13 +120,13 @@ public final class tu1 extends kb {
                     om3Var.v5();
                 }
             }
-            vm5 vm5Var4 = gw1Var.H2;
-            if (vm5Var4 != null && vm5Var4.W) {
-                vm5Var4.y(gw1Var.a0.getAudioVideoButtonContainer(), false);
+            xm5 xm5Var4 = gw1Var.H2;
+            if (xm5Var4 != null && xm5Var4.W) {
+                xm5Var4.y(gw1Var.a0.getAudioVideoButtonContainer(), false);
             }
             qs1 qs1Var = gw1Var.m2;
-            if (qs1Var != null && (vm5Var = qs1Var.B0) != null) {
-                vm5Var.z();
+            if (qs1Var != null && (xm5Var = qs1Var.B0) != null) {
+                xm5Var.z();
             }
         }
     }
@@ -140,9 +140,9 @@ public final class tu1 extends kb {
             vw1Var.run();
             ws1Var.v0 = null;
         }
-        vm5 vm5Var = gw1Var.H2;
-        if (vm5Var != null && vm5Var.W) {
-            vm5Var.y(gw1Var.a0.getAudioVideoButtonContainer(), false);
+        xm5 xm5Var = gw1Var.H2;
+        if (xm5Var != null && xm5Var.W) {
+            xm5Var.y(gw1Var.a0.getAudioVideoButtonContainer(), false);
         }
     }
 
@@ -163,13 +163,13 @@ public final class tu1 extends kb {
                 ws1Var.a0.run();
             }
         }
-        vm5 vm5Var = gw1Var.u2;
-        if (vm5Var != null) {
-            vm5Var.f(false);
+        xm5 xm5Var = gw1Var.u2;
+        if (xm5Var != null) {
+            xm5Var.f(false);
         }
-        vm5 vm5Var2 = gw1Var.P1;
-        if (vm5Var2 != null) {
-            vm5Var2.f(true);
+        xm5 xm5Var2 = gw1Var.P1;
+        if (xm5Var2 != null) {
+            xm5Var2.f(true);
         }
     }
 

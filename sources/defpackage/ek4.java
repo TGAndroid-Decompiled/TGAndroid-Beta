@@ -165,7 +165,7 @@ public final class ek4 extends View {
         }
         accessibilityNodeInfo.setSelected(z);
         accessibilityNodeInfo.addAction(16);
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, ii6.M0(2131754811, null)));
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, ki6.M0(2131754811, null)));
         if (this.b != null) {
             StringBuilder sb = new StringBuilder();
             sb.append(this.b.b);
@@ -177,7 +177,7 @@ public final class ek4 extends View {
             }
             if (i > 0) {
                 sb.append("\n");
-                sb.append(ii6.G(i, "AccDescrUnreadCount", new Object[0]));
+                sb.append(ki6.G(i, "AccDescrUnreadCount", new Object[0]));
             }
             accessibilityNodeInfo.setContentDescription(sb);
         }

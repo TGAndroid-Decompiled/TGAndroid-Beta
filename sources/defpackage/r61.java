@@ -13,7 +13,7 @@ public final class r61 extends ah0 {
         super(false);
         q61 q61Var = new q61(bArr);
         this.a = q61Var;
-        m7f.f(bArr.length > 0);
+        o7f.f(bArr.length > 0);
     }
 
     @Override

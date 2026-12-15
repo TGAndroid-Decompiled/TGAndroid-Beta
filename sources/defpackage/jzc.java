@@ -1,6 +1,4 @@
 package defpackage;
-public final class jzc implements ov7 {
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
-    }
+public abstract class jzc {
+    public static final ap a = new ap("Wallet.API", new dy5((byte) 12), new Object());
 }

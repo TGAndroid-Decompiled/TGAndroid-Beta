@@ -1,46 +1,56 @@
 package defpackage;
-public final class jxd extends qxd {
-    public final transient int r;
-    public final transient int s;
-    public final qxd w;
 
-    public jxd(qxd qxdVar, int i, int i2) {
-        super((byte) 4);
-        this.w = qxdVar;
-        this.r = i;
-        this.s = i2;
+import android.os.Bundle;
+import android.os.Parcelable;
+public abstract class jxd {
+    public static final int[] a = new int[0];
+    public static final byte[] b = new byte[0];
+
+    public static Parcelable a(String str, Bundle bundle) {
+        ClassLoader classLoader = jxd.class.getClassLoader();
+        n7f.h(classLoader);
+        bundle.setClassLoader(classLoader);
+        Bundle bundle2 = bundle.getBundle("map_state");
+        if (bundle2 == null) {
+            return null;
+        }
+        bundle2.setClassLoader(classLoader);
+        return bundle2.getParcelable(str);
     }
 
-    @Override
-    public final Object get(int i) {
-        mgf.a(i, this.s);
-        return this.w.get(i + this.r);
+    public static void b(Bundle bundle, Bundle bundle2) {
+        if (bundle != null && bundle2 != null) {
+            Parcelable a2 = a("MapOptions", bundle);
+            if (a2 != null) {
+                c(bundle2, "MapOptions", a2);
+            }
+            Parcelable a3 = a("StreetViewPanoramaOptions", bundle);
+            if (a3 != null) {
+                c(bundle2, "StreetViewPanoramaOptions", a3);
+            }
+            Parcelable a4 = a("camera", bundle);
+            if (a4 != null) {
+                c(bundle2, "camera", a4);
+            }
+            if (bundle.containsKey("position")) {
+                bundle2.putString("position", bundle.getString("position"));
+            }
+            if (bundle.containsKey("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT")) {
+                bundle2.putBoolean("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT", bundle.getBoolean("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT", false));
+            }
+        }
     }
 
-    @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override
-    public final qxd subList(int i, int i2) {
-        mgf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public static void c(Bundle bundle, String str, Parcelable parcelable) {
+        ClassLoader classLoader = jxd.class.getClassLoader();
+        n7f.h(classLoader);
+        bundle.setClassLoader(classLoader);
+        Bundle bundle2 = bundle.getBundle("map_state");
+        if (bundle2 == null) {
+            bundle2 = new Bundle();
+        }
+        bundle2.setClassLoader(classLoader);
+        bundle2.putParcelable(str, parcelable);
+        bundle.putBundle("map_state", bundle2);
     }
 }

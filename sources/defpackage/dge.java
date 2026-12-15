@@ -1,28 +1,17 @@
 package defpackage;
+public final class dge implements iz7 {
+    public static final dge a = new Object();
 
-import java.lang.ref.WeakReference;
-public final class dge extends WeakReference {
-    public final int a;
-
-    public dge(Exception exc) {
-        super(exc, null);
-        this.a = System.identityHashCode(exc);
+    static {
+        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != null && obj.getClass() == dge.class) {
-            if (this == obj) {
-                return true;
-            }
-            dge dgeVar = (dge) obj;
-            if (this.a == dgeVar.a && get() == dgeVar.get()) {
-                return true;
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a;
+        throw new ClassCastException();
     }
 }

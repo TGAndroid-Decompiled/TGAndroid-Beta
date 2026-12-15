@@ -1,26 +1,31 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class ogb extends ImageReceiver {
-    public final Runnable[] K1;
-    public final ww0 L1;
+import org.telegram.tgnet.tl.TL_stories;
+public final class ogb implements Runnable {
+    public final byte a;
+    public final pgb b;
+    public final TL_stories.PeerStories c;
 
-    public ogb(Runnable[] runnableArr, ww0 ww0Var) {
-        super(null);
-        this.K1 = runnableArr;
-        this.L1 = ww0Var;
+    public ogb(pgb pgbVar, TL_stories.PeerStories peerStories, byte b) {
+        this.a = b;
+        this.b = pgbVar;
+        this.c = peerStories;
     }
 
     @Override
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        boolean h0 = super.h0(drawable, str, i, z, i2);
-        Runnable runnable = this.K1[0];
-        if (runnable != null) {
-            bm.r(runnable);
-            ((teb) this.L1.d).run();
+    public final void run() {
+        byte b = this.a;
+        TL_stories.PeerStories peerStories = this.c;
+        pgb pgbVar = this.b;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < peerStories.stories.size(); i++) {
+                    pgbVar.l(si3.n(peerStories.peer), peerStories.stories.get(i));
+                }
+                return;
+            default:
+                pgbVar.g(si3.n(peerStories.peer), peerStories);
+                return;
         }
-        bm.f3(new y8b(this, (byte) 12));
-        return h0;
     }
 }

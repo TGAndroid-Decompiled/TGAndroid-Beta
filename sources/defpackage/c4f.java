@@ -1,17 +1,23 @@
 package defpackage;
-public final class c4f implements gz7 {
-    public static final c4f a = new Object();
 
-    static {
-        l4c.y(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, l4c.t(l4c.p(zxd.class, new uvd(1)), 2)), 3)), 4)), 5)), 6)));
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.RandomAccess;
+public abstract class c4f {
+    public static ArrayList a(Object... objArr) {
+        int length = objArr.length;
+        w7e.b(length, "arraySize");
+        ArrayList arrayList = new ArrayList(j1f.d(length + 5 + (length / 10)));
+        Collections.addAll(arrayList, objArr);
+        return arrayList;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+    public static AbstractList b(List list, fw4 fw4Var) {
+        if (list instanceof RandomAccess) {
+            return new ze6(list, fw4Var);
         }
-        throw new ClassCastException();
+        return new af6(list, fw4Var);
     }
 }

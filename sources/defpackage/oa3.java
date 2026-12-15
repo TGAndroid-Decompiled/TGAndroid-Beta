@@ -2,7 +2,7 @@ package defpackage;
 
 import java.io.File;
 import java.util.LinkedHashSet;
-public final class oa3 extends o56 implements rv4 {
+public final class oa3 extends q56 implements tv4 {
     public final byte b;
     public final jb3 c;
 
@@ -30,7 +30,7 @@ public final class oa3 extends o56 implements rv4 {
                         throw new IllegalStateException(("There are multiple DataStores active for the same file: " + absolutePath + ". You should either maintain your DataStore as a singleton or confirm that there is no two DataStore's active on the same file (by confirming that the scope is cancelled).").toString());
                     }
                 }
-                return new fh4(canonicalFile, ch4Var.a, (xx5) ch4Var.b.invoke(canonicalFile), new bh4(canonicalFile, (byte) 0));
+                return new fh4(canonicalFile, ch4Var.a, (zx5) ch4Var.b.invoke(canonicalFile), new bh4(canonicalFile, (byte) 0));
         }
     }
 }

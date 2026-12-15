@@ -1,75 +1,112 @@
 package defpackage;
 
-import android.util.Pair;
-public final class en7 implements d8a {
-    public final long[] a;
-    public final long[] b;
-    public final long c;
+import java.util.Collection;
+import java.util.Deque;
+import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class en7 implements ExecutorService, AutoCloseable {
+    public static final ThreadLocal b = new ThreadLocal();
+    public final ThreadPoolExecutor a;
 
-    public en7(long j, long[] jArr, long[] jArr2) {
-        this.a = jArr;
-        this.b = jArr2;
-        this.c = j == -9223372036854775807L ? pmc.T(jArr2[jArr2.length - 1]) : j;
+    public en7() {
+        ThreadFactory defaultThreadFactory = Executors.defaultThreadFactory();
+        int availableProcessors = Runtime.getRuntime().availableProcessors();
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(availableProcessors, availableProcessors, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new rf3(defaultThreadFactory, (byte) 2));
+        this.a = threadPoolExecutor;
+        threadPoolExecutor.allowCoreThreadTimeOut(true);
     }
 
-    public static Pair i(long j, long[] jArr, long[] jArr2) {
-        double d;
-        int f = pmc.f(jArr, j, true);
-        long j2 = jArr[f];
-        long j3 = jArr2[f];
-        int i = f + 1;
-        if (i == jArr.length) {
-            return Pair.create(Long.valueOf(j2), Long.valueOf(j3));
+    @Override
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
+    }
+
+    @Override
+    public final void close() {
+        a3.e(this);
+    }
+
+    @Override
+    public final void execute(Runnable runnable) {
+        Deque deque = (Deque) b.get();
+        if (deque != null && deque.size() <= 1) {
+            deque.add(runnable);
+            if (deque.size() <= 1) {
+                do {
+                    runnable.run();
+                    deque.removeFirst();
+                    runnable = (Runnable) deque.peekFirst();
+                } while (runnable != null);
+                return;
+            }
+            return;
         }
-        long j4 = jArr[i];
-        long j5 = jArr2[i];
-        if (j4 == j2) {
-            d = 0.0d;
-        } else {
-            d = (j - j2) / (j4 - j2);
-        }
-        return Pair.create(Long.valueOf(j), Long.valueOf(((long) (d * (j5 - j3))) + j3));
+        this.a.execute(new p1a(runnable, (byte) 3));
     }
 
     @Override
-    public final long a() {
-        return -1L;
+    public final List invokeAll(Collection collection) {
+        return this.a.invokeAll(collection);
     }
 
     @Override
-    public final long b() {
-        return 0L;
+    public final Object invokeAny(Collection collection) {
+        return this.a.invokeAny(collection);
     }
 
     @Override
-    public final long c(long j) {
-        return pmc.T(((Long) i(j, this.a, this.b).second).longValue());
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
     }
 
     @Override
-    public final boolean d() {
-        return true;
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
     }
 
     @Override
-    public final boolean e() {
-        return false;
+    public final void shutdown() {
+        this.a.shutdown();
     }
 
     @Override
-    public final x7a f(long j) {
-        Pair i = i(pmc.i0(pmc.j(j, 0L, this.c)), this.b, this.a);
-        a8a a8aVar = new a8a(pmc.T(((Long) i.first).longValue()), ((Long) i.second).longValue());
-        return new x7a(a8aVar, a8aVar);
+    public final List shutdownNow() {
+        return this.a.shutdownNow();
     }
 
     @Override
-    public final int g() {
-        return -2147483647;
+    public final Future submit(Runnable runnable) {
+        return this.a.submit(runnable);
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 
     @Override
-    public final long h() {
-        return this.c;
+    public final List invokeAll(Collection collection, long j, TimeUnit timeUnit) {
+        return this.a.invokeAll(collection, j, timeUnit);
+    }
+
+    @Override
+    public final Object invokeAny(Collection collection, long j, TimeUnit timeUnit) {
+        return this.a.invokeAny(collection, j, timeUnit);
+    }
+
+    @Override
+    public final Future submit(Runnable runnable, Object obj) {
+        return this.a.submit(runnable, obj);
+    }
+
+    @Override
+    public final Future submit(Callable callable) {
+        return this.a.submit(callable);
     }
 }

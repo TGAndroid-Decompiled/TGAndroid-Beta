@@ -1,51 +1,19 @@
 package defpackage;
+public final class jt7 extends qb6 {
+    public final int I;
+    public final kt7 J;
 
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.IdentityHashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_feed;
-public final class jt7 {
-    public boolean A;
-    public boolean B;
-    public boolean C;
-    public boolean D;
-    public boolean E;
-    public long F;
-    public TL_feed.FeedPosition G;
-    public TL_feed.FeedPosition H;
-    public vs7 I;
-    public it7 g;
-    public l27 h;
-    public ct7 i;
-    public FrameLayout j;
-    public lt7 k;
-    public LinearLayout l;
-    public ImageView m;
-    public TextView n;
-    public Boolean o;
-    public ViewGroup p;
-    public ro4 q;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public boolean v;
-    public boolean w;
-    public boolean x;
-    public boolean y;
-    public boolean z;
-    public final ArrayList a = new ArrayList();
-    public final HashSet b = new HashSet();
-    public final IdentityHashMap c = new IdentityHashMap();
-    public final HashMap d = new HashMap();
-    public final HashMap e = new HashMap();
-    public final HashSet f = new HashSet();
-    public int r = Utilities.b.nextInt(3);
-    public final HashMap J = new HashMap();
+    public jt7(kt7 kt7Var, int i) {
+        super(1, false);
+        this.J = kt7Var;
+        this.I = i;
+    }
+
+    @Override
+    public final boolean e() {
+        if (!this.J.F3.X0(this.I) && super.e()) {
+            return true;
+        }
+        return false;
+    }
 }

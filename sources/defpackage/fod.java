@@ -1,3 +1,6 @@
 package defpackage;
-public final class fod extends wed {
+public @interface fod {
+    int zza();
+
+    znd zzb() default znd.a;
 }

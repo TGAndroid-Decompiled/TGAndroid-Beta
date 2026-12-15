@@ -12,7 +12,7 @@ public abstract class v81 extends u81 {
     }
 
     @Override
-    public final boolean D(fh9 fh9Var) {
+    public final boolean D(hh9 hh9Var) {
         return !(this instanceof e91);
     }
 

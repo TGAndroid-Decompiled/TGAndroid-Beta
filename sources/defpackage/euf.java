@@ -1,4 +1,3 @@
 package defpackage;
-public interface euf {
-    void a(oy oyVar);
+public final class euf extends yed implements ip5 {
 }

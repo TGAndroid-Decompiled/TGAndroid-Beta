@@ -1,15 +1,15 @@
 package defpackage;
 
 import org.telegram.ui.Wallet.c;
-public final class ux1 implements zmc {
+public final class ux1 implements cnc {
     public final byte a;
     public final Object b;
     public final Object c;
 
-    public ux1(c cVar, w85 w85Var, v3d v3dVar) {
+    public ux1(c cVar, y85 y85Var, x3d x3dVar) {
         this.a = (byte) 29;
-        this.b = w85Var;
-        this.c = v3dVar;
+        this.b = y85Var;
+        this.c = x3dVar;
     }
 
     @Override

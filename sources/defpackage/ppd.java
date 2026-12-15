@@ -1,3 +1,4 @@
 package defpackage;
-public final class ppd extends wed implements cqd {
+public abstract class ppd {
+    public static final bm2 a = new bm2((byte) 20);
 }

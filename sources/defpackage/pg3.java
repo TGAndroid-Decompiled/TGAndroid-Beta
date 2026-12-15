@@ -3,7 +3,7 @@ package defpackage;
 import java.nio.ByteBuffer;
 import sun.misc.Unsafe;
 public abstract class pg3 {
-    public static final zk9 a = new zk9("CLOSED", (byte) 1);
+    public static final bl9 a = new bl9("CLOSED", (byte) 1);
 
     public static void a(qd qdVar, qd qdVar2) {
         boolean i0;
@@ -46,30 +46,30 @@ public abstract class pg3 {
         } while (!i0);
     }
 
-    public static final Object b(g8a g8aVar, long j, hw4 hw4Var) {
+    public static final Object b(i8a i8aVar, long j, jw4 jw4Var) {
         while (true) {
-            g8a g8aVar2 = g8aVar;
+            i8a i8aVar2 = i8aVar;
             while (true) {
-                if (g8aVar2.d >= j && !g8aVar2.d()) {
-                    return g8aVar2;
+                if (i8aVar2.d >= j && !i8aVar2.d()) {
+                    return i8aVar2;
                 }
-                Object objectVolatile = cy.a.getObjectVolatile(g8aVar2, du2.a);
-                zk9 zk9Var = a;
-                if (objectVolatile == zk9Var) {
-                    return zk9Var;
+                Object objectVolatile = cy.a.getObjectVolatile(i8aVar2, du2.a);
+                bl9 bl9Var = a;
+                if (objectVolatile == bl9Var) {
+                    return bl9Var;
                 }
-                g8aVar = (g8a) ((du2) objectVolatile);
-                if (g8aVar == null) {
-                    g8a g8aVar3 = (g8a) hw4Var.invoke(Long.valueOf(g8aVar2.d + 1), g8aVar2);
+                i8aVar = (i8a) ((du2) objectVolatile);
+                if (i8aVar == null) {
+                    i8a i8aVar3 = (i8a) jw4Var.invoke(Long.valueOf(i8aVar2.d + 1), i8aVar2);
                     while (true) {
                         Unsafe unsafe = cy.a;
                         long j2 = du2.a;
-                        if (unsafe.compareAndSwapObject(g8aVar2, j2, (Object) null, g8aVar3)) {
-                            if (g8aVar2.d()) {
-                                g8aVar2.e();
+                        if (unsafe.compareAndSwapObject(i8aVar2, j2, (Object) null, i8aVar3)) {
+                            if (i8aVar2.d()) {
+                                i8aVar2.e();
                             }
-                            g8aVar2 = g8aVar3;
-                        } else if (unsafe.getObjectVolatile(g8aVar2, j2) != null) {
+                            i8aVar2 = i8aVar3;
+                        } else if (unsafe.getObjectVolatile(i8aVar2, j2) != null) {
                             break;
                         }
                     }

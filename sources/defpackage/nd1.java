@@ -12,8 +12,8 @@ public final class nd1 {
     public final gn e;
     public final RectF f;
     public String g;
-    public vub h;
-    public vub i;
+    public xub h;
+    public xub i;
     public float j;
     public boolean k;
     public final od1 l;
@@ -48,20 +48,20 @@ public final class nd1 {
     }
 
     public final void b(String str) {
-        vub vubVar;
+        xub xubVar;
         if (TextUtils.equals(str, this.g)) {
             return;
         }
         this.g = str;
         od1 od1Var = this.l;
         if (str == null) {
-            vubVar = null;
+            xubVar = null;
         } else {
-            vub vubVar2 = new vub(str, 14.0f, bm.o());
-            vubVar2.p = o40.d(110.0f, od1Var.getWidth(), bm.M(40.0f));
-            vubVar = vubVar2;
+            xub xubVar2 = new xub(str, 14.0f, bm.o());
+            xubVar2.p = o40.d(110.0f, od1Var.getWidth(), bm.M(40.0f));
+            xubVar = xubVar2;
         }
-        this.h = vubVar;
+        this.h = xubVar;
         od1Var.invalidate();
     }
 }

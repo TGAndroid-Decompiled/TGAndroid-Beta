@@ -1,4 +1,4 @@
 package defpackage;
 public interface mg3 {
-    void d(b69 b69Var);
+    void d(d69 d69Var);
 }

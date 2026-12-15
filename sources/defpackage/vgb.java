@@ -1,35 +1,38 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-public final class vgb extends FrameLayout {
-    public ff8 a;
-    public long b;
-    public ArrayList c;
-    public boolean d;
-    public final gmb e;
+import android.view.View;
+public final class vgb extends hf8 {
+    public final wgb G3;
 
-    public vgb(gmb gmbVar, Context context) {
-        super(context);
-        this.e = gmbVar;
+    public vgb(wgb wgbVar, Context context, smb smbVar, ff8 ff8Var, s83 s83Var) {
+        super(context, smbVar, ff8Var, s83Var);
+        this.G3 = wgbVar;
     }
 
-    public final void a(boolean z) {
-        if (this.d != z) {
-            this.d = z;
-            invalidate();
-            this.a.setIsVisible(z);
-            this.e.A();
+    @Override
+    public final void invalidate() {
+        if (ep5.c) {
+            ep5.b.add(this);
+        } else {
+            super.invalidate();
         }
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (!this.d) {
-            return;
+    public final boolean w0() {
+        if (getParent() != null && ((Integer) ((View) getParent()).getTag()).intValue() == this.G3.f.getCurrentItem()) {
+            return true;
         }
-        super.dispatchDraw(canvas);
+        return false;
+    }
+
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (ep5.c) {
+            ep5.b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
+        }
     }
 }

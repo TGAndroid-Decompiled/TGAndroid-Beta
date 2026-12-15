@@ -1,6 +1,6 @@
 package defpackage;
 
-import android.graphics.Typeface;
-public interface i48 {
-    Typeface a();
+import java.util.ArrayList;
+public final class i48 {
+    public ArrayList a;
 }

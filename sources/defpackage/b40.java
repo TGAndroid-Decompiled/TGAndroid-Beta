@@ -18,20 +18,20 @@ public final class b40 {
     public final HashSet e = new HashSet();
     public int f = 1;
 
-    public b40(Context context, File file, du6 du6Var) {
+    public b40(Context context, File file, fu6 fu6Var) {
         k40 k40Var = new k40(context, (byte) 0);
         k40Var.c = file;
-        m40 m40Var = (m40) usd.a.a();
+        m40 m40Var = (m40) wsd.a.a();
         if (m40Var != null) {
             k40Var.d = m40Var;
             k40Var.a = false;
-            k40Var.e = new v37(this, du6Var, (byte) 5);
-            k40Var.f = new vj2(this, du6Var, false, (byte) 6);
-            k40Var.g = new uuf((byte) 13);
+            k40Var.e = new x37(this, fu6Var, (byte) 5);
+            k40Var.f = new vj2(this, fu6Var, false, (byte) 6);
+            k40Var.g = new wuf((byte) 13);
             this.b = new q40(k40Var);
             return;
         }
-        hi6.j("Noise suppression mode is required");
+        ji6.j("Noise suppression mode is required");
         throw null;
     }
 

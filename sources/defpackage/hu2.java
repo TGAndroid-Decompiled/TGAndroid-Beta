@@ -37,15 +37,15 @@ public final class hu2 implements RequestDelegate {
                 ((ConferenceCall) obj4).lambda$poll$8((TL_phone.getGroupCallChainBlocks) obj3, this.b, (AtomicBoolean) obj2, (AtomicInteger) obj, tLObject, tL_error);
                 return;
             case 1:
-                mj7 mj7Var = (mj7) obj4;
+                oj7 oj7Var = (oj7) obj4;
                 TLRPC.TL_messages_setChatAvailableReactions tL_messages_setChatAvailableReactions = (TLRPC.TL_messages_setChatAvailableReactions) obj3;
                 ja2 ja2Var = (ja2) obj2;
                 ka2 ka2Var = (ka2) obj;
-                mj7Var.getClass();
+                oj7Var.getClass();
                 if (tLObject != null) {
-                    mj7Var.Z3((TLRPC.Updates) tLObject, false);
+                    oj7Var.Z3((TLRPC.Updates) tLObject, false);
                     long j = this.b;
-                    TLRPC.ChatFull N0 = mj7Var.N0(j);
+                    TLRPC.ChatFull N0 = oj7Var.N0(j);
                     if (N0 != null) {
                         if (N0 instanceof TLRPC.TL_chatFull) {
                             N0.flags |= 262144;
@@ -54,18 +54,18 @@ public final class hu2 implements RequestDelegate {
                             N0.flags |= 1073741824;
                         }
                         N0.available_reactions = tL_messages_setChatAvailableReactions.available_reactions;
-                        mj7Var.getMessagesStorage().S1(N0, false);
+                        oj7Var.getMessagesStorage().S1(N0, false);
                     }
-                    bm.f3(new iw6(mj7Var, ja2Var, j, (byte) 4));
+                    bm.f3(new kw6(oj7Var, ja2Var, j, (byte) 4));
                     return;
                 }
-                bm.f3(new bf7(ka2Var, tL_error, (byte) 10));
+                bm.f3(new df7(ka2Var, tL_error, (byte) 10));
                 return;
             case 2:
-                bm.f3(new zv6(tL_error, (gw1) obj4, tLObject, (TLRPC.FileLocation[]) obj3, (String) obj2, (TLRPC.FileLocation[]) obj, this.b));
+                bm.f3(new bw6(tL_error, (gw1) obj4, tLObject, (TLRPC.FileLocation[]) obj3, (String) obj2, (TLRPC.FileLocation[]) obj, this.b));
                 return;
             default:
-                bm.f3(new vn1((rgb) obj4, tLObject, this.b, (View) obj3, (pgb) obj2, (mj7) obj, (byte) 6));
+                bm.f3(new vn1((tgb) obj4, tLObject, this.b, (View) obj3, (rgb) obj2, (oj7) obj, (byte) 6));
                 return;
         }
     }

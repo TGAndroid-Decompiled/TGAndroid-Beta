@@ -1,12 +1,17 @@
 package defpackage;
+public final class bqe implements iz7 {
+    public static final bqe a = new Object();
 
-import j$.util.concurrent.ConcurrentHashMap;
-public final class bqe {
-    public static final bqe c = new bqe();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final pv2 a = new pv2((byte) 1);
+    static {
+        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)), 4)), 5)));
+    }
 
-    public final defpackage.tqe a(java.lang.Class r39) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bqe.a(java.lang.Class):tqe");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

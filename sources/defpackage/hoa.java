@@ -1,898 +1,702 @@
 package defpackage;
 
-import android.app.ActivityManager;
-import android.content.SharedPreferences;
-import android.media.MediaCodecInfo;
-import android.media.MediaCodecList;
-import android.os.Build;
-import android.os.SystemClock;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.text.TextUtils;
-import android.util.Base64;
-import android.webkit.WebView;
-import j$.util.Objects;
-import java.io.File;
-import java.io.RandomAccessFile;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
 import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Locale;
-import org.json.JSONObject;
+import org.telegram.messenger.MediaController;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
-public abstract class hoa {
-    public static int A;
-    public static boolean A0;
-    public static boolean B;
-    public static boolean B0;
-    public static boolean C;
-    public static boolean C0;
-    public static int D;
-    public static boolean D0;
-    public static boolean E;
-    public static boolean E0;
-    public static int F;
-    public static boolean F0;
-    public static int G;
-    public static boolean G0;
-    public static int H;
-    public static boolean H0;
-    public static int I;
-    public static boolean I0;
-    public static int J;
-    public static boolean J0;
-    public static long K;
-    public static boolean K0;
-    public static int L;
-    public static boolean L0;
-    public static long M;
-    public static boolean M0;
-    public static int N;
-    public static boolean N0;
-    public static boolean O;
-    public static int O0;
-    public static boolean P;
-    public static boolean P0;
-    public static boolean Q;
-    public static boolean Q0;
-    public static int R;
-    public static boolean R0;
-    public static boolean S;
-    public static int S0;
-    public static boolean T;
-    public static boolean T0;
-    public static boolean U;
-    public static int U0;
-    public static boolean V;
-    public static int V0;
-    public static boolean W;
-    public static boolean W0;
-    public static boolean X;
-    public static int X0;
-    public static boolean Y;
-    public static int Y0;
-    public static boolean Z;
-    public static int Z0;
-    public static boolean a;
-    public static int a0;
-    public static int a1;
-    public static Boolean b;
-    public static int b0;
-    public static int b1;
-    public static String c;
-    public static boolean c0;
-    public static boolean c1;
-    public static final HashSet d;
-    public static String d0;
-    public static boolean d1;
-    public static int e;
-    public static String e0;
-    public static boolean e1;
-    public static String f;
-    public static HashMap f0;
-    public static TLRPC.TL_help_appUpdate f1;
-    public static String g;
-    public static int g0;
-    public static int g1;
-    public static long h;
-    public static boolean h0;
-    public static long h1;
-    public static long i;
-    public static final Object i0;
-    public static boolean i1;
-    public static boolean j;
-    public static final Object j0;
-    public static int j1;
-    public static byte[] k;
-    public static int k0;
-    public static int k1;
-    public static byte[] l;
-    public static int l0;
-    public static boolean l1;
-    public static boolean m;
-    public static final boolean m0;
-    public static boolean m1;
-    public static boolean n;
-    public static boolean n0;
-    public static int n1;
-    public static boolean o;
-    public static boolean o0;
-    public static int o1;
-    public static String p;
-    public static boolean p0;
-    public static int p1;
-    public static int q;
-    public static boolean q0;
-    public static int q1;
-    public static String r;
-    public static boolean r0;
-    public static int r1;
-    public static long s;
-    public static boolean s0;
-    public static boolean s1;
-    public static long t;
-    public static boolean t0;
-    public static boolean t1;
-    public static int u;
-    public static boolean u0;
-    public static final int[] u1;
-    public static byte[] v;
-    public static boolean v0;
-    public static final ArrayList v1;
-    public static boolean w;
-    public static boolean w0;
-    public static boolean w1;
-    public static int x;
-    public static boolean x0;
-    public static goa x1;
-    public static boolean y;
-    public static boolean y0;
-    public static Boolean y1;
-    public static boolean z;
-    public static boolean z0;
-    public static boolean z1;
+import org.telegram.ui.Components.RadialProgress2;
+public class hoa extends FrameLayout implements jt3, qv7, zxb {
+    public int E;
+    public xm F;
+    public float G;
+    public float H;
+    public StaticLayout I;
+    public int J;
+    public xm K;
+    public float L;
+    public float M;
+    public StaticLayout N;
+    public db7 O;
+    public boolean P;
+    public final int Q;
+    public final int R;
+    public byte S;
+    public int T;
+    public final RadialProgress2 U;
+    public final boolean V;
+    public StaticLayout W;
+    public final SpannableStringBuilder a;
+    public int a0;
+    public final yi2 b;
+    public final TextPaint b0;
+    public boolean c;
+    public final TextPaint c0;
+    public boolean d;
+    public final cyb d0;
+    public boolean e;
+    public boolean e0;
+    public byte f;
+    public float f0;
+    public boolean g0;
+    public int h;
+    public float h0;
+    public final TextPaint i0;
+    public dnc j0;
+    public float k0;
+    public ro4 l0;
+    public int n;
+    public final int r;
+    public StaticLayout s;
+    public float w;
+    public float x;
+    public xm y;
 
-    static {
-        boolean z2;
-        HashSet hashSet = new HashSet();
-        d = hashSet;
-        hashSet.add("c2.exynos.hevc.encoder");
-        hashSet.add("OMX.Exynos.HEVC.Encoder".toLowerCase());
-        e = 2;
-        f = "";
-        g = "";
-        n = false;
-        r = "";
-        v = new byte[0];
-        x = 3600;
-        C = true;
-        F = 1;
-        W = true;
-        Y = true;
-        a0 = 2;
-        b0 = -210000;
-        c0 = true;
-        e0 = "";
-        i0 = new Object();
-        j0 = new Object();
-        k0 = 2;
-        l0 = 0;
-        if (Build.VERSION.SDK_INT >= 30) {
-            z2 = true;
+    public hoa(int i, cyb cybVar, Context context) {
+        super(context);
+        float f;
+        this.r = bm.M(9.0f);
+        this.E = bm.M(29.0f);
+        this.J = bm.M(29.0f);
+        int i2 = ilc.t0;
+        this.Q = i2;
+        this.g0 = true;
+        this.h0 = 0.0f;
+        this.k0 = 1.0f;
+        this.d0 = cybVar;
+        this.V = i;
+        setFocusable(true);
+        setImportantForAccessibility(1);
+        RadialProgress2 radialProgress2 = new RadialProgress2(this, cybVar);
+        this.U = radialProgress2;
+        radialProgress2.f(gyb.Te, gyb.Ue, gyb.fd, gyb.gd);
+        this.R = lt3.q(i2).k();
+        setWillNotDraw(false);
+        yi2 yi2Var = new yi2(22, cybVar, context);
+        this.b = yi2Var;
+        yi2Var.setVisibility(4);
+        yi2Var.b(-1, gyb.X5, gyb.e7);
+        yi2Var.setDrawUnchecked(false);
+        yi2Var.setDrawBackgroundAsArc(3);
+        boolean z = ki6.a0;
+        int i3 = (z ? 5 : 3) | 48;
+        if (z) {
+            f = 0.0f;
         } else {
-            z2 = false;
+            f = 38.1f;
         }
-        m0 = z2;
-        n0 = false;
-        o0 = true;
-        p0 = true;
-        q0 = false;
-        r0 = true;
-        s0 = false;
-        t0 = true;
-        u0 = true;
-        v0 = false;
-        w0 = true;
-        x0 = false;
-        y0 = false;
-        z0 = true;
-        A0 = false;
-        B0 = false;
-        C0 = false;
-        D0 = false;
-        G0 = true;
-        M0 = true;
-        N0 = false;
-        S0 = 16;
-        U0 = 17;
-        V0 = 16;
-        p1 = 3;
-        q1 = 3;
-        r1 = 3;
-        u1 = new int[]{-1775228513, 802464304, 802464333, 802464302, 2067362118, 2067362060, 2067362084, 2067362241, 2067362117, 2067361998, -1853602818};
-        s();
-        v1 = new ArrayList();
-        z1 = true;
-    }
-
-    public static void A(int i2) {
-        if (p1 != i2) {
-            p1 = i2;
-            a.b.getSharedPreferences("mainconfig", 0).edit().putInt("mediaColumnsCount", p1).apply();
+        addView(yi2Var, l3f.d(24, 24.0f, i3, f, 32.1f, z ? 6.0f : 0.0f, 0.0f));
+        if (i == 1) {
+            TextPaint textPaint = new TextPaint(1);
+            this.b0 = textPaint;
+            textPaint.setTextSize(bm.M(13.0f));
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(".");
+            this.a = spannableStringBuilder;
+            spannableStringBuilder.setSpan(new ns3(), 0, 1, 0);
+        }
+        TextPaint textPaint2 = new TextPaint(1);
+        this.c0 = textPaint2;
+        textPaint2.setTextSize(bm.M(13.0f));
+        if (cybVar != null) {
+            TextPaint textPaint3 = new TextPaint(1);
+            this.i0 = textPaint3;
+            textPaint3.setTypeface(bm.o());
+            textPaint3.setTextSize(bm.M(15.0f));
+            textPaint3.setColor(gyb.u0(gyb.A6, cybVar));
         }
     }
 
-    public static void B(boolean z2) {
-        s1 = z2;
-        SharedPreferences.Editor edit = mj7.e1().edit();
-        edit.putBoolean("multipleReactionsPromoShowed", s1);
-        edit.apply();
-    }
-
-    public static void C(boolean z2) {
-        if (v0 == z2) {
-            return;
+    private int getIconForCurrentState() {
+        byte b = this.S;
+        if (b == 1) {
+            return 1;
         }
-        v0 = z2;
-        SharedPreferences.Editor edit = mj7.e1().edit();
-        edit.putBoolean("noSoundHintShowed", v0);
-        edit.apply();
-    }
-
-    public static void D(int i2) {
-        O0 = i2;
-        if (i2 < 0 || i2 > 2) {
-            O0 = 0;
-        }
-        SharedPreferences.Editor edit = mj7.e1().edit();
-        edit.putInt("repeatMode", O0);
-        edit.apply();
-    }
-
-    public static void E(int i2) {
-        if (q1 != i2) {
-            q1 = i2;
-            a.b.getSharedPreferences("mainconfig", 0).edit().putInt("storiesColumnsCount", q1).apply();
-        }
-    }
-
-    public static void F(boolean z2) {
-        T = z2;
-        SharedPreferences.Editor edit = mj7.e1().edit();
-        edit.putBoolean("storiesIntroShown", T);
-        edit.apply();
-    }
-
-    public static void G(boolean z2) {
-        S = z2;
-        SharedPreferences.Editor edit = mj7.e1().edit();
-        edit.putBoolean("storyReactionsLongPressHint", S);
-        edit.apply();
-    }
-
-    public static void H(int i2) {
-        D = i2;
-        SharedPreferences.Editor edit = mj7.e1().edit();
-        edit.putInt("suggestStickers", D);
-        edit.apply();
-    }
-
-    public static void I() {
-        r0 = !r0;
-        SharedPreferences.Editor edit = mj7.e1().edit();
-        edit.putBoolean("adaptableBrowser", r0);
-        edit.apply();
-    }
-
-    public static void J() {
-        boolean z2 = !F0;
-        F0 = z2;
-        WebView.setWebContentsDebuggingEnabled(z2);
-        SharedPreferences.Editor edit = mj7.e1().edit();
-        edit.putBoolean("debugWebView", F0);
-        edit.apply();
-    }
-
-    public static void K() {
-        Z = !Z;
-        a.b.getSharedPreferences("mainconfig", 0).edit().putBoolean("payByInvoice", Z).apply();
-    }
-
-    public static void L() {
-        Y = !Y;
-        a.b.getSharedPreferences("mainconfig", 0).edit().putBoolean("photoViewerBlur", Y).apply();
-    }
-
-    public static void M() {
-        X = !X;
-        a.b.getSharedPreferences("mainconfig", 0).edit().putBoolean("useSurfaceInStories", X).apply();
-    }
-
-    public static void N() {
-        SharedPreferences.Editor edit = mj7.e1().edit();
-        boolean z2 = !W;
-        W = z2;
-        edit.putBoolean("updateStickersOrderOnSend", z2);
-        edit.apply();
-    }
-
-    public static void O(int i2) {
-        Y0 = i2;
-        a.b.getSharedPreferences("mainconfig", 0).edit().putInt("messageSeenCount", Y0).apply();
-    }
-
-    public static void P(int i2) {
-        a0 = i2;
-        a.b.getSharedPreferences("mainconfig", 0).edit().putInt("stealthModeSendMessageConfirm", a0).apply();
-    }
-
-    public static boolean Q(String str, String str2) {
-        String[] split = str.split("\\.");
-        String[] split2 = str2.split("\\.");
-        for (int i2 = 0; i2 < Math.min(split.length, split2.length); i2++) {
-            int parseInt = Integer.parseInt(split[i2]);
-            int parseInt2 = Integer.parseInt(split2[i2]);
-            if (parseInt < parseInt2) {
-                return false;
-            }
-            if (parseInt > parseInt2) {
-                return true;
-            }
-        }
-        return true;
-    }
-
-    public static goa a(goa goaVar) {
-        t();
-        ArrayList arrayList = v1;
-        int size = arrayList.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            goa goaVar2 = (goa) arrayList.get(i2);
-            if (Objects.equals(goaVar.a, goaVar2.a)) {
-                return goaVar2;
-            }
-        }
-        arrayList.add(0, goaVar);
-        y();
-        return goaVar;
-    }
-
-    public static boolean b() {
-        Boolean bool = b;
-        if (bool == null) {
-            int codecCount = MediaCodecList.getCodecCount();
-            boolean z2 = false;
-            int i2 = 0;
-            for (int i3 = 0; i3 < codecCount; i3++) {
-                MediaCodecInfo codecInfoAt = MediaCodecList.getCodecInfoAt(i3);
-                if (!codecInfoAt.isEncoder()) {
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 >= codecInfoAt.getSupportedTypes().length) {
-                            break;
-                        } else if (codecInfoAt.getSupportedTypes()[i4].contains("video/hevc")) {
-                            int maxSupportedInstances = codecInfoAt.getCapabilitiesForType("video/hevc").getMaxSupportedInstances();
-                            if (maxSupportedInstances > i2) {
-                                i2 = maxSupportedInstances;
-                            }
-                        } else {
-                            i4++;
-                        }
-                    }
-                }
-            }
-            if (i2 >= 8) {
-                z2 = true;
-            }
-            bool = Boolean.valueOf(z2);
-            b = bool;
-        }
-        return bool.booleanValue();
-    }
-
-    public static boolean c() {
-        Boolean bool = y1;
-        if (bool == null) {
-            bool = Boolean.valueOf(mj7.e1().getBoolean("view_animations", true));
-            y1 = bool;
-        }
-        return bool.booleanValue();
-    }
-
-    public static int d() {
-        try {
-            return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode;
-        } catch (Exception e2) {
-            cg4.g(e2, true);
-            return 0;
-        }
-    }
-
-    public static boolean e() {
-        if (Build.VERSION.SDK_INT >= 31) {
-            if (o() >= 1) {
-                return true;
-            }
-            boolean z2 = o21.a;
-            return false;
-        }
-        return false;
-    }
-
-    public static boolean f() {
-        if (e() && ze6.e(256)) {
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean g(String str) {
-        if (v.length == 0) {
-            boolean equals = Utilities.a(str).equals(r);
-            if (equals) {
-                try {
-                    v = new byte[16];
-                    Utilities.b.nextBytes(v);
-                    byte[] bytes = str.getBytes("UTF-8");
-                    int length = bytes.length + 32;
-                    byte[] bArr = new byte[length];
-                    System.arraycopy(v, 0, bArr, 0, 16);
-                    System.arraycopy(bytes, 0, bArr, 16, bytes.length);
-                    System.arraycopy(v, 0, bArr, bytes.length + 16, 16);
-                    r = Utilities.f(Utilities.o(length, bArr));
-                    x();
-                    return equals;
-                } catch (Exception e2) {
-                    cg4.g(e2, true);
-                }
-            }
-            return equals;
-        }
-        try {
-            byte[] bytes2 = str.getBytes("UTF-8");
-            int length2 = bytes2.length + 32;
-            byte[] bArr2 = new byte[length2];
-            System.arraycopy(v, 0, bArr2, 0, 16);
-            System.arraycopy(bytes2, 0, bArr2, 16, bytes2.length);
-            System.arraycopy(v, 0, bArr2, bytes2.length + 16, 16);
-            return r.equals(Utilities.f(Utilities.o(length2, bArr2)));
-        } catch (Exception e3) {
-            cg4.g(e3, true);
-            return false;
-        }
-    }
-
-    public static void h(File file) {
-        if (file != null && d0 != null && !a && file.getPath().startsWith(d0)) {
-            bm.f3(new ln6((byte) 27));
-        }
-    }
-
-    public static void i(goa goaVar) {
-        if (x1 == goaVar) {
-            x1 = null;
-            SharedPreferences e12 = mj7.e1();
-            boolean z2 = e12.getBoolean("proxy_enabled", false);
-            SharedPreferences.Editor edit = e12.edit();
-            edit.putString("proxy_ip", "");
-            edit.putString("proxy_pass", "");
-            edit.putString("proxy_user", "");
-            edit.putString("proxy_secret", "");
-            edit.putInt("proxy_type", 0);
-            edit.putInt("proxy_port", 1080);
-            edit.putBoolean("proxy_enabled", false);
-            edit.apply();
-            if (z2) {
-                ConnectionsManager.setProxySettings(false, null);
-            }
-        }
-        v1.remove(goaVar);
-        y();
-    }
-
-    public static boolean j() {
-        if (o() >= 2) {
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean k(boolean z2) {
-        if (o0) {
-            if (!z2 || n0) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public static String l() {
-        String str = c;
-        if (str == null) {
-            int codecCount = MediaCodecList.getCodecCount();
-            for (int i2 = 0; i2 < codecCount; i2++) {
-                MediaCodecInfo codecInfoAt = MediaCodecList.getCodecInfoAt(i2);
-                if (codecInfoAt.isEncoder()) {
-                    for (int i3 = 0; i3 < codecInfoAt.getSupportedTypes().length; i3++) {
-                        if (codecInfoAt.getSupportedTypes()[i3].contains("video/hevc") && codecInfoAt.isHardwareAccelerated()) {
-                            boolean z2 = o21.a;
-                            if (d.contains(codecInfoAt.getName().toLowerCase())) {
-                                String name = codecInfoAt.getName();
-                                c = name;
-                                return name;
-                            }
-                        }
-                    }
-                    continue;
-                }
-            }
-            str = "";
-            c = "";
-        }
-        if (TextUtils.isEmpty(str)) {
-            return null;
-        }
-        return c;
-    }
-
-    public static int m(int i2) {
-        int i3 = n1;
-        if (i3 >= 0) {
-            if (i3 == 5 && mj7.s1(i2).I0.isEmpty()) {
-                return 2;
-            }
-            return n1;
-        } else if (mj7.s1(i2).I0.isEmpty()) {
+        if (b == 2) {
             return 2;
-        } else {
-            return 5;
         }
+        if (b == 4) {
+            return 3;
+        }
+        return 0;
     }
 
-    public static HashMap n() {
-        if (f0 == null) {
-            f0 = new HashMap();
-            try {
-                JSONObject jSONObject = new JSONObject(e0);
-                Iterator<String> keys = jSONObject.keys();
-                while (keys.hasNext()) {
-                    String next = keys.next();
-                    f0.put(next.toUpperCase(), jSONObject.getString(next).toUpperCase());
-                }
-            } catch (Throwable th) {
-                cg4.g(th, true);
+    private int getMiniIconForCurrentState() {
+        int i = this.T;
+        if (i < 0) {
+            return 4;
+        }
+        if (i == 0) {
+            return 2;
+        }
+        return 3;
+    }
+
+    @Override
+    public final void C(boolean z) {
+        g(true, z);
+    }
+
+    @Override
+    public final void O(String str) {
+        this.U.n(true, 1.0f);
+        g(false, true);
+    }
+
+    public void a() {
+        byte b = this.S;
+        int i = this.Q;
+        RadialProgress2 radialProgress2 = this.U;
+        if (b == 0) {
+            if (this.T == 0) {
+                this.O.P = true;
+                xf4.H(i).Z(this.O.F0(), this.O, 1, 0);
             }
+            if (d(this.O)) {
+                if (this.f == 2 && this.T != 1) {
+                    this.T = 1;
+                    radialProgress2.n(false, 0.0f);
+                    radialProgress2.j(getMiniIconForCurrentState(), false, true);
+                }
+                this.S = (byte) 1;
+                radialProgress2.setIcon(getIconForCurrentState(), false, true);
+                invalidate();
+            }
+        } else if (b == 1) {
+            if (MediaController.y().P(this.O, true)) {
+                this.S = (byte) 0;
+                radialProgress2.setIcon(getIconForCurrentState(), false, true);
+                invalidate();
+            }
+        } else if (b == 2) {
+            radialProgress2.n(false, 0.0f);
+            this.O.P = true;
+            xf4.H(i).Z(this.O.F0(), this.O, 1, 0);
+            this.S = (byte) 4;
+            radialProgress2.setIcon(getIconForCurrentState(), false, true);
+            invalidate();
+        } else if (b == 4) {
+            xf4.H(i).g(this.O.F0());
+            this.S = (byte) 2;
+            radialProgress2.setIcon(getIconForCurrentState(), false, true);
+            invalidate();
         }
-        return f0;
     }
 
-    public static int o() {
-        int i2 = k1;
-        if (i2 != -1) {
-            return i2;
-        }
-        int i3 = j1;
-        if (i3 == -1) {
-            int u2 = u();
-            j1 = u2;
-            return u2;
-        }
-        return i3;
-    }
-
-    public static int p() {
+    public final void b(Canvas canvas) {
+        int i;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        StaticLayout staticLayout;
+        float f5;
+        float f6;
         int i2;
-        synchronized (j0) {
-            i2 = b0;
-            b0 = i2 - 1;
+        cyb cybVar = this.d0;
+        if (this.V) {
+            this.b0.setColor(gyb.u0(gyb.u6, cybVar));
         }
-        return i2;
-    }
-
-    public static SharedPreferences q() {
-        return a.b.getSharedPreferences("userconfing", 0);
-    }
-
-    public static void r() {
-        int i2 = u + 1;
-        u = i2;
-        if (i2 >= 3) {
-            if (i2 != 3) {
-                if (i2 != 4) {
-                    if (i2 != 5) {
-                        if (i2 != 6) {
-                            if (i2 != 7) {
-                                s = 30000L;
-                            } else {
-                                s = 25000L;
-                            }
-                        } else {
-                            s = 20000L;
-                        }
-                    } else {
-                        s = 15000L;
-                    }
-                } else {
-                    s = 10000L;
-                }
+        StaticLayout staticLayout2 = this.W;
+        int i3 = this.r;
+        int i4 = 0;
+        float f7 = 24.0f;
+        if (staticLayout2 != null) {
+            canvas.save();
+            if (ki6.a0) {
+                f6 = 24.0f;
             } else {
-                s = 5000L;
+                f6 = bm.C;
             }
-            t = SystemClock.elapsedRealtime();
+            int M = bm.M(f6);
+            if (ki6.a0) {
+                i2 = 0;
+            } else {
+                i2 = this.a0;
+            }
+            canvas.translate(M + i2, i3);
+            this.W.draw(canvas);
+            canvas.restore();
         }
-        x();
-    }
-
-    public static void s() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hoa.s():void");
-    }
-
-    public static void t() {
-        if (!w1) {
-            SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
-            p69 c2 = p69.c(sharedPreferences);
-            w1 = true;
-            v1.clear();
-            x1 = null;
-            String string = sharedPreferences.getString("proxy_list", null);
-            if (!TextUtils.isEmpty(string)) {
-                SerializedData serializedData = new SerializedData(Base64.decode(string, 0));
-                int readInt32 = serializedData.readInt32(false);
-                if (readInt32 == -1) {
-                    byte readByte = serializedData.readByte(false);
-                    if (readByte != 2 && readByte != 3) {
-                        cg4.d("Unknown proxy schema version: " + ((int) readByte));
-                    } else {
-                        int readInt322 = serializedData.readInt32(false);
-                        for (int i2 = 0; i2 < readInt322; i2++) {
-                            goa a2 = goa.a(readByte, serializedData);
-                            v1.add(0, a2);
-                            if (x1 == null && c2.g() && c2.equals(a2.a)) {
-                                x1 = a2;
-                            }
-                        }
-                    }
+        float f8 = 0.0f;
+        if (this.s != null) {
+            int alpha = gyb.Z2.getAlpha();
+            float f9 = this.h0;
+            if (f9 != 1.0f) {
+                gyb.Z2.setAlpha((int) (alpha * f9));
+            }
+            canvas.save();
+            if (ki6.a0) {
+                f3 = 24.0f;
+            } else {
+                f3 = bm.C;
+            }
+            int M2 = bm.M(f3);
+            if (ki6.a0 && (staticLayout = this.W) != null) {
+                int width = staticLayout.getWidth();
+                if (ki6.a0) {
+                    f5 = 12.0f;
                 } else {
-                    for (int i3 = 0; i3 < readInt32; i3++) {
-                        goa a3 = goa.a(0, serializedData);
-                        v1.add(0, a3);
-                        if (x1 == null && c2.g() && c2.equals(a3.a)) {
-                            x1 = a3;
-                        }
-                    }
+                    f5 = 4.0f;
                 }
-                serializedData.cleanup();
+                i4 = width + bm.M(f5);
             }
-            if (x1 == null && c2.g()) {
-                goa goaVar = new goa(c2);
-                x1 = goaVar;
-                v1.add(0, goaVar);
+            float f10 = M2 + i4;
+            if (ki6.a0) {
+                f4 = this.s.getWidth() - this.x;
+            } else {
+                f4 = 0.0f;
+            }
+            canvas.translate((f10 + f4) - this.w, i3);
+            this.s.draw(canvas);
+            bn.drawAnimatedEmojis(canvas, this.s, this.y, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f);
+            canvas.restore();
+            if (this.h0 != 1.0f) {
+                gyb.Z2.setAlpha(alpha);
             }
         }
-    }
-
-    public static int u() {
-        int ceil;
-        long j2;
-        String i2;
-        int i3 = Build.VERSION.SDK_INT;
-        int i4 = ConnectionsManager.CPU_COUNT;
-        int memoryClass = ((ActivityManager) a.b.getSystemService("activity")).getMemoryClass();
-        int i5 = 0;
-        if (i3 >= 31 && (i2 = kja.i()) != null) {
-            int hashCode = i2.toUpperCase().hashCode();
-            int i6 = 0;
-            while (true) {
-                int[] iArr = u1;
-                if (i6 >= iArr.length) {
-                    break;
-                } else if (iArr[i6] == hashCode) {
-                    return 0;
-                } else {
-                    i6++;
-                }
+        if (this.N != null) {
+            this.c0.setColor(gyb.u0(gyb.A6, cybVar));
+            canvas.save();
+            if (ki6.a0) {
+                f = 24.0f;
+            } else {
+                f = bm.C;
+            }
+            float M3 = bm.M(f);
+            if (ki6.a0) {
+                f2 = this.N.getWidth() - this.M;
+            } else {
+                f2 = 0.0f;
+            }
+            canvas.translate((M3 + f2) - this.L, this.J);
+            this.N.draw(canvas);
+            canvas.restore();
+        }
+        if (this.I != null) {
+            gyb.a3.setColor(gyb.u0(gyb.t6, cybVar));
+            int alpha2 = gyb.a3.getAlpha();
+            float f11 = this.h0;
+            if (f11 != 1.0f) {
+                gyb.a3.setAlpha((int) (alpha2 * f11));
+            }
+            canvas.save();
+            if (!ki6.a0) {
+                f7 = bm.C;
+            }
+            float M4 = bm.M(f7);
+            if (ki6.a0) {
+                f8 = this.I.getWidth() - this.H;
+            }
+            canvas.translate((M4 + f8) - this.G, this.E);
+            this.I.draw(canvas);
+            bn.drawAnimatedEmojis(canvas, this.I, this.F, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f);
+            canvas.restore();
+            if (this.h0 != 1.0f) {
+                gyb.a3.setAlpha(alpha2);
             }
         }
-        int i7 = 0;
-        int i8 = 0;
-        for (int i9 = 0; i9 < i4; i9++) {
-            try {
-                Locale locale = Locale.ENGLISH;
-                RandomAccessFile randomAccessFile = new RandomAccessFile("/sys/devices/system/cpu/cpu" + i9 + "/cpufreq/cpuinfo_max_freq", "r");
-                String readLine = randomAccessFile.readLine();
-                if (readLine != null) {
-                    i8 += Utilities.z(readLine).intValue() / 1000;
-                    i7++;
-                }
-                randomAccessFile.close();
-            } catch (Throwable unused) {
-            }
-        }
-        if (i7 == 0) {
-            ceil = -1;
+        if (this.d) {
+            i = gyb.Ud;
         } else {
-            ceil = (int) Math.ceil(i8 / i7);
+            i = gyb.Td;
         }
-        try {
-            ActivityManager.MemoryInfo memoryInfo = new ActivityManager.MemoryInfo();
-            ((ActivityManager) a.b.getSystemService("activity")).getMemoryInfo(memoryInfo);
-            j2 = memoryInfo.totalMem;
-        } catch (Exception unused2) {
-            j2 = -1;
-        }
-        if (i4 > 2 && memoryClass > 100 && ((i4 > 4 || ceil == -1 || ceil > 1250) && ((i4 > 4 || ceil > 1300 || memoryClass > 128 || i3 > 24) && (j2 == -1 || j2 >= 2147483648L)))) {
-            if (i4 >= 8 && memoryClass > 160) {
-                if (ceil == -1) {
-                    i5 = 2;
-                }
-            }
-            i5 = 1;
-        }
-        if (o21.a) {
-            StringBuilder n2 = zu2.n("device performance info selected_class = ", i5, " (cpu_count = ", i4, ", freq = ");
-            zu2.v(n2, ceil, ", memoryClass = ", memoryClass, ", android version ");
-            n2.append(i3);
-            n2.append(", manufacture ");
-            n2.append(Build.MANUFACTURER);
-            n2.append(", screenRefreshRate=");
-            n2.append(bm.r);
-            n2.append(", screenMaxRefreshRate=");
-            n2.append(bm.s);
-            n2.append(")");
-            cg4.b(n2.toString());
-        }
-        return i5;
-    }
-
-    public static void v(int i2) {
-        SharedPreferences.Editor edit = mj7.e1().edit();
-        k1 = i2;
-        edit.putInt("overrideDevicePerformanceClass", i2).remove("lite_mode").apply();
-    }
-
-    public static String w(int i2) {
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 != 2) {
-                    return "UNKNOWN";
-                }
-                return "HIGH";
-            }
-            return "AVERAGE";
-        }
-        return "LOW";
-    }
-
-    public static void x() {
-        String str;
-        String str2;
-        String str3;
-        synchronized (i0) {
-            try {
-                SharedPreferences.Editor edit = a.b.getSharedPreferences("userconfing", 0).edit();
-                edit.putBoolean("saveIncomingPhotos", y);
-                edit.putString("passcodeHash1", r);
-                byte[] bArr = v;
-                if (bArr.length > 0) {
-                    str = Base64.encodeToString(bArr, 0);
-                } else {
-                    str = "";
-                }
-                edit.putString("passcodeSalt", str);
-                edit.putBoolean("appLocked", w);
-                edit.putInt("passcodeType", q);
-                edit.putLong("passcodeRetryInMs", s);
-                edit.putLong("lastUptimeMillis", t);
-                edit.putInt("badPasscodeTries", u);
-                edit.putInt("autoLockIn", x);
-                edit.putInt("lastPauseTime", A);
-                edit.putBoolean("useFingerprint", C);
-                edit.putBoolean("walletUseFingerprintLock", c0);
-                edit.putBoolean("allowScreenCapture", z);
-                edit.putString("pushString2", f);
-                edit.putInt("pushType", e);
-                edit.putBoolean("pushStatSent", j);
-                byte[] bArr2 = k;
-                if (bArr2 != null) {
-                    str2 = Base64.encodeToString(bArr2, 0);
-                } else {
-                    str2 = "";
-                }
-                edit.putString("pushAuthKey", str2);
-                edit.putInt("lastLocalId", b0);
-                edit.putString("passportConfigJson", e0);
-                edit.putInt("passportConfigHash", g0);
-                edit.putBoolean("sortContactsByName", H0);
-                edit.putBoolean("sortFilesByName", I0);
-                edit.putInt("textSelectionHintShows", I);
-                edit.putInt("scheduledOrNoSoundHintShows", J);
-                edit.putLong("scheduledOrNoSoundHintSeenAt", K);
-                edit.putInt("scheduledHintShows", L);
-                edit.putLong("scheduledHintSeenAt", M);
-                edit.putBoolean("forwardingOptionsHintShown", O);
-                edit.putBoolean("replyingOptionsHintShown", P);
-                edit.putInt("lockRecordAudioVideoHint", N);
-                if (!TextUtils.isEmpty(d0)) {
-                    str3 = d0;
-                } else {
-                    str3 = "";
-                }
-                edit.putString("storageCacheDir", str3);
-                edit.putBoolean("proxyRotationEnabled", W0);
-                edit.putInt("proxyRotationTimeout", X0);
-                TLRPC.TL_help_appUpdate tL_help_appUpdate = f1;
-                if (tL_help_appUpdate != null) {
-                    try {
-                        SerializedData serializedData = new SerializedData(tL_help_appUpdate.getObjectSize());
-                        f1.serializeToStream(serializedData);
-                        edit.putString("appUpdate", Base64.encodeToString(serializedData.toByteArray(), 0));
-                        edit.putInt("appUpdateBuild", g1);
-                        serializedData.cleanup();
-                    } catch (Exception unused) {
-                    }
-                } else {
-                    edit.remove("appUpdate");
-                }
-                edit.putLong("appUpdateCheckTime", h1);
-                edit.apply();
-                SharedPreferences.Editor edit2 = a.b.getSharedPreferences("mainconfig", 0).edit();
-                edit2.putBoolean("hasEmailLogin", i1);
-                edit2.putBoolean("floatingDebugActive", t1);
-                edit2.putBoolean("record_via_sco", q0);
-                edit2.apply();
-            } catch (Exception e2) {
-                cg4.g(e2, true);
-            }
-        }
-    }
-
-    public static void y() {
-        ArrayList arrayList = new ArrayList(v1);
-        Collections.sort(arrayList, new ona((byte) 1));
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(-1);
-        serializedData.writeByte(3);
-        int size = arrayList.size();
-        serializedData.writeInt32(size);
-        int i2 = size - 1;
-        while (true) {
-            int i3 = 0;
-            if (i2 >= 0) {
-                goa goaVar = (goa) arrayList.get(i2);
-                serializedData.writeString(goaVar.a.b);
-                serializedData.writeInt32(goaVar.a.c);
-                serializedData.writeString(goaVar.a.d);
-                serializedData.writeString(goaVar.a.e);
-                serializedData.writeString(goaVar.a.f);
-                serializedData.writeInt64(goaVar.b);
-                serializedData.writeInt64(goaVar.e);
-                int F2 = dt8.F(goaVar.a.a);
-                if (F2 != 1) {
-                    if (F2 == 2) {
-                        i3 = 2;
-                    }
-                } else {
-                    i3 = 1;
-                }
-                serializedData.writeInt32(i3);
-                i2--;
+        int u0 = gyb.u0(i, cybVar);
+        RadialProgress2 radialProgress2 = this.U;
+        radialProgress2.d = u0;
+        radialProgress2.H = this.h0;
+        radialProgress2.draw(canvas);
+        if (this.c) {
+            if (ki6.a0) {
+                canvas.drawLine(0.0f, getHeight() - 1, (getWidth() - bm.M(72.0f)) - getPaddingRight(), getHeight() - 1, gyb.T0(cybVar));
             } else {
-                a.b.getSharedPreferences("mainconfig", 0).edit().putString("proxy_list", Base64.encodeToString(serializedData.toByteArray(), 2)).apply();
-                serializedData.cleanup();
+                canvas.drawLine(bm.M(72.0f), getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, gyb.T0(cybVar));
+            }
+        }
+    }
+
+    public final void c(Canvas canvas) {
+        boolean z = this.e0;
+        float f = this.f0;
+        if (!z) {
+            if (f != 0.0f) {
+                if (f != 0.0f) {
+                    this.f0 = f - 0.10666667f;
+                    invalidate();
+                }
+            } else {
                 return;
             }
+        } else if (f != 1.0f) {
+            this.f0 = f + 0.10666667f;
+            invalidate();
+        }
+        this.f0 = Utilities.i(this.f0, 1.0f, 0.0f);
+        int measuredWidth = (getMeasuredWidth() - bm.M(12.0f)) - gyb.W0.getIntrinsicWidth();
+        int measuredHeight = (getMeasuredHeight() - gyb.W0.getIntrinsicHeight()) >> 1;
+        canvas.save();
+        float f2 = this.f0;
+        canvas.scale(f2, f2, (gyb.W0.getIntrinsicWidth() / 2.0f) + measuredWidth, (gyb.W0.getIntrinsicHeight() / 2.0f) + measuredHeight);
+        Drawable drawable = gyb.W0;
+        drawable.setBounds(measuredWidth, measuredHeight, drawable.getIntrinsicWidth() + measuredWidth, gyb.W0.getIntrinsicHeight() + measuredHeight);
+        gyb.W0.draw(canvas);
+        canvas.restore();
+    }
+
+    public boolean d(db7 db7Var) {
+        dnc dncVar = this.j0;
+        if (dncVar != null && ((Boolean) dncVar.a(db7Var)).booleanValue()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        g(false, true);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z = this.g0;
+        if (z) {
+            float f = this.h0;
+            if (f != 1.0f) {
+                this.h0 = f + 0.10666667f;
+                invalidate();
+                this.h0 = Utilities.i(this.h0, 1.0f, 0.0f);
+                if (this.k0 == 1.0f && this.l0 != null) {
+                    canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), (int) ((1.0f - this.k0) * 255.0f), 31);
+                    this.l0.setViewType(4);
+                    this.l0.updateColors();
+                    this.l0.f();
+                    this.l0.draw(canvas);
+                    canvas.restore();
+                    canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), (int) (this.k0 * 255.0f), 31);
+                    b(canvas);
+                    super.dispatchDraw(canvas);
+                    c(canvas);
+                    canvas.restore();
+                    return;
+                }
+                b(canvas);
+                c(canvas);
+                super.dispatchDraw(canvas);
+            }
+        }
+        if (!z) {
+            float f2 = this.h0;
+            if (f2 != 0.0f) {
+                this.h0 = f2 - 0.10666667f;
+                invalidate();
+            }
+        }
+        this.h0 = Utilities.i(this.h0, 1.0f, 0.0f);
+        if (this.k0 == 1.0f) {
+        }
+        b(canvas);
+        c(canvas);
+        super.dispatchDraw(canvas);
+    }
+
+    public final void e(boolean z, boolean z2) {
+        yi2 yi2Var = this.b;
+        if (yi2Var.getVisibility() != 0) {
+            yi2Var.setVisibility(0);
+        }
+        yi2Var.a(z, z2);
+    }
+
+    public final void f(db7 db7Var, boolean z) {
+        TLRPC.PhotoSize photoSize;
+        this.c = z;
+        this.O = db7Var;
+        TLRPC.Document F0 = db7Var.F0();
+        if (F0 != null) {
+            photoSize = xf4.x(F0.thumbs, 360, false, null, false);
+        } else {
+            photoSize = null;
+        }
+        boolean z2 = photoSize instanceof TLRPC.TL_photoSize;
+        RadialProgress2 radialProgress2 = this.U;
+        if (!z2 && !(photoSize instanceof TLRPC.TL_photoSizeProgressive)) {
+            Bitmap bitmap = db7Var.J1;
+            if (bitmap == null) {
+                bitmap = null;
+            }
+            if (bitmap != null) {
+                radialProgress2.w.f0(bitmap);
+            } else {
+                String u0 = db7Var.u0(true);
+                if (!TextUtils.isEmpty(u0)) {
+                    radialProgress2.g(u0);
+                } else {
+                    radialProgress2.h(null, null, null);
+                }
+            }
+        } else {
+            radialProgress2.h(photoSize, F0, db7Var);
+        }
+        g(false, false);
+        requestLayout();
+    }
+
+    public final void g(boolean z, boolean z2) {
+        boolean z3;
+        byte b;
+        int i;
+        String T0 = this.O.T0();
+        if (TextUtils.isEmpty(T0)) {
+            return;
+        }
+        db7 db7Var = this.O;
+        if (!db7Var.y0 && !db7Var.z0) {
+            z3 = false;
+        } else {
+            z3 = true;
+        }
+        if (joa.w0 && db7Var.K3() && ((int) db7.B0(this.O.k)) != 0) {
+            if (z3) {
+                b = 1;
+            } else {
+                b = 2;
+            }
+            this.f = b;
+            z3 = true;
+        } else {
+            this.f = (byte) 0;
+            this.T = -1;
+            b = 0;
+        }
+        int i2 = this.Q;
+        RadialProgress2 radialProgress2 = this.U;
+        if (b != 0) {
+            if (this.O.Q3()) {
+                i = gyb.yc;
+            } else {
+                i = gyb.Te;
+            }
+            radialProgress2.k(gyb.u0(i, this.d0));
+            boolean H = MediaController.y().H(this.O);
+            if (H && (!H || !MediaController.y().G())) {
+                this.S = (byte) 1;
+            } else {
+                this.S = (byte) 0;
+            }
+            radialProgress2.setIcon(getIconForCurrentState(), z, z2);
+            if (this.f == 1) {
+                lt3.q(i2).v(this);
+                this.T = -1;
+                radialProgress2.j(getMiniIconForCurrentState(), z, z2);
+                return;
+            }
+            lt3.q(i2).a(T0, this.O, this);
+            if (!xf4.H(i2).U(T0)) {
+                this.T = 0;
+                radialProgress2.j(getMiniIconForCurrentState(), z, z2);
+                return;
+            }
+            this.T = 1;
+            radialProgress2.j(getMiniIconForCurrentState(), z, z2);
+            Float s = ut5.z().s(T0);
+            if (s != null) {
+                radialProgress2.n(z2, s.floatValue());
+            } else {
+                radialProgress2.n(z2, 0.0f);
+            }
+        } else if (z3) {
+            lt3.q(i2).v(this);
+            boolean H2 = MediaController.y().H(this.O);
+            if (H2 && (!H2 || !MediaController.y().G())) {
+                this.S = (byte) 1;
+            } else {
+                this.S = (byte) 0;
+            }
+            radialProgress2.n(z2, 1.0f);
+            radialProgress2.setIcon(getIconForCurrentState(), z, z2);
+            invalidate();
+        } else {
+            lt3.q(i2).a(T0, this.O, this);
+            if (!xf4.H(i2).U(T0)) {
+                this.S = (byte) 2;
+                radialProgress2.n(z2, 0.0f);
+            } else {
+                this.S = (byte) 4;
+                Float s2 = ut5.z().s(T0);
+                if (s2 != null) {
+                    radialProgress2.n(z2, s2.floatValue());
+                } else {
+                    radialProgress2.n(z2, 0.0f);
+                }
+            }
+            radialProgress2.setIcon(getIconForCurrentState(), z, z2);
+            invalidate();
         }
     }
 
-    public static void z(int i2) {
-        F = i2;
-        SharedPreferences.Editor edit = mj7.e1().edit();
-        edit.putInt("keep_media", F);
-        edit.apply();
+    public db7 getMessage() {
+        return this.O;
+    }
+
+    @Override
+    public int getObserverTag() {
+        return this.R;
+    }
+
+    @Override
+    public final void i(long j, long j2) {
+        this.U.n(true, Math.min(1.0f, ((float) j) / ((float) j2)));
+        if (this.f != 0) {
+            if (this.T != 1) {
+                g(false, true);
+            }
+        } else if (this.S != 4) {
+            g(false, true);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.U.d();
+        g(false, false);
+        int i = this.Q;
+        uv7.f(i).b(this, uv7.h2);
+        uv7.f(i).b(this, uv7.i2);
+        uv7.f(i).b(this, uv7.j2);
+        this.y = bn.update(0, this, this.y, this.s);
+        this.F = bn.update(0, this, this.F, this.I);
+        this.K = bn.update(0, this, this.K, this.N);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = this.Q;
+        lt3.q(i).v(this);
+        this.U.e();
+        uv7.f(i).n(this, uv7.h2);
+        uv7.f(i).n(this, uv7.i2);
+        uv7.f(i).n(this, uv7.j2);
+        bn.release(this, this.y);
+        bn.release(this, this.F);
+        bn.release(this, this.K);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        String M0;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setEnabled(true);
+        if (this.O.K3()) {
+            accessibilityNodeInfo.setText(ki6.a0("AccDescrMusicInfo", null, 2131754827, this.O.x1(true), this.O.z1(true)));
+        } else if (this.s != null && this.I != null) {
+            accessibilityNodeInfo.setText(((Object) this.s.getText()) + ", " + ((Object) this.I.getText()));
+        }
+        if (this.b.a.q) {
+            accessibilityNodeInfo.setCheckable(true);
+            accessibilityNodeInfo.setChecked(true);
+        }
+        int iconForCurrentState = getIconForCurrentState();
+        if (iconForCurrentState != 1) {
+            if (iconForCurrentState != 2) {
+                if (iconForCurrentState != 3) {
+                    M0 = ki6.M0(2131754925, "AccActionPlay");
+                } else {
+                    M0 = ki6.M0(2131754937, "AccActionCancelDownload");
+                }
+            } else {
+                M0 = ki6.M0(2131754934, "AccActionDownload");
+            }
+        } else {
+            M0 = ki6.M0(2131754926, "AccActionPause");
+        }
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, M0));
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return onTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onMeasure(int r26, int r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hoa.onMeasure(int, int):void");
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hoa.onTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    @Override
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        if (i == 16) {
+            a();
+            return true;
+        }
+        return super.performAccessibilityAction(i, bundle);
+    }
+
+    public void setCheckForButtonPress(boolean z) {
+        this.P = z;
+    }
+
+    public void setEnterAnimationAlpha(float f) {
+        if (this.k0 != f) {
+            this.k0 = f;
+            invalidate();
+        }
+    }
+
+    public void setGlobalGradientView(ro4 ro4Var) {
+        this.l0 = ro4Var;
+    }
+
+    public void setNeedPlayMessageListener(dnc dncVar) {
+        this.j0 = dncVar;
+    }
+
+    @Override
+    public final void updateColors() {
+        db7 db7Var;
+        int i;
+        try {
+            TextPaint textPaint = this.i0;
+            cyb cybVar = this.d0;
+            if (textPaint != null) {
+                textPaint.setColor(gyb.u0(gyb.A6, cybVar));
+            }
+            RadialProgress2 radialProgress2 = this.U;
+            if (radialProgress2 != null && this.f != 0 && (db7Var = this.O) != null) {
+                if (db7Var.Q3()) {
+                    i = gyb.yc;
+                } else {
+                    i = gyb.Te;
+                }
+                radialProgress2.k(gyb.u0(i, cybVar));
+            }
+            invalidate();
+        } catch (Exception e) {
+            cg4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    @Override
+    public final void m(long j, long j2) {
     }
 }

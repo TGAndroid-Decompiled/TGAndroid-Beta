@@ -12,7 +12,7 @@ public final class z24 extends yp {
     public final int i(int i) {
         p54 p54Var = this.c;
         k54 k54Var = p54Var.A0;
-        jg9 adapter = p54Var.E0.getAdapter();
+        lg9 adapter = p54Var.E0.getAdapter();
         h54 h54Var = p54Var.z0;
         if (adapter == h54Var) {
             if (i == 0) {

@@ -14,7 +14,7 @@ import android.view.View;
 import android.view.animation.OvershootInterpolator;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public abstract class i02 extends View implements s06 {
+public abstract class i02 extends View implements u06 {
     public final io E;
     public final gn F;
     public final Paint G;
@@ -38,7 +38,7 @@ public abstract class i02 extends View implements s06 {
     public float a0;
     public final gn b;
     public final gn b0;
-    public final ayb c;
+    public final cyb c;
     public final gn c0;
     public int d;
     private final Path d0;
@@ -73,7 +73,7 @@ public abstract class i02 extends View implements s06 {
     public boolean y;
     public final RectF y0;
 
-    public i02(int i, ayb aybVar, Context context, boolean z) {
+    public i02(int i, cyb cybVar, Context context, boolean z) {
         super(context);
         f73 f73Var = f73.h;
         this.b = new gn(this, 0L, 260L, f73Var);
@@ -98,7 +98,7 @@ public abstract class i02 extends View implements s06 {
         this.q0 = new gn(1.0f, this, 0L, 320L, f73Var);
         this.y0 = new RectF();
         this.d = i;
-        this.c = aybVar;
+        this.c = cybVar;
         this.H = z;
         io ioVar2 = new io(false, false, false);
         this.E = ioVar2;
@@ -164,7 +164,7 @@ public abstract class i02 extends View implements s06 {
         float M = bm.M(18.0f) / 2.0f;
         float M2 = (rectF.left + M) - bm.M(6.0f);
         float M3 = (rectF.top + M) - bm.M(6.0f);
-        canvas.drawCircle(M2, M3, bm.M(2.0f) + M, eyb.ym);
+        canvas.drawCircle(M2, M3, bm.M(2.0f) + M, gyb.ym);
         canvas.drawCircle(M2, M3, M, this.G);
         if (this.J == null) {
             Drawable mutate = getContext().getResources().getDrawable(2131231985).mutate();
@@ -275,7 +275,7 @@ public abstract class i02 extends View implements s06 {
     }
 
     public int getFillColor() {
-        return eyb.u0(eyb.Je, this.c);
+        return gyb.u0(gyb.Je, this.c);
     }
 
     public final void h(boolean z) {
@@ -313,7 +313,7 @@ public abstract class i02 extends View implements s06 {
         boolean z2 = false;
         io ioVar = this.E;
         if (i2 > 0) {
-            ioVar.t(k9b.a1(false, "⭐️".concat(ii6.E(j * Math.max(1, i), ',')), this.R), z, true);
+            ioVar.t(m9b.a1(false, "⭐️".concat(ki6.E(j * Math.max(1, i), ',')), this.R), z, true);
         } else {
             ioVar.t("", z, true);
         }
@@ -334,14 +334,14 @@ public abstract class i02 extends View implements s06 {
     public final void k() {
         int u0;
         boolean z = this.H;
-        ayb aybVar = this.c;
+        cyb cybVar = this.c;
         if (z) {
             u0 = -1;
         } else {
-            u0 = eyb.u0(eyb.Je, aybVar);
+            u0 = gyb.u0(gyb.Je, cybVar);
         }
-        int u02 = eyb.u0(eyb.Fl, aybVar);
-        int u03 = eyb.u0(eyb.Nf, aybVar);
+        int u02 = gyb.u0(gyb.Fl, cybVar);
+        int u03 = gyb.u0(gyb.Nf, cybVar);
         if (u0 != this.u0 || u02 != this.v0 || u03 != this.w0) {
             this.u0 = u0;
             this.v0 = u02;
@@ -355,7 +355,7 @@ public abstract class i02 extends View implements s06 {
         boolean z2 = this.H;
         Paint paint = this.G;
         if (z2) {
-            paint.setColor(eyb.u0(eyb.Je, aybVar));
+            paint.setColor(gyb.u0(gyb.Je, cybVar));
         } else if (j()) {
             paint.setColor(getFillColor());
         } else {
@@ -413,7 +413,7 @@ public abstract class i02 extends View implements s06 {
 
     public void setEffect(long j) {
         ny3 ny3Var;
-        TLRPC.TL_availableEffect Z0 = mj7.s1(glc.t0).Z0(j);
+        TLRPC.TL_availableEffect Z0 = oj7.s1(ilc.t0).Z0(j);
         if (Z0 != null) {
             ny3Var = ry3.g(Z0.emoticon);
         } else {

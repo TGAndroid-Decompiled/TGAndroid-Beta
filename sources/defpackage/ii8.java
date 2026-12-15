@@ -1,374 +1,275 @@
 package defpackage;
 
 import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.content.res.Configuration;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
+import android.util.Property;
+import android.util.SparseIntArray;
 import android.view.MotionEvent;
+import android.view.VelocityTracker;
 import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
-public final class ii8 extends e {
-    public static final ui3 E = new ui3((byte) 2);
-    public final ai8 a;
-    public final ai8 b;
-    public t7 c;
-    public mx3 d;
-    public boolean e;
-    public final Paint f;
-    public ScrollSlidingTextTabStrip h;
-    public final hi8[] n;
-    public AnimatorSet r;
-    public boolean s;
-    public boolean w;
-    public boolean x;
-    public int y;
+public final class ii8 extends pwa {
+    public int U;
+    public boolean V;
+    public boolean W;
+    public int a0;
+    public int b0;
+    public VelocityTracker c0;
+    public boolean d0;
+    public final ki8 e0;
 
-    public ii8(HashMap hashMap, ArrayList arrayList, int i, boolean z, gw1 gw1Var) {
-        super(null);
-        this.e = true;
-        this.f = new Paint();
-        this.n = new hi8[2];
-        this.a = new ai8(0, null, hashMap, arrayList, i, z, gw1Var, false);
-        this.b = new ai8(1, null, hashMap, arrayList, i, z, gw1Var, false);
+    public ii8(ki8 ki8Var, Context context) {
+        super(context, null);
+        this.e0 = ki8Var;
     }
 
-    public static a d0(ii8 ii8Var) {
-        return ii8Var.actionBar;
+    public final boolean R() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ii8.R():boolean");
     }
 
-    public static a e0(ii8 ii8Var) {
-        return ii8Var.actionBar;
+    public final boolean S(MotionEvent motionEvent, boolean z) {
+        int i;
+        a aVar;
+        ki8 ki8Var = this.e0;
+        ji8[] ji8VarArr = ki8Var.n;
+        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = ki8Var.h;
+        SparseIntArray sparseIntArray = scrollSlidingTextTabStrip.P;
+        int i2 = scrollSlidingTextTabStrip.n;
+        if (z) {
+            i = 1;
+        } else {
+            i = -1;
+        }
+        int i3 = sparseIntArray.get(i2 + i, -1);
+        if (i3 < 0) {
+            return false;
+        }
+        getParent().requestDisallowInterceptTouchEvent(true);
+        this.W = false;
+        this.V = true;
+        this.a0 = (int) motionEvent.getX();
+        aVar = ((e) ki8Var).actionBar;
+        aVar.setEnabled(false);
+        ki8Var.h.setEnabled(false);
+        ji8 ji8Var = ji8VarArr[1];
+        ji8Var.e = i3;
+        ji8Var.setVisibility(0);
+        ki8Var.w = z;
+        ki8Var.p0(true);
+        if (z) {
+            ji8VarArr[1].setTranslationX(ji8VarArr[0].getMeasuredWidth());
+            return true;
+        }
+        ji8VarArr[1].setTranslationX(-ji8VarArr[0].getMeasuredWidth());
+        return true;
     }
 
     @Override
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        ai8 ai8Var = this.a;
-        if (ai8Var != null) {
-            ai8Var.addThemeColorKeys(hashSet);
-        }
-        ai8 ai8Var2 = this.b;
-        if (ai8Var2 != null) {
-            ai8Var2.addThemeColorKeys(hashSet);
-        }
+    public final void dispatchDraw(Canvas canvas) {
+        a aVar;
+        a aVar2;
+        super.dispatchDraw(canvas);
+        ki8 ki8Var = this.e0;
+        aVar = ((e) ki8Var).actionBar;
+        int measuredHeight = aVar.getMeasuredHeight();
+        aVar2 = ((e) ki8Var).actionBar;
+        float translationY = measuredHeight + ((int) aVar2.getTranslationY());
+        canvas.drawLine(0.0f, translationY, getWidth(), translationY, gyb.h0);
     }
 
     @Override
-    public final View createView(Context context) {
-        hi8[] hi8VarArr;
-        View view;
-        gzb.h(eyb.b5, null, this.actionBar);
-        a aVar = this.actionBar;
-        int i = eyb.d5;
-        gzb.l(aVar, 5, i, null);
-        boolean z = true;
-        gzb.l(this.actionBar, 1, i, null);
-        gzb.l(this.actionBar, 3, eyb.C5, null);
-        this.actionBar.setBackButtonImage(2131231246);
-        gr5 gr5Var = this.parentLayout;
-        if (gr5Var != null && ((ActionBarLayout) gr5Var).T0) {
-            this.actionBar.setOccupyStatusBar(false);
+    public final void onDraw(Canvas canvas) {
+        a aVar;
+        a aVar2;
+        ki8 ki8Var = this.e0;
+        Paint paint = ki8Var.f;
+        paint.setColor(gyb.v0(null, gyb.U6, false));
+        aVar = ((e) ki8Var).actionBar;
+        aVar2 = ((e) ki8Var).actionBar;
+        canvas.drawRect(0.0f, aVar2.getTranslationY() + aVar.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight(), paint);
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (!R() && !this.e0.h.I && !onTouchEvent(motionEvent)) {
+            return false;
         }
-        float f = 44.0f;
-        this.actionBar.setExtraHeight(bm.M(44.0f));
-        this.actionBar.setAllowOverlayTitle(false);
-        this.actionBar.setAddToContainer(false);
-        this.actionBar.setClipContent(true);
-        this.actionBar.setActionBarMenuOnItemClick(new oy5(this, (byte) 21));
-        this.hasOwnBackground = true;
-        t7 a = this.actionBar.x().a(0, 2131232512);
-        a.N();
-        a.I = new y20(this, (byte) 19);
-        this.c = a;
-        a.setSearchFieldHint(ii6.M0(2131745401, null));
-        EditTextBoldCursor searchField = this.c.getSearchField();
-        gzb.X(searchField, i, null);
-        gzb.v(searchField, i, null);
-        gzb.D(searchField, eyb.Ge, null);
-        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = new ScrollSlidingTextTabStrip(context, null);
-        this.h = scrollSlidingTextTabStrip;
-        scrollSlidingTextTabStrip.setUseSameWidth(true);
-        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip2 = this.h;
-        int i2 = eyb.S9;
-        int i3 = eyb.T9;
-        scrollSlidingTextTabStrip2.M = i2;
-        scrollSlidingTextTabStrip2.N = i3;
-        scrollSlidingTextTabStrip2.updateColors();
-        this.actionBar.addView(this.h, j3f.e(-1, 44, 83));
-        this.h.setDelegate(new pd3(this, (byte) 28));
-        this.y = ViewConfiguration.get(context).getScaledMaximumFlingVelocity();
-        gi8 gi8Var = new gi8(this, context);
-        this.fragmentView = gi8Var;
-        gi8Var.setWillNotDraw(false);
-        ai8 ai8Var = this.a;
-        ai8Var.setParentFragment(this);
-        mx3 mx3Var = ai8Var.e0;
-        this.d = mx3Var;
-        mx3Var.setSizeNotifierLayout(gi8Var);
-        for (int i4 = 0; i4 < 4; i4++) {
-            if (i4 != 0) {
-                if (i4 != 1) {
-                    if (i4 != 2) {
-                        view = ai8Var.d0;
+        return true;
+    }
+
+    @Override
+    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ii8.onLayout(boolean, int, int, int, int):void");
+    }
+
+    @Override
+    public final void onMeasure(int r15, int r16) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ii8.onMeasure(int, int):void");
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        ir5 ir5Var;
+        float f;
+        float f2;
+        a aVar;
+        boolean z;
+        float measuredWidth;
+        ji8 ji8Var;
+        ji8 ji8Var2;
+        int measuredWidth2;
+        ji8 ji8Var3;
+        ji8 ji8Var4;
+        boolean z2;
+        boolean z3;
+        int i;
+        ki8 ki8Var = this.e0;
+        ji8[] ji8VarArr = ki8Var.n;
+        ir5Var = ((e) ki8Var).parentLayout;
+        boolean z4 = false;
+        if (((ActionBarLayout) ir5Var).h() || R()) {
+            return false;
+        }
+        if (motionEvent != null) {
+            VelocityTracker velocityTracker = this.c0;
+            if (velocityTracker == null) {
+                velocityTracker = VelocityTracker.obtain();
+                this.c0 = velocityTracker;
+            }
+            velocityTracker.addMovement(motionEvent);
+        }
+        if (motionEvent != null && motionEvent.getAction() == 0 && !this.V && !this.W) {
+            this.U = motionEvent.getPointerId(0);
+            this.W = true;
+            this.a0 = (int) motionEvent.getX();
+            this.b0 = (int) motionEvent.getY();
+            this.c0.clear();
+        } else if (motionEvent != null && motionEvent.getAction() == 2 && motionEvent.getPointerId(0) == this.U) {
+            int x = (int) (motionEvent.getX() - this.a0);
+            int abs = Math.abs(((int) motionEvent.getY()) - this.b0);
+            if (this.V && (!ki8Var.w ? x < 0 : x > 0)) {
+                if (x < 0) {
+                    z3 = true;
+                } else {
+                    z3 = false;
+                }
+                if (!S(motionEvent, z3)) {
+                    this.W = true;
+                    this.V = false;
+                    ji8VarArr[0].setTranslationX(0.0f);
+                    ji8 ji8Var5 = ji8VarArr[1];
+                    if (ki8Var.w) {
+                        i = ji8VarArr[0].getMeasuredWidth();
                     } else {
-                        view = ai8Var.c0;
+                        i = -ji8VarArr[0].getMeasuredWidth();
+                    }
+                    ji8Var5.setTranslationX(i);
+                    ki8Var.h.j(0.0f, ji8VarArr[1].e);
+                }
+            }
+            if (this.W && !this.V) {
+                if (Math.abs(x) >= bm.c1(true, 0.3f) && Math.abs(x) > abs) {
+                    if (x < 0) {
+                        z4 = true;
+                    }
+                    S(motionEvent, z4);
+                }
+            } else if (this.V) {
+                ji8VarArr[0].setTranslationX(x);
+                if (ki8Var.w) {
+                    ji8VarArr[1].setTranslationX(ji8VarArr[0].getMeasuredWidth() + x);
+                } else {
+                    ji8VarArr[1].setTranslationX(x - ji8VarArr[0].getMeasuredWidth());
+                }
+                ki8Var.h.j(Math.abs(x) / ji8VarArr[0].getMeasuredWidth(), ji8VarArr[1].e);
+            }
+        } else if (motionEvent == null || (motionEvent.getPointerId(0) == this.U && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1 || motionEvent.getAction() == 6))) {
+            this.c0.computeCurrentVelocity(1000, ki8Var.y);
+            if (motionEvent != null && motionEvent.getAction() != 3) {
+                f = this.c0.getXVelocity();
+                f2 = this.c0.getYVelocity();
+                if (!this.V && Math.abs(f) >= 3000.0f && Math.abs(f) > Math.abs(f2)) {
+                    if (f < 0.0f) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    S(motionEvent, z2);
+                }
+            } else {
+                f = 0.0f;
+                f2 = 0.0f;
+            }
+            if (this.V) {
+                float x2 = ji8VarArr[0].getX();
+                ki8Var.r = new AnimatorSet();
+                if (Math.abs(x2) < ji8VarArr[0].getMeasuredWidth() / 3.0f && (Math.abs(f) < 3500.0f || Math.abs(f) < Math.abs(f2))) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                ki8Var.x = z;
+                Property property = View.TRANSLATION_X;
+                if (z) {
+                    measuredWidth = Math.abs(x2);
+                    boolean z5 = ki8Var.w;
+                    AnimatorSet animatorSet = ki8Var.r;
+                    if (z5) {
+                        animatorSet.playTogether(ObjectAnimator.ofFloat(ji8VarArr[0], property, 0.0f), ObjectAnimator.ofFloat(ji8VarArr[1], property, ji8Var4.getMeasuredWidth()));
+                    } else {
+                        animatorSet.playTogether(ObjectAnimator.ofFloat(ji8VarArr[0], property, 0.0f), ObjectAnimator.ofFloat(ji8VarArr[1], property, -ji8Var3.getMeasuredWidth()));
                     }
                 } else {
-                    view = ai8Var.b0;
+                    measuredWidth = ji8VarArr[0].getMeasuredWidth() - Math.abs(x2);
+                    boolean z6 = ki8Var.w;
+                    AnimatorSet animatorSet2 = ki8Var.r;
+                    if (z6) {
+                        animatorSet2.playTogether(ObjectAnimator.ofFloat(ji8VarArr[0], property, -ji8Var2.getMeasuredWidth()), ObjectAnimator.ofFloat(ji8VarArr[1], property, 0.0f));
+                    } else {
+                        animatorSet2.playTogether(ObjectAnimator.ofFloat(ji8VarArr[0], property, ji8Var.getMeasuredWidth()), ObjectAnimator.ofFloat(ji8VarArr[1], property, 0.0f));
+                    }
                 }
-            } else {
-                view = ai8Var.a0;
-            }
-            ((ViewGroup) view.getParent()).removeView(view);
-        }
-        FrameLayout frameLayout = ai8Var.a0;
-        t86 t86Var = ai8Var.b0;
-        wb wbVar = ai8Var.c0;
-        View view2 = ai8Var.d0;
-        mx3 mx3Var2 = ai8Var.e0;
-        ai8 ai8Var2 = this.b;
-        ai8Var2.a0 = frameLayout;
-        ai8Var2.b0 = t86Var;
-        ai8Var2.e0 = mx3Var2;
-        ai8Var2.c0 = wbVar;
-        ai8Var2.d0 = view2;
-        ai8Var2.r0 = false;
-        ai8Var2.setParentFragment(this);
-        int i5 = 0;
-        while (true) {
-            hi8VarArr = this.n;
-            if (i5 >= hi8VarArr.length) {
-                break;
-            }
-            hi8 hi8Var = new hi8(this, context);
-            hi8VarArr[i5] = hi8Var;
-            float f2 = f;
-            gi8Var.addView(hi8Var, j3f.c(-1.0f, -1));
-            if (i5 == 0) {
-                hi8 hi8Var2 = hi8VarArr[i5];
-                hi8Var2.a = ai8Var;
-                hi8Var2.d = ai8Var.L;
-            } else if (i5 == 1) {
-                hi8 hi8Var3 = hi8VarArr[i5];
-                hi8Var3.a = ai8Var2;
-                hi8Var3.d = ai8Var2.L;
-                hi8Var3.setVisibility(8);
-            }
-            hi8VarArr[i5].d.setScrollingTouchSlop(1);
-            hi8 hi8Var4 = hi8VarArr[i5];
-            hi8Var4.b = (FrameLayout) hi8Var4.a.getFragmentView();
-            hi8VarArr[i5].d.setClipToPadding(false);
-            hi8 hi8Var5 = hi8VarArr[i5];
-            hi8Var5.c = hi8Var5.a.getActionBar();
-            hi8 hi8Var6 = hi8VarArr[i5];
-            hi8Var6.addView(hi8Var6.b, j3f.c(-1.0f, -1));
-            hi8 hi8Var7 = hi8VarArr[i5];
-            hi8Var7.addView(hi8Var7.c, j3f.c(-2.0f, -1));
-            hi8VarArr[i5].c.setVisibility(8);
-            hi8VarArr[i5].d.setOnScrollListener(new ok1(this, hi8VarArr[i5].d.getOnScrollListener(), (byte) 6));
-            i5++;
-            f = f2;
-        }
-        float f3 = f;
-        gi8Var.addView(this.actionBar, j3f.c(-2.0f, -1));
-        gi8Var.addView(ai8Var.a0, j3f.e(-1, 48, 83));
-        gi8Var.addView(ai8Var.b0, j3f.d(60, 60.0f, 85, 0.0f, 0.0f, 12.0f, 10.0f));
-        gi8Var.addView(ai8Var.c0, j3f.d(42, 24.0f, 85, 0.0f, 0.0f, -2.0f, 9.0f));
-        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip3 = this.h;
-        if (scrollSlidingTextTabStrip3 != null) {
-            scrollSlidingTextTabStrip3.a(0, ii6.M0(2131748991, null), null);
-            this.h.a(1, ii6.M0(2131750419, null), null);
-            this.h.setVisibility(0);
-            this.actionBar.setExtraHeight(bm.M(f3));
-            int currentTabId = this.h.getCurrentTabId();
-            if (currentTabId >= 0) {
-                hi8VarArr[0].e = currentTabId;
-            }
-            this.h.c();
-        }
-        p0(false);
-        if (this.h.getCurrentTabId() != this.h.getFirstTabId()) {
-            z = false;
-        }
-        this.e = z;
-        if (bm.B(eyb.v0(null, eyb.b5, false)) >= 0.721f) {
-            View view3 = this.fragmentView;
-            view3.setSystemUiVisibility(view3.getSystemUiVisibility() | 8192);
-        }
-        return this.fragmentView;
-    }
-
-    @Override
-    public final ArrayList getThemeDescriptions() {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(new izb(this.fragmentView, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.b5));
-        arrayList.add(new izb(this.actionBar, 67108864, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.Ge));
-        arrayList.add(new izb(this.c.getSearchField(), 16777216, (Class[]) null, (Paint) null, (Drawable[]) null, (hzb) null, eyb.d5));
-        int i = eyb.S9;
-        arrayList.add(new izb(this.h.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (hzb) null, i));
-        arrayList.add(new izb(this.h.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (hzb) null, eyb.T9));
-        arrayList.add(new izb(this.h.getTabsContainer(), 65568, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (hzb) null, eyb.C5));
-        arrayList.add(new izb((View) null, 0, (Class[]) null, (Paint) null, new Drawable[]{this.h.getSelectorDrawable()}, (hzb) null, i));
-        arrayList.addAll(this.a.getThemeDescriptions());
-        arrayList.addAll(this.b.getThemeDescriptions());
-        return arrayList;
-    }
-
-    @Override
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        return this.e;
-    }
-
-    public final void n0(String str) {
-        this.c.getSearchField().setText(str);
-        this.c.getSearchField().setSelection(str.length());
-        this.actionBar.H();
-    }
-
-    public final void o0(float f) {
-        this.actionBar.setTranslationY(f);
-        int i = 0;
-        while (true) {
-            hi8[] hi8VarArr = this.n;
-            if (i < hi8VarArr.length) {
-                hi8VarArr[i].d.setPinnedSectionOffsetY((int) f);
-                i++;
-            } else {
-                this.fragmentView.invalidate();
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final void onConfigurationChanged(Configuration configuration) {
-        super.onConfigurationChanged(configuration);
-        ai8 ai8Var = this.a;
-        if (ai8Var != null) {
-            ai8Var.onConfigurationChanged(configuration);
-        }
-        ai8 ai8Var2 = this.b;
-        if (ai8Var2 != null) {
-            ai8Var2.onConfigurationChanged(configuration);
-        }
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        ai8 ai8Var = this.a;
-        if (ai8Var != null) {
-            ai8Var.onFragmentDestroy();
-        }
-        ai8 ai8Var2 = this.b;
-        if (ai8Var2 != null) {
-            ai8Var2.onFragmentDestroy();
-        }
-        super.onFragmentDestroy();
-    }
-
-    @Override
-    public final void onPause() {
-        super.onPause();
-        ai8 ai8Var = this.a;
-        if (ai8Var != null) {
-            ai8Var.onPause();
-        }
-        ai8 ai8Var2 = this.b;
-        if (ai8Var2 != null) {
-            ai8Var2.onPause();
-        }
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        t7 t7Var = this.c;
-        if (t7Var != null) {
-            t7Var.G(true);
-            getParentActivity().getWindow().setSoftInputMode(32);
-        }
-        ai8 ai8Var = this.a;
-        if (ai8Var != null) {
-            ai8Var.onResume();
-        }
-        ai8 ai8Var2 = this.b;
-        if (ai8Var2 != null) {
-            ai8Var2.onResume();
-        }
-    }
-
-    @Override
-    public final void onThemeColorsChanged() {
-        int i;
-        try {
-            super.onThemeColorsChanged();
-            t7 t7Var = this.c;
-            boolean z = false;
-            if (t7Var != null && t7Var.getSearchField() != null) {
-                this.c.getSearchField().setCursorColor(eyb.v0(null, eyb.d5, false));
-            }
-            if (this.fragmentView != null) {
-                if (bm.B(eyb.v0(null, eyb.b5, false)) >= 0.721f) {
-                    z = true;
-                }
-                int systemUiVisibility = this.fragmentView.getSystemUiVisibility();
-                if (z) {
-                    i = systemUiVisibility | 8192;
+                ki8Var.r.setInterpolator(ki8.E);
+                int measuredWidth3 = getMeasuredWidth();
+                float f3 = measuredWidth3 / 2;
+                float J = (bm.J(Math.min(1.0f, (measuredWidth * 1.0f) / measuredWidth3)) * f3) + f3;
+                float abs2 = Math.abs(f);
+                if (abs2 > 0.0f) {
+                    measuredWidth2 = Math.round(Math.abs(J / abs2) * 1000.0f) << 2;
                 } else {
-                    i = systemUiVisibility & (-8193);
+                    measuredWidth2 = (int) (((measuredWidth / getMeasuredWidth()) + 1.0f) * 100.0f);
                 }
-                if (i != systemUiVisibility) {
-                    this.fragmentView.setSystemUiVisibility(i);
-                }
+                ki8Var.r.setDuration(Math.max(150, Math.min(measuredWidth2, 600)));
+                ki8Var.r.addListener(new e48(this, (byte) 11));
+                ki8Var.r.start();
+                ki8Var.s = true;
+                this.V = false;
+            } else {
+                this.W = false;
+                aVar = ((e) ki8Var).actionBar;
+                aVar.setEnabled(true);
+                ki8Var.h.setEnabled(true);
             }
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-        try {
-            ai8 ai8Var = this.a;
-            if (ai8Var != null && ai8Var.fragmentView != null) {
-                ai8Var.onThemeColorsChanged();
+            VelocityTracker velocityTracker2 = this.c0;
+            if (velocityTracker2 != null) {
+                velocityTracker2.recycle();
+                this.c0 = null;
             }
-        } catch (Exception e2) {
-            cg4.g(e2, true);
         }
-        try {
-            ai8 ai8Var2 = this.b;
-            if (ai8Var2 != null && ai8Var2.fragmentView != null) {
-                ai8Var2.onThemeColorsChanged();
-            }
-        } catch (Exception e3) {
-            cg4.g(e3, true);
-        }
+        return this.V;
     }
 
-    public final void p0(boolean z) {
-        hi8[] hi8VarArr;
-        int i = 0;
-        while (true) {
-            hi8VarArr = this.n;
-            if (i >= hi8VarArr.length) {
-                break;
-            }
-            hi8VarArr[i].d.H0();
-            i++;
+    @Override
+    public final void requestLayout() {
+        if (this.d0) {
+            return;
         }
-        hi8VarArr[z ? 1 : 0].d.getAdapter();
-        hi8VarArr[z ? 1 : 0].d.setPinnedHeaderShadowDrawable(null);
-        if (this.actionBar.getTranslationY() != 0.0f) {
-            ((ob6) hi8VarArr[z ? 1 : 0].d.getLayoutManager()).g1(0, (int) this.actionBar.getTranslationY());
-        }
+        super.requestLayout();
     }
 }

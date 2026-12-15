@@ -1,31 +1,34 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class n48 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final s58 b;
-
-    public n48(s58 s58Var, byte b) {
-        this.a = b;
-        this.b = s58Var;
+import android.view.ViewGroup;
+public final class n48 extends fg9 {
+    @Override
+    public final boolean D(hh9 hh9Var) {
+        return true;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        s58 s58Var = this.b;
-        switch (b) {
-            case 0:
-                s58Var.U1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                s58Var.U1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                s58Var.C1 = floatValue;
-                s58Var.A1.setTransitionProgress(floatValue);
-                return;
+    public final int b() {
+        return m48.a().size();
+    }
+
+    @Override
+    public final void t(hh9 hh9Var, int i) {
+        b48 b48Var = (b48) hh9Var.a;
+        m48 m48Var = (m48) m48.a().get(i);
+        b48Var.getClass();
+        b48Var.setTypeface(m48Var.b());
+        String str = m48Var.c;
+        if (str == null) {
+            str = ki6.N0(m48Var.b);
         }
+        b48Var.setText(str);
+    }
+
+    @Override
+    public final hh9 x(ViewGroup viewGroup, int i) {
+        b48 b48Var = new b48(viewGroup.getContext());
+        b48Var.setLayoutParams(new tg9(-1, -2));
+        return new hh9(b48Var);
     }
 }

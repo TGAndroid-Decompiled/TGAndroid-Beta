@@ -1,4 +1,4 @@
 package defpackage;
-public interface pob {
-    public static final lx8 A = new lx8((byte) 21);
+public interface pob extends ic3 {
+    void b(long j);
 }

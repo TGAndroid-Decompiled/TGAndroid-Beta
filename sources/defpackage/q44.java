@@ -18,7 +18,7 @@ public interface q44 {
 
     int f();
 
-    void g(mgc mgcVar);
+    void g(ogc ogcVar);
 
     boolean h();
 
@@ -52,7 +52,7 @@ public interface q44 {
 
     void w(long j, TLRPC.Document document, String str, boolean z);
 
-    void x(View view, TLRPC.Document document, String str, Object obj, xa7 xa7Var, boolean z, int i);
+    void x(View view, TLRPC.Document document, String str, Object obj, za7 za7Var, boolean z, int i);
 
     void y(long j);
 

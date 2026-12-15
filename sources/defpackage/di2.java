@@ -3,7 +3,7 @@ package defpackage;
 import android.util.SparseIntArray;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
-public final class di2 extends due {
+public final class di2 extends fue {
     public int a;
     public int d;
     public int e;

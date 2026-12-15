@@ -1,15 +1,37 @@
 package defpackage;
-public final class toc implements Runnable {
-    public final byte a;
-    public final Object b;
 
-    public toc(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+public final class toc implements Runnable {
+    public final byte a = 0;
+    public final VideoCapturerDevice b;
+    public final long c;
+    public final int d;
+
+    public toc(VideoCapturerDevice videoCapturerDevice, int i, long j) {
+        this.b = videoCapturerDevice;
+        this.d = i;
+        this.c = j;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.toc.run():void");
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        VideoCapturerDevice videoCapturerDevice = this.b;
+        switch (b) {
+            case 0:
+                VideoCapturerDevice.j(videoCapturerDevice, i, j);
+                return;
+            default:
+                VideoCapturerDevice.i(videoCapturerDevice, i, j);
+                return;
+        }
+    }
+
+    public toc(VideoCapturerDevice videoCapturerDevice, long j, int i) {
+        this.b = videoCapturerDevice;
+        this.c = j;
+        this.d = i;
     }
 }

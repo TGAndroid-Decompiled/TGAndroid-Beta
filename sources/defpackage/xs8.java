@@ -1,3 +1,3 @@
 package defpackage;
-public final class xs8 extends yy4 {
+public abstract class xs8 {
 }

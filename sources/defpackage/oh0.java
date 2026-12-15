@@ -6,149 +6,149 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.a;
 public final class oh0 {
-    public final m45 a;
-    public final j55 b;
+    public final o45 a;
+    public final l55 b;
     public final tm0 c;
     public final tm0 d;
     public final tm0 e;
-    public final k55 f;
+    public final m55 f;
     public final tm0 g;
-    public final b45 h;
-    public final n55 i;
-    public final n55 j;
+    public final d45 h;
+    public final p55 i;
+    public final p55 j;
     public Runnable k;
-    public final e55 l;
+    public final g55 l;
     public boolean m;
     public FrameLayout n;
     public ViewGroup o;
-    public ip5 p;
+    public kp5 p;
 
-    public oh0(m45 m45Var, j45 j45Var) {
-        this.a = m45Var;
-        m45Var.a = new mh0(this, (byte) 0);
-        j55 j55Var = new j55();
-        this.b = j55Var;
-        j55Var.a(j45Var.h());
-        m45Var.G.add(new k45(j55Var, j45Var));
-        this.d = new tm0(j55Var, j55Var, j55Var);
+    public oh0(o45 o45Var, l45 l45Var) {
+        this.a = o45Var;
+        o45Var.a = new mh0(this, (byte) 0);
+        l55 l55Var = new l55();
+        this.b = l55Var;
+        l55Var.a(l45Var.h());
+        o45Var.G.add(new m45(l55Var, l45Var));
+        this.d = new tm0(l55Var, l55Var, l55Var);
         if (Build.VERSION.SDK_INT >= 31) {
-            b45 b45Var = new b45();
-            this.h = b45Var;
-            n55 n55Var = new n55(j55Var);
-            n55Var.f = j55Var;
-            n55Var.h = b45Var.d(2);
-            this.i = n55Var;
-            n55 n55Var2 = new n55(j55Var);
-            this.j = n55Var2;
-            n55Var2.f = j55Var;
-            n55Var2.h = b45Var.d(3);
-            tm0 tm0Var = new tm0(n55Var, n55Var2, j55Var);
+            d45 d45Var = new d45();
+            this.h = d45Var;
+            p55 p55Var = new p55(l55Var);
+            p55Var.f = l55Var;
+            p55Var.h = d45Var.d(2);
+            this.i = p55Var;
+            p55 p55Var2 = new p55(l55Var);
+            this.j = p55Var2;
+            p55Var2.f = l55Var;
+            p55Var2.h = d45Var.d(3);
+            tm0 tm0Var = new tm0(p55Var, p55Var2, l55Var);
             this.c = tm0Var;
-            tm0Var.j = m45Var;
+            tm0Var.j = o45Var;
             tm0Var.k = true;
-            k55 k55Var = new k55(n55Var, n55Var2);
-            this.f = k55Var;
-            tm0 tm0Var2 = new tm0(n55Var2, n55Var2, j55Var);
+            m55 m55Var = new m55(p55Var, p55Var2);
+            this.f = m55Var;
+            tm0 tm0Var2 = new tm0(p55Var2, p55Var2, l55Var);
             this.g = tm0Var2;
-            tm0Var2.j = m45Var;
-            tm0 tm0Var3 = new tm0(k55Var, n55Var2, j55Var);
+            tm0Var2.j = o45Var;
+            tm0 tm0Var3 = new tm0(m55Var, p55Var2, l55Var);
             this.e = tm0Var3;
-            tm0Var3.j = m45Var;
+            tm0Var3.j = o45Var;
             tm0Var3.k = true;
-            this.l = b45Var.d(1);
+            this.l = d45Var.d(1);
             return;
         }
-        this.l = l55.a;
+        this.l = n55.a;
         this.h = null;
         this.i = null;
         this.j = null;
-        tm0 tm0Var4 = new tm0(j55Var, j55Var, j55Var);
+        tm0 tm0Var4 = new tm0(l55Var, l55Var, l55Var);
         this.c = tm0Var4;
-        tm0Var4.j = m45Var;
+        tm0Var4.j = o45Var;
         this.f = null;
         this.e = tm0Var4;
         this.g = tm0Var4;
     }
 
-    public static s45 a(m45 m45Var, e55 e55Var, j55 j55Var, View view) {
-        s45 s45Var = new s45(e55Var);
-        t45 t45Var = new t45(bm.M(32.0f));
-        t45 t45Var2 = new t45(bm.M(56.0f));
-        t45 t45Var3 = new t45(bm.M(48.0f));
-        if (s45Var.y != 1) {
-            s45Var.y = 1;
-            s45Var.w = true;
-            s45Var.x = true;
-            s45Var.invalidateSelf();
+    public static u45 a(o45 o45Var, g55 g55Var, l55 l55Var, View view) {
+        u45 u45Var = new u45(g55Var);
+        v45 v45Var = new v45(bm.M(32.0f));
+        v45 v45Var2 = new v45(bm.M(56.0f));
+        v45 v45Var3 = new v45(bm.M(48.0f));
+        if (u45Var.y != 1) {
+            u45Var.y = 1;
+            u45Var.w = true;
+            u45Var.x = true;
+            u45Var.invalidateSelf();
         }
-        s45Var.H = j55Var;
-        s45Var.w = true;
-        s45Var.updateColors();
-        s45Var.invalidateSelf();
-        s45Var.J = (short) 160;
-        j55 j55Var2 = s45Var.H;
-        if (j55Var2 != null) {
-            s45Var.I = eyb.p1(0.627451f, j55Var2.b);
+        u45Var.H = l55Var;
+        u45Var.w = true;
+        u45Var.updateColors();
+        u45Var.invalidateSelf();
+        u45Var.J = (short) 160;
+        l55 l55Var2 = u45Var.H;
+        if (l55Var2 != null) {
+            u45Var.I = gyb.p1(0.627451f, l55Var2.b);
         }
-        s45Var.w = true;
-        s45Var.invalidateSelf();
-        s45Var.E = t45Var;
-        s45Var.w = true;
-        s45Var.invalidateSelf();
-        s45Var.F = t45Var2;
-        s45Var.w = true;
-        s45Var.invalidateSelf();
-        s45Var.L = (short) 210;
-        j55 j55Var3 = s45Var.H;
-        if (j55Var3 != null) {
-            s45Var.K = eyb.p1(0.8235294f, j55Var3.b);
+        u45Var.w = true;
+        u45Var.invalidateSelf();
+        u45Var.E = v45Var;
+        u45Var.w = true;
+        u45Var.invalidateSelf();
+        u45Var.F = v45Var2;
+        u45Var.w = true;
+        u45Var.invalidateSelf();
+        u45Var.L = (short) 210;
+        l55 l55Var3 = u45Var.H;
+        if (l55Var3 != null) {
+            u45Var.K = gyb.p1(0.8235294f, l55Var3.b);
         }
-        s45Var.x = true;
-        s45Var.invalidateSelf();
-        s45Var.G = t45Var3;
-        s45Var.x = true;
-        s45Var.invalidateSelf();
-        m45Var.c.add(new l45(view, s45Var));
-        return s45Var;
+        u45Var.x = true;
+        u45Var.invalidateSelf();
+        u45Var.G = v45Var3;
+        u45Var.x = true;
+        u45Var.invalidateSelf();
+        o45Var.c.add(new n45(view, u45Var));
+        return u45Var;
     }
 
-    public static s45 c(m45 m45Var, e55 e55Var, j55 j55Var, View view, int i, int i2, int i3) {
-        s45 s45Var = new s45(e55Var);
-        if (s45Var.y != 4) {
-            s45Var.y = 4;
-            s45Var.w = true;
-            s45Var.x = true;
-            s45Var.invalidateSelf();
+    public static u45 c(o45 o45Var, g55 g55Var, l55 l55Var, View view, int i, int i2, int i3) {
+        u45 u45Var = new u45(g55Var);
+        if (u45Var.y != 4) {
+            u45Var.y = 4;
+            u45Var.w = true;
+            u45Var.x = true;
+            u45Var.invalidateSelf();
         }
-        s45Var.H = j55Var;
-        s45Var.w = true;
-        s45Var.updateColors();
-        s45Var.invalidateSelf();
-        s45Var.J = (short) 160;
-        j55 j55Var2 = s45Var.H;
-        if (j55Var2 != null) {
-            s45Var.I = eyb.p1(0.627451f, j55Var2.b);
+        u45Var.H = l55Var;
+        u45Var.w = true;
+        u45Var.updateColors();
+        u45Var.invalidateSelf();
+        u45Var.J = (short) 160;
+        l55 l55Var2 = u45Var.H;
+        if (l55Var2 != null) {
+            u45Var.I = gyb.p1(0.627451f, l55Var2.b);
         }
-        s45Var.w = true;
-        s45Var.invalidateSelf();
-        s45Var.E = new t45(i);
-        s45Var.w = true;
-        s45Var.invalidateSelf();
-        s45Var.F = new t45(i2);
-        s45Var.w = true;
-        s45Var.invalidateSelf();
-        s45Var.L = (short) 210;
-        j55 j55Var3 = s45Var.H;
-        if (j55Var3 != null) {
-            s45Var.K = eyb.p1(0.8235294f, j55Var3.b);
+        u45Var.w = true;
+        u45Var.invalidateSelf();
+        u45Var.E = new v45(i);
+        u45Var.w = true;
+        u45Var.invalidateSelf();
+        u45Var.F = new v45(i2);
+        u45Var.w = true;
+        u45Var.invalidateSelf();
+        u45Var.L = (short) 210;
+        l55 l55Var3 = u45Var.H;
+        if (l55Var3 != null) {
+            u45Var.K = gyb.p1(0.8235294f, l55Var3.b);
         }
-        s45Var.x = true;
-        s45Var.invalidateSelf();
-        s45Var.G = new t45(i3);
-        s45Var.x = true;
-        s45Var.invalidateSelf();
-        m45Var.c.add(new l45(view, s45Var));
-        return s45Var;
+        u45Var.x = true;
+        u45Var.invalidateSelf();
+        u45Var.G = new v45(i3);
+        u45Var.x = true;
+        u45Var.invalidateSelf();
+        o45Var.c.add(new n45(view, u45Var));
+        return u45Var;
     }
 
     public static int g(int i) {
@@ -167,66 +167,66 @@ public final class oh0 {
         viewGroup.setPadding(0, (i + i3) - i5, 0, (i2 + i4) - i6);
     }
 
-    public final s45 b(View view) {
+    public final u45 b(View view) {
         return a(this.a, this.l, this.b, view);
     }
 
-    public final s45 d(View view) {
+    public final u45 d(View view) {
         return c(this.a, this.l, this.b, view, bm.M(28.0f), bm.M(40.0f), bm.M(30.0f));
     }
 
-    public final n55 e() {
-        if (m45.f().a) {
+    public final p55 e() {
+        if (o45.f().a) {
             return this.j;
         }
         return null;
     }
 
-    public final n55 f() {
-        if (m45.f().a) {
+    public final p55 f() {
+        if (o45.f().a) {
             return this.i;
         }
         return null;
     }
 
-    public final void j(FrameLayout frameLayout, eg9 eg9Var, View view, ayb aybVar) {
+    public final void j(FrameLayout frameLayout, gg9 gg9Var, View view, cyb cybVar) {
         this.n = frameLayout;
-        this.o = eg9Var;
-        eg9Var.setCaptureSectionsDecoratorAllowed(true);
-        this.p = new nh0(eg9Var, frameLayout, (byte) 1);
-        this.a.b(eg9Var);
-        eg9Var.setClipToPadding(false);
-        l(frameLayout, view, aybVar);
+        this.o = gg9Var;
+        gg9Var.setCaptureSectionsDecoratorAllowed(true);
+        this.p = new nh0(gg9Var, frameLayout, (byte) 1);
+        this.a.b(gg9Var);
+        gg9Var.setClipToPadding(false);
+        l(frameLayout, view, cybVar);
     }
 
-    public final void k(FrameLayout frameLayout, View view, ayb aybVar) {
+    public final void k(FrameLayout frameLayout, View view, cyb cybVar) {
         this.n = frameLayout;
         this.o = null;
-        l(frameLayout, view, aybVar);
+        l(frameLayout, view, cybVar);
     }
 
-    public final void l(FrameLayout frameLayout, View view, ayb aybVar) {
+    public final void l(FrameLayout frameLayout, View view, cyb cybVar) {
         if (view != null) {
             bm.E2(view);
-            frameLayout.addView(view, j3f.e(-1, -2, 48));
-            boolean z = view instanceof cva;
+            frameLayout.addView(view, l3f.e(-1, -2, 48));
+            boolean z = view instanceof eva;
             tm0 tm0Var = this.c;
             if (z) {
-                cva cvaVar = (cva) view;
-                cvaVar.setExtraHeight(bm.M(6.0f));
-                xm0 l = s4e.l(aybVar);
-                cvaVar.a0 = tm0Var;
-                cvaVar.b0 = l;
-                cvaVar.B();
-                cvaVar.B0 = this.e;
-                cvaVar.C0 = this.f;
+                eva evaVar = (eva) view;
+                evaVar.setExtraHeight(bm.M(6.0f));
+                xm0 l = u4e.l(cybVar);
+                evaVar.a0 = tm0Var;
+                evaVar.b0 = l;
+                evaVar.B();
+                evaVar.B0 = this.e;
+                evaVar.C0 = this.f;
             } else if (view instanceof a) {
                 a aVar = (a) view;
                 aVar.setAddToContainer(false);
                 aVar.setCenterTitleAndGlass(true);
                 aVar.setExtraHeight(bm.M(6.0f));
                 aVar.U0 = true;
-                aVar.T(tm0Var, s4e.l(aybVar), false);
+                aVar.T(tm0Var, u4e.l(cybVar), false);
             }
         }
     }

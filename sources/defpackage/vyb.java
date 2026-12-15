@@ -1,67 +1,109 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-public final class vyb extends ovb {
-    public int E;
-    public float F;
-    public ValueAnimator G;
-    public Layout x;
-    public float y;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Cells.f;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.f0;
+public final class vyb extends f {
+    public final byte s3 = 1;
+    public final Object t3;
 
-    public final void d(String str, boolean z) {
-        ValueAnimator valueAnimator = this.G;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.G = null;
-        }
-        if (z && getHeight() > 0 && getTextView().getLayout() != null && !TextUtils.equals(str, getText())) {
-            this.x = getTextView().getLayout();
-            this.y = getTextView().getTotalPaddingTop() + getTextView().getTop();
-            this.E = getHeight();
-            this.F = 0.0f;
-            setText(str);
-            getTextView().setAlpha(0.0f);
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.G = ofFloat;
-            ofFloat.setDuration(420L);
-            this.G.setInterpolator(od7.M);
-            this.G.addUpdateListener(new wjb(this, (byte) 3));
-            this.G.addListener(new icb(this, (byte) 10));
-            this.G.start();
-            return;
-        }
-        this.x = null;
-        this.E = -1;
-        this.F = 1.0f;
-        getTextView().setAlpha(1.0f);
-        setText(str);
+    public vyb(f0 f0Var, Context context, e eVar, int i, ArrayList arrayList, ArrayList arrayList2) {
+        super(context, eVar, i, arrayList, arrayList2);
+        this.t3 = f0Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        Layout layout = this.x;
-        if (layout != null && this.F < 1.0f) {
-            TextPaint paint = layout.getPaint();
-            int alpha = paint.getAlpha();
-            paint.setAlpha((int) ((1.0f - this.F) * alpha));
-            canvas.save();
-            canvas.translate(getTextView().getTotalPaddingLeft() + getTextView().getLeft(), this.y);
-            this.x.draw(canvas);
-            canvas.restore();
-            paint.setAlpha(alpha);
+    public final void J1(fyb fybVar) {
+        boolean z;
+        String M0;
+        String str;
+        String str2;
+        CharSequence[] charSequenceArr;
+        boolean z2;
+        int[] iArr;
+        switch (this.s3) {
+            case 0:
+                f0 f0Var = ((f0) this.t3).e.a;
+                ThemeActivity themeActivity = f0Var.e;
+                if (themeActivity.getParentActivity() != null) {
+                    if ((fybVar.G == null || fybVar.V) && themeActivity.f != 1) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(themeActivity.getParentActivity());
+                        if (fybVar.b == null) {
+                            charSequenceArr = new CharSequence[]{null, ki6.M0(2131750817, "ExportTheme")};
+                            iArr = new int[]{0, 2131232375};
+                            z2 = false;
+                        } else {
+                            TLRPC.TL_theme tL_theme = fybVar.G;
+                            if (tL_theme != null && tL_theme.isDefault) {
+                                z = false;
+                            } else {
+                                z = true;
+                            }
+                            String M02 = ki6.M0(2131745093, "ShareFile");
+                            String M03 = ki6.M0(2131750817, "ExportTheme");
+                            TLRPC.TL_theme tL_theme2 = fybVar.G;
+                            if (tL_theme2 != null && (tL_theme2.isDefault || !tL_theme2.creator)) {
+                                M0 = null;
+                            } else {
+                                M0 = ki6.M0(2131751294, "Edit");
+                            }
+                            TLRPC.TL_theme tL_theme3 = fybVar.G;
+                            if (tL_theme3 != null && tL_theme3.creator) {
+                                str = ki6.M0(2131743701, "ThemeSetUrl");
+                            } else {
+                                str = null;
+                            }
+                            if (z) {
+                                str2 = ki6.M0(2131751557, "Delete");
+                            } else {
+                                str2 = null;
+                            }
+                            boolean z3 = z;
+                            charSequenceArr = new CharSequence[]{M02, M03, M0, str, str2};
+                            z2 = z3;
+                            iArr = new int[]{2131232373, 2131232375, 2131232126, 2131232213, 2131232118};
+                        }
+                        ii iiVar = new ii(f0Var, fybVar, (byte) 14);
+                        de deVar = alertDialog$Builder.a;
+                        deVar.Q = charSequenceArr;
+                        deVar.R = iArr;
+                        deVar.N = iiVar;
+                        themeActivity.showDialog(deVar);
+                        if (z2) {
+                            deVar.m(deVar.L0.size() - 1, gyb.v0(null, gyb.k7, false), gyb.v0(null, gyb.j7, false));
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                return;
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (this.E >= 0) {
-            setMeasuredDimension(getMeasuredWidth(), Math.round(bm.X1(this.F, this.E, getMeasuredHeight())));
+    public final void K1() {
+        byte b = this.s3;
+        Object obj = this.t3;
+        switch (b) {
+            case 0:
+                ((f0) obj).e.H0(false);
+                return;
+            default:
+                ((vy0) ((ekd) obj).a).w0.run();
+                return;
         }
+    }
+
+    public vyb(Context context, e eVar, ArrayList arrayList, ArrayList arrayList2, ekd ekdVar) {
+        super(context, eVar, 2, arrayList, arrayList2);
+        this.t3 = ekdVar;
     }
 }

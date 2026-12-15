@@ -1,98 +1,40 @@
 package defpackage;
 
-import android.os.AsyncTask;
-import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
-import java.util.Set;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Semaphore;
-public final class pjd {
-    public lh6 a;
-    public boolean b = false;
-    public boolean c = false;
-    public boolean d = true;
-    public boolean e = false;
-    public Executor f;
-    public volatile ly g;
-    public volatile ly h;
-    public final Semaphore i;
-    public final Set j;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+import java.io.IOException;
+import java.net.HttpURLConnection;
+import java.net.URL;
+public final class pjd implements Runnable {
+    public static final vi0 c = new vi0("RevokeAccessOperation", new String[0]);
+    public final String a;
+    public final dcb b;
 
-    public pjd(SignInHubActivity signInHubActivity, Set set) {
-        signInHubActivity.getApplicationContext();
-        this.i = new Semaphore(0);
-        this.j = set;
+    public pjd(String str) {
+        n7f.f(str);
+        this.a = str;
+        this.b = new dcb(null, (byte) 0);
     }
 
-    public final void a() {
-        if (this.h == null && this.g != null) {
-            this.g.getClass();
-            if (this.f == null) {
-                this.f = AsyncTask.THREAD_POOL_EXECUTOR;
-            }
-            ly lyVar = this.g;
-            Executor executor = this.f;
-            if (lyVar.b != 1) {
-                int F = dt8.F(lyVar.b);
-                if (F != 1) {
-                    if (F != 2) {
-                        trb.b("We should never reach this state");
-                        return;
-                    } else {
-                        trb.b("Cannot execute task: the task has already been executed (a task can be executed only once)");
-                        return;
-                    }
-                }
-                trb.b("Cannot execute task: the task is already running.");
-                return;
-            }
-            lyVar.b = 2;
-            executor.execute(lyVar.a);
-        }
-    }
-
-    public final boolean b() {
-        if (this.g == null) {
-            return false;
-        }
-        boolean z = this.b;
-        if (!z) {
-            if (z) {
-                c();
+    @Override
+    public final void run() {
+        vi0 vi0Var = c;
+        Status status = Status.h;
+        try {
+            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://accounts.google.com/o/oauth2/revoke?token=".concat(this.a)).openConnection();
+            httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
+            int responseCode = httpURLConnection.getResponseCode();
+            if (responseCode == 200) {
+                status = Status.e;
             } else {
-                this.e = true;
+                Log.e(vi0Var.b, vi0Var.b("Unable to revoke access!", new Object[0]));
             }
+            vi0Var.a("Response Code: " + responseCode, new Object[0]);
+        } catch (IOException e) {
+            Log.e(vi0Var.b, vi0Var.b("IOException when revoking access: ".concat(String.valueOf(e.toString())), new Object[0]));
+        } catch (Exception e2) {
+            Log.e(vi0Var.b, vi0Var.b("Exception when revoking access: ".concat(String.valueOf(e2.toString())), new Object[0]));
         }
-        ly lyVar = this.h;
-        ly lyVar2 = this.g;
-        if (lyVar != null) {
-            lyVar2.getClass();
-            this.g = null;
-            return false;
-        }
-        lyVar2.getClass();
-        ly lyVar3 = this.g;
-        lyVar3.c.set(true);
-        boolean cancel = lyVar3.a.cancel(false);
-        if (cancel) {
-            this.h = this.g;
-        }
-        this.g = null;
-        return cancel;
-    }
-
-    public final void c() {
-        b();
-        this.g = new ly(this);
-        a();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(64);
-        Class<?> cls = getClass();
-        sb.append(cls.getSimpleName());
-        sb.append("{");
-        sb.append(Integer.toHexString(System.identityHashCode(cls)));
-        sb.append(" id=0}");
-        return sb.toString();
+        this.b.a(status);
     }
 }

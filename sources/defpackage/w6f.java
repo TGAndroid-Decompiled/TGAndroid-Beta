@@ -1,12 +1,17 @@
 package defpackage;
+public final class w6f implements iz7 {
+    public static final w6f a = new Object();
 
-import java.util.List;
-public interface w6f extends List {
-    Object d(int i);
+    static {
+        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)));
+    }
 
-    void e(kye kyeVar);
-
-    List zzd();
-
-    w6f zze();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

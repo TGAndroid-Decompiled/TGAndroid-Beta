@@ -8,17 +8,17 @@ public class ChromecastOptionsProvider {
 
     static {
         ArrayList arrayList = new ArrayList();
-        v86 v86Var = new v86();
+        x86 x86Var = new x86();
         ArrayList arrayList2 = new ArrayList();
         xe1 xe1Var = ze1.J;
         if (xe1Var != null) {
-            a = new ze1("CC1AD845", arrayList, false, v86Var, true, xe1Var, true, 0.05000000074505806d, false, false, false, arrayList2, true, false, ze1.H, ze1.I);
+            a = new ze1("CC1AD845", arrayList, false, x86Var, true, xe1Var, true, 0.05000000074505806d, false, false, false, arrayList2, true, false, ze1.H, ze1.I);
         } else {
-            zad.f("use Optional.orNull() instead of Optional.or(null)");
+            bbd.f("use Optional.orNull() instead of Optional.or(null)");
         }
     }
 
-    public List<zmd> getAdditionalSessionProviders(Context context) {
+    public List<bnd> getAdditionalSessionProviders(Context context) {
         return null;
     }
 

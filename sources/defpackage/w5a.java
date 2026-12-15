@@ -1,13 +1,23 @@
 package defpackage;
-public final class w5a extends ve3 {
-    public final vl3 F;
 
-    public w5a(vl3 vl3Var) {
-        this.F = vl3Var;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class w5a extends x1 {
+    public static final Parcelable.Creator<w5a> CREATOR = new w1((byte) 2);
+    public boolean c;
+
+    public w5a(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        this.c = ((Boolean) parcel.readValue(null)).booleanValue();
+    }
+
+    public final String toString() {
+        return "SearchView.SavedState{" + Integer.toHexString(System.identityHashCode(this)) + " isIconified=" + this.c + "}";
     }
 
     @Override
-    public final void P(fh9 fh9Var) {
-        this.F.invalidate();
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeValue(Boolean.valueOf(this.c));
     }
 }

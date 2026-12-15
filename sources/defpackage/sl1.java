@@ -9,7 +9,7 @@ public final class sl1 implements Iterator {
     public sl1(char c, char c2) {
         boolean z;
         this.a = c2;
-        if (ey5.b(c, c2) <= 0) {
+        if (gy5.b(c, c2) <= 0) {
             z = true;
         } else {
             z = false;
@@ -30,7 +30,7 @@ public final class sl1 implements Iterator {
             if (this.b) {
                 this.b = false;
             } else {
-                h95.p();
+                j95.p();
                 return null;
             }
         } else {

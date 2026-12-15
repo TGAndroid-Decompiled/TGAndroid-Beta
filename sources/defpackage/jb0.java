@@ -8,7 +8,7 @@ public final class jb0 {
         if (str2 != null) {
             this.b = str2;
         } else {
-            zad.f("Null version");
+            bbd.f("Null version");
             throw null;
         }
     }

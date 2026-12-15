@@ -68,23 +68,23 @@ public final class wd0 extends z1 {
         obj.o = 31;
         obj.p = 31;
         obj.q = 31;
-        obj.a = i1f.i(byteBuffer);
-        obj.b = i1f.a(byteBuffer.get());
-        obj.c = i1f.a(byteBuffer.get());
-        obj.d = i1f.a(byteBuffer.get());
-        rz7 rz7Var = new rz7(byteBuffer, (byte) 1);
-        obj.m = rz7Var.a(6);
-        obj.e = rz7Var.a(2);
-        obj.n = rz7Var.a(3);
-        int a = rz7Var.a(5);
+        obj.a = k1f.i(byteBuffer);
+        obj.b = k1f.a(byteBuffer.get());
+        obj.c = k1f.a(byteBuffer.get());
+        obj.d = k1f.a(byteBuffer.get());
+        tz7 tz7Var = new tz7(byteBuffer, (byte) 1);
+        obj.m = tz7Var.a(6);
+        obj.e = tz7Var.a(2);
+        obj.n = tz7Var.a(3);
+        int a = tz7Var.a(5);
         for (int i2 = 0; i2 < a; i2++) {
-            byte[] bArr = new byte[i1f.f(byteBuffer)];
+            byte[] bArr = new byte[k1f.f(byteBuffer)];
             byteBuffer.get(bArr);
             obj.f.add(bArr);
         }
-        long a2 = i1f.a(byteBuffer.get());
+        long a2 = k1f.a(byteBuffer.get());
         for (int i3 = 0; i3 < a2; i3++) {
-            byte[] bArr2 = new byte[i1f.f(byteBuffer)];
+            byte[] bArr2 = new byte[k1f.f(byteBuffer)];
             byteBuffer.get(bArr2);
             obj.g.add(bArr2);
         }
@@ -92,16 +92,16 @@ public final class wd0 extends z1 {
             obj.h = false;
         }
         if (obj.h && ((i = obj.b) == 100 || i == 110 || i == 122 || i == 144)) {
-            rz7 rz7Var2 = new rz7(byteBuffer, (byte) 1);
-            obj.o = rz7Var2.a(6);
-            obj.i = rz7Var2.a(2);
-            obj.p = rz7Var2.a(5);
-            obj.j = rz7Var2.a(3);
-            obj.q = rz7Var2.a(5);
-            obj.k = rz7Var2.a(3);
-            long a3 = i1f.a(byteBuffer.get());
+            tz7 tz7Var2 = new tz7(byteBuffer, (byte) 1);
+            obj.o = tz7Var2.a(6);
+            obj.i = tz7Var2.a(2);
+            obj.p = tz7Var2.a(5);
+            obj.j = tz7Var2.a(3);
+            obj.q = tz7Var2.a(5);
+            obj.k = tz7Var2.a(3);
+            long a3 = k1f.a(byteBuffer.get());
             for (int i4 = 0; i4 < a3; i4++) {
-                byte[] bArr3 = new byte[i1f.f(byteBuffer)];
+                byte[] bArr3 = new byte[k1f.f(byteBuffer)];
                 byteBuffer.get(bArr3);
                 obj.l.add(bArr3);
             }
@@ -127,15 +127,15 @@ public final class wd0 extends z1 {
     public final void getContent(ByteBuffer byteBuffer) {
         ds1.s(sb4.c(y, this, this, byteBuffer));
         xd0 xd0Var = this.a;
-        j1f.f(xd0Var.a, byteBuffer);
+        l1f.f(xd0Var.a, byteBuffer);
         byteBuffer.put((byte) (xd0Var.b & 255));
         byteBuffer.put((byte) (xd0Var.c & 255));
         byteBuffer.put((byte) (xd0Var.d & 255));
-        rz7 rz7Var = new rz7(byteBuffer, (byte) 2);
-        rz7Var.c(xd0Var.m, 6);
-        rz7Var.c(xd0Var.e, 2);
-        rz7Var.c(xd0Var.n, 3);
-        rz7Var.c(xd0Var.g.size(), 5);
+        tz7 tz7Var = new tz7(byteBuffer, (byte) 2);
+        tz7Var.c(xd0Var.m, 6);
+        tz7Var.c(xd0Var.e, 2);
+        tz7Var.c(xd0Var.n, 3);
+        tz7Var.c(xd0Var.g.size(), 5);
         ArrayList arrayList = xd0Var.f;
         int size = arrayList.size();
         int i = 0;
@@ -144,7 +144,7 @@ public final class wd0 extends z1 {
             Object obj = arrayList.get(i2);
             i2++;
             byte[] bArr = (byte[]) obj;
-            j1f.d(bArr.length, byteBuffer);
+            l1f.d(bArr.length, byteBuffer);
             byteBuffer.put(bArr);
         }
         byteBuffer.put((byte) (xd0Var.g.size() & 255));
@@ -155,26 +155,26 @@ public final class wd0 extends z1 {
             Object obj2 = arrayList2.get(i3);
             i3++;
             byte[] bArr2 = (byte[]) obj2;
-            j1f.d(bArr2.length, byteBuffer);
+            l1f.d(bArr2.length, byteBuffer);
             byteBuffer.put(bArr2);
         }
         if (xd0Var.h) {
             int i4 = xd0Var.b;
             if (i4 == 100 || i4 == 110 || i4 == 122 || i4 == 144) {
-                rz7 rz7Var2 = new rz7(byteBuffer, (byte) 2);
-                rz7Var2.c(xd0Var.o, 6);
-                rz7Var2.c(xd0Var.i, 2);
-                rz7Var2.c(xd0Var.p, 5);
-                rz7Var2.c(xd0Var.j, 3);
-                rz7Var2.c(xd0Var.q, 5);
-                rz7Var2.c(xd0Var.k, 3);
+                tz7 tz7Var2 = new tz7(byteBuffer, (byte) 2);
+                tz7Var2.c(xd0Var.o, 6);
+                tz7Var2.c(xd0Var.i, 2);
+                tz7Var2.c(xd0Var.p, 5);
+                tz7Var2.c(xd0Var.j, 3);
+                tz7Var2.c(xd0Var.q, 5);
+                tz7Var2.c(xd0Var.k, 3);
                 ArrayList arrayList3 = xd0Var.l;
                 int size3 = arrayList3.size();
                 while (i < size3) {
                     Object obj3 = arrayList3.get(i);
                     i++;
                     byte[] bArr3 = (byte[]) obj3;
-                    j1f.d(bArr3.length, byteBuffer);
+                    l1f.d(bArr3.length, byteBuffer);
                     byteBuffer.put(bArr3);
                 }
             }
@@ -220,9 +220,9 @@ public final class wd0 extends z1 {
     }
 
     public final String toString() {
-        aia b2 = sb4.b(E, this, this);
-        cl9.a().getClass();
-        cl9.b(b2);
+        cia b2 = sb4.b(E, this, this);
+        el9.a().getClass();
+        el9.b(b2);
         return "AvcConfigurationBox{avcDecoderConfigurationRecord=" + this.a + '}';
     }
 }

@@ -1,29 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
 import org.telegram.ui.PhotoViewer;
-public final class rk8 extends oqc {
-    public final PhotoViewer i0;
+public final class rk8 extends uo4 {
+    public final yl4 e;
+    public final PhotoViewer f;
 
-    public rk8(PhotoViewer photoViewer, Context context, wi8 wi8Var) {
-        super(context, wi8Var);
-        this.i0 = photoViewer;
+    public rk8(PhotoViewer photoViewer, yl4 yl4Var) {
+        super(false);
+        this.f = photoViewer;
+        this.e = yl4Var;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        Drawable[] drawableArr = PhotoViewer.f9;
-        this.i0.R2();
+    public final CharSequence d() {
+        PhotoViewer photoViewer = this.f;
+        int[] iArr = photoViewer.m3;
+        String str = ki6.G(iArr[0], "Minutes", new Object[0]) + ' ' + ki6.G(iArr[1], "Seconds", new Object[0]);
+        int[] iArr2 = photoViewer.n3;
+        return ki6.a0("AccDescrPlayerDuration", null, 2131754801, str, ki6.G(iArr2[0], "Minutes", new Object[0]) + ' ' + ki6.G(iArr2[1], "Seconds", new Object[0]));
     }
 
     @Override
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i == 0) {
-            Drawable[] drawableArr = PhotoViewer.f9;
-            this.i0.R2();
-        }
+    public final float k() {
+        return this.f.q3.c();
+    }
+
+    @Override
+    public final void l(float f) {
+        this.e.f(f);
+        PhotoViewer photoViewer = this.f;
+        photoViewer.q3.h(false, f);
+        photoViewer.r3.invalidate();
     }
 }

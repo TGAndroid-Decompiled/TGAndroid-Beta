@@ -1,354 +1,166 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Bundle;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
-import android.view.View;
+import j$.util.Objects;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_feed;
-import org.telegram.ui.ActionBar.e;
-public final class tt7 extends vjc {
-    public String E;
-    public jva F;
-    public boolean G;
-    public boolean H;
-    public final iu7 e;
-    public int h;
-    public boolean r;
-    public boolean s;
-    public boolean w;
-    public int x;
-    public da7 y;
-    public final ArrayList f = new ArrayList();
-    public String n = "";
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class tt7 implements cnc {
+    public final byte a;
+    public final long b;
+    public final int c;
+    public final Object d;
 
-    public tt7(iu7 iu7Var) {
-        this.e = iu7Var;
+    public tt7(Object obj, long j, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = j;
+        this.c = i;
     }
 
     @Override
-    public final void a0(ArrayList arrayList, tjc tjcVar) {
-        if (this.h == 0 && TextUtils.isEmpty(this.E)) {
-            if (!this.H && this.w) {
-                iic e = iic.e(-1, ii6.M0(2131747930, null));
-                e.g = false;
-                arrayList.add(e);
-            }
-        } else {
-            ArrayList arrayList2 = this.f;
-            int size = arrayList2.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList2.get(i);
-                i++;
-                long longValue = ((Long) obj).longValue();
-                hy4 hy4Var = new hy4(this, (byte) 23);
-                int i2 = st7.b;
-                iic M = iic.M(st7.class);
-                M.y = longValue;
-                M.H = hy4Var;
-                arrayList.add(M);
-            }
-            if (arrayList2.isEmpty() && this.w && !this.r) {
-                iic e2 = iic.e(-1, ii6.M0(2131747813, null));
-                e2.g = false;
-                arrayList.add(e2);
-            }
-            if (!this.s && this.w) {
-                arrayList.add(iic.q(-2, 6));
-            }
-        }
-        arrayList.add(iic.E(ii6.M0(2131747929, null)));
-    }
-
-    @Override
-    public final CharSequence b0() {
-        return ii6.M0(2131747931, null);
-    }
-
-    @Override
-    public final void c0(iic iicVar, View view) {
-        long j = iicVar.y;
-        if (j != 0) {
-            h0(j);
-        }
-    }
-
-    @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.fragmentView = super.createView(context);
-        this.a.y1();
-        this.a.setSectionsDrawBackground(true);
-        jva a = this.simpleActionBar.D().a(0, 2131232512);
-        a.N();
-        a.E0 = new y20(this, (byte) 17);
-        this.F = a;
-        a.setSearchFieldHint(ii6.M0(2131745476, null));
-        k0();
-        this.a.k(new ap7(this, (byte) 1));
-        return this.fragmentView;
-    }
-
-    @Override
-    public final boolean d0(iic iicVar, View view) {
-        return false;
-    }
-
-    public final void e0(String str, TLObject tLObject, boolean z) {
-        String str2;
-        long j;
-        int i = 0;
-        this.x = 0;
-        this.r = false;
-        if (TextUtils.isEmpty(this.E)) {
-            str2 = null;
-        } else {
-            str2 = this.E;
-        }
-        if (!TextUtils.equals(str, str2)) {
-            return;
-        }
-        if (!(tLObject instanceof TL_feed.HiddenChannels)) {
-            this.s = true;
-            return;
-        }
-        TL_feed.HiddenChannels hiddenChannels = (TL_feed.HiddenChannels) tLObject;
-        getMessagesController().k4(hiddenChannels.users, false);
-        getMessagesController().d4(hiddenChannels.chats, false);
-        ArrayList arrayList = this.f;
-        if (z) {
-            arrayList.clear();
-        }
-        ArrayList<TL_feed.HiddenChannel> arrayList2 = hiddenChannels.items;
-        int size = arrayList2.size();
-        while (i < size) {
-            TL_feed.HiddenChannel hiddenChannel = arrayList2.get(i);
-            i++;
-            TLRPC.Peer peer = hiddenChannel.peer;
-            if (peer == null) {
-                j = 0;
-            } else {
-                j = -si3.n(peer);
-            }
-            if (j > 0 && !arrayList.contains(Long.valueOf(j))) {
-                arrayList.add(Long.valueOf(j));
-            }
-        }
-        String str3 = hiddenChannels.next_offset;
-        this.n = str3;
-        boolean isEmpty = TextUtils.isEmpty(str3);
-        this.s = isEmpty;
-        this.w = true;
-        if (str == null) {
-            this.h = hiddenChannels.count;
-            if (z && isEmpty) {
-                ArrayList arrayList3 = fu7.e(this.currentAccount).g;
-                arrayList3.clear();
-                arrayList3.addAll(arrayList);
-            }
-        }
-        za zaVar = this.a;
-        if (zaVar != null) {
-            zaVar.h3.O(true);
-        }
-        k0();
-    }
-
-    public final void f0(int i, long j, TLRPC.TL_error tL_error) {
-        if (tL_error == null) {
-            return;
-        }
-        ArrayList arrayList = fu7.e(this.currentAccount).g;
-        arrayList.remove(Long.valueOf(j));
-        arrayList.add(0, Long.valueOf(j));
-        if (!isFinishing()) {
-            Long valueOf = Long.valueOf(j);
-            ArrayList arrayList2 = this.f;
-            if (!arrayList2.contains(valueOf)) {
-                this.H = false;
-                arrayList2.add(Math.min(i, arrayList2.size()), Long.valueOf(j));
-                int i2 = this.h + 1;
-                this.h = i2;
-                iu7 iu7Var = this.e;
-                if (iu7Var != null) {
-                    mu7 mu7Var = iu7Var.b;
-                    mu7Var.f = true;
-                    mu7Var.I = i2;
-                }
-                za zaVar = this.a;
-                if (zaVar != null) {
-                    zaVar.h3.O(true);
-                }
-                k0();
-                m41.b0(this).g0(tL_error, false);
+    public final void a(Object obj) {
+        byte b = this.a;
+        long j = this.b;
+        int i = this.c;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                ((vt7) obj2).f0(i, j, (TLRPC.TL_error) obj);
                 return;
-            }
-        }
-        m41.e0(tL_error);
-    }
-
-    public final void g0(boolean z) {
-        String str;
-        String str2 = "";
-        if (z) {
-            if (this.x != 0) {
-                getConnectionsManager().cancelRequest(this.x, true);
-            }
-            this.x = 0;
-            this.r = false;
-            this.n = "";
-            this.s = false;
-        }
-        if (!this.r && !this.s) {
-            this.r = true;
-            if (TextUtils.isEmpty(this.E)) {
-                str = null;
-            } else {
-                str = this.E;
-            }
-            TL_feed.TL_feed_getHiddenChannels tL_feed_getHiddenChannels = new TL_feed.TL_feed_getHiddenChannels();
-            tL_feed_getHiddenChannels.query = str;
-            String str3 = this.n;
-            if (str3 != null) {
-                str2 = str3;
-            }
-            tL_feed_getHiddenChannels.offset = str2;
-            tL_feed_getHiddenChannels.limit = 50;
-            this.x = getConnectionsManager().sendRequest(tL_feed_getHiddenChannels, new ik1(this, str, TextUtils.isEmpty(str2), (byte) 11));
-        }
-    }
-
-    @Override
-    public final eg9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    public final void h0(long j) {
-        Bundle k = e37.k(j, "chat_id");
-        if (getMessagesController().C(k, this, null, null)) {
-            presentFragment(new gw1(k));
-        }
-    }
-
-    public final void i0(String str) {
-        long j;
-        if (TextUtils.isEmpty(str)) {
-            str = null;
-        }
-        if (TextUtils.equals(str, this.E)) {
-            return;
-        }
-        this.E = str;
-        da7 da7Var = this.y;
-        if (da7Var != null) {
-            bm.r(da7Var);
-        }
-        da7 da7Var2 = new da7(this, (byte) 17);
-        this.y = da7Var2;
-        if (str == null) {
-            j = 0;
-        } else {
-            j = 300;
-        }
-        bm.g3(da7Var2, j);
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    public final void j0(long j) {
-        SpannableStringBuilder V2;
-        Long valueOf = Long.valueOf(j);
-        ArrayList arrayList = this.f;
-        int indexOf = arrayList.indexOf(valueOf);
-        if (arrayList.remove(Long.valueOf(j))) {
-            int max = Math.max(0, this.h - 1);
-            this.h = max;
-            if (max == 0) {
-                this.H = true;
-            }
-            fu7.m(this.currentAccount, j, new rt7(this, j, indexOf, (byte) 0), false);
-            iu7 iu7Var = this.e;
-            if (iu7Var != null) {
-                int i = this.h;
-                mu7 mu7Var = iu7Var.b;
-                mu7Var.f = true;
-                mu7Var.I = i;
-            }
-            this.a.h3.O(true);
-            k0();
-            TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(j));
-            e eVar = null;
-            if (M0 == null) {
-                V2 = null;
-            } else {
-                V2 = bm.V2(ii6.a0(null, null, 2131747917, M0.title));
-            }
-            if (this.h == 0) {
-                if (getParentLayout() != null && getParentLayout().getFragmentStack().size() > 1) {
-                    eVar = (e) getParentLayout().getFragmentStack().get(getParentLayout().getFragmentStack().size() - 2);
+            case 1:
+                d28 d28Var = (d28) obj2;
+                Long l = (Long) obj;
+                if (!d28Var.I) {
+                    final Context context = d28Var.getContext();
+                    final int i2 = d28Var.a;
+                    final TL_stars.TL_starGiftUnique tL_starGiftUnique = d28Var.h1;
+                    final long j2 = d28Var.i1;
+                    long longValue = l.longValue();
+                    final cyb cybVar = d28Var.H0;
+                    o61 o61Var = d28Var.r1;
+                    Objects.requireNonNull(o61Var);
+                    final ob7 ob7Var = new ob7(o61Var, (byte) 8);
+                    final m41 m41Var = new m41(d28Var.c, d28Var.H0);
+                    final b28 b28Var = new b28(d28Var, (byte) 1);
+                    final b28 b28Var2 = new b28(d28Var, (byte) 2);
+                    HashMap hashMap = g18.a;
+                    TL_stars.sendStarGiftOnchainOffer sendstargiftonchainoffer = new TL_stars.sendStarGiftOnchainOffer();
+                    sendstargiftonchainoffer.slug = tL_starGiftUnique.slug;
+                    final long j3 = this.b;
+                    sendstargiftonchainoffer.amount = j3;
+                    sendstargiftonchainoffer.duration = i;
+                    sendstargiftonchainoffer.random_id = longValue;
+                    y18.j(tL_starGiftUnique);
+                    ob7Var.a(Boolean.TRUE);
+                    ConnectionsManager.getInstance(i2).sendRequestTyped(sendstargiftonchainoffer, new tc((byte) 0), new vmc() {
+                        @Override
+                        public final void a(Object obj3, Object obj4) {
+                            String str;
+                            String a0;
+                            ?? r9;
+                            cyb cybVar2;
+                            long j4;
+                            TL_stars.TL_payments_starGiftOnchainOfferTx tL_payments_starGiftOnchainOfferTx = (TL_stars.TL_payments_starGiftOnchainOfferTx) obj3;
+                            TLRPC.TL_error tL_error = (TLRPC.TL_error) obj4;
+                            ob7.this.a(Boolean.FALSE);
+                            int i3 = i2;
+                            TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
+                            Context context2 = context;
+                            cyb cybVar3 = cybVar;
+                            m41 m41Var2 = m41Var;
+                            if (tL_payments_starGiftOnchainOfferTx != null && tL_payments_starGiftOnchainOfferTx.message != null) {
+                                z85 p = g18.p(context2, cybVar3, m41Var2, i3, tL_payments_starGiftOnchainOfferTx);
+                                if (p == null) {
+                                    return;
+                                }
+                                String j5 = y18.j(tL_starGiftUnique2);
+                                x08 x08Var = new x08(context2, i3, tL_starGiftUnique2, cybVar3);
+                                long j6 = j2;
+                                if (j6 != 0) {
+                                    str = si3.r(i3, j6);
+                                } else {
+                                    str = null;
+                                }
+                                String M0 = ki6.M0(2131749534, null);
+                                if (!TextUtils.isEmpty(str)) {
+                                    a0 = ki6.a0(null, null, 2131749535, str, j5);
+                                } else {
+                                    a0 = ki6.a0(null, null, 2131749536, j5);
+                                }
+                                x08Var.b1(bm.V2(a0), M0);
+                                int h = y18.h(tL_starGiftUnique2);
+                                long j7 = j3;
+                                long r = y18.r(h, j7);
+                                long j8 = p.b;
+                                long j9 = ((j8 + 99999) / 100000) * 100000;
+                                long max = Math.max(0L, j9 - j7);
+                                String M02 = ki6.M0(2131749501, null);
+                                SpannableStringBuilder l2 = y18.l(j7 - r);
+                                ptb ptbVar = x08Var.U1;
+                                ptbVar.g(M02, l2, null, null);
+                                if (r > 0) {
+                                    cybVar2 = cybVar3;
+                                    r9 = 0;
+                                    ptbVar.g(ki6.M0(2131749503, null), TextUtils.concat(y18.l(r), " ", l61.b(y18.i(h), null, cybVar2, null)), null, null);
+                                } else {
+                                    r9 = 0;
+                                    cybVar2 = cybVar3;
+                                }
+                                if (j8 > j7) {
+                                    ptbVar.g(ki6.M0(2131749468, r9), y18.l(max), r9, r9);
+                                }
+                                ptbVar.g(ki6.M0(2131749502, r9), y18.l(j9), r9, r9);
+                                ptbVar.g(ki6.M0(2131749460, r9), j5, r9, r9);
+                                int i4 = tL_payments_starGiftOnchainOfferTx.expires_at;
+                                if (i4 > 0) {
+                                    j4 = r;
+                                    ptbVar.g(ki6.M0(2131749504, r9), ki6.x(i4, true), r9, r9);
+                                } else {
+                                    j4 = r;
+                                }
+                                TL_wallet.walletOnchainGiftActionOfferCreate walletonchaingiftactionoffercreate = new TL_wallet.walletOnchainGiftActionOfferCreate();
+                                walletonchaingiftactionoffercreate.offer_address = tL_payments_starGiftOnchainOfferTx.offer_address;
+                                if (!TextUtils.isEmpty(tL_starGiftUnique2.owner_address)) {
+                                    walletonchaingiftactionoffercreate.flags |= 1;
+                                    walletonchaingiftactionoffercreate.counterparty_address = tL_starGiftUnique2.owner_address;
+                                }
+                                walletonchaingiftactionoffercreate.price = j7;
+                                walletonchaingiftactionoffercreate.amount = j8;
+                                walletonchaingiftactionoffercreate.service_fee = j4;
+                                if (i4 > 0) {
+                                    walletonchaingiftactionoffercreate.flags |= 2;
+                                    walletonchaingiftactionoffercreate.expires_at = i4;
+                                }
+                                p.h = walletonchaingiftactionoffercreate;
+                                p.i = tL_starGiftUnique2;
+                                x08Var.a1(bm.V2(ki6.M0(2131749507, null)));
+                                x08Var.l2 = 2131749542;
+                                x08Var.Z0(p);
+                                x08Var.o2 = new yc5(b28Var2, p, i4, (byte) 22);
+                                x08Var.X0(new da7(b28Var, (byte) 28), new ob7(tL_starGiftUnique2, (byte) 7), new y08(context2, i3, cybVar2, x08Var, (byte) 1));
+                                x08Var.show();
+                                return;
+                            }
+                            if (tL_error != null && "STARGIFT_ONCHAIN_OFFER_INTENT_CONFLICT".equals(tL_error.text)) {
+                                String str2 = tL_starGiftUnique2.slug;
+                                cm7 a02 = cm7.a0(i3);
+                                a02.a.b(new il7(a02, str2, (byte) 1));
+                            }
+                            y18.w(context2, i3, cybVar3, m41Var2, tL_error, null);
+                        }
+                    });
+                    return;
                 }
-                bm.g3(new gj7(this, eVar, V2, (byte) 13), 300L);
-            } else if (V2 != null) {
-                m41.b0(this).Q(2131624110, 36, V2).j();
-            }
+                return;
+            default:
+                ((tsa) obj2).H0(i, j, (ArrayList) obj);
+                return;
         }
-    }
-
-    public final void k0() {
-        int i;
-        jva jvaVar = this.F;
-        if (jvaVar != null && !this.G) {
-            if (this.h >= 7) {
-                i = 0;
-            } else {
-                i = 8;
-            }
-            jvaVar.setVisibility(i);
-        }
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        TLRPC.Chat Q;
-        ArrayList arrayList = new ArrayList(fu7.e(this.currentAccount).g);
-        ArrayList arrayList2 = this.f;
-        arrayList2.addAll(arrayList);
-        this.h = arrayList2.size();
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            Long l = (Long) obj;
-            if (getMessagesController().M0(l) == null && (Q = getMessagesStorage().Q(l.longValue())) != null) {
-                getMessagesController().b4(Q, true);
-            }
-        }
-        g0(true);
-        return super.onFragmentCreate();
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        da7 da7Var = this.y;
-        if (da7Var != null) {
-            bm.r(da7Var);
-        }
-        if (this.x != 0) {
-            getConnectionsManager().cancelRequest(this.x, true);
-        }
-        super.onFragmentDestroy();
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
     }
 }

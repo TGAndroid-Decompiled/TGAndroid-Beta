@@ -1,19 +1,19 @@
 package defpackage;
 
 import android.content.Context;
-public final class c54 extends rcb {
+public final class c54 extends tcb {
     public final byte I3;
     public final d54 J3;
 
-    public c54(d54 d54Var, Context context, int i, ayb aybVar, int i2) {
-        super(i, aybVar, context);
+    public c54(d54 d54Var, Context context, int i, cyb cybVar, int i2) {
+        super(i, cybVar, context);
         this.J3 = d54Var;
         this.I3 = i2;
     }
 
     @Override
     public final boolean I1() {
-        return ze6.e(8200);
+        return bf6.e(8200);
     }
 
     @Override

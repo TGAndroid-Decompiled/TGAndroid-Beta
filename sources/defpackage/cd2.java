@@ -9,12 +9,12 @@ import java.util.List;
 public abstract class cd2 extends ve3 {
     public static final f73 V = new f73(0.19919472913616398d, 0.010644531250000006d, 0.27920937042459737d, 0.91025390625d);
     public final gw1 F;
-    public final eg9 G;
+    public final gg9 G;
     public boolean N;
-    public fh9 O;
+    public hh9 O;
     public zb2 P;
     public boolean Q;
-    public final ayb R;
+    public final cyb R;
     public io1 T;
     public tm1 U;
     public final HashMap H = new HashMap();
@@ -25,10 +25,10 @@ public abstract class cd2 extends ve3 {
     public final HashMap M = new HashMap();
     public final ArrayList S = new ArrayList();
 
-    public cd2(gw1 gw1Var, eg9 eg9Var, ayb aybVar) {
-        this.R = aybVar;
+    public cd2(gw1 gw1Var, gg9 gg9Var, cyb cybVar) {
+        this.R = cybVar;
         this.F = gw1Var;
-        this.G = eg9Var;
+        this.G = gg9Var;
         this.o = V;
         this.n = true;
         this.m = false;
@@ -39,16 +39,16 @@ public abstract class cd2 extends ve3 {
         View view;
         cd2 cd2Var;
         te3 te3Var2;
-        fh9 fh9Var = te3Var.a;
+        hh9 hh9Var = te3Var.a;
         View view2 = null;
-        if (fh9Var == null) {
+        if (hh9Var == null) {
             view = null;
         } else {
-            view = fh9Var.a;
+            view = hh9Var.a;
         }
-        fh9 fh9Var2 = te3Var.b;
-        if (fh9Var2 != null) {
-            view2 = fh9Var2.a;
+        hh9 hh9Var2 = te3Var.b;
+        if (hh9Var2 != null) {
+            view2 = hh9Var2.a;
         }
         View view3 = view2;
         ArrayList arrayList = this.B;
@@ -72,33 +72,33 @@ public abstract class cd2 extends ve3 {
     }
 
     @Override
-    public final void C(fh9 fh9Var, ue3 ue3Var) {
-        S(fh9Var, ue3Var, false);
+    public final void C(hh9 hh9Var, ue3 ue3Var) {
+        S(hh9Var, ue3Var, false);
     }
 
     @Override
-    public final boolean J(te3 te3Var, fh9 fh9Var) {
-        nxb nxbVar;
+    public final boolean J(te3 te3Var, hh9 hh9Var) {
+        pxb pxbVar;
         if (o21.a) {
             cg4.b("end change if necessary");
         }
-        Animator animator = (Animator) this.J.remove(fh9Var);
+        Animator animator = (Animator) this.J.remove(hh9Var);
         if (animator != null) {
             animator.cancel();
         }
-        View view = fh9Var.a;
-        if (this.K.contains(view) && (nxbVar = (nxb) this.U.run()) != null) {
-            nxbVar.a(view);
+        View view = hh9Var.a;
+        if (this.K.contains(view) && (pxbVar = (pxb) this.U.run()) != null) {
+            pxbVar.a(view);
         }
-        if (te3Var.b == fh9Var) {
+        if (te3Var.b == hh9Var) {
             te3Var.b = null;
-        } else if (te3Var.a == fh9Var) {
+        } else if (te3Var.a == hh9Var) {
             te3Var.a = null;
         } else {
             return false;
         }
         W(view);
-        d(fh9Var);
+        d(hh9Var);
         return true;
     }
 
@@ -121,12 +121,12 @@ public abstract class cd2 extends ve3 {
         }
     }
 
-    public final void S(final defpackage.fh9 r21, defpackage.ue3 r22, boolean r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cd2.S(fh9, ue3, boolean):void");
+    public final void S(final defpackage.hh9 r21, defpackage.ue3 r22, boolean r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cd2.S(hh9, ue3, boolean):void");
     }
 
     public final void T() {
-        nxb nxbVar;
+        pxb pxbVar;
         HashMap hashMap = this.J;
         ArrayList arrayList = new ArrayList(hashMap.values());
         hashMap.clear();
@@ -141,73 +141,73 @@ public abstract class cd2 extends ve3 {
                 animator.cancel();
             }
         }
-        if (!this.K.isEmpty() && (nxbVar = (nxb) this.U.run()) != null) {
-            ArrayList arrayList2 = nxbVar.c;
-            if (!nxbVar.e) {
-                nxbVar.e = true;
+        if (!this.K.isEmpty() && (pxbVar = (pxb) this.U.run()) != null) {
+            ArrayList arrayList2 = pxbVar.c;
+            if (!pxbVar.e) {
+                pxbVar.e = true;
                 int size2 = arrayList2.size();
                 while (i < size2) {
                     Object obj2 = arrayList2.get(i);
                     i++;
-                    mxb mxbVar = (mxb) obj2;
-                    Runnable runnable = mxbVar.d;
+                    oxb oxbVar = (oxb) obj2;
+                    Runnable runnable = oxbVar.d;
                     if (runnable != null) {
-                        nxb.b(runnable);
-                        mxbVar.d = null;
+                        pxb.b(runnable);
+                        oxbVar.d = null;
                     }
                 }
                 arrayList2.clear();
-                lxb lxbVar = nxbVar.a;
-                if (lxbVar != null) {
-                    lxbVar.g();
+                nxb nxbVar = pxbVar.a;
+                if (nxbVar != null) {
+                    nxbVar.g();
                 }
-                Runnable runnable2 = nxbVar.d;
+                Runnable runnable2 = pxbVar.d;
                 if (runnable2 != null) {
-                    nxbVar.d = null;
-                    nxb.b(runnable2);
+                    pxbVar.d = null;
+                    pxb.b(runnable2);
                 }
             }
         }
     }
 
-    public final void U(wa7 wa7Var) {
-        if (wa7Var == null) {
+    public final void U(ya7 ya7Var) {
+        if (ya7Var == null) {
             return;
         }
-        ArrayList arrayList = wa7Var.d;
-        va7 va7Var = wa7Var.m;
+        ArrayList arrayList = ya7Var.d;
+        xa7 xa7Var = ya7Var.m;
         if (arrayList.size() == 0) {
-            va7Var.i = true;
+            xa7Var.i = true;
             return;
         }
-        if (va7Var.b == 0 && va7Var.d == 0 && va7Var.a == 0 && va7Var.c == 0) {
-            eg9 eg9Var = this.G;
-            int childCount = eg9Var.getChildCount();
+        if (xa7Var.b == 0 && xa7Var.d == 0 && xa7Var.a == 0 && xa7Var.c == 0) {
+            gg9 gg9Var = this.G;
+            int childCount = gg9Var.getChildCount();
             int i = 0;
             while (true) {
                 if (i >= childCount) {
                     break;
                 }
-                View childAt = eg9Var.getChildAt(i);
+                View childAt = gg9Var.getChildAt(i);
                 if (childAt instanceof yd2) {
                     yd2 yd2Var = (yd2) childAt;
-                    bb7 messageObject = yd2Var.getMessageObject();
+                    db7 messageObject = yd2Var.getMessageObject();
                     if (yd2Var.getTransitionParams().w0 && arrayList.contains(messageObject)) {
-                        va7Var.b = yd2Var.getBackgroundDrawableTop() + yd2Var.getPaddingTop() + yd2Var.getTop();
-                        va7Var.d = yd2Var.getBackgroundDrawableBottom() + yd2Var.getPaddingTop() + yd2Var.getTop();
-                        va7Var.a = yd2Var.getBackgroundDrawableLeft() + yd2Var.getLeft();
-                        va7Var.c = yd2Var.getBackgroundDrawableRight() + yd2Var.getLeft();
-                        va7Var.o = yd2Var.g2();
-                        va7Var.k = yd2Var.M2();
-                        va7Var.l = yd2Var.L2();
-                        va7Var.p = true;
+                        xa7Var.b = yd2Var.getBackgroundDrawableTop() + yd2Var.getPaddingTop() + yd2Var.getTop();
+                        xa7Var.d = yd2Var.getBackgroundDrawableBottom() + yd2Var.getPaddingTop() + yd2Var.getTop();
+                        xa7Var.a = yd2Var.getBackgroundDrawableLeft() + yd2Var.getLeft();
+                        xa7Var.c = yd2Var.getBackgroundDrawableRight() + yd2Var.getLeft();
+                        xa7Var.o = yd2Var.g2();
+                        xa7Var.k = yd2Var.M2();
+                        xa7Var.l = yd2Var.L2();
+                        xa7Var.p = true;
                         break;
                     }
                 }
                 i++;
             }
         }
-        this.I.add(wa7Var);
+        this.I.add(ya7Var);
     }
 
     public abstract void V();
@@ -218,18 +218,18 @@ public abstract class cd2 extends ve3 {
         view.setScaleY(1.0f);
         view.setTranslationY(0.0f);
         boolean z = view instanceof nr0;
-        eg9 eg9Var = this.G;
+        gg9 gg9Var = this.G;
         if (z) {
-            int measuredHeight = (eg9Var.getMeasuredHeight() / 2) - (view.getMeasuredHeight() / 2);
+            int measuredHeight = (gg9Var.getMeasuredHeight() / 2) - (view.getMeasuredHeight() / 2);
             ((nr0) view).setAnimating(false);
             if (view.getTop() > measuredHeight) {
                 view.setTranslationY(measuredHeight - view.getTop());
             } else {
                 view.setTranslationY(0.0f);
             }
-        } else if (view instanceof olc) {
-            int measuredHeight2 = (eg9Var.getMeasuredHeight() / 2) - (view.getMeasuredHeight() / 2);
-            ((olc) view).setAnimating(false);
+        } else if (view instanceof qlc) {
+            int measuredHeight2 = (gg9Var.getMeasuredHeight() / 2) - (view.getMeasuredHeight() / 2);
+            ((qlc) view).setAnimating(false);
             if (view.getTop() > measuredHeight2) {
                 view.setTranslationY(measuredHeight2 - view.getTop());
             } else {
@@ -254,7 +254,7 @@ public abstract class cd2 extends ve3 {
     }
 
     public final boolean Y(View view) {
-        fh9 V2;
+        hh9 V2;
         if (!this.N && (V2 = this.G.V(view)) != null) {
             if (this.q.contains(V2) || this.y.contains(V2)) {
                 return true;
@@ -265,7 +265,7 @@ public abstract class cd2 extends ve3 {
     }
 
     public final boolean Z(View view) {
-        fh9 V2 = this.G.V(view);
+        hh9 V2 = this.G.V(view);
         if (V2 != null) {
             if (this.p.contains(V2) || this.A.contains(V2)) {
                 return true;
@@ -276,10 +276,10 @@ public abstract class cd2 extends ve3 {
     }
 
     @Override
-    public final boolean a(fh9 fh9Var, p99 p99Var, p99 p99Var2) {
+    public final boolean a(hh9 hh9Var, r99 r99Var, r99 r99Var2) {
         ArrayList arrayList;
         int i;
-        boolean a = super.a(fh9Var, p99Var, p99Var2);
+        boolean a = super.a(hh9Var, r99Var, r99Var2);
         if (a && this.N) {
             int i2 = 0;
             boolean z = false;
@@ -288,7 +288,7 @@ public abstract class cd2 extends ve3 {
                 if (i2 >= arrayList.size()) {
                     break;
                 }
-                if (((fh9) arrayList.get(i2)).c() == 0) {
+                if (((hh9) arrayList.get(i2)).c() == 0) {
                     z = true;
                 }
                 i2++;
@@ -296,34 +296,34 @@ public abstract class cd2 extends ve3 {
             if (z) {
                 i = 0;
                 for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    i += ((fh9) arrayList.get(i3)).a.getHeight();
+                    i += ((hh9) arrayList.get(i3)).a.getHeight();
                 }
             } else {
                 i = 0;
             }
             for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                ((fh9) arrayList.get(i4)).a.setTranslationY(i);
+                ((hh9) arrayList.get(i4)).a.setTranslationY(i);
             }
         }
         return a;
     }
 
     @Override
-    public final void f(fh9 fh9Var) {
-        nxb nxbVar;
-        Animator animator = (Animator) this.J.remove(fh9Var);
+    public final void f(hh9 hh9Var) {
+        pxb pxbVar;
+        Animator animator = (Animator) this.J.remove(hh9Var);
         if (animator != null) {
             animator.cancel();
         }
-        View view = fh9Var.a;
-        if (this.K.contains(view) && (nxbVar = (nxb) this.U.run()) != null) {
-            nxbVar.a(view);
+        View view = hh9Var.a;
+        if (this.K.contains(view) && (pxbVar = (pxb) this.U.run()) != null) {
+            pxbVar.a(view);
         }
-        if (this.A.remove(fh9Var)) {
+        if (this.A.remove(hh9Var)) {
             view.setVisibility(0);
-            d(fh9Var);
+            d(hh9Var);
         }
-        super.f(fh9Var);
+        super.f(hh9Var);
         W(view);
     }
 
@@ -338,7 +338,7 @@ public abstract class cd2 extends ve3 {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((wa7) obj).m.p = false;
+            ((ya7) obj).m.p = false;
         }
         arrayList.clear();
         T();
@@ -357,16 +357,16 @@ public abstract class cd2 extends ve3 {
         }
         ArrayList arrayList3 = this.p;
         for (int size3 = arrayList3.size() - 1; size3 >= 0; size3--) {
-            fh9 fh9Var = (fh9) arrayList3.get(size3);
-            W(fh9Var.a);
-            d(fh9Var);
+            hh9 hh9Var = (hh9) arrayList3.get(size3);
+            W(hh9Var.a);
+            d(hh9Var);
             arrayList3.remove(size3);
         }
         ArrayList arrayList4 = this.q;
         for (int size4 = arrayList4.size() - 1; size4 >= 0; size4--) {
-            fh9 fh9Var2 = (fh9) arrayList4.get(size4);
-            W(fh9Var2.a);
-            u(fh9Var2);
+            hh9 hh9Var2 = (hh9) arrayList4.get(size4);
+            W(hh9Var2.a);
+            u(hh9Var2);
             arrayList4.remove(size4);
         }
         ArrayList arrayList5 = this.s;
@@ -394,9 +394,9 @@ public abstract class cd2 extends ve3 {
         for (int size8 = arrayList8.size() - 1; size8 >= 0; size8--) {
             ArrayList arrayList9 = (ArrayList) arrayList8.get(size8);
             for (int size9 = arrayList9.size() - 1; size9 >= 0; size9--) {
-                fh9 fh9Var3 = (fh9) arrayList9.get(size9);
-                W(fh9Var3.a);
-                u(fh9Var3);
+                hh9 hh9Var3 = (hh9) arrayList9.get(size9);
+                W(hh9Var3.a);
+                u(hh9Var3);
                 arrayList9.remove(size9);
                 if (arrayList9.isEmpty()) {
                     arrayList8.remove(arrayList9);
@@ -415,10 +415,10 @@ public abstract class cd2 extends ve3 {
         }
         ArrayList arrayList12 = this.A;
         for (int size12 = arrayList12.size() - 1; size12 >= 0; size12--) {
-            fh9 fh9Var4 = (fh9) arrayList12.remove(size12);
-            fh9Var4.a.setVisibility(0);
-            W(fh9Var4.a);
-            d(fh9Var4);
+            hh9 hh9Var4 = (hh9) arrayList12.remove(size12);
+            hh9Var4.a.setVisibility(0);
+            W(hh9Var4.a);
+            d(hh9Var4);
         }
         E(arrayList12);
         E(this.z);
@@ -438,19 +438,19 @@ public abstract class cd2 extends ve3 {
     }
 
     @Override
-    public final p99 l(ch9 ch9Var, fh9 fh9Var, int i, List list) {
-        p99 l = super.l(ch9Var, fh9Var, i, list);
-        View view = fh9Var.a;
+    public final r99 l(eh9 eh9Var, hh9 hh9Var, int i, List list) {
+        r99 l = super.l(eh9Var, hh9Var, i, list);
+        View view = hh9Var.a;
         if (view instanceof yd2) {
-            ?? p99Var = new p99((byte) 4);
-            p99Var.b = l.b;
-            p99Var.c = l.c;
+            ?? r99Var = new r99((byte) 4);
+            r99Var.b = l.b;
+            r99Var.c = l.c;
             fe2 transitionParams = ((yd2) view).getTransitionParams();
-            p99Var.e = transitionParams.b;
-            p99Var.f = transitionParams.c;
-            p99Var.g = transitionParams.d;
-            p99Var.h = transitionParams.e;
-            return p99Var;
+            r99Var.e = transitionParams.b;
+            r99Var.f = transitionParams.c;
+            r99Var.g = transitionParams.d;
+            r99Var.h = transitionParams.e;
+            return r99Var;
         }
         return l;
     }
@@ -461,9 +461,9 @@ public abstract class cd2 extends ve3 {
     }
 
     @Override
-    public final void p(fh9 fh9Var) {
-        R(fh9Var);
-        View view = fh9Var.a;
+    public final void p(hh9 hh9Var) {
+        R(hh9Var);
+        View view = hh9Var.a;
         view.setAlpha(0.0f);
         if (!this.N) {
             view.setScaleX(0.9f);
@@ -471,16 +471,16 @@ public abstract class cd2 extends ve3 {
         } else if (view instanceof yd2) {
             ((yd2) view).getTransitionParams().i = true;
         }
-        this.q.add(fh9Var);
+        this.q.add(hh9Var);
     }
 
     @Override
-    public final boolean q(fh9 fh9Var, fh9 fh9Var2, p99 p99Var, int i, int i2, int i3, int i4) {
+    public final boolean q(hh9 hh9Var, hh9 hh9Var2, r99 r99Var, int i, int i2, int i3, int i4) {
         float translationX;
-        if (fh9Var == fh9Var2) {
-            return r(fh9Var, p99Var, i, i2, i3, i4);
+        if (hh9Var == hh9Var2) {
+            return r(hh9Var, r99Var, i, i2, i3, i4);
         }
-        View view = fh9Var.a;
+        View view = hh9Var.a;
         if (view instanceof yd2) {
             translationX = ((yd2) view).getAnimationOffsetX();
         } else {
@@ -488,7 +488,7 @@ public abstract class cd2 extends ve3 {
         }
         float translationY = view.getTranslationY();
         float alpha = view.getAlpha();
-        R(fh9Var);
+        R(hh9Var);
         int i5 = (int) ((i3 - i) - translationX);
         int i6 = (int) ((i4 - i2) - translationY);
         if (view instanceof yd2) {
@@ -498,8 +498,8 @@ public abstract class cd2 extends ve3 {
         }
         view.setTranslationY(translationY);
         view.setAlpha(alpha);
-        View view2 = fh9Var2.a;
-        R(fh9Var2);
+        View view2 = hh9Var2.a;
+        R(hh9Var2);
         if (view2 instanceof yd2) {
             ((yd2) view2).setAnimationOffsetX(-i5);
         } else {
@@ -507,27 +507,27 @@ public abstract class cd2 extends ve3 {
         }
         view2.setTranslationY(-i6);
         view2.setAlpha(0.0f);
-        this.s.add(new te3(fh9Var, fh9Var2, i, i2, i3, i4));
+        this.s.add(new te3(hh9Var, hh9Var2, i, i2, i3, i4));
         F();
         return true;
     }
 
     @Override
-    public final boolean r(defpackage.fh9 r23, defpackage.p99 r24, int r25, int r26, int r27, int r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cd2.r(fh9, p99, int, int, int, int):boolean");
+    public final boolean r(defpackage.hh9 r23, defpackage.r99 r24, int r25, int r26, int r27, int r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cd2.r(hh9, r99, int, int, int, int):boolean");
     }
 
     @Override
-    public final void s(fh9 fh9Var, p99 p99Var) {
+    public final void s(hh9 hh9Var, r99 r99Var) {
         if (o21.a) {
             cg4.b("animate remove");
         }
-        super.s(fh9Var, p99Var);
-        View view = fh9Var.a;
-        if (p99Var != null) {
-            int i = p99Var.c;
+        super.s(hh9Var, r99Var);
+        View view = hh9Var.a;
+        if (r99Var != null) {
+            int i = r99Var.c;
             int top = view.getTop();
-            int left = view.getLeft() - p99Var.b;
+            int left = view.getLeft() - r99Var.b;
             int i2 = top - i;
             if (i2 != 0) {
                 view.setTranslationY(-i2);
@@ -537,8 +537,8 @@ public abstract class cd2 extends ve3 {
                 if (left != 0) {
                     yd2Var.setAnimationOffsetX(-left);
                 }
-                if (p99Var instanceof ad2) {
-                    ad2 ad2Var = (ad2) p99Var;
+                if (r99Var instanceof ad2) {
+                    ad2 ad2Var = (ad2) r99Var;
                     yd2Var.z3(ad2Var.e, ad2Var.f, ad2Var.g, ad2Var.h);
                 }
             } else if (left != 0) {

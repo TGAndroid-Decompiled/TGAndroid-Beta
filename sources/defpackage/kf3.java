@@ -31,13 +31,13 @@ public class kf3 {
         c(this.a, this.c ? 1 : 0, handler, m94Var, arrayList);
         Context context = this.a;
         a(this.a, this.c ? 1 : 0, b(context), handler, m94Var2, arrayList);
-        arrayList.add(new cwb(m94Var3, handler.getLooper()));
+        arrayList.add(new ewb(m94Var3, handler.getLooper()));
         Looper looper = handler.getLooper();
         for (int i = 0; i < 4; i++) {
-            arrayList.add(new qm7(m94Var4, looper));
+            arrayList.add(new sm7(m94Var4, looper));
         }
         arrayList.add(new qb1());
-        arrayList.add(new du5(new gl0(context, (byte) 0)));
+        arrayList.add(new fu5(new gl0(context, (byte) 0)));
         return (ei0[]) arrayList.toArray(new ei0[0]);
     }
 }

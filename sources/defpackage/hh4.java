@@ -10,7 +10,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
-public final class hh4 implements z59 {
+public final class hh4 implements b69 {
     public Object a;
     public Object b;
     public Object c;
@@ -19,7 +19,7 @@ public final class hh4 implements z59 {
     public Object f;
     public Object h;
 
-    public hh4(Set set, pt ptVar, String str, String str2, lua luaVar) {
+    public hh4(Set set, pt ptVar, String str, String str2, nua nuaVar) {
         Set unmodifiableSet;
         if (set == null) {
             unmodifiableSet = Collections.EMPTY_SET;
@@ -31,14 +31,14 @@ public final class hh4 implements z59 {
         this.d = ptVar2;
         this.a = str;
         this.e = str2;
-        this.f = luaVar == null ? lua.a : luaVar;
+        this.f = nuaVar == null ? nua.a : nuaVar;
         HashSet hashSet = new HashSet(unmodifiableSet);
         Iterator it = ptVar2.values().iterator();
         if (!it.hasNext()) {
             this.c = DesugarCollections.unmodifiableSet(hashSet);
             return;
         }
-        throw e37.l(it);
+        throw g37.l(it);
     }
 
     public static synchronized void c(File file) {
@@ -143,7 +143,7 @@ public final class hh4 implements z59 {
 
     @Override
     public final Object mo22get() {
-        return new jta((ika) ((z59) this.a).mo22get(), (fja) ((z59) this.b).mo22get(), (eja) ((z59) this.c).mo22get(), (b2c) ((z59) this.d).mo22get(), (ja3) ((z59) this.e).mo22get(), (gx8) ((z59) this.f).mo22get(), (d03) ((yw5) this.h).a);
+        return new lta((kka) ((b69) this.a).mo22get(), (hja) ((b69) this.b).mo22get(), (gja) ((b69) this.c).mo22get(), (d2c) ((b69) this.d).mo22get(), (ja3) ((b69) this.e).mo22get(), (ix8) ((b69) this.f).mo22get(), (d03) ((ax5) this.h).a);
     }
 
     public hh4() {

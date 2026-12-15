@@ -1,51 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ActionMode;
-import java.util.ArrayList;
-public final class mq8 extends uq8 {
-    public final pq8 G;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class mq8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final tq8 b;
 
-    public mq8(pq8 pq8Var, Context context, int i) {
-        super(context, i, null, null);
-        this.G = pq8Var;
+    public mq8(tq8 tq8Var, byte b) {
+        this.a = b;
+        this.b = tq8Var;
     }
 
     @Override
-    public final void j(boolean z) {
-        this.G.d.p0(this, z);
-    }
-
-    @Override
-    public final void k(uq8 uq8Var) {
-        this.G.d.q0(uq8Var);
-    }
-
-    @Override
-    public final boolean m(ArrayList arrayList) {
-        rq8 rq8Var = this.G.d;
-        if (arrayList.isEmpty()) {
-            return false;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        tq8 tq8Var = this.b;
+        switch (b) {
+            case 0:
+                tq8Var.S.setTranslationY(0.0f);
+                return;
+            case 1:
+                tq8Var.S.setTranslationY(0.0f);
+                return;
+            default:
+                tq8Var.S.setTranslationY(0.0f);
+                tq8Var.o0();
+                return;
         }
-        a00 a00Var = this.d;
-        a00Var.getText().replace(a00Var.getSelectionStart(), a00Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
-        int i = 0;
-        while (!arrayList.isEmpty() && i < rq8Var.n) {
-            for (int length = rq8Var.w.length - 1; length > i; length--) {
-                CharSequence[] charSequenceArr = rq8Var.w;
-                charSequenceArr[length] = charSequenceArr[length - 1];
-            }
-            rq8Var.w[i] = (CharSequence) arrayList.remove(0);
-            rq8Var.E++;
-            i++;
-        }
-        rq8Var.w0();
-        rq8Var.h0 = (rq8Var.o0 + i) - 1;
-        rq8Var.b.f();
-        return true;
-    }
-
-    @Override
-    public final void h(a00 a00Var, ActionMode actionMode) {
     }
 }

@@ -11,7 +11,7 @@ import java.util.concurrent.ExecutionException;
 import org.webrtc.MediaStream;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.PeerConnectionFactory;
-public final class yd4 implements Continuation, NativeLifecycleLock.NativePointerCallable, eib {
+public final class yd4 implements Continuation, NativeLifecycleLock.NativePointerCallable, gib {
     public final byte a;
     public final String b;
 

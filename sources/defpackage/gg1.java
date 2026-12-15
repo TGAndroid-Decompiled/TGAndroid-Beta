@@ -5,7 +5,7 @@ import android.graphics.Canvas;
 import android.widget.TextView;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.UndoView;
-public final class gg1 extends gd6 {
+public final class gg1 extends id6 {
     public final byte M;
     public final Object N;
 
@@ -29,7 +29,7 @@ public final class gg1 extends gd6 {
     public final int c() {
         switch (this.M) {
             case 3:
-                Integer num = ((ovb) this.N).d;
+                Integer num = ((qvb) this.N).d;
                 if (num != null) {
                     return num.intValue();
                 }
@@ -49,10 +49,10 @@ public final class gg1 extends gd6 {
                 ((dj2) obj).f();
                 return;
             case 3:
-                ovb ovbVar = (ovb) obj;
-                ovbVar.b();
+                qvb qvbVar = (qvb) obj;
+                qvbVar.b();
                 super.onDraw(canvas);
-                ovbVar.a();
+                qvbVar.a();
                 return;
             default:
                 super.onDraw(canvas);
@@ -73,12 +73,12 @@ public final class gg1 extends gd6 {
                     int indexOf = charSequence.toString().indexOf(10);
                     if (indexOf >= 0) {
                         charSequence.replace(indexOf, indexOf + 1, " ");
-                        charSequence.setSpan(new fs4(eyb.j7, ((hg1) obj).e.getResourceProvider()), 0, indexOf, 33);
+                        charSequence.setSpan(new fs4(gyb.j7, ((hg1) obj).e.getResourceProvider()), 0, indexOf, 33);
                     }
-                    fic[] ficVarArr = (fic[]) charSequence.getSpans(0, charSequence.length(), fic.class);
-                    while (i < ficVarArr.length) {
-                        charSequence.setSpan(new j41(this, (byte) 1), charSequence.getSpanStart(ficVarArr[i]), charSequence.getSpanEnd(ficVarArr[i]), 33);
-                        charSequence.removeSpan(ficVarArr[i]);
+                    hic[] hicVarArr = (hic[]) charSequence.getSpans(0, charSequence.length(), hic.class);
+                    while (i < hicVarArr.length) {
+                        charSequence.setSpan(new j41(this, (byte) 1), charSequence.getSpanStart(hicVarArr[i]), charSequence.getSpanEnd(hicVarArr[i]), 33);
+                        charSequence.removeSpan(hicVarArr[i]);
                         i++;
                     }
                 }
@@ -91,18 +91,18 @@ public final class gg1 extends gd6 {
                     int indexOf2 = charSequence.toString().indexOf(10);
                     if (indexOf2 >= 0) {
                         charSequence.replace(indexOf2, indexOf2 + 1, " ");
-                        charSequence.setSpan(new fs4(eyb.j7, sj1Var.getResourceProvider()), 0, indexOf2, 33);
+                        charSequence.setSpan(new fs4(gyb.j7, sj1Var.getResourceProvider()), 0, indexOf2, 33);
                     }
-                    fic[] ficVarArr2 = (fic[]) charSequence.getSpans(0, charSequence.length(), fic.class);
+                    hic[] hicVarArr2 = (hic[]) charSequence.getSpans(0, charSequence.length(), hic.class);
                     EditTextBoldCursor editTextBoldCursor = sj1Var.x;
                     if (editTextBoldCursor != null && editTextBoldCursor.getText() != null) {
                         str = sj1Var.x.getText().toString();
                     } else {
                         str = "";
                     }
-                    while (i < ficVarArr2.length) {
-                        charSequence.setSpan(new r1((Object) this, str, (byte) 2), charSequence.getSpanStart(ficVarArr2[i]), charSequence.getSpanEnd(ficVarArr2[i]), 33);
-                        charSequence.removeSpan(ficVarArr2[i]);
+                    while (i < hicVarArr2.length) {
+                        charSequence.setSpan(new r1((Object) this, str, (byte) 2), charSequence.getSpanStart(hicVarArr2[i]), charSequence.getSpanEnd(hicVarArr2[i]), 33);
+                        charSequence.removeSpan(hicVarArr2[i]);
                         i++;
                     }
                 }
@@ -117,14 +117,14 @@ public final class gg1 extends gd6 {
         }
     }
 
-    public gg1(ovb ovbVar, Context context, dd6 dd6Var, ayb aybVar) {
-        super(context, dd6Var, aybVar);
+    public gg1(qvb qvbVar, Context context, fd6 fd6Var, cyb cybVar) {
+        super(context, fd6Var, cybVar);
         this.M = (byte) 3;
-        this.N = ovbVar;
+        this.N = qvbVar;
     }
 
-    public gg1(UndoView undoView, Context context, ayb aybVar) {
-        super(context, aybVar);
+    public gg1(UndoView undoView, Context context, cyb cybVar) {
+        super(context, cybVar);
         this.M = (byte) 4;
         this.N = undoView;
     }

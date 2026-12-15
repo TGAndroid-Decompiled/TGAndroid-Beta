@@ -9,18 +9,18 @@ import android.widget.FrameLayout;
 public final class xn2 extends FrameLayout {
     public final jo a;
     public final View b;
-    public final ayb c;
+    public final cyb c;
 
-    public xn2(Context context, ayb aybVar) {
+    public xn2(Context context, cyb cybVar) {
         super(context);
         int i;
-        this.c = aybVar;
+        this.c = cybVar;
         jo joVar = new jo(context, false, false, false);
         this.a = joVar;
-        int i2 = eyb.A6;
-        gzb.U(joVar, i2, aybVar);
+        int i2 = gyb.A6;
+        izb.U(joVar, i2, cybVar);
         joVar.setTextSize(bm.M(14.0f));
-        if (ii6.a0) {
+        if (ki6.a0) {
             i = 5;
         } else {
             i = 3;
@@ -28,18 +28,18 @@ public final class xn2 extends FrameLayout {
         joVar.setGravity(i);
         joVar.setImportantForAccessibility(2);
         joVar.setOnWidthUpdatedListener(new pe2(this, (byte) 9));
-        addView(joVar, j3f.i(-2.0f, -2.0f, 8388627, 21.0f, 0.0f, 38.0f, 3.0f));
+        addView(joVar, l3f.i(-2.0f, -2.0f, 8388627, 21.0f, 0.0f, 38.0f, 3.0f));
         View view = new View(context);
         this.b = view;
         Drawable mutate = getContext().getResources().getDrawable(2131230874).mutate();
-        gzb.x(this, mutate, i2, aybVar, PorterDuff.Mode.MULTIPLY);
+        izb.x(this, mutate, i2, cybVar, PorterDuff.Mode.MULTIPLY);
         view.setBackground(mutate);
-        addView(view, j3f.i(14.0f, 14.0f, 8388627, 21.0f, 1.0f, 0.0f, 3.0f));
+        addView(view, l3f.i(14.0f, 14.0f, 8388627, 21.0f, 1.0f, 0.0f, 3.0f));
     }
 
     public final void a() {
         float c = this.a.getDrawable().c() + bm.M(1.0f);
-        boolean z = ii6.a0;
+        boolean z = ki6.a0;
         View view = this.b;
         if (z) {
             view.setTranslationX(-c);
@@ -55,9 +55,9 @@ public final class xn2 extends FrameLayout {
     }
 
     public void setColor(int i) {
-        ayb aybVar = this.c;
-        int u0 = eyb.u0(i, aybVar);
-        gzb.U(this.a, i, aybVar);
+        cyb cybVar = this.c;
+        int u0 = gyb.u0(i, cybVar);
+        izb.U(this.a, i, cybVar);
         this.b.getBackground().setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
     }
 }

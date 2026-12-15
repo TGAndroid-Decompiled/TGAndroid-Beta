@@ -17,9 +17,9 @@ public final class aw implements View.OnScrollChangeListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                hwb hwbVar = ((o) ((hp5) obj)).Q0;
-                if (hwbVar != null && hwbVar.w()) {
-                    hwbVar.v();
+                jwb jwbVar = ((o) ((jp5) obj)).Q0;
+                if (jwbVar != null && jwbVar.w()) {
+                    jwbVar.v();
                     return;
                 }
                 return;

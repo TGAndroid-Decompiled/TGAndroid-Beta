@@ -23,7 +23,7 @@ public final class db2 implements TextWatcher {
         byte b = this.a;
     }
 
-    public db2(vhc vhcVar) {
+    public db2(xhc xhcVar) {
     }
 
     private final void a(Editable editable) {

@@ -1,15 +1,8 @@
 package defpackage;
+public final class etb {
+    public int a;
 
-import android.graphics.Paint;
-import org.telegram.tgnet.tl.TL_iv;
-public interface etb {
-    xsb c(TL_iv.pageTableCell pagetablecell, int i);
-
-    Paint getHeaderPaint();
-
-    Paint getLinePaint();
-
-    Paint getStripPaint();
-
-    void k(xsb xsbVar, int i);
+    public etb(int i) {
+        this.a = i;
+    }
 }

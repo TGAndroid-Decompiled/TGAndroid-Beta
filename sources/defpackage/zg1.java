@@ -8,20 +8,20 @@ import android.view.View;
 import org.telegram.messenger.MediaController;
 import org.telegram.ui.ActionBar.e;
 public final class zg1 extends gh1 {
-    public final a6d V;
+    public final c6d V;
     public final ih1 W;
 
     public zg1(ih1 ih1Var, Context context) {
         super(ih1Var, context);
         this.W = ih1Var;
-        this.V = new a6d();
+        this.V = new c6d();
     }
 
     @Override
     public final void N(Drawable drawable) {
-        a6d a6dVar = this.V;
-        e55 c = a6dVar.c(drawable);
-        a6dVar.a(c);
+        c6d c6dVar = this.V;
+        g55 c = c6dVar.c(drawable);
+        c6dVar.a(c);
         Typeface typeface = bm.a;
         ih1 ih1Var = this.W;
         ih1Var.a.a = c;
@@ -48,9 +48,9 @@ public final class zg1 extends gh1 {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        bb7 bb7Var = MediaController.y().v0;
-        if (bb7Var != null && bb7Var.i4() && bb7Var.T != 0) {
-            long B0 = bb7.B0(bb7Var.k);
+        db7 db7Var = MediaController.y().v0;
+        if (db7Var != null && db7Var.i4() && db7Var.T != 0) {
+            long B0 = db7.B0(db7Var.k);
             ih1 ih1Var = this.W;
             if (B0 == (-ih1Var.f.id)) {
                 MediaController.y().o0(ih1Var.O0(false), ih1Var.f0, ih1Var.e0, true);
@@ -68,11 +68,11 @@ public final class zg1 extends gh1 {
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
         ih1 ih1Var = this.W;
-        e55 e55Var = ih1Var.a.a;
-        if (e55Var instanceof i55) {
-            i55 i55Var = (i55) e55Var;
-            i55Var.h = size;
-            i55Var.n = size2;
+        g55 g55Var = ih1Var.a.a;
+        if (g55Var instanceof k55) {
+            k55 k55Var = (k55) g55Var;
+            k55Var.h = size;
+            k55Var.n = size2;
         }
         setMeasuredDimension(size, size2);
         int paddingTop = size2 - getPaddingTop();

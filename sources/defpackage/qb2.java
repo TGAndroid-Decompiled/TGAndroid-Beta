@@ -4,7 +4,7 @@ import android.content.Context;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
-public final class qb2 extends a36 {
+public final class qb2 extends c36 {
     public final Context x;
     public final ub2 y;
 
@@ -15,11 +15,11 @@ public final class qb2 extends a36 {
     }
 
     @Override
-    public final boolean a(final boolean z, y26 y26Var) {
+    public final boolean a(final boolean z, a36 a36Var) {
         TLRPC.ChatFull chatFull;
         int i;
         String str;
-        ayb aybVar;
+        cyb cybVar;
         ub2 ub2Var = this.y;
         if (!ub2Var.W || (chatFull = ub2Var.Z) == null || (i = chatFull.invitesCount) == 0) {
             return true;
@@ -36,13 +36,13 @@ public final class qb2 extends a36 {
             str = "ApproveNewMembersDisableForLinks";
         }
         Context context = this.x;
-        aybVar = ((e) ub2Var).resourceProvider;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, aybVar, context);
-        String M0 = ii6.M0(2131754189, null);
+        cybVar = ((e) ub2Var).resourceProvider;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cybVar, context);
+        String M0 = ki6.M0(2131754189, null);
         de deVar = alertDialog$Builder.a;
         deVar.S = M0;
-        deVar.U = bm.V2(ii6.G(i, str, new Object[0]));
-        alertDialog$Builder.j(ii6.M0(2131754191, null), new vd(this) {
+        deVar.U = bm.V2(ki6.G(i, str, new Object[0]));
+        alertDialog$Builder.j(ki6.M0(2131754191, null), new vd(this) {
             public final qb2 b;
 
             {
@@ -66,7 +66,7 @@ public final class qb2 extends a36 {
                 }
             }
         });
-        alertDialog$Builder.g(ii6.M0(2131754190, null), new vd(this) {
+        alertDialog$Builder.g(ki6.M0(2131754190, null), new vd(this) {
             public final qb2 b;
 
             {

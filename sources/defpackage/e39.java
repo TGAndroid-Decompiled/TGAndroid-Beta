@@ -1,12 +1,28 @@
 package defpackage;
-public final class e39 extends qm {
-    @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
+public final class e39 extends ve3 {
+    public final opa F;
+
+    public e39(opa opaVar) {
+        this.F = opaVar;
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
+    public final void M() {
+        this.F.s();
+    }
+
+    @Override
+    public final void O() {
+        this.F.s();
+    }
+
+    @Override
+    public final void P(hh9 hh9Var) {
+        this.F.s();
+    }
+
+    @Override
+    public final void Q() {
+        this.F.s();
     }
 }

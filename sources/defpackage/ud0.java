@@ -19,7 +19,7 @@ public final class ud0 extends Drawable {
     public final int e;
     public final int f;
     public final float g;
-    public final sd6 c = new sd6(new yi9(this), f73.h, 380);
+    public final ud6 c = new ud6(new aj9(this), f73.h, 380);
     public final ArrayList h = new ArrayList();
     public int i = 255;
 
@@ -72,10 +72,10 @@ public final class ud0 extends Drawable {
         if (!bounds.isEmpty() && this.i != 0) {
             float f = bounds.left;
             float f2 = bounds.top;
-            sd6 sd6Var = this.c;
-            canvas.saveLayer(f, f2, f + sd6Var.d.f.a, f2 + this.e, null);
-            for (int size = sd6Var.b.size() - 1; size >= 0; size--) {
-                pd6 i = sd6Var.i(size);
+            ud6 ud6Var = this.c;
+            canvas.saveLayer(f, f2, f + ud6Var.d.f.a, f2 + this.e, null);
+            for (int size = ud6Var.b.size() - 1; size >= 0; size--) {
+                rd6 i = ud6Var.i(size);
                 RectF b = i.b();
                 Object obj = i.a;
                 float f3 = i.f.a;
@@ -87,7 +87,7 @@ public final class ud0 extends Drawable {
                 float f7 = f2 + f5;
                 canvas.save();
                 canvas.scale(c, c, f6, f7);
-                canvas.drawCircle(f6, f7, f5 + this.g, eyb.ym);
+                canvas.drawCircle(f6, f7, f5 + this.g, gyb.ym);
                 td0 td0Var = (td0) obj;
                 td0Var.a.i0(f4, f2, width, width);
                 td0Var.a.setAlpha((this.i / 255.0f) * i.c());
@@ -100,10 +100,10 @@ public final class ud0 extends Drawable {
 
     public final void d(List list, boolean z) {
         td0 td0Var;
-        sd6 sd6Var = this.c;
+        ud6 ud6Var = this.c;
         if (list != null && !list.isEmpty()) {
             if (!z) {
-                sd6Var.m(null, false);
+                ud6Var.m(null, false);
             }
             ArrayList arrayList = new ArrayList(list.size());
             Iterator it = list.iterator();
@@ -151,7 +151,7 @@ public final class ud0 extends Drawable {
                 ad0 ad0Var = td0Var2.b;
                 if (td0Var2.c != n) {
                     td0Var2.c = n;
-                    TLObject b2 = mj7.s1(this.b).b2(n);
+                    TLObject b2 = oj7.s1(this.b).b2(n);
                     if (b2 != null) {
                         ad0Var.o(b2);
                         imageReceiver.U(b2, ad0Var, null);
@@ -166,10 +166,10 @@ public final class ud0 extends Drawable {
                     imageReceiver.I();
                 }
             }
-            sd6Var.m(arrayList, z);
+            ud6Var.m(arrayList, z);
             return;
         }
-        sd6Var.m(null, z);
+        ud6Var.m(null, z);
     }
 
     @Override

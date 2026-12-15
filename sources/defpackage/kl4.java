@@ -8,8 +8,8 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import java.util.HashSet;
-public final class kl4 extends FrameLayout implements xxb {
-    public wva a;
+public final class kl4 extends FrameLayout implements zxb {
+    public yva a;
     public ImageView b;
     public lp2 c;
     public int d;
@@ -17,8 +17,8 @@ public final class kl4 extends FrameLayout implements xxb {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(eyb.H6));
-        hashSet.add(Integer.valueOf(eyb.e7));
+        hashSet.add(Integer.valueOf(gyb.H6));
+        hashSet.add(Integer.valueOf(gyb.e7));
     }
 
     @Override
@@ -27,11 +27,11 @@ public final class kl4 extends FrameLayout implements xxb {
         int measuredWidth;
         ImageView imageView = this.b;
         int i5 = i3 - i;
-        wva wvaVar = this.a;
-        int textHeight = ((i4 - i2) - wvaVar.getTextHeight()) / 2;
+        yva yvaVar = this.a;
+        int textHeight = ((i4 - i2) - yvaVar.getTextHeight()) / 2;
         float f = 23.0f;
-        if (ii6.a0) {
-            int measuredWidth2 = getMeasuredWidth() - wvaVar.getMeasuredWidth();
+        if (ki6.a0) {
+            int measuredWidth2 = getMeasuredWidth() - yvaVar.getMeasuredWidth();
             if (imageView.getVisibility() == 0) {
                 f = 64.0f;
             }
@@ -42,8 +42,8 @@ public final class kl4 extends FrameLayout implements xxb {
             }
             M = bm.M(f);
         }
-        wvaVar.layout(M, textHeight, wvaVar.getMeasuredWidth() + M, wvaVar.getMeasuredHeight() + textHeight);
-        if (!ii6.a0) {
+        yvaVar.layout(M, textHeight, yvaVar.getMeasuredWidth() + M, yvaVar.getMeasuredHeight() + textHeight);
+        if (!ki6.a0) {
             measuredWidth = bm.M(20.0f);
         } else {
             measuredWidth = (i5 - imageView.getMeasuredWidth()) - bm.M(20.0f);
@@ -55,7 +55,7 @@ public final class kl4 extends FrameLayout implements xxb {
     public final void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i);
         Typeface typeface = bm.a;
-        this.a.measure(dt8.f(94.0f, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(bm.M(20.0f), 1073741824));
+        this.a.measure(ft8.f(94.0f, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(bm.M(20.0f), 1073741824));
         this.b.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), 1073741824));
         setMeasuredDimension(size, bm.M(50.0f));
     }
@@ -67,8 +67,8 @@ public final class kl4 extends FrameLayout implements xxb {
             try {
                 if (imageView.getDrawable() instanceof lp2) {
                     lp2 lp2Var = (lp2) imageView.getDrawable();
-                    int v0 = eyb.v0(null, eyb.H6, false);
-                    int v02 = eyb.v0(null, eyb.e7, false);
+                    int v0 = gyb.v0(null, gyb.H6, false);
+                    int v02 = gyb.v0(null, gyb.e7, false);
                     if (lp2Var != this.c || v0 != this.d || v02 != this.e) {
                         this.c = lp2Var;
                         this.d = v0;

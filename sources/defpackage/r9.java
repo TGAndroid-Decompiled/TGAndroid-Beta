@@ -32,7 +32,7 @@ public final class r9 implements Application.ActivityLifecycleCallbacks {
             try {
                 Object obj2 = s9.c.get(activity);
                 if (obj2 == obj && activity.hashCode() == this.c) {
-                    s9.g.postAtFrontOfQueue(new n1e(s9.b.get(activity), obj2, (byte) 2));
+                    s9.g.postAtFrontOfQueue(new p1e(s9.b.get(activity), obj2, (byte) 2));
                     this.f = true;
                     this.a = null;
                 }

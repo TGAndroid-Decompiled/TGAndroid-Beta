@@ -8,13 +8,13 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
 public final class ms3 {
-    public static final LinkedHashSet p = new LinkedHashSet(Arrays.asList(tl0.class, yl5.class, oe4.class, oo5.class, oxb.class, td6.class, uv5.class));
+    public static final LinkedHashSet p = new LinkedHashSet(Arrays.asList(tl0.class, am5.class, oe4.class, qo5.class, qxb.class, vd6.class, wv5.class));
     public static final Map q;
     public String a;
     public boolean d;
     public boolean h;
     public final ArrayList i;
-    public final ew5 j;
+    public final gw5 j;
     public final ArrayList k;
     public final js3 l;
     public final ArrayList n;
@@ -29,22 +29,22 @@ public final class ms3 {
     static {
         HashMap hashMap = new HashMap();
         hashMap.put(tl0.class, new ul0((byte) 0));
-        hashMap.put(yl5.class, new ul0((byte) 2));
+        hashMap.put(am5.class, new ul0((byte) 2));
         hashMap.put(oe4.class, new ul0((byte) 1));
-        hashMap.put(oo5.class, new ul0((byte) 3));
-        hashMap.put(oxb.class, new ul0((byte) 8));
-        hashMap.put(td6.class, new ul0((byte) 6));
-        hashMap.put(uv5.class, new ul0((byte) 4));
+        hashMap.put(qo5.class, new ul0((byte) 3));
+        hashMap.put(qxb.class, new ul0((byte) 8));
+        hashMap.put(vd6.class, new ul0((byte) 6));
+        hashMap.put(wv5.class, new ul0((byte) 4));
         q = DesugarCollections.unmodifiableMap(hashMap);
     }
 
-    public ms3(ArrayList arrayList, ew5 ew5Var, ArrayList arrayList2) {
+    public ms3(ArrayList arrayList, gw5 gw5Var, ArrayList arrayList2) {
         ArrayList arrayList3 = new ArrayList();
         this.n = arrayList3;
         LinkedHashSet linkedHashSet = new LinkedHashSet();
         this.o = linkedHashSet;
         this.i = arrayList;
-        this.j = ew5Var;
+        this.j = gw5Var;
         this.k = arrayList2;
         js3 js3Var = new js3((byte) 0);
         this.l = js3Var;
@@ -61,34 +61,34 @@ public final class ms3 {
         this.o.add(y1Var);
     }
 
-    public final void b(q68 q68Var) {
-        ad6 ad6Var = q68Var.b;
-        ad6Var.a();
-        ArrayList arrayList = ad6Var.c;
+    public final void b(s68 s68Var) {
+        cd6 cd6Var = s68Var.b;
+        cd6Var.a();
+        ArrayList arrayList = cd6Var.c;
         int size = arrayList.size();
         int i = 0;
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            zc6 zc6Var = (zc6) obj;
-            p68 p68Var = q68Var.a;
-            zc6Var.g();
-            sp6 sp6Var = (sp6) p68Var.e;
-            zc6Var.e = sp6Var;
-            if (sp6Var != null) {
-                sp6Var.f = zc6Var;
+            bd6 bd6Var = (bd6) obj;
+            r68 r68Var = s68Var.a;
+            bd6Var.g();
+            up6 up6Var = (up6) r68Var.e;
+            bd6Var.e = up6Var;
+            if (up6Var != null) {
+                up6Var.f = bd6Var;
             }
-            zc6Var.f = p68Var;
-            p68Var.e = zc6Var;
-            sp6 sp6Var2 = (sp6) p68Var.b;
-            zc6Var.b = sp6Var2;
-            if (((sp6) zc6Var.e) == null) {
-                sp6Var2.c = zc6Var;
+            bd6Var.f = r68Var;
+            r68Var.e = bd6Var;
+            up6 up6Var2 = (up6) r68Var.b;
+            bd6Var.b = up6Var2;
+            if (((up6) bd6Var.e) == null) {
+                up6Var2.c = bd6Var;
             }
-            String str = zc6Var.g;
+            String str = bd6Var.g;
             LinkedHashMap linkedHashMap = this.m;
             if (!linkedHashMap.containsKey(str)) {
-                linkedHashMap.put(str, zc6Var);
+                linkedHashMap.put(str, bd6Var);
             }
         }
     }
@@ -129,8 +129,8 @@ public final class ms3 {
         if (h() == y1Var) {
             jo4.v(1, this.n);
         }
-        if (y1Var instanceof q68) {
-            b((q68) y1Var);
+        if (y1Var instanceof s68) {
+            b((s68) y1Var);
         }
         y1Var.d();
     }

@@ -1,35 +1,48 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_stars;
-public final class j39 extends vy0 {
-    public long h1;
+import android.graphics.Typeface;
+import android.view.View;
+public final class j39 extends jic {
+    public static final int b = 0;
 
-    public j39(Context context, long j, TL_stars.SavedStarGift savedStarGift, ayb aybVar, rmc rmcVar) {
-        super(1, aybVar, context, false);
-        this.h1 = 0L;
-        G();
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        TextView b = mbf.b(context, 20.0f, eyb.A6, true, aybVar);
-        b.setText(ii6.M0(2131749818, null));
-        linearLayout.addView(b, j3f.k(22.0f, 12.0f, 22.0f, 0.0f, -1, -2));
-        TextView b2 = mbf.b(context, 14.0f, eyb.s6, false, aybVar);
-        b2.setText(ii6.M0(2131749819, null));
-        linearLayout.addView(b2, j3f.k(22.0f, 4.33f, 22.0f, 10.0f, -1, -2));
-        o61 o61Var = new o61(aybVar, context, true);
-        v6b D = e7b.v(this.a, false).D(j, true);
-        yjc yjcVar = new yjc(context, this.a, 0, false, new ch7(this, D, (byte) 9), new qe8(this, o61Var, (byte) 17), null, aybVar);
-        yjcVar.setSpanCount(3);
-        yjcVar.setOverScrollMode(2);
-        yjcVar.setScrollEnabled(false);
-        linearLayout.addView(yjcVar, j3f.k(11.0f, 0.0f, 11.0f, 0.0f, -1, -2));
-        o61Var.i(ii6.M0(2131749820, null), false, true);
-        linearLayout.addView(o61Var, j3f.k(22.0f, 9.0f, 22.0f, 9.0f, -1, 48));
-        o61Var.setEnabled(false);
-        o61Var.setOnClickListener(new wg(this, D, savedStarGift, rmcVar, (byte) 16));
-        this.N = linearLayout;
+    static {
+        jic.h(new jic());
+    }
+
+    @Override
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
+        cyb cybVar;
+        id6 id6Var = (id6) view;
+        id6Var.setGravity(kicVar.A);
+        Object obj = kicVar.I;
+        Typeface typeface = null;
+        if (obj instanceof Integer) {
+            int intValue = ((Integer) obj).intValue();
+            Object obj2 = kicVar.H;
+            if (obj2 instanceof cyb) {
+                cybVar = (cyb) obj2;
+            } else {
+                cybVar = null;
+            }
+            izb.X(id6Var, intValue, cybVar);
+        } else {
+            hzb hzbVar = izb.a;
+            id6Var.setTag(2131296711, null);
+            id6Var.setTextColor((int) kicVar.C);
+        }
+        id6Var.setTextSize(1, kicVar.B);
+        if (kicVar.r) {
+            typeface = bm.o();
+        }
+        id6Var.setTypeface(typeface);
+        int i = kicVar.i;
+        id6Var.setPadding(i, 0, i, kicVar.k);
+        id6Var.setText(kicVar.m);
+    }
+
+    @Override
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        return new k31(context, null, (byte) 7);
     }
 }

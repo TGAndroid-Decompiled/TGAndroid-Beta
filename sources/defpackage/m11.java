@@ -205,7 +205,7 @@ public final class m11 {
                             this.d.setTextureSize(integer, integer2);
                             if (o21.a) {
                                 StringBuilder sb = new StringBuilder("[BroadcastHwVideo] ");
-                                e37.u(sb, this.a, ": ", c2, " ");
+                                g37.u(sb, this.a, ": ", c2, " ");
                                 sb.append(integer);
                                 sb.append("x");
                                 sb.append(integer2);
@@ -218,7 +218,7 @@ public final class m11 {
                             this.p = this.n.getSampleTime();
                             this.m = j2;
                         } else {
-                            trb.b(o40.j("no hardware decoder for ", string2));
+                            vrb.b(o40.j("no hardware decoder for ", string2));
                             return;
                         }
                     }

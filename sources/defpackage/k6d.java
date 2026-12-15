@@ -1,18 +1,13 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Matrix;
+import android.graphics.RectF;
 public final class k6d {
-    public final zo5 a;
-    public final String b;
-    public String c;
-    public final ArrayList d = new ArrayList();
-    public TLRPC.Document e;
-    public Object f;
-    public boolean g;
+    public final RectF a;
+    public final Matrix b;
 
-    public k6d(zo5 zo5Var, String str) {
-        this.a = zo5Var;
-        this.b = str;
+    public k6d(RectF rectF, Matrix matrix) {
+        this.a = rectF;
+        this.b = matrix;
     }
 }

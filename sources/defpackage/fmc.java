@@ -1,25 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class fmc extends pu4 {
-    public final n7 L;
-    public final gmc M;
+import android.os.Parcel;
+import android.os.Parcelable;
+public enum fmc implements Parcelable {
+    USER_VERIFICATION_REQUIRED("required"),
+    USER_VERIFICATION_PREFERRED("preferred"),
+    USER_VERIFICATION_DISCOURAGED("discouraged");
+    
+    public static final Parcelable.Creator<fmc> CREATOR = new hpd((byte) 21);
+    public final String a;
 
-    public fmc(gmc gmcVar, Context context, ayb aybVar) {
-        super(context, aybVar);
-        this.M = gmcVar;
-        n7 n7Var = this.r;
-        this.L = n7Var;
-        n7Var.setImeOptions(268435459);
-        n7Var.setHint(ii6.M0(2131742893, null));
-        n7Var.addTextChangedListener(new qm6(this, (byte) 24));
-        n7Var.setOnEditorActionListener(new emc(this, (byte) 0));
+    fmc(String str) {
+        this.a = str;
+    }
+
+    public static fmc a(String str) {
+        fmc[] values;
+        for (fmc fmcVar : values()) {
+            if (str.equals(fmcVar.a)) {
+                return fmcVar;
+            }
+        }
+        throw new Exception(jo4.x("User verification requirement ", str, " not supported"));
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        this.M.z0(motionEvent, this.L);
-        return super.onInterceptTouchEvent(motionEvent);
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

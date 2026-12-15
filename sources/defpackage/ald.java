@@ -1,33 +1,82 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class ald implements IInterface {
-    public final IBinder a;
+import java.util.Collection;
+import java.util.Iterator;
+public final class ald extends oka {
+    public final wr2 b;
+    public final gnd c;
 
-    public ald(IBinder iBinder) {
-        this.a = iBinder;
+    public ald(gnd gndVar, wr2 wr2Var) {
+        super((byte) 2);
+        this.c = gndVar;
+        wr2Var.getClass();
+        this.b = wr2Var;
     }
 
-    public final void a(h3e h3eVar, xz4 xz4Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
-            obtain.writeStrongBinder(h3eVar);
-            obtain.writeInt(1);
-            uff.a(xz4Var, obtain, 0);
-            this.a.transact(46, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
+    @Override
+    public final void clear() {
+        Iterator it = iterator();
+        while (true) {
+            d3 d3Var = (d3) it;
+            if (d3Var.hasNext()) {
+                d3Var.next();
+                d3Var.remove();
+            } else {
+                return;
+            }
         }
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final boolean contains(Object obj) {
+        return this.b.containsKey(obj);
+    }
+
+    @Override
+    public final boolean containsAll(Collection collection) {
+        return this.b.keySet().containsAll(collection);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj && !this.b.keySet().equals(obj)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.b.keySet().hashCode();
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        return this.b.isEmpty();
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new d3(this, this.b.entrySet().iterator(), (byte) 7);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        Collection collection = (Collection) this.b.remove(obj);
+        if (collection != null) {
+            int size = collection.size();
+            collection.clear();
+            this.c.d -= size;
+            if (size > 0) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final int size() {
+        return this.b.size();
     }
 }

@@ -2,28 +2,26 @@ package defpackage;
 
 import android.media.AudioManager;
 import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoipAudioManager;
 public final class nwc implements Runnable {
     public final byte a;
-    public final VoIPService b;
-    public final AudioManager c;
+    public final AudioManager b;
 
-    public nwc(VoIPService voIPService, AudioManager audioManager, byte b) {
+    public nwc(AudioManager audioManager, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = audioManager;
+        this.b = audioManager;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        AudioManager audioManager = this.c;
-        VoIPService voIPService = this.b;
+        AudioManager audioManager = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$configureDeviceForCall$108(audioManager);
+                VoIPService.lambda$onDestroy$95(audioManager);
                 return;
             default:
-                voIPService.lambda$configureDeviceForCall$109(audioManager);
+                VoipAudioManager.a(audioManager);
                 return;
         }
     }

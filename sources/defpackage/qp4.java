@@ -11,14 +11,14 @@ public final class qp4 implements qv3 {
     }
 
     @Override
-    public final void a(nza nzaVar, boolean z, float f, float f2) {
-        ArrayList arrayList = nzaVar.k;
+    public final void a(pza pzaVar, boolean z, float f, float f2) {
+        ArrayList arrayList = pzaVar.k;
         int indexOf = arrayList.indexOf(this);
         if (indexOf >= 0) {
             arrayList.set(indexOf, null);
         }
         ArrayList arrayList2 = this.a;
-        arrayList2.add(nzaVar);
+        arrayList2.add(pzaVar);
         if (arrayList2.size() == 2) {
             this.b.b();
         }

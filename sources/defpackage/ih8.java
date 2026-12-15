@@ -1,221 +1,99 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.graphics.Bitmap;
 import android.graphics.PointF;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-public final class ih8 extends FrameLayout {
-    public static final float O = bm.M(20.0f);
-    public static final float P = bm.M(30.0f);
-    public static final float Q = bm.M(30.0f);
-    public boolean E;
-    public boolean F;
-    public boolean G;
-    public boolean H;
-    public int I;
-    public Paint J;
-    public Paint K;
-    public boolean L;
-    public hh8 M;
-    public int N;
-    public PointF a;
-    public float b;
-    public float c;
-    public iwa d;
-    public PointF e;
-    public float f;
-    public float h;
-    public float n;
-    public RectF r;
-    public float s;
-    public float w;
-    public float x;
-    public float y;
+public final class ih8 {
+    public final float a;
+    public final float b;
+    public final PointF c;
+    public final PointF d;
+    public final float e;
+    public final PointF f;
+    public final PointF g;
 
-    public static float a(float f) {
-        return (f * 3.1415927f) / 180.0f;
-    }
-
-    public static float b(MotionEvent motionEvent) {
-        if (motionEvent.getPointerCount() != 2) {
-            return 0.0f;
-        }
-        float x = motionEvent.getX(0);
-        float y = motionEvent.getY(0);
-        float x2 = x - motionEvent.getX(1);
-        float y2 = y - motionEvent.getY(1);
-        return (float) Math.sqrt((y2 * y2) + (x2 * x2));
-    }
-
-    private PointF getActualCenterPoint() {
-        int i;
-        iwa iwaVar = this.d;
-        float f = iwaVar.a;
-        float width = (this.e.x * f) + ((getWidth() - f) / 2.0f);
-        if (!this.L) {
-            i = bm.m;
-        } else {
-            i = 0;
-        }
-        float height = getHeight();
-        float f2 = iwaVar.b;
-        float y = ds1.y(height, f2, 2.0f, i);
-        float f3 = iwaVar.a;
-        return new PointF(width, (this.e.y * f3) + jo4.w(f3, f2, 2.0f, y));
-    }
-
-    private float getActualInnerRadius() {
-        iwa iwaVar = this.d;
-        return Math.min(iwaVar.a, iwaVar.b) * this.f;
-    }
-
-    private float getActualOuterRadius() {
-        iwa iwaVar = this.d;
-        return Math.min(iwaVar.a, iwaVar.b) * this.h;
-    }
-
-    public final void c(int r22, android.view.MotionEvent r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ih8.c(int, android.view.MotionEvent):void");
-    }
-
-    public final void d(int i, MotionEvent motionEvent) {
-        if (i != 1) {
-            if (i != 2) {
-                if (i == 3 || i == 4 || i == 5) {
-                    this.N = 1;
-                    return;
+    public ih8(gb4 gb4Var, Bitmap bitmap, kwa kwaVar, boolean z) {
+        float degrees;
+        PointF pointF = null;
+        PointF pointF2 = null;
+        PointF pointF3 = null;
+        PointF pointF4 = null;
+        for (r56 r56Var : gb4Var.b) {
+            PointF pointF5 = r56Var.a;
+            int i = r56Var.b;
+            if (i != 4) {
+                if (i != 5) {
+                    if (i != 10) {
+                        if (i == 11) {
+                            pointF4 = b(pointF5, bitmap, kwaVar, z);
+                        }
+                    } else {
+                        pointF2 = b(pointF5, bitmap, kwaVar, z);
+                    }
+                } else {
+                    pointF3 = b(pointF5, bitmap, kwaVar, z);
                 }
-                return;
+            } else {
+                pointF = b(pointF5, bitmap, kwaVar, z);
             }
+        }
+        if (pointF != null && pointF2 != null) {
+            if (pointF.x < pointF2.x) {
+                PointF pointF6 = pointF2;
+                pointF2 = pointF;
+                pointF = pointF6;
+            }
+            PointF pointF7 = new PointF((pointF2.x * 0.5f) + (pointF.x * 0.5f), (pointF2.y * 0.5f) + (pointF.y * 0.5f));
+            this.d = pointF7;
+            float hypot = (float) Math.hypot(pointF2.x - pointF.x, pointF2.y - pointF.y);
+            this.e = hypot;
+            this.b = (float) Math.toDegrees(Math.atan2(pointF2.y - pointF.y, pointF2.x - pointF.x) + 3.141592653589793d);
+            this.a = 2.35f * hypot;
+            float f = hypot * 0.8f;
+            float f2 = pointF7.x;
+            double radians = (float) Math.toRadians(degrees - 90.0f);
+            this.c = new PointF((((float) Math.cos(radians)) * f) + f2, (f * ((float) Math.sin(radians))) + pointF7.y);
+        }
+        if (pointF3 != null && pointF4 != null) {
+            if (pointF3.x < pointF4.x) {
+                PointF pointF8 = pointF4;
+                pointF4 = pointF3;
+                pointF3 = pointF8;
+            }
+            PointF pointF9 = new PointF((pointF4.x * 0.5f) + (pointF3.x * 0.5f), (pointF4.y * 0.5f) + (pointF3.y * 0.5f));
+            this.f = pointF9;
+            float f3 = this.e * 0.7f;
+            float f4 = pointF9.x;
+            double radians2 = (float) Math.toRadians(this.b + 90.0f);
+            this.g = new PointF((((float) Math.cos(radians2)) * f3) + f4, (f3 * ((float) Math.sin(radians2))) + pointF9.y);
+        }
+    }
+
+    public static PointF b(PointF pointF, Bitmap bitmap, kwa kwaVar, boolean z) {
+        float width;
+        int height;
+        if (z) {
+            width = bitmap.getHeight();
+            height = bitmap.getWidth();
         } else {
-            this.x = b(motionEvent);
-            this.y = 1.0f;
-            this.N = 5;
+            width = bitmap.getWidth();
+            height = bitmap.getHeight();
         }
-        float b = b(motionEvent);
-        float B = o40.B(b - this.x, bm.p, 0.01f, this.y);
-        this.y = B;
-        float max = Math.max(0.1f, this.f * B);
-        this.f = max;
-        this.h = Math.max(max + 0.02f, this.h * this.y);
-        this.y = 1.0f;
-        this.x = b;
-        invalidate();
-        hh8 hh8Var = this.M;
-        if (hh8Var != null) {
-            PointF pointF = this.e;
-            float f = this.f;
-            float f2 = this.h;
-            sh8 sh8Var = ((lh8) hh8Var).a;
-            sh8Var.b0 = f2;
-            sh8Var.c0 = pointF;
-            sh8Var.d0 = f;
-            sh8Var.e0 = a(this.n) + 1.5707964f;
-            sj4 sj4Var = sh8Var.m0;
-            if (sj4Var != null) {
-                sj4Var.b(false, false, false);
-            }
-        }
+        return new PointF((kwaVar.a * pointF.x) / width, (kwaVar.b * pointF.y) / height);
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Paint paint;
-        Canvas canvas2 = canvas;
-        Paint paint2 = this.K;
-        RectF rectF = this.r;
-        Paint paint3 = paint2;
-        Paint paint4 = this.J;
-        super.onDraw(canvas);
-        PointF actualCenterPoint = getActualCenterPoint();
-        float actualInnerRadius = getActualInnerRadius();
-        float actualOuterRadius = getActualOuterRadius();
-        canvas2.translate(actualCenterPoint.x, actualCenterPoint.y);
-        int i = this.I;
-        int i2 = 0;
-        if (i == 0) {
-            canvas2.rotate(this.n);
-            float M = bm.M(6.0f);
-            float M2 = bm.M(12.0f);
-            float M3 = bm.M(1.5f);
-            int i3 = 0;
-            while (i3 < 30) {
-                float f = M2 + M;
-                float f2 = i3 * f;
-                float f3 = -actualInnerRadius;
-                float f4 = f2 + M2;
-                float f5 = M3 - actualInnerRadius;
-                canvas2.drawRect(f2, f3, f4, f5, paint4);
-                float f6 = ((-i3) * f) - M;
-                float f7 = f6 - M2;
-                canvas.drawRect(f7, f3, f6, f5, paint4);
-                float f8 = M3 + actualInnerRadius;
-                float f9 = actualInnerRadius;
-                canvas.drawRect(f2, f9, f4, f8, paint4);
-                canvas.drawRect(f7, f9, f6, f8, paint4);
-                i3++;
-                canvas2 = canvas;
-                actualInnerRadius = f9;
-            }
-            float M4 = bm.M(6.0f);
-            while (i2 < 64) {
-                float f10 = M4 + M;
-                float f11 = i2 * f10;
-                float f12 = -actualOuterRadius;
-                float f13 = M4 + f11;
-                float f14 = M3 - actualOuterRadius;
-                canvas.drawRect(f11, f12, f13, f14, paint4);
-                float f15 = ((-i2) * f10) - M;
-                float f16 = f15 - M4;
-                canvas.drawRect(f16, f12, f15, f14, paint4);
-                float f17 = M3 + actualOuterRadius;
-                float f18 = actualOuterRadius;
-                canvas.drawRect(f11, f18, f13, f17, paint4);
-                canvas.drawRect(f16, f18, f15, f17, paint4);
-                i2++;
-                actualOuterRadius = f18;
-            }
-            paint = paint4;
-        } else {
-            paint = paint4;
-            if (i == 1) {
-                float f19 = -actualInnerRadius;
-                rectF.set(f19, f19, actualInnerRadius, actualInnerRadius);
-                int i4 = 0;
-                while (i4 < 22) {
-                    Paint paint5 = paint3;
-                    RectF rectF2 = rectF;
-                    canvas.drawArc(rectF2, i4 * 16.35f, 10.2f, false, paint5);
-                    i4++;
-                    rectF = rectF2;
-                    paint3 = paint5;
+    public final PointF a(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        return null;
+                    }
+                    return this.g;
                 }
-                RectF rectF3 = rectF;
-                Paint paint6 = paint3;
-                float f20 = -actualOuterRadius;
-                rectF3.set(f20, f20, actualOuterRadius, actualOuterRadius);
-                while (i2 < 64) {
-                    canvas.drawArc(rectF3, 5.62f * i2, 3.6f, false, paint6);
-                    i2++;
-                }
+                return this.f;
             }
+            return this.d;
         }
-        canvas.drawCircle(0.0f, 0.0f, bm.M(8.0f), paint);
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ih8.onTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    public void setDelegate(hh8 hh8Var) {
-        this.M = hh8Var;
-    }
-
-    public void setType(int i) {
-        this.I = i;
-        invalidate();
+        return this.c;
     }
 }

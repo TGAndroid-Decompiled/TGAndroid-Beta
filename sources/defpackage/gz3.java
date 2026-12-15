@@ -9,9 +9,9 @@ import android.util.SparseArray;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public final class gz3 extends eg9 {
+public final class gz3 extends gg9 {
     public static final int r3 = 0;
-    public l27 g3;
+    public n27 g3;
     public boolean h3;
     public float i3;
     public float j3;
@@ -36,25 +36,25 @@ public final class gz3 extends eg9 {
 
     public final void G1(int i, int i2) {
         int i3;
-        if (this.g3 != null && (getLayoutManager() instanceof bc5)) {
-            bc5 bc5Var = (bc5) getLayoutManager();
-            View m = bc5Var.m(i);
-            int K0 = bc5Var.K0();
-            if ((m == null && Math.abs(i - K0) > bc5Var.J * 9.0f) || !hoa.c()) {
-                l27 l27Var = this.g3;
-                if (bc5Var.K0() < i) {
+        if (this.g3 != null && (getLayoutManager() instanceof dc5)) {
+            dc5 dc5Var = (dc5) getLayoutManager();
+            View m = dc5Var.m(i);
+            int K0 = dc5Var.K0();
+            if ((m == null && Math.abs(i - K0) > dc5Var.J * 9.0f) || !joa.c()) {
+                n27 n27Var = this.g3;
+                if (dc5Var.K0() < i) {
                     i3 = 0;
                 } else {
                     i3 = 1;
                 }
-                l27Var.b = i3;
+                n27Var.b = i3;
                 this.g3.d(i, i2, false, false);
                 return;
             }
             dz3 dz3Var = new dz3((byte) 0, getContext(), this);
             dz3Var.a = i;
             dz3Var.p = i2;
-            bc5Var.v0(dz3Var);
+            dc5Var.v0(dz3Var);
         }
     }
 
@@ -204,14 +204,14 @@ public final class gz3 extends eg9 {
     }
 
     @Override
-    public final void setLayoutManager(qg9 qg9Var) {
-        super.setLayoutManager(qg9Var);
+    public final void setLayoutManager(sg9 sg9Var) {
+        super.setLayoutManager(sg9Var);
         this.g3 = null;
-        if (qg9Var instanceof ob6) {
-            l27 l27Var = new l27(this, (ob6) qg9Var);
-            this.g3 = l27Var;
-            l27Var.i = new cz3(this, (byte) 0);
-            l27Var.h = new hx3(this, (byte) 2);
+        if (sg9Var instanceof qb6) {
+            n27 n27Var = new n27(this, (qb6) sg9Var);
+            this.g3 = n27Var;
+            n27Var.i = new cz3(this, (byte) 0);
+            n27Var.h = new hx3(this, (byte) 2);
         }
     }
 }

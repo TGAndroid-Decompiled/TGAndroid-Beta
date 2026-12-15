@@ -106,7 +106,7 @@ public final class i04 {
                 this.a.writeLock().unlock();
             }
         }
-        trb.b("Set metadataLoadStrategy to LOAD_STRATEGY_MANUAL to execute manual loading");
+        vrb.b("Set metadataLoadStrategy to LOAD_STRATEGY_MANUAL to execute manual loading");
     }
 
     public final void d(Throwable th) {
@@ -129,7 +129,7 @@ public final class i04 {
     }
 
     public final void f(f04 f04Var) {
-        z7f.a(f04Var, "initCallback cannot be null");
+        b8f.a(f04Var, "initCallback cannot be null");
         this.a.writeLock().lock();
         try {
             if (this.c != 1 && this.c != 2) {

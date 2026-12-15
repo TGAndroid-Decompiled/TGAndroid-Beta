@@ -27,7 +27,7 @@ public final class t52 implements TextWatcher {
                     if (isEmpty) {
                         i = 2131745963;
                     }
-                    textView.setText(ii6.M0(i, null));
+                    textView.setText(ki6.M0(i, null));
                     return;
                 }
                 return;
@@ -38,7 +38,7 @@ public final class t52 implements TextWatcher {
                     if (isEmpty2) {
                         i = 2131745963;
                     }
-                    textView.setText(ii6.M0(i, null));
+                    textView.setText(ki6.M0(i, null));
                     return;
                 }
                 return;

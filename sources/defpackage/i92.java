@@ -1,11 +1,11 @@
 package defpackage;
 public final class i92 implements Runnable {
     public final byte a;
-    public final kr9 b;
+    public final mr9 b;
 
-    public i92(kr9 kr9Var, byte b) {
+    public i92(mr9 mr9Var, byte b) {
         this.a = b;
-        this.b = kr9Var;
+        this.b = mr9Var;
     }
 
     @Override

@@ -1,37 +1,44 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-public final class ud8 extends lp2 {
-    public final byte E;
+import org.telegram.tgnet.tl.TL_stories;
+public final class ud8 implements cnc {
+    public final byte a;
+    public final hf8 b;
 
-    public ud8(Drawable drawable, Drawable drawable2, int i, int i2) {
-        super(drawable, drawable2, i, i2);
-        this.E = (byte) 3;
+    public ud8(hf8 hf8Var, byte b) {
+        this.a = b;
+        this.b = hf8Var;
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.E;
-    }
-
-    public ud8(Drawable drawable, Drawable drawable2, byte b) {
-        super(drawable, drawable2);
-        this.E = b;
-    }
-
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    private final void d(ColorFilter colorFilter) {
-    }
-
-    private final void e(ColorFilter colorFilter) {
+    public final void a(Object obj) {
+        byte b = this.a;
+        hf8 hf8Var = this.b;
+        switch (b) {
+            case 0:
+                hf8Var.getClass();
+                hf8Var.l3 = ((Long) obj).longValue();
+                ae8 ae8Var = hf8Var.C1;
+                if (ae8Var != null) {
+                    ae8Var.Q(true);
+                    hf8Var.C1.H2();
+                }
+                hf8Var.b0(true);
+                return;
+            default:
+                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
+                if (tL_premium_boostsStatus == null) {
+                    smb smbVar = hf8Var.k0;
+                    if (smbVar != null) {
+                        smbVar.k1 = false;
+                        smbVar.U();
+                        return;
+                    }
+                    return;
+                }
+                hf8Var.j3 = tL_premium_boostsStatus;
+                oj7.s1(hf8Var.d2).G0().b(hf8Var.c1, tL_premium_boostsStatus, new o85(hf8Var, tL_premium_boostsStatus, (byte) 21));
+                return;
+        }
     }
 }

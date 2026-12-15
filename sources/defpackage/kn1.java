@@ -8,7 +8,7 @@ public final class kn1 implements Runnable {
     public final boolean b;
     public final boolean c;
     public final long d;
-    public final ov7 e;
+    public final qv7 e;
 
     public kn1(gw1 gw1Var, long j, boolean z, boolean z2) {
         this.a = (byte) 0;
@@ -26,45 +26,45 @@ public final class kn1 implements Runnable {
         long j = this.d;
         boolean z = this.c;
         boolean z2 = this.b;
-        ov7 ov7Var = this.e;
+        qv7 qv7Var = this.e;
         switch (b) {
             case 0:
-                ((gw1) ov7Var).Z8(j, z2, z);
+                ((gw1) qv7Var).Z8(j, z2, z);
                 return;
             case 1:
-                iq2 iq2Var = (iq2) ov7Var;
-                String M0 = ii6.M0(2131751874, null);
+                iq2 iq2Var = (iq2) qv7Var;
+                String M0 = ki6.M0(2131751874, null);
                 if (z2) {
                     i = 2131751876;
                 } else if (z) {
                     i = 2131751875;
                 }
-                dk.s0(iq2Var, M0, ii6.M0(i, null), ii6.M0(2131745963, null), true, new cq2(iq2Var, j, (byte) 0));
+                dk.s0(iq2Var, M0, ki6.M0(i, null), ki6.M0(2131745963, null), true, new cq2(iq2Var, j, (byte) 0));
                 return;
             case 2:
-                ir2 ir2Var = (ir2) ov7Var;
+                ir2 ir2Var = (ir2) qv7Var;
                 Context context = ir2Var.getContext();
-                ayb aybVar = ir2Var.H0;
-                String M02 = ii6.M0(2131751874, null);
+                cyb cybVar = ir2Var.H0;
+                String M02 = ki6.M0(2131751874, null);
                 if (z2) {
                     i = 2131751876;
                 } else if (z) {
                     i = 2131751875;
                 }
-                de M = dk.M(context, aybVar, M02, ii6.M0(i, null), ii6.M0(2131745963, null), new hu(ir2Var, j, (byte) 10));
+                de M = dk.M(context, cybVar, M02, ki6.M0(i, null), ki6.M0(2131745963, null), new hu(ir2Var, j, (byte) 10));
                 M.show();
                 TextView textView = (TextView) M.d(-1);
                 if (textView != null) {
-                    gzb.X(textView, eyb.k7, null);
+                    izb.X(textView, gyb.k7, null);
                     return;
                 }
                 return;
             default:
-                mj7 mj7Var = (mj7) ov7Var;
+                oj7 oj7Var = (oj7) qv7Var;
                 if (z2) {
-                    arrayList = mj7Var.o0;
+                    arrayList = oj7Var.o0;
                 } else {
-                    arrayList = mj7Var.n0;
+                    arrayList = oj7Var.n0;
                 }
                 if (z) {
                     if (!arrayList.contains(Long.valueOf(j))) {
@@ -78,9 +78,9 @@ public final class kn1 implements Runnable {
         }
     }
 
-    public kn1(ov7 ov7Var, boolean z, boolean z2, long j, byte b) {
+    public kn1(qv7 qv7Var, boolean z, boolean z2, long j, byte b) {
         this.a = b;
-        this.e = ov7Var;
+        this.e = qv7Var;
         this.b = z;
         this.c = z2;
         this.d = j;

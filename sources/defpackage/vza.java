@@ -1,68 +1,94 @@
 package defpackage;
 
-import android.animation.TimeAnimator;
-import android.animation.ValueAnimator;
-public final class vza extends TimeAnimator {
-    public int a;
-    public int b;
-    public ValueAnimator.AnimatorUpdateListener c;
-    public Float d;
-    public float[] e;
+import android.graphics.Color;
+public final class vza {
+    public final String a;
+    public final int b;
+    public final Integer c;
+    public final Integer d;
+    public final float e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final boolean i;
+    public final int j;
 
-    @Override
-    public final void addUpdateListener(ValueAnimator.AnimatorUpdateListener animatorUpdateListener) {
-        this.c = animatorUpdateListener;
+    public vza(String str, int i, Integer num, Integer num2, float f, boolean z, boolean z2, boolean z3, boolean z4, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = num;
+        this.d = num2;
+        this.e = f;
+        this.f = z;
+        this.g = z2;
+        this.h = z3;
+        this.i = z4;
+        this.j = i2;
     }
 
-    @Override
-    public final void end() {
-        this.c = null;
-        super.end();
-    }
-
-    @Override
-    public final Object getAnimatedValue() {
-        return this.d;
-    }
-
-    @Override
-    public final void setFloatValues(float[] fArr) {
-        super.setFloatValues(fArr);
-        this.e = fArr;
-    }
-
-    @Override
-    public final void start() {
-        setTimeListener(new TimeAnimator.TimeListener() {
-            @Override
-            public final void onTimeUpdate(TimeAnimator timeAnimator, long j, long j2) {
-                int i;
-                vza vzaVar = vza.this;
-                int i2 = vzaVar.a;
-                if (i2 > 0 && (i = vzaVar.b) > 0) {
-                    int i3 = i2 - 1;
-                    vzaVar.a = i3;
-                    if (vzaVar.c != null) {
-                        float[] fArr = vzaVar.e;
-                        if (fArr != null && fArr.length == 2) {
-                            float interpolation = vzaVar.getInterpolator().getInterpolation(1.0f - (i3 / i));
-                            float[] fArr2 = vzaVar.e;
-                            float f = fArr2[0];
-                            vzaVar.d = Float.valueOf(((fArr2[1] - f) * interpolation) + f);
-                            vzaVar.c.onAnimationUpdate(vzaVar);
-                            return;
-                        }
-                        vzaVar.end();
-                        return;
-                    }
-                    return;
-                }
-                vzaVar.end();
+    public static int a(String str) {
+        boolean z;
+        try {
+            int parseInt = Integer.parseInt(str.trim());
+            switch (parseInt) {
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                case 7:
+                case 8:
+                case 9:
+                    z = true;
+                    break;
+                default:
+                    z = false;
+                    break;
             }
-        });
-        int duration = (int) (((float) getDuration()) / bm.t);
-        this.a = duration;
-        this.b = duration;
-        super.start();
+            if (z) {
+                return parseInt;
+            }
+        } catch (NumberFormatException unused) {
+        }
+        ds1.t("Ignoring unknown alignment: ", str, "SsaStyle");
+        return -1;
+    }
+
+    public static boolean b(String str) {
+        try {
+            int parseInt = Integer.parseInt(str);
+            if (parseInt != 1 && parseInt != -1) {
+                return false;
+            }
+            return true;
+        } catch (NumberFormatException e) {
+            nqd.g("SsaStyle", "Failed to parse boolean value: '" + str + "'", e);
+            return false;
+        }
+    }
+
+    public static Integer c(String str) {
+        long parseLong;
+        boolean z;
+        try {
+            if (str.startsWith("&H")) {
+                parseLong = Long.parseLong(str.substring(2), 16);
+            } else {
+                parseLong = Long.parseLong(str);
+            }
+            if (parseLong <= 4294967295L) {
+                z = true;
+            } else {
+                z = false;
+            }
+            o7f.f(z);
+            int b = j1f.b(((parseLong >> 24) & 255) ^ 255);
+            int b2 = j1f.b((parseLong >> 16) & 255);
+            return Integer.valueOf(Color.argb(b, j1f.b(parseLong & 255), j1f.b((parseLong >> 8) & 255), b2));
+        } catch (IllegalArgumentException e) {
+            nqd.g("SsaStyle", "Failed to parse color expression: '" + str + "'", e);
+            return null;
+        }
     }
 }

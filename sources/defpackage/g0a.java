@@ -1,66 +1,59 @@
 package defpackage;
 
 import android.os.SystemClock;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.LaunchActivity;
-import org.webrtc.RendererCommon;
-public final class g0a extends FrameLayout {
-    public final twc a;
-    public boolean b;
-    public boolean c;
-    public final long d;
-    public final hd7 e;
-    public final h0a f;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public final class g0a implements VideoSink {
+    public volatile hn8 a;
+    public volatile uwc b;
+    public volatile int c;
+    public volatile int d;
+    public volatile long e;
+    public final du9 f = new du9(this, (byte) 9);
+    public final j0a h;
 
-    public g0a(h0a h0aVar, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.f = h0aVar;
-        this.c = true;
-        this.d = SystemClock.elapsedRealtime();
-        this.e = new hd7(this, (byte) 24);
-        setBackgroundColor(-16777216);
-        za1 za1Var = new za1(launchActivity);
-        addView(za1Var, j3f.c(-1.0f, -1));
-        twc twcVar = new twc(launchActivity, false, false, false, false);
-        this.a = twcVar;
-        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
-        swc swcVar = twcVar.d;
-        swcVar.setScalingType(scalingType);
-        twcVar.b0 = (byte) 0;
-        swcVar.setRotateTextureWithScreen(true);
-        swcVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
-        View view = twcVar.h;
-        if (view != null) {
-            view.setVisibility(8);
-        }
-        addView(twcVar, j3f.c(-1.0f, -1));
-        ze2 b = h0a.b();
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (b != null && sharedInstance != null && sharedInstance.getChat() != null) {
-            sharedInstance.getAccount();
-            za1Var.a(sharedInstance.getChat());
+    public g0a(j0a j0aVar) {
+        this.h = j0aVar;
+    }
+
+    public final boolean a(long j) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (this.e < j) {
+            if (elapsedRealtime - j >= 700) {
+                return false;
+            }
+            return true;
+        } else if (elapsedRealtime - this.e >= 5000) {
+            return false;
+        } else {
+            return true;
         }
     }
 
-    public final void a() {
-        float f;
-        boolean a = this.f.b.a(this.d);
-        if (this.c == a) {
-            return;
-        }
-        this.c = a;
-        twc twcVar = this.a;
-        twcVar.animate().cancel();
-        ViewPropertyAnimator animate = twcVar.animate();
-        if (a) {
-            f = 1.0f;
+    @Override
+    public final void onFrame(VideoFrame videoFrame) {
+        boolean z;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (elapsedRealtime - this.e > 5000) {
+            z = true;
         } else {
-            f = 0.0f;
+            z = false;
         }
-        dt8.t(animate, f, 200L);
+        this.e = elapsedRealtime;
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.c || rotatedHeight != this.d || z) {
+            this.c = rotatedWidth;
+            this.d = rotatedHeight;
+            bm.f3(this.f);
+        }
+        hn8 hn8Var = this.a;
+        uwc uwcVar = this.b;
+        if (hn8Var != null) {
+            hn8Var.onFrame(videoFrame);
+        }
+        if (uwcVar != null) {
+            uwcVar.onFrame(videoFrame);
+        }
     }
 }

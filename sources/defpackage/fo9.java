@@ -1,10 +1,22 @@
 package defpackage;
 public interface fo9 {
-    boolean a(int i, int i2);
+    jwb E0();
 
-    void b();
+    void L0(CharSequence charSequence);
 
-    zo9 getCaptionEditText();
+    iwb P0();
 
-    wl0 getRow();
+    wl0 V0();
+
+    boolean Y0();
+
+    void d(bp9 bp9Var);
+
+    void d1(int i, int i2);
+
+    void m1();
+
+    void n2();
+
+    void p();
 }

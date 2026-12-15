@@ -8,7 +8,7 @@ public final class zk1 extends al1 {
 
     public final boolean equals(Object obj) {
         if (obj instanceof zk1) {
-            if (ey5.a(this.a, ((zk1) obj).a)) {
+            if (gy5.a(this.a, ((zk1) obj).a)) {
                 return true;
             }
             return false;

@@ -20,10 +20,10 @@ public final class EncryptedFileDataSource extends ah0 {
     }
 
     @Deprecated
-    public EncryptedFileDataSource(ddc ddcVar) {
+    public EncryptedFileDataSource(fdc fdcVar) {
         this();
-        if (ddcVar != null) {
-            addTransferListener(ddcVar);
+        if (fdcVar != null) {
+            addTransferListener(fdcVar);
         }
     }
 

@@ -1,19 +1,15 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class gga implements RequestDelegate {
-    public final String a;
-    public final iga b;
-
-    public gga(iga igaVar, String str) {
-        this.b = igaVar;
-        this.a = str;
-    }
-
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        bm.f3(new uy9(this, this.a, (byte) 20));
-    }
+public final class gga {
+    public TLObject a;
+    public db7 b;
+    public ArrayList c;
+    public String d;
+    public ArrayList e;
+    public ArrayList f;
+    public fga g;
+    public Object h;
+    public boolean i;
 }

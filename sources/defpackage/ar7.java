@@ -1,292 +1,138 @@
 package defpackage;
 
-import j$.util.DesugarTimeZone;
-import java.io.BufferedWriter;
-import java.io.Closeable;
-import java.io.FilterOutputStream;
+import java.io.BufferedInputStream;
+import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.io.OutputStreamWriter;
-import java.io.PrintWriter;
-import java.io.Writer;
-import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.net.InetAddress;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
-import java.util.Map;
+import java.util.StringTokenizer;
 import java.util.logging.Level;
-import java.util.zip.GZIPOutputStream;
-public final class ar7 implements Closeable {
-    public final int a;
-    public final String b;
-    public final InputStream c;
-    public final long d;
-    public final m02 e = new m02(this, (byte) 1);
-    public final HashMap f = new HashMap();
-    public int h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
+public final class ar7 {
+    public final zq7 a;
+    public final OutputStream b;
+    public final BufferedInputStream c;
+    public int d;
+    public int e;
+    public String f;
+    public int g;
+    public HashMap h;
+    public final HashMap i;
+    public yq7 j;
+    public final String k;
+    public String l;
+    public final er7 m;
 
-    public ar7(int i, String str, InputStream inputStream, long j) {
-        boolean z;
-        this.a = i;
-        this.b = str;
-        this.c = inputStream;
-        this.d = j;
-        if (j < 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.n = z;
-        this.s = true;
-    }
-
-    public static void c(PrintWriter printWriter, String str, String str2) {
-        printWriter.append((CharSequence) str).append(": ").append((CharSequence) str2).append("\r\n");
-    }
-
-    public final String a(String str) {
-        return (String) this.f.get(str.toLowerCase());
-    }
-
-    public final boolean b() {
-        return "close".equals(a("connection"));
-    }
-
-    @Override
-    public final void close() {
-        InputStream inputStream = this.c;
-        if (inputStream != null) {
-            inputStream.close();
-        }
-    }
-
-    public final void d(OutputStream outputStream) {
-        int i;
-        long j;
+    public ar7(er7 er7Var, zq7 zq7Var, InputStream inputStream, OutputStream outputStream, InetAddress inetAddress) {
         String str;
-        String str2 = this.b;
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("E, d MMM yyyy HH:mm:ss 'GMT'", Locale.US);
-        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("GMT"));
-        int i2 = this.a;
+        this.m = er7Var;
+        this.a = zq7Var;
+        this.c = new BufferedInputStream(inputStream, 8192);
+        this.b = outputStream;
+        if (!inetAddress.isLoopbackAddress() && !inetAddress.isAnyLocalAddress()) {
+            str = inetAddress.getHostAddress().toString();
+        } else {
+            str = "127.0.0.1";
+        }
+        this.k = str;
+        if (!inetAddress.isLoopbackAddress() && !inetAddress.isAnyLocalAddress()) {
+            inetAddress.getHostName().getClass();
+        }
+        this.i = new HashMap();
+    }
+
+    public static void b(String str, HashMap hashMap) {
+        String trim;
+        String str2;
+        StringTokenizer stringTokenizer = new StringTokenizer(str, "&");
+        while (stringTokenizer.hasMoreTokens()) {
+            String nextToken = stringTokenizer.nextToken();
+            int indexOf = nextToken.indexOf(61);
+            if (indexOf >= 0) {
+                trim = er7.a(nextToken.substring(0, indexOf)).trim();
+                str2 = er7.a(nextToken.substring(indexOf + 1));
+            } else {
+                trim = er7.a(nextToken).trim();
+                str2 = "";
+            }
+            List list = (List) hashMap.get(trim);
+            if (list == null) {
+                list = new ArrayList();
+                hashMap.put(trim, list);
+            }
+            list.add(str2);
+        }
+    }
+
+    public static int d(int i, byte[] bArr) {
+        int i2;
+        int i3 = 0;
+        while (true) {
+            int i4 = i3 + 1;
+            if (i4 >= i) {
+                return 0;
+            }
+            byte b = bArr[i3];
+            if (b == 13 && bArr[i4] == 10 && (i2 = i3 + 3) < i && bArr[i3 + 2] == 13 && bArr[i2] == 10) {
+                return i3 + 4;
+            }
+            if (b == 10 && bArr[i4] == 10) {
+                return i3 + 2;
+            }
+            i3 = i4;
+        }
+    }
+
+    public final void a(BufferedReader bufferedReader, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
+        String a;
         try {
-            if (i2 != 0) {
-                String str3 = new vq7(str2).b;
-                if (str3 == null) {
-                    str3 = "US-ASCII";
-                }
-                PrintWriter printWriter = new PrintWriter((Writer) new BufferedWriter(new OutputStreamWriter(outputStream, str3)), false);
-                PrintWriter append = printWriter.append((CharSequence) "HTTP/1.1 ");
-                StringBuilder sb = new StringBuilder("");
-                switch (i2) {
-                    case 1:
-                        i = 101;
-                        break;
-                    case 2:
-                        i = 200;
-                        break;
-                    case 3:
-                        i = 201;
-                        break;
-                    case 4:
-                        i = 202;
-                        break;
-                    case 5:
-                        i = 204;
-                        break;
-                    case 6:
-                        i = 206;
-                        break;
-                    case 7:
-                        i = 207;
-                        break;
-                    case 8:
-                        i = 301;
-                        break;
-                    case 9:
-                        i = 302;
-                        break;
-                    case 10:
-                        i = 303;
-                        break;
-                    case 11:
-                        i = 304;
-                        break;
-                    case 12:
-                        i = 307;
-                        break;
-                    case 13:
-                        i = 400;
-                        break;
-                    case 14:
-                        i = 401;
-                        break;
-                    case 15:
-                        i = 403;
-                        break;
-                    case 16:
-                        i = 404;
-                        break;
-                    case 17:
-                        i = 405;
-                        break;
-                    case 18:
-                        i = 406;
-                        break;
-                    case 19:
-                        i = 408;
-                        break;
-                    case 20:
-                        i = 409;
-                        break;
-                    case 21:
-                        i = 410;
-                        break;
-                    case 22:
-                        i = 411;
-                        break;
-                    case 23:
-                        i = 412;
-                        break;
-                    case 24:
-                        i = 413;
-                        break;
-                    case 25:
-                        i = 415;
-                        break;
-                    case 26:
-                        i = 416;
-                        break;
-                    case 27:
-                        i = 417;
-                        break;
-                    case 28:
-                        i = 429;
-                        break;
-                    case 29:
-                        i = 500;
-                        break;
-                    case 30:
-                        i = 501;
-                        break;
-                    case 31:
-                        i = 503;
-                        break;
-                    case 32:
-                        i = 505;
-                        break;
-                    default:
-                        throw null;
-                }
-                sb.append(i);
-                sb.append(" ");
-                sb.append(e37.b(i2));
-                append.append((CharSequence) sb.toString()).append((CharSequence) " \r\n");
-                if (str2 != null) {
-                    c(printWriter, "Content-Type", str2);
-                }
-                if (a("date") == null) {
-                    c(printWriter, "Date", simpleDateFormat.format(new Date()));
-                }
-                for (Map.Entry entry : this.e.entrySet()) {
-                    c(printWriter, (String) entry.getKey(), (String) entry.getValue());
-                }
-                if (a("connection") == null) {
-                    if (this.s) {
-                        str = "keep-alive";
-                    } else {
-                        str = "close";
-                    }
-                    c(printWriter, "Connection", str);
-                }
-                if (a("content-length") != null) {
-                    this.r = false;
-                }
-                if (this.r) {
-                    c(printWriter, "Content-Encoding", "gzip");
-                    this.n = true;
-                }
-                InputStream inputStream = this.c;
-                if (inputStream != null) {
-                    j = this.d;
-                } else {
-                    j = 0;
-                }
-                if (this.h != 5 && this.n) {
-                    c(printWriter, "Transfer-Encoding", "chunked");
-                } else if (!this.r) {
-                    j = f(printWriter, j);
-                }
-                printWriter.append((CharSequence) "\r\n");
-                printWriter.flush();
-                if (this.h != 5 && this.n) {
-                    ?? filterOutputStream = new FilterOutputStream(outputStream);
-                    if (this.r) {
-                        GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(filterOutputStream);
-                        e(gZIPOutputStream, -1L);
-                        gZIPOutputStream.finish();
-                    } else {
-                        e(filterOutputStream, -1L);
-                    }
-                    filterOutputStream.a();
-                } else if (this.r) {
-                    GZIPOutputStream gZIPOutputStream2 = new GZIPOutputStream(outputStream);
-                    e(gZIPOutputStream2, -1L);
-                    gZIPOutputStream2.finish();
-                } else {
-                    e(outputStream, j);
-                }
-                outputStream.flush();
-                cr7.c(inputStream);
+            String readLine = bufferedReader.readLine();
+            if (readLine == null) {
                 return;
             }
-            throw new Error("sendResponse(): Status can't be null.");
-        } catch (IOException e) {
-            cr7.d.log(Level.SEVERE, "Could not send response to the client", (Throwable) e);
-        }
-    }
-
-    public final void e(OutputStream outputStream, long j) {
-        boolean z;
-        byte[] bArr = new byte[16384];
-        if (j == -1) {
-            z = true;
-        } else {
-            z = false;
-        }
-        while (true) {
-            if (j > 0 || z) {
-                long j2 = 16384;
-                if (!z) {
-                    j2 = Math.min(j, 16384L);
-                }
-                int read = this.c.read(bArr, 0, (int) j2);
-                if (read <= 0) {
+            StringTokenizer stringTokenizer = new StringTokenizer(readLine);
+            if (stringTokenizer.hasMoreTokens()) {
+                hashMap.put("method", stringTokenizer.nextToken());
+                if (stringTokenizer.hasMoreTokens()) {
+                    String nextToken = stringTokenizer.nextToken();
+                    int indexOf = nextToken.indexOf(63);
+                    if (indexOf >= 0) {
+                        b(nextToken.substring(indexOf + 1), hashMap2);
+                        a = er7.a(nextToken.substring(0, indexOf));
+                    } else {
+                        a = er7.a(nextToken);
+                    }
+                    if (stringTokenizer.hasMoreTokens()) {
+                        this.l = stringTokenizer.nextToken();
+                    } else {
+                        this.l = "HTTP/1.1";
+                        er7.d.log(Level.FINE, "no protocol version specified, strange. Assuming HTTP/1.1.");
+                    }
+                    String readLine2 = bufferedReader.readLine();
+                    while (readLine2 != null && !readLine2.trim().isEmpty()) {
+                        int indexOf2 = readLine2.indexOf(58);
+                        if (indexOf2 >= 0) {
+                            hashMap3.put(readLine2.substring(0, indexOf2).trim().toLowerCase(Locale.US), readLine2.substring(indexOf2 + 1).trim());
+                        }
+                        readLine2 = bufferedReader.readLine();
+                    }
+                    hashMap.put("uri", a);
                     return;
                 }
-                outputStream.write(bArr, 0, read);
-                if (!z) {
-                    j -= read;
-                }
-            } else {
-                return;
+                throw new dr7("BAD REQUEST: Missing URI. Usage: GET /example/file.html");
             }
+            throw new dr7("BAD REQUEST: Syntax error. Usage: GET /example/file.html");
+        } catch (IOException e) {
+            String message = e.getMessage();
+            throw new dr7("SERVER INTERNAL ERROR: IOException: " + message, e);
         }
     }
 
-    public final long f(PrintWriter printWriter, long j) {
-        String a = a("content-length");
-        if (a != null) {
-            try {
-                j = Long.parseLong(a);
-            } catch (NumberFormatException unused) {
-                cr7.d.severe("content-length was no number ".concat(a));
-            }
-        }
-        printWriter.print("Content-Length: " + j + "\r\n");
-        return j;
+    public final void c() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ar7.c():void");
     }
 }

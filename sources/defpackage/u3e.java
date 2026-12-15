@@ -1,18 +1,17 @@
 package defpackage;
+public final class u3e implements iz7 {
+    public static final u3e a = new Object();
 
-import android.util.Base64;
-public abstract class u3e {
-    public static byte[] a(String str) {
-        if (str == null) {
-            return null;
-        }
-        return Base64.decode(str, 11);
+    static {
+        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)));
     }
 
-    public static String b(byte[] bArr) {
-        if (bArr == null) {
-            return null;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        return Base64.encodeToString(bArr, 11);
+        throw new ClassCastException();
     }
 }

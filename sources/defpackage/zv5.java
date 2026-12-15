@@ -1,23 +1,33 @@
 package defpackage;
+public final class zv5 extends bv5 {
+    public final kv5 c;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class zv5 extends c4 {
-    public static final Parcelable.Creator<zv5> CREATOR = new jee((byte) 0);
-
-    public final boolean equals(Object obj) {
-        if (this == obj || (obj instanceof zv5)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 0;
+    public zv5(kv5 kv5Var) {
+        this.c = kv5Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        o9f.s(parcel, o9f.r(parcel, 20293));
+    public final Object get(int i) {
+        kv5 kv5Var = this.c;
+        switch (kv5Var.d) {
+            case 0:
+                fz7 fz7Var = ((ri9) kv5Var.e).e;
+                o7f.j(i, fz7Var.c);
+                return new ez7(fz7Var, i);
+            default:
+                fz7 fz7Var2 = ((ri9) kv5Var.e).e;
+                o7f.j(i, fz7Var2.c);
+                return fz7Var2.a[i];
+        }
+    }
+
+    @Override
+    public final boolean m() {
+        return this.c.m();
+    }
+
+    @Override
+    public final int size() {
+        return this.c.size();
     }
 }

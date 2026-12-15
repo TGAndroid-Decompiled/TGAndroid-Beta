@@ -29,7 +29,7 @@ public final class ge4 {
         sb.append(":");
         long j = this.d;
         if (j != 0) {
-            valueOf = e37.n(j, "g");
+            valueOf = g37.n(j, "g");
         } else {
             valueOf = Integer.valueOf(this.e);
         }

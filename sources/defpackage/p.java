@@ -2,17 +2,17 @@ package defpackage;
 
 import android.app.Activity;
 import org.telegram.ui.Wallet.c;
-public final class p implements smc {
+public final class p implements vmc {
     public final byte a;
     public final Object b;
     public final Object c;
     public final Object d;
 
-    public p(cu7 cu7Var, String str, gj7 gj7Var, Activity activity) {
+    public p(eu7 eu7Var, String str, ij7 ij7Var, Activity activity) {
         this.a = (byte) 22;
-        this.b = cu7Var;
+        this.b = eu7Var;
         this.c = str;
-        this.d = gj7Var;
+        this.d = ij7Var;
     }
 
     @Override

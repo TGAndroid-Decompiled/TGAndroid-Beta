@@ -1,32 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ViewGroup;
-public final class c58 extends t38 {
-    private Path p3;
-    public final blb q3;
+import android.content.DialogInterface;
+public final class c58 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final u58 b;
 
-    public c58(blb blbVar, Context context) {
-        super(context);
-        this.q3 = blbVar;
-        this.p3 = new Path();
+    public c58(u58 u58Var, byte b) {
+        this.a = b;
+        this.b = u58Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        ViewGroup barView;
-        blb blbVar = this.q3;
-        barView = blbVar.getBarView();
-        RectF rectF = bm.P;
-        rectF.set(bm.X1(blbVar.e1, barView.getLeft() - getLeft(), 0), bm.X1(blbVar.e1, barView.getTop() - getTop(), 0), bm.X1(blbVar.e1, barView.getRight() - getLeft(), getWidth()), bm.X1(blbVar.e1, barView.getBottom() - getTop(), getHeight()));
-        this.p3.rewind();
-        this.p3.addRoundRect(rectF, bm.M(32.0f), bm.M(32.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.p3);
-        super.draw(canvas);
-        canvas.restore();
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        u58 u58Var = this.b;
+        switch (b) {
+            case 0:
+                u58Var.s0(false);
+                return;
+            default:
+                u58Var.s0(false);
+                return;
+        }
     }
 }

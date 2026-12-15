@@ -1,3 +1,3 @@
 package defpackage;
-public interface tuf extends vuf {
+public interface tuf {
 }

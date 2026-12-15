@@ -1,81 +1,81 @@
 package defpackage;
 
-import org.telegram.messenger.support.LongSparseIntArray;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class ue7 implements Runnable {
+import org.telegram.tgnet.tl.TL_account;
+public final class ue7 implements vmc {
     public final byte a;
-    public final mj7 b;
-    public final long c;
-    public final int d;
-    public final int e;
-    public final boolean f;
+    public final oj7 b;
 
-    public ue7(mj7 mj7Var, long j, int i, int i2, boolean z, byte b) {
+    public ue7(oj7 oj7Var, byte b) {
         this.a = b;
-        this.b = mj7Var;
-        this.c = j;
-        this.d = i;
-        this.e = i2;
-        this.f = z;
+        this.b = oj7Var;
     }
 
     @Override
-    public final void run() {
-        long j;
-        int i;
-        switch (this.a) {
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        int i = 0;
+        oj7 oj7Var = this.b;
+        switch (b) {
             case 0:
-                bm.f3(new ue7(this.b, this.c, this.d, this.e, this.f, (byte) 1));
+                Long l = (Long) obj;
+                bm.f3(new ff7(oj7Var, (TL_account.TL_webBrowserSettings) obj2, (byte) 1));
                 return;
-            default:
-                mj7 mj7Var = this.b;
-                uo6 uo6Var = mj7Var.T;
-                long j2 = this.c;
-                TLRPC.Dialog dialog = (TLRPC.Dialog) uo6Var.f(j2);
-                int i2 = this.e;
-                if (dialog != null) {
-                    int i3 = dialog.unread_count;
-                    int i4 = this.d;
-                    if (i4 != 0 && i2 < dialog.top_message) {
-                        int max = Math.max(i3 - i4, 0);
-                        dialog.unread_count = max;
-                        if (i2 != Integer.MIN_VALUE && max > (i = dialog.top_message - i2)) {
-                            dialog.unread_count = i;
-                        }
-                    } else {
-                        dialog.unread_count = 0;
-                    }
-                    boolean z = dialog.unread_mark;
-                    if (z) {
-                        dialog.unread_mark = false;
-                        mj7Var.getMessagesStorage().K1(dialog.id, false);
-                    }
-                    if ((i3 != 0 || z) && dialog.unread_count == 0) {
-                        j = j2;
-                        mj7Var.p2(j, 0L, null);
-                        if (mj7Var.l0()) {
-                            mj7Var.i5(null);
-                            mj7Var.getNotificationCenter().k(3, new Object[0]);
-                        }
-                    } else {
-                        j = j2;
-                    }
-                    mj7Var.getNotificationCenter().k(2, 256);
-                } else {
-                    j = j2;
-                }
-                long j3 = j;
-                if (!this.f) {
-                    mj7Var.getNotificationsController().L(null, j3, 0, i2, false);
-                    LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
-                    longSparseIntArray.put(j3, 0);
-                    mj7Var.getNotificationsController().J(longSparseIntArray);
+            case 1:
+                TL_account.WebBrowserSettings webBrowserSettings = (TL_account.WebBrowserSettings) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (webBrowserSettings instanceof TL_account.TL_webBrowserSettings) {
+                    oj7Var.f5((TL_account.TL_webBrowserSettings) webBrowserSettings);
                     return;
                 }
-                mj7Var.getNotificationsController().L(null, j3, 0, i2, true);
-                LongSparseIntArray longSparseIntArray2 = new LongSparseIntArray(1);
-                longSparseIntArray2.put(j3, -1);
-                mj7Var.getNotificationsController().J(longSparseIntArray2);
+                return;
+            case 2:
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (updates != null) {
+                    oj7Var.Z3(updates, false);
+                }
+                bm.f3(new af7(oj7Var, (byte) 29));
+                return;
+            case 3:
+                TLRPC.Updates updates2 = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                if (updates2 != null) {
+                    oj7Var.Z3(updates2, false);
+                }
+                bm.f3(new ah7(oj7Var, (byte) 2));
+                return;
+            case 4:
+                TL_account.WebBrowserSettings webBrowserSettings2 = (TL_account.WebBrowserSettings) obj;
+                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
+                if (webBrowserSettings2 instanceof TL_account.TL_webBrowserSettings) {
+                    oj7Var.f5((TL_account.TL_webBrowserSettings) webBrowserSettings2);
+                    return;
+                }
+                return;
+            case 5:
+                TLRPC.EmojiGameInfo emojiGameInfo = (TLRPC.EmojiGameInfo) obj;
+                TLRPC.TL_error tL_error5 = (TLRPC.TL_error) obj2;
+                if (emojiGameInfo != null) {
+                    oj7Var.q5 = emojiGameInfo;
+                }
+                ArrayList arrayList = oj7Var.p5;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj3 = arrayList.get(i);
+                    i++;
+                    ((cnc) obj3).a(Boolean.valueOf(oj7Var.q5 instanceof TLRPC.TL_emojiGameDiceInfo));
+                }
+                oj7Var.p5 = null;
+                return;
+            default:
+                TLRPC.Updates updates3 = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error6 = (TLRPC.TL_error) obj2;
+                if (updates3 != null) {
+                    oj7Var.Z3(updates3, false);
+                    return;
+                }
                 return;
         }
     }

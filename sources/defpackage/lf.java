@@ -17,14 +17,14 @@ public final class lf implements Runnable {
     public final Object h;
     public final Object n;
 
-    public lf(int i, long j, ayb aybVar, zmc zmcVar, Activity activity, ArrayList arrayList, HashMap hashMap) {
+    public lf(int i, long j, cyb cybVar, cnc cncVar, Activity activity, ArrayList arrayList, HashMap hashMap) {
         this.a = (byte) 0;
         this.c = i;
         this.b = j;
         this.d = activity;
         this.e = arrayList;
-        this.f = aybVar;
-        this.h = zmcVar;
+        this.f = cybVar;
+        this.h = cncVar;
         this.n = hashMap;
     }
 
@@ -43,82 +43,82 @@ public final class lf implements Runnable {
             case 0:
                 Activity activity = (Activity) obj5;
                 ArrayList arrayList = (ArrayList) obj3;
-                ayb aybVar = (ayb) obj2;
-                zmc zmcVar = (zmc) obj;
+                cyb cybVar = (cyb) obj2;
+                cnc cncVar = (cnc) obj;
                 HashMap hashMap = (HashMap) obj4;
-                long j2 = e7b.v(i, false).m().amount;
+                long j2 = g7b.v(i, false).m().amount;
                 long j3 = this.b;
                 if (j2 < j3) {
                     if (activity != null) {
                         long longValue = ((Long) arrayList.get(0)).longValue();
-                        new z8b(activity, aybVar, j3, 13, si3.r(i, longValue), new tg(zmcVar, hashMap, (byte) 0), longValue).show();
+                        new b9b(activity, cybVar, j3, 13, si3.r(i, longValue), new tg(cncVar, hashMap, (byte) 0), longValue).show();
                         return;
                     }
                     return;
                 }
-                zmcVar.a(hashMap);
+                cncVar.a(hashMap);
                 return;
             case 1:
-                final fb5 fb5Var = (fb5) obj5;
-                final bb5 bb5Var = (bb5) obj3;
+                final ib5 ib5Var = (ib5) obj5;
+                final eb5 eb5Var = (eb5) obj3;
                 final xg2 xg2Var = (xg2) obj2;
                 String str = (String) obj;
-                z85 z85Var = (z85) obj4;
-                fb5Var.h = false;
-                if (bb5Var == null) {
+                b95 b95Var = (b95) obj4;
+                ib5Var.h = false;
+                if (eb5Var == null) {
                     xg2Var.a(null, str);
                     return;
                 }
-                String str2 = bb5Var.e;
-                if (fb5Var.A(bb5Var) && !fb5Var.i(bb5Var)) {
-                    fb5Var.g = bb5Var;
-                    if ("sendTransaction".equals(str2) && bb5Var.f != null && mj7.s1(fb5Var.a).a4.contains(fb5.k(j, i).concat(".transfer"))) {
-                        bb5Var.m = true;
-                        fb5Var.B(bb5Var, z85Var, new zmc() {
+                String str2 = eb5Var.e;
+                if (ib5Var.A(eb5Var) && !ib5Var.i(eb5Var)) {
+                    ib5Var.g = eb5Var;
+                    if ("sendTransaction".equals(str2) && eb5Var.f != null && oj7.s1(ib5Var.a).a4.contains(ib5.k(j, i).concat(".transfer"))) {
+                        eb5Var.m = true;
+                        ib5Var.B(eb5Var, b95Var, new cnc() {
                             @Override
                             public final void a(Object obj6) {
                                 byte b2 = r4;
                                 xg2 xg2Var2 = xg2Var;
-                                bb5 bb5Var2 = bb5Var;
-                                fb5 fb5Var2 = fb5Var;
+                                eb5 eb5Var2 = eb5Var;
+                                ib5 ib5Var2 = ib5Var;
                                 String str3 = (String) obj6;
                                 switch (b2) {
                                     case 0:
-                                        fb5Var2.getClass();
-                                        bb5Var2.m = false;
-                                        fb5Var2.u(bb5Var2);
+                                        ib5Var2.getClass();
+                                        eb5Var2.m = false;
+                                        ib5Var2.u(eb5Var2);
                                         xg2Var2.a(null, str3);
                                         return;
                                     default:
-                                        fb5Var2.u(bb5Var2);
+                                        ib5Var2.u(eb5Var2);
                                         xg2Var2.a(null, str3);
                                         return;
                                 }
                             }
                         });
                         return;
-                    } else if (bb5Var.l < 0 && !"disconnect".equals(str2)) {
-                        xg2Var.a(bb5Var, null);
+                    } else if (eb5Var.l < 0 && !"disconnect".equals(str2)) {
+                        xg2Var.a(eb5Var, null);
                         return;
                     } else {
-                        z85Var.close();
-                        fb5Var.e(bb5Var, false, new zmc() {
+                        b95Var.close();
+                        ib5Var.e(eb5Var, false, new cnc() {
                             @Override
                             public final void a(Object obj6) {
                                 byte b2 = r4;
                                 xg2 xg2Var2 = xg2Var;
-                                bb5 bb5Var2 = bb5Var;
-                                fb5 fb5Var2 = fb5Var;
+                                eb5 eb5Var2 = eb5Var;
+                                ib5 ib5Var2 = ib5Var;
                                 String str3 = (String) obj6;
                                 switch (b2) {
                                     case 0:
-                                        fb5Var2.getClass();
-                                        bb5Var2.m = false;
-                                        fb5Var2.u(bb5Var2);
+                                        ib5Var2.getClass();
+                                        eb5Var2.m = false;
+                                        ib5Var2.u(eb5Var2);
                                         xg2Var2.a(null, str3);
                                         return;
                                     default:
-                                        fb5Var2.u(bb5Var2);
+                                        ib5Var2.u(eb5Var2);
                                         xg2Var2.a(null, str3);
                                         return;
                                 }
@@ -130,20 +130,20 @@ public final class lf implements Runnable {
                 xg2Var.a(null, "Request expired or wallet changed");
                 return;
             case 2:
-                sv7.f(i).k(141, (String) obj5, (TLRPC.InputFile) obj3, (TLRPC.InputEncryptedFile) obj2, (byte[]) obj, (byte[]) obj4, Long.valueOf(j));
+                uv7.f(i).k(141, (String) obj5, (TLRPC.InputFile) obj3, (TLRPC.InputEncryptedFile) obj2, (byte[]) obj, (byte[]) obj4, Long.valueOf(j));
                 return;
             case 3:
-                mj7 mj7Var = (mj7) obj5;
+                oj7 oj7Var = (oj7) obj5;
                 TLRPC.Chat chat = (TLRPC.Chat) obj2;
                 Runnable[] runnableArr = (Runnable[]) obj;
-                aj7 aj7Var = (aj7) obj4;
+                cj7 cj7Var = (cj7) obj4;
                 if (!((boolean[]) obj3)[0]) {
                     if (chat != null) {
-                        mj7Var.getMessagesController().b4(chat, true);
-                        runnableArr[0] = mj7Var.r0(j, i, aj7Var);
+                        oj7Var.getMessagesController().b4(chat, true);
+                        runnableArr[0] = oj7Var.r0(j, i, cj7Var);
                         return;
-                    } else if (aj7Var != null) {
-                        aj7Var.a();
+                    } else if (cj7Var != null) {
+                        cj7Var.a();
                         return;
                     } else {
                         return;
@@ -151,16 +151,16 @@ public final class lf implements Runnable {
                 }
                 return;
             default:
-                mj7 mj7Var2 = (mj7) obj5;
+                oj7 oj7Var2 = (oj7) obj5;
                 TLObject tLObject = (TLObject) obj2;
-                uo6 uo6Var = (uo6) obj;
+                wo6 wo6Var = (wo6) obj;
                 ArrayList arrayList2 = (ArrayList) ((HashMap) obj4).remove((String) obj3);
                 if (arrayList2 != null) {
                     TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
                     if (tLObject instanceof TL_account.webPagePreview) {
                         TL_account.webPagePreview webpagepreview = (TL_account.webPagePreview) tLObject;
-                        mj7Var2.k4(webpagepreview.users, false);
-                        mj7Var2.d4(webpagepreview.chats, false);
+                        oj7Var2.k4(webpagepreview.users, false);
+                        oj7Var2.d4(webpagepreview.chats, false);
                         TLRPC.MessageMedia messageMedia = webpagepreview.media;
                         if (messageMedia instanceof TLRPC.TL_messageMediaWebPage) {
                             tL_messageMediaWebPage = (TLRPC.TL_messageMediaWebPage) messageMedia;
@@ -168,29 +168,29 @@ public final class lf implements Runnable {
                     }
                     if (tL_messageMediaWebPage == null) {
                         for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                            ((bb7) arrayList2.get(i2)).k.media.webpage = new TLRPC.TL_webPageEmpty();
-                            tL_messages_messages.messages.add(((bb7) arrayList2.get(i2)).k);
+                            ((db7) arrayList2.get(i2)).k.media.webpage = new TLRPC.TL_webPageEmpty();
+                            tL_messages_messages.messages.add(((db7) arrayList2.get(i2)).k);
                         }
                     } else {
                         TLRPC.WebPage webPage = tL_messageMediaWebPage.webpage;
                         if (!(webPage instanceof TLRPC.TL_webPage) && !(webPage instanceof TLRPC.TL_webPageEmpty)) {
-                            uo6Var.k(webPage.id, arrayList2);
+                            wo6Var.k(webPage.id, arrayList2);
                         } else {
                             for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                                ((bb7) arrayList2.get(i3)).k.media.webpage = tL_messageMediaWebPage.webpage;
+                                ((db7) arrayList2.get(i3)).k.media.webpage = tL_messageMediaWebPage.webpage;
                                 if (i3 == 0) {
-                                    st5.S(((bb7) arrayList2.get(i3)).k);
+                                    ut5.S(((db7) arrayList2.get(i3)).k);
                                 }
-                                tL_messages_messages.messages.add(((bb7) arrayList2.get(i3)).k);
+                                tL_messages_messages.messages.add(((db7) arrayList2.get(i3)).k);
                             }
                         }
                     }
                     if (!tL_messages_messages.messages.isEmpty()) {
-                        am7 messagesStorage = mj7Var2.getMessagesStorage();
+                        cm7 messagesStorage = oj7Var2.getMessagesStorage();
                         int i4 = this.c;
                         long j4 = this.b;
                         messagesStorage.l1(-2, 0, i4, j4, 0L, tL_messages_messages, false);
-                        mj7Var2.getNotificationCenter().k(52, Long.valueOf(j4), arrayList2);
+                        oj7Var2.getNotificationCenter().k(52, Long.valueOf(j4), arrayList2);
                         return;
                     }
                     return;
@@ -210,13 +210,13 @@ public final class lf implements Runnable {
         this.b = j;
     }
 
-    public lf(mj7 mj7Var, HashMap hashMap, String str, TLObject tLObject, uo6 uo6Var, long j, int i) {
+    public lf(oj7 oj7Var, HashMap hashMap, String str, TLObject tLObject, wo6 wo6Var, long j, int i) {
         this.a = (byte) 4;
-        this.d = mj7Var;
+        this.d = oj7Var;
         this.n = hashMap;
         this.e = str;
         this.f = tLObject;
-        this.h = uo6Var;
+        this.h = wo6Var;
         this.b = j;
         this.c = i;
     }

@@ -1,36 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-public final class ti5 extends tu4 {
-    public final cj5 r;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class ti5 implements Runnable {
+    public final byte a;
+    public final ej5 b;
 
-    public ti5(cj5 cj5Var, Context context, int i) {
-        super(context, i);
-        this.r = cj5Var;
+    public ti5(ej5 ej5Var, byte b) {
+        this.a = b;
+        this.b = ej5Var;
     }
 
     @Override
-    public final void a(jj5 jj5Var) {
-        super.a(jj5Var);
-        this.r.w0();
-    }
-
-    @Override
-    public final void b() {
-        super.b();
-        this.r.w0();
-    }
-
-    @Override
-    public final void c(jj5 jj5Var) {
-        cj5 cj5Var = this.r;
-        if (jj5Var == cj5Var.Y) {
-            cj5Var.Y = null;
+    public final void run() {
+        byte b = this.a;
+        ej5 ej5Var = this.b;
+        switch (b) {
+            case 0:
+                ej5Var.finishFragment();
+                return;
+            case 1:
+                ej5Var.l0();
+                ej5Var.h0();
+                return;
+            case 2:
+                ej5Var.getClass();
+                ej5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                return;
+            default:
+                ej5Var.n.postOnAnimation(new ti5(ej5Var, (byte) 1));
+                return;
         }
-        if (jj5Var == cj5Var.Z) {
-            cj5Var.Z = null;
-        }
-        super.c(jj5Var);
-        cj5Var.w0();
     }
 }

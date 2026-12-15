@@ -1,17 +1,14 @@
 package defpackage;
-public final class ovd implements gz7 {
-    public static final ovd a = new Object();
+public abstract class ovd {
+    public static final fvd a = new Object();
+    public static final fvd b;
 
     static {
-        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+        fvd fvdVar = null;
+        try {
+            fvdVar = (fvd) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        b = fvdVar;
     }
 }

@@ -183,13 +183,13 @@ public final class a8 extends AnimatorListenerAdapter {
                     f4 = 0.0f;
                 }
                 ts0Var.x = f4;
-                etc etcVar = ts0Var.r;
+                gtc gtcVar = ts0Var.r;
                 if (z4) {
                     f = 0.0f;
                 } else {
                     f = -42.0f;
                 }
-                etcVar.setTranslationY(bm.M(f));
+                gtcVar.setTranslationY(bm.M(f));
                 ds0 ds0Var = ts0Var.n;
                 if (z4) {
                     f3 = 42.0f;
@@ -198,7 +198,7 @@ public final class a8 extends AnimatorListenerAdapter {
                 return;
             case 7:
                 ps0 ps0Var = (ps0) obj;
-                wjc wjcVar = ps0Var.h;
+                yjc yjcVar = ps0Var.h;
                 hs0 hs0Var = ps0Var.f;
                 ks0 ks0Var = ps0Var.w;
                 ps0Var.b = false;
@@ -207,11 +207,11 @@ public final class a8 extends AnimatorListenerAdapter {
                     int i2 = ps0Var.e;
                     ps0Var.d = i2;
                     ps0Var.a0.E = i2;
-                    hoa.E(i2);
+                    joa.E(i2);
                 }
                 int b2 = ks0Var.b();
                 if (z5) {
-                    wjcVar.x1(ps0Var.d);
+                    yjcVar.x1(ps0Var.d);
                     hs0Var.d0();
                     if (ks0Var.b() == b2) {
                         bm.Y3(hs0Var);
@@ -225,7 +225,7 @@ public final class a8 extends AnimatorListenerAdapter {
                     if (z5 && (m = ps0Var.s.m(i3)) != null) {
                         ps0Var.U = m.getTop();
                     }
-                    wjcVar.g1(ps0Var.T, (-hs0Var.getPaddingTop()) + ps0Var.U);
+                    yjcVar.g1(ps0Var.T, (-hs0Var.getPaddingTop()) + ps0Var.U);
                 }
                 super.onAnimationEnd(animator);
                 return;
@@ -441,7 +441,7 @@ public final class a8 extends AnimatorListenerAdapter {
                 return;
             case 27:
                 z73 z73Var = (z73) obj;
-                kd9 kd9Var = z73Var.n;
+                md9 md9Var = z73Var.n;
                 z73Var.k();
                 z73Var.l();
                 boolean z9 = this.b;
@@ -457,17 +457,17 @@ public final class a8 extends AnimatorListenerAdapter {
                     z73Var.k = true;
                     z73Var.a.invalidate();
                 }
-                kd9Var.setCustomEmojiEnterProgress(Utilities.i(z73Var.j, 1.0f, 0.0f));
+                md9Var.setCustomEmojiEnterProgress(Utilities.i(z73Var.j, 1.0f, 0.0f));
                 if (!z9) {
-                    kd9Var.setImportantForAccessibility(0);
-                    kd9Var.setSkipDraw(false);
+                    md9Var.setImportantForAccessibility(0);
+                    md9Var.setSkipDraw(false);
                     z73Var.f();
                     Runtime.getRuntime().gc();
                     byte b4 = z73Var.z;
                     if (b4 == 4 || b4 == 5) {
                         z = false;
                     }
-                    kd9Var.setCustomEmojiReactionsBackground(z);
+                    md9Var.setCustomEmojiReactionsBackground(z);
                 }
                 z73Var.D = false;
                 return;
@@ -487,7 +487,7 @@ public final class a8 extends AnimatorListenerAdapter {
                         v14Var.setBackground(null);
                         return;
                     } else if (v14Var.getBackground() == null) {
-                        v14Var.setBackground(eyb.V(y14Var.k(), 8, 8));
+                        v14Var.setBackground(gyb.V(y14Var.k(), 8, 8));
                         return;
                     } else {
                         return;

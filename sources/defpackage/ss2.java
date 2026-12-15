@@ -3,7 +3,7 @@ package defpackage;
 import android.os.Bundle;
 import java.util.ArrayList;
 import java.util.HashMap;
-public final class ss2 implements s2a {
+public final class ss2 implements u2a {
     public final byte a;
     public final Object b;
 
@@ -31,12 +31,12 @@ public final class ss2 implements s2a {
                 ht4 ht4Var = (ht4) obj;
                 do {
                 } while (ht4.u(ht4Var.t()));
-                ht4Var.L.e(o96.ON_STOP);
+                ht4Var.L.e(q96.ON_STOP);
                 return new Bundle();
             case 2:
                 return ((iu4) obj).Y();
             default:
-                return m2a.a((m2a) obj);
+                return o2a.a((o2a) obj);
         }
     }
 }

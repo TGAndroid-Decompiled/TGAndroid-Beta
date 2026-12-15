@@ -1,151 +1,174 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
+import android.os.Looper;
+import android.util.SparseIntArray;
+import com.google.android.gms.cast.MediaInfo;
+import com.google.android.gms.common.api.internal.BasePendingResult;
 import j$.util.DesugarCollections;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.regex.Pattern;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class j07 extends c4 {
-    public static final Parcelable.Creator<j07> CREATOR = new bwd((byte) 14);
-    public String a;
-    public String b;
-    public int c;
-    public String d;
-    public i07 e;
-    public int f;
-    public ArrayList h;
-    public int n;
-    public long r;
-    public boolean s;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+public final class j07 {
+    public long b;
+    public final xi9 c;
+    public final xqf f;
+    public BasePendingResult k;
+    public BasePendingResult l;
+    public final Set m = DesugarCollections.synchronizedSet(new HashSet());
+    public final el6 a = new el6("MediaQueue", null);
+    public ArrayList d = new ArrayList();
+    public final SparseIntArray e = new SparseIntArray();
+    public final ArrayList g = new ArrayList();
+    public final ArrayDeque h = new ArrayDeque(20);
+    public final di9 i = new di9(Looper.getMainLooper(), (byte) 3);
+    public final xz3 j = new xz3(this, (byte) 4);
 
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            if (!TextUtils.isEmpty(this.a)) {
-                jSONObject.put("id", this.a);
+    public j07(xi9 xi9Var) {
+        this.c = xi9Var;
+        xi9Var.p(new wqf(this, (byte) 1));
+        this.f = new xqf(this);
+        this.b = d();
+        c();
+    }
+
+    public static void a(j07 j07Var) {
+        SparseIntArray sparseIntArray = j07Var.e;
+        sparseIntArray.clear();
+        for (int i = 0; i < j07Var.d.size(); i++) {
+            sparseIntArray.put(((Integer) j07Var.d.get(i)).intValue(), i);
+        }
+    }
+
+    public final void b() {
+        h();
+        this.d.clear();
+        this.e.clear();
+        this.f.evictAll();
+        this.g.clear();
+        this.i.removeCallbacks(this.j);
+        this.h.clear();
+        BasePendingResult basePendingResult = this.l;
+        if (basePendingResult != null) {
+            basePendingResult.c();
+            this.l = null;
+        }
+        BasePendingResult basePendingResult2 = this.k;
+        if (basePendingResult2 != null) {
+            basePendingResult2.c();
+            this.k = null;
+        }
+        f();
+        e();
+    }
+
+    public final void c() {
+        BasePendingResult basePendingResult;
+        BasePendingResult basePendingResult2;
+        n7f.e("Must be called from the main thread.");
+        if (this.b != 0 && (basePendingResult = this.l) == null) {
+            if (basePendingResult != null) {
+                basePendingResult.c();
+                this.l = null;
             }
-            if (!TextUtils.isEmpty(this.b)) {
-                jSONObject.put("entity", this.b);
+            BasePendingResult basePendingResult3 = this.k;
+            if (basePendingResult3 != null) {
+                basePendingResult3.c();
+                this.k = null;
             }
-            switch (this.c) {
-                case 1:
-                    jSONObject.put("queueType", "ALBUM");
-                    break;
-                case 2:
-                    jSONObject.put("queueType", "PLAYLIST");
-                    break;
-                case 3:
-                    jSONObject.put("queueType", "AUDIOBOOK");
-                    break;
-                case 4:
-                    jSONObject.put("queueType", "RADIO_STATION");
-                    break;
-                case 5:
-                    jSONObject.put("queueType", "PODCAST_SERIES");
-                    break;
-                case 6:
-                    jSONObject.put("queueType", "TV_SERIES");
-                    break;
-                case 7:
-                    jSONObject.put("queueType", "VIDEO_PLAYLIST");
-                    break;
-                case 8:
-                    jSONObject.put("queueType", "LIVE_TV");
-                    break;
-                case 9:
-                    jSONObject.put("queueType", "MOVIE");
-                    break;
+            xi9 xi9Var = this.c;
+            xi9Var.getClass();
+            n7f.e("Must be called from the main thread.");
+            if (!xi9Var.w()) {
+                basePendingResult2 = xi9.t();
+            } else {
+                uld uldVar = new uld(xi9Var);
+                xi9.x(uldVar);
+                basePendingResult2 = uldVar;
             }
-            if (!TextUtils.isEmpty(this.d)) {
-                jSONObject.put("name", this.d);
+            this.l = basePendingResult2;
+            basePendingResult2.i(new elf(this, (byte) 0));
+        }
+    }
+
+    public final long d() {
+        int i;
+        q67 e = this.c.e();
+        if (e != null) {
+            MediaInfo mediaInfo = e.a;
+            if (mediaInfo == null) {
+                i = -1;
+            } else {
+                i = mediaInfo.b;
             }
-            i07 i07Var = this.e;
-            if (i07Var != null) {
-                jSONObject.put("containerMetadata", i07Var.b());
-            }
-            String b = s4f.b(Integer.valueOf(this.f));
-            if (b != null) {
-                jSONObject.put("repeatMode", b);
-            }
-            ArrayList arrayList = this.h;
-            if (arrayList != null && !arrayList.isEmpty()) {
-                JSONArray jSONArray = new JSONArray();
-                ArrayList arrayList2 = this.h;
-                int size = arrayList2.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList2.get(i);
-                    i++;
-                    jSONArray.put(((k07) obj).c());
+            int i2 = e.e;
+            int i3 = e.f;
+            int i4 = e.x;
+            if (i2 == 1) {
+                if (i3 != 1) {
+                    if (i3 != 2) {
+                        if (i3 != 3) {
+                            return 0L;
+                        }
+                    } else if (i != 2) {
+                        return 0L;
+                    }
                 }
-                jSONObject.put("items", jSONArray);
-            }
-            jSONObject.put("startIndex", this.n);
-            long j = this.r;
-            if (j != -1) {
-                Pattern pattern = ef1.a;
-                jSONObject.put("startTime", j / 1000.0d);
-            }
-            jSONObject.put("shuffle", this.s);
-        } catch (JSONException unused) {
-        }
-        return jSONObject;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof j07) {
-                j07 j07Var = (j07) obj;
-                if (TextUtils.equals(this.a, j07Var.a) && TextUtils.equals(this.b, j07Var.b) && this.c == j07Var.c && TextUtils.equals(this.d, j07Var.d) && j6f.a(this.e, j07Var.e) && this.f == j07Var.f && j6f.a(this.h, j07Var.h) && this.n == j07Var.n && this.r == j07Var.r && this.s == j07Var.s) {
-                    return true;
+                if (i4 == 0) {
+                    return 0L;
                 }
-                return false;
             }
-            return false;
+            return e.b;
         }
-        return true;
+        return 0L;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(this.c), this.d, this.e, Integer.valueOf(this.f), this.h, Integer.valueOf(this.n), Long.valueOf(this.r), Boolean.valueOf(this.s)});
+    public final void e() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
+            }
+        }
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        List unmodifiableList;
-        int r = o9f.r(parcel, 20293);
-        o9f.l(parcel, 2, this.a);
-        o9f.l(parcel, 3, this.b);
-        int i2 = this.c;
-        o9f.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        o9f.l(parcel, 5, this.d);
-        o9f.k(parcel, 6, this.e, i);
-        int i3 = this.f;
-        o9f.q(parcel, 7, 4);
-        parcel.writeInt(i3);
-        ArrayList arrayList = this.h;
-        if (arrayList == null) {
-            unmodifiableList = null;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
+    public final void f() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
+            }
         }
-        o9f.p(parcel, 8, unmodifiableList);
-        int i4 = this.n;
-        o9f.q(parcel, 9, 4);
-        parcel.writeInt(i4);
-        long j = this.r;
-        o9f.q(parcel, 10, 8);
-        parcel.writeLong(j);
-        boolean z = this.s;
-        o9f.q(parcel, 11, 4);
-        parcel.writeInt(z ? 1 : 0);
-        o9f.s(parcel, r);
+    }
+
+    public final void g() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
+            }
+        }
+    }
+
+    public final void h() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
+            }
+        }
     }
 }

@@ -19,19 +19,19 @@ public final class i64 extends e {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
         this.simpleActionBar.setActionBarMenuOnItemClick(new ui2(this, (byte) 15));
-        this.simpleActionBar.setTitle(ii6.M0(2131743539, null));
+        this.simpleActionBar.setTitle(ki6.M0(2131743539, null));
         FrameLayout frameLayout = new FrameLayout(context);
         e64 e64Var = new e64(this, new la2(this, (byte) 27), new hx3(this, (byte) 7), null);
         this.f = e64Var;
         e64Var.y1();
         this.f.setSectionsDrawBackground(true);
-        frameLayout.addView(this.f, j3f.e(-1, -1, 119));
+        frameLayout.addView(this.f, l3f.e(-1, -1, 119));
         this.fragmentView = frameLayout;
         return frameLayout;
     }
 
     @Override
-    public final eg9 getListViewForSimpleGlass() {
+    public final gg9 getListViewForSimpleGlass() {
         return this.f;
     }
 

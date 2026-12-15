@@ -1,31 +1,23 @@
 package defpackage;
+public final class kl9 implements qv7 {
+    public final uv7 a;
+    public final int b;
+    public final boolean c;
+    public final cnc d;
 
-import android.os.Bundle;
-import org.telegram.tgnet.tl.TL_stars;
-public final class kl9 extends gw1 {
-    public boolean Yd;
-    public final TL_stars.TL_starGiftUnique Zd;
-    public final long ae;
-
-    public kl9(Bundle bundle, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j) {
-        super(bundle);
-        this.Zd = tL_starGiftUnique;
-        this.ae = j;
-        this.Yd = false;
+    public kl9(uv7 uv7Var, int i, boolean z, cnc cncVar) {
+        this.a = uv7Var;
+        this.b = i;
+        this.c = z;
+        this.d = cncVar;
     }
 
     @Override
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (!this.Yd) {
-            this.Yd = true;
-            e41 O = m41.b0(this).O(this.Zd.getDocument(), ii6.M0(2131752860, null), ii6.a0(null, null, 2131752861, si3.r(this.currentAccount, this.ae)));
-            O.s = false;
-            O.j();
-            rn4 rn4Var = this.L9;
-            if (rn4Var != null) {
-                rn4Var.c(true);
-            }
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        this.a.n(this, uv7.I3);
+        km9 f0 = km9.f0(this.b, this.c);
+        if (f0 != null) {
+            this.d.a(f0);
         }
     }
 }

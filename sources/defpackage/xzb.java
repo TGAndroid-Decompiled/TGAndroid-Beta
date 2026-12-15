@@ -1,12 +1,13 @@
 package defpackage;
+public final class xzb extends ve3 {
+    public final a1c F;
 
-import android.view.MotionEvent;
-public final class xzb extends vwa {
+    public xzb(a1c a1cVar) {
+        this.F = a1cVar;
+    }
+
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (getParent() != null) {
-            getParent().requestDisallowInterceptTouchEvent(true);
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    public final void P(hh9 hh9Var) {
+        this.F.w0.m1();
     }
 }

@@ -1,103 +1,86 @@
 package defpackage;
 
-import org.telegram.ui.Dictation.DictationAsr;
-public final class byc implements zmc {
+import java.util.Locale;
+public final class byc implements Runnable {
     public final byte a;
-    public final hyc b;
-    public final String[] c;
+    public final jyc b;
 
-    public byc(hyc hycVar, String[] strArr, byte b) {
+    public byc(jyc jycVar, byte b) {
         this.a = b;
-        this.b = hycVar;
-        this.c = strArr;
+        this.b = jycVar;
     }
 
     @Override
-    public final void a(Object obj) {
-        cr3 cr3Var;
-        boolean z;
-        cr3 cr3Var2;
-        kyc kycVar;
+    public final void run() {
+        String str;
+        String str2;
+        long j;
         byte b = this.a;
-        boolean z2 = true;
-        String[] strArr = this.c;
-        hyc hycVar = this.b;
-        Integer num = (Integer) obj;
+        boolean z = true;
+        jyc jycVar = this.b;
         switch (b) {
             case 0:
-                if (num.intValue() == 0) {
-                    DictationAsr.s0(true);
+                jycVar.i(true);
+                return;
+            case 1:
+                if (jycVar.c == 2) {
+                    if (jycVar.y == 0) {
+                        cg4.l("VoiceLive: SELF-CHECK FAILED: no PCM from the recorder tap 1.5 s after lock (neither MediaController nor AudioCapture fed it)");
+                        return;
+                    }
+                    StringBuilder sb = new StringBuilder("VoiceLive: self-check ok: chunks=");
+                    sb.append(jycVar.y);
+                    sb.append(" in=");
+                    sb.append(jycVar.w);
+                    sb.append("B out=");
+                    sb.append(jycVar.x);
+                    sb.append("B (ratio ");
+                    if (jycVar.x > 0) {
+                        str = String.format(Locale.US, "%.2f", Double.valueOf(jycVar.w / jycVar.x));
+                    } else {
+                        str = "-";
+                    }
+                    sb.append(str);
+                    sb.append(", expect 3.00 at 48 kHz) source=");
+                    if (jycVar.F == 2) {
+                        str2 = "AudioRecorderV2";
+                    } else {
+                        str2 = "none";
+                    }
+                    ss9.r(str2, sb);
                     return;
                 }
-                String str = strArr[num.intValue() - 1];
-                jp3 Z = DictationAsr.Z(str);
-                if (Z == null || DictationAsr.D(Z)) {
-                    z2 = false;
+                return;
+            case 2:
+                if (jycVar.c == 2) {
+                    jycVar.x();
+                    return;
                 }
-                DictationAsr.r0(str);
-                DictationAsr.v(Z, str);
-                if (z2 && hycVar.c == 2 && hycVar.b0 == null && hycVar.j0 == null) {
-                    hycVar.Q.clear();
-                    hycVar.r();
+                return;
+            case 3:
+                jycVar.v();
+                gw1 gw1Var = jycVar.b.a.E3;
+                if (gw1Var != null) {
+                    gw1Var.presentFragment(new oya());
+                    return;
                 }
-                String L = zp3.L(str);
-                hycVar.q0 = L;
-                yxc yxcVar = hycVar.O;
-                if (yxcVar != null) {
-                    yxcVar.setLanguage(L);
-                }
-                if (hycVar.c == 2 && (cr3Var = hycVar.f) != null) {
-                    cr3Var.m(str);
-                }
-                hycVar.x();
                 return;
             default:
-                hycVar.getClass();
-                if (num.intValue() == 0) {
-                    DictationAsr.s0(true);
-                    return;
-                }
-                String str2 = strArr[num.intValue() - 1];
-                jp3 Z2 = DictationAsr.Z(str2);
-                if (Z2 != null && !DictationAsr.D(Z2)) {
-                    z = true;
-                } else {
+                if (jycVar.c != 4) {
                     z = false;
                 }
-                DictationAsr.r0(str2);
-                DictationAsr.v(Z2, str2);
-                if (z && hycVar.c == 2 && (kycVar = hycVar.h) != null) {
-                    hycVar.n = "";
-                    if (kycVar.S1) {
-                        kycVar.A1 = null;
+                jycVar.j("field send preview", false);
+                ayc aycVar = jycVar.O;
+                if (aycVar != null) {
+                    kwc kwcVar = new kwc(jycVar, aycVar, (byte) 2);
+                    if (z) {
+                        j = 470;
+                    } else {
+                        j = 60;
                     }
-                    kycVar.n0 = "";
-                    kycVar.B1 = -1;
-                    kycVar.o0 = null;
-                    kycVar.r0.clear();
-                    kycVar.X0 = true;
-                    kycVar.G0 = 0.0f;
-                    kycVar.F0 = 0.0f;
-                    kycVar.H0 = 0.0f;
-                    kycVar.I0 = 0.0f;
-                    kycVar.K0 = -1.0f;
-                    kycVar.J0 = -1.0f;
-                    kycVar.M0 = -1.0f;
-                    kycVar.O0 = false;
-                    kycVar.V0 = 0L;
-                    kycVar.W0 = 0.0f;
-                    kycVar.D0 = true;
-                    kycVar.c1 = true;
-                    kycVar.invalidate();
+                    bm.g3(kwcVar, j);
+                    return;
                 }
-                kyc kycVar2 = hycVar.h;
-                if (kycVar2 != null) {
-                    kycVar2.setLanguage(zp3.L(str2));
-                }
-                if (hycVar.c == 2 && (cr3Var2 = hycVar.f) != null) {
-                    cr3Var2.m(str2);
-                }
-                hycVar.x();
                 return;
         }
     }

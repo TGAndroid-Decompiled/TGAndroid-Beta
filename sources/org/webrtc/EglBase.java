@@ -74,7 +74,7 @@ public interface EglBase {
                 this.openGlesVersion = i;
                 return this;
             }
-            hi6.j(jo4.n(i, "OpenGL ES version ", " not supported"));
+            ji6.j(jo4.n(i, "OpenGL ES version ", " not supported"));
             return null;
         }
 

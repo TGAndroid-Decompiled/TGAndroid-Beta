@@ -167,7 +167,7 @@ public final class Instance {
                 this.password = str4;
             } else if (bArr != null) {
                 this.username = "reflector";
-                this.password = pmc.g0(bArr);
+                this.password = smc.g0(bArr);
             } else {
                 this.username = null;
                 this.password = null;
@@ -280,7 +280,7 @@ public final class Instance {
         if (instance != null) {
             return;
         }
-        trb.b("tgvoip version is not set");
+        vrb.b("tgvoip version is not set");
     }
 
     public static void destroyInstance() {

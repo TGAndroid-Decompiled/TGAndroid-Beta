@@ -102,7 +102,7 @@ public class EglThread implements RenderSynchronizer.Listener {
         if (context instanceof EglBase10.Context) {
             return new EglBase10Impl.EglConnection(((EglBase10.Context) context).getRawContext(), iArr);
         }
-        hi6.j("Unrecognized Context");
+        ji6.j("Unrecognized Context");
         return null;
     }
 
@@ -142,7 +142,7 @@ public class EglThread implements RenderSynchronizer.Listener {
         if (eglConnection instanceof EglBase10Impl.EglConnection) {
             return new EglBase10Impl((EglBase10Impl.EglConnection) eglConnection);
         }
-        hi6.j("Unrecognized EglConnection");
+        ji6.j("Unrecognized EglConnection");
         return null;
     }
 

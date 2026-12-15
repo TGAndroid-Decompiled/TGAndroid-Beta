@@ -30,7 +30,7 @@ import org.telegram.tgnet.tl.TL_stats;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.TwoStepVerificationActivity;
-public final class vk1 extends iua implements xxb {
+public final class vk1 extends kua implements zxb {
     public static vk1 t1;
     public static HashMap u1;
     public final o61 A0;
@@ -52,17 +52,17 @@ public final class vk1 extends iua implements xxb {
     public boolean Q0;
     public int R0;
     public Runnable S0;
-    public final qz8 T0;
+    public final sz8 T0;
     public int U0;
     public int V0;
     public int W0;
-    public final yjc X0;
+    public final akc X0;
     public final FrameLayout Y0;
     public DecimalFormat Z0;
     public final rk1 a1;
     public final boolean b1;
     public final boolean c1;
-    public final m45 d1;
+    public final o45 d1;
     public SpannableStringBuilder e1;
     public final ak1 f1;
     public double g1;
@@ -70,11 +70,11 @@ public final class vk1 extends iua implements xxb {
     public a i1;
     public boolean j1;
     public boolean k1;
-    public fbb l1;
-    public final tbb m0;
-    public fbb m1;
-    public final ayb n0;
-    public fbb n1;
+    public hbb l1;
+    public final vbb m0;
+    public hbb m1;
+    public final cyb n0;
+    public hbb n1;
     public final int o0;
     public boolean o1;
     public final long p0;
@@ -93,7 +93,7 @@ public final class vk1 extends iua implements xxb {
     public final jo y0;
     public final jo z0;
 
-    public vk1(Activity activity, tbb tbbVar, int i, long j, ayb aybVar, m45 m45Var, boolean z, boolean z2) {
+    public vk1(Activity activity, vbb vbbVar, int i, long j, cyb cybVar, o45 o45Var, boolean z, boolean z2) {
         super(activity);
         this.D0 = TL_stars.StarsAmount.ofStars(0L);
         this.H0 = new ip2[1];
@@ -104,21 +104,21 @@ public final class vk1 extends iua implements xxb {
         this.j1 = false;
         this.k1 = false;
         this.o1 = false;
-        String M0 = ii6.M0(2131748095, null);
+        String M0 = ki6.M0(2131748095, null);
         sk1 sk1Var = new sk1();
         sk1Var.a = false;
         sk1Var.b = "TON";
         sk1Var.h = "XTR";
         sk1Var.c = M0;
         this.p1 = sk1Var;
-        String M02 = ii6.M0(2131748094, null);
+        String M02 = ki6.M0(2131748094, null);
         sk1 sk1Var2 = new sk1();
         sk1Var2.a = false;
         sk1Var2.b = "TON";
         sk1Var2.h = "XTR";
         sk1Var2.c = M02;
         this.q1 = sk1Var2;
-        String M03 = ii6.M0(2131748093, null);
+        String M03 = ki6.M0(2131748093, null);
         sk1 sk1Var3 = new sk1();
         sk1Var3.a = false;
         sk1Var3.b = "TON";
@@ -126,7 +126,7 @@ public final class vk1 extends iua implements xxb {
         sk1Var3.c = M03;
         this.r1 = sk1Var3;
         this.s1 = new zj1(this, (byte) 7);
-        this.d1 = m45Var;
+        this.d1 = o45Var;
         this.b1 = z;
         this.c1 = z2;
         DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
@@ -136,23 +136,23 @@ public final class vk1 extends iua implements xxb {
         decimalFormat.setMinimumFractionDigits(2);
         this.Z0.setMaximumFractionDigits(12);
         this.Z0.setGroupingUsed(false);
-        this.m0 = tbbVar;
-        this.n0 = aybVar;
+        this.m0 = vbbVar;
+        this.n0 = cybVar;
         this.o0 = i;
         this.p0 = j;
         long j2 = -j;
-        TLRPC.Chat M04 = mj7.s1(i).M0(Long.valueOf(j2));
+        TLRPC.Chat M04 = oj7.s1(i).M0(Long.valueOf(j2));
         if (M04 != null) {
             this.r0 = M04.level;
         }
-        mj7.s1(i).G0().a(j, new ah2(this, (byte) 15));
+        oj7.s1(i).G0().a(j, new ah2(this, (byte) 15));
         I(false);
         if (z) {
             TLRPC.TL_payments_getStarsRevenueStats tL_payments_getStarsRevenueStats = new TLRPC.TL_payments_getStarsRevenueStats();
-            tL_payments_getStarsRevenueStats.dark = eyb.I.o();
+            tL_payments_getStarsRevenueStats.dark = gyb.I.o();
             tL_payments_getStarsRevenueStats.ton = true;
-            tL_payments_getStarsRevenueStats.peer = mj7.s1(i).j1(j);
-            TLRPC.ChatFull N0 = mj7.s1(i).N0(j2);
+            tL_payments_getStarsRevenueStats.peer = oj7.s1(i).j1(j);
+            TLRPC.ChatFull N0 = oj7.s1(i).N0(j2);
             if (N0 != null) {
                 boolean z3 = N0.restricted_sponsored;
                 this.j1 = z3;
@@ -160,74 +160,74 @@ public final class vk1 extends iua implements xxb {
             }
             ConnectionsManager.getInstance(i).sendRequest(tL_payments_getStarsRevenueStats, new dk1(this, (byte) 1), null, null, 0, Integer.MAX_VALUE, 1, true);
         }
-        TLRPC.Chat M05 = mj7.s1(i).M0(Long.valueOf(j2));
-        this.s0 = bm.G2(bm.Q2(ii6.a0(null, null, 2131748110, 50), -1, 3, new xw0(tbbVar, activity, aybVar, (byte) 20), aybVar), true);
-        this.t0 = bm.G2(bm.Q2(ii6.M0(mj7.s1(i).n4.c3.f ? 2131748116 : 2131748114, null), -1, 3, new zj1(this, (byte) 0), null), true);
-        this.u0 = bm.G2(bm.Q2(ii6.M0(z2 ? z ? 2131748090 : 2131748092 : 2131748088, null), -1, 3, new ak1(this, z2 ? z ? 2131748089 : 2131748091 : 2131748087, (byte) 0), aybVar), true);
-        this.v0 = bm.G2(bm.Q2(ii6.M0(bf2.V(M05) ? 2131748083 : 2131748082, null), -1, 0, new zj1(this, (byte) 1), null), true);
+        TLRPC.Chat M05 = oj7.s1(i).M0(Long.valueOf(j2));
+        this.s0 = bm.G2(bm.Q2(ki6.a0(null, null, 2131748110, 50), -1, 3, new xw0(vbbVar, activity, cybVar, (byte) 20), cybVar), true);
+        this.t0 = bm.G2(bm.Q2(ki6.M0(oj7.s1(i).n4.c3.f ? 2131748116 : 2131748114, null), -1, 3, new zj1(this, (byte) 0), null), true);
+        this.u0 = bm.G2(bm.Q2(ki6.M0(z2 ? z ? 2131748090 : 2131748092 : 2131748088, null), -1, 3, new ak1(this, z2 ? z ? 2131748089 : 2131748091 : 2131748087, (byte) 0), cybVar), true);
+        this.v0 = bm.G2(bm.Q2(ki6.M0(bf2.V(M05) ? 2131748083 : 2131748082, null), -1, 0, new zj1(this, (byte) 1), null), true);
         setCommonInsetsManagedExternally(true);
-        setGeometry(new yi9(this));
-        this.T0 = new qz8((byte) 9, activity, this);
-        rk1 rk1Var = new rk1(this, activity, i, j, tbbVar.getClassGuid(), new zj1(this, (byte) 2), aybVar);
+        setGeometry(new aj9(this));
+        this.T0 = new sz8((byte) 9, activity, this);
+        rk1 rk1Var = new rk1(this, activity, i, j, vbbVar.getClassGuid(), new zj1(this, (byte) 2), cybVar);
         this.a1 = rk1Var;
         u1 u1Var = new u1((byte) 3, activity, false);
         this.w0 = u1Var;
         u1Var.setOrientation(1);
-        int i2 = eyb.X5;
-        gzb.h(i2, aybVar, u1Var);
+        int i2 = gyb.X5;
+        izb.h(i2, cybVar, u1Var);
         u1Var.setPadding(0, 0, 0, bm.M(17.0f));
         jo joVar = new jo(activity, false, true, true);
         this.y0 = joVar;
         joVar.setTypeface(bm.o());
-        int i3 = eyb.A6;
-        gzb.U(joVar, i3, aybVar);
+        int i3 = gyb.A6;
+        izb.U(joVar, i3, cybVar);
         joVar.setTextSize(bm.M(32.0f));
         joVar.setGravity(17);
         this.x0 = new RelativeSizeSpan(0.6770833f);
-        u1Var.addView(joVar, j3f.t(-1, 38, 49, 22, 15, 22, 0));
+        u1Var.addView(joVar, l3f.t(-1, 38, 49, 22, 15, 22, 0));
         jo joVar2 = new jo(activity, true, true, true);
         this.z0 = joVar2;
         joVar2.setGravity(17);
-        int i4 = eyb.s6;
-        gzb.U(joVar2, i4, aybVar);
+        int i4 = gyb.s6;
+        izb.U(joVar2, i4, cybVar);
         joVar2.setTextSize(bm.M(14.0f));
-        u1Var.addView(joVar2, j3f.d(-1, 17.0f, 49, 22.0f, 4.0f, 22.0f, 0.0f));
-        o61 o61Var = new o61(aybVar, activity, true);
+        u1Var.addView(joVar2, l3f.d(-1, 17.0f, 49, 22.0f, 4.0f, 22.0f, 0.0f));
+        o61 o61Var = new o61(cybVar, activity, true);
         o61Var.setRoundRadius(24);
         this.A0 = o61Var;
-        o61Var.setEnabled(mj7.s1(i).n4.c3.f);
-        o61Var.i(ii6.M0(2131748062, null), false, true);
+        o61Var.setEnabled(oj7.s1(i).n4.c3.f);
+        o61Var.i(ki6.M0(2131748062, null), false, true);
         o61Var.setVisibility(8);
-        o61Var.setOnClickListener(new fd1(this, tbbVar, (byte) 3));
-        u1Var.addView(o61Var, j3f.d(-1, 48.0f, 55, 18.0f, 13.0f, 18.0f, 0.0f));
+        o61Var.setOnClickListener(new fd1(this, vbbVar, (byte) 3));
+        u1Var.addView(o61Var, l3f.d(-1, 48.0f, 55, 18.0f, 13.0f, 18.0f, 0.0f));
         u1 u1Var2 = new u1((byte) 4, activity, false);
         this.C0 = u1Var2;
         u1Var2.setOrientation(1);
-        gzb.h(i2, aybVar, u1Var2);
+        izb.h(i2, cybVar, u1Var2);
         u1Var2.setPadding(0, 0, 0, bm.M(17.0f));
         jo joVar3 = new jo(activity, false, true, true);
         this.E0 = joVar3;
         joVar3.setTypeface(bm.o());
-        gzb.U(joVar3, i3, aybVar);
+        izb.U(joVar3, i3, cybVar);
         joVar3.setTextSize(bm.M(32.0f));
         joVar3.setGravity(17);
         new RelativeSizeSpan(0.6770833f);
-        u1Var2.addView(joVar3, j3f.t(-1, 38, 49, 22, 15, 22, 0));
+        u1Var2.addView(joVar3, l3f.t(-1, 38, 49, 22, 15, 22, 0));
         jo joVar4 = new jo(activity, true, true, true);
         this.F0 = joVar4;
         joVar4.setGravity(17);
-        gzb.U(joVar4, i4, aybVar);
+        izb.U(joVar4, i4, cybVar);
         joVar4.setTextSize(bm.M(14.0f));
-        u1Var2.addView(joVar4, j3f.d(-1, 17.0f, 49, 22.0f, 4.0f, 22.0f, 0.0f));
+        u1Var2.addView(joVar4, l3f.d(-1, 17.0f, 49, 22.0f, 4.0f, 22.0f, 0.0f));
         fu0 fu0Var = new fu0((byte) 1, activity, this);
         this.K0 = fu0Var;
         fu0Var.setVisibility(8);
-        fu0Var.setText(ii6.M0(2131752928, null));
+        fu0Var.setText(ki6.M0(2131752928, null));
         fu0Var.setLeftPadding(bm.M(36.0f));
         gu0 gu0Var = new gu0(activity, (byte) 1);
         this.O0 = gu0Var;
         gu0Var.setFocusable(false);
-        gzb.X(gu0Var, i3, aybVar);
+        izb.X(gu0Var, i3, cybVar);
         gu0Var.setCursorSize(bm.M(20.0f));
         gu0Var.setCursorWidth(1.5f);
         gu0Var.setBackground(null);
@@ -237,9 +237,9 @@ public final class vk1 extends iua implements xxb {
         gu0Var.setPadding(bm.M(6.0f), M, M, M);
         gu0Var.setInputType(2);
         gu0Var.setTypeface(Typeface.DEFAULT);
-        gzb.C(gu0Var, eyb.fg, aybVar);
-        gzb.l(gu0Var, 36, eyb.gg, aybVar);
-        gu0Var.setGravity(ii6.a0 ? 5 : 3);
+        izb.C(gu0Var, gyb.fg, cybVar);
+        izb.l(gu0Var, 36, gyb.gg, cybVar);
+        gu0Var.setGravity(ki6.a0 ? 5 : 3);
         gu0Var.setOnFocusChangeListener(new cu0(this, (byte) 1));
         gu0Var.addTextChangedListener(new jk1(this));
         LinearLayout linearLayout = new LinearLayout(activity);
@@ -247,56 +247,56 @@ public final class vk1 extends iua implements xxb {
         ImageView imageView = new ImageView(activity);
         imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
         imageView.setImageResource(2131232786);
-        linearLayout.addView(imageView, j3f.q(-2, -2, 0.0f, 19, 14, 0, 0, 0));
-        linearLayout.addView(gu0Var, j3f.p(-1, -2, 1.0f, 119));
+        linearLayout.addView(imageView, l3f.q(-2, -2, 0.0f, 19, 14, 0, 0, 0));
+        linearLayout.addView(gu0Var, l3f.p(-1, -2, 1.0f, 119));
         fu0Var.e(gu0Var);
-        fu0Var.addView(linearLayout, j3f.e(-1, -2, 48));
-        u1Var2.addView(fu0Var, j3f.t(-1, -2, 1, 18, 14, 18, 2));
+        fu0Var.addView(linearLayout, l3f.e(-1, -2, 48));
+        u1Var2.addView(fu0Var, l3f.t(-1, -2, 1, 18, 14, 18, 2));
         LinearLayout linearLayout2 = new LinearLayout(activity);
         this.I0 = linearLayout2;
         linearLayout2.setOrientation(0);
-        ?? o61Var2 = new o61(aybVar, activity, true);
+        ?? o61Var2 = new o61(cybVar, activity, true);
         o61Var2.setRoundRadius(24);
         this.G0 = o61Var2;
         o61Var2.setEnabled(false);
-        o61Var2.i(ii6.G(0, "MonetizationStarsWithdraw", new Object[0]), false, true);
+        o61Var2.i(ki6.G(0, "MonetizationStarsWithdraw", new Object[0]), false, true);
         o61Var2.setVisibility(0);
-        o61Var2.setOnClickListener(new ue(this, i, tbbVar, (byte) 1));
-        o61 o61Var3 = new o61(aybVar, activity, true);
+        o61Var2.setOnClickListener(new ue(this, i, vbbVar, (byte) 1));
+        o61 o61Var3 = new o61(cybVar, activity, true);
         o61Var3.setRoundRadius(24);
         this.J0 = o61Var3;
         o61Var3.setEnabled(false);
-        o61Var3.i(ii6.M0(2131748085, null), false, true);
+        o61Var3.i(ki6.M0(2131748085, null), false, true);
         o61Var3.setOnClickListener(new di(this, i, j, activity));
-        linearLayout2.addView((View) o61Var2, j3f.p(-1, 48, 1.0f, 119));
+        linearLayout2.addView((View) o61Var2, l3f.p(-1, 48, 1.0f, 119));
         if (bf2.V(M05)) {
-            linearLayout2.addView(new Space(activity), j3f.p(8, 48, 0.0f, 119));
-            linearLayout2.addView(o61Var3, j3f.p(-1, 48, 1.0f, 119));
+            linearLayout2.addView(new Space(activity), l3f.p(8, 48, 0.0f, 119));
+            linearLayout2.addView(o61Var3, l3f.p(-1, 48, 1.0f, 119));
         }
-        u1Var2.addView(linearLayout2, j3f.d(-1, 48.0f, 55, 18.0f, 13.0f, 18.0f, 0.0f));
-        gu0Var.setOnEditorActionListener(new cg(this, tbbVar, (byte) 1));
+        u1Var2.addView(linearLayout2, l3f.d(-1, 48.0f, 55, 18.0f, 13.0f, 18.0f, 0.0f));
+        gu0Var.setOnEditorActionListener(new cg(this, vbbVar, (byte) 1));
         this.f1 = new ak1(this, i, (byte) 2);
-        yjc yjcVar = new yjc(tbbVar, new c(this, (byte) 24), new yj1(this), new ao0(this, (byte) 22));
-        this.X0 = yjcVar;
+        akc akcVar = new akc(vbbVar, new c(this, (byte) 24), new yj1(this), new ao0(this, (byte) 22));
+        this.X0 = akcVar;
         wh2 wh2Var = new wh2((Object) this, (byte) 5);
-        yjcVar.g3 = wh2Var;
-        yjcVar.setLayoutManager(wh2Var);
-        yjcVar.setClipToPadding(false);
-        yjcVar.y1();
-        yjcVar.setCaptureSectionsDecoratorAllowed(true);
-        yjcVar.h3.r = false;
-        v(yjcVar, new yj1(this));
+        akcVar.g3 = wh2Var;
+        akcVar.setLayoutManager(wh2Var);
+        akcVar.setClipToPadding(false);
+        akcVar.y1();
+        akcVar.setCaptureSectionsDecoratorAllowed(true);
+        akcVar.h3.r = false;
+        v(akcVar, new yj1(this));
         y(rk1Var, rk1Var.b, new ao0((byte) 21));
         z(rk1Var.d);
-        rk1Var.d.setLayoutParams(j3f.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
-        if (m45Var != null) {
-            m45Var.b(yjcVar);
+        rk1Var.d.setLayoutParams(l3f.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
+        if (o45Var != null) {
+            o45Var.b(akcVar);
         }
         LinearLayout k = zu2.k(activity, 1);
         FrameLayout frameLayout = new FrameLayout(activity);
         this.Y0 = frameLayout;
-        gzb.h(eyb.U6, aybVar, frameLayout);
-        frameLayout.addView(k, j3f.e(-2, -2, 17));
+        izb.h(gyb.U6, cybVar, frameLayout);
+        frameLayout.addView(k, l3f.e(-2, -2, 17));
         ?? imageView2 = new ImageView(activity);
         imageView2.setAutoRepeat(true);
         imageView2.f(2131624226, 120, 120, null);
@@ -304,25 +304,25 @@ public final class vk1 extends iua implements xxb {
         TextView textView = new TextView(activity);
         textView.setTextSize(1, 20.0f);
         textView.setTypeface(bm.o());
-        int i5 = eyb.xj;
-        gzb.X(textView, i5, null);
+        int i5 = gyb.xj;
+        izb.X(textView, i5, null);
         textView.setTag(Integer.valueOf(i5));
-        textView.setText(ii6.M0(2131748495, "LoadingStats"));
+        textView.setText(ki6.M0(2131748495, "LoadingStats"));
         textView.setGravity(1);
         TextView textView2 = new TextView(activity);
         textView2.setTextSize(1, 15.0f);
-        int i6 = eyb.yj;
-        gzb.X(textView2, i6, null);
+        int i6 = gyb.yj;
+        izb.X(textView2, i6, null);
         textView2.setTag(Integer.valueOf(i6));
-        textView2.setText(ii6.M0(2131748494, null));
+        textView2.setText(ki6.M0(2131748494, null));
         textView2.setGravity(1);
-        k.addView((View) imageView2, j3f.t(120, 120, 1, 0, 0, 0, 20));
-        k.addView(textView, j3f.t(-2, -2, 1, 0, 0, 0, 10));
-        k.addView(textView2, j3f.r(-2, -2, 1));
-        addView(frameLayout, j3f.e(-1, -1, 119));
+        k.addView((View) imageView2, l3f.t(120, 120, 1, 0, 0, 0, 20));
+        k.addView(textView, l3f.t(-2, -2, 1, 0, 0, 0, 10));
+        k.addView(textView2, l3f.r(-2, -2, 1));
+        addView(frameLayout, l3f.e(-1, -1, 119));
     }
 
-    public static vy0 J(ayb aybVar, Context context, boolean z) {
+    public static vy0 J(cyb cybVar, Context context, boolean z) {
         int i;
         int i2;
         int i3;
@@ -332,76 +332,76 @@ public final class vk1 extends iua implements xxb {
         int i7;
         int i8;
         int i9;
-        vy0 g = qs9.g(1, aybVar, context, false);
-        LinearLayout i10 = qs9.i(context, 1);
+        vy0 g = ss9.g(1, cybVar, context, false);
+        LinearLayout i10 = ss9.i(context, 1);
         i10.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
         ImageView imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(2131231619);
         imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
         int M = bm.M(80.0f);
-        int i11 = eyb.xi;
-        ShapeDrawable H = eyb.H(M, eyb.u0(i11, aybVar));
-        czb M2 = gzb.M(i11);
+        int i11 = gyb.xi;
+        ShapeDrawable H = gyb.H(M, gyb.u0(i11, cybVar));
+        ezb M2 = izb.M(i11);
         imageView.setBackground(H);
-        gzb.j(imageView, H, M2, null, aybVar);
-        i10.addView(imageView, j3f.t(80, 80, 1, 0, 16, 0, 16));
+        izb.j(imageView, H, M2, null, cybVar);
+        i10.addView(imageView, l3f.t(80, 80, 1, 0, 16, 0, 16));
         TextView textView = new TextView(context);
         textView.setGravity(17);
         zu2.r(textView, 1, 20.0f);
-        int i12 = eyb.A6;
-        gzb.X(textView, i12, aybVar);
+        int i12 = gyb.A6;
+        izb.X(textView, i12, cybVar);
         if (z) {
             i = 2131753013;
         } else {
             i = 2131748100;
         }
-        textView.setText(ii6.M0(i, null));
-        i10.addView(textView, j3f.k(8.0f, 0.0f, 8.0f, 25.0f, -1, -2));
+        textView.setText(ki6.M0(i, null));
+        i10.addView(textView, l3f.k(8.0f, 0.0f, 8.0f, 25.0f, -1, -2));
         if (z) {
             i2 = 2131753022;
         } else {
             i2 = 2131748109;
         }
-        String M0 = ii6.M0(i2, null);
+        String M0 = ki6.M0(i2, null);
         if (z) {
             i3 = 2131753021;
         } else {
             i3 = 2131748108;
         }
-        i10.addView(new b6(context, 2131232098, M0, ii6.M0(i3, null), aybVar), j3f.t(-1, -2, 49, 8, 0, 8, 16));
+        i10.addView(new b6(context, 2131232098, M0, ki6.M0(i3, null), cybVar), l3f.t(-1, -2, 49, 8, 0, 8, 16));
         if (z) {
             i4 = 2131753020;
         } else {
             i4 = 2131748107;
         }
-        String M02 = ii6.M0(i4, null);
+        String M02 = ki6.M0(i4, null);
         if (z) {
             i5 = 2131753019;
         } else {
             i5 = 2131748106;
         }
-        i10.addView(new b6(context, 2131231822, M02, ii6.M0(i5, null), aybVar), j3f.t(-1, -2, 49, 8, 0, 8, 16));
+        i10.addView(new b6(context, 2131231822, M02, ki6.M0(i5, null), cybVar), l3f.t(-1, -2, 49, 8, 0, 8, 16));
         if (z) {
             i6 = 2131753018;
         } else {
             i6 = 2131748105;
         }
-        String M03 = ii6.M0(i6, null);
+        String M03 = ki6.M0(i6, null);
         if (z) {
             i7 = 2131753017;
         } else {
             i7 = 2131748104;
         }
-        i10.addView(new b6(context, 2131231832, M03, ii6.M0(i7, null), aybVar), j3f.t(-1, -2, 49, 8, 0, 8, 16));
+        i10.addView(new b6(context, 2131231832, M03, ki6.M0(i7, null), cybVar), l3f.t(-1, -2, 49, 8, 0, 8, 16));
         View view = new View(context);
-        gzb.h(eyb.X6, aybVar, view);
-        i10.addView(view, j3f.n(1.0f / bm.p, -1, 55, 12, 0, 12, 0));
+        izb.h(gyb.X6, cybVar, view);
+        i10.addView(view, l3f.n(1.0f / bm.p, -1, 55, 12, 0, 12, 0));
         an anVar = new an(context);
         anVar.setGravity(17);
         anVar.setTextSize(1, 20.0f);
         anVar.setTypeface(bm.o());
-        gzb.X(anVar, i12, aybVar);
+        izb.X(anVar, i12, cybVar);
         SpannableString spannableString = new SpannableString("💎");
         ip2 ip2Var = new ip2(2131231966, 0);
         ip2Var.d = false;
@@ -415,24 +415,24 @@ public final class vk1 extends iua implements xxb {
         } else {
             i8 = 2131748101;
         }
-        anVar.setText(bm.J2(ii6.M0(i8, null), spannableString, "💎"));
-        i10.addView(anVar, j3f.k(8.0f, 20.0f, 8.0f, 0.0f, -1, -2));
-        gd6 gd6Var = new gd6(context, aybVar);
-        gd6Var.setGravity(17);
-        gd6Var.setTextSize(1, 14.0f);
-        gzb.X(gd6Var, i12, aybVar);
-        gzb.G(gd6Var, eyb.Rc, aybVar);
+        anVar.setText(bm.J2(ki6.M0(i8, null), spannableString, "💎"));
+        i10.addView(anVar, l3f.k(8.0f, 20.0f, 8.0f, 0.0f, -1, -2));
+        id6 id6Var = new id6(context, cybVar);
+        id6Var.setGravity(17);
+        id6Var.setTextSize(1, 14.0f);
+        izb.X(id6Var, i12, cybVar);
+        izb.G(id6Var, gyb.Rc, cybVar);
         if (z) {
             i9 = 2131753015;
         } else {
             i9 = 2131748102;
         }
-        gd6Var.setText(bm.a4(bm.V2(ii6.M0(i9, null)), new elc((byte) 8, context, z)));
-        i10.addView(gd6Var, j3f.k(28.0f, 9.0f, 28.0f, 0.0f, -1, -2));
-        o61 i13 = l4c.i(24, aybVar, context, true);
-        i13.i(ii6.M0(2131749269, null), false, true);
+        id6Var.setText(bm.a4(bm.V2(ki6.M0(i9, null)), new glc((byte) 8, context, z)));
+        i10.addView(id6Var, l3f.k(28.0f, 9.0f, 28.0f, 0.0f, -1, -2));
+        o61 i13 = n4c.i(24, cybVar, context, true);
+        i13.i(ki6.M0(2131749269, null), false, true);
         i13.setOnClickListener(new lh(g, (byte) 2));
-        i10.addView(i13, j3f.t(-1, 48, 55, 10, 25, 10, 14));
+        i10.addView(i13, l3f.t(-1, 48, 55, 10, 25, 10, 14));
         g.N = i10;
         return g;
     }
@@ -457,7 +457,7 @@ public final class vk1 extends iua implements xxb {
                 ip2Var.d = false;
                 ip2Var.I = f;
                 ip2Var.J = f;
-                ip2Var.a(eyb.i6);
+                ip2Var.a(gyb.i6);
                 ip2Var.b(textPaint.getFontMetricsInt());
                 ip2Var.H = 0.9f;
                 spannableString.setSpan(ip2Var, 0, spannableString.length(), 33);
@@ -475,7 +475,7 @@ public final class vk1 extends iua implements xxb {
         return bm.L2(charSequence, spannableString, "TON");
     }
 
-    public static void N(Context context, int i, TL_stats.BroadcastRevenueTransaction broadcastRevenueTransaction, long j, ayb aybVar) {
+    public static void N(Context context, int i, TL_stats.BroadcastRevenueTransaction broadcastRevenueTransaction, long j, cyb cybVar) {
         long j2;
         String M0;
         long j3;
@@ -488,12 +488,12 @@ public final class vk1 extends iua implements xxb {
         String str;
         String r;
         TLRPC.Chat chat;
-        vy0 g = qs9.g(1, aybVar, context, false);
-        LinearLayout i3 = qs9.i(context, 1);
+        vy0 g = ss9.g(1, cybVar, context, false);
+        LinearLayout i3 = ss9.i(context, 1);
         boolean z3 = broadcastRevenueTransaction instanceof TL_stats.TL_broadcastRevenueTransactionWithdrawal;
         if (z3) {
             TL_stats.TL_broadcastRevenueTransactionWithdrawal tL_broadcastRevenueTransactionWithdrawal = (TL_stats.TL_broadcastRevenueTransactionWithdrawal) broadcastRevenueTransaction;
-            M0 = ii6.M0(2131748072, null);
+            M0 = ki6.M0(2131748072, null);
             j2 = 0;
             j3 = tL_broadcastRevenueTransactionWithdrawal.date;
             j4 = tL_broadcastRevenueTransactionWithdrawal.amount;
@@ -506,13 +506,13 @@ public final class vk1 extends iua implements xxb {
             j2 = 0;
             if (broadcastRevenueTransaction instanceof TL_stats.TL_broadcastRevenueTransactionProceeds) {
                 TL_stats.TL_broadcastRevenueTransactionProceeds tL_broadcastRevenueTransactionProceeds = (TL_stats.TL_broadcastRevenueTransactionProceeds) broadcastRevenueTransaction;
-                M0 = ii6.M0(2131748074, null);
+                M0 = ki6.M0(2131748074, null);
                 j3 = tL_broadcastRevenueTransactionProceeds.from_date;
                 j5 = tL_broadcastRevenueTransactionProceeds.to_date;
                 j4 = tL_broadcastRevenueTransactionProceeds.amount;
             } else if (broadcastRevenueTransaction instanceof TL_stats.TL_broadcastRevenueTransactionRefund) {
                 TL_stats.TL_broadcastRevenueTransactionRefund tL_broadcastRevenueTransactionRefund = (TL_stats.TL_broadcastRevenueTransactionRefund) broadcastRevenueTransaction;
-                M0 = ii6.M0(2131748073, null);
+                M0 = ki6.M0(2131748073, null);
                 j3 = tL_broadcastRevenueTransactionRefund.from_date;
                 j4 = tL_broadcastRevenueTransactionRefund.amount;
                 j5 = 0;
@@ -532,13 +532,13 @@ public final class vk1 extends iua implements xxb {
         decimalFormat.setGroupingUsed(false);
         TextView textView = new TextView(context);
         textView.setGravity(17);
-        dt8.w(textView, 1, 18.0f);
+        ft8.w(textView, 1, 18.0f);
         if (c < 0) {
-            i2 = eyb.k7;
+            i2 = gyb.k7;
         } else {
-            i2 = eyb.f8;
+            i2 = gyb.f8;
         }
-        gzb.X(textView, i2, null);
+        izb.X(textView, i2, null);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         if (c < 0) {
             str = "-";
@@ -554,42 +554,42 @@ public final class vk1 extends iua implements xxb {
             spannableStringBuilder.setSpan(new RelativeSizeSpan(1.3333334f), 0, indexOf, 33);
         }
         textView.setText(spannableStringBuilder);
-        i3.addView(textView, j3f.t(-1, -2, 49, 0, 24, 0, 6));
+        i3.addView(textView, l3f.t(-1, -2, 49, 0, 24, 0, 6));
         TextView textView2 = new TextView(context);
         textView2.setGravity(17);
         textView2.setTextSize(1, 13.0f);
-        gzb.X(textView2, eyb.s6, aybVar);
+        izb.X(textView2, gyb.s6, cybVar);
         if (z) {
-            textView2.setText(ii6.M0(2131748069, null));
+            textView2.setText(ki6.M0(2131748069, null));
         } else if (j7 == j2) {
-            textView2.setText(ii6.Q(j5));
+            textView2.setText(ki6.Q(j5));
         } else if (j5 == j2) {
-            textView2.setText(ii6.Q(j7));
+            textView2.setText(ki6.Q(j7));
         } else {
-            textView2.setText(ii6.Q(j7) + " - " + ii6.Q(j5));
+            textView2.setText(ki6.Q(j7) + " - " + ki6.Q(j5));
         }
         if (z2) {
-            gzb.X(textView2, eyb.k7, aybVar);
-            textView2.setText(TextUtils.concat(textView2.getText(), " — ", ii6.M0(2131748070, null)));
+            izb.X(textView2, gyb.k7, cybVar);
+            textView2.setText(TextUtils.concat(textView2.getText(), " — ", ki6.M0(2131748070, null)));
         }
-        i3.addView(textView2, j3f.t(-1, -2, 49, 0, 0, 0, 0));
+        i3.addView(textView2, l3f.t(-1, -2, 49, 0, 0, 0, 0));
         TextView textView3 = new TextView(context);
         textView3.setGravity(17);
-        dt8.w(textView3, 1, 14.0f);
-        gzb.X(textView3, eyb.A6, aybVar);
+        ft8.w(textView3, 1, 14.0f);
+        izb.X(textView3, gyb.A6, cybVar);
         textView3.setText(M0);
-        i3.addView(textView3, j3f.t(-1, -2, 49, 0, 27, 0, 0));
+        i3.addView(textView3, l3f.t(-1, -2, 49, 0, 27, 0, 0));
         if (broadcastRevenueTransaction instanceof TL_stats.TL_broadcastRevenueTransactionProceeds) {
             FrameLayout frameLayout = new FrameLayout(context);
             int M = bm.M(28.0f);
             int M2 = bm.M(28.0f);
-            int i4 = eyb.Li;
-            ShapeDrawable Z = eyb.Z(M, M2, eyb.u0(i4, aybVar));
-            czb M3 = gzb.M(i4);
+            int i4 = gyb.Li;
+            ShapeDrawable Z = gyb.Z(M, M2, gyb.u0(i4, cybVar));
+            ezb M3 = izb.M(i4);
             frameLayout.setBackground(Z);
-            gzb.j(frameLayout, Z, M3, null, aybVar);
+            izb.j(frameLayout, Z, M3, null, cybVar);
             if (j < j2) {
-                TLRPC.Chat M02 = mj7.s1(i).M0(Long.valueOf(-j));
+                TLRPC.Chat M02 = oj7.s1(i).M0(Long.valueOf(-j));
                 if (M02 == null) {
                     r = "";
                     chat = M02;
@@ -598,38 +598,38 @@ public final class vk1 extends iua implements xxb {
                     chat = M02;
                 }
             } else {
-                TLRPC.User X1 = mj7.s1(i).X1(Long.valueOf(j));
-                r = tlc.r(X1);
+                TLRPC.User X1 = oj7.s1(i).X1(Long.valueOf(j));
+                r = wlc.r(X1);
                 chat = X1;
             }
             mf0 mf0Var = new mf0(context);
             mf0Var.setRoundRadius(bm.M(28.0f));
-            ad0 ad0Var = new ad0((ayb) null);
+            ad0 ad0Var = new ad0((cyb) null);
             ad0Var.k(chat);
             mf0Var.g(chat, ad0Var);
-            frameLayout.addView(mf0Var, j3f.e(28, 28, 51));
+            frameLayout.addView(mf0Var, l3f.e(28, 28, 51));
             TextView textView4 = new TextView(context);
-            gzb.X(textView4, eyb.d5, aybVar);
+            izb.X(textView4, gyb.d5, cybVar);
             textView4.setTextSize(1, 13.0f);
             textView4.setSingleLine();
             textView4.setText(r);
-            frameLayout.addView(textView4, j3f.d(-2, -2.0f, 19, 37.0f, 0.0f, 10.0f, 0.0f));
-            i3.addView(frameLayout, j3f.t(-2, 28, 1, 42, 10, 42, 0));
+            frameLayout.addView(textView4, l3f.d(-2, -2.0f, 19, 37.0f, 0.0f, 10.0f, 0.0f));
+            i3.addView(frameLayout, l3f.t(-2, 28, 1, 42, 10, 42, 0));
         }
-        o61 i5 = l4c.i(24, aybVar, context, true);
+        o61 i5 = n4c.i(24, cybVar, context, true);
         if (z3) {
             TL_stats.TL_broadcastRevenueTransactionWithdrawal tL_broadcastRevenueTransactionWithdrawal2 = (TL_stats.TL_broadcastRevenueTransactionWithdrawal) broadcastRevenueTransaction;
             if ((tL_broadcastRevenueTransactionWithdrawal2.flags & 2) != 0) {
-                i5.i(ii6.M0(2131748071, null), false, true);
+                i5.i(ki6.M0(2131748071, null), false, true);
                 i5.setOnClickListener(new fd1(context, tL_broadcastRevenueTransactionWithdrawal2, (byte) 4));
-                i3.addView(i5, j3f.t(-1, 48, 55, 18, 30, 18, 14));
+                i3.addView(i5, l3f.t(-1, 48, 55, 18, 30, 18, 14));
                 g.N = i3;
                 g.show();
             }
         }
-        i5.i(ii6.M0(2131747473, null), false, true);
+        i5.i(ki6.M0(2131747473, null), false, true);
         i5.setOnClickListener(new lh(g, (byte) 3));
-        i3.addView(i5, j3f.t(-1, 48, 55, 18, 30, 18, 14));
+        i3.addView(i5, l3f.t(-1, 48, 55, 18, 30, 18, 14));
         g.N = i3;
         g.show();
     }
@@ -645,45 +645,45 @@ public final class vk1 extends iua implements xxb {
             z = false;
         }
         this.h1 = tL_payments_starsRevenueStats.usd_rate;
-        fbb h0 = tbb.h0(tL_payments_starsRevenueStats.revenue_graph, ii6.M0(2131748111, null), 2, false);
+        hbb h0 = vbb.h0(tL_payments_starsRevenueStats.revenue_graph, ki6.M0(2131748111, null), 2, false);
         this.n1 = h0;
         if (h0 != null && (am1Var = h0.d) != null && (arrayList = am1Var.d) != null && !arrayList.isEmpty() && this.n1.d.d.get(0) != null) {
-            ((zl1) this.n1.d.d.get(0)).g = eyb.Tj;
+            ((zl1) this.n1.d.d.get(0)).g = gyb.Tj;
             this.n1.d.h = (float) ((1.0d / this.h1) / 100.0d);
         }
         M(false, tL_payments_starsRevenueStats.status);
         if (!this.b1 && (frameLayout = this.Y0) != null) {
             frameLayout.animate().alpha(0.0f).setDuration(380L).setInterpolator(f73.h).withEndAction(new zj1(this, (byte) 6)).start();
         }
-        yjc yjcVar = this.X0;
-        if (yjcVar != null) {
-            yjcVar.h3.O(!z);
+        akc akcVar = this.X0;
+        if (akcVar != null) {
+            akcVar.h3.O(!z);
             if (z) {
-                yjcVar.A0(0);
+                akcVar.A0(0);
             }
         }
     }
 
     public final void F() {
-        if (isAttachedToWindow() && this.b1 && this.o1 && mj7.e1().getBoolean("monetizationadshint", true)) {
+        if (isAttachedToWindow() && this.b1 && this.o1 && oj7.e1().getBoolean("monetizationadshint", true)) {
             this.m0.showDialog(J(this.n0, getContext(), false));
-            mj7.e1().edit().putBoolean("monetizationadshint", false).apply();
+            oj7.e1().edit().putBoolean("monetizationadshint", false).apply();
         }
     }
 
     public final void G(boolean z, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity) {
         TLRPC.TL_payments_getStarsRevenueWithdrawalUrl tL_payments_getStarsRevenueWithdrawalUrl;
-        tbb tbbVar = this.m0;
-        if (tbbVar != null) {
-            Activity parentActivity = tbbVar.getParentActivity();
+        vbb vbbVar = this.m0;
+        if (vbbVar != null) {
+            Activity parentActivity = vbbVar.getParentActivity();
             int i = this.o0;
-            TLRPC.User f = glc.h(i).f();
+            TLRPC.User f = ilc.h(i).f();
             if (parentActivity != null && f != null) {
                 long j = this.p0;
                 if (z) {
                     tL_payments_getStarsRevenueWithdrawalUrl = new TLRPC.TL_payments_getStarsRevenueWithdrawalUrl();
                     tL_payments_getStarsRevenueWithdrawalUrl.ton = false;
-                    tL_payments_getStarsRevenueWithdrawalUrl.peer = mj7.s1(i).j1(j);
+                    tL_payments_getStarsRevenueWithdrawalUrl.peer = oj7.s1(i).j1(j);
                     TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP = tL_inputCheckPasswordSRP;
                     if (tL_inputCheckPasswordSRP == null) {
                         inputCheckPasswordSRP = new TLRPC.TL_inputCheckPasswordEmpty();
@@ -694,7 +694,7 @@ public final class vk1 extends iua implements xxb {
                 } else {
                     tL_payments_getStarsRevenueWithdrawalUrl = new TLRPC.TL_payments_getStarsRevenueWithdrawalUrl();
                     tL_payments_getStarsRevenueWithdrawalUrl.ton = true;
-                    tL_payments_getStarsRevenueWithdrawalUrl.peer = mj7.s1(i).j1(j);
+                    tL_payments_getStarsRevenueWithdrawalUrl.peer = oj7.s1(i).j1(j);
                     TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP2 = tL_inputCheckPasswordSRP;
                     if (tL_inputCheckPasswordSRP == null) {
                         inputCheckPasswordSRP2 = new TLRPC.TL_inputCheckPasswordEmpty();
@@ -726,8 +726,8 @@ public final class vk1 extends iua implements xxb {
             return;
         }
         TLRPC.TL_payments_getStarsRevenueStats tL_payments_getStarsRevenueStats = new TLRPC.TL_payments_getStarsRevenueStats();
-        tL_payments_getStarsRevenueStats.peer = mj7.s1(i).j1(j);
-        tL_payments_getStarsRevenueStats.dark = eyb.I.o();
+        tL_payments_getStarsRevenueStats.peer = oj7.s1(i).j1(j);
+        tL_payments_getStarsRevenueStats.dark = gyb.I.o();
         ConnectionsManager.getInstance(i).sendRequest(tL_payments_getStarsRevenueStats, new dk1(this, (byte) 2));
     }
 
@@ -765,7 +765,7 @@ public final class vk1 extends iua implements xxb {
         int i4;
         boolean z2;
         boolean z3;
-        tjc tjcVar;
+        vjc vjcVar;
         long j;
         sk1 sk1Var2;
         int i5;
@@ -845,7 +845,7 @@ public final class vk1 extends iua implements xxb {
                 kk1 kk1Var = vk1Var.G0;
                 if (joVar2 != null && joVar != null) {
                     sk1Var = sk1Var3;
-                    SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(k9b.c1(false, TextUtils.concat("XTR ", k9b.I0(starsAmount3, 0.8f, ' ')), 1.0f, null));
+                    SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(m9b.c1(false, TextUtils.concat("XTR ", m9b.I0(starsAmount3, 0.8f, ' ')), 1.0f, null));
                     int indexOf2 = TextUtils.indexOf(spannableStringBuilder2, ".");
                     if (indexOf2 >= 0) {
                         spannableStringBuilder2.setSpan(relativeSizeSpan, indexOf2, spannableStringBuilder2.length(), 33);
@@ -929,9 +929,9 @@ public final class vk1 extends iua implements xxb {
                 return;
             }
         }
-        yjc yjcVar = vk1Var.X0;
-        if (yjcVar != null && (tjcVar = yjcVar.h3) != null) {
-            tjcVar.O(true);
+        akc akcVar = vk1Var.X0;
+        if (akcVar != null && (vjcVar = akcVar.h3) != null) {
+            vjcVar.O(true);
         }
     }
 
@@ -969,7 +969,7 @@ public final class vk1 extends iua implements xxb {
         try {
             gu0 gu0Var = this.O0;
             if (gu0Var != null) {
-                gu0Var.setHandlesColor(eyb.u0(eyb.gg, this.n0));
+                gu0Var.setHandlesColor(gyb.u0(gyb.gg, this.n0));
             }
         } catch (Exception e) {
             cg4.g(e, true);

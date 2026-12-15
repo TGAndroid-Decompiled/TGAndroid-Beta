@@ -1,63 +1,37 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import android.util.Log;
-public final class nee extends hkd {
-    public final IBinder g;
-    public final rh0 h;
-
-    public nee(rh0 rh0Var, int i, IBinder iBinder, Bundle bundle) {
-        super(rh0Var, i, bundle);
-        this.h = rh0Var;
-        this.g = iBinder;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class nee extends c4 {
+    public static final Parcelable.Creator<nee> CREATOR = new m5e((byte) 17);
+    public int a;
+    public int b;
+    public int c;
+    public boolean d;
+    public boolean e;
+    public float f;
 
     @Override
-    public final boolean a() {
-        IBinder iBinder = this.g;
-        try {
-            l7f.h(iBinder);
-            String interfaceDescriptor = iBinder.getInterfaceDescriptor();
-            rh0 rh0Var = this.h;
-            String l = rh0Var.l();
-            s89 s89Var = rh0Var.t;
-            if (!l.equals(interfaceDescriptor)) {
-                String l2 = rh0Var.l();
-                StringBuilder sb = new StringBuilder(l2.length() + 34 + String.valueOf(interfaceDescriptor).length());
-                sb.append("service descriptor mismatch: ");
-                sb.append(l2);
-                sb.append(" vs. ");
-                sb.append(interfaceDescriptor);
-                Log.w("GmsClient", sb.toString());
-                return false;
-            }
-            IInterface b = rh0Var.b(iBinder);
-            if (b == null || (!rh0Var.y(2, 4, b) && !rh0Var.y(3, 4, b))) {
-                return false;
-            }
-            rh0Var.z = null;
-            Bundle g = rh0Var.g();
-            if (s89Var != null) {
-                ((g65) s89Var.b).onConnected(g);
-                return true;
-            }
-            return true;
-        } catch (RemoteException unused) {
-            Log.w("GmsClient", "service probably died");
-            return false;
-        }
-    }
-
-    @Override
-    public final void b(mv2 mv2Var) {
-        rh0 rh0Var = this.h;
-        jv8 jv8Var = rh0Var.u;
-        if (jv8Var != null) {
-            ((h65) jv8Var.b).onConnectionFailed(mv2Var);
-        }
-        rh0Var.s(mv2Var);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        int i2 = this.a;
+        q9f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        int i3 = this.b;
+        q9f.q(parcel, 3, 4);
+        parcel.writeInt(i3);
+        int i4 = this.c;
+        q9f.q(parcel, 4, 4);
+        parcel.writeInt(i4);
+        boolean z = this.d;
+        q9f.q(parcel, 5, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.e;
+        q9f.q(parcel, 6, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        float f = this.f;
+        q9f.q(parcel, 7, 4);
+        parcel.writeFloat(f);
+        q9f.s(parcel, r);
     }
 }

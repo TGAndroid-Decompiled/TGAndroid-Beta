@@ -11,7 +11,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class hm3 extends nwa {
+public final class hm3 extends pwa {
     public final Paint U;
     public int V;
     public int W;
@@ -27,7 +27,7 @@ public final class hm3 extends nwa {
         this.f0 = om3Var;
         this.U = new Paint(1);
         this.c0 = new Rect();
-        this.e0 = new nl2(new yi9(this));
+        this.e0 = new nl2(new aj9(this));
     }
 
     public final boolean R() {
@@ -137,7 +137,7 @@ public final class hm3 extends nwa {
                 if (om3Var.e4) {
                     canvas.translate((1.0f - om3Var.d4) * bm.M(40.0f) * (-1), 0.0f);
                 } else {
-                    float z = e37.z(1.0f, om3Var.d4, 0.05f, 1.0f);
+                    float z = g37.z(1.0f, om3Var.d4, 0.05f, 1.0f);
                     canvas.translate((1.0f - om3Var.d4) * (-bm.M(4.0f)), 0.0f);
                     aVar2 = ((e) om3Var).actionBar;
                     if (aVar2.getOccupyStatusBar()) {
@@ -160,7 +160,7 @@ public final class hm3 extends nwa {
             if (om3Var.e4) {
                 canvas.translate((1.0f - om3Var.d4) * bm.M(40.0f) * (-1), 0.0f);
             } else {
-                float z2 = e37.z(1.0f, f, 0.05f, 1.0f);
+                float z2 = g37.z(1.0f, f, 0.05f, 1.0f);
                 canvas.translate((1.0f - om3Var.d4) * (-bm.M(4.0f)), 0.0f);
                 canvas.scale(z2, z2, 0.0f, (-getY()) + om3Var.O + T());
             }

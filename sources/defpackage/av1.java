@@ -4,19 +4,19 @@ import org.telegram.ui.Components.UndoView;
 public final class av1 implements Runnable {
     public final byte a;
     public final qv1 b;
-    public final bb7 c;
+    public final db7 c;
 
-    public av1(qv1 qv1Var, bb7 bb7Var, byte b) {
+    public av1(qv1 qv1Var, db7 db7Var, byte b) {
         this.a = b;
         this.b = qv1Var;
-        this.c = bb7Var;
+        this.c = db7Var;
     }
 
     @Override
     public final void run() {
         int i;
         byte b = this.a;
-        bb7 bb7Var = this.c;
+        db7 db7Var = this.c;
         qv1 qv1Var = this.b;
         switch (b) {
             case 0:
@@ -29,19 +29,19 @@ public final class av1 implements Runnable {
                     } else {
                         i = 17;
                     }
-                    undoView.k(0L, i, bb7Var.C0(), null, null, new av1(qv1Var, bb7Var, (byte) 2));
+                    undoView.k(0L, i, db7Var.C0(), null, null, new av1(qv1Var, db7Var, (byte) 2));
                     return;
                 }
                 return;
             case 1:
                 gw1 gw1Var2 = qv1Var.a;
-                gw1Var2.xc = bb7Var.f1();
+                gw1Var2.xc = db7Var.f1();
                 gw1Var2.yc = 0;
                 return;
             default:
                 gw1 gw1Var3 = qv1Var.a;
                 if (gw1Var3.q5()) {
-                    pga b2 = pga.b(bb7Var.C0(), gw1Var3.l6, gw1Var3.F5, gw1Var3.m4, null, false, null, null, null, true, 0, 0, null, false);
+                    rga b2 = rga.b(db7Var.C0(), gw1Var3.l6, gw1Var3.F5, gw1Var3.m4, null, false, null, null, null, true, 0, 0, null, false);
                     b2.K = gw1Var3.W6();
                     gw1Var3.getSendMessagesHelper().q0(b2);
                     return;

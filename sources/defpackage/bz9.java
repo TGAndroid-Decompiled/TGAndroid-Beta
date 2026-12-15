@@ -1,20 +1,19 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class bz9 implements j0a {
-    public final cz9 a;
+import org.telegram.messenger.voip.VoIPService;
+import org.webrtc.VideoFrame;
+public final class bz9 extends VoIPService.ProxyVideoSink {
+    public final ez9 a;
 
-    public bz9(cz9 cz9Var) {
-        this.a = cz9Var;
+    public bz9(ez9 ez9Var) {
+        this.a = ez9Var;
     }
 
     @Override
-    public final void onRejoinRequested() {
-        bm.f3(new jv9(this, (byte) 5));
-    }
-
-    @Override
-    public final void onStreamChannels(ArrayList arrayList) {
-        bm.f3(new uy9(this, arrayList, (byte) 2));
+    public final synchronized void onFrame(VideoFrame videoFrame) {
+        super.onFrame(videoFrame);
+        if (this.a.r) {
+            bm.f3(new du9(this, (byte) 5));
+        }
     }
 }

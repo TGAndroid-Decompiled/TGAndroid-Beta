@@ -5,14 +5,14 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class kv1 extends una {
-    public final bb7 Q2;
+public final class kv1 extends wna {
+    public final db7 Q2;
     public final qv1 R2;
 
-    public kv1(qv1 qv1Var, Activity activity, gw1 gw1Var, ArrayList arrayList, boolean z, boolean z2, ayb aybVar, boolean z3, bb7 bb7Var) {
-        super(activity, gw1Var, arrayList, null, null, z, null, null, false, false, z2, null, aybVar);
+    public kv1(qv1 qv1Var, Activity activity, gw1 gw1Var, ArrayList arrayList, boolean z, boolean z2, cyb cybVar, boolean z3, db7 db7Var) {
+        super(activity, gw1Var, arrayList, null, null, z, null, null, false, false, z2, null, cybVar);
         this.R2 = qv1Var;
-        this.Q2 = bb7Var;
+        this.Q2 = db7Var;
         this.R1 = z3;
     }
 
@@ -30,50 +30,50 @@ public final class kv1 extends una {
     }
 
     @Override
-    public final void G0(uo6 uo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+    public final void G0(wo6 wo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
         int i2;
         gw1 gw1Var = this.R2.a;
         int i3 = gw1.Pd;
         gw1Var.h6();
         if (gw1Var.N3 != null && z) {
-            if (uo6Var.m() == 1) {
-                if (((TLRPC.Dialog) uo6Var.n(0)).id == gw1Var.getUserConfig().e()) {
+            if (wo6Var.m() == 1) {
+                if (((TLRPC.Dialog) wo6Var.n(0)).id == gw1Var.getUserConfig().e()) {
                     i2 = i;
-                    if (m41.b0(gw1Var).h0(i2, ((TLRPC.Dialog) uo6Var.n(0)).id)) {
+                    if (m41.b0(gw1Var).h0(i2, ((TLRPC.Dialog) wo6Var.n(0)).id)) {
                         return;
                     }
                 } else {
                     i2 = i;
                 }
-                gw1Var.N3.k(((TLRPC.Dialog) uo6Var.n(0)).id, 53, Integer.valueOf(i2), tL_forumTopic, null, null);
+                gw1Var.N3.k(((TLRPC.Dialog) wo6Var.n(0)).id, 53, Integer.valueOf(i2), tL_forumTopic, null, null);
                 return;
             }
-            gw1Var.N3.k(0L, 53, Integer.valueOf(i), Integer.valueOf(uo6Var.m()), null, null);
+            gw1Var.N3.k(0L, 53, Integer.valueOf(i), Integer.valueOf(wo6Var.m()), null, null);
         }
     }
 
     @Override
     public final void H0(View view) {
-        qlb qlbVar;
+        slb slbVar;
         gw1 gw1Var = this.R2.a;
-        wa7 wa7Var = null;
-        if (view instanceof xna) {
-            qlbVar = slb.b((xna) view);
+        ya7 ya7Var = null;
+        if (view instanceof zna) {
+            slbVar = ulb.b((zna) view);
         } else {
-            qlbVar = null;
+            slbVar = null;
         }
         ArrayList arrayList = new ArrayList();
-        bb7 bb7Var = this.Q2;
-        if (bb7Var.d1() != 0) {
-            wa7Var = (wa7) gw1Var.P6.f(bb7Var.d1());
+        db7 db7Var = this.Q2;
+        if (db7Var.d1() != 0) {
+            ya7Var = (ya7) gw1Var.P6.f(db7Var.d1());
         }
-        if (wa7Var != null) {
-            arrayList.addAll(wa7Var.d);
+        if (ya7Var != null) {
+            arrayList.addAll(ya7Var.d);
         } else {
-            arrayList.add(bb7Var);
+            arrayList.add(db7Var);
         }
-        xlb D = xlb.D(gw1Var.getParentActivity(), this.a);
+        zlb D = zlb.D(gw1Var.getParentActivity(), this.a);
         D.S = new fv1(this, D, view, (byte) 0);
-        D.U(qlbVar, gib.x(arrayList));
+        D.U(slbVar, iib.x(arrayList));
     }
 }

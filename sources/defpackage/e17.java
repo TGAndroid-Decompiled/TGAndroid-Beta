@@ -1,33 +1,94 @@
 package defpackage;
 
-import android.widget.SeekBar;
-public final class e17 implements SeekBar.OnSeekBarChangeListener {
-    public final ex3 a = new ex3(this, (byte) 28);
-    public final g17 b;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.AsyncTask;
+import android.os.SystemClock;
+import android.support.v4.media.MediaDescriptionCompat;
+import android.util.Log;
+import j$.util.Objects;
+import java.io.BufferedInputStream;
+import java.io.InputStream;
+import java.net.URL;
+import java.net.URLConnection;
+public final class e17 extends AsyncTask {
+    public final Bitmap a;
+    public final Uri b;
+    public int c;
+    public long d;
+    public final i17 e;
 
-    public e17(g17 g17Var) {
-        this.b = g17Var;
-    }
-
-    @Override
-    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
-        if (z) {
-            short s = g17.G0;
-            ((n27) seekBar.getTag()).j(i);
+    public e17(i17 i17Var) {
+        Bitmap bitmap;
+        this.e = i17Var;
+        MediaDescriptionCompat mediaDescriptionCompat = i17Var.m0;
+        if (mediaDescriptionCompat == null) {
+            bitmap = null;
+        } else {
+            bitmap = mediaDescriptionCompat.e;
         }
-    }
-
-    @Override
-    public final void onStartTrackingTouch(SeekBar seekBar) {
-        g17 g17Var = this.b;
-        if (g17Var.d0 != null) {
-            g17Var.b0.removeCallbacks(this.a);
+        if (bitmap != null && bitmap.isRecycled()) {
+            Log.w("MediaRouteCtrlDialog", "Can't fetch the given art bitmap because it's already recycled.");
+            bitmap = null;
         }
-        g17Var.d0 = (n27) seekBar.getTag();
+        this.a = bitmap;
+        MediaDescriptionCompat mediaDescriptionCompat2 = i17Var.m0;
+        this.b = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.f : null;
+    }
+
+    public final BufferedInputStream a(Uri uri) {
+        InputStream openInputStream;
+        String lowerCase = uri.getScheme().toLowerCase();
+        if (!"android.resource".equals(lowerCase) && !"content".equals(lowerCase) && !"file".equals(lowerCase)) {
+            URLConnection openConnection = new URL(uri.toString()).openConnection();
+            short s = i17.G0;
+            openConnection.setConnectTimeout(s);
+            openConnection.setReadTimeout(s);
+            openInputStream = openConnection.getInputStream();
+        } else {
+            openInputStream = this.e.s.getContentResolver().openInputStream(uri);
+        }
+        if (openInputStream == null) {
+            return null;
+        }
+        return new BufferedInputStream(openInputStream);
     }
 
     @Override
-    public final void onStopTrackingTouch(SeekBar seekBar) {
-        this.b.b0.postDelayed(this.a, 500L);
+    public final java.lang.Object doInBackground(java.lang.Object[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e17.doInBackground(java.lang.Object[]):java.lang.Object");
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        i17 i17Var = this.e;
+        i17Var.n0 = null;
+        Bitmap bitmap2 = i17Var.o0;
+        Bitmap bitmap3 = this.a;
+        boolean equals = Objects.equals(bitmap2, bitmap3);
+        Uri uri = this.b;
+        if (equals && Objects.equals(i17Var.p0, uri)) {
+            return;
+        }
+        i17Var.o0 = bitmap3;
+        i17Var.r0 = bitmap;
+        i17Var.p0 = uri;
+        i17Var.s0 = this.c;
+        boolean z = true;
+        i17Var.q0 = true;
+        if (SystemClock.uptimeMillis() - this.d <= 120) {
+            z = false;
+        }
+        i17Var.q(z);
+    }
+
+    @Override
+    public final void onPreExecute() {
+        this.d = SystemClock.uptimeMillis();
+        i17 i17Var = this.e;
+        i17Var.q0 = false;
+        i17Var.r0 = null;
+        i17Var.s0 = 0;
     }
 }

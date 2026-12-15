@@ -1,5 +1,5 @@
 package defpackage;
-public final class pt1 implements tl7 {
+public final class pt1 implements vl7 {
     public final gw1 a;
 
     public pt1(gw1 gw1Var) {

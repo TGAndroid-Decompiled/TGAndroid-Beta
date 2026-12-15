@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class pk2 implements nsc {
+public final class pk2 implements psc {
     public final byte a;
     public int b;
     public final View c;
@@ -20,22 +20,22 @@ public final class pk2 implements nsc {
             case 0:
                 return;
             default:
-                c19 c19Var = (c19) this.c;
-                ProfileActivity profileActivity = c19Var.n;
+                e19 e19Var = (e19) this.c;
+                ProfileActivity profileActivity = e19Var.n;
                 int k = profileActivity.o0.E0.k(i);
                 if (this.b != k) {
                     z = true;
                 } else {
                     z = false;
                 }
-                c19Var.a(z);
+                e19Var.a(z);
                 this.b = k;
                 if (profileActivity.r0 != null) {
                     if (profileActivity.T0.y()) {
-                        bm.g3(new hl8(c19Var, (byte) 24), 500L);
+                        bm.g3(new il8(e19Var, (byte) 25), 500L);
                         return;
                     } else {
-                        c19Var.c();
+                        e19Var.c();
                         return;
                     }
                 }
@@ -45,19 +45,19 @@ public final class pk2 implements nsc {
 
     @Override
     public final void b(float f, int i, int i2) {
-        m45 m45Var;
+        o45 o45Var;
         byte b = this.a;
         View view = this.c;
         switch (b) {
             case 0:
-                if (i == ((l29) view).getCurrentItem() && f == 0.0f && this.b == 1) {
+                if (i == ((n29) view).getCurrentItem() && f == 0.0f && this.b == 1) {
                     d();
                     return;
                 }
                 return;
             default:
-                m45Var = ((e) ((c19) view).n).glassEngine;
-                m45Var.g();
+                o45Var = ((e) ((e19) view).n).glassEngine;
+                o45Var.g();
                 return;
         }
     }
@@ -77,12 +77,12 @@ public final class pk2 implements nsc {
     }
 
     public final void d() {
-        l29 l29Var = (l29) this.c;
-        if (l29Var.x0 != null) {
-            int currentItem = l29Var.getCurrentItem();
-            int k = l29Var.x0.k(currentItem) + l29Var.x0.j();
+        n29 n29Var = (n29) this.c;
+        if (n29Var.x0 != null) {
+            int currentItem = n29Var.getCurrentItem();
+            int k = n29Var.x0.k(currentItem) + n29Var.x0.j();
             if (currentItem != k) {
-                l29Var.x(k, false);
+                n29Var.x(k, false);
             }
         }
     }

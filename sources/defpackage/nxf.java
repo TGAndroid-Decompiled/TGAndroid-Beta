@@ -1,6 +1,26 @@
 package defpackage;
+public final class nxf extends zmf {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
 
-import java.io.Serializable;
-public final class nxf extends gxf implements Serializable, btd {
-    public transient wr2 c;
+    public nxf(int i, Object[] objArr) {
+        super((byte) 2);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
+    }
+
+    @Override
+    public final Object get(int i) {
+        thf.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int size() {
+        return this.r ? 1 : 0;
+    }
 }

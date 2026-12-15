@@ -1,9 +1,7 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public final class ura extends bb7 {
+public final class ura extends qj6 {
     @Override
-    public final boolean s(TLRPC.Chat chat, boolean z) {
-        return false;
+    public final boolean k0() {
+        return true;
     }
 }

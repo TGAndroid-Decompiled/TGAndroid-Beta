@@ -18,7 +18,7 @@ public final class m54 extends mf0 {
         p54 p54Var = n54Var.d;
         boolean z = n54Var.c;
         if (!z) {
-            if (qy6.d0(p54Var.d1).v0[z ? 1 : 0].contains(Long.valueOf(((TLRPC.StickerSetCovered) getTag()).set.id)) && p54Var.t1 != null) {
+            if (sy6.d0(p54Var.d1).v0[z ? 1 : 0].contains(Long.valueOf(((TLRPC.StickerSetCovered) getTag()).set.id)) && p54Var.t1 != null) {
                 canvas.drawCircle(canvas.getWidth() - bm.M(8.0f), bm.M(14.0f), bm.M(3.0f), p54Var.t1);
             }
         }

@@ -26,7 +26,7 @@ public final class d34 extends FrameLayout {
         if (M != 0.0f) {
             canvas.clipRect(0.0f, M, getMeasuredWidth(), getMeasuredHeight());
         }
-        int y = p54Var.y(eyb.tf);
+        int y = p54Var.y(gyb.tf);
         Paint paint = this.a;
         paint.setColor(y);
         canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), c34Var.getExpandedOffset() + bm.M(36.0f), paint);

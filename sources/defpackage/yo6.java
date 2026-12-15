@@ -1,42 +1,20 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class yo6 extends ked {
-    public final HashMap l;
-    public final HashMap m;
+import java.util.Arrays;
+public abstract class yo6 {
+    public static final byte[] a;
 
-    public yo6(bi0 bi0Var) {
-        super(new fs6(bi0Var, false));
-        this.l = new HashMap();
-        this.m = new HashMap();
-    }
-
-    @Override
-    public final d07 c(a67 a67Var, w37 w37Var, long j) {
-        return this.k.c(a67Var, w37Var, j);
-    }
-
-    @Override
-    public final j2c h() {
-        return new xo6(((fs6) this.k).o, (byte) 0);
-    }
-
-    @Override
-    public final boolean j() {
-        return false;
-    }
-
-    @Override
-    public final void o(d07 d07Var) {
-        this.k.o(d07Var);
-        a67 a67Var = (a67) this.m.remove(d07Var);
-        if (a67Var != null) {
-            this.l.remove(a67Var);
+    static {
+        byte[] bArr = new byte[128];
+        Arrays.fill(bArr, (byte) -1);
+        for (int i = 0; i < 10; i++) {
+            bArr[i + 48] = (byte) i;
         }
-    }
-
-    @Override
-    public final a67 z(a67 a67Var) {
-        return a67Var;
+        for (int i2 = 0; i2 < 26; i2++) {
+            byte b = (byte) (i2 + 10);
+            bArr[i2 + 65] = b;
+            bArr[i2 + 97] = b;
+        }
+        a = bArr;
     }
 }

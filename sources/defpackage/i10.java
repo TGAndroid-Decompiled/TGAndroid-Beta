@@ -24,7 +24,7 @@ public final class i10 implements AudioManager.OnAudioFocusChangeListener {
                 if (i != -3 && i != -2) {
                     if (i != -1) {
                         if (i != 1) {
-                            dt8.q(i, "Unknown focus change type: ", "AudioFocusManager");
+                            ft8.q(i, "Unknown focus change type: ", "AudioFocusManager");
                             return;
                         }
                         k10Var.b(2);

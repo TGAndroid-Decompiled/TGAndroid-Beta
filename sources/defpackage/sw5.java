@@ -1,17 +1,6 @@
 package defpackage;
 
-import android.content.ClipDescription;
-import android.net.Uri;
+import android.os.Bundle;
 public interface sw5 {
-    Uri e();
-
-    ClipDescription getDescription();
-
-    void h();
-
-    Uri i();
-
-    Object j();
-
-    void n();
+    boolean d(xl4 xl4Var, int i, Bundle bundle);
 }

@@ -1,19 +1,29 @@
 package defpackage;
 
-import org.webrtc.VideoFrame;
-public abstract class xwc {
-    public static final int[] a;
+import android.animation.ValueAnimator;
+public final class xwc implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final ywc b;
 
-    static {
-        int[] iArr = new int[VideoFrame.TextureBuffer.Type.values().length];
-        a = iArr;
-        try {
-            iArr[VideoFrame.TextureBuffer.Type.OES.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[VideoFrame.TextureBuffer.Type.RGB.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+    public xwc(ywc ywcVar, byte b) {
+        this.a = b;
+        this.b = ywcVar;
+    }
+
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ywc ywcVar = this.b;
+        switch (b) {
+            case 0:
+                ywcVar.getClass();
+                ywcVar.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ywcVar.a(ywcVar.S, ywcVar.T);
+                return;
+            default:
+                ywcVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ywcVar.invalidate();
+                return;
         }
     }
 }

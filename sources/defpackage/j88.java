@@ -1,66 +1,67 @@
 package defpackage;
 
-import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class j88 implements View.OnTouchListener {
+import android.view.ViewGroup;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class j88 implements Runnable {
     public final byte a;
-    public final s98 b;
+    public final u98 b;
 
-    public j88(s98 s98Var, byte b) {
+    public j88(u98 u98Var, byte b) {
         this.a = b;
-        this.b = s98Var;
+        this.b = u98Var;
     }
 
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
+    public final void run() {
+        ViewGroup viewGroup;
         byte b = this.a;
-        s98 s98Var = this.b;
+        int i = 0;
+        u98 u98Var = this.b;
         switch (b) {
             case 0:
-                if (s98Var.getParentActivity() == null) {
-                    return false;
+                ViewGroup[] viewGroupArr = u98Var.a0;
+                if (viewGroupArr != null && (viewGroup = viewGroupArr[0]) != null && viewGroup.getVisibility() == 0) {
+                    u98Var.Z[0].requestFocus();
+                    bm.H3(u98Var.Z[0]);
+                    return;
                 }
-                if (motionEvent.getAction() == 1) {
-                    b13 b13Var = new b13(null, false);
-                    b13Var.r = new ht6(s98Var, view, (byte) 16);
-                    s98Var.presentFragment(b13Var);
-                }
-                return true;
+                return;
             case 1:
-                if (s98Var.getParentActivity() == null) {
-                    return false;
-                }
-                if (motionEvent.getAction() == 1) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(s98Var.getParentActivity());
-                    String M0 = ii6.M0(2131747108, null);
-                    de deVar = alertDialog$Builder.a;
-                    deVar.S = M0;
-                    alertDialog$Builder.e(new CharSequence[]{ii6.M0(2131747150, null), ii6.M0(2131747211, null)}, new y30(s98Var, (byte) 3));
-                    alertDialog$Builder.j(ii6.M0(2131752564, null), null);
-                    s98Var.showDialog(deVar);
-                }
-                return true;
+                u98Var.presentFragment(u98Var.i1, true);
+                u98Var.i1 = null;
+                return;
             case 2:
-                if (s98Var.getParentActivity() == null) {
-                    return false;
+                EditTextBoldCursor[] editTextBoldCursorArr = u98Var.b0;
+                if (editTextBoldCursorArr != null) {
+                    u98Var.M1(editTextBoldCursorArr[0]);
+                    return;
                 }
-                if (motionEvent.getAction() == 1) {
-                    b13 b13Var2 = new b13(null, false);
-                    b13Var2.r = new k88(s98Var, (byte) 2);
-                    s98Var.presentFragment(b13Var2);
-                }
-                return true;
+                return;
+            case 3:
+                bm.H3(u98Var.Z[2]);
+                return;
+            case 4:
+                u98Var.B1();
+                return;
+            case 5:
+                break;
             default:
-                if (s98Var.getParentActivity() == null) {
-                    return false;
-                }
-                if (motionEvent.getAction() == 1) {
-                    b13 b13Var3 = new b13(null, false);
-                    b13Var3.r = new k88(s98Var, (byte) 3);
-                    s98Var.presentFragment(b13Var3);
-                }
-                return true;
+                u98Var.finishFragment();
+                return;
         }
+        while (i < u98Var.d0.getChildCount()) {
+            View childAt = u98Var.d0.getChildAt(i);
+            if (childAt instanceof t98) {
+                u98Var.d0.removeView(childAt);
+                i--;
+            }
+            i++;
+        }
+        u98Var.B1();
+        u98Var.r1.clear();
+        u98Var.q1.clear();
+        u98Var.E.values.clear();
+        u98Var.V1();
     }
 }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import sun.misc.Unsafe;
-public final class zr3 extends h3a {
+public final class zr3 extends j3a {
     public static final long f = cy.a.objectFieldOffset(zr3.class.getDeclaredField("_decision$volatile"));
     private volatile int _decision$volatile;
 
@@ -18,10 +18,10 @@ public final class zr3 extends h3a {
             int intVolatile = unsafe.getIntVolatile(this, j);
             if (intVolatile != 0) {
                 if (intVolatile == 1) {
-                    xhc.c(f1f.a(this.e), dae.a(obj));
+                    zhc.c(h1f.a(this.e), fae.a(obj));
                     return;
                 } else {
-                    trb.b("Already resumed");
+                    vrb.b("Already resumed");
                     return;
                 }
             }

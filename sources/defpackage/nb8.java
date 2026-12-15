@@ -1,46 +1,71 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.text.TextWatcher;
+import android.app.Activity;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
+import android.webkit.WebView;
 import org.telegram.ui.p;
-public final class nb8 implements TextWatcher {
-    public int a = -1;
-    public boolean b;
-    public int c;
-    public final p d;
+public final class nb8 extends WebView {
+    public final byte a = 1;
+    public final Object b;
 
-    public nb8(p pVar) {
-        this.d = pVar;
+    public nb8(p pVar, Context context) {
+        super(context);
+        this.b = pVar;
     }
 
     @Override
-    public final void afterTextChanged(android.text.Editable r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nb8.afterTextChanged(android.text.Editable):void");
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        boolean z = false;
-        if (i2 == 0 && i3 == 1) {
-            if (TextUtils.indexOf((CharSequence) this.d.f[1].getText(), '/') != -1) {
-                z = true;
-            }
-            this.b = z;
-            this.a = 1;
-        } else if (i2 == 1 && i3 == 0) {
-            if (charSequence.charAt(i) == '/' && i > 0) {
-                this.b = false;
-                this.a = 3;
-                this.c = i - 1;
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 1:
+                bm.u((Activity) this.b, true);
+                super.onAttachedToWindow();
                 return;
-            }
-            this.a = 2;
-        } else {
-            this.a = -1;
+            default:
+                super.onAttachedToWindow();
+                return;
         }
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 1:
+                bm.u((Activity) this.b, false);
+                super.onDetachedFromWindow();
+                return;
+            default:
+                super.onDetachedFromWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                ((ViewGroup) ((p) this.b).fragmentView).requestDisallowInterceptTouchEvent(true);
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    public nb8(Activity activity, Activity activity2) {
+        super(activity);
+        this.b = activity2;
     }
 }

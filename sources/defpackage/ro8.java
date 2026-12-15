@@ -1,3 +1,6 @@
 package defpackage;
-public abstract class ro8 {
+public final class ro8 {
+    static {
+        bbf.a(new u50((byte) 6));
+    }
 }

@@ -1,144 +1,81 @@
 package defpackage;
 
 import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import org.telegram.messenger.video.VideoFramesRewinder;
+import org.telegram.messenger.video.VideoPlayerRewinder;
 import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.SecretMediaViewer;
-public final class sk8 extends vpc {
-    public final byte p0;
-    public final ov7 q0;
+public final class sk8 extends VideoPlayerRewinder {
+    public final PhotoViewer a;
 
-    public sk8(ov7 ov7Var, byte b) {
-        this.p0 = b;
-        this.q0 = ov7Var;
+    public sk8(PhotoViewer photoViewer, VideoFramesRewinder videoFramesRewinder) {
+        super(videoFramesRewinder);
+        this.a = photoViewer;
     }
 
     @Override
-    public final void f0() {
-        byte b = this.p0;
-        ov7 ov7Var = this.q0;
-        switch (b) {
-            case 0:
-                super.f0();
-                PhotoViewer photoViewer = (PhotoViewer) ov7Var;
-                if (photoViewer.t4 == 0) {
-                    photoViewer.q1(false);
-                }
-                if (!photoViewer.V8) {
-                    gp.F(S());
-                    gp.z(false);
-                    return;
-                }
-                return;
-            default:
-                super.f0();
-                ((SecretMediaViewer) ov7Var).V.a(false, true);
-                return;
+    public final void onRewindCanceled() {
+        up4 up4Var;
+        MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+        Drawable[] drawableArr = PhotoViewer.f9;
+        PhotoViewer photoViewer = this.a;
+        photoViewer.h1(obtain);
+        photoViewer.A1.d(false);
+        jn8 jn8Var = photoViewer.W8;
+        if (jn8Var != null && (up4Var = jn8Var.e) != null) {
+            up4Var.I.d(false);
         }
     }
 
     @Override
-    public final void g0() {
-        byte b = this.p0;
-        ov7 ov7Var = this.q0;
-        switch (b) {
-            case 0:
-                super.g0();
-                PhotoViewer photoViewer = (PhotoViewer) ov7Var;
-                Drawable[] drawableArr = PhotoViewer.f9;
-                photoViewer.q1(true);
-                if (!photoViewer.V8) {
-                    gp.F(S());
-                    gp.z(true);
-                    return;
-                }
-                return;
-            default:
-                super.g0();
-                ((SecretMediaViewer) ov7Var).V.a(true, true);
-                return;
+    public final void onRewindStart(boolean z) {
+        up4 up4Var;
+        PhotoViewer photoViewer = this.a;
+        photoViewer.A1.c(false);
+        boolean z2 = !z;
+        photoViewer.A1.b(z2);
+        photoViewer.A1.d(true);
+        photoViewer.f0.invalidate();
+        jn8 jn8Var = photoViewer.W8;
+        if (jn8Var != null && (up4Var = jn8Var.e) != null) {
+            epc epcVar = up4Var.I;
+            epcVar.c(false);
+            epcVar.b(z2);
+            epcVar.d(true);
+            ls1 ls1Var = up4Var.q;
+            if (ls1Var != null) {
+                ls1Var.invalidate();
+            }
+            np4 np4Var = up4Var.o;
+            if (np4Var != null) {
+                np4Var.invalidate();
+            }
         }
     }
 
     @Override
-    public final void o0(long j) {
-        switch (this.p0) {
-            case 0:
-                p0(j, false);
-                PhotoViewer photoViewer = (PhotoViewer) this.q0;
-                if (photoViewer.s1) {
-                    photoViewer.B1(j);
-                }
-                if (!photoViewer.V8) {
-                    gp.F(j);
-                    return;
-                }
-                return;
-            default:
-                super.o0(j);
-                return;
+    public final void updateRewindProgressUi(long j, float f, boolean z) {
+        up4 up4Var;
+        PhotoViewer photoViewer = this.a;
+        photoViewer.A1.e(Math.abs(j));
+        if (z) {
+            photoViewer.q3.h(false, f);
+            photoViewer.r3.invalidate();
         }
-    }
-
-    @Override
-    public final void onRenderedFirstFrame() {
-        jo8 e;
-        switch (this.p0) {
-            case 0:
-                super.onRenderedFirstFrame();
-                PhotoViewer photoViewer = (PhotoViewer) this.q0;
-                boolean z = true;
-                photoViewer.S = true;
-                if (photoViewer.E2) {
-                    photoViewer.f0.invalidate();
+        jn8 jn8Var = photoViewer.W8;
+        if (jn8Var != null && (up4Var = jn8Var.e) != null) {
+            up4Var.I.e(0L);
+            if (z) {
+                up4Var.L = f;
+                ls1 ls1Var = up4Var.q;
+                if (ls1Var != null) {
+                    ls1Var.invalidate();
                 }
-                photoViewer.N2();
-                if (!gp.w() && !photoViewer.r) {
-                    z = false;
+                np4 np4Var = up4Var.o;
+                if (np4Var != null) {
+                    np4Var.invalidate();
                 }
-                s0(z);
-                if (!photoViewer.V8) {
-                    gp.F(S());
-                    r94 r94Var = this.d;
-                    float f = 1.0f;
-                    if (r94Var != null && (e = r94Var.e()) != null) {
-                        f = e.a;
-                    }
-                    gp.B(f);
-                    return;
-                }
-                return;
-            default:
-                super.onRenderedFirstFrame();
-                return;
-        }
-    }
-
-    @Override
-    public final void t0(boolean z) {
-        switch (this.p0) {
-            case 1:
-                super.t0(z);
-                ((SecretMediaViewer) this.q0).V.a(z, true);
-                return;
-            default:
-                super.t0(z);
-                return;
-        }
-    }
-
-    @Override
-    public final void u0(float f) {
-        switch (this.p0) {
-            case 0:
-                super.u0(f);
-                if (!((PhotoViewer) this.q0).V8) {
-                    gp.B(f);
-                    return;
-                }
-                return;
-            default:
-                super.u0(f);
-                return;
+            }
         }
     }
 }

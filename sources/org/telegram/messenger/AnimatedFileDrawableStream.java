@@ -10,7 +10,7 @@ public class AnimatedFileDrawableStream implements if4 {
     public hf4 a;
     public CountDownLatch b;
     public final TLRPC.Document c;
-    public final tt5 d;
+    public final vt5 d;
     public final Object e;
     public final int f;
     public volatile boolean h;
@@ -21,9 +21,9 @@ public class AnimatedFileDrawableStream implements if4 {
     public boolean x;
     public String y;
 
-    public AnimatedFileDrawableStream(TLRPC.Document document, tt5 tt5Var, Object obj, int i, boolean z, int i2, int i3) {
+    public AnimatedFileDrawableStream(TLRPC.Document document, vt5 vt5Var, Object obj, int i, boolean z, int i2, int i3) {
         this.c = document;
-        this.d = tt5Var;
+        this.d = vt5Var;
         this.e = obj;
         this.f = i;
         this.w = z;
@@ -31,7 +31,7 @@ public class AnimatedFileDrawableStream implements if4 {
         xf4 H = xf4.H(i);
         CountDownLatch countDownLatch = new CountDownLatch(1);
         hf4[] hf4VarArr = new hf4[1];
-        xf4.K.b(new jf4(H, hf4VarArr, document, tt5Var, obj, i2, this, 0L, z, i3, countDownLatch));
+        xf4.K.b(new jf4(H, hf4VarArr, document, vt5Var, obj, i2, this, 0L, z, i3, countDownLatch));
         xf4.a(countDownLatch, true);
         this.a = hf4VarArr[0];
     }
@@ -60,15 +60,15 @@ public class AnimatedFileDrawableStream implements if4 {
                 }
             }
             Object obj = this.e;
-            if (obj instanceof bb7) {
-                bb7 bb7Var = (bb7) obj;
-                lt3 q = lt3.q(bb7Var.K1);
-                int f1 = bb7Var.f1();
+            if (obj instanceof db7) {
+                db7 db7Var = (db7) obj;
+                lt3 q = lt3.q(db7Var.K1);
+                int f1 = db7Var.f1();
                 ArrayList arrayList = q.H;
                 int i = 0;
                 while (true) {
                     if (i < arrayList.size()) {
-                        if (((bb7) arrayList.get(i)).k.id == f1) {
+                        if (((db7) arrayList.get(i)).k.id == f1) {
                             z2 = true;
                             break;
                         }
@@ -92,9 +92,9 @@ public class AnimatedFileDrawableStream implements if4 {
     public final void c() {
         int i = this.f;
         xf4.H(i).g(this.c);
-        tt5 tt5Var = this.d;
-        if (tt5Var != null) {
-            xf4.H(i).e(null, null, null, tt5Var.f, "mp4", null);
+        vt5 vt5Var = this.d;
+        if (vt5Var != null) {
+            xf4.H(i).e(null, null, null, vt5Var.f, "mp4", null);
         }
     }
 
@@ -151,7 +151,7 @@ public class AnimatedFileDrawableStream implements if4 {
                         hf4Var.getClass();
                         CountDownLatch countDownLatch = new CountDownLatch(r2);
                         jArr = new long[2];
-                        Utilities.d.b(new yz4(hf4Var, jArr, j, i5, countDownLatch));
+                        Utilities.d.b(new a05(hf4Var, jArr, j, i5, countDownLatch));
                         try {
                             countDownLatch.await();
                         } catch (Exception unused) {
@@ -188,7 +188,7 @@ public class AnimatedFileDrawableStream implements if4 {
                                 } else {
                                     xf4 H = xf4.H(this.f);
                                     TLRPC.Document document = this.c;
-                                    tt5 tt5Var = this.d;
+                                    vt5 vt5Var = this.d;
                                     Object obj = this.e;
                                     boolean z3 = this.w;
                                     boolean z4 = this.E;
@@ -202,7 +202,7 @@ public class AnimatedFileDrawableStream implements if4 {
                                     hf4[] hf4VarArr = new hf4[i8];
                                     boolean z5 = i8;
                                     i4 = i6;
-                                    xf4.K.b(new jf4(H, hf4VarArr, document, tt5Var, obj, z4 ? 1 : 0, this, j, z3, i3, countDownLatch2));
+                                    xf4.K.b(new jf4(H, hf4VarArr, document, vt5Var, obj, z4 ? 1 : 0, this, j, z3, i3, countDownLatch2));
                                     xf4.a(countDownLatch2, z5);
                                     hf4 hf4Var2 = hf4VarArr[i4];
                                     hf4 hf4Var3 = this.a;

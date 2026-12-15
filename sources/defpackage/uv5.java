@@ -1,9 +1,8 @@
 package defpackage;
-public final class uv5 extends rl0 {
-    public String g;
+public final class uv5 {
+    public final tv5 a;
 
-    @Override
-    public final void a(l1e l1eVar) {
-        l1eVar.j(this);
+    public uv5(tv5 tv5Var) {
+        this.a = tv5Var;
     }
 }

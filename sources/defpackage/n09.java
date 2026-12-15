@@ -1,40 +1,100 @@
 package defpackage;
 
-import android.view.View;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import org.telegram.ui.ProfileActivity;
-public final class n09 implements View.OnClickListener {
-    public final byte a;
-    public final z09 b;
+public final class n09 implements cyb {
+    public final ProfileActivity a;
 
-    public n09(z09 z09Var, byte b) {
-        this.a = b;
-        this.b = z09Var;
+    public n09(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        z09 z09Var = this.b;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = z09Var.f;
-                profileActivity.getMessagesController().H3(profileActivity, profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1)), null, profileActivity.getClassGuid(), null, false, false);
-                return;
-            default:
-                ProfileActivity profileActivity2 = z09Var.f;
-                profileActivity2.S4 = !profileActivity2.S4;
-                if (!profileActivity2.R4) {
-                    profileActivity2.R4 = true;
-                }
-                profileActivity2.u3();
-                view.requestLayout();
-                profileActivity2.d.g(profileActivity2.P3);
-                int i = profileActivity2.J6;
-                if (i >= 0) {
-                    profileActivity2.c.g1(i, profileActivity2.K6 - profileActivity2.a.getPaddingTop());
-                    return;
-                }
-                return;
+    public final boolean a() {
+        cyb cybVar = this.a.A0;
+        if (cybVar != null) {
+            return cybVar.a();
         }
+        return gyb.I.o();
+    }
+
+    @Override
+    public final ColorFilter b() {
+        cyb cybVar = this.a.A0;
+        if (cybVar != null) {
+            return cybVar.b();
+        }
+        return gyb.p3;
+    }
+
+    @Override
+    public final Paint c(String str) {
+        ProfileActivity profileActivity = this.a;
+        Paint paint = profileActivity.N5;
+        if (profileActivity.K5 > 0.0f && "paintDivider".equals(str)) {
+            paint.setColor(profileActivity.j2(gyb.X6));
+            return paint;
+        }
+        cyb cybVar = profileActivity.A0;
+        if (cybVar != null) {
+            return cybVar.c(str);
+        }
+        return gyb.U0(str);
+    }
+
+    @Override
+    public final yha d() {
+        return gyb.L0(this.a.A0);
+    }
+
+    @Override
+    public final boolean e() {
+        return joa.C0;
+    }
+
+    @Override
+    public final int f(int i) {
+        return i(i);
+    }
+
+    @Override
+    public final boolean g() {
+        cyb cybVar = this.a.A0;
+        if (cybVar != null && cybVar.g()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Drawable getDrawable(String str) {
+        cyb cybVar = this.a.A0;
+        if (cybVar != null) {
+            return cybVar.getDrawable(str);
+        }
+        return null;
+    }
+
+    @Override
+    public final cyb h() {
+        return this.a.A0;
+    }
+
+    @Override
+    public final int i(int i) {
+        RectF rectF = ProfileActivity.s7;
+        return this.a.j2(i);
+    }
+
+    @Override
+    public final int k(int i) {
+        return i(i);
+    }
+
+    @Override
+    public final void j(int i, int i2) {
     }
 }

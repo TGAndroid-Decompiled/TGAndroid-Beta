@@ -1,35 +1,50 @@
 package defpackage;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.SurfaceView;
+import android.view.View;
+import android.widget.ImageView;
 import org.telegram.ui.PhotoViewer;
-public final class pk8 extends uo4 {
-    public final yl4 e;
-    public final PhotoViewer f;
+public final class pk8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final View b;
+    public final PhotoViewer c;
 
-    public pk8(PhotoViewer photoViewer, yl4 yl4Var) {
-        super(false);
-        this.f = photoViewer;
-        this.e = yl4Var;
+    public pk8(PhotoViewer photoViewer, View view, byte b) {
+        this.a = b;
+        this.c = photoViewer;
+        this.b = view;
     }
 
     @Override
-    public final CharSequence d() {
-        PhotoViewer photoViewer = this.f;
-        int[] iArr = photoViewer.m3;
-        String str = ii6.G(iArr[0], "Minutes", new Object[0]) + ' ' + ii6.G(iArr[1], "Seconds", new Object[0]);
-        int[] iArr2 = photoViewer.n3;
-        return ii6.a0("AccDescrPlayerDuration", null, 2131754801, str, ii6.G(iArr2[0], "Minutes", new Object[0]) + ' ' + ii6.G(iArr2[1], "Seconds", new Object[0]));
-    }
-
-    @Override
-    public final float k() {
-        return this.f.q3.c();
-    }
-
-    @Override
-    public final void l(float f) {
-        this.e.f(f);
-        PhotoViewer photoViewer = this.f;
-        photoViewer.q3.h(false, f);
-        photoViewer.r3.invalidate();
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        View view = this.b;
+        PhotoViewer photoViewer = this.c;
+        switch (b) {
+            case 0:
+                photoViewer.B3 = false;
+                photoViewer.i4.run();
+                bm.g3(new k28(this, view, (byte) 27), 100L);
+                return;
+            default:
+                photoViewer.B3 = false;
+                view.setOutlineProvider(null);
+                ImageView imageView = photoViewer.x3;
+                if (imageView != null) {
+                    imageView.setOutlineProvider(null);
+                }
+                vl8 vl8Var = photoViewer.F2;
+                if (vl8Var != null) {
+                    vl8Var.setOutlineProvider(null);
+                }
+                SurfaceView surfaceView = photoViewer.D2;
+                if (surfaceView != null) {
+                    surfaceView.setVisibility(0);
+                    return;
+                }
+                return;
+        }
     }
 }

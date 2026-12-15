@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
-public final class yf2 implements as8 {
+public final class yf2 implements cs8 {
     public final byte a;
     public final ViewGroup b;
 
@@ -26,7 +26,7 @@ public final class yf2 implements as8 {
                 zf2Var.b();
                 return;
             default:
-                ((lva) viewGroup).invalidate();
+                ((nva) viewGroup).invalidate();
                 return;
         }
     }

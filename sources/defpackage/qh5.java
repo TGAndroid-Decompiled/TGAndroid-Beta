@@ -1,50 +1,45 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.TextView;
-public final class qh5 extends TextView {
-    public final Paint[] a;
-    public final se5 b;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+public final class qh5 extends FrameLayout {
+    public final ue5 a;
 
-    public qh5(se5 se5Var, Context context) {
+    public qh5(ue5 ue5Var, Context context) {
         super(context);
-        this.b = se5Var;
-        this.a = new Paint[se5Var.k1.length];
-        int i = 0;
-        while (true) {
-            Paint[] paintArr = this.a;
-            if (i < paintArr.length) {
-                paintArr[i] = new Paint(1);
-                i++;
-            } else {
-                return;
-            }
-        }
+        this.a = ue5Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        RectF rectF = bm.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        se5 se5Var = this.b;
-        int i2 = se5Var.m1;
-        Paint[] paintArr = this.a;
-        paintArr[i2].setAlpha(255);
-        canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), paintArr[se5Var.m1]);
-        float f = se5Var.l1;
-        if (f > 0.0f && (i = se5Var.m1 + 1) < paintArr.length) {
-            paintArr[i].setAlpha((int) (f * 255.0f));
-            canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), paintArr[se5Var.m1 + 1]);
-        }
-        super.onDraw(canvas);
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a.y0();
     }
 
     @Override
-    public final void onSizeChanged(int r12, int r13, int r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qh5.onSizeChanged(int, int, int, int):void");
+    public final void onMeasure(int i, int i2) {
+        boolean z;
+        if (View.MeasureSpec.getSize(i) > View.MeasureSpec.getSize(i2)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        ue5 ue5Var = this.a;
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) ue5Var.i1.getLayoutParams();
+        if (z) {
+            int M = bm.M(80.0f);
+            marginLayoutParams.leftMargin = M;
+            marginLayoutParams.rightMargin = M;
+        } else {
+            int M2 = bm.M(16.0f);
+            marginLayoutParams.leftMargin = M2;
+            marginLayoutParams.rightMargin = M2;
+        }
+        int E = ft8.E(200.0f, View.MeasureSpec.getSize(i), 2);
+        ue5Var.h1.setPadding(E, 0, E, 0);
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(370.0f), 1073741824));
+        measureChildWithMargins(ue5Var.j1, 0, 0, View.MeasureSpec.makeMeasureSpec(bm.M(64.0f), 1073741824), 0);
     }
 }

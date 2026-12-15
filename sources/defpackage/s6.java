@@ -34,14 +34,14 @@ public class s6 extends LinearLayout {
         return b(i, i2, null, i3, null, bm.M(48.0f), null, null);
     }
 
-    public final t7 b(int i, int i2, String str, int i3, Drawable drawable, int i4, String str2, ayb aybVar) {
+    public final t7 b(int i, int i2, String str, int i3, Drawable drawable, int i4, String str2, cyb cybVar) {
         ArrayList arrayList = this.e;
         if (arrayList == null) {
             arrayList = new ArrayList();
             this.e = arrayList;
         }
         arrayList.add(Integer.valueOf(i));
-        return e(-1, i, i2, str, i3, drawable, i4, str2, aybVar);
+        return e(-1, i, i2, str, i3, drawable, i4, str2, cybVar);
     }
 
     public final t7 c(int i, Drawable drawable) {
@@ -68,7 +68,7 @@ public class s6 extends LinearLayout {
         return b(i, 0, str, i2, null, 0, str, null);
     }
 
-    public final t7 e(int i, int i2, int i3, String str, int i4, Drawable drawable, int i5, String str2, ayb aybVar) {
+    public final t7 e(int i, int i2, int i3, String str, int i4, Drawable drawable, int i5, String str2, cyb cybVar) {
         int i6;
         boolean z;
         int i7;
@@ -86,7 +86,7 @@ public class s6 extends LinearLayout {
         } else {
             z = false;
         }
-        t7 t7Var = new t7(context, this, i4, i8, z, aybVar);
+        t7 t7Var = new t7(context, this, i4, i8, z, cybVar);
         t7Var.setTag(Integer.valueOf(i2));
         if (str != null) {
             t7Var.F.setText(str);
@@ -101,15 +101,15 @@ public class s6 extends LinearLayout {
             layoutParams.leftMargin = M;
             addView(t7Var, i, layoutParams);
         } else {
-            hb9 hb9Var = t7Var.y;
+            jb9 jb9Var = t7Var.y;
             if (drawable != null) {
-                if (drawable instanceof eb9) {
-                    hb9Var.setAnimation((eb9) drawable);
+                if (drawable instanceof gb9) {
+                    jb9Var.setAnimation((gb9) drawable);
                 } else {
-                    hb9Var.setImageDrawable(drawable);
+                    jb9Var.setImageDrawable(drawable);
                 }
             } else if (i3 != 0) {
-                hb9Var.setImageResource(i3);
+                jb9Var.setImageResource(i3);
             }
             addView(t7Var, i, new LinearLayout.LayoutParams(i5, -1));
         }
@@ -261,7 +261,7 @@ public class s6 extends LinearLayout {
         return i;
     }
 
-    public final r6 k(int i, int i2, int i3, Drawable drawable, int i4, ayb aybVar) {
+    public final r6 k(int i, int i2, int i3, Drawable drawable, int i4, cyb cybVar) {
         ArrayList arrayList = this.e;
         if (arrayList == null) {
             arrayList = new ArrayList();
@@ -277,11 +277,11 @@ public class s6 extends LinearLayout {
         obj.e = i3;
         obj.f = drawable;
         obj.g = i4;
-        obj.h = aybVar;
+        obj.h = cybVar;
         return obj;
     }
 
-    public final r6 l(ayb aybVar) {
+    public final r6 l(cyb cybVar) {
         int i;
         boolean z = this.c;
         a aVar = this.b;
@@ -290,10 +290,10 @@ public class s6 extends LinearLayout {
         } else {
             i = aVar.q0;
         }
-        return k(32, 2131230914, i, null, bm.M(48.0f), aybVar);
+        return k(32, 2131230914, i, null, bm.M(48.0f), cybVar);
     }
 
-    public final r6 m(Drawable drawable, ayb aybVar) {
+    public final r6 m(Drawable drawable, cyb cybVar) {
         int i;
         boolean z = this.c;
         a aVar = this.b;
@@ -302,7 +302,7 @@ public class s6 extends LinearLayout {
         } else {
             i = aVar.q0;
         }
-        return k(14, 0, i, drawable, bm.M(48.0f), aybVar);
+        return k(14, 0, i, drawable, bm.M(48.0f), cybVar);
     }
 
     public final void n(int i) {
@@ -388,7 +388,7 @@ public class s6 extends LinearLayout {
                 } else {
                     i = aVar.q0;
                 }
-                childAt.setBackgroundDrawable(eyb.c0(i, 1, -1));
+                childAt.setBackgroundDrawable(gyb.c0(i, 1, -1));
             }
         }
     }

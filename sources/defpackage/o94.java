@@ -1,13 +1,13 @@
 package defpackage;
-public final class o94 implements f67 {
+public final class o94 implements h67 {
     public final Object a;
-    public final fs6 b;
-    public j2c c;
+    public final hs6 b;
+    public l2c c;
 
-    public o94(Object obj, fs6 fs6Var) {
+    public o94(Object obj, hs6 hs6Var) {
         this.a = obj;
-        this.b = fs6Var;
-        this.c = fs6Var.o;
+        this.b = hs6Var;
+        this.c = hs6Var.o;
     }
 
     @Override
@@ -16,7 +16,7 @@ public final class o94 implements f67 {
     }
 
     @Override
-    public final j2c b() {
+    public final l2c b() {
         return this.c;
     }
 }

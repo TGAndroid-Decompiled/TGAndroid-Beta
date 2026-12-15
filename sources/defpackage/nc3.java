@@ -12,7 +12,7 @@ public class nc3 extends f21 {
     public final int n;
 
     static {
-        mz6.a("media3.decoder");
+        oz6.a("media3.decoder");
     }
 
     public nc3(int i, int i2) {

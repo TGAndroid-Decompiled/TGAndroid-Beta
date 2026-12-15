@@ -2,7 +2,7 @@ package defpackage;
 
 import android.app.Activity;
 import org.telegram.tgnet.TLRPC;
-public final class ec3 extends una {
+public final class ec3 extends wna {
     public final fc3 Q2;
 
     public ec3(fc3 fc3Var, Activity activity, String str) {
@@ -11,10 +11,10 @@ public final class ec3 extends una {
     }
 
     @Override
-    public final void G0(uo6 uo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+    public final void G0(wo6 wo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
         if (!z) {
             return;
         }
-        bm.g3(new ty2(this, uo6Var, i), 250L);
+        bm.g3(new ty2(this, wo6Var, i), 250L);
     }
 }

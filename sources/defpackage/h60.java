@@ -6,18 +6,18 @@ import java.util.Arrays;
 import org.json.JSONException;
 import org.json.JSONObject;
 public final class h60 extends c4 {
-    public static final Parcelable.Creator<h60> CREATOR = new bwd((byte) 7);
-    public final gnc a;
-    public final pee b;
+    public static final Parcelable.Creator<h60> CREATOR = new dwd((byte) 7);
+    public final jnc a;
+    public final ree b;
     public final i60 c;
-    public final dse d;
+    public final fse d;
     public final String e;
 
-    public h60(gnc gncVar, pee peeVar, i60 i60Var, dse dseVar, String str) {
-        this.a = gncVar;
-        this.b = peeVar;
+    public h60(jnc jncVar, ree reeVar, i60 i60Var, fse fseVar, String str) {
+        this.a = jncVar;
+        this.b = reeVar;
         this.c = i60Var;
-        this.d = dseVar;
+        this.d = fseVar;
         this.e = str;
     }
 
@@ -34,13 +34,13 @@ public final class h60 extends c4 {
                     throw new RuntimeException("Error encoding AuthenticationExtensionsCredPropsOutputs to JSON object", e);
                 }
             }
-            gnc gncVar = this.a;
-            if (gncVar != null) {
-                jSONObject.put("uvm", gncVar.b());
+            jnc jncVar = this.a;
+            if (jncVar != null) {
+                jSONObject.put("uvm", jncVar.b());
             }
-            dse dseVar = this.d;
-            if (dseVar != null) {
-                jSONObject.put("prf", dseVar.b());
+            fse fseVar = this.d;
+            if (fseVar != null) {
+                jSONObject.put("prf", fseVar.b());
             }
             String str = this.e;
             if (str != null) {
@@ -48,7 +48,7 @@ public final class h60 extends c4 {
             }
             return jSONObject;
         } catch (JSONException e2) {
-            pfc.h("Error encoding AuthenticationExtensionsClientOutputs to JSON object", e2);
+            rfc.h("Error encoding AuthenticationExtensionsClientOutputs to JSON object", e2);
             return null;
         }
     }
@@ -58,7 +58,7 @@ public final class h60 extends c4 {
             return false;
         }
         h60 h60Var = (h60) obj;
-        if (!j6f.a(this.a, h60Var.a) || !j6f.a(this.b, h60Var.b) || !j6f.a(this.c, h60Var.c) || !j6f.a(this.d, h60Var.d) || !j6f.a(this.e, h60Var.e)) {
+        if (!l6f.a(this.a, h60Var.a) || !l6f.a(this.b, h60Var.b) || !l6f.a(this.c, h60Var.c) || !l6f.a(this.d, h60Var.d) || !l6f.a(this.e, h60Var.e)) {
             return false;
         }
         return true;
@@ -74,12 +74,12 @@ public final class h60 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.k(parcel, 1, this.a, i);
-        o9f.k(parcel, 2, this.b, i);
-        o9f.k(parcel, 3, this.c, i);
-        o9f.k(parcel, 4, this.d, i);
-        o9f.l(parcel, 5, this.e);
-        o9f.s(parcel, r);
+        int r = q9f.r(parcel, 20293);
+        q9f.k(parcel, 1, this.a, i);
+        q9f.k(parcel, 2, this.b, i);
+        q9f.k(parcel, 3, this.c, i);
+        q9f.k(parcel, 4, this.d, i);
+        q9f.l(parcel, 5, this.e);
+        q9f.s(parcel, r);
     }
 }

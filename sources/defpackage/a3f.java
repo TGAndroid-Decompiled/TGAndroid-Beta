@@ -1,6 +1,5 @@
 package defpackage;
-public final class a3f {
-    static {
-        j0f.a();
-    }
+
+import java.util.RandomAccess;
+public abstract class a3f extends iue implements sbf, RandomAccess {
 }

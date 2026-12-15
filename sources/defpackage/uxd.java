@@ -1,48 +1,17 @@
 package defpackage;
+public final class uxd implements iz7 {
+    public static final uxd a = new Object();
 
-import java.util.Iterator;
-import java.util.Map;
-public final class uxd extends qvd {
-    public final transient and c;
-    public final transient Object[] d;
-    public final transient int e;
-
-    public uxd(and andVar, Object[] objArr, int i) {
-        this.c = andVar;
-        this.d = objArr;
-        this.e = i;
+    static {
+        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.c.get(key))) {
-                return true;
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return k().h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return k().listIterator(0);
-    }
-
-    @Override
-    public final yud n() {
-        return new nxd(this);
-    }
-
-    @Override
-    public final int size() {
-        return this.e;
+        throw new ClassCastException();
     }
 }

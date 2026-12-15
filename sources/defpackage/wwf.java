@@ -1,50 +1,29 @@
 package defpackage;
+public final class wwf {
+    public static final wwf e = new wwf(new int[0], new Object[0], false);
+    public final int[] a;
+    public final Object[] b;
+    public int c = -1;
+    public boolean d;
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-public final class wwf extends AbstractList implements RandomAccess, kvf {
-    public final ivf a;
-
-    public wwf(ivf ivfVar) {
-        this.a = ivfVar;
+    public wwf(int[] iArr, Object[] objArr, boolean z) {
+        this.a = iArr;
+        this.b = objArr;
+        this.d = z;
     }
 
-    @Override
-    public final Object b(int i) {
-        return this.a.b.get(i);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || !(obj instanceof wwf)) {
+            return false;
+        }
+        wwf wwfVar = (wwf) obj;
+        return true;
     }
 
-    @Override
-    public final Object get(int i) {
-        return this.a.get(i);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new zrd(this);
-    }
-
-    @Override
-    public final ListIterator listIterator(int i) {
-        return new yee(this, i);
-    }
-
-    @Override
-    public final int size() {
-        return this.a.b.size();
-    }
-
-    @Override
-    public final List zzh() {
-        return DesugarCollections.unmodifiableList(this.a.b);
-    }
-
-    @Override
-    public final kvf zzd() {
-        return this;
+    public final int hashCode() {
+        return 506991;
     }
 }

@@ -1,14 +1,14 @@
 package defpackage;
 public final class ma3 {
-    public final iq7 a;
-    public final mh9 b;
-    public final ph9 c;
+    public final kq7 a;
+    public final oh9 b;
+    public final rh9 c;
     public final jb3 d;
 
-    public ma3(iq7 iq7Var, mh9 mh9Var, ph9 ph9Var, jb3 jb3Var) {
-        this.a = iq7Var;
-        this.b = mh9Var;
-        this.c = ph9Var;
+    public ma3(kq7 kq7Var, oh9 oh9Var, rh9 rh9Var, jb3 jb3Var) {
+        this.a = kq7Var;
+        this.b = oh9Var;
+        this.c = rh9Var;
         this.d = jb3Var;
     }
 

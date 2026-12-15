@@ -1,252 +1,63 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
-public final class y15 implements e02 {
-    public final TL_stars.TL_starGiftUnique a;
-    public final b25 b;
+public final class y15 extends pwa {
+    public final d25 U;
 
-    public y15(b25 b25Var, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        this.b = b25Var;
-        this.a = tL_starGiftUnique;
+    public y15(d25 d25Var, Context context) {
+        super(context, null);
+        this.U = d25Var;
     }
 
     @Override
-    public final vv1 A() {
-        return null;
-    }
-
-    @Override
-    public final boolean E0() {
+    public final boolean H() {
         return false;
     }
 
     @Override
     public final boolean I() {
-        return true;
-    }
-
-    @Override
-    public final void T0(CharSequence charSequence) {
-        a(charSequence);
-    }
-
-    @Override
-    public final boolean U0() {
         return false;
     }
 
-    public final void a(CharSequence charSequence) {
-        int i;
-        boolean z;
-        b25 b25Var = this.b;
-        jo joVar = b25Var.r1;
-        b25Var.h1.a(this.a, glc.h(b25Var.a).e(), b25Var.n1.getTextWithEntities(), ii6.M0(2131749660, null), true);
-        int codePointCount = Character.codePointCount(charSequence, 0, charSequence.length());
-        b25Var.v1 = codePointCount;
-        int i2 = b25Var.u1;
-        if (i2 > 0 && (i = i2 - codePointCount) <= 15) {
-            if (i < -9999) {
-                i = -9999;
+    @Override
+    public final void N(Drawable drawable) {
+        d25 d25Var = this.U;
+        d25Var.j1.a = d25Var.i1.c(drawable);
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.M) {
+            d25 d25Var = this.U;
+            g55 g55Var = d25Var.j1.a;
+            if (g55Var instanceof k55) {
+                k55 k55Var = (k55) g55Var;
+                int width = getWidth();
+                int height = getHeight();
+                k55Var.h = width;
+                k55Var.n = height;
             }
-            String E = ii6.E(i, ',');
-            if (joVar.getVisibility() == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            joVar.c(E, z, true);
-            if (joVar.getVisibility() != 0) {
-                joVar.setVisibility(0);
-                joVar.setAlpha(0.0f);
-                joVar.setScaleX(0.5f);
-                joVar.setScaleY(0.5f);
-            }
-            joVar.animate().setListener(null).cancel();
-            joVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
-            if (i < 0) {
-                gzb.U(joVar, eyb.j7, b25Var.H0);
-                return;
-            } else {
-                gzb.U(joVar, eyb.s6, b25Var.H0);
-                return;
-            }
+            d25Var.j1.J(0.0f, 0.0f, getWidth(), getHeight(), canvas);
+            return false;
         }
-        joVar.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new qx4(this, (byte) 3));
+        return super.drawChild(canvas, view, j);
     }
 
     @Override
-    public final boolean e() {
-        return false;
+    public final Drawable getNewDrawable() {
+        Drawable drawable = this.U.t1;
+        if (drawable != null) {
+            return drawable;
+        }
+        return super.getNewDrawable();
     }
 
     @Override
-    public final int f() {
-        return 0;
-    }
-
-    @Override
-    public final TLRPC.Peer g() {
-        return null;
-    }
-
-    @Override
-    public final int p0() {
-        return 0;
-    }
-
-    @Override
-    public final TL_stories.StoryItem q0() {
-        return null;
-    }
-
-    @Override
-    public final TLRPC.TL_channels_sendAsPeers s() {
-        return null;
-    }
-
-    @Override
-    public final boolean s0(long j) {
-        return false;
-    }
-
-    @Override
-    public final boolean v0() {
-        return false;
-    }
-
-    @Override
-    public final void w0(CharSequence charSequence, boolean z, boolean z2) {
-        a(charSequence);
-    }
-
-    @Override
-    public final void B0() {
-    }
-
-    @Override
-    public final void C1() {
-    }
-
-    @Override
-    public final void F() {
-    }
-
-    @Override
-    public final void L() {
-    }
-
-    @Override
-    public final void L0() {
-    }
-
-    @Override
-    public final void O0() {
-    }
-
-    @Override
-    public final void P0() {
-    }
-
-    @Override
-    public final void S() {
-    }
-
-    @Override
-    public final void V() {
-    }
-
-    @Override
-    public final void V0() {
-    }
-
-    @Override
-    public final void Y0() {
-    }
-
-    @Override
-    public final void c() {
-    }
-
-    @Override
-    public final void d() {
-    }
-
-    @Override
-    public final void h() {
-    }
-
-    @Override
-    public final void i1() {
-    }
-
-    @Override
-    public final void j(float f) {
-    }
-
-    @Override
-    public final void k(boolean z) {
-    }
-
-    @Override
-    public final void l() {
-    }
-
-    @Override
-    public final void l1(int i) {
-    }
-
-    @Override
-    public final void m0(int i) {
-    }
-
-    @Override
-    public final void m1() {
-    }
-
-    @Override
-    public final void o() {
-    }
-
-    @Override
-    public final void q1(boolean z) {
-    }
-
-    @Override
-    public final void u1() {
-    }
-
-    @Override
-    public final void w() {
-    }
-
-    @Override
-    public final void x1() {
-    }
-
-    @Override
-    public final void y(boolean z) {
-    }
-
-    @Override
-    public final void z() {
-    }
-
-    @Override
-    public final void v(float f, int i) {
-    }
-
-    @Override
-    public final void S0(View view, CharSequence charSequence, boolean z) {
-    }
-
-    @Override
-    public final void p(CharSequence charSequence, boolean z, int i, int i2, long j) {
-    }
-
-    @Override
-    public final void r1(int i, int i2, int i3, long j, long j2, boolean z) {
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.U.y0();
     }
 }

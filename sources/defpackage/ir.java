@@ -21,7 +21,7 @@ public class ir {
     public Object d;
 
     public ir(int[] iArr) {
-        SecureRandom secureRandom = ym7.a;
+        SecureRandom secureRandom = an7.a;
         int i = Integer.MAX_VALUE;
         for (int i2 : iArr) {
             if (i2 < i) {
@@ -135,7 +135,7 @@ public class ir {
     }
 
     public final void e() {
-        new Handler(Looper.getMainLooper()).post(new ln6(this, (byte) 20));
+        new Handler(Looper.getMainLooper()).post(new nn6(this, (byte) 20));
     }
 
     public final synchronized void f() {
@@ -176,7 +176,7 @@ public class ir {
                 return obj;
             }
         }
-        zad.f("key == null");
+        bbd.f("key == null");
         return null;
     }
 
@@ -205,7 +205,7 @@ public class ir {
             prVar.l = typeface;
             TextView textView = (TextView) weakReference.get();
             if (textView != null) {
-                WeakHashMap weakHashMap = trc.a;
+                WeakHashMap weakHashMap = vrc.a;
                 boolean isAttachedToWindow = textView.isAttachedToWindow();
                 int i2 = prVar.j;
                 if (isAttachedToWindow) {
@@ -243,7 +243,7 @@ public class ir {
         } else {
             z = false;
         }
-        m7f.p(z);
+        o7f.p(z);
         Object[] objArr = (Object[]) this.d;
         int i = this.a;
         Object obj = objArr[i];
@@ -280,7 +280,7 @@ public class ir {
             u(this.b, str);
             return put;
         }
-        zad.f("key == null || value == null");
+        bbd.f("key == null || value == null");
         return null;
     }
 
@@ -337,7 +337,7 @@ public class ir {
             }
             return;
         }
-        zad.f("key == null");
+        bbd.f("key == null");
     }
 
     public final int r(Object obj, String str) {
@@ -390,7 +390,7 @@ public class ir {
             this.d = new LinkedHashMap();
             return;
         }
-        hi6.j("maxSize <= 0");
+        ji6.j("maxSize <= 0");
         throw null;
     }
 

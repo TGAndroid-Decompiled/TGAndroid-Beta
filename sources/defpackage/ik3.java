@@ -12,7 +12,7 @@ public final class ik3 implements Runnable {
     public final boolean b;
     public final long c;
     public final boolean d;
-    public final ov7 e;
+    public final qv7 e;
     public final TLObject f;
     public final TLObject h;
 
@@ -30,10 +30,10 @@ public final class ik3 implements Runnable {
         byte b = this.a;
         TLObject tLObject = this.h;
         TLObject tLObject2 = this.f;
-        ov7 ov7Var = this.e;
+        qv7 qv7Var = this.e;
         switch (b) {
             case 0:
-                om3 om3Var = (om3) ov7Var;
+                om3 om3Var = (om3) qv7Var;
                 TLRPC.Chat chat = (TLRPC.Chat) tLObject2;
                 TLRPC.User user = (TLRPC.User) tLObject;
                 long j = this.c;
@@ -53,36 +53,36 @@ public final class ik3 implements Runnable {
                 om3Var.getMessagesController().H(om3Var.Y2);
                 return;
             default:
-                xlb xlbVar = (xlb) ov7Var;
+                zlb zlbVar = (zlb) qv7Var;
                 TL_stories.StoryItem storyItem = (TL_stories.StoryItem) tLObject2;
                 TLRPC.InputGroupCall inputGroupCall = (TLRPC.InputGroupCall) tLObject;
                 boolean z2 = this.b;
                 long j2 = this.c;
                 if (!z2) {
-                    qg6.N = qg6.g(xlbVar.b, xlbVar.c, storyItem, j2, storyItem.id, z2, inputGroupCall, true, this.d);
+                    sg6.N = sg6.g(zlbVar.b, zlbVar.c, storyItem, j2, storyItem.id, z2, inputGroupCall, true, this.d);
                 }
-                slb slbVar = xlbVar.G;
-                if (slbVar != null) {
-                    slbVar.f(false);
+                ulb ulbVar = zlbVar.G;
+                if (ulbVar != null) {
+                    ulbVar.f(false);
                 }
-                xlbVar.G = null;
-                xlbVar.K = false;
-                RectF rectF = xlbVar.I;
+                zlbVar.G = null;
+                zlbVar.K = false;
+                RectF rectF = zlbVar.I;
                 Point point = bm.q;
                 rectF.set(0.0f, 0.0f, point.x, point.y);
-                xlbVar.H = bm.M(8.0f);
-                xlbVar.p(true);
+                zlbVar.H = bm.M(8.0f);
+                zlbVar.p(true);
                 e S = LaunchActivity.S();
                 storyItem.dialogId = j2;
                 storyItem.justUploaded = true;
-                S.getOrCreateStoryViewer().J(xlbVar.b, storyItem, null);
-                sv7.f(xlbVar.c).k(178, Long.valueOf(inputGroupCall.id));
+                S.getOrCreateStoryViewer().J(zlbVar.b, storyItem, null);
+                uv7.f(zlbVar.c).k(178, Long.valueOf(inputGroupCall.id));
                 return;
         }
     }
 
-    public ik3(xlb xlbVar, boolean z, TL_stories.StoryItem storyItem, long j, TLRPC.InputGroupCall inputGroupCall, boolean z2) {
-        this.e = xlbVar;
+    public ik3(zlb zlbVar, boolean z, TL_stories.StoryItem storyItem, long j, TLRPC.InputGroupCall inputGroupCall, boolean z2) {
+        this.e = zlbVar;
         this.b = z;
         this.f = storyItem;
         this.c = j;

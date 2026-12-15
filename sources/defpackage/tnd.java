@@ -1,243 +1,175 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.io.OutputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.charset.Charset;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
-public final class tnd implements hz7 {
-    public static final Charset e = Charset.forName("UTF-8");
-    public static final se4 f = new se4("key", o40.o(l4c.n(bnd.class, new yld(1))));
-    public static final se4 g = new se4("value", o40.o(l4c.n(bnd.class, new yld(2))));
-    public static final nnd h = nnd.b;
-    public OutputStream a;
-    public final HashMap b;
-    public final HashMap c;
-    public final y59 d = new y59(this, (byte) 1);
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Base64;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class tnd extends c4 {
+    public static final Parcelable.Creator<tnd> CREATOR = new qkd((byte) 21);
+    public static final byte[] b = "WebAuthn PRF\u0000".getBytes(StandardCharsets.UTF_8);
+    public final byte[][] a;
 
-    public tnd(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
-        this.a = byteArrayOutputStream;
-        this.b = hashMap;
-        this.c = hashMap2;
-    }
-
-    public static int j(se4 se4Var) {
-        bnd bndVar = (bnd) se4Var.b(bnd.class);
-        if (bndVar != null) {
-            return bndVar.zza();
+    public tnd(byte[][] bArr) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        if (bArr != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        throw new RuntimeException("Field has no @Protobuf config");
-    }
-
-    @Override
-    public final hz7 a(se4 se4Var, Object obj) {
-        c(se4Var, obj, true);
-        return this;
-    }
-
-    public final void b(se4 se4Var, double d, boolean z) {
-        if (z && d == 0.0d) {
-            return;
+        n7f.b(z);
+        if (1 != ((bArr.length & 1) ^ 1)) {
+            z2 = false;
+        } else {
+            z2 = true;
         }
-        l((j(se4Var) << 3) | 1);
-        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
-    }
-
-    public final void c(se4 se4Var, Object obj, boolean z) {
-        if (obj != null) {
-            if (obj instanceof CharSequence) {
-                CharSequence charSequence = (CharSequence) obj;
-                if (!z || charSequence.length() != 0) {
-                    l((j(se4Var) << 3) | 2);
-                    byte[] bytes = charSequence.toString().getBytes(e);
-                    l(bytes.length);
-                    this.a.write(bytes);
-                }
-            } else if (obj instanceof Collection) {
-                for (Object obj2 : (Collection) obj) {
-                    c(se4Var, obj2, false);
-                }
-            } else if (obj instanceof Map) {
-                for (Map.Entry entry : ((Map) obj).entrySet()) {
-                    k(h, se4Var, entry, false);
-                }
-            } else if (obj instanceof Double) {
-                b(se4Var, ((Double) obj).doubleValue(), z);
-            } else if (obj instanceof Float) {
-                float floatValue = ((Float) obj).floatValue();
-                if (!z || floatValue != 0.0f) {
-                    l((j(se4Var) << 3) | 5);
-                    this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
-                }
-            } else if (obj instanceof Number) {
-                i(se4Var, ((Number) obj).longValue(), z);
-            } else if (obj instanceof Boolean) {
-                h(se4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
-            } else if (obj instanceof byte[]) {
-                byte[] bArr = (byte[]) obj;
-                if (z && bArr.length == 0) {
-                    return;
-                }
-                l((j(se4Var) << 3) | 2);
-                l(bArr.length);
-                this.a.write(bArr);
+        n7f.b(z2);
+        for (int i = 0; i < bArr.length; i += 2) {
+            if (i != 0 && bArr[i] == null) {
+                z3 = false;
             } else {
-                gz7 gz7Var = (gz7) this.b.get(obj.getClass());
-                if (gz7Var != null) {
-                    k(gz7Var, se4Var, obj, z);
-                    return;
-                }
-                inc incVar = (inc) this.c.get(obj.getClass());
-                if (incVar != null) {
-                    y59 y59Var = this.d;
-                    y59Var.b = false;
-                    y59Var.d = se4Var;
-                    y59Var.c = z;
-                    incVar.a(obj, y59Var);
-                } else if (obj instanceof rmd) {
-                    h(se4Var, ((rmd) obj).zza(), true);
-                } else if (obj instanceof Enum) {
-                    h(se4Var, ((Enum) obj).ordinal(), true);
-                } else {
-                    k(nnd.c, se4Var, obj, z);
-                }
+                z3 = true;
             }
-        }
-    }
-
-    @Override
-    public final hz7 d(se4 se4Var, boolean z) {
-        h(se4Var, z ? 1 : 0, true);
-        return this;
-    }
-
-    @Override
-    public final hz7 e(se4 se4Var, int i) {
-        h(se4Var, i, true);
-        return this;
-    }
-
-    @Override
-    public final hz7 f(se4 se4Var, double d) {
-        b(se4Var, d, true);
-        return this;
-    }
-
-    @Override
-    public final hz7 g(se4 se4Var, long j) {
-        i(se4Var, j, true);
-        return this;
-    }
-
-    public final void h(se4 se4Var, int i, boolean z) {
-        if (!z || i != 0) {
-            bnd bndVar = (bnd) se4Var.b(bnd.class);
-            if (bndVar != null) {
-                int ordinal = bndVar.zzb().ordinal();
-                if (ordinal != 0) {
-                    if (ordinal != 1) {
-                        if (ordinal != 2) {
-                            return;
-                        }
-                        l((bndVar.zza() << 3) | 5);
-                        this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
-                        return;
-                    }
-                    l(bndVar.zza() << 3);
-                    l((i << 1) ^ (i >> 31));
-                    return;
-                }
-                l(bndVar.zza() << 3);
-                l(i);
-                return;
+            n7f.b(z3);
+            int i2 = i + 1;
+            if (bArr[i2] != null) {
+                z4 = true;
+            } else {
+                z4 = false;
             }
-            throw new RuntimeException("Field has no @Protobuf config");
-        }
-    }
-
-    public final void i(se4 se4Var, long j, boolean z) {
-        if (!z || j != 0) {
-            bnd bndVar = (bnd) se4Var.b(bnd.class);
-            if (bndVar != null) {
-                int ordinal = bndVar.zzb().ordinal();
-                if (ordinal != 0) {
-                    if (ordinal != 1) {
-                        if (ordinal != 2) {
-                            return;
-                        }
-                        l((bndVar.zza() << 3) | 1);
-                        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
-                        return;
-                    }
-                    l(bndVar.zza() << 3);
-                    m((j << 1) ^ (j >> 63));
-                    return;
-                }
-                l(bndVar.zza() << 3);
-                m(j);
-                return;
+            n7f.b(z4);
+            int length = bArr[i2].length;
+            if (length != 32 && length != 64) {
+                z5 = false;
+            } else {
+                z5 = true;
             }
-            throw new RuntimeException("Field has no @Protobuf config");
+            n7f.b(z5);
         }
+        this.a = bArr;
     }
 
-    public final void k(gz7 gz7Var, se4 se4Var, Object obj, boolean z) {
-        h96 h96Var = new h96((byte) 1);
-        h96Var.b = 0L;
+    public static tnd b(JSONObject jSONObject, boolean z) {
+        ArrayList arrayList = new ArrayList();
         try {
-            OutputStream outputStream = this.a;
-            this.a = h96Var;
-            gz7Var.a(obj, this);
-            this.a = outputStream;
-            long j = h96Var.b;
-            h96Var.close();
-            if (z && j == 0) {
-                return;
-            }
-            l((j(se4Var) << 3) | 2);
-            m(j);
-            gz7Var.a(obj, this);
-        } catch (Throwable th) {
-            try {
-                h96Var.close();
-            } catch (Throwable th2) {
-                try {
-                    Throwable.class.getDeclaredMethod("addSuppressed", Throwable.class).invoke(th, th2);
-                } catch (Exception unused) {
+            if (jSONObject.has("eval")) {
+                arrayList.add(null);
+                if (z) {
+                    arrayList.add(e(jSONObject.getJSONObject("eval")));
+                } else {
+                    arrayList.add(f(jSONObject.getJSONObject("eval")));
                 }
             }
-            throw th;
+            if (jSONObject.has("evalByCredential")) {
+                JSONObject jSONObject2 = jSONObject.getJSONObject("evalByCredential");
+                Iterator<String> keys = jSONObject2.keys();
+                while (keys.hasNext()) {
+                    String next = keys.next();
+                    arrayList.add(w3e.a(next));
+                    if (z) {
+                        arrayList.add(e(jSONObject2.getJSONObject(next)));
+                    } else {
+                        arrayList.add(f(jSONObject2.getJSONObject(next)));
+                    }
+                }
+            }
+            return new tnd((byte[][]) arrayList.toArray(new byte[0]));
+        } catch (IllegalArgumentException unused) {
+            throw new JSONException("invalid base64url value");
         }
     }
 
-    public final void l(int i) {
-        while (true) {
-            int i2 = ((i & (-128)) > 0L ? 1 : ((i & (-128)) == 0L ? 0 : -1));
-            OutputStream outputStream = this.a;
-            if (i2 != 0) {
-                outputStream.write((i & 127) | 128);
-                i >>>= 7;
-            } else {
-                outputStream.write(i & 127);
-                return;
+    public static JSONObject c(byte[] bArr) {
+        JSONObject jSONObject = new JSONObject();
+        if (bArr.length == 32) {
+            jSONObject.put("first", Base64.encodeToString(bArr, 11));
+            return jSONObject;
+        }
+        jSONObject.put("first", Base64.encodeToString(bArr, 0, 32, 11));
+        jSONObject.put("second", Base64.encodeToString(bArr, 32, 32, 11));
+        return jSONObject;
+    }
+
+    public static byte[] d(byte[] r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tnd.d(byte[]):byte[]");
+    }
+
+    public static byte[] e(JSONObject jSONObject) {
+        byte[] a = w3e.a(jSONObject.getString("first"));
+        if (a.length == 32) {
+            if (!jSONObject.has("second")) {
+                return a;
             }
+            byte[] a2 = w3e.a(jSONObject.getString("second"));
+            if (a2.length == 32) {
+                return iif.a(a, a2);
+            }
+            throw new JSONException("hashed PRF value with wrong length");
+        }
+        throw new JSONException("hashed PRF value with wrong length");
+    }
+
+    public static byte[] f(JSONObject jSONObject) {
+        byte[] d = d(w3e.a(jSONObject.getString("first")));
+        if (!jSONObject.has("second")) {
+            return d;
+        }
+        return iif.a(d, d(w3e.a(jSONObject.getString("second"))));
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof tnd)) {
+            return false;
+        }
+        return Arrays.deepEquals(this.a, ((tnd) obj).a);
+    }
+
+    public final int hashCode() {
+        byte[][] bArr;
+        int i = 0;
+        for (byte[] bArr2 : this.a) {
+            if (bArr2 != null) {
+                i ^= Arrays.hashCode(new Object[]{bArr2});
+            }
+        }
+        return i;
+    }
+
+    public final String toString() {
+        byte[][] bArr = this.a;
+        try {
+            JSONObject jSONObject = new JSONObject();
+            JSONObject jSONObject2 = null;
+            for (int i = 0; i < bArr.length; i += 2) {
+                if (bArr[i] == null) {
+                    jSONObject.put("eval", c(bArr[i + 1]));
+                } else {
+                    if (jSONObject2 == null) {
+                        jSONObject2 = new JSONObject();
+                        jSONObject.put("evalByCredential", jSONObject2);
+                    }
+                    jSONObject2.put(w3e.b(bArr[i]), c(bArr[i + 1]));
+                }
+            }
+            String obj = jSONObject.toString();
+            return "PrfExtension{" + obj + "}";
+        } catch (JSONException e) {
+            return jo4.x("PrfExtension{Exception:", e.getMessage(), "}");
         }
     }
 
-    public final void m(long j) {
-        while (true) {
-            int i = (((-128) & j) > 0L ? 1 : (((-128) & j) == 0L ? 0 : -1));
-            OutputStream outputStream = this.a;
-            if (i != 0) {
-                outputStream.write((((int) j) & 127) | 128);
-                j >>>= 7;
-            } else {
-                outputStream.write(((int) j) & 127);
-                return;
-            }
-        }
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.d(parcel, 1, this.a);
+        q9f.s(parcel, r);
     }
 }

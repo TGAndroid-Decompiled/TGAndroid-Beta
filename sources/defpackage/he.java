@@ -22,9 +22,9 @@ public final class he implements Animation.AnimationListener {
                 ((hq4) obj).f.post(new ll4(this, (byte) 6));
                 return;
             default:
-                b27 b27Var = ((z17) obj).x;
-                b27Var.P = false;
-                b27Var.o();
+                d27 d27Var = ((b27) obj).x;
+                d27Var.P = false;
+                d27Var.o();
                 return;
         }
     }
@@ -48,7 +48,7 @@ public final class he implements Animation.AnimationListener {
                 hq4Var.h.setVisibility(0);
                 return;
             default:
-                ((z17) obj).x.P = true;
+                ((b27) obj).x.P = true;
                 return;
         }
     }

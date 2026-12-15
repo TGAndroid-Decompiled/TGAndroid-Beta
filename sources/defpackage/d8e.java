@@ -1,17 +1,32 @@
 package defpackage;
-public final class d8e implements gz7 {
-    public static final d8e a = new Object();
 
-    static {
-        l4c.y(l4c.o(dod.class, l4c.s(l4c.o(dod.class, l4c.s(l4c.o(dod.class, new wmd(1)), 2)), 3)));
+import java.util.Arrays;
+public final class d8e {
+    public final glf a;
+    public final Boolean b;
+    public final isf c;
+
+    public d8e(dyd dydVar) {
+        this.a = (glf) dydVar.b;
+        this.b = (Boolean) dydVar.c;
+        this.c = (isf) dydVar.d;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw new ClassCastException();
+        if (!(obj instanceof d8e)) {
+            return false;
+        }
+        d8e d8eVar = (d8e) obj;
+        if (l6f.a(this.a, d8eVar.a) && l6f.a(this.b, d8eVar.b) && l6f.a(null, null) && l6f.a(this.c, d8eVar.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

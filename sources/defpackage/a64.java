@@ -1,5 +1,5 @@
 package defpackage;
-public final class a64 implements y1a {
+public final class a64 implements a2a {
     @Override
     public final int a() {
         return 0;

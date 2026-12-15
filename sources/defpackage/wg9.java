@@ -1,9 +1,11 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class wg9 {
-    public final ArrayList a = new ArrayList();
-    public byte b = 20;
-    public long c = 0;
-    public long d = 0;
+import android.view.MotionEvent;
+import androidx.recyclerview.widget.RecyclerView;
+public interface wg9 {
+    void a(RecyclerView recyclerView, MotionEvent motionEvent);
+
+    boolean b(RecyclerView recyclerView, MotionEvent motionEvent);
+
+    void c(boolean z);
 }

@@ -1,41 +1,106 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.util.HashMap;
-public final class x59 implements n64 {
-    public final HashMap a;
-    public final HashMap b;
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.RandomAccess;
+public final class x59 extends t3 implements RandomAccess {
+    public static final x59 d = new x59(new Object[0], 0, false);
+    public Object[] b;
+    public int c;
 
-    public x59() {
-        this.a = new HashMap();
-        this.b = new HashMap();
+    public x59(Object[] objArr, int i, boolean z) {
+        this.a = z;
+        this.b = objArr;
+        this.c = i;
     }
 
     @Override
-    public final n64 a(Class cls, gz7 gz7Var) {
-        this.a.put(cls, gz7Var);
-        this.b.remove(cls);
-        return this;
-    }
-
-    public final void b(Object obj, ByteArrayOutputStream byteArrayOutputStream) {
-        HashMap hashMap = this.b;
-        HashMap hashMap2 = this.a;
-        w59 w59Var = new w59(byteArrayOutputStream, hashMap2, hashMap);
-        if (obj == null) {
+    public final void add(int i, Object obj) {
+        int i2;
+        h();
+        if (i >= 0 && i <= (i2 = this.c)) {
+            Object[] objArr = this.b;
+            if (i2 < objArr.length) {
+                System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
+            } else {
+                Object[] objArr2 = new Object[g37.y(i2, 3, 2, 1)];
+                System.arraycopy(objArr, 0, objArr2, 0, i);
+                System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
+                this.b = objArr2;
+            }
+            this.b[i] = obj;
+            this.c++;
+            ((AbstractList) this).modCount++;
             return;
         }
-        gz7 gz7Var = (gz7) hashMap2.get(obj.getClass());
-        if (gz7Var != null) {
-            gz7Var.a(obj, w59Var);
-            return;
-        }
-        Class<?> cls = obj.getClass();
-        throw new RuntimeException("No encoder for " + cls);
+        ji6.h(this.c, ss9.l(i, "Index:", ", Size:"));
     }
 
-    public x59(HashMap hashMap, HashMap hashMap2) {
-        this.a = hashMap;
-        this.b = hashMap2;
+    @Override
+    public final Object get(int i) {
+        i(i);
+        return this.b[i];
+    }
+
+    public final void i(int i) {
+        if (i >= 0 && i < this.c) {
+            return;
+        }
+        ji6.h(this.c, ss9.l(i, "Index:", ", Size:"));
+    }
+
+    public final x59 j(int i) {
+        if (i >= this.c) {
+            return new x59(Arrays.copyOf(this.b, i), this.c, true);
+        }
+        ld8.h();
+        return null;
+    }
+
+    @Override
+    public final Object remove(int i) {
+        int i2;
+        h();
+        i(i);
+        Object[] objArr = this.b;
+        Object obj = objArr[i];
+        if (i < this.c - 1) {
+            System.arraycopy(objArr, i + 1, objArr, i, (i2 - i) - 1);
+        }
+        this.c--;
+        ((AbstractList) this).modCount++;
+        return obj;
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        h();
+        i(i);
+        Object[] objArr = this.b;
+        Object obj2 = objArr[i];
+        objArr[i] = obj;
+        ((AbstractList) this).modCount++;
+        return obj2;
+    }
+
+    @Override
+    public final int size() {
+        return this.c;
+    }
+
+    @Override
+    public final boolean add(Object obj) {
+        h();
+        int i = this.c;
+        Object[] objArr = this.b;
+        if (i == objArr.length) {
+            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
+            this.b = objArr;
+        }
+        int i2 = this.c;
+        this.c = i2 + 1;
+        objArr[i2] = obj;
+        ((AbstractList) this).modCount++;
+        return true;
     }
 }

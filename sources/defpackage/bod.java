@@ -1,4 +1,5 @@
 package defpackage;
-public interface bod {
-    Object zzp();
+
+import android.os.IInterface;
+public interface bod extends IInterface {
 }

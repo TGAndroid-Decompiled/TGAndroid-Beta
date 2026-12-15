@@ -1,17 +1,24 @@
 package defpackage;
-public final class pae implements gz7 {
-    public static final pae a = new Object();
 
-    static {
-        l4c.y(l4c.n(bnd.class, l4c.r(l4c.n(bnd.class, new yld(1)), 2)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.wearable.ConnectionConfiguration;
+public final class pae extends c4 {
+    public static final Parcelable.Creator<pae> CREATOR = new m5e((byte) 22);
+    public final int a;
+    public final ConnectionConfiguration[] b;
+
+    public pae(int i, ConnectionConfiguration[] connectionConfigurationArr) {
+        this.a = i;
+        this.b = connectionConfigurationArr;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        q9f.o(parcel, 3, this.b, i);
+        q9f.s(parcel, r);
     }
 }

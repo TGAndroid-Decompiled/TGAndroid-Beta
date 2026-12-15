@@ -1,7 +1,13 @@
 package defpackage;
-public final class ge5 extends py7 {
+
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+public final class ge5 extends FrameLayout {
     @Override
-    public final CharSequence d(int i) {
-        return ii6.G(i, "Hours", new Object[0]);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (getAlpha() <= 0.95f) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

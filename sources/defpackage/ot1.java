@@ -2,7 +2,7 @@ package defpackage;
 
 import android.graphics.Canvas;
 import android.graphics.RectF;
-public final class ot1 implements jd9 {
+public final class ot1 implements ld9 {
     public final gw1 a;
 
     public ot1(gw1 gw1Var) {
@@ -10,8 +10,8 @@ public final class ot1 implements jd9 {
     }
 
     @Override
-    public final void m(android.view.View r23, defpackage.yd9 r24, boolean r25, boolean r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ot1.m(android.view.View, yd9, boolean, boolean):void");
+    public final void m(android.view.View r23, defpackage.ae9 r24, boolean r25, boolean r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ot1.m(android.view.View, ae9, boolean, boolean):void");
     }
 
     @Override

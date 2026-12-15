@@ -1,45 +1,30 @@
 package defpackage;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.View;
-public final class ysc implements tf9, uf9 {
-    public final etc a;
+public final class ysc extends AnimatorListenerAdapter {
+    public boolean a;
+    public final View b;
+    public final float c;
+    public final htc d;
 
-    public ysc(etc etcVar) {
-        this.a = etcVar;
+    public ysc(htc htcVar, View view, float f) {
+        this.d = htcVar;
+        this.b = view;
+        this.c = f;
     }
 
     @Override
-    public final boolean c(int i, View view) {
-        tmc tmcVar = this.a.b;
-        if (tmcVar == null) {
-            return false;
+    public final void onAnimationCancel(Animator animator) {
+        super.onAnimationCancel(animator);
+        this.a = true;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        if (!this.a) {
+            this.d.F(this.b, this.c);
         }
-        return ((Boolean) tmcVar.f(Integer.valueOf(((ctc) view).a.a), view)).booleanValue();
-    }
-
-    @Override
-    public final void g(float f, float f2, int i, View view) {
-        etc etcVar = this.a;
-        dtc dtcVar = etcVar.E;
-        if (dtcVar == null || dtcVar.b()) {
-            ctc ctcVar = (ctc) view;
-            if (i == etcVar.G && etcVar.E != null) {
-                return;
-            }
-            tmc tmcVar = etcVar.m0;
-            if (tmcVar != null && ((Boolean) tmcVar.f(Integer.valueOf(ctcVar.a.a), Integer.valueOf(i))).booleanValue()) {
-                return;
-            }
-            etcVar.f(ctcVar.a.a, i);
-        }
-    }
-
-    @Override
-    public final boolean z(View view) {
-        return false;
-    }
-
-    @Override
-    public final void l(View view, float f, float f2) {
     }
 }

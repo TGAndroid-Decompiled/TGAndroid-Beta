@@ -1,25 +1,25 @@
 package defpackage;
 
 import java.util.ArrayList;
-public final class gv2 extends bad {
+public final class gv2 extends dad {
     public final byte b;
 
-    public gv2(String str, v9d v9dVar, int i, byte b) {
-        super(str, v9dVar, i);
+    public gv2(String str, x9d x9dVar, int i, byte b) {
+        super(str, x9dVar, i);
         this.b = b;
     }
 
     @Override
     public final void a() {
         byte b = this.b;
-        v9d v9dVar = this.a;
+        x9d x9dVar = this.a;
         switch (b) {
             case 0:
                 try {
-                    v9dVar.b();
+                    x9dVar.b();
                     return;
-                } catch (w9d e) {
-                    wl4 wl4Var = v9dVar.d;
+                } catch (y9d e) {
+                    wl4 wl4Var = x9dVar.d;
                     wl4Var.d(e);
                     ArrayList arrayList = (ArrayList) wl4Var.u();
                     int size = arrayList.size();
@@ -27,20 +27,20 @@ public final class gv2 extends bad {
                     while (i < size) {
                         Object obj = arrayList.get(i);
                         i++;
-                        y95 y95Var = (y95) obj;
+                        aa5 aa5Var = (aa5) obj;
                         try {
                             try {
-                                bm.f3(new nv6(y95Var.c, (v9d) wl4Var.b, y95Var.a, "connect error: ".concat(z95.b(e)), (byte) 25));
+                                bm.f3(new pv6(aa5Var.c, (x9d) wl4Var.b, aa5Var.a, "connect error: ".concat(ba5.b(e)), (byte) 25));
                             } catch (Throwable unused) {
                             }
                         } catch (Throwable unused2) {
-                            y95Var.getClass();
+                            aa5Var.getClass();
                         }
                     }
                     return;
                 }
             default:
-                v9dVar.d();
+                x9dVar.d();
                 return;
         }
     }

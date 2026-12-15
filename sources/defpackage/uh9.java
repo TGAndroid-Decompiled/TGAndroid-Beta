@@ -1,19 +1,21 @@
 package defpackage;
+public abstract class uh9 {
+    public static final vh9 a;
 
-import java.io.Serializable;
-import java.util.regex.Pattern;
-public final class uh9 implements Serializable {
-    public final Pattern a;
-
-    public uh9(String str) {
-        Pattern compile = Pattern.compile(str);
-        compile.getClass();
-        this.a = compile;
+    static {
+        ?? r0 = 0;
+        try {
+            r0 = (vh9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
+        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
+        }
+        if (r0 == 0) {
+            r0 = new Object();
+        }
+        a = r0;
     }
 
-    public final String toString() {
-        String pattern = this.a.toString();
-        pattern.getClass();
-        return pattern;
+    public static uk2 a(Class cls) {
+        a.getClass();
+        return new uk2(cls);
     }
 }

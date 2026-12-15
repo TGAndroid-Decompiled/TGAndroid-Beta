@@ -35,7 +35,7 @@ public final class vw2 implements Runnable {
                 ArrayList arrayList = ax2Var.O;
                 ax2Var.M = f2;
                 for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    ((j96) arrayList.get(i2)).setLetterProgress(f2);
+                    ((l96) arrayList.get(i2)).setLetterProgress(f2);
                 }
                 ax2 ax2Var2 = contactsActivity.b;
                 if (contactsActivity.r) {

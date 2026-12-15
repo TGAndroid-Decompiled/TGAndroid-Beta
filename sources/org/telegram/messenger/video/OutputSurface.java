@@ -26,8 +26,8 @@ public class OutputSurface implements SurfaceTexture.OnFrameAvailableListener {
     private EGLSurface mEGLSurface = null;
     private final Object mFrameSyncObject = new Object();
 
-    public OutputSurface(wu6 wu6Var, String str, String str2, String str3, ArrayList<xoc> arrayList, lu6 lu6Var, int i, int i2, int i3, int i4, int i5, float f, boolean z, Integer num, Integer num2, fib fibVar, MediaCodecVideoConvertor.ConvertVideoParams convertVideoParams) {
-        TextureRenderer textureRenderer = new TextureRenderer(wu6Var, str, str2, str3, arrayList, lu6Var, i, i2, i3, i4, i5, f, z, num, num2, fibVar, convertVideoParams);
+    public OutputSurface(yu6 yu6Var, String str, String str2, String str3, ArrayList<zoc> arrayList, nu6 nu6Var, int i, int i2, int i3, int i4, int i5, float f, boolean z, Integer num, Integer num2, hib hibVar, MediaCodecVideoConvertor.ConvertVideoParams convertVideoParams) {
+        TextureRenderer textureRenderer = new TextureRenderer(yu6Var, str, str2, str3, arrayList, nu6Var, i, i2, i3, i4, i5, f, z, num, num2, hibVar, convertVideoParams);
         this.mTextureRender = textureRenderer;
         textureRenderer.surfaceCreated();
         this.mSurfaceTexture = new SurfaceTexture(this.mTextureRender.getTextureId());

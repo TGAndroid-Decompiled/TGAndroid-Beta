@@ -1,15 +1,92 @@
 package defpackage;
-public final class c16 extends v2 {
-    public static final c16 e = new c16(new Object[0]);
-    public final Object[] d;
 
-    public c16(Object[] objArr) {
-        super(objArr.length, 0);
-        this.d = objArr;
+import java.util.Iterator;
+public final class c16 extends fkc {
+    public int b;
+    public Object c;
+    public final byte d;
+    public final Iterator e;
+    public final Object f;
+
+    public c16(lka lkaVar) {
+        this();
+        this.d = (byte) 1;
+        this.f = lkaVar;
+        this.e = lkaVar.a.iterator();
     }
 
     @Override
-    public final Object a(int i) {
-        return this.d[i];
+    public final boolean hasNext() {
+        boolean z;
+        Object next;
+        if (this.b != 4) {
+            z = true;
+        } else {
+            z = false;
+        }
+        o7f.p(z);
+        int F = ft8.F(this.b);
+        if (F == 0) {
+            return true;
+        }
+        if (F != 2) {
+            this.b = 4;
+            byte b = this.d;
+            Object obj = null;
+            Object obj2 = this.f;
+            Iterator it = this.e;
+            switch (b) {
+                case 0:
+                    while (it.hasNext()) {
+                        next = it.next();
+                        if (((ms8) obj2).apply(next)) {
+                            obj = next;
+                            break;
+                        }
+                    }
+                    this.b = 3;
+                    break;
+                default:
+                    while (it.hasNext()) {
+                        next = it.next();
+                        if (((lka) obj2).b.contains(next)) {
+                            obj = next;
+                            break;
+                        }
+                    }
+                    this.b = 3;
+                    break;
+            }
+            this.c = obj;
+            if (this.b != 3) {
+                this.b = 1;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            this.b = 2;
+            Object obj = this.c;
+            this.c = null;
+            return obj;
+        }
+        j95.p();
+        return null;
+    }
+
+    public c16(Iterator it, ms8 ms8Var) {
+        this();
+        this.d = (byte) 0;
+        this.e = it;
+        this.f = ms8Var;
+    }
+
+    public c16() {
+        super((byte) 0);
+        this.b = 2;
     }
 }

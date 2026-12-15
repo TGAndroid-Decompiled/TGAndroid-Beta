@@ -1,80 +1,93 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.os.Build;
-public final class h58 extends b04 {
-    public final s58 A1;
-    public final int z1;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+public final class h58 implements ld9 {
+    public gn0 a;
+    private final Path b = new Path();
+    public final gn0 c;
+    public final Paint d;
+    public final u58 e;
 
-    public h58(s58 s58Var, Context context, er5 er5Var, int i) {
-        super(er5Var, context, false, false);
-        this.A1 = s58Var;
-        this.z1 = i;
+    public h58(u58 u58Var, gn0 gn0Var, Paint paint) {
+        this.e = u58Var;
+        this.c = gn0Var;
+        this.d = paint;
     }
 
     @Override
-    public final boolean A0(Runnable runnable) {
-        xlb xlbVar = ((blb) this.A1).f2;
-        Activity activity = xlbVar.b;
-        if (activity != null) {
-            if (Build.VERSION.SDK_INT >= 33) {
-                if (activity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") != 0) {
-                    activity.requestPermissions(new String[]{"android.permission.READ_MEDIA_AUDIO"}, 115);
-                    xlbVar.z2 = (f33) runnable;
-                    return false;
-                }
-                return true;
-            } else if (activity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") != 0) {
-                activity.requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, 115);
-                xlbVar.z2 = (f33) runnable;
-                return false;
-            } else {
-                return true;
-            }
+    public final void m(View view, ae9 ae9Var, boolean z, boolean z2) {
+        u58 u58Var = this.e;
+        xc9 xc9Var = u58Var.B1;
+        if (xc9Var == null) {
+            return;
         }
+        xc9Var.s(ae9Var, true);
+        u58Var.I0(false);
+    }
+
+    @Override
+    public final boolean n() {
         return true;
     }
 
     @Override
-    public final void g0() {
-        this.A1.L0(this.z1);
+    public final boolean o() {
+        return false;
     }
 
     @Override
-    public final boolean y0(Integer num) {
-        n58 n58Var = this.A1.s0;
-        if (num.intValue() == 3) {
-            int i = 0;
-            for (int i2 = 0; i2 < n58Var.getChildCount(); i2++) {
-                if (n58Var.getChildAt(i2) instanceof vc9) {
-                    i++;
-                }
+    public final void t(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        Paint paint;
+        cn0 cn0Var;
+        gn0 gn0Var = this.c;
+        Paint paint2 = this.d;
+        u58 u58Var = this.e;
+        if (!z && (cn0Var = u58Var.F1) != null && cn0Var.c()) {
+            if (z) {
+                gn0Var = this.a;
             }
-            int f = mj7.s1(this.a).n4.G1.f();
-            my0 my0Var = this.c;
-            if (i >= f && !glc.h(this.a).p()) {
-                String G = ii6.G(mj7.s1(this.a).n4.H1.f(), "StoryPremiumWidgets2", new Object[0]);
-                try {
-                    my0Var.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-                new m41(my0Var, this.H0).I(2131624214, ii6.M0(2131748920, null), bm.Q2(G, eyb.Rc, 0, new wy3(this, (byte) 0), this.H0)).k(true);
-                return false;
-            } else if (i >= mj7.s1(this.a).n4.H1.f()) {
-                try {
-                    my0Var.performHapticFeedback(3);
-                } catch (Exception unused2) {
-                }
-                new m41(my0Var, this.H0).I(2131623982, ii6.M0(2131748696, "LimitReached"), ii6.G(mj7.s1(this.a).n4.H1.f(), "StoryReactionsWidgetLimit2", new Object[0])).k(true);
-                return false;
-            }
+            this.b.rewind();
+            this.b.addRoundRect(rectF, f, f, Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.b);
+            gn0Var.b(canvas, true);
+            paint2.setAlpha((int) (i * 0.4f));
+            canvas.drawPaint(paint2);
+            canvas.restore();
+            return;
         }
+        if (z) {
+            gn0 gn0Var2 = this.a;
+            if (gn0Var2 == null) {
+                gn0Var2 = new gn0(u58Var.F1, u58Var.A1.getReactionsWindow().c, 0, false);
+                this.a = gn0Var2;
+            }
+            float f4 = -f2;
+            float f5 = -f3;
+            gn0Var2.e(f4, f5, u58Var.getMeasuredWidth() + f4, u58Var.getMeasuredHeight() + f5);
+            paint = this.a.h;
+        } else {
+            float f6 = -f2;
+            float f7 = -f3;
+            gn0Var.e(f6, f7, u58Var.getMeasuredWidth() + f6, u58Var.getMeasuredHeight() + f7);
+            paint = gn0Var.h;
+        }
+        paint.setAlpha(i);
+        paint2.setAlpha((int) (i * 0.4f));
+        canvas.drawRoundRect(rectF, f, f, paint);
+        canvas.drawRoundRect(rectF, f, f, paint2);
+    }
+
+    @Override
+    public final boolean y() {
         return true;
     }
 
     @Override
-    public final boolean z0(java.lang.Integer r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h58.z0(java.lang.Integer):boolean");
+    public final void u() {
     }
 }

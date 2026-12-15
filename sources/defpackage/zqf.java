@@ -1,94 +1,100 @@
 package defpackage;
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.IntentFilter;
-import android.os.Build;
-import android.os.Bundle;
-public final class zqf extends BroadcastReceiver {
-    public boolean a;
-    public final boolean b;
-    public final pj0 c;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class zqf extends c4 {
+    public static final Parcelable.Creator<zqf> CREATOR = new wff((byte) 22);
+    public final String a;
+    public final int b;
+    public final int c;
+    public final String d;
+    public final String e;
+    public final boolean f;
+    public final String h;
+    public final boolean n;
+    public final int r;
 
-    public zqf(pj0 pj0Var, boolean z) {
-        this.c = pj0Var;
-        this.b = z;
+    public zqf(String str, int i, int i2, String str2, bne bneVar) {
+        n7f.h(str);
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.h = str2;
+        this.d = null;
+        this.e = null;
+        this.f = true;
+        this.n = false;
+        this.r = bneVar.a;
     }
 
-    public final synchronized void a(Context context, IntentFilter intentFilter) {
-        int i;
-        if (!this.a) {
-            if (Build.VERSION.SDK_INT >= 33) {
-                if (true != this.b) {
-                    i = 4;
-                } else {
-                    i = 2;
-                }
-                context.registerReceiver(this, intentFilter, i);
-            } else {
-                context.registerReceiver(this, intentFilter);
-            }
-            this.a = true;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj instanceof zqf) {
+            zqf zqfVar = (zqf) obj;
+            if (l6f.a(this.a, zqfVar.a) && this.b == zqfVar.b && this.c == zqfVar.c && l6f.a(this.h, zqfVar.h) && l6f.a(this.d, zqfVar.d) && l6f.a(this.e, zqfVar.e) && this.f == zqfVar.f && this.n == zqfVar.n && this.r == zqfVar.r) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public final synchronized void b(Context context, IntentFilter intentFilter) {
-        zqf zqfVar;
-        int i;
-        try {
-            try {
-                if (this.a) {
-                    return;
-                }
-                if (Build.VERSION.SDK_INT >= 33) {
-                    if (true != this.b) {
-                        i = 4;
-                    } else {
-                        i = 2;
-                    }
-                    zqfVar = this;
-                    context.registerReceiver(zqfVar, intentFilter, "com.google.android.finsky.permission.PLAY_BILLING_LIBRARY_BROADCAST", null, i);
-                } else {
-                    zqfVar = this;
-                    context.registerReceiver(zqfVar, intentFilter, "com.google.android.finsky.permission.PLAY_BILLING_LIBRARY_BROADCAST", null);
-                }
-                zqfVar.a = true;
-            } catch (Throwable th) {
-                th = th;
-                throw th;
-            }
-        } catch (Throwable th2) {
-            th = th2;
-            throw th;
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Integer.valueOf(this.c), this.h, this.d, this.e, Boolean.valueOf(this.f), Boolean.valueOf(this.n), Integer.valueOf(this.r)});
     }
 
-    public final void c(Bundle bundle, qj0 qj0Var, int i, vze vzeVar, long j, boolean z) {
-        gde b;
-        try {
-            byte[] byteArray = bundle.getByteArray("FAILURE_LOGGING_PAYLOAD");
-            pj0 pj0Var = this.c;
-            if (byteArray != null) {
-                sgc sgcVar = (sgc) pj0Var.d;
-                byte[] byteArray2 = bundle.getByteArray("FAILURE_LOGGING_PAYLOAD");
-                int i2 = gde.a;
-                synchronized (gde.class) {
-                    int i3 = gde.a;
-                    bqe bqeVar = bqe.c;
-                    b = jfe.b();
-                    int i4 = gde.a;
-                }
-                sgcVar.D(xwe.n(byteArray2, b), j, z);
-                return;
-            }
-            ((sgc) pj0Var.d).D(syd.b(23, i, qj0Var, null, vzeVar), j, z);
-        } catch (Throwable unused) {
-            qwd.h("BillingBroadcastManager", "Failed parsing Api failure.");
-        }
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("PlayLoggerContext[package=");
+        sb.append(this.a);
+        sb.append(",packageVersionCode=");
+        sb.append(this.b);
+        sb.append(",logSource=");
+        sb.append(this.c);
+        sb.append(",logSourceName=");
+        sb.append(this.h);
+        sb.append(",uploadAccount=");
+        sb.append(this.d);
+        sb.append(",loggingId=");
+        sb.append(this.e);
+        sb.append(",logAndroidId=");
+        sb.append(this.f);
+        sb.append(",isAnonymous=");
+        sb.append(this.n);
+        sb.append(",qosTier=");
+        return ss9.k(sb, this.r, "]");
     }
 
     @Override
-    public final void onReceive(android.content.Context r19, android.content.Intent r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zqf.onReceive(android.content.Context, android.content.Intent):void");
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.l(parcel, 2, this.a);
+        q9f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        q9f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        q9f.l(parcel, 5, this.d);
+        q9f.l(parcel, 6, this.e);
+        q9f.q(parcel, 7, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        q9f.l(parcel, 8, this.h);
+        q9f.q(parcel, 9, 4);
+        parcel.writeInt(this.n ? 1 : 0);
+        q9f.q(parcel, 10, 4);
+        parcel.writeInt(this.r);
+        q9f.s(parcel, r);
+    }
+
+    public zqf(String str, int i, int i2, String str2, String str3, boolean z, String str4, boolean z2, int i3) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = str2;
+        this.e = str3;
+        this.f = z;
+        this.h = str4;
+        this.n = z2;
+        this.r = i3;
     }
 }

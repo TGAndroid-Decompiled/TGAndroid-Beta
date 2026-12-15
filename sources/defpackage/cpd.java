@@ -1,5 +1,4 @@
 package defpackage;
-public abstract class cpd {
-    private static boolean zzey = false;
-    protected int zzex;
+public abstract class cpd extends xed implements lpd {
+    public static final int b = 0;
 }

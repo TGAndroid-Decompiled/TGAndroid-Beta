@@ -1,109 +1,67 @@
 package defpackage;
 
-import android.hardware.Sensor;
-import android.hardware.SensorManager;
-import android.os.PowerManager;
-import android.telephony.TelephonyManager;
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
-public final class vt6 implements Runnable {
-    public final byte a;
-    public final MediaController b;
+import android.os.Handler;
+import android.os.Message;
+import android.os.SystemClock;
+import android.view.Surface;
+public final class vt6 implements Handler.Callback {
+    public final Handler a;
+    public final wt6 b;
 
-    public vt6(MediaController mediaController, byte b) {
-        this.a = b;
-        this.b = mediaController;
+    public vt6(wt6 wt6Var, et6 et6Var) {
+        this.b = wt6Var;
+        Handler q = smc.q(this);
+        this.a = q;
+        et6Var.u(this, q);
+    }
+
+    public final void a(long j) {
+        boolean z;
+        Surface surface;
+        wt6 wt6Var = this.b;
+        ugc ugcVar = wt6Var.c1;
+        if (this == wt6Var.Q1 && wt6Var.c0 != null) {
+            if (j == Long.MAX_VALUE) {
+                wt6Var.M0 = true;
+                return;
+            }
+            try {
+                wt6Var.I0(j);
+                uqc uqcVar = wt6Var.L1;
+                if (!uqcVar.equals(uqc.d) && !uqcVar.equals(wt6Var.M1)) {
+                    wt6Var.M1 = uqcVar;
+                    ugcVar.x(uqcVar);
+                }
+                wt6Var.O0.e++;
+                hpc hpcVar = wt6Var.f1;
+                if (hpcVar.e != 3) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                hpcVar.e = 3;
+                hpcVar.k.getClass();
+                hpcVar.g = smc.T(SystemClock.elapsedRealtime());
+                if (z && (surface = wt6Var.v1) != null) {
+                    ugcVar.w(surface);
+                    wt6Var.y1 = true;
+                }
+                wt6Var.n0(j);
+            } catch (d94 e) {
+                wt6Var.N0 = e;
+            }
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        MediaController mediaController = this.b;
-        switch (b) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.K1;
-                try {
-                    mediaController.q0 = mj7.e1().getFloat("playbackSpeed", 1.0f);
-                    mediaController.r0 = mj7.e1().getFloat("musicPlaybackSpeed", 1.0f);
-                    mediaController.s0 = mj7.e1().getFloat("fastPlaybackSpeed", 1.8f);
-                    mediaController.t0 = mj7.e1().getFloat("fastMusicPlaybackSpeed", 1.8f);
-                    SensorManager sensorManager = (SensorManager) a.b.getSystemService("sensor");
-                    mediaController.c = sensorManager;
-                    mediaController.h = sensorManager.getDefaultSensor(10);
-                    Sensor defaultSensor = mediaController.c.getDefaultSensor(9);
-                    mediaController.n = defaultSensor;
-                    if (mediaController.h == null || defaultSensor == null) {
-                        if (o21.a) {
-                            cg4.b("gravity or linear sensor not found");
-                        }
-                        mediaController.f = mediaController.c.getDefaultSensor(1);
-                        mediaController.h = null;
-                        mediaController.n = null;
-                    }
-                    mediaController.e = mediaController.c.getDefaultSensor(8);
-                    mediaController.d = ((PowerManager) a.b.getSystemService("power")).newWakeLock(32, "telegram:proximity_lock");
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                }
-                try {
-                    fu6 fu6Var = new fu6(mediaController);
-                    TelephonyManager telephonyManager = (TelephonyManager) a.b.getSystemService("phone");
-                    if (telephonyManager != null) {
-                        telephonyManager.listen(fu6Var, 32);
-                        return;
-                    }
-                    return;
-                } catch (Exception e2) {
-                    cg4.g(e2, true);
-                    return;
-                }
-            case 1:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.K1;
-                for (int i = 0; i < 4; i++) {
-                    sv7.f(i).a(mediaController, 145);
-                    sv7.f(i).a(mediaController, 138);
-                    sv7.f(i).a(mediaController, 1);
-                    sv7.f(i).a(mediaController, 7);
-                    sv7.f(i).a(mediaController, 44);
-                    sv7.f(i).a(mediaController, 76);
-                    sv7.f(i).a(mediaController, 35);
-                    sv7.f(i).a(mediaController, 249);
-                    sv7.e().a(mediaController, 290);
-                }
-                return;
-            case 2:
-                ConcurrentHashMap concurrentHashMap3 = MediaController.K1;
-                Sensor sensor = mediaController.h;
-                if (sensor != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor);
-                }
-                Sensor sensor2 = mediaController.n;
-                if (sensor2 != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor2);
-                }
-                Sensor sensor3 = mediaController.f;
-                if (sensor3 != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor3);
-                }
-                mediaController.c.unregisterListener(mediaController, mediaController.e);
-                return;
-            default:
-                ConcurrentHashMap concurrentHashMap4 = MediaController.K1;
-                Sensor sensor4 = mediaController.n;
-                if (sensor4 != null) {
-                    mediaController.c.registerListener(mediaController, sensor4, 30000);
-                }
-                Sensor sensor5 = mediaController.h;
-                if (sensor5 != null) {
-                    mediaController.c.registerListener(mediaController, sensor5, 30000);
-                }
-                Sensor sensor6 = mediaController.f;
-                if (sensor6 != null) {
-                    mediaController.c.registerListener(mediaController, sensor6, 30000);
-                }
-                mediaController.c.registerListener(mediaController, mediaController.e, 3);
-                return;
+    public final boolean handleMessage(Message message) {
+        if (message.what != 0) {
+            return false;
         }
+        int i = message.arg1;
+        int i2 = message.arg2;
+        String str = smc.a;
+        a(((i & 4294967295L) << 32) | (i2 & 4294967295L));
+        return true;
     }
 }

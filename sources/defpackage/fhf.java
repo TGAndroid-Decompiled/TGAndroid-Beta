@@ -1,15 +1,13 @@
 package defpackage;
 
-import android.os.StrictMode;
-import java.util.concurrent.Callable;
+import sun.misc.Unsafe;
 public abstract class fhf {
-    public static Object a(Callable callable) {
-        StrictMode.ThreadPolicy threadPolicy = StrictMode.getThreadPolicy();
-        try {
-            StrictMode.setThreadPolicy(StrictMode.ThreadPolicy.LAX);
-            return callable.call();
-        } finally {
-            StrictMode.setThreadPolicy(threadPolicy);
+    public static boolean a(Unsafe unsafe, wzd wzdVar, long j, Object obj, Object obj2) {
+        while (!unsafe.compareAndSwapObject(wzdVar, j, obj, obj2)) {
+            if (unsafe.getObject(wzdVar, j) != obj && unsafe.getObject(wzdVar, j) != obj) {
+                return false;
+            }
         }
+        return true;
     }
 }

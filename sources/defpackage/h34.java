@@ -1,5 +1,5 @@
 package defpackage;
-public final class h34 implements nsc {
+public final class h34 implements psc {
     public final boolean a;
     public final p54 b;
 
@@ -26,7 +26,7 @@ public final class h34 implements nsc {
             }
             if (p54Var.B1 != i2) {
                 p54Var.B1 = i2;
-                mj7.d1().edit().putInt("selected_page", i2).commit();
+                oj7.d1().edit().putInt("selected_page", i2).commit();
             }
         }
         if (i == 0) {

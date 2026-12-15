@@ -1,153 +1,100 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class gq7 extends FrameLayout {
-    public final FrameLayout a;
-    public final View b;
-    public final ImageView c;
-    public final op0 d;
-    public boolean e;
-    public ValueAnimator f;
-    public boolean h;
-    public float n;
-    public ValueAnimator r;
+import j$.util.DesugarCollections;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class gq7 {
+    public final LinkedHashMap a;
+    public final aj9 b;
 
-    public gq7(Context context, km0 km0Var) {
-        super(context);
-        t9f.a(this);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.a = frameLayout;
-        xnb xnbVar = new xnb();
-        xnbVar.a = km0Var;
-        xnbVar.a();
-        xnbVar.g.setColor(-14670806);
-        xnbVar.invalidateSelf();
-        xnbVar.f = bm.M(1.0f);
-        frameLayout.setBackground(xnbVar);
-        addView(frameLayout, j3f.e(40, 40, 17));
-        View view = new View(context);
-        this.b = view;
-        view.setBackground(eyb.H(bm.M(40.0f), -13522392));
-        frameLayout.addView(view, j3f.e(38, 38, 17));
-        view.setAlpha(0.0f);
-        view.setScaleX(0.0f);
-        view.setScaleY(0.0f);
-        op0 op0Var = new op0(context);
-        this.d = op0Var;
-        addView(op0Var, j3f.e(42, 42, 17));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setScaleX(0.75f);
-        imageView.setScaleY(0.75f);
-        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, PorterDuff.Mode.SRC_IN));
-        frameLayout.addView(imageView, j3f.e(40, 40, 17));
-        b(false, false);
+    public gq7(LinkedHashMap linkedHashMap, boolean z) {
+        this.a = linkedHashMap;
+        ?? obj = new Object();
+        obj.a = new AtomicBoolean(z);
+        this.b = obj;
     }
 
-    public final void a(boolean z, boolean z2) {
-        int i;
-        if (this.e == z && z2) {
-            return;
+    public final Map a() {
+        i68 i68Var;
+        Set<Map.Entry> entrySet = this.a.entrySet();
+        int b = qr6.b(go2.c(entrySet, 10));
+        if (b < 16) {
+            b = 16;
         }
-        this.e = z;
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.f = null;
-        }
-        boolean z3 = true;
-        float f = 1.0f;
-        op0 op0Var = this.d;
-        if (!z2) {
-            if (z) {
-                f = 0.0f;
-            }
-            op0Var.setAlpha(f);
-            if (z) {
-                i = 8;
+        LinkedHashMap linkedHashMap = new LinkedHashMap(b);
+        for (Map.Entry entry : entrySet) {
+            Object value = entry.getValue();
+            if (value instanceof byte[]) {
+                byte[] bArr = (byte[]) value;
+                i68Var = new i68(entry.getKey(), Arrays.copyOf(bArr, bArr.length));
             } else {
-                i = 0;
+                i68Var = new i68(entry.getKey(), entry.getValue());
             }
-            op0Var.setVisibility(i);
-        } else {
-            op0Var.setVisibility(0);
-            float alpha = op0Var.getAlpha();
-            if (z) {
-                f = 0.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(alpha, f);
-            this.f = ofFloat;
-            ofFloat.addUpdateListener(new fq7(this, (byte) 0));
-            this.f.setDuration(320L);
-            this.f.setInterpolator(f73.h);
-            this.f.start();
+            linkedHashMap.put(i68Var.a, i68Var.b);
         }
-        if (!this.h && z) {
-            z3 = false;
-        }
-        c(z3, z2);
+        Map unmodifiableMap = DesugarCollections.unmodifiableMap(linkedHashMap);
+        unmodifiableMap.getClass();
+        return unmodifiableMap;
     }
 
-    public final void b(boolean z, boolean z2) {
-        boolean z3;
-        this.h = z;
-        int i = 2131232441;
-        ImageView imageView = this.c;
-        if (!z2) {
-            if (z) {
-                i = 2131232437;
-            }
-            bm.O3(imageView, i);
-        } else {
-            if (z) {
-                i = 2131232437;
-            }
-            imageView.setImageResource(i);
-        }
-        if (!z && this.e) {
-            z3 = false;
-        } else {
-            z3 = true;
-        }
-        c(z3, z2);
-    }
-
-    public final void c(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.r;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.r = null;
-        }
-        float f = 0.0f;
-        if (!z2) {
-            if (z) {
-                f = 1.0f;
-            }
-            this.n = f;
-            View view = this.b;
-            view.setAlpha(1.0f - f);
-            view.setScaleX(1.0f - this.n);
-            view.setScaleY(1.0f - this.n);
-            this.c.setColorFilter(new PorterDuffColorFilter(hp2.f(this.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
-            this.a.invalidate();
+    public final void b() {
+        if (!((AtomicBoolean) this.b.a).get()) {
             return;
         }
-        float f2 = this.n;
-        if (z) {
-            f = 1.0f;
+        vrb.b("Do mutate preferences once returned to DataStore.");
+    }
+
+    public final void c(ws8 ws8Var, Object obj) {
+        ws8Var.getClass();
+        d(ws8Var, obj);
+    }
+
+    public final void d(ws8 ws8Var, Object obj) {
+        ws8Var.getClass();
+        b();
+        LinkedHashMap linkedHashMap = this.a;
+        if (obj == null) {
+            b();
+            linkedHashMap.remove(ws8Var);
+        } else if (obj instanceof Set) {
+            Set unmodifiableSet = DesugarCollections.unmodifiableSet(eo2.m((Set) obj));
+            unmodifiableSet.getClass();
+            linkedHashMap.put(ws8Var, unmodifiableSet);
+        } else if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            linkedHashMap.put(ws8Var, Arrays.copyOf(bArr, bArr.length));
+        } else {
+            linkedHashMap.put(ws8Var, obj);
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-        this.r = ofFloat;
-        ofFloat.addUpdateListener(new fq7(this, (byte) 1));
-        this.r.setInterpolator(f73.h);
-        this.r.setDuration(420L);
-        this.r.start();
+    }
+
+    public final boolean equals(java.lang.Object r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gq7.equals(java.lang.Object):boolean");
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        for (Map.Entry entry : this.a.entrySet()) {
+            Object value = entry.getValue();
+            if (value instanceof byte[]) {
+                hashCode = Arrays.hashCode((byte[]) value);
+            } else {
+                hashCode = value.hashCode();
+            }
+            i += hashCode;
+        }
+        return i;
+    }
+
+    public final String toString() {
+        return eo2.f(this.a.entrySet(), ",\n", "{\n", "\n}", ah4.d, 24);
+    }
+
+    public gq7(boolean z) {
+        this(new LinkedHashMap(), z);
     }
 }

@@ -1,11 +1,21 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class yqa extends ViewOutlineProvider {
+import android.content.Context;
+public final class yqa extends nsa {
+    public final tsa h;
+
+    public yqa(tsa tsaVar, Context context) {
+        super(tsaVar, context);
+        this.h = tsaVar;
+    }
+
     @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), bm.M(24.0f) + view.getHeight(), bm.M(24.0f));
+    public final void f() {
+        super.f();
+        tsa tsaVar = this.h;
+        nra R = tsaVar.R(0);
+        if (R != null && R.n.getVisibility() == 0) {
+            tsaVar.L.f();
+        }
     }
 }

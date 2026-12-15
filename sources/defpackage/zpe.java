@@ -1,17 +1,14 @@
 package defpackage;
-public final class zpe implements gz7 {
-    public static final zpe a = new Object();
-
-    static {
-        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)), 3)), 4)), 5)));
+public abstract class zpe {
+    public static final oz2 a(d03 d03Var) {
+        if (d03Var.get(cm5.c) == null) {
+            d03Var = d03Var.plus(new w16());
+        }
+        return new oz2(d03Var);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static final Object b(jw4 jw4Var, qz2 qz2Var) {
+        j3a j3aVar = new j3a(qz2Var, qz2Var.getContext());
+        return pdf.a(j3aVar, j3aVar, jw4Var);
     }
 }

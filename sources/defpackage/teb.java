@@ -1,25 +1,44 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public final class teb implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.app.Activity;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class teb extends fg9 {
+    public final Activity c;
+    public final ueb d;
 
-    public teb(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public teb(ueb uebVar, Activity activity) {
+        this.d = uebVar;
+        this.c = activity;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.teb.run():void");
+    public final boolean D(hh9 hh9Var) {
+        return false;
     }
 
-    public teb(Object obj, TLObject tLObject, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = tLObject;
+    @Override
+    public final int b() {
+        return this.d.c.size();
+    }
+
+    @Override
+    public final void t(hh9 hh9Var, int i) {
+        dt dtVar = (dt) hh9Var.a;
+        ArrayList arrayList = this.d.c;
+        TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(i);
+        boolean z = true;
+        if (i == arrayList.size() - 1) {
+            z = false;
+        }
+        dtVar.b(stickerSetCovered, z);
+    }
+
+    @Override
+    public final hh9 x(ViewGroup viewGroup, int i) {
+        dt dtVar = new dt(this.c, false);
+        dtVar.setLayoutParams(new tg9(-1, bm.M(82.0f)));
+        return new hh9(dtVar);
     }
 }

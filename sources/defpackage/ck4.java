@@ -25,7 +25,7 @@ public final class ck4 {
         int i2;
         CharSequence charSequence = this.b;
         gk4 gk4Var = this.h;
-        int ceil = (int) Math.ceil(vm5.h(charSequence, gk4Var.b));
+        int ceil = (int) Math.ceil(xm5.h(charSequence, gk4Var.b));
         this.c = ceil;
         int i3 = 0;
         if (z) {
@@ -59,7 +59,7 @@ public final class ck4 {
         this.b = spannableStringBuilder;
         CharSequence m = ry3.m(spannableStringBuilder, textPaint.getFontMetricsInt(), false, null, 0);
         this.b = m;
-        this.b = bb7.E5(m, null, textPaint.getFontMetricsInt(), false);
+        this.b = db7.E5(m, null, textPaint.getFontMetricsInt(), false);
         this.g = false;
     }
 }

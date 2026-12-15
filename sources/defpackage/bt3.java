@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.net.Uri;
-public final class bt3 implements zmc {
+public final class bt3 implements cnc {
     public final byte a;
     public final ft3 b;
 
@@ -26,7 +26,7 @@ public final class bt3 implements zmc {
             case 1:
                 Uri uri = (Uri) obj;
                 if (ft3Var.c && ft3Var.r != null) {
-                    ft3Var.n.b(2131624057, 3500, ii6.N0("VideoSavedHint"));
+                    ft3Var.n.b(2131624057, 3500, ki6.N0("VideoSavedHint"));
                     ft3Var.c = false;
                     ft3Var.d();
                     ft3Var.w = uri;
@@ -44,7 +44,7 @@ public final class bt3 implements zmc {
                 }
                 et3 et3Var3 = new et3(ft3Var.getContext());
                 ft3Var.n = et3Var3;
-                et3Var3.b(2131624057, 2500, ii6.N0("PhotoSavedHint"));
+                et3Var3.b(2131624057, 2500, ki6.N0("PhotoSavedHint"));
                 ft3Var.b.addView(ft3Var.n);
                 ft3Var.w = uri2;
                 return;

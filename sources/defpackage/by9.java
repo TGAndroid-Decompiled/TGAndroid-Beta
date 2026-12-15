@@ -1,11 +1,22 @@
 package defpackage;
-public enum by9 {
-    FPS_30(30),
-    FPS_60(60);
-    
-    public final byte a;
+public final class by9 {
+    public static final by9 a;
+    public static final by9 b;
+    public static final by9[] c;
 
-    by9(int i) {
-        this.a = i;
+    static {
+        ?? r0 = new Enum("FRONT", 0);
+        a = r0;
+        ?? r1 = new Enum("BACK", 1);
+        b = r1;
+        c = new by9[]{r0, r1};
+    }
+
+    public static by9 valueOf(String str) {
+        return (by9) Enum.valueOf(by9.class, str);
+    }
+
+    public static by9[] values() {
+        return (by9[]) c.clone();
     }
 }

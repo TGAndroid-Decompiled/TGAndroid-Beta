@@ -7,8 +7,8 @@ public final class do2 extends ro4 {
     public static int W;
     public final byte V;
 
-    public do2(Context context, ayb aybVar, byte b) {
-        super(context, aybVar);
+    public do2(Context context, cyb cybVar, byte b) {
+        super(context, cybVar);
         this.V = b;
     }
 
@@ -44,7 +44,7 @@ public final class do2 extends ro4 {
                     int i4 = 0;
                     while (i3 < viewGroup.getChildCount()) {
                         View childAt = viewGroup.getChildAt(i3);
-                        if ((childAt instanceof d3d) && childAt.getMeasuredHeight() > 0) {
+                        if ((childAt instanceof f3d) && childAt.getMeasuredHeight() > 0) {
                             i4 = Math.max(i4, childAt.getMeasuredHeight());
                         }
                         i3++;

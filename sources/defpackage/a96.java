@@ -1,30 +1,29 @@
 package defpackage;
+public final class a96 implements d69 {
+    public static final Object c = new Object();
+    public volatile Object a = c;
+    public volatile d69 b;
 
-import j$.util.DesugarCollections;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.Collections;
-import java.util.Set;
-public final class a96 implements b69 {
-    public volatile Set a;
-    public volatile Set b;
-
-    public final synchronized void a() {
-        for (b69 b69Var : this.a) {
-            this.b.add(b69Var.get());
-        }
-        this.a = null;
+    public a96(d69 d69Var) {
+        this.b = d69Var;
     }
 
     @Override
     public final Object get() {
-        if (this.b == null) {
+        Object obj;
+        Object obj2 = this.a;
+        Object obj3 = c;
+        if (obj2 == obj3) {
             synchronized (this) {
-                if (this.b == null) {
-                    this.b = Collections.newSetFromMap(new ConcurrentHashMap());
-                    a();
+                obj = this.a;
+                if (obj == obj3) {
+                    obj = this.b.get();
+                    this.a = obj;
+                    this.b = null;
                 }
             }
+            return obj;
         }
-        return DesugarCollections.unmodifiableSet(this.b);
+        return obj2;
     }
 }

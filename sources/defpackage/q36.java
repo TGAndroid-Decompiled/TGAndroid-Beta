@@ -1,23 +1,232 @@
 package defpackage;
 
-import java.util.List;
+import android.util.Base64;
+import android.util.JsonWriter;
+import java.io.Writer;
+import java.util.Collection;
+import java.util.HashMap;
 import java.util.Map;
-public interface q36 extends p36 {
-    Object call(Object... objArr);
+public final class q36 implements jz7, mnc {
+    public final boolean a = true;
+    public final JsonWriter b;
+    public final HashMap c;
+    public final HashMap d;
+    public final h36 e;
+    public final boolean f;
 
-    Object callBy(Map map);
+    public q36(Writer writer, HashMap hashMap, HashMap hashMap2, h36 h36Var, boolean z) {
+        this.b = new JsonWriter(writer);
+        this.c = hashMap;
+        this.d = hashMap2;
+        this.e = h36Var;
+        this.f = z;
+    }
 
-    List getParameters();
+    @Override
+    public final jz7 a(se4 se4Var, Object obj) {
+        i(obj, se4Var.a);
+        return this;
+    }
 
-    v36 getReturnType();
+    @Override
+    public final mnc b(String str) {
+        j();
+        this.b.value(str);
+        return this;
+    }
 
-    List getTypeParameters();
+    @Override
+    public final mnc c(boolean z) {
+        j();
+        this.b.value(z);
+        return this;
+    }
 
-    w36 getVisibility();
+    @Override
+    public final jz7 d(se4 se4Var, boolean z) {
+        String str = se4Var.a;
+        j();
+        JsonWriter jsonWriter = this.b;
+        jsonWriter.name(str);
+        j();
+        jsonWriter.value(z);
+        return this;
+    }
 
-    boolean isAbstract();
+    @Override
+    public final jz7 e(se4 se4Var, int i) {
+        String str = se4Var.a;
+        j();
+        JsonWriter jsonWriter = this.b;
+        jsonWriter.name(str);
+        j();
+        jsonWriter.value(i);
+        return this;
+    }
 
-    boolean isFinal();
+    @Override
+    public final jz7 f(se4 se4Var, double d) {
+        String str = se4Var.a;
+        j();
+        JsonWriter jsonWriter = this.b;
+        jsonWriter.name(str);
+        j();
+        jsonWriter.value(d);
+        return this;
+    }
 
-    boolean isOpen();
+    @Override
+    public final jz7 g(se4 se4Var, long j) {
+        String str = se4Var.a;
+        j();
+        JsonWriter jsonWriter = this.b;
+        jsonWriter.name(str);
+        j();
+        jsonWriter.value(j);
+        return this;
+    }
+
+    public final q36 h(Object obj) {
+        JsonWriter jsonWriter = this.b;
+        if (obj == null) {
+            jsonWriter.nullValue();
+            return this;
+        } else if (obj instanceof Number) {
+            jsonWriter.value((Number) obj);
+            return this;
+        } else {
+            int i = 0;
+            if (obj.getClass().isArray()) {
+                if (obj instanceof byte[]) {
+                    j();
+                    jsonWriter.value(Base64.encodeToString((byte[]) obj, 2));
+                    return this;
+                }
+                jsonWriter.beginArray();
+                if (obj instanceof int[]) {
+                    int[] iArr = (int[]) obj;
+                    int length = iArr.length;
+                    while (i < length) {
+                        jsonWriter.value(iArr[i]);
+                        i++;
+                    }
+                } else if (obj instanceof long[]) {
+                    long[] jArr = (long[]) obj;
+                    int length2 = jArr.length;
+                    while (i < length2) {
+                        long j = jArr[i];
+                        j();
+                        jsonWriter.value(j);
+                        i++;
+                    }
+                } else if (obj instanceof double[]) {
+                    double[] dArr = (double[]) obj;
+                    int length3 = dArr.length;
+                    while (i < length3) {
+                        jsonWriter.value(dArr[i]);
+                        i++;
+                    }
+                } else if (obj instanceof boolean[]) {
+                    boolean[] zArr = (boolean[]) obj;
+                    int length4 = zArr.length;
+                    while (i < length4) {
+                        jsonWriter.value(zArr[i]);
+                        i++;
+                    }
+                } else if (obj instanceof Number[]) {
+                    Number[] numberArr = (Number[]) obj;
+                    int length5 = numberArr.length;
+                    while (i < length5) {
+                        h(numberArr[i]);
+                        i++;
+                    }
+                } else {
+                    Object[] objArr = (Object[]) obj;
+                    int length6 = objArr.length;
+                    while (i < length6) {
+                        h(objArr[i]);
+                        i++;
+                    }
+                }
+                jsonWriter.endArray();
+                return this;
+            } else if (obj instanceof Collection) {
+                jsonWriter.beginArray();
+                for (Object obj2 : (Collection) obj) {
+                    h(obj2);
+                }
+                jsonWriter.endArray();
+                return this;
+            } else if (obj instanceof Map) {
+                jsonWriter.beginObject();
+                for (Map.Entry entry : ((Map) obj).entrySet()) {
+                    Object key = entry.getKey();
+                    try {
+                        i(entry.getValue(), (String) key);
+                    } catch (ClassCastException e) {
+                        throw new RuntimeException(String.format("Only String keys are currently supported in maps, got %s of type %s instead.", key, key.getClass()), e);
+                    }
+                }
+                jsonWriter.endObject();
+                return this;
+            } else {
+                iz7 iz7Var = (iz7) this.c.get(obj.getClass());
+                if (iz7Var != null) {
+                    jsonWriter.beginObject();
+                    iz7Var.a(obj, this);
+                    jsonWriter.endObject();
+                    return this;
+                }
+                lnc lncVar = (lnc) this.d.get(obj.getClass());
+                if (lncVar != null) {
+                    lncVar.a(obj, this);
+                    return this;
+                } else if (obj instanceof Enum) {
+                    if (obj instanceof ty7) {
+                        int a = ((ty7) obj).a();
+                        j();
+                        jsonWriter.value(a);
+                        return this;
+                    }
+                    String name = ((Enum) obj).name();
+                    j();
+                    jsonWriter.value(name);
+                    return this;
+                } else {
+                    jsonWriter.beginObject();
+                    this.e.a(obj, this);
+                    throw null;
+                }
+            }
+        }
+    }
+
+    public final q36 i(Object obj, String str) {
+        boolean z = this.f;
+        JsonWriter jsonWriter = this.b;
+        if (z) {
+            if (obj == null) {
+                return this;
+            }
+            j();
+            jsonWriter.name(str);
+            h(obj);
+            return this;
+        }
+        j();
+        jsonWriter.name(str);
+        if (obj == null) {
+            jsonWriter.nullValue();
+            return this;
+        }
+        h(obj);
+        return this;
+    }
+
+    public final void j() {
+        if (this.a) {
+            return;
+        }
+        vrb.b("Parent context used since this context was created. Cannot use this context anymore.");
+    }
 }

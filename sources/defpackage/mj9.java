@@ -1,6 +1,4 @@
 package defpackage;
-
-import android.os.Looper;
 public final class mj9 implements Runnable {
     public final byte a;
     public final nj9 b;
@@ -16,26 +14,25 @@ public final class mj9 implements Runnable {
         nj9 nj9Var = this.b;
         switch (b) {
             case 0:
-                hd7 hd7Var = nj9Var.x;
-                mj9 mj9Var = nj9Var.s;
-                if (mj9Var != null) {
-                    nj9Var.cancelRunnable(mj9Var);
-                    nj9Var.s = null;
+                pj9 pj9Var = nj9Var.b.d;
+                if (pj9Var != null) {
+                    pj9Var.postRunnable(pj9Var.x);
+                    return;
                 }
-                nj9Var.cancelRunnable(hd7Var);
-                nj9Var.postRunnable(hd7Var);
                 return;
             case 1:
-                nj9Var.finish();
-                Looper myLooper = Looper.myLooper();
-                if (myLooper != null) {
-                    myLooper.quit();
+                pj9 pj9Var2 = nj9Var.b.d;
+                if (pj9Var2 != null) {
+                    pj9Var2.postRunnable(pj9Var2.x);
                     return;
                 }
                 return;
             default:
-                nj9Var.s = null;
-                nj9Var.x.run();
+                rj9 rj9Var = nj9Var.b;
+                pj9 pj9Var3 = rj9Var.d;
+                pj9Var3.getClass();
+                pj9Var3.postRunnable(new oj9(pj9Var3, (byte) 1));
+                rj9Var.d = null;
                 return;
         }
     }

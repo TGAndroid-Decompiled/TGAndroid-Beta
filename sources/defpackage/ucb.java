@@ -1,36 +1,154 @@
 package defpackage;
 
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.animation.AccelerateInterpolator;
+import android.widget.FrameLayout;
 import org.telegram.messenger.ImageReceiver;
-public final class ucb extends ImageReceiver {
-    public final ayb K1;
-    public final vcb L1;
+import org.telegram.tgnet.TLRPC;
+public final class ucb extends FrameLayout {
+    public mf0 a;
+    public TLRPC.Document b;
+    public Object c;
+    public long d;
+    public boolean e;
+    public float f;
+    public boolean h;
+    public zt8 n;
+    public boolean r;
+    public boolean s;
+    public cyb w;
 
-    public ucb(vcb vcbVar, ayb aybVar) {
-        super(null);
-        this.L1 = vcbVar;
-        this.K1 = aybVar;
+    static {
+        new AccelerateInterpolator(0.5f);
     }
 
     @Override
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        vcb vcbVar = this.L1;
-        ImageView imageView = vcbVar.K;
-        if ((drawable instanceof BitmapDrawable) && vcbVar.L == 0) {
-            int J0 = bm.J0(((BitmapDrawable) drawable).getBitmap());
-            vcbVar.L = J0;
-            if (J0 != -1 && J0 != 0) {
-                imageView.setBackground(eyb.Y(bm.M(12.0f), vcbVar.L));
-            } else {
-                int i3 = eyb.k5;
-                ayb aybVar = this.K1;
-                vcbVar.L = eyb.u0(i3, aybVar);
-                gzb.B(imageView, eyb.Y(bm.M(12.0f), vcbVar.L), gzb.M(i3), aybVar);
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        boolean drawChild = super.drawChild(canvas, view, j);
+        mf0 mf0Var = this.a;
+        if (view == mf0Var) {
+            boolean z = this.e;
+            float f = 1.0f;
+            float f2 = 0.8f;
+            if ((z && this.f != 0.8f) || (!z && this.f != 1.0f)) {
+                long currentTimeMillis = System.currentTimeMillis();
+                long j2 = currentTimeMillis - this.d;
+                this.d = currentTimeMillis;
+                if (this.e) {
+                    float f3 = this.f;
+                    if (f3 != 0.8f) {
+                        f = f3 - (((float) j2) / 400.0f);
+                        this.f = f;
+                        if (f < 0.8f) {
+                            this.f = 0.8f;
+                            f = f2;
+                        }
+                        mf0Var.setScaleX(f);
+                        mf0Var.setScaleY(this.f);
+                        mf0Var.invalidate();
+                        invalidate();
+                    }
+                }
+                f2 = (((float) j2) / 400.0f) + this.f;
+                this.f = f2;
+                if (f2 > 1.0f) {
+                    this.f = 1.0f;
+                    mf0Var.setScaleX(f);
+                    mf0Var.setScaleY(this.f);
+                    mf0Var.invalidate();
+                    invalidate();
+                }
+                f = f2;
+                mf0Var.setScaleX(f);
+                mf0Var.setScaleY(this.f);
+                mf0Var.invalidate();
+                invalidate();
             }
-            invalidate();
         }
-        return super.h0(drawable, str, i, z, i2);
+        return drawChild;
+    }
+
+    public Object getParentObject() {
+        return this.c;
+    }
+
+    public za7 getSendAnimationData() {
+        mf0 mf0Var = this.a;
+        ImageReceiver imageReceiver = mf0Var.getImageReceiver();
+        if (!imageReceiver.E()) {
+            return null;
+        }
+        ?? obj = new Object();
+        int[] iArr = new int[2];
+        mf0Var.getLocationInWindow(iArr);
+        obj.a = imageReceiver.r() + iArr[0];
+        obj.b = imageReceiver.s() + iArr[1];
+        obj.c = imageReceiver.N0;
+        return obj;
+    }
+
+    public TLRPC.Document getSticker() {
+        return this.b;
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (this.b == null) {
+            return;
+        }
+        String str = null;
+        for (int i = 0; i < this.b.attributes.size(); i++) {
+            TLRPC.DocumentAttribute documentAttribute = this.b.attributes.get(i);
+            if (documentAttribute instanceof TLRPC.TL_documentAttributeSticker) {
+                String str2 = documentAttribute.alt;
+                if (str2 != null && str2.length() > 0) {
+                    str = documentAttribute.alt;
+                } else {
+                    str = null;
+                }
+            }
+        }
+        if (str != null) {
+            StringBuilder m = o40.m(str, " ");
+            m.append(ki6.M0(2131753921, null));
+            accessibilityNodeInfo.setText(m.toString());
+        } else {
+            accessibilityNodeInfo.setText(ki6.M0(2131753921, null));
+        }
+        accessibilityNodeInfo.setEnabled(true);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + bm.M(76.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(78.0f), 1073741824));
+    }
+
+    public void setClearsInputField(boolean z) {
+        this.h = z;
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        boolean z2;
+        mf0 mf0Var = this.a;
+        if (mf0Var.getImageReceiver().f1 != 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z2 != z) {
+            mf0Var.getImageReceiver().f1 = z ? 1 : 0;
+            mf0Var.invalidate();
+        }
+        super.setPressed(z);
+    }
+
+    public void setScaled(boolean z) {
+        this.e = z;
+        this.d = System.currentTimeMillis();
+        invalidate();
     }
 }

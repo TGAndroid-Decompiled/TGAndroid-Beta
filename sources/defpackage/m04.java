@@ -10,7 +10,7 @@ public final class m04 extends Editable.Factory {
     public final Editable newEditable(CharSequence charSequence) {
         Class cls = c;
         if (cls != null) {
-            return new aya(cls, charSequence);
+            return new cya(cls, charSequence);
         }
         return super.newEditable(charSequence);
     }

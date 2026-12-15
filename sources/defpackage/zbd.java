@@ -1,12 +1,11 @@
 package defpackage;
+
+import android.graphics.Bitmap;
+import android.graphics.Paint;
 public interface zbd {
-    void b(boolean z);
+    Bitmap canvas(int i);
 
-    void d();
+    Paint deviceFont(int i);
 
-    void h();
-
-    void j();
-
-    void setCursor(String str);
+    Bitmap image(int i);
 }

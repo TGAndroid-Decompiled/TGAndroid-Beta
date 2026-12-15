@@ -1,34 +1,29 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.PremiumPreviewFragment;
-public final class iu8 extends naa {
-    public final ch7 f2;
-    public final caa[] g2;
-    public final PremiumPreviewFragment h2;
+public final class iu8 implements Runnable {
+    public final byte a;
+    public final PremiumPreviewFragment b;
 
-    public iu8(PremiumPreviewFragment premiumPreviewFragment, PremiumPreviewFragment premiumPreviewFragment2, Activity activity, Integer num, int i, ayb aybVar, int i2, ch7 ch7Var, caa[] caaVarArr) {
-        super(premiumPreviewFragment2, activity, true, num, i, true, aybVar, i2);
-        this.h2 = premiumPreviewFragment;
-        this.f2 = ch7Var;
-        this.g2 = caaVarArr;
+    public iu8(PremiumPreviewFragment premiumPreviewFragment, byte b) {
+        this.a = b;
+        this.b = premiumPreviewFragment;
     }
 
     @Override
-    public final float getScrimDrawableTranslationY() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        this.f2.a(l, num);
-        caa caaVar = this.g2[0];
-        if (caaVar != null) {
-            this.h2.v0 = null;
-            caaVar.dismiss();
+    public final void run() {
+        byte b = this.a;
+        PremiumPreviewFragment premiumPreviewFragment = this.b;
+        switch (b) {
+            case 0:
+                premiumPreviewFragment.a.postOnAnimation(new iu8(premiumPreviewFragment, (byte) 2));
+                return;
+            case 1:
+                premiumPreviewFragment.getMediaDataController().U0(false);
+                return;
+            default:
+                premiumPreviewFragment.o0();
+                return;
         }
     }
 }

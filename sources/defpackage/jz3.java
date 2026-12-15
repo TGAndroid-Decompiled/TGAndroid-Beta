@@ -3,7 +3,7 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 public final class jz3 extends pa4 {
-    public final iwa X;
+    public final kwa X;
     public final kz3 Y;
 
     public jz3(kz3 kz3Var) {
@@ -14,14 +14,14 @@ public final class jz3 extends pa4 {
     }
 
     @Override
-    public final iwa B1(int i) {
+    public final kwa B1(int i) {
         TLRPC.Document document;
         ArrayList<TLRPC.DocumentAttribute> arrayList;
         TLRPC.PhotoSize x;
         int i2;
         int i3;
-        iwa iwaVar = this.X;
-        iwaVar.c = false;
+        kwa kwaVar = this.X;
+        kwaVar.c = false;
         Object E = this.Y.c.E(i);
         if (E instanceof TLRPC.BotInlineResult) {
             TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) E;
@@ -45,27 +45,27 @@ public final class jz3 extends pa4 {
             document = (TLRPC.Document) E;
             arrayList = document.attributes;
         } else {
-            iwaVar.c = true;
-            return iwaVar;
+            kwaVar.c = true;
+            return kwaVar;
         }
-        iwaVar.b = 100.0f;
-        iwaVar.a = 100.0f;
-        iwaVar.c = false;
+        kwaVar.b = 100.0f;
+        kwaVar.a = 100.0f;
+        kwaVar.c = false;
         if (document != null && (x = xf4.x(document.thumbs, 90, false, null, false)) != null && (i2 = x.w) != 0 && (i3 = x.h) != 0) {
-            iwaVar.a = i2;
-            iwaVar.b = i3;
+            kwaVar.a = i2;
+            kwaVar.b = i3;
         }
         if (arrayList != null) {
             for (int i4 = 0; i4 < arrayList.size(); i4++) {
                 TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
                 if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                    iwaVar.a = documentAttribute.w;
-                    iwaVar.b = documentAttribute.h;
+                    kwaVar.a = documentAttribute.w;
+                    kwaVar.b = documentAttribute.h;
                     break;
                 }
             }
         }
-        return iwaVar;
+        return kwaVar;
     }
 
     @Override

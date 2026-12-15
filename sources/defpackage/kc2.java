@@ -27,13 +27,13 @@ public final class kc2 implements Runnable {
     }
 
     private final void a() {
-        a96 a96Var = (a96) this.b;
-        b69 b69Var = (b69) this.c;
-        synchronized (a96Var) {
-            if (a96Var.b == null) {
-                a96Var.a.add(b69Var);
+        c96 c96Var = (c96) this.b;
+        d69 d69Var = (d69) this.c;
+        synchronized (c96Var) {
+            if (c96Var.b == null) {
+                c96Var.a.add(d69Var);
             } else {
-                a96Var.b.add(b69Var.get());
+                c96Var.b.add(d69Var.get());
             }
         }
     }
@@ -44,12 +44,12 @@ public final class kc2 implements Runnable {
         int i;
         TLRPC.User f;
         int i2 = 4;
-        z5d z5dVar = null;
+        b6d b6dVar = null;
         int i3 = 0;
         switch (this.a) {
             case 0:
                 ((lc2) this.b).y.d.P = false;
-                ((z26) this.c).run();
+                ((b36) this.c).run();
                 return;
             case 1:
                 pc2 pc2Var = ((lc2) this.b).y.d;
@@ -65,9 +65,9 @@ public final class kc2 implements Runnable {
                 return;
             case 3:
                 yd2 yd2Var = (yd2) this.b;
-                bb7 bb7Var = (bb7) this.c;
-                if (yd2Var.T5 == bb7Var && yd2Var.G8 && yd2Var.kb != null) {
-                    if (((ln8) qn8.b.get(Long.valueOf(bb7Var.F0().id))) != null) {
+                db7 db7Var = (db7) this.c;
+                if (yd2Var.T5 == db7Var && yd2Var.G8 && yd2Var.kb != null) {
+                    if (((nn8) sn8.b.get(Long.valueOf(db7Var.F0().id))) != null) {
                         yd2Var.L8 = yd2Var.K8;
                         yd2Var.J8 = true;
                         yd2Var.kb.D1(yd2Var, false);
@@ -108,9 +108,9 @@ public final class kc2 implements Runnable {
                 zu0 zu0Var = (zu0) this.b;
                 Bitmap bitmap = (Bitmap) this.c;
                 if (bitmap != null) {
-                    z5dVar = new z5d(bitmap, 0, null);
+                    b6dVar = new b6d(bitmap, 0, null);
                 }
-                zu0Var.a(z5dVar);
+                zu0Var.a(b6dVar);
                 return;
             case 13:
                 ((ji2) this.b).getMessagesController().e3(0, ((TLRPC.Updates) this.c).chats.get(0).id, true);
@@ -126,7 +126,7 @@ public final class kc2 implements Runnable {
             case 15:
                 ni2 ni2Var = (ni2) this.b;
                 h51.a(ni2Var.a).b();
-                ((ki7) this.c).run();
+                ((mi7) this.c).run();
                 ni2Var.dismiss();
                 return;
             case 16:
@@ -163,18 +163,18 @@ public final class kc2 implements Runnable {
                 ((ir2) this.b).p1.presentFragment(gw1.da(((oq2) this.c).b.id));
                 return;
             case 21:
-                o28 o28Var = (o28) this.b;
-                b69 b69Var = (b69) this.c;
-                if (o28Var.b == o28.d) {
-                    synchronized (o28Var) {
-                        mg3Var = o28Var.a;
-                        o28Var.a = null;
-                        o28Var.b = b69Var;
+                r28 r28Var = (r28) this.b;
+                d69 d69Var = (d69) this.c;
+                if (r28Var.b == r28.d) {
+                    synchronized (r28Var) {
+                        mg3Var = r28Var.a;
+                        r28Var.a = null;
+                        r28Var.b = d69Var;
                     }
-                    mg3Var.d(b69Var);
+                    mg3Var.d(d69Var);
                     return;
                 }
-                trb.b("provide() can be called only once.");
+                vrb.b("provide() can be called only once.");
                 return;
             case 22:
                 a();
@@ -183,7 +183,7 @@ public final class kc2 implements Runnable {
                 ((ConferenceCall) this.b).lambda$processUpdates$4((TLRPC.Updates) this.c);
                 return;
             case 24:
-                ((w37) this.b).E((kv2) this.c);
+                ((y37) this.b).E((kv2) this.c);
                 return;
             case 25:
                 ((by2) this.b).j(((Long) this.c).longValue());
@@ -198,14 +198,14 @@ public final class kc2 implements Runnable {
                     by2Var.g0.put(Long.valueOf(user2.id), tL_contact);
                 }
                 by2Var.d(true);
-                sv7 notificationCenter = by2Var.getNotificationCenter();
-                int i5 = mj7.w5;
+                uv7 notificationCenter = by2Var.getNotificationCenter();
+                int i5 = oj7.w5;
                 notificationCenter.k(2, 1);
                 by2Var.getNotificationCenter().k(25, new Object[0]);
                 return;
             case 27:
                 by2 by2Var2 = (by2) this.b;
-                lw8 lw8Var = (lw8) this.c;
+                nw8 nw8Var = (nw8) this.c;
                 AccountManager accountManager = AccountManager.get(a.b);
                 try {
                     Account[] accountsByType = accountManager.getAccountsByType("org.telegram.messenger");
@@ -216,7 +216,7 @@ public final class kc2 implements Runnable {
                         int i7 = i3;
                         while (true) {
                             if (i7 < i2) {
-                                if (glc.h(i7).f() != null) {
+                                if (ilc.h(i7).f() != null) {
                                     i = i2;
                                     if (account.name.equals("" + f.id)) {
                                         accountManager.removeAccount(account, null, null);
@@ -259,7 +259,7 @@ public final class kc2 implements Runnable {
                 by2Var2.m0.clear();
                 by2Var2.getNotificationCenter().k(25, new Object[0]);
                 by2Var2.A(0L, false);
-                lw8Var.run();
+                nw8Var.run();
                 return;
             case 28:
                 ((by2) this.b).a((TLRPC.User) this.c);

@@ -92,7 +92,7 @@ public final class n73 {
         TL_wallet.currencyRate currencyrate = new TL_wallet.currencyRate();
         currencyrate.currency = "USD";
         currencyrate.rate = 1.0d;
-        currencyrate.title = ii6.M0(2131742700, null);
+        currencyrate.title = ki6.M0(2131742700, null);
         currencyrate.symbol = "$";
         currencyrate.thousandsSeparator = ",";
         currencyrate.decimalSeparator = ".";
@@ -112,7 +112,7 @@ public final class n73 {
             this.c = true;
             ConnectionsManager.getInstance(this.a).sendRequestTyped(new TL_wallet.getCurrencyRates(), new tc((byte) 0), new la2(this, (byte) 16));
         } else {
-            Locale locale = ii6.D0().y;
+            Locale locale = ki6.D0().y;
             if (locale == null || TextUtils.isEmpty(locale.getLanguage())) {
                 str = "en";
             } else {

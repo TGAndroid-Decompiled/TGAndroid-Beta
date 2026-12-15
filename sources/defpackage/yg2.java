@@ -5,7 +5,7 @@ import java.util.concurrent.CountDownLatch;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 public final class yg2 implements Runnable {
-    public final byte a = 4;
+    public final byte a = 1;
     public final Object b;
     public final long c;
     public final boolean d;
@@ -33,16 +33,16 @@ public final class yg2 implements Runnable {
         this.b = str;
     }
 
-    public yg2(q95 q95Var, long j, String str, boolean z, zmc zmcVar) {
-        this.e = q95Var;
+    public yg2(s95 s95Var, long j, String str, boolean z, cnc cncVar) {
+        this.e = s95Var;
         this.c = j;
         this.b = str;
         this.d = z;
-        this.f = zmcVar;
+        this.f = cncVar;
     }
 
-    public yg2(am7 am7Var, boolean z, long j, Integer[] numArr, CountDownLatch countDownLatch) {
-        this.e = am7Var;
+    public yg2(cm7 cm7Var, boolean z, long j, Integer[] numArr, CountDownLatch countDownLatch) {
+        this.e = cm7Var;
         this.d = z;
         this.c = j;
         this.f = numArr;

@@ -1,61 +1,36 @@
 package defpackage;
-public final class ewa extends zh0 {
-    public final int F;
-    public final is4 G;
-    public long H;
-    public boolean I;
 
-    public ewa(ca3 ca3Var, ia3 ia3Var, is4 is4Var, int i, Object obj, long j, long j2, long j3, int i2, is4 is4Var2) {
-        super(ca3Var, ia3Var, is4Var, i, obj, j, j2, -9223372036854775807L, -9223372036854775807L, j3);
-        this.F = i2;
-        this.G = is4Var2;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class ewa implements zx5 {
+    public final mq7 a = new mq7();
+    public final ekd b = new ekd((byte) 7);
+    public final c09 c = new c09(new fqb(2, null), (byte) 9);
+
+    public ewa(String str) {
     }
 
     @Override
-    public final void a() {
-        w1a[] w1aVarArr;
-        ybb ybbVar = this.r;
-        vj2 vj2Var = this.y;
-        vj2Var.getClass();
-        int i = 0;
-        for (w1a w1aVar : (w1a[]) vj2Var.c) {
-            if (w1aVar.I != 0) {
-                w1aVar.I = 0L;
-                w1aVar.C = true;
-            }
-        }
-        fcc P = vj2Var.P(this.F);
-        P.g(this.G);
-        try {
-            long open = ybbVar.open(this.b.b(this.H));
-            if (open != -1) {
-                open += this.H;
-            }
-            yd3 yd3Var = new yd3(ybbVar, this.H, open);
-            while (true) {
-                long j = this.H;
-                if (i != -1) {
-                    this.H = j + i;
-                    i = P.f(yd3Var, Integer.MAX_VALUE, true);
-                } else {
-                    P.a(this.h, 1, (int) j, 0, null);
-                    sse.a(ybbVar);
-                    this.I = true;
-                    return;
-                }
-            }
-        } catch (Throwable th) {
-            sse.a(ybbVar);
-            throw th;
-        }
+    public final Object a(ib3 ib3Var) {
+        return new Integer(((AtomicInteger) this.b.a).incrementAndGet());
     }
 
     @Override
-    public final boolean d() {
-        return this.I;
+    public final Object b(qz2 qz2Var) {
+        return new Integer(((AtomicInteger) this.b.a).get());
     }
 
     @Override
-    public final void c() {
+    public final java.lang.Object c(defpackage.vv4 r7, defpackage.qz2 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ewa.c(vv4, qz2):java.lang.Object");
+    }
+
+    @Override
+    public final kq4 d() {
+        return this.c;
+    }
+
+    @Override
+    public final java.lang.Object e(defpackage.jw4 r6, defpackage.qz2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ewa.e(jw4, qz2):java.lang.Object");
     }
 }

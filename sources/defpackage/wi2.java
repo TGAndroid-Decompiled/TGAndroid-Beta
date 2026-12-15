@@ -55,10 +55,10 @@ public final class wi2 extends e {
     public boolean S;
     public boolean T;
     public boolean U;
-    public fva a;
+    public hva a;
     public vi2 b;
-    public yjc c;
-    public q4a d;
+    public akc c;
+    public s4a d;
     public FrameLayout e;
     public EditTextBoldCursor f;
     public View h;
@@ -85,12 +85,12 @@ public final class wi2 extends e {
     public final void a0(int i, boolean z, final Runnable runnable) {
         if (!this.L && i == h0 && z) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-            String M0 = ii6.M0(2131752762, null);
+            String M0 = ki6.M0(2131752762, null);
             de deVar = alertDialog$Builder.a;
             deVar.S = M0;
-            deVar.U = bm.V2(ii6.a0(null, null, 2131752763, tlc.p(this.N)));
-            alertDialog$Builder.g(ii6.M0(2131752564, null), null);
-            alertDialog$Builder.j(ii6.M0(2131754269, null), new vd(this) {
+            deVar.U = bm.V2(ki6.a0(null, null, 2131752763, wlc.p(this.N)));
+            alertDialog$Builder.g(ki6.M0(2131752564, null), null);
+            alertDialog$Builder.j(ki6.M0(2131754269, null), new vd(this) {
                 public final wi2 b;
 
                 {
@@ -118,12 +118,12 @@ public final class wi2 extends e {
             alertDialog$Builder.o();
         } else if (!this.M && z && (i == k0 || i == l0 || i == m0 || i == n0)) {
             AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-            String M02 = ii6.M0(2131752762, null);
+            String M02 = ki6.M0(2131752762, null);
             de deVar2 = alertDialog$Builder2.a;
             deVar2.S = M02;
-            deVar2.U = bm.V2(ii6.a0(null, null, 2131752776, tlc.p(this.N)));
-            alertDialog$Builder2.g(ii6.M0(2131752564, null), null);
-            alertDialog$Builder2.j(ii6.M0(2131754269, null), new vd(this) {
+            deVar2.U = bm.V2(ki6.a0(null, null, 2131752776, wlc.p(this.N)));
+            alertDialog$Builder2.g(ki6.M0(2131752564, null), null);
+            alertDialog$Builder2.j(ki6.M0(2131754269, null), new vd(this) {
                 public final wi2 b;
 
                 {
@@ -204,26 +204,26 @@ public final class wi2 extends e {
         TL_account.TL_businessBotRecipients tL_businessBotRecipients;
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(ii6.M0(2131752758, null));
+        this.simpleActionBar.setTitle(ki6.M0(2131752758, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new ui2(this, (byte) 0));
-        this.a = this.simpleActionBar.C(1, ii6.M0(2131745586, null), null, null);
+        this.a = this.simpleActionBar.C(1, ki6.M0(2131745586, null), null, null);
         b0(false);
         FrameLayout frameLayout = new FrameLayout(context);
         new LinearLayout(getParentActivity()).setOrientation(0);
         EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(getParentActivity());
         this.f = editTextBoldCursor;
         editTextBoldCursor.setTextSize(1, 17.0f);
-        gzb.D(this.f, eyb.B6, null);
+        izb.D(this.f, gyb.B6, null);
         EditTextBoldCursor editTextBoldCursor2 = this.f;
-        int i3 = eyb.A6;
-        gzb.X(editTextBoldCursor2, i3, null);
+        int i3 = gyb.A6;
+        izb.X(editTextBoldCursor2, i3, null);
         this.f.setBackgroundDrawable(null);
         this.f.setMaxLines(1);
         this.f.setLines(1);
         this.f.setPadding(0, 0, 0, 0);
         this.f.setSingleLine(true);
         EditTextBoldCursor editTextBoldCursor3 = this.f;
-        if (ii6.a0) {
+        if (ki6.a0) {
             i = 5;
         } else {
             i = 3;
@@ -231,25 +231,25 @@ public final class wi2 extends e {
         editTextBoldCursor3.setGravity(i | 48);
         this.f.setInputType(180224);
         this.f.setImeOptions(6);
-        this.f.setHint(ii6.M0(2131752791, null));
-        gzb.v(this.f, i3, null);
+        this.f.setHint(ki6.M0(2131752791, null));
+        izb.v(this.f, i3, null);
         this.f.setCursorSize(bm.M(19.0f));
         this.f.setCursorWidth(1.5f);
         this.f.setOnEditorActionListener(new t6(this, (byte) 8));
         this.f.addTextChangedListener(new d7(this, (byte) 12));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.e = frameLayout2;
-        frameLayout2.addView(this.f, j3f.d(-1, -1.0f, 48, 21.0f, 15.0f, 21.0f, 15.0f));
+        frameLayout2.addView(this.f, l3f.d(-1, -1.0f, 48, 21.0f, 15.0f, 21.0f, 15.0f));
         FrameLayout frameLayout3 = this.e;
-        int i4 = eyb.X5;
-        gzb.h(i4, getResourceProvider(), frameLayout3);
+        int i4 = gyb.X5;
+        izb.h(i4, getResourceProvider(), frameLayout3);
         View view = new View(context);
         this.h = view;
-        gzb.h(eyb.X6, getResourceProvider(), view);
+        izb.h(gyb.X6, getResourceProvider(), view);
         FrameLayout frameLayout4 = this.e;
         View view2 = this.h;
         float f = 1.0f / bm.p;
-        boolean z = ii6.a0;
+        boolean z = ki6.a0;
         int i5 = 21;
         if (z) {
             i2 = 0;
@@ -260,29 +260,29 @@ public final class wi2 extends e {
         if (!z) {
             i5 = 0;
         }
-        frameLayout4.addView(view2, j3f.d(-1, f, 87, f2, 0.0f, i5, 0.0f));
+        frameLayout4.addView(view2, l3f.d(-1, f, 87, f2, 0.0f, i5, 0.0f));
         b6 b6Var = new b6(context, (byte) 6);
         this.n = b6Var;
-        gzb.h(i4, getResourceProvider(), b6Var);
+        izb.h(i4, getResourceProvider(), b6Var);
         TextView textView = new TextView(context);
         this.r = textView;
-        textView.setText(ii6.M0(2131752786, null));
+        textView.setText(ki6.M0(2131752786, null));
         this.r.setTextSize(1, 14.0f);
         TextView textView2 = this.r;
-        int i6 = eyb.t6;
-        gzb.X(textView2, i6, getResourceProvider());
-        this.n.addView(this.r, j3f.e(-2, -2, 17));
+        int i6 = gyb.t6;
+        izb.X(textView2, i6, getResourceProvider());
+        this.n.addView(this.r, l3f.e(-2, -2, 17));
         this.s = new ImageView(context);
         vi2 vi2Var = new vi2(getThemedColor(i6));
         this.s.setScaleType(ImageView.ScaleType.CENTER);
         this.s.setImageDrawable(vi2Var);
         this.b = vi2Var;
-        this.n.addView(this.s, j3f.e(-2, -2, 17));
+        this.n.addView(this.s, l3f.e(-2, -2, 17));
         this.s.setAlpha(0.0f);
         this.s.setTranslationY(bm.M(8.0f));
-        q4a q4aVar = new q4a(true);
-        this.d = q4aVar;
-        q4aVar.a = new yi9(this);
+        s4a s4aVar = new s4a(true);
+        this.d = s4aVar;
+        s4aVar.a = new aj9(this);
         d61 d61Var = new d61(this, new pi2(this, (byte) 3));
         this.w = d61Var;
         TL_account.TL_connectedBot tL_connectedBot = this.I;
@@ -292,19 +292,19 @@ public final class wi2 extends e {
             tL_businessBotRecipients = tL_connectedBot.recipients;
         }
         d61Var.i(tL_businessBotRecipients);
-        yjc yjcVar = new yjc(this, new la2(this, (byte) 5), new si2(this, (byte) 3), null);
-        this.c = yjcVar;
-        yjcVar.y1();
+        akc akcVar = new akc(this, new la2(this, (byte) 5), new si2(this, (byte) 3), null);
+        this.c = akcVar;
+        akcVar.y1();
         this.c.setSectionsDrawBackground(true);
-        yjc yjcVar2 = this.c;
-        yjcVar2.h3.r = false;
-        frameLayout.addView(yjcVar2, j3f.c(-1.0f, -1));
+        akc akcVar2 = this.c;
+        akcVar2.h3.r = false;
+        frameLayout.addView(akcVar2, l3f.c(-1.0f, -1));
         this.fragmentView = frameLayout;
         return frameLayout;
     }
 
     public final void d0(TLObject tLObject) {
-        mj7.s1(this.currentAccount).Z3((TLRPC.Updates) tLObject, false);
+        oj7.s1(this.currentAccount).Z3((TLRPC.Updates) tLObject, false);
     }
 
     public final void e0(TLRPC.TL_error tL_error, TLObject tLObject, int[] iArr, ArrayList arrayList, boolean z, TLRPC.User user) {
@@ -314,7 +314,7 @@ public final class wi2 extends e {
             m41.e0(tL_error);
         } else if (tLObject instanceof TLRPC.TL_boolFalse) {
             this.a.b(false);
-            l4c.x(null, 2131743437, m41.b0(this), null);
+            n4c.x(null, 2131743437, m41.b0(this), null);
         } else {
             if (tLObject instanceof TLRPC.Updates) {
                 Utilities.d.b(new kc2(this, tLObject, (byte) 16));
@@ -323,25 +323,25 @@ public final class wi2 extends e {
             iArr[0] = i;
             if (i == arrayList.size()) {
                 h51.a(this.currentAccount).b();
-                mj7 messagesController = getMessagesController();
+                oj7 messagesController = getMessagesController();
                 messagesController.k1.clear();
                 messagesController.r1.clear();
                 finishFragment();
                 if (z && user != null) {
                     e S2 = LaunchActivity.S();
                     if (S2 != null) {
-                        m41.b0(S2).Q(2131623990, 36, ii6.a0(null, null, 2131752792, tlc.r(user))).j();
+                        m41.b0(S2).Q(2131623990, 36, ki6.a0(null, null, 2131752792, wlc.r(user))).j();
                     }
                 } else if (user != null && (S = LaunchActivity.S()) != null) {
-                    m41.b0(S).Q(2131623990, 36, ii6.a0(null, null, 2131752759, tlc.r(user))).j();
+                    m41.b0(S).Q(2131623990, 36, ki6.a0(null, null, 2131752759, wlc.r(user))).j();
                 }
             }
         }
     }
 
-    public final void f0(iic iicVar, final View view) {
-        if (iicVar.g && !this.w.h(iicVar)) {
-            int i = iicVar.d;
+    public final void f0(kic kicVar, final View view) {
+        if (kicVar.g && !this.w.h(kicVar)) {
+            int i = kicVar.d;
             if (i == -1) {
                 d61 d61Var = this.w;
                 this.J = true;
@@ -358,16 +358,16 @@ public final class wi2 extends e {
                 this.N = null;
                 this.c.h3.O(true);
                 b0(true);
-            } else if (iicVar.a == 13) {
-                TLRPC.User user = (TLRPC.User) this.O.get(iicVar.y);
+            } else if (kicVar.a == 13) {
+                TLRPC.User user = (TLRPC.User) this.O.get(kicVar.y);
                 if (user != null) {
                     if (!user.bot_business) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.resourceProvider, getParentActivity());
-                        String M0 = ii6.M0(2131752784, null);
+                        String M0 = ki6.M0(2131752784, null);
                         de deVar = alertDialog$Builder.a;
                         deVar.S = M0;
-                        deVar.U = bm.V2(ii6.M0(2131752785, null));
-                        alertDialog$Builder.j(ii6.M0(2131747473, null), null);
+                        deVar.U = bm.V2(ki6.M0(2131752785, null));
+                        alertDialog$Builder.j(ki6.M0(2131747473, null), null);
                         showDialog(deVar);
                         return;
                     }
@@ -379,7 +379,7 @@ public final class wi2 extends e {
             } else if (i == X) {
                 boolean z = !this.Q;
                 this.Q = z;
-                ((bvb) view).setChecked(z);
+                ((dvb) view).setChecked(z);
                 this.c.h3.O(true);
             } else if (i == Y) {
                 int i2 = -this.P;
@@ -416,7 +416,7 @@ public final class wi2 extends e {
             } else if (i == d0) {
                 boolean z6 = !this.R;
                 this.R = z6;
-                ((bvb) view).setChecked(z6);
+                ((dvb) view).setChecked(z6);
                 this.c.h3.O(true);
             } else if (i == e0) {
                 TL_account.TL_businessBotRights tL_businessBotRights5 = this.K;
@@ -508,7 +508,7 @@ public final class wi2 extends e {
             } else if (i == i0) {
                 boolean z10 = !this.S;
                 this.S = z10;
-                ((bvb) view).setChecked(z10);
+                ((dvb) view).setChecked(z10);
                 this.c.h3.O(true);
             } else if (i == j0) {
                 a0(i, !this.K.view_gifts, new Runnable(this) {
@@ -896,7 +896,7 @@ public final class wi2 extends e {
     }
 
     @Override
-    public final eg9 getListViewForSimpleGlass() {
+    public final gg9 getListViewForSimpleGlass() {
         return this.c;
     }
 
@@ -957,12 +957,12 @@ public final class wi2 extends e {
         if (c0()) {
             if (z) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = ii6.M0(2131743393, null);
+                String M0 = ki6.M0(2131743393, null);
                 de deVar = alertDialog$Builder.a;
                 deVar.S = M0;
-                deVar.U = ii6.M0(2131752761, null);
-                alertDialog$Builder.j(ii6.M0(2131754201, null), new si2(this, (byte) 0));
-                alertDialog$Builder.g(ii6.M0(2131747222, null), new si2(this, (byte) 1));
+                deVar.U = ki6.M0(2131752761, null);
+                alertDialog$Builder.j(ki6.M0(2131754201, null), new si2(this, (byte) 0));
+                alertDialog$Builder.g(ki6.M0(2131747222, null), new si2(this, (byte) 1));
                 showDialog(deVar);
                 return false;
             }
@@ -971,12 +971,12 @@ public final class wi2 extends e {
         } else {
             if (z) {
                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-                String M02 = ii6.M0(2131752787, null);
+                String M02 = ki6.M0(2131752787, null);
                 de deVar2 = alertDialog$Builder2.a;
                 deVar2.S = M02;
-                deVar2.U = ii6.M0(2131752788, null);
-                alertDialog$Builder2.j(ii6.M0(2131752789, null), new si2(this, (byte) 2));
-                alertDialog$Builder2.g(ii6.M0(2131752564, null), null);
+                deVar2.U = ki6.M0(2131752788, null);
+                alertDialog$Builder2.j(ki6.M0(2131752789, null), new si2(this, (byte) 2));
+                alertDialog$Builder2.g(ki6.M0(2131752564, null), null);
                 showDialog(deVar2);
             }
         }
@@ -997,7 +997,7 @@ public final class wi2 extends e {
         try {
             vi2 vi2Var = this.b;
             if (vi2Var != null) {
-                vi2Var.b(getThemedColor(eyb.t6));
+                vi2Var.b(getThemedColor(gyb.t6));
                 ImageView imageView = this.s;
                 if (imageView != null) {
                     imageView.invalidate();

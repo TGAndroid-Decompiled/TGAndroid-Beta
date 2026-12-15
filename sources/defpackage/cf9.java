@@ -1,93 +1,108 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.CheckBoxSquare;
-public final class cf9 extends FrameLayout {
-    public final dd6 a;
-    public final gd6 b;
-    public final CheckBoxSquare c;
+import android.os.Bundle;
+import java.lang.reflect.Constructor;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+public final class cf9 implements x96 {
+    public final byte a;
+    public final Object b;
 
-    public cf9(Context context, ayb aybVar) {
-        super(context);
-        int i;
-        int i2;
-        float f;
-        float f2;
-        CheckBoxSquare checkBoxSquare = new CheckBoxSquare(null, context, false);
-        this.c = checkBoxSquare;
-        checkBoxSquare.setDuplicateParentStateEnabled(false);
-        checkBoxSquare.setFocusable(false);
-        checkBoxSquare.setFocusableInTouchMode(false);
-        checkBoxSquare.setClickable(false);
-        if (ii6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        addView(checkBoxSquare, j3f.d(18, 18.0f, i | 16, 21.0f, 0.0f, 21.0f, 0.0f));
-        dd6 dd6Var = new dd6(this);
-        this.a = dd6Var;
-        gd6 gd6Var = new gd6(context, dd6Var, aybVar);
-        this.b = gd6Var;
-        gzb.X(gd6Var, eyb.A6, aybVar);
-        gzb.G(gd6Var, eyb.D6, aybVar);
-        gd6Var.setTextSize(1, 15.0f);
-        gd6Var.setMaxLines(2);
-        if (ii6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        gd6Var.setGravity(i2 | 16);
-        gd6Var.setEllipsize(TextUtils.TruncateAt.END);
-        boolean z = ii6.a0;
-        int i3 = (z ? 5 : 3) | 48;
-        if (z) {
-            f = 16.0f;
-        } else {
-            f = 58.0f;
-        }
-        if (z) {
-            f2 = 58.0f;
-        } else {
-            f2 = 16.0f;
-        }
-        addView(gd6Var, j3f.d(-1, -1.0f, i3, f, 21.0f, f2, 21.0f));
-        setWillNotDraw(false);
-    }
-
-    public CheckBoxSquare getCheckBox() {
-        return this.c;
-    }
-
-    public TextView getTextView() {
-        return this.b;
+    public cf9(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        dd6 dd6Var = this.a;
-        if (dd6Var != null) {
-            canvas.save();
-            gd6 gd6Var = this.b;
-            canvas.translate(gd6Var.getLeft(), gd6Var.getTop());
-            if (dd6Var.g(canvas)) {
-                invalidate();
-            }
-            canvas.restore();
+    public final void b(aa6 aa6Var, q96 q96Var) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                v2a v2aVar = (v2a) obj;
+                if (q96Var == q96.ON_CREATE) {
+                    aa6Var.m().b(this);
+                    Bundle c = v2aVar.g().c("androidx.savedstate.Restarter");
+                    if (c != null) {
+                        ArrayList<String> stringArrayList = c.getStringArrayList("classes_to_restore");
+                        if (stringArrayList != null) {
+                            int size = stringArrayList.size();
+                            int i = 0;
+                            while (i < size) {
+                                String str = stringArrayList.get(i);
+                                i++;
+                                String str2 = str;
+                                try {
+                                    Class<? extends U> asSubclass = Class.forName(str2, false, cf9.class.getClassLoader()).asSubclass(t2a.class);
+                                    asSubclass.getClass();
+                                    try {
+                                        Constructor declaredConstructor = asSubclass.getDeclaredConstructor(null);
+                                        declaredConstructor.setAccessible(true);
+                                        try {
+                                            Object newInstance = declaredConstructor.newInstance(null);
+                                            newInstance.getClass();
+                                            t2a t2aVar = (t2a) newInstance;
+                                            if (v2aVar instanceof fsc) {
+                                                esc f = ((fsc) v2aVar).f();
+                                                op g = v2aVar.g();
+                                                f.getClass();
+                                                LinkedHashMap linkedHashMap = f.a;
+                                                Iterator it = new HashSet(linkedHashMap.keySet()).iterator();
+                                                while (it.hasNext()) {
+                                                    String str3 = (String) it.next();
+                                                    str3.getClass();
+                                                    asc ascVar = (asc) linkedHashMap.get(str3);
+                                                    ascVar.getClass();
+                                                    r3f.a(ascVar, g, v2aVar.m());
+                                                }
+                                                if (!new HashSet(linkedHashMap.keySet()).isEmpty()) {
+                                                    g.g();
+                                                }
+                                            } else {
+                                                vrb.b("Internal error: OnRecreation should be registered only on components that implement ViewModelStoreOwner");
+                                                return;
+                                            }
+                                        } catch (Exception e) {
+                                            rfc.h(o40.j("Failed to instantiate ", str2), e);
+                                            return;
+                                        }
+                                    } catch (NoSuchMethodException e2) {
+                                        throw new IllegalStateException("Class " + asSubclass.getSimpleName() + " must have default constructor in order to be automatically recreated", e2);
+                                    }
+                                } catch (ClassNotFoundException e3) {
+                                    rfc.h(jo4.x("Class ", str2, " wasn't found"), e3);
+                                    return;
+                                }
+                            }
+                            return;
+                        }
+                        vrb.b("Bundle with restored state for the component \"androidx.savedstate.Restarter\" must contain list of strings by the key \"classes_to_restore\"");
+                        return;
+                    }
+                    return;
+                }
+                l57.a("Next event must be ON_CREATE");
+                return;
+            case 1:
+                yy4[] yy4VarArr = (yy4[]) obj;
+                if (yy4VarArr.length <= 0) {
+                    if (yy4VarArr.length <= 0) {
+                        return;
+                    }
+                    yy4 yy4Var = yy4VarArr[0];
+                    throw null;
+                }
+                yy4 yy4Var2 = yy4VarArr[0];
+                throw null;
+            default:
+                if (q96Var == q96.ON_CREATE) {
+                    aa6Var.m().b(this);
+                    ((q2a) obj).a();
+                    return;
+                }
+                throw new IllegalStateException(("Next event must be ON_CREATE, it was " + q96Var).toString());
         }
-    }
-
-    public void setChecked(boolean z) {
-        this.c.a(z, true);
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
     }
 }

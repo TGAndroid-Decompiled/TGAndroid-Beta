@@ -3,45 +3,45 @@ package defpackage;
 import java.util.List;
 public final class jb3 implements ja3 {
     public final ch4 a;
-    public final lx8 b;
+    public final nx8 b;
     public final l03 c;
     public int f;
-    public m0b g;
-    public final aia i;
-    public final aia l;
-    public final a09 d = new a09(new va3(this, null, (byte) 0), (byte) 9);
-    public final kq7 e = new kq7();
+    public o0b g;
+    public final cia i;
+    public final cia l;
+    public final c09 d = new c09(new va3(this, null, (byte) 0), (byte) 9);
+    public final mq7 e = new mq7();
     public final pv2 h = new pv2((byte) 22);
-    public final yqb j = new yqb(new oa3(this, (byte) 1));
-    public final yqb k = new yqb(new oa3(this, (byte) 0));
+    public final arb j = new arb(new oa3(this, (byte) 1));
+    public final arb k = new arb(new oa3(this, (byte) 0));
 
-    public jb3(ch4 ch4Var, List list, lx8 lx8Var, l03 l03Var) {
+    public jb3(ch4 ch4Var, List list, nx8 nx8Var, l03 l03Var) {
         this.a = ch4Var;
-        this.b = lx8Var;
+        this.b = nx8Var;
         this.c = l03Var;
-        this.i = new aia(this, list);
-        this.l = new aia(l03Var, new gb3(this, (byte) 0), new uj1(this, null, (byte) 5));
+        this.i = new cia(this, list);
+        this.l = new cia(l03Var, new gb3(this, (byte) 0), new uj1(this, null, (byte) 5));
     }
 
     @Override
-    public final Object a(hw4 hw4Var, rz2 rz2Var) {
-        ukc ukcVar = (ukc) rz2Var.getContext().get(in7.d);
-        if (ukcVar != null) {
-            ukcVar.a(this);
+    public final Object a(jw4 jw4Var, rz2 rz2Var) {
+        wkc wkcVar = (wkc) rz2Var.getContext().get(kn7.d);
+        if (wkcVar != null) {
+            wkcVar.a(this);
         }
-        return u5e.c(new ukc(ukcVar, this), new tj1(this, hw4Var, null, (byte) 1), rz2Var);
+        return w5e.c(new wkc(wkcVar, this), new tj1(this, jw4Var, null, (byte) 1), rz2Var);
     }
 
     public final java.lang.Object b(defpackage.rz2 r5) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.jb3.b(rz2):java.lang.Object");
     }
 
-    public final xx5 c() {
-        return (xx5) this.k.getValue();
+    public final zx5 c() {
+        return (zx5) this.k.getValue();
     }
 
-    public final java.lang.Object d(defpackage.q97 r10, defpackage.rz2 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jb3.d(q97, rz2):java.lang.Object");
+    public final java.lang.Object d(defpackage.s97 r10, defpackage.rz2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jb3.d(s97, rz2):java.lang.Object");
     }
 
     public final java.lang.Object e(defpackage.rz2 r5) {

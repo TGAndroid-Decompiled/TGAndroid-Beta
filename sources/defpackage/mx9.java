@@ -1,36 +1,31 @@
 package defpackage;
+public final class mx9 implements Runnable {
+    public final byte a;
+    public final px9 b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import org.telegram.messenger.camera.CameraView;
-public final class mx9 extends CameraView {
-    private final Path a;
-    public final nx9 b;
-
-    public mx9(nx9 nx9Var, Context context) {
-        super(context, true, false);
-        this.b = nx9Var;
-        this.a = new Path();
+    public mx9(px9 px9Var, byte b) {
+        this.a = b;
+        this.b = px9Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        this.a.rewind();
-        this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth() / 2.0f, getHeight() / 2.0f), Path.Direction.CW);
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void receivedAmplitude(double d) {
-        ((kd1) this.b).G.setAmplitude(d);
-    }
-
-    @Override
-    public final boolean square() {
-        return true;
+    public final void run() {
+        byte b = this.a;
+        px9 px9Var = this.b;
+        switch (b) {
+            case 0:
+                px9Var.c();
+                return;
+            default:
+                px9Var.a.animate().scaleX(1.0f).scaleY(1.0f).setInterpolator(f73.h).setDuration(280L).start();
+                px9Var.c = System.currentTimeMillis();
+                px9Var.invalidate();
+                try {
+                    px9Var.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+                bm.g3(px9Var.h, 59500L);
+                return;
+        }
     }
 }

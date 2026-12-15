@@ -1,8 +1,8 @@
 package defpackage;
 
 import android.media.MediaRouter;
-public abstract class v27 {
-    public static MediaRouter.VolumeCallback a(t27 t27Var) {
-        return new u27(t27Var);
-    }
+public interface v27 {
+    void a(MediaRouter.RouteInfo routeInfo, int i);
+
+    void b(MediaRouter.RouteInfo routeInfo, int i);
 }

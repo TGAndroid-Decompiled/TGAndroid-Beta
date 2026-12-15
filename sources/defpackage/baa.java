@@ -1,23 +1,23 @@
 package defpackage;
 public final class baa implements Runnable {
     public final byte a;
-    public final caa b;
+    public final a00 b;
 
-    public baa(caa caaVar, byte b) {
+    public baa(a00 a00Var, byte b) {
         this.a = b;
-        this.b = caaVar;
+        this.b = a00Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        caa caaVar = this.b;
+        a00 a00Var = this.b;
         switch (b) {
             case 0:
-                caaVar.dismiss();
+                bm.H3(((f9a) a00Var.g2).h);
                 return;
             default:
-                caaVar.b();
+                a00Var.requestFocus();
                 return;
         }
     }

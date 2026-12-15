@@ -1,43 +1,43 @@
 package defpackage;
 
-import java.util.ArrayList;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-public final class hgc implements oeb {
-    public final TLRPC.InputStickerSet a;
-    public final mgc b;
+public final class hgc extends xg9 {
+    public final ogc a;
 
-    public hgc(mgc mgcVar, TLRPC.InputStickerSet inputStickerSet) {
-        this.b = mgcVar;
-        this.a = inputStickerSet;
+    public hgc(ogc ogcVar) {
+        this.a = ogcVar;
     }
 
     @Override
-    public final void a() {
-        mgc mgcVar = this.b;
-        jg9 adapter = mgcVar.n.getAdapter();
-        lgc lgcVar = mgcVar.s;
-        TLRPC.InputStickerSet inputStickerSet = this.a;
-        int i = 0;
-        if (adapter == lgcVar) {
-            while (i < lgcVar.e.size()) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) lgcVar.e.get(i);
-                if (stickerSetCovered.set.id == inputStickerSet.id) {
-                    lgcVar.F(stickerSetCovered, null);
-                    return;
-                }
-                i++;
-            }
-            return;
+    public final void a(RecyclerView recyclerView, int i) {
+        xg9 xg9Var = this.a.E;
+        if (xg9Var != null) {
+            xg9Var.a(recyclerView, i);
         }
-        yeb yebVar = mgcVar.w;
-        ArrayList arrayList = yebVar.F;
-        while (i < arrayList.size()) {
-            TLRPC.StickerSetCovered stickerSetCovered2 = (TLRPC.StickerSetCovered) arrayList.get(i);
-            if (stickerSetCovered2.set.id == inputStickerSet.id) {
-                yebVar.F(stickerSetCovered2, null);
-                return;
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        ogc ogcVar = this.a;
+        ngc ngcVar = ogcVar.s;
+        egc egcVar = ogcVar.n;
+        xg9 xg9Var = ogcVar.E;
+        if (xg9Var != null) {
+            xg9Var.b(egcVar, i, i2);
+        }
+        if (i2 > 0 && egcVar.getAdapter() == ngcVar && ogcVar.K && !ngcVar.r && !ngcVar.s) {
+            if (ogcVar.r.M0() >= ((ngcVar.x + 1) - ((ngcVar.w + 1) * 10)) - 1) {
+                ogc ogcVar2 = ngcVar.y;
+                if (ogcVar2.K && !ngcVar.r && !ngcVar.s) {
+                    ngcVar.r = true;
+                    TLRPC.TL_messages_getOldFeaturedStickers tL_messages_getOldFeaturedStickers = new TLRPC.TL_messages_getOldFeaturedStickers();
+                    tL_messages_getOldFeaturedStickers.offset = ngcVar.n.size();
+                    tL_messages_getOldFeaturedStickers.limit = 40;
+                    ConnectionsManager.getInstance(ogcVar2.a).sendRequest(tL_messages_getOldFeaturedStickers, new xv9(ngcVar, (byte) 19));
+                }
             }
-            i++;
         }
     }
 }

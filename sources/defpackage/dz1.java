@@ -34,11 +34,11 @@ public final class dz1 implements TextWatcher {
                 }
                 return;
             case 1:
-                dm6 dm6Var = (dm6) viewGroup;
-                ImageView imageView = dm6Var.f;
+                fm6 fm6Var = (fm6) viewGroup;
+                ImageView imageView = fm6Var.f;
                 if (this.b) {
                     if (imageView.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
-                        if (dm6Var.E) {
+                        if (fm6Var.E) {
                             imageView.callOnClick();
                         }
                         bm.W3(imageView, true, 0.1f, true, true);
@@ -52,21 +52,21 @@ public final class dz1 implements TextWatcher {
                 }
                 return;
             default:
-                yvb yvbVar = (yvb) viewGroup;
-                wvb wvbVar = yvbVar.s0;
-                if (this.b && yvbVar.y0 > 0 && yvbVar.z0 > 0 && !yvbVar.B0 && wvbVar.getLayout() != null) {
-                    int height = wvbVar.getLayout().getHeight();
+                awb awbVar = (awb) viewGroup;
+                yvb yvbVar = awbVar.s0;
+                if (this.b && awbVar.y0 > 0 && awbVar.z0 > 0 && !awbVar.B0 && yvbVar.getLayout() != null) {
+                    int height = yvbVar.getLayout().getHeight();
                     float f = bm.q.y / 3.0f;
                     float f2 = height;
-                    if (f2 > f && (j = Utilities.j((int) ((f / f2) * yvbVar.getBaseFontSize()), yvbVar.z0, yvbVar.y0)) != yvbVar.getBaseFontSize()) {
-                        yvbVar.setBaseFontSize(j);
-                        Runnable runnable = yvbVar.A0;
+                    if (f2 > f && (j = Utilities.j((int) ((f / f2) * awbVar.getBaseFontSize()), awbVar.z0, awbVar.y0)) != awbVar.getBaseFontSize()) {
+                        awbVar.setBaseFontSize(j);
+                        Runnable runnable = awbVar.A0;
                         if (runnable != null) {
                             runnable.run();
                         }
                     }
                 }
-                yvbVar.t();
+                awbVar.t();
                 return;
         }
     }
@@ -97,15 +97,15 @@ public final class dz1 implements TextWatcher {
         byte b = this.a;
     }
 
-    public dz1(dm6 dm6Var, boolean z) {
+    public dz1(fm6 fm6Var, boolean z) {
         this.a = (byte) 1;
-        this.c = dm6Var;
+        this.c = fm6Var;
         this.b = z;
     }
 
-    public dz1(yvb yvbVar) {
+    public dz1(awb awbVar) {
         this.a = (byte) 2;
-        this.c = yvbVar;
+        this.c = awbVar;
     }
 
     private final void a(int i, int i2, int i3, CharSequence charSequence) {

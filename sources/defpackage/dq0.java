@@ -32,7 +32,7 @@ public final class dq0 {
     public boolean f;
     public String g;
     public String h;
-    public zv9 i;
+    public bw9 i;
     public xg2 j;
 
     public dq0(Context context, int i, long j) {
@@ -65,7 +65,7 @@ public final class dq0 {
         return dq0Var;
     }
 
-    public static void c(Activity activity, int i, zmc zmcVar) {
+    public static void c(Activity activity, int i, cnc cncVar) {
         int i2 = 0;
         SharedPreferences sharedPreferences = activity.getSharedPreferences("2botbiometry_" + i, 0);
         ArrayList arrayList = new ArrayList();
@@ -91,9 +91,9 @@ public final class dq0 {
             }
         }
         if (arrayList.isEmpty()) {
-            zmcVar.a(new ArrayList());
+            cncVar.a(new ArrayList());
         } else {
-            am7.a0(i).a.b(new nv6(i, arrayList, hashMap, zmcVar));
+            cm7.a0(i).a.b(new pv6(i, arrayList, hashMap, cncVar));
         }
     }
 
@@ -111,7 +111,7 @@ public final class dq0 {
             KeyStore keyStore3 = l;
             return (SecretKey) keyStore3.getKey("9bot_" + j, null);
         }
-        KeyGenParameterSpec.Builder builder = new KeyGenParameterSpec.Builder(e37.n(j, "9bot_"), 3);
+        KeyGenParameterSpec.Builder builder = new KeyGenParameterSpec.Builder(g37.n(j, "9bot_"), 3);
         builder.setBlockModes("CBC");
         builder.setEncryptionPaddings("PKCS7Padding");
         builder.setUserAuthenticationRequired(true);
@@ -169,19 +169,19 @@ public final class dq0 {
         }
     }
 
-    public final void h(String str, boolean z, String str2, umc umcVar) {
+    public final void h(String str, boolean z, String str2, xmc xmcVar) {
         rk0 rk0Var;
         int i;
         this.j = null;
         try {
             if (this.i == null) {
-                this.i = new zv9(LaunchActivity.I1, td.g(this.a), new bq0(this, (byte) 0));
+                this.i = new bw9(LaunchActivity.I1, td.g(this.a), new bq0(this, (byte) 0));
             }
             rk0 g = g(z);
-            TLRPC.User X1 = mj7.s1(this.b).X1(Long.valueOf(this.c));
+            TLRPC.User X1 = oj7.s1(this.b).X1(Long.valueOf(this.c));
             sk0 sk0Var = new sk0();
-            sk0Var.a = tlc.r(X1);
-            sk0Var.c = ii6.M0(2131753742, null);
+            sk0Var.a = wlc.r(X1);
+            sk0Var.c = ki6.M0(2131753742, null);
             sk0Var.d = (byte) 15;
             if (!TextUtils.isEmpty(str)) {
                 sk0Var.b = str;
@@ -198,7 +198,7 @@ public final class dq0 {
                             this.h = Utilities.f(cipher.getIV());
                         }
                         i();
-                        umcVar.a(Boolean.TRUE, null, null);
+                        xmcVar.a(Boolean.TRUE, null, null);
                         return;
                     } catch (Exception e) {
                         cg4.g(e, true);
@@ -211,27 +211,27 @@ public final class dq0 {
             } else {
                 rk0Var = null;
             }
-            this.j = new xg2(umcVar, rk0Var, (byte) 3);
+            this.j = new xg2(xmcVar, rk0Var, (byte) 3);
             if (g != null && (i = Build.VERSION.SDK_INT) < 30) {
-                zv9 zv9Var = this.i;
-                zv9Var.getClass();
-                int a2 = n3e.a(a, g);
+                bw9 bw9Var = this.i;
+                bw9Var.getClass();
+                int a2 = p3e.a(a, g);
                 if ((a2 & 255) != 255) {
-                    if (i < 30 && n3e.b(a2)) {
-                        hi6.j("Crypto-based authentication is not supported for device credential prior to API 30.");
+                    if (i < 30 && p3e.b(a2)) {
+                        ji6.j("Crypto-based authentication is not supported for device credential prior to API 30.");
                         return;
                     } else {
-                        zv9Var.x(a, g);
+                        bw9Var.x(a, g);
                         return;
                     }
                 }
-                hi6.j("Crypto-based authentication is not supported for Class 2 (Weak) biometrics.");
+                ji6.j("Crypto-based authentication is not supported for Class 2 (Weak) biometrics.");
                 return;
             }
             this.i.x(a, null);
         } catch (Exception e2) {
             cg4.g(e2, true);
-            umcVar.a(Boolean.FALSE, null, null);
+            xmcVar.a(Boolean.FALSE, null, null);
         }
     }
 
@@ -271,7 +271,7 @@ public final class dq0 {
     }
 
     public final void j(String str, final String str2, final rd rdVar) {
-        h(str, false, str2, new umc() {
+        h(str, false, str2, new xmc() {
             @Override
             public final void a(Object obj, Object obj2, Object obj3) {
                 String str3 = str2;

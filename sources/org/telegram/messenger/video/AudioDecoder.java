@@ -281,7 +281,7 @@ public class AudioDecoder {
         StringBuilder sb = new StringBuilder("StartTimeUs(");
         sb.append(this.startTimeUs);
         sb.append(") must be less than or equal to EndTimeUs(");
-        lm4.j(e37.p(sb, this.endTimeUs, ")"));
+        lm4.j(g37.p(sb, this.endTimeUs, ")"));
     }
 
     public void stop() {

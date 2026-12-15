@@ -3,16 +3,16 @@ package defpackage;
 import android.util.Log;
 import java.util.concurrent.atomic.AtomicReference;
 public final class q13 {
-    public static final wle c = new Object();
-    public final o28 a;
+    public static final yle c = new Object();
+    public final r28 a;
     public final AtomicReference b = new AtomicReference(null);
 
-    public q13(o28 o28Var) {
-        this.a = o28Var;
-        o28Var.a(new ow2(this, (byte) 2));
+    public q13(r28 r28Var) {
+        this.a = r28Var;
+        r28Var.a(new ow2(this, (byte) 2));
     }
 
-    public final wle a() {
+    public final yle a() {
         q13 q13Var = (q13) this.b.get();
         if (q13Var == null) {
             return c;

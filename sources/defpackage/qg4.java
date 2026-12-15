@@ -23,10 +23,10 @@ public final class qg4 implements Runnable {
         switch (b) {
             case 0:
                 boolean booleanValue = ((Boolean) objArr[5]).booleanValue();
-                yg4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (dga) objArr[4], booleanValue);
+                yg4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (fga) objArr[4], booleanValue);
                 return;
             default:
-                yg4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (dga) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                yg4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (fga) objArr[4], ((Boolean) objArr[5]).booleanValue());
                 return;
         }
     }

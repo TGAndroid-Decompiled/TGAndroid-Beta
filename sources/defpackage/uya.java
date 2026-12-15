@@ -1,23 +1,20 @@
 package defpackage;
-
-import j$.util.DesugarCollections;
-import java.util.List;
-public final class uya extends sya {
-    public final long a;
-    public final long b;
-    public final List c;
-
-    public uya(long j, long j2, List list) {
-        this.a = j;
-        this.b = j2;
-        this.c = DesugarCollections.unmodifiableList(list);
+public abstract class uya implements lm7 {
+    @Override
+    public final is4 a() {
+        return null;
     }
 
     @Override
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("SCTE-35 SpliceInsertCommand { programSplicePts=");
-        sb.append(this.a);
-        sb.append(", programSplicePlaybackPositionUs= ");
-        return e37.p(sb, this.b, " }");
+    public final byte[] c() {
+        return null;
+    }
+
+    public String toString() {
+        return "SCTE-35 splice command: type=".concat(getClass().getSimpleName());
+    }
+
+    @Override
+    public final void b(tz6 tz6Var) {
     }
 }

@@ -1,27 +1,30 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-public final class zz9 extends rm0 {
-    public final RectF l0;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class zz9 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final f0a b;
 
-    public zz9(a0a a0aVar) {
-        super(a0aVar, a0aVar, a0aVar);
-        this.l0 = new RectF();
+    public zz9(f0a f0aVar, byte b) {
+        this.a = b;
+        this.b = f0aVar;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        Rect rect = this.T.m;
-        if (!rect.isEmpty() && this.c != 0) {
-            RectF rectF = this.l0;
-            rectF.set(rect);
-            canvas.save();
-            canvas.clipPath(m());
-            j89.c(canvas, rectF, 0.0f, this.c / 255.0f);
-            canvas.restore();
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        f0a f0aVar = this.b;
+        switch (b) {
+            case 0:
+                f0aVar.Y = null;
+                return;
+            case 1:
+                f0aVar.V = null;
+                return;
+            default:
+                f0aVar.p0 = null;
+                return;
         }
     }
 }

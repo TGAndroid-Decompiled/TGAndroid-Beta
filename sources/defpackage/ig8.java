@@ -1,85 +1,75 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.graphics.Paint;
+import android.graphics.Canvas;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class ig8 extends vy0 {
-    public static final int E1 = 0;
-    public f42 A1;
-    public final ArrayList B1;
-    public final ArrayList C1;
-    public final TLRPC.TL_userContact_old2 D1;
-    public final w64 h1;
-    public final bg8 i1;
-    public final LinearLayout j1;
-    public final cg8 k1;
-    public final View l1;
-    public final View m1;
-    public final TextView n1;
-    public final e o1;
-    public boolean p1;
-    public final Paint q1;
-    public int r1;
-    public AnimatorSet s1;
-    public AnimatorSet t1;
-    public final int u1;
-    public final int v1;
-    public final int w1;
-    public final int x1;
-    public final int y1;
-    public final boolean z1;
-
-    public ig8(org.telegram.ui.ActionBar.e r19, defpackage.yx2 r20, org.telegram.tgnet.TLRPC.User r21, android.net.Uri r22, java.io.File r23, java.lang.String r24, java.lang.String r25, java.lang.String r26, final defpackage.ayb r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ig8.<init>(org.telegram.ui.ActionBar.e, yx2, org.telegram.tgnet.TLRPC$User, android.net.Uri, java.io.File, java.lang.String, java.lang.String, java.lang.String, ayb):void");
-    }
+import org.telegram.ui.Components.Switch;
+public final class ig8 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public ImageView c;
+    public Switch d;
+    public boolean e;
 
     @Override
-    public final boolean A() {
-        return false;
-    }
-
-    @Override
-    public final void l0() {
-        super.l0();
-        try {
-            y0();
-        } catch (Exception e) {
-            cg4.g(e, true);
+    public final void invalidate() {
+        super.invalidate();
+        Switch r0 = this.d;
+        if (r0 != null) {
+            r0.invalidate();
         }
     }
 
     @Override
-    public final void onStart() {
-        super.onStart();
-        e41.a((FrameLayout) this.b, new zz((byte) 11));
-    }
-
-    @Override
-    public final void onStop() {
-        super.onStop();
-        e41.h((FrameLayout) this.b);
-    }
-
-    public final void y0() {
-        TextView textView = this.n1;
-        if (textView != null) {
-            int u0 = eyb.u0(eyb.Bi, this.H0);
-            if (!textView.isEnabled()) {
-                u0 &= Integer.MAX_VALUE;
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.e) {
+            if (ki6.a0) {
+                M = 0.0f;
+            } else {
+                M = bm.M(70.0f);
             }
-            if (textView.getCurrentTextColor() != u0) {
-                textView.setTextColor(u0);
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (ki6.a0) {
+                i = bm.M(70.0f);
+            } else {
+                i = 0;
             }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, gyb.h0);
         }
     }
 
-    public final void z0(boolean r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ig8.z0(boolean):void");
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int M = bm.M(13.0f) + this.a.getMeasuredHeight();
+        TextView textView = this.b;
+        textView.layout(textView.getLeft(), M, textView.getRight(), textView.getMeasuredHeight() + M);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        TextView textView = this.a;
+        measureChildWithMargins(textView, i, 0, i2, 0);
+        TextView textView2 = this.b;
+        measureChildWithMargins(textView2, i, 0, i2, 0);
+        measureChildWithMargins(this.c, i, 0, i2, 0);
+        Switch r7 = this.d;
+        if (r7 != null) {
+            measureChildWithMargins(r7, i, 0, i2, 0);
+        }
+        setMeasuredDimension(View.MeasureSpec.getSize(i), g37.e(20.0f, textView2.getMeasuredHeight() + textView.getMeasuredHeight(), bm.M(64.0f)) + (this.e ? 1 : 0));
+    }
+
+    public void setChecked(boolean z) {
+        Switch r1 = this.d;
+        if (r1 != null) {
+            r1.c(z, true);
+        }
     }
 }

@@ -42,12 +42,12 @@ public final class j52 implements Runnable {
                 if (!u52Var.W) {
                     float f = u52Var.y0;
                     if (f < 1.0f && u52Var.x0 == null) {
-                        nza nzaVar = new nza(new vo4(f));
-                        u52Var.x0 = nzaVar;
-                        oza ozaVar = new oza(1.0f);
-                        ozaVar.a(0.55f);
-                        ozaVar.b(65.0f);
-                        nzaVar.m = ozaVar;
+                        pza pzaVar = new pza(new vo4(f));
+                        u52Var.x0 = pzaVar;
+                        qza qzaVar = new qza(1.0f);
+                        qzaVar.a(0.55f);
+                        qzaVar.b(65.0f);
+                        pzaVar.m = qzaVar;
                         u52Var.x0.f(0.001f);
                         u52Var.x0.b(new p20(u52Var, (byte) 3));
                         u52Var.x0.a(new qx0(u52Var, (byte) 5));

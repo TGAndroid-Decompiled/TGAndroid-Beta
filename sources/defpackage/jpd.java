@@ -1,5 +1,4 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface jpd extends IInterface {
+public abstract class jpd extends xed implements xpd {
+    public static final int b = 0;
 }

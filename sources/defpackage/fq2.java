@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import java.io.Serializable;
-public final class fq2 implements xmc, ymc, wz7, rl7 {
+public final class fq2 implements anc, bnc, yz7, tl7 {
     public final iq2 a;
 
     public fq2(iq2 iq2Var) {
@@ -10,8 +10,8 @@ public final class fq2 implements xmc, ymc, wz7, rl7 {
     }
 
     @Override
-    public final Boolean i(iic iicVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.e0(iicVar, view));
+    public final Boolean i(kic kicVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.e0(kicVar, view));
     }
 
     @Override
@@ -20,20 +20,20 @@ public final class fq2 implements xmc, ymc, wz7, rl7 {
         Integer num = (Integer) number;
         Float f = (Float) serializable;
         Float f2 = (Float) serializable2;
-        this.a.d0((iic) obj);
+        this.a.d0((kic) obj);
     }
 
     @Override
     public final void n(boolean z) {
         iq2 iq2Var = this.a;
         iq2Var.finishFragment();
-        iq2Var.getNotificationCenter().k(sv7.L2, Long.valueOf(-iq2Var.c), null, iq2Var.J, Boolean.valueOf(z));
+        iq2Var.getNotificationCenter().k(uv7.L2, Long.valueOf(-iq2Var.c), null, iq2Var.J, Boolean.valueOf(z));
     }
 
     @Override
-    public final pdd r1(View view, pdd pddVar) {
-        vw5 f = pddVar.a.f(519);
+    public final rdd r1(View view, rdd rddVar) {
+        xw5 f = rddVar.a.f(519);
         this.a.e.setPadding(0, f.b, 0, f.d);
-        return pdd.b;
+        return rdd.b;
     }
 }

@@ -1,46 +1,22 @@
 package defpackage;
 
-import android.view.View;
-public final class pi5 implements qu4, vd, wz7 {
-    public final byte a;
-    public final cj5 b;
+import android.app.Activity;
+public final class pi5 extends eb6 {
+    public final qi5 O2;
 
-    public pi5(cj5 cj5Var, byte b) {
-        this.a = b;
-        this.b = cj5Var;
+    public pi5(qi5 qi5Var, qi5 qi5Var2, Activity activity, int i, int i2, cyb cybVar) {
+        super(i, i2, cybVar, activity, qi5Var2);
+        this.O2 = qi5Var;
     }
 
     @Override
-    public final void a(int i) {
-        cj5 cj5Var = this.b;
-        cj5Var.b.a(Math.min(i, cj5Var.d0));
+    public final void dismiss() {
+        super.dismiss();
+        this.O2.C0 = false;
     }
 
     @Override
-    public final void o(de deVar, int i) {
-        byte b = this.a;
-        cj5 cj5Var = this.b;
-        switch (b) {
-            case 1:
-                cj5Var.t0();
-                return;
-            default:
-                cj5Var.finishFragment();
-                return;
-        }
-    }
-
-    @Override
-    public final pdd r1(View view, pdd pddVar) {
-        int i = bm.I0(pddVar, false).d;
-        cj5 cj5Var = this.b;
-        cj5Var.n0 = i;
-        p91 p91Var = cj5Var.G;
-        if (p91Var != null) {
-            p91Var.setPadding(0, 0, 0, i);
-        }
-        cj5Var.m0();
-        cj5Var.k0();
-        return pdd.b;
+    public final void i0() {
+        this.O2.C0 = false;
     }
 }

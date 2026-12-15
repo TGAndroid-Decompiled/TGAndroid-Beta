@@ -26,14 +26,14 @@ public abstract class la4 extends r4 {
         this.i = view;
         this.h = (AccessibilityManager) view.getContext().getSystemService("accessibility");
         view.setFocusable(true);
-        WeakHashMap weakHashMap = trc.a;
+        WeakHashMap weakHashMap = vrc.a;
         if (view.getImportantForAccessibility() == 0) {
             view.setImportantForAccessibility(1);
         }
     }
 
     @Override
-    public final yi9 a(View view) {
+    public final aj9 a(View view) {
         ka4 ka4Var = this.j;
         if (ka4Var == null) {
             ka4 ka4Var2 = new ka4(this);
@@ -127,7 +127,7 @@ public abstract class la4 extends r4 {
         if (i == -1) {
             AccessibilityNodeInfo obtain = AccessibilityNodeInfo.obtain(view);
             v4 v4Var = new v4(obtain);
-            WeakHashMap weakHashMap = trc.a;
+            WeakHashMap weakHashMap = vrc.a;
             view.onInitializeAccessibilityNodeInfo(obtain);
             ArrayList arrayList = new ArrayList();
             h(arrayList);

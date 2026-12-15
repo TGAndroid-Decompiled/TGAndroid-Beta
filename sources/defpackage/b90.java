@@ -1,5 +1,5 @@
 package defpackage;
-public final class b90 implements gz7 {
+public final class b90 implements iz7 {
     public static final b90 a = new Object();
     public static final se4 b = se4.c("performance");
     public static final se4 c = se4.c("crashlytics");
@@ -8,9 +8,9 @@ public final class b90 implements gz7 {
     @Override
     public final void a(Object obj, Object obj2) {
         o93 o93Var = (o93) obj;
-        hz7 hz7Var = (hz7) obj2;
-        hz7Var.a(b, o93Var.a);
-        hz7Var.a(c, o93Var.b);
-        hz7Var.f(d, o93Var.c);
+        jz7 jz7Var = (jz7) obj2;
+        jz7Var.a(b, o93Var.a);
+        jz7Var.a(c, o93Var.b);
+        jz7Var.f(d, o93Var.c);
     }
 }

@@ -1,21 +1,13 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-public final class ol9 extends hic {
-    public static final int b = 0;
-
-    static {
-        hic.h(new hic());
-    }
-
+public final class ol9 extends c8 {
     @Override
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
-        ((pl9) view).set(iicVar.m);
-    }
-
-    @Override
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        return new pl9(context, aybVar);
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = bm.M(250.0f);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
     }
 }

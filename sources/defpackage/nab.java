@@ -1,79 +1,89 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class nab implements Runnable {
-    public final byte a;
-    public final tbb b;
-    public final ArrayList c;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+public abstract class nab {
+    public static final Layout.Alignment[] a = Layout.Alignment.values();
 
-    public nab(tbb tbbVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = tbbVar;
-        this.c = arrayList;
+    public static Layout.Alignment a() {
+        Layout.Alignment[] alignmentArr = a;
+        if (alignmentArr.length >= 5) {
+            return alignmentArr[4];
+        }
+        return Layout.Alignment.ALIGN_OPPOSITE;
     }
 
-    @Override
-    public final void run() {
-        boolean z;
-        byte b = this.a;
-        int i = 0;
-        ArrayList arrayList = this.c;
-        tbb tbbVar = this.b;
-        switch (b) {
-            case 0:
-                vfb vfbVar = tbbVar.D0;
-                vfbVar.getClass();
-                int size = arrayList.size();
-                int i2 = 0;
+    public static StaticLayout b(CharSequence charSequence, TextPaint textPaint, int i, float f, int i2, int i3) {
+        return c(charSequence, textPaint, i, Layout.Alignment.ALIGN_NORMAL, f, TextUtils.TruncateAt.END, i2, i3, true);
+    }
+
+    public static StaticLayout c(CharSequence charSequence, TextPaint textPaint, int i, Layout.Alignment alignment, float f, TextUtils.TruncateAt truncateAt, int i2, int i3, boolean z) {
+        boolean z2;
+        int offsetForHorizontal;
+        TextUtils.TruncateAt truncateAt2;
+        SpannableStringBuilder spannableStringBuilder = charSequence;
+        if (i3 == 1) {
+            try {
+                int indexOf = TextUtils.indexOf(spannableStringBuilder, "\n") - 1;
+                if (indexOf > 0) {
+                    spannableStringBuilder = SpannableStringBuilder.valueOf(spannableStringBuilder.subSequence(0, indexOf)).append((CharSequence) "…");
+                }
+                CharSequence ellipsize = TextUtils.ellipsize(spannableStringBuilder, textPaint, i2, TextUtils.TruncateAt.END);
+                return new StaticLayout(ellipsize, 0, ellipsize.length(), textPaint, i, alignment, 1.0f, f, false);
+            } catch (Exception e) {
+                e = e;
+                z2 = true;
+            }
+        } else {
+            try {
+                StaticLayout build = StaticLayout.Builder.obtain(spannableStringBuilder, 0, spannableStringBuilder.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(null).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(1).setHyphenationFrequency(0).build();
+                int i4 = 0;
                 while (true) {
-                    if (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        if (!vfbVar.j.containsKey((Integer) obj)) {
-                            z = true;
-                        }
+                    if (i4 >= build.getLineCount()) {
+                        break;
+                    } else if (build.getLineRight(i4) > i) {
+                        build = StaticLayout.Builder.obtain(spannableStringBuilder, 0, spannableStringBuilder.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(null).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(0).setHyphenationFrequency(0).build();
+                        break;
                     } else {
-                        z = false;
+                        i4++;
                     }
                 }
-                if (!vfbVar.q(0, arrayList, z)) {
-                    tbbVar.n0();
-                    tbbVar.s0();
-                    return;
+                if (build.getLineCount() <= i3) {
+                    return build;
                 }
-                return;
-            default:
-                ArrayList arrayList2 = tbbVar.w0;
-                ArrayList arrayList3 = tbbVar.v0;
-                tbbVar.A0 = false;
-                if (!arrayList.isEmpty()) {
-                    int size2 = arrayList.size();
-                    for (int i3 = 0; i3 < size2; i3++) {
-                        bb7 bb7Var = (bb7) arrayList.get(i3);
-                        int i4 = tbbVar.t0.get(bb7Var.f1(), -1);
-                        if (i4 >= 0 && ((qbb) arrayList3.get(i4)).b() == bb7Var.f1()) {
-                            ((qbb) arrayList3.get(i4)).b = bb7Var;
-                        }
-                    }
-                    arrayList2.clear();
-                    int size3 = arrayList3.size();
-                    while (true) {
-                        if (i < size3) {
-                            qbb qbbVar = (qbb) arrayList3.get(i);
-                            if (qbbVar.b == null) {
-                                tbbVar.s0 = qbbVar.b();
-                            } else {
-                                arrayList2.add(qbbVar);
-                                i++;
-                            }
-                        }
-                    }
-                    tbbVar.s0();
-                    tbbVar.T.setItemAnimator(null);
-                    tbbVar.C0.e();
-                    return;
+                int i5 = i3 - 1;
+                float lineLeft = build.getLineLeft(i5);
+                float lineWidth = build.getLineWidth(i5);
+                if (lineLeft != 0.0f) {
+                    offsetForHorizontal = build.getOffsetForHorizontal(i5, lineLeft);
+                } else {
+                    offsetForHorizontal = build.getOffsetForHorizontal(i5, lineWidth);
                 }
-                return;
+                if (lineWidth < i2 - bm.M(10.0f)) {
+                    offsetForHorizontal += 3;
+                }
+                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder.subSequence(0, Math.max(0, offsetForHorizontal - 3)));
+                spannableStringBuilder2.append((CharSequence) "…");
+                StaticLayout.Builder includePad = StaticLayout.Builder.obtain(spannableStringBuilder2, 0, spannableStringBuilder2.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false);
+                if (((bn[]) spannableStringBuilder2.getSpans(0, spannableStringBuilder2.length(), bn.class)).length > 0) {
+                    truncateAt2 = null;
+                } else {
+                    truncateAt2 = truncateAt;
+                }
+                return includePad.setEllipsize(truncateAt2).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(z ? 1 : 0).setHyphenationFrequency(0).build();
+            } catch (Exception e2) {
+                e = e2;
+                z2 = true;
+            }
         }
+        cg4.g(e, z2);
+        return null;
+    }
+
+    public static StaticLayout d(CharSequence charSequence, TextPaint textPaint, boolean z, int i, int i2) {
+        return StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), textPaint, i).setAlignment(Layout.Alignment.ALIGN_CENTER).setLineSpacing(0.0f, 1.0f).setIncludePad(z).setEllipsize(TextUtils.TruncateAt.END).setEllipsizedWidth(i).setMaxLines(i2).setBreakStrategy(1).setHyphenationFrequency(0).build();
     }
 }

@@ -16,10 +16,10 @@ public final class wt2 extends h2 {
     @Override
     public final void _parseDetails(ByteBuffer byteBuffer) {
         f(byteBuffer);
-        int a = p6e.a(i1f.g(byteBuffer));
+        int a = r6e.a(k1f.g(byteBuffer));
         this.e = new ArrayList(a);
         for (int i = 0; i < a; i++) {
-            this.e.add(new vt2(p6e.a(i1f.g(byteBuffer)), byteBuffer.getInt()));
+            this.e.add(new vt2(r6e.a(k1f.g(byteBuffer)), byteBuffer.getInt()));
         }
     }
 

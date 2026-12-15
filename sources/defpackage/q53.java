@@ -27,9 +27,9 @@ public final class q53 {
         if (obj.equals("androidx.credentials.TYPE_CLEAR_RESTORE_CREDENTIAL")) {
             return q53Var.c();
         }
-        if (obj instanceof rz4) {
-            for (d53 d53Var : ((rz4) obj).a) {
-                if (d53Var instanceof tz4) {
+        if (obj instanceof tz4) {
+            for (d53 d53Var : ((tz4) obj).a) {
+                if (d53Var instanceof vz4) {
                     return q53Var.c();
                 }
             }

@@ -11,7 +11,7 @@ public class e41 {
     public int a;
     public int b;
     public r21 c;
-    public nza d;
+    public pza d;
     public final i31 e;
     public final u21 f;
     public final e g;
@@ -68,7 +68,7 @@ public class e41 {
             }
         }
         if (e41Var != null) {
-            e41Var.c(0L, mj7.e1().getBoolean("view_animations", true));
+            e41Var.c(0L, oj7.e1().getBoolean("view_animations", true));
         }
     }
 
@@ -107,7 +107,7 @@ public class e41 {
     }
 
     public final void b() {
-        c(0L, mj7.e1().getBoolean("view_animations", true));
+        c(0L, oj7.e1().getBoolean("view_animations", true));
     }
 
     public final void c(long j, boolean z) {
@@ -117,7 +117,7 @@ public class e41 {
             if (x == this) {
                 x = null;
             }
-            WeakHashMap weakHashMap = trc.a;
+            WeakHashMap weakHashMap = vrc.a;
             if (i31Var.isLaidOut() || this.u) {
                 i31Var.removeCallbacks(this.i);
                 if (z) {
@@ -218,18 +218,18 @@ public class e41 {
                             }
                             int i10 = e41Var2.p;
                             if (i10 != i9) {
-                                nza nzaVar = e41Var2.d;
-                                if (nzaVar != null && nzaVar.f) {
-                                    nzaVar.m.i = i9;
+                                pza pzaVar = e41Var2.d;
+                                if (pzaVar != null && pzaVar.f) {
+                                    pzaVar.m.i = i9;
                                 } else {
-                                    nza nzaVar2 = new nza(new vo4(i10));
-                                    oza ozaVar = new oza();
-                                    ozaVar.i = i9;
-                                    ozaVar.b(900.0f);
-                                    ozaVar.a(1.0f);
-                                    nzaVar2.m = ozaVar;
-                                    e41Var2.d = nzaVar2;
-                                    nzaVar2.b(new p20(e41Var2, (byte) 1));
+                                    pza pzaVar2 = new pza(new vo4(i10));
+                                    qza qzaVar = new qza();
+                                    qzaVar.i = i9;
+                                    qzaVar.b(900.0f);
+                                    qzaVar.a(1.0f);
+                                    pzaVar2.m = qzaVar;
+                                    e41Var2.d = pzaVar2;
+                                    pzaVar2.b(new p20(e41Var2, (byte) 1));
                                     e41Var2.d.a(new qx0(e41Var2, (byte) 1));
                                 }
                                 e41Var2.d.h();
@@ -246,7 +246,7 @@ public class e41 {
                 frameLayout.addView(u21Var);
                 return;
             }
-            trb.b("Layout has incorrect parent");
+            vrb.b("Layout has incorrect parent");
         }
     }
 

@@ -23,7 +23,7 @@ public final class j14 implements Runnable {
                 m14Var.dismiss();
                 e eVar = m14Var.i1;
                 if (eVar != null && eVar.getParentActivity() != null) {
-                    l4c.x(null, 2131754428, m41.b0(eVar), null);
+                    n4c.x(null, 2131754428, m41.b0(eVar), null);
                     return;
                 }
                 return;

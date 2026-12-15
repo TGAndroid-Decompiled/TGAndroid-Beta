@@ -2,11 +2,13 @@ package defpackage;
 
 import android.view.View;
 public interface rr7 {
-    void addOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
+    void k(int i, View view);
 
-    int getMeasuredHeight();
+    void m(View view, int i, int i2, int i3, int i4, int i5);
 
-    int getTop();
+    boolean n(View view, View view2, int i, int i2);
 
-    void removeOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
+    void q(View view, View view2, int i, int i2);
+
+    void r(View view, int i, int i2, int[] iArr, int i3);
 }

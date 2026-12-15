@@ -3,10 +3,10 @@ public final class zf3 extends fg3 implements Comparable {
     public final int e;
     public final int f;
 
-    public zf3(int i, bcc bccVar, int i2, cg3 cg3Var, int i3) {
-        super(i, bccVar, i2);
+    public zf3(int i, dcc dccVar, int i2, cg3 cg3Var, int i3) {
+        super(i, dccVar, i2);
         int i4;
-        this.e = e37.c(i3, cg3Var.B0) ? 1 : 0;
+        this.e = g37.c(i3, cg3Var.B0) ? 1 : 0;
         is4 is4Var = this.d;
         int i5 = is4Var.A;
         int i6 = -1;

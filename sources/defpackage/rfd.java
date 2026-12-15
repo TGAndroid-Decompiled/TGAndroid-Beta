@@ -1,36 +1,21 @@
 package defpackage;
-public final class rfd {
-    public final byte a;
-    public final long b;
 
-    public rfd(int i, long j) {
-        this.a = i;
-        this.b = j;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class rfd extends c4 {
+    public static final Parcelable.Creator<rfd> CREATOR = new t37((byte) 21);
+    public final String a;
+
+    public rfd(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof rfd) {
-                rfd rfdVar = (rfd) obj;
-                if (this.a == rfdVar.a && this.b == rfdVar.b) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        long j = this.b;
-        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
-        sb.append((int) this.a);
-        sb.append(", eventTimestamp=");
-        return e37.p(sb, this.b, "}");
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = q9f.r(parcel, 20293);
+        q9f.l(parcel, 1, this.a);
+        q9f.s(parcel, r);
     }
 }

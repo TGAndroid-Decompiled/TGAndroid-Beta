@@ -5,7 +5,7 @@ import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 import java.util.HashSet;
-public final class qk4 extends View implements xxb {
+public final class qk4 extends View implements zxb {
     public final io a;
     public rm0 b;
     public String c;

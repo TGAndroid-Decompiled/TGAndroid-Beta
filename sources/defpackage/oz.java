@@ -10,7 +10,7 @@ public final class oz implements Map.Entry, Cloneable {
         try {
             return (oz) super.clone();
         } catch (CloneNotSupportedException e) {
-            trb.c(e);
+            vrb.c(e);
             return null;
         }
     }

@@ -1,57 +1,51 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-public final class n9d implements Runnable {
-    public final byte a;
-    public final q9d b;
-    public final p9d c;
+import android.os.AsyncTask;
+import java.util.concurrent.CountDownLatch;
+public final class n9d extends AsyncTask {
+    public static final int f = 0;
+    public final String a;
+    public final CountDownLatch b = new CountDownLatch(1);
+    public final String[] c = new String[2];
+    public String d;
+    public final o9d e;
 
-    public n9d(q9d q9dVar, p9d p9dVar, byte b) {
-        this.a = b;
-        this.b = q9dVar;
-        this.c = p9dVar;
+    public n9d(o9d o9dVar, String str) {
+        this.e = o9dVar;
+        this.a = str;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        p9d p9dVar = this.c;
-        q9d q9dVar = this.b;
-        switch (b) {
-            case 0:
-                if (((p9d) q9dVar.b) == p9dVar) {
-                    q9dVar.c = null;
-                    q9dVar.f(p9dVar);
-                    return;
-                }
-                return;
-            case 1:
-                if (((p9d) q9dVar.b) == p9dVar) {
-                    n9d n9dVar = (n9d) q9dVar.c;
-                    if (n9dVar != null) {
-                        bm.r(n9dVar);
-                        q9dVar.c = null;
-                    }
-                    int i = p9dVar.d;
-                    if (i == 0) {
-                        q9dVar.f(p9dVar);
-                        return;
-                    }
-                    n9d n9dVar2 = new n9d(q9dVar, p9dVar, (byte) 2);
-                    q9dVar.d = n9dVar2;
-                    bm.g3(n9dVar2, 20000L);
-                    ff1 ff1Var = p9dVar.a;
-                    ((ConnectionsManager) ff1Var.b).checkWebProxyInternal(p9dVar.b, i, new o9d(q9dVar, p9dVar));
-                    return;
-                }
-                return;
-            default:
-                if (((p9d) q9dVar.b) == p9dVar) {
-                    q9dVar.d = null;
-                    q9dVar.f(p9dVar);
-                    return;
-                }
-                return;
+    public final java.lang.Object doInBackground(java.lang.Object[] r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n9d.doInBackground(java.lang.Object[]):java.lang.Object");
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        String[] strArr = (String[]) obj;
+        String str = strArr[0];
+        o9d o9dVar = this.e;
+        if (str != null) {
+            if (o21.a) {
+                StringBuilder sb = new StringBuilder("start play youtube video ");
+                sb.append(strArr[1]);
+                sb.append(" ");
+                ss9.r(strArr[0], sb);
+            }
+            o9dVar.x = true;
+            o9dVar.y = strArr[0];
+            String str2 = strArr[1];
+            o9dVar.E = str2;
+            if (str2.equals("hls")) {
+                o9dVar.I = true;
+            }
+            if (o9dVar.s) {
+                o9dVar.i();
+            }
+            o9dVar.j(false, true);
+            o9dVar.g0.d(true, true);
+        } else if (!isCancelled()) {
+            o9dVar.h();
         }
     }
 }

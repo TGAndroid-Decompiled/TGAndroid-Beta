@@ -1,24 +1,27 @@
 package defpackage;
-public final class sr9 implements vd {
-    public final byte a;
-    public final hr9 b;
 
-    public sr9(hr9 hr9Var, byte b) {
-        this.a = b;
-        this.b = hr9Var;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class sr9 {
+    public String a;
+    public boolean b;
+    public String c;
+    public HashMap d;
+    public final ArrayList e = new ArrayList();
+
+    public final String a(String str) {
+        HashMap hashMap = this.d;
+        if (hashMap == null) {
+            return null;
+        }
+        return (String) hashMap.get(str);
     }
 
-    @Override
-    public final void o(de deVar, int i) {
-        byte b = this.a;
-        hr9 hr9Var = this.b;
-        switch (b) {
-            case 1:
-                hr9Var.b();
-                return;
-            default:
-                hr9Var.b();
-                return;
+    public final boolean b(String str) {
+        HashMap hashMap = this.d;
+        if (hashMap != null && hashMap.containsKey(str)) {
+            return true;
         }
+        return false;
     }
 }

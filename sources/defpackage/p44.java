@@ -9,7 +9,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class p44 extends dg9 {
+public final class p44 extends fg9 {
     public boolean E;
     public boolean F;
     public final p54 G;
@@ -38,8 +38,8 @@ public final class p44 extends dg9 {
     }
 
     @Override
-    public final boolean D(fh9 fh9Var) {
-        int i = fh9Var.f;
+    public final boolean D(hh9 hh9Var) {
+        int i = hh9Var.f;
         if (i != 0 && i != 4) {
             return false;
         }
@@ -52,7 +52,7 @@ public final class p44 extends dg9 {
         long j = 0;
         if (TextUtils.isEmpty(str)) {
             this.w = null;
-            jg9 adapter = c44Var.getAdapter();
+            lg9 adapter = c44Var.getAdapter();
             z34 z34Var = p54Var.S;
             if (adapter != z34Var) {
                 c44Var.setAdapter(z34Var);
@@ -95,7 +95,7 @@ public final class p44 extends dg9 {
         if (str3 == null) {
             return;
         }
-        qy6.d0(p54Var.d1).c2(true, str2, str3, new tv0((Object) this, str3, (Object) arrayList, (Object) runnable, (byte) 8), z);
+        sy6.d0(p54Var.d1).c2(true, str2, str3, new tv0((Object) this, str3, (Object) arrayList, (Object) runnable, (byte) 8), z);
     }
 
     @Override
@@ -138,15 +138,15 @@ public final class p44 extends dg9 {
     }
 
     @Override
-    public final void t(defpackage.fh9 r12, int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p44.t(fh9, int):void");
+    public final void t(defpackage.hh9 r12, int r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p44.t(hh9, int):void");
     }
 
     @Override
-    public final fh9 x(ViewGroup viewGroup, int i) {
+    public final hh9 x(ViewGroup viewGroup, int i) {
         kd kdVar;
         p54 p54Var = this.G;
-        ayb aybVar = p54Var.a2;
+        cyb cybVar = p54Var.a2;
         if (i != 0) {
             if (i != 1) {
                 if (i != 3) {
@@ -155,39 +155,39 @@ public final class p44 extends dg9 {
                             kd kdVar2 = new kd((byte) 18, p54Var.getContext(), this);
                             TextView textView = new TextView(p54Var.getContext());
                             jo4.u(16.0f, 2131747859, 1, textView, null);
-                            int i2 = eyb.xf;
-                            gzb.X(textView, i2, aybVar);
-                            kdVar2.addView(textView, j3f.d(-2, -2.0f, 49, 0.0f, 10.0f, 0.0f, 0.0f));
+                            int i2 = gyb.xf;
+                            izb.X(textView, i2, cybVar);
+                            kdVar2.addView(textView, l3f.d(-2, -2.0f, 49, 0.0f, 10.0f, 0.0f, 0.0f));
                             ImageView imageView = new ImageView(p54Var.getContext());
                             imageView.setScaleType(ImageView.ScaleType.CENTER);
                             imageView.setImageResource(2131232134);
-                            gzb.s(imageView, i2, aybVar, PorterDuff.Mode.MULTIPLY);
-                            kdVar2.addView(imageView, j3f.e(48, 48, 85));
+                            izb.s(imageView, i2, cybVar, PorterDuff.Mode.MULTIPLY);
+                            kdVar2.addView(imageView, l3f.e(48, 48, 85));
                             imageView.setOnClickListener(new h6(this, (byte) 5));
-                            kdVar2.setLayoutParams(new rg9(-1, -2));
+                            kdVar2.setLayoutParams(new tg9(-1, -2));
                             kdVar = kdVar2;
                         } else {
                             View view = new View(p54Var.getContext());
-                            view.setLayoutParams(new rg9(-1, bm.M(68.0f)));
+                            view.setLayoutParams(new tg9(-1, bm.M(68.0f)));
                             kdVar = view;
                         }
                     } else {
-                        ViewGroup.LayoutParams rg9Var = new rg9(-1, bm.M(79.0f));
+                        ViewGroup.LayoutParams tg9Var = new tg9(-1, bm.M(79.0f));
                         View view2 = this.c;
-                        view2.setLayoutParams(rg9Var);
+                        view2.setLayoutParams(tg9Var);
                         kdVar = view2;
                     }
                 } else {
-                    kdVar = new sdb(p54Var.getContext(), true, false, p54Var.a2, p54Var.j2);
+                    kdVar = new udb(p54Var.getContext(), true, false, p54Var.a2, p54Var.j2);
                 }
             } else {
                 View view3 = new View(p54Var.getContext());
-                view3.setLayoutParams(new rg9(-1, p54Var.c1));
+                view3.setLayoutParams(new tg9(-1, p54Var.c1));
                 kdVar = view3;
             }
         } else {
             kdVar = new y44(p54Var.getContext());
         }
-        return new fh9(kdVar);
+        return new hh9(kdVar);
     }
 }

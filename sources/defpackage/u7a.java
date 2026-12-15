@@ -1,10 +1,10 @@
 package defpackage;
-public final class u7a {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
+public interface u7a {
+    void A();
+
+    CharSequence getContentDescription();
+
+    void k(boolean z, float f);
+
+    int p0();
 }

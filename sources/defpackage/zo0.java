@@ -11,13 +11,13 @@ public final class zo0 extends yo0 {
         float f3;
         float f4;
         int i3 = 3;
-        if (ii6.a0) {
+        if (ki6.a0) {
             i = 5;
         } else {
             i = 3;
         }
-        this.c.setLayoutParams(j3f.d(40, 40.0f, i | 16, 16.0f, 0.0f, 16.0f, 0.0f));
-        boolean z = ii6.a0;
+        this.c.setLayoutParams(l3f.d(40, 40.0f, i | 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        boolean z = ki6.a0;
         if (z) {
             i2 = 5;
         } else {
@@ -34,8 +34,8 @@ public final class zo0 extends yo0 {
         } else {
             f2 = 20.0f;
         }
-        this.d.setLayoutParams(j3f.d(-1, -2.0f, i4, f, 0.0f, f2, 0.0f));
-        boolean z2 = ii6.a0;
+        this.d.setLayoutParams(l3f.d(-1, -2.0f, i4, f, 0.0f, f2, 0.0f));
+        boolean z2 = ki6.a0;
         if (z2) {
             i3 = 5;
         }
@@ -50,21 +50,21 @@ public final class zo0 extends yo0 {
         } else {
             f4 = 20.0f;
         }
-        this.e.setLayoutParams(j3f.d(-1, -2.0f, i5, f3, 0.0f, f4, 0.0f));
+        this.e.setLayoutParams(l3f.d(-1, -2.0f, i5, f3, 0.0f, f4, 0.0f));
     }
 
     public void setGiveaway(TL_stories.PrepaidGiveaway prepaidGiveaway) {
-        gzb.W(this.e, eyb.l5, this.a);
+        izb.W(this.e, gyb.l5, this.a);
         boolean z = prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway;
         og0 og0Var = this.d;
         ad0 ad0Var = this.b;
         if (z) {
             TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway = (TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway;
             ad0Var.f(26);
-            og0Var.k(ii6.H(',', "BoostingStarsPreparedGiveawaySubscriptionsPlural", (int) tL_prepaidStarsGiveaway.stars));
-            setSubtitle(ii6.G(tL_prepaidStarsGiveaway.quantity, "AmongWinners", new Object[0]));
+            og0Var.k(ki6.H(',', "BoostingStarsPreparedGiveawaySubscriptionsPlural", (int) tL_prepaidStarsGiveaway.stars));
+            setSubtitle(ki6.G(tL_prepaidStarsGiveaway.quantity, "AmongWinners", new Object[0]));
         } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidGiveaway) {
-            og0Var.k(ii6.M0(2131753315, null));
+            og0Var.k(ki6.M0(2131753315, null));
             ad0Var.f(16);
             TL_stories.TL_prepaidGiveaway tL_prepaidGiveaway = (TL_stories.TL_prepaidGiveaway) prepaidGiveaway;
             int i = tL_prepaidGiveaway.months;
@@ -75,7 +75,7 @@ public final class zo0 extends yo0 {
             } else {
                 ad0Var.h(-6631068, -11945404);
             }
-            setSubtitle(ii6.G(prepaidGiveaway.quantity, "BoostingPreparedGiveawaySubscriptionsPlural", ii6.G(tL_prepaidGiveaway.months, "Months", new Object[0])));
+            setSubtitle(ki6.G(prepaidGiveaway.quantity, "BoostingPreparedGiveawaySubscriptionsPlural", ki6.G(tL_prepaidGiveaway.months, "Months", new Object[0])));
         }
         mf0 mf0Var = this.c;
         mf0Var.setImageDrawable(ad0Var);

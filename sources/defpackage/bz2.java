@@ -21,10 +21,10 @@ public final class bz2 extends o8 {
         }
         View view = iz2Var.h;
         if (view != null) {
-            if (view instanceof vcb) {
-                ((vcb) view).setScaled(false);
-            } else if (view instanceof scb) {
-                ((scb) view).setScaled(false);
+            if (view instanceof xcb) {
+                ((xcb) view).setScaled(false);
+            } else if (view instanceof ucb) {
+                ((ucb) view).setScaled(false);
             } else if (view instanceof mz2) {
                 ((mz2) view).setScaled(false);
             }

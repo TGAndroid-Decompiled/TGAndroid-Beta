@@ -37,9 +37,9 @@ public final class yt1 implements v22 {
         gw1 gw1Var = this.a;
         if (gw1Var.getParentActivity() != null && (o51Var = gw1Var.Y1) != null) {
             boolean z10 = o51Var.H0;
-            bb7 bb7Var = o51Var.L2;
-            gw1Var.H5 = bb7Var;
-            if (bb7Var != null && (message = bb7Var.k) != null) {
+            db7 db7Var = o51Var.L2;
+            gw1Var.H5 = db7Var;
+            if (db7Var != null && (message = db7Var.k) != null) {
                 message.invert_media = z3;
             }
             if (i != 8 && i != 7 && (i != 4 || o51Var.p1.getSelectedPhotos().isEmpty())) {
@@ -70,59 +70,59 @@ public final class yt1 implements v22 {
                             hashMap2 = selectedPhotos;
                             z8 = z10;
                         } else {
-                            uu6 uu6Var = (uu6) selectedPhotos.get(selectedPhotosOrder.get(i10));
+                            wu6 wu6Var = (wu6) selectedPhotos.get(selectedPhotosOrder.get(i10));
                             ?? obj = new Object();
-                            obj.b = uu6Var.h;
-                            boolean d = uu6Var.d();
+                            obj.b = wu6Var.h;
+                            boolean d = wu6Var.d();
                             obj.p = d;
-                            boolean z11 = uu6Var.b;
+                            boolean z11 = wu6Var.b;
                             if (z10 && d) {
                                 obj.p = false;
                                 z11 = false;
                             }
-                            if (!z11 && (str2 = uu6Var.h) != null) {
+                            if (!z11 && (str2 = wu6Var.h) != null) {
                                 obj.c = str2;
-                                if (!z10 && uu6Var.c()) {
-                                    obj.y = uu6Var.clone();
+                                if (!z10 && wu6Var.c()) {
+                                    obj.y = wu6Var.clone();
                                 }
                             } else {
-                                String str3 = uu6Var.I;
+                                String str3 = wu6Var.I;
                                 if (str3 != null) {
                                     obj.c = str3;
                                 }
                             }
-                            obj.e = uu6Var.c;
-                            obj.f = uu6Var.g;
-                            obj.g = uu6Var.e;
+                            obj.e = wu6Var.c;
+                            obj.f = wu6Var.g;
+                            obj.g = wu6Var.e;
                             obj.o = z11;
-                            obj.q = uu6Var.i();
+                            obj.q = wu6Var.i();
                             hashMap2 = selectedPhotos;
                             z8 = z10;
-                            obj.z = uu6Var.m;
-                            obj.A = uu6Var.P;
-                            CharSequence charSequence = uu6Var.a;
+                            obj.z = wu6Var.m;
+                            obj.A = wu6Var.P;
+                            CharSequence charSequence = wu6Var.a;
                             if (charSequence != null) {
                                 str = charSequence.toString();
                             } else {
                                 str = null;
                             }
                             obj.d = str;
-                            obj.i = uu6Var.n;
-                            obj.j = uu6Var.r;
-                            obj.h = uu6Var.x;
-                            obj.k = uu6Var.s;
-                            obj.r = uu6Var.L;
-                            obj.t = rga.h(uu6Var.a);
-                            obj.u = uu6Var.M;
-                            obj.w = uu6Var.N;
-                            if (!z8 && uu6Var.c()) {
+                            obj.i = wu6Var.n;
+                            obj.j = wu6Var.r;
+                            obj.h = wu6Var.x;
+                            obj.k = wu6Var.s;
+                            obj.r = wu6Var.L;
+                            obj.t = tga.h(wu6Var.a);
+                            obj.u = wu6Var.M;
+                            obj.w = wu6Var.N;
+                            if (!z8 && wu6Var.c()) {
                                 z9 = true;
                             } else {
                                 z9 = false;
                             }
                             obj.x = z9;
                             arrayList2.add(obj);
-                            uu6Var.e();
+                            wu6Var.e();
                         }
                         i9++;
                         z10 = z8;
@@ -131,24 +131,24 @@ public final class yt1 implements v22 {
                     HashMap<Object, Object> hashMap3 = selectedPhotos;
                     boolean z12 = z10;
                     if (i7 == 0) {
-                        gw1Var.E6(((qga) arrayList2.get(0)).d, ((qga) arrayList2.get(0)).i);
-                        z5 = ((qga) arrayList2.get(0)).t;
+                        gw1Var.E6(((sga) arrayList2.get(0)).d, ((sga) arrayList2.get(0)).i);
+                        z5 = ((sga) arrayList2.get(0)).t;
                     } else {
                         z5 = false;
                     }
-                    bb7 bb7Var2 = gw1Var.H5;
-                    if (bb7Var2 != null && bb7Var2.t5()) {
-                        qd7 qd7Var = gw1Var.y5;
-                        if (qd7Var == null) {
-                            qd7Var = qd7.b(gw1Var.H5.k.suggested_post);
+                    db7 db7Var2 = gw1Var.H5;
+                    if (db7Var2 != null && db7Var2.t5()) {
+                        sd7 sd7Var = gw1Var.y5;
+                        if (sd7Var == null) {
+                            sd7Var = sd7.b(gw1Var.H5.k.suggested_post);
                         }
-                        qd7 qd7Var2 = qd7Var;
+                        sd7 sd7Var2 = sd7Var;
                         k5 accountInstance = gw1Var.getAccountInstance();
                         int i11 = ceil;
                         long j3 = gw1Var.l6;
-                        bb7 bb7Var3 = gw1Var.H5;
+                        db7 db7Var3 = gw1Var.H5;
                         int i12 = i7;
-                        bb7 bb7Var4 = gw1Var.m4;
+                        db7 db7Var4 = gw1Var.m4;
                         vv1 vv1Var = gw1Var.D5;
                         if (i != 4 && !z4) {
                             arrayList = arrayList2;
@@ -159,21 +159,21 @@ public final class yt1 implements v22 {
                         }
                         i5 = i11;
                         i6 = i12;
-                        rga.W(accountInstance, arrayList, j3, bb7Var3, bb7Var4, null, vv1Var, z7, z, null, null, z2, i2, i3, z5, null, gw1Var.W6(), j, z3, j2, gw1Var.i7(), qd7Var2, null, false);
+                        tga.W(accountInstance, arrayList, j3, db7Var3, db7Var4, null, vv1Var, z7, z, null, null, z2, i2, i3, z5, null, gw1Var.W6(), j, z3, j2, gw1Var.i7(), sd7Var2, null, false);
                     } else {
                         i5 = ceil;
                         i6 = i7;
                         k5 accountInstance2 = gw1Var.getAccountInstance();
                         long j4 = gw1Var.l6;
-                        bb7 bb7Var5 = gw1Var.F5;
-                        bb7 bb7Var6 = gw1Var.m4;
+                        db7 db7Var5 = gw1Var.F5;
+                        db7 db7Var6 = gw1Var.m4;
                         vv1 vv1Var2 = gw1Var.D5;
                         if (i != 4 && !z4) {
                             z6 = false;
                         } else {
                             z6 = true;
                         }
-                        rga.W(accountInstance2, arrayList2, j4, bb7Var5, bb7Var6, null, vv1Var2, z6, z, gw1Var.H5, null, z2, i2, i3, z5, null, gw1Var.W6(), j, z3, j2, gw1Var.i7(), gw1Var.y5, null, false);
+                        tga.W(accountInstance2, arrayList2, j4, db7Var5, db7Var6, null, vv1Var2, z6, z, gw1Var.H5, null, z2, i2, i3, z5, null, gw1Var.W6(), j, z3, j2, gw1Var.i7(), gw1Var.y5, null, false);
                     }
                     i7 = i6 + 1;
                     z10 = z12;
@@ -217,7 +217,7 @@ public final class yt1 implements v22 {
 
     @Override
     public final void i1(TLRPC.User user) {
-        String p = tlc.p(user);
+        String p = wlc.p(user);
         gw1 gw1Var = this.a;
         if (gw1Var.a0 != null && user != null && !TextUtils.isEmpty(p)) {
             ws1 ws1Var = gw1Var.a0;

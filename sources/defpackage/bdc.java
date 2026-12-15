@@ -1,54 +1,34 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.text.TextPaint;
-public final class bdc extends Drawable {
-    public final eb9 a;
-    public int b;
-    public final TextPaint c;
+import java.io.File;
+public final class bdc implements qv7 {
+    public final String a;
+    public final uv7 b;
+    public final db7 c;
 
-    public bdc(TextPaint textPaint) {
-        ko koVar = new ko(this, (byte) 12);
-        this.c = textPaint;
-        float textSize = textPaint.getTextSize() * 0.89f;
-        eb9 eb9Var = new eb9(2131624001, (int) textSize, (int) (textSize * 1.25f));
-        this.a = eb9Var;
-        eb9Var.setCallback(koVar);
-        eb9Var.G(1);
-        eb9Var.I((int) ((((float) SystemClock.elapsedRealtime()) / 16.0f) % 60.0f));
-        eb9Var.F(true);
-        eb9Var.start();
+    public bdc(String str, uv7 uv7Var, db7 db7Var, sd2 sd2Var) {
+        this.a = str;
+        this.b = uv7Var;
+        this.c = db7Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int color = this.c.getColor();
-        int i = this.b;
-        eb9 eb9Var = this.a;
-        if (color != i) {
-            eb9Var.a0 = true;
-            eb9Var.M(color, "Comp 1");
-            eb9Var.j();
-            eb9Var.F(true);
-            eb9Var.R(0L);
-            this.b = color;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (!this.a.equals(objArr[0])) {
+            return;
         }
-        eb9Var.draw(canvas);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+        uv7 uv7Var = this.b;
+        int i3 = uv7.a2;
+        uv7Var.n(this, i3);
+        uv7Var.n(this, uv7.b2);
+        db7 db7Var = this.c;
+        if (i == i3 && objArr.length > 1) {
+            Object obj = objArr[1];
+            if (obj instanceof File) {
+                edc.D(db7Var, ((File) obj).getAbsolutePath());
+                return;
+            }
+        }
+        edc.r(db7Var);
     }
 }

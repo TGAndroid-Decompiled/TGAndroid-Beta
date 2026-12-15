@@ -1,11 +1,11 @@
 package defpackage;
-public final class tz0 extends lg9 {
-    public final lg9 a;
+public final class tz0 extends ng9 {
+    public final ng9 a;
     public final uz0 b;
 
-    public tz0(uz0 uz0Var, lg9 lg9Var) {
+    public tz0(uz0 uz0Var, ng9 ng9Var) {
         this.b = uz0Var;
-        this.a = lg9Var;
+        this.a = ng9Var;
     }
 
     @Override

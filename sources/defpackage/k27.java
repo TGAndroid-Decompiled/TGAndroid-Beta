@@ -1,16 +1,39 @@
 package defpackage;
-public final class k27 implements Runnable {
-    public final byte a;
-    public final l27 b;
+public abstract class k27 {
+    public abstract void e(p27 p27Var);
 
-    public k27(l27 l27Var, byte b) {
-        this.a = b;
-        this.b = l27Var;
+    public void h(r27 r27Var, p27 p27Var, int i) {
+        g(p27Var);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        this.b.b();
+    public void j(r27 r27Var, p27 p27Var, int i) {
+        i();
+    }
+
+    public void a() {
+    }
+
+    public void b() {
+    }
+
+    public void c() {
+    }
+
+    public void i() {
+    }
+
+    public void d(p27 p27Var) {
+    }
+
+    public void f(p27 p27Var) {
+    }
+
+    public void g(p27 p27Var) {
+    }
+
+    public void k(p27 p27Var) {
+    }
+
+    public void l(t27 t27Var) {
     }
 }

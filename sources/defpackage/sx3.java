@@ -2,7 +2,7 @@ package defpackage;
 
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public final class sx3 extends w06 {
+public final class sx3 extends y06 {
     public boolean e;
     public final ux3 f;
 
@@ -11,20 +11,20 @@ public final class sx3 extends w06 {
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, fh9 fh9Var) {
-        super.a(recyclerView, fh9Var);
-        fh9Var.a.setPressed(false);
+    public final void a(RecyclerView recyclerView, hh9 hh9Var) {
+        super.a(recyclerView, hh9Var);
+        hh9Var.a.setPressed(false);
     }
 
     @Override
-    public final boolean o(RecyclerView recyclerView, fh9 fh9Var, fh9 fh9Var2) {
+    public final boolean o(RecyclerView recyclerView, hh9 hh9Var, hh9 hh9Var2) {
         boolean z;
         boolean z2 = false;
-        if (fh9Var.f != fh9Var2.f) {
+        if (hh9Var.f != hh9Var2.f) {
             return false;
         }
-        int b = fh9Var.b();
-        int b2 = fh9Var2.b();
+        int b = hh9Var.b();
+        int b2 = hh9Var2.b();
         ux3 ux3Var = this.f;
         rx3 rx3Var = ux3Var.a;
         ux3 ux3Var2 = rx3Var.f;
@@ -37,29 +37,29 @@ public final class sx3 extends w06 {
             arrayList.set(i2, (Long) arrayList.get(i3));
             arrayList.set(i3, (Long) arrayList.get(i2));
             rx3Var.j(b, b2);
-            kj5 kj5Var = (kj5) fh9Var.a;
+            mj5 mj5Var = (mj5) hh9Var.a;
             if (b2 != ux3Var.r - 1) {
                 z = true;
             } else {
                 z = false;
             }
-            kj5Var.setDrawDivider(z);
-            kj5 kj5Var2 = (kj5) fh9Var2.a;
+            mj5Var.setDrawDivider(z);
+            mj5 mj5Var2 = (mj5) hh9Var2.a;
             if (b != ux3Var.r - 1) {
                 z2 = true;
             }
-            kj5Var2.setDrawDivider(z2);
+            mj5Var2.setDrawDivider(z2);
             this.e = true;
         }
         return true;
     }
 
     @Override
-    public final void q(fh9 fh9Var, int i) {
+    public final void q(hh9 hh9Var, int i) {
         ux3 ux3Var = this.f;
         if (i != 0) {
             ux3Var.b.O0(false);
-            fh9Var.a.setPressed(true);
+            hh9Var.a.setPressed(true);
         } else if (this.e) {
             tx3 tx3Var = ux3Var.f;
             if (tx3Var != null) {

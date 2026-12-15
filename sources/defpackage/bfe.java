@@ -1,17 +1,10 @@
 package defpackage;
-public final class bfe implements gz7 {
+public final class bfe implements iz7 {
     public static final bfe a = new Object();
-
-    static {
-        l4c.y(l4c.q(e0e.class, l4c.u(l4c.q(e0e.class, new wyd(1)), 2)));
-    }
+    public static final se4 b = new se4("identifiedLanguage", o40.o(n4c.o(fod.class, new ymd(1))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hz7 hz7Var = (hz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        ((jz7) obj2).a(b, ((b3f) obj).a);
     }
 }

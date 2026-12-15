@@ -1,40 +1,191 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import java.lang.ref.WeakReference;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.regex.Pattern;
-public final class vac {
-    public static WeakReference d;
-    public final SharedPreferences a;
-    public cn9 b;
-    public final ScheduledThreadPoolExecutor c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class vac extends FrameLayout implements u06 {
+    public final mf0 a;
+    public final Paint b;
+    public boolean c;
+    public StaticLayout d;
+    public StaticLayout e;
+    public StaticLayout f;
+    public String h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+    public Drawable w;
+    public Drawable x;
+    public final wac y;
 
-    public vac(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
-        this.c = scheduledThreadPoolExecutor;
-        this.a = sharedPreferences;
+    public vac(wac wacVar, Context context) {
+        super(context);
+        this.y = wacVar;
+        this.b = new Paint(1);
+        setWillNotDraw(false);
+        mf0 mf0Var = new mf0(context);
+        this.a = mf0Var;
+        addView(mf0Var, l3f.d(20, 20.0f, 51, 12.0f, 10.0f, 0.0f, 0.0f));
     }
 
-    public final synchronized j8c a() {
-        j8c j8cVar;
-        String w = this.b.w();
-        Pattern pattern = j8c.d;
-        j8cVar = null;
-        if (!TextUtils.isEmpty(w)) {
-            String[] split = w.split("!", -1);
-            if (split.length == 2) {
-                j8cVar = new j8c(split[0], split[1]);
-            }
+    @Override
+    public final void d(RectF rectF) {
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+    }
+
+    @Override
+    public final void e(Canvas canvas, float f) {
+        int u0 = gyb.u0(gyb.X5, this.y.e);
+        Paint paint = this.b;
+        paint.setColor(u0);
+        RectF rectF = bm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), paint);
+        draw(canvas);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        StaticLayout staticLayout;
+        float f;
+        float f2;
+        float f3;
+        int i;
+        Drawable drawable;
+        Drawable drawable2;
+        wac wacVar = this.y;
+        TextPaint textPaint = wacVar.q0;
+        cyb cybVar = wacVar.e;
+        int i2 = (getTranslationY() > 0.0f ? 1 : (getTranslationY() == 0.0f ? 0 : -1));
+        Paint paint = this.b;
+        if (i2 != 0) {
+            paint.setColor(gyb.u0(gyb.X5, cybVar));
+            canvas2 = canvas;
+            canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+            paint = paint;
+        } else {
+            canvas2 = canvas;
         }
-        return j8cVar;
+        if (this.s) {
+            paint.setColor(gyb.p1(0.06f, gyb.u0(gyb.A6, cybVar)));
+            RectF rectF = bm.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas2.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), paint);
+        }
+        int M = bm.M(12.0f);
+        int width = getWidth() - bm.M(12.0f);
+        if (this.d != null) {
+            canvas2.save();
+            canvas2.translate(bm.M(26.0f) + M, ((bm.M(20.0f) - this.d.getHeight()) / 2.0f) + bm.M(10.0f));
+            this.d.draw(canvas2);
+            canvas2.restore();
+        }
+        float f4 = width;
+        if (this.f != null) {
+            float width2 = f4 - staticLayout.getWidth();
+            canvas2.save();
+            canvas2.translate(width2, ((bm.M(20.0f) - this.f.getHeight()) / 2.0f) + bm.M(10.0f));
+            this.f.draw(canvas2);
+            canvas2.restore();
+            f = width2 - bm.M(6.0f);
+        } else {
+            f = f4;
+        }
+        int u0 = gyb.u0(gyb.s6, cybVar);
+        if (this.r && (drawable2 = this.x) != null) {
+            drawable2.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
+            int M2 = bm.M(13.0f);
+            int i3 = (int) f;
+            f2 = 12.0f;
+            f3 = 2.0f;
+            this.x.setBounds(i3 - M2, bm.M(14.0f), i3, bm.M(14.0f) + M2);
+            this.x.draw(canvas2);
+            f -= bm.M(6.0f) + M2;
+        } else {
+            f2 = 12.0f;
+            f3 = 2.0f;
+        }
+        if (this.n && (drawable = this.w) != null) {
+            drawable.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
+            int M3 = bm.M(f2);
+            int i4 = (int) f;
+            this.w.setBounds(i4 - M3, bm.M(14.0f), i4, bm.M(14.0f) + M3);
+            this.w.draw(canvas2);
+        }
+        if (this.e != null) {
+            canvas2.save();
+            canvas2.translate(M, bm.M(34.0f));
+            this.e.draw(canvas2);
+            canvas2.restore();
+        }
+        if (this.h != null) {
+            float max = Math.max(bm.M(23.0f), textPaint.measureText(this.h) + bm.M(14.0f));
+            if (this.n) {
+                i = gyb.P8;
+            } else {
+                i = gyb.O8;
+            }
+            paint.setColor(gyb.u0(i, cybVar));
+            RectF rectF2 = bm.P;
+            rectF2.set(f4 - max, bm.M(34.0f), f4, bm.M(57.0f));
+            canvas2.drawRoundRect(rectF2, bm.M(11.5f), bm.M(11.5f), paint);
+            textPaint.setColor(gyb.u0(gyb.Q8, cybVar));
+            canvas2.drawText(this.h, rectF2.centerX() - (textPaint.measureText(this.h) / f3), rectF2.centerY() - ((textPaint.ascent() + textPaint.descent()) / f3), textPaint);
+        }
+        if (this.c && !this.s) {
+            paint.setColor(gyb.u0(gyb.X6, cybVar));
+            canvas2.drawRect(M, getHeight() - 1, f4, getHeight(), paint);
+        }
     }
 
-    public final synchronized void b() {
-        this.b = cn9.l(this.a, this.c);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        float f;
+        StaticLayout staticLayout = this.e;
+        if (staticLayout != null && staticLayout.getText().length() > 0) {
+            i3 = this.e.getHeight();
+        } else {
+            i3 = 0;
+        }
+        int M = bm.M(34.0f) + i3;
+        if (i3 > bm.M(24.0f)) {
+            f = 6.0f;
+        } else {
+            f = 10.0f;
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(bm.M(48.0f), bm.M(f) + M), 1073741824));
     }
 
-    public final synchronized void c(j8c j8cVar) {
-        this.b.A(j8cVar.c);
+    @Override
+    public final void setScrimHidden(boolean z) {
+        jo4.a(this, z);
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        boolean z;
+        boolean z2 = false;
+        if (getTranslationY() != 0.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (f != 0.0f) {
+            z2 = true;
+        }
+        if (z != z2) {
+            invalidate();
+        }
+        super.setTranslationY(f);
     }
 }

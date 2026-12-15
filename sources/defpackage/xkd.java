@@ -1,44 +1,34 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class xkd extends bxf {
-    public final transient and h;
-    public final transient Object[] n;
-    public final transient boolean r;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class xkd extends c4 {
+    public static final Parcelable.Creator<xkd> CREATOR = new hpd((byte) 16);
+    public final String a;
 
-    public xkd(and andVar, Object[] objArr) {
-        super((byte) 3);
-        this.h = andVar;
-        this.n = objArr;
-        this.r = true;
+    public xkd(String str) {
+        this.a = str;
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return false;
+        if (!(obj instanceof xkd)) {
+            return false;
+        }
+        return ef1.d(this.a, ((xkd) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
     @Override
-    public final int h(Object[] objArr) {
-        return l().h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return l().listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q9f.r(parcel, 20293);
+        q9f.l(parcel, 2, this.a);
+        q9f.s(parcel, r);
     }
 }

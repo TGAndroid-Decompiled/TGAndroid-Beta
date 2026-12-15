@@ -1,34 +1,18 @@
 package defpackage;
+public final class dub {
+    public ui9 a;
+    public boolean b;
+    public yb4[] c;
+    public char d;
 
-import java.util.concurrent.TimeUnit;
-public abstract class dub {
-    public static final String a;
-    public static final long b;
-    public static final int c;
-    public static final int d;
-    public static final long e;
-    public static final aif f;
-
-    static {
-        String str;
-        int i = hrb.a;
-        try {
-            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
-        } catch (SecurityException unused) {
-            str = null;
+    public final did a() {
+        boolean z;
+        if (this.a != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        if (str == null) {
-            str = "DefaultDispatcher";
-        }
-        a = str;
-        b = bbf.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
-        int i2 = hrb.a;
-        if (i2 < 2) {
-            i2 = 2;
-        }
-        c = bbf.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
-        d = bbf.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
-        e = TimeUnit.SECONDS.toNanos(bbf.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
-        f = aif.d;
+        n7f.a("execute parameter required", z);
+        return new did(this, this.c, this.b, this.d);
     }
 }

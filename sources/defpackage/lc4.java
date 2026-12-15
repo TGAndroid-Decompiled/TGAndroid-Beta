@@ -10,15 +10,15 @@ import j$.util.Objects;
 import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public final class lc4 extends hic {
+public final class lc4 extends jic {
     public static final int b = 0;
 
     static {
-        hic.h(new hic());
+        jic.h(new jic());
     }
 
     @Override
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
         nc4 nc4Var;
         boolean z2;
         Typeface typeface;
@@ -30,16 +30,16 @@ public final class lc4 extends hic {
         TLRPC.PhotoSize photoSize2;
         boolean z4;
         float f;
-        tt5 c;
-        tt5 tt5Var;
-        tt5 c2;
+        vt5 c;
+        vt5 vt5Var;
+        vt5 c2;
         int i;
-        tt5 tt5Var2;
+        vt5 vt5Var2;
         pc4 pc4Var = (pc4) view;
         pc4Var.N = z;
         Bitmap bitmap = null;
-        if (yjcVar instanceof nc4) {
-            nc4Var = (nc4) yjcVar;
+        if (akcVar instanceof nc4) {
+            nc4Var = (nc4) akcVar;
         } else {
             nc4Var = null;
         }
@@ -47,20 +47,20 @@ public final class lc4 extends hic {
         pc4Var.setScrimHidden(false);
         pc4Var.setAlpha(1.0f);
         pc4Var.setCollapse(0.0f);
-        ot7 ot7Var = (ot7) iicVar.H;
-        oc4 oc4Var = (oc4) iicVar.I;
+        qt7 qt7Var = (qt7) kicVar.H;
+        oc4 oc4Var = (oc4) kicVar.I;
         ImageReceiver imageReceiver = pc4Var.b;
-        if (pc4Var.J == ot7Var) {
+        if (pc4Var.J == qt7Var) {
             z2 = true;
         } else {
             z2 = false;
         }
-        pc4Var.J = ot7Var;
+        pc4Var.J = qt7Var;
         pc4Var.K = oc4Var;
         if (!z2) {
-            TLRPC.TL_sponsoredMessage tL_sponsoredMessage = ot7Var.b;
-            ad0 ad0Var = new ad0((ayb) null);
-            ad0Var.j(ot7Var.a, ot7Var.c, null, null);
+            TLRPC.TL_sponsoredMessage tL_sponsoredMessage = qt7Var.b;
+            ad0 ad0Var = new ad0((cyb) null);
+            ad0Var.j(qt7Var.a, qt7Var.c, null, null);
             TLRPC.Photo photo2 = tL_sponsoredMessage.photo;
             if (photo2 != null) {
                 photoSize = xf4.x(photo2.sizes, bm.M(48.0f), true, null, true);
@@ -69,14 +69,14 @@ public final class lc4 extends hic {
             }
             if (photoSize != null) {
                 TLRPC.PhotoSize x = xf4.x(tL_sponsoredMessage.photo.sizes, 40, false, null, false);
-                tt5 i2 = tt5.i(photoSize, tL_sponsoredMessage.photo);
+                vt5 i2 = vt5.i(photoSize, tL_sponsoredMessage.photo);
                 if (x != null && x != photoSize) {
-                    tt5Var2 = tt5.i(x, tL_sponsoredMessage.photo);
+                    vt5Var2 = vt5.i(x, tL_sponsoredMessage.photo);
                 } else {
-                    tt5Var2 = null;
+                    vt5Var2 = null;
                 }
                 z3 = true;
-                imageReceiver.Z(i2, "48_48", tt5Var2, "48_48_b", ad0Var, 0L, null, tL_sponsoredMessage, 0);
+                imageReceiver.Z(i2, "48_48", vt5Var2, "48_48_b", ad0Var, 0L, null, tL_sponsoredMessage, 0);
             } else {
                 z3 = true;
                 imageReceiver.g0(ad0Var);
@@ -128,24 +128,24 @@ public final class lc4 extends hic {
                     f = 1.5f;
                 }
                 pc4Var.L = f;
-                BitmapDrawable i7 = st5.i(arrayList);
+                BitmapDrawable i7 = ut5.i(arrayList);
                 TLRPC.PhotoSize x2 = xf4.x(arrayList, 40, false, null, false);
                 if (photo != null) {
-                    c = tt5.i(photoSize2, photo);
+                    c = vt5.i(photoSize2, photo);
                 } else {
-                    c = tt5.c(photoSize2, document);
+                    c = vt5.c(photoSize2, document);
                 }
                 if (x2 != null && x2 != photoSize2) {
                     if (photo != null) {
-                        c2 = tt5.i(x2, photo);
+                        c2 = vt5.i(x2, photo);
                     } else {
-                        c2 = tt5.c(x2, document);
+                        c2 = vt5.c(x2, document);
                     }
-                    tt5Var = c2;
+                    vt5Var = c2;
                 } else {
-                    tt5Var = null;
+                    vt5Var = null;
                 }
-                imageReceiver2.Z(c, null, tt5Var, "b", i7, 0L, null, tL_sponsoredMessage, 0);
+                imageReceiver2.Z(c, null, vt5Var, "b", i7, 0L, null, tL_sponsoredMessage, 0);
                 z4 = z3;
                 bitmap = null;
             } else {
@@ -162,30 +162,30 @@ public final class lc4 extends hic {
             typeface = Typeface.DEFAULT;
         }
         textPaint.setTypeface(typeface);
-        ot7Var.getClass();
+        qt7Var.getClass();
         pc4Var.a0 = new CharSequence[0];
-        pc4Var.setContentDescription(oc4Var.c + ", " + ot7Var.c + ", " + ot7Var.d);
+        pc4Var.setContentDescription(oc4Var.c + ", " + qt7Var.c + ", " + qt7Var.d);
         pc4Var.p();
         pc4Var.requestLayout();
         pc4Var.invalidate();
     }
 
     @Override
-    public final boolean c(iic iicVar, iic iicVar2) {
-        if (iicVar.H == iicVar2.H && Objects.equals(iicVar.I, iicVar2.I) && iicVar.j == iicVar2.j) {
+    public final boolean c(kic kicVar, kic kicVar2) {
+        if (kicVar.H == kicVar2.H && Objects.equals(kicVar.I, kicVar2.I) && kicVar.j == kicVar2.j) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        return new pc4(context, aybVar);
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        return new pc4(context, cybVar);
     }
 
     @Override
-    public final boolean e(iic iicVar, iic iicVar2) {
-        if (iicVar.d == iicVar2.d) {
+    public final boolean e(kic kicVar, kic kicVar2) {
+        if (kicVar.d == kicVar2.d) {
             return true;
         }
         return false;

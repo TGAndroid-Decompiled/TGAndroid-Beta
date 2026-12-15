@@ -4,7 +4,7 @@ import android.content.Context;
 import android.text.TextUtils;
 import android.view.View;
 import java.util.ArrayList;
-public final class kz3 extends lz3 implements ov7 {
+public final class kz3 extends lz3 implements qv7 {
     public final cv b;
     public final iz3 c;
     public final uz3 d;
@@ -35,13 +35,13 @@ public final class kz3 extends lz3 implements ov7 {
         cvVar.setOnTouchListener(new h8(this, uVar, (byte) 3));
         cvVar.setOnItemClickListener(uVar);
         cvVar.setOnScrollListener(new br2(this, (byte) 7));
-        addView(cvVar, j3f.d(-1, -1.0f, 119, 0.0f, 58.0f, 0.0f, 40.0f));
+        addView(cvVar, l3f.d(-1, -1.0f, 119, 0.0f, 58.0f, 0.0f, 40.0f));
         int i = b04.y1;
         uz3 uz3Var = new uz3(context, b04Var.H0);
         this.d = uz3Var;
         uz3Var.x = new la2(this, (byte) 22);
         uz3Var.a(2, false);
-        addView(uz3Var, j3f.e(-1, -2, 48));
+        addView(uz3Var, l3f.e(-1, -2, 48));
     }
 
     @Override
@@ -80,7 +80,7 @@ public final class kz3 extends lz3 implements ov7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == sv7.Z0) {
+        if (i == uv7.Z0) {
             this.c.H(true);
         }
     }
@@ -89,14 +89,14 @@ public final class kz3 extends lz3 implements ov7 {
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         int i = b04.y1;
-        sv7.f(this.r.a).b(this, sv7.Z0);
+        uv7.f(this.r.a).b(this, uv7.Z0);
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         int i = b04.y1;
-        sv7.f(this.r.a).n(this, sv7.Z0);
+        uv7.f(this.r.a).n(this, uv7.Z0);
     }
 
     @Override

@@ -7,7 +7,7 @@ public enum nz implements Parcelable {
     INDIRECT("indirect"),
     DIRECT("direct");
     
-    public static final Parcelable.Creator<nz> CREATOR = new fpd((byte) 10);
+    public static final Parcelable.Creator<nz> CREATOR = new hpd((byte) 10);
     public final String a;
 
     nz(String str) {

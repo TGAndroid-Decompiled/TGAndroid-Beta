@@ -16,6 +16,6 @@ public final class rd3 implements ou3 {
     public final void release() {
         Handler handler = this.d.K;
         handler.getClass();
-        pmc.X(handler, new pe2(this, (byte) 28));
+        smc.X(handler, new pe2(this, (byte) 28));
     }
 }

@@ -33,7 +33,7 @@ public final class vf implements TextView.OnEditorActionListener {
         switch (b) {
             case 0:
                 ck ckVar = (ck) editTextBoldCursor;
-                yl7 yl7Var = (yl7) obj;
+                am7 am7Var = (am7) obj;
                 if (i != 6) {
                     return false;
                 }
@@ -41,7 +41,7 @@ public final class vf implements TextView.OnEditorActionListener {
                 if (obj2.length() > i2) {
                     bm.C3(ckVar);
                 } else {
-                    yl7Var.a(obj2);
+                    am7Var.a(obj2);
                     de deVar = deVarArr[0];
                     if (deVar != null) {
                         deVar.dismiss();

@@ -1,30 +1,17 @@
 package defpackage;
+public final class oge implements iz7 {
+    public static final oge a = new Object();
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.ref.Reference;
-import java.lang.ref.ReferenceQueue;
-import java.util.List;
-public final class oge extends uhf {
-    public final fza a = new fza((byte) 17);
+    static {
+        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)));
+    }
 
     @Override
-    public final void a(Exception exc) {
-        exc.printStackTrace();
-        fza fzaVar = this.a;
-        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) fzaVar.b;
-        ReferenceQueue referenceQueue = (ReferenceQueue) fzaVar.c;
-        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
-            concurrentHashMap.remove(poll);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
         }
-        List<Throwable> list = (List) concurrentHashMap.get(new dge(exc));
-        if (list == null) {
-            return;
-        }
-        synchronized (list) {
-            for (Throwable th : list) {
-                System.err.print("Suppressed: ");
-                th.printStackTrace();
-            }
-        }
+        throw new ClassCastException();
     }
 }

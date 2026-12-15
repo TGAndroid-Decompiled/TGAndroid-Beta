@@ -1,82 +1,40 @@
 package defpackage;
+public final class sda implements Runnable {
+    public final byte a;
+    public final bea b;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class sda implements im1 {
-    @Override
-    public final boolean S(lm1 lm1Var, float f, float f2) {
-        return false;
+    public sda(bea beaVar, byte b) {
+        this.a = b;
+        this.b = beaVar;
     }
 
     @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final long c() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean m() {
-        return true;
-    }
-
-    @Override
-    public final e v() {
-        return null;
-    }
-
-    @Override
-    public final void A(long j) {
-    }
-
-    @Override
-    public final void F(lm1 lm1Var) {
-    }
-
-    @Override
-    public final void I(lm1 lm1Var) {
-    }
-
-    @Override
-    public final void L(lm1 lm1Var) {
-    }
-
-    @Override
-    public final void n(lm1 lm1Var) {
-    }
-
-    @Override
-    public final void s(lm1 lm1Var) {
-    }
-
-    @Override
-    public final void w(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-    }
-
-    @Override
-    public final void o(lm1 lm1Var, String str) {
-    }
-
-    @Override
-    public final void z(lm1 lm1Var, int i) {
-    }
-
-    @Override
-    public final void M(vb2 vb2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
-    }
-
-    @Override
-    public final void O(lm1 lm1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
-    }
-
-    @Override
-    public final void p(lm1 lm1Var, int i, int i2) {
-    }
-
-    @Override
-    public final void y(lm1 lm1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    public final void run() {
+        byte b = this.a;
+        bea beaVar = this.b;
+        switch (b) {
+            case 0:
+                beaVar.V0(false);
+                return;
+            case 1:
+                beaVar.V0(true);
+                return;
+            case 2:
+                v4b v4bVar = new v4b(beaVar.getContext(), beaVar.P1, beaVar.Q1, beaVar.H0, null);
+                long j = beaVar.T1.id;
+                String str = beaVar.W1;
+                v4bVar.l3 = true;
+                g7b.v(v4bVar.a, false).H(j, new wo9(v4bVar, str, (byte) 12));
+                return;
+            case 3:
+                p00.W0(beaVar.H0, beaVar.getContext(), beaVar.T1);
+                return;
+            case 4:
+                new c9b(beaVar.getContext(), beaVar.H0).show();
+                return;
+            default:
+                beaVar.dismiss();
+                return;
+        }
     }
 }

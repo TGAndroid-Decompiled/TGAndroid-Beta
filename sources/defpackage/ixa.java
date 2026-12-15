@@ -1,57 +1,65 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.View;
-public class ixa extends pb6 {
-    public final f73 r;
-    public int s;
-    public float t;
+import java.util.Iterator;
+import java.util.Map;
+public final class ixa implements Iterator {
+    public int a = -1;
+    public boolean b;
+    public Iterator c;
+    public final gxa d;
 
-    public ixa(Context context) {
-        super(context);
-        this.r = f73.f;
-        this.t = 1.0f;
+    public ixa(gxa gxaVar) {
+        this.d = gxaVar;
     }
 
-    @Override
-    public final void g(View view, ah9 ah9Var) {
-        int j = j(o(), view);
-        int k = k(p(), view);
-        int m = m((int) Math.sqrt((k * k) + (j * j)));
-        if (m > 0) {
-            ah9Var.b(-j, -k, m, this.r);
+    public final Iterator a() {
+        Iterator it = this.c;
+        if (it == null) {
+            Iterator it2 = this.d.b.entrySet().iterator();
+            this.c = it2;
+            return it2;
         }
-        bm.g3(new hxa(this, (byte) 0), Math.max(0, m));
+        return it;
     }
 
     @Override
-    public final int k(int i, View view) {
-        return super.k(i, view) - this.s;
+    public final boolean hasNext() {
+        int i = this.a + 1;
+        gxa gxaVar = this.d;
+        if (i < gxaVar.a.size() || (!gxaVar.b.isEmpty() && a().hasNext())) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final int m(int i) {
-        return Math.round(Math.min(super.m(i), 500) * this.t);
+    public final Object next() {
+        this.b = true;
+        int i = this.a + 1;
+        this.a = i;
+        gxa gxaVar = this.d;
+        if (i < gxaVar.a.size()) {
+            return (Map.Entry) gxaVar.a.get(this.a);
+        }
+        return (Map.Entry) a().next();
     }
 
     @Override
-    public final int n(int i) {
-        return Math.round(Math.min(super.n(i), 150) * this.t);
-    }
-
-    @Override
-    public final void q(ah9 ah9Var) {
-        PointF a = a(this.a);
-        if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
-            bh9.b(a);
-            this.k = a;
-            this.o = (int) (a.x * 10000.0f);
-            this.p = (int) (a.y * 10000.0f);
-            ah9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.r);
+    public final void remove() {
+        if (this.b) {
+            this.b = false;
+            int i = gxa.f;
+            gxa gxaVar = this.d;
+            gxaVar.c();
+            if (this.a < gxaVar.a.size()) {
+                int i2 = this.a;
+                this.a = i2 - 1;
+                gxaVar.i(i2);
+                return;
+            }
+            a().remove();
             return;
         }
-        ah9Var.d = this.a;
-        h();
+        vrb.b("remove() was called before next()");
     }
 }

@@ -8,15 +8,15 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.window.OnBackInvokedDispatcher;
-public class ct2 extends Dialog implements y96, t2a {
-    public aa6 a;
+public class ct2 extends Dialog implements aa6, v2a {
+    public ca6 a;
     public final oy b;
-    public final e08 c;
+    public final g08 c;
 
     public ct2(Context context, int i) {
         super(context, i);
         this.b = new oy(this);
-        this.c = new e08(new pe2(this, (byte) 13));
+        this.c = new g08(new pe2(this, (byte) 13));
     }
 
     public static final void b(ct2 ct2Var) {
@@ -54,14 +54,14 @@ public class ct2 extends Dialog implements y96, t2a {
     }
 
     @Override
-    public final aa6 m() {
-        aa6 aa6Var = this.a;
-        if (aa6Var == null) {
-            aa6 aa6Var2 = new aa6(this);
-            this.a = aa6Var2;
-            return aa6Var2;
+    public final ca6 m() {
+        ca6 ca6Var = this.a;
+        if (ca6Var == null) {
+            ca6 ca6Var2 = new ca6(this);
+            this.a = ca6Var2;
+            return ca6Var2;
         }
-        return aa6Var;
+        return ca6Var;
     }
 
     @Override
@@ -75,18 +75,18 @@ public class ct2 extends Dialog implements y96, t2a {
         if (Build.VERSION.SDK_INT >= 33) {
             OnBackInvokedDispatcher onBackInvokedDispatcher = getOnBackInvokedDispatcher();
             onBackInvokedDispatcher.getClass();
-            e08 e08Var = this.c;
-            e08Var.getClass();
-            e08Var.e = onBackInvokedDispatcher;
-            e08Var.b(e08Var.g);
+            g08 g08Var = this.c;
+            g08Var.getClass();
+            g08Var.e = onBackInvokedDispatcher;
+            g08Var.b(g08Var.g);
         }
         this.b.g(bundle);
-        aa6 aa6Var = this.a;
-        if (aa6Var == null) {
-            aa6Var = new aa6(this);
-            this.a = aa6Var;
+        ca6 ca6Var = this.a;
+        if (ca6Var == null) {
+            ca6Var = new ca6(this);
+            this.a = ca6Var;
         }
-        aa6Var.e(o96.ON_CREATE);
+        ca6Var.e(q96.ON_CREATE);
     }
 
     @Override
@@ -100,22 +100,22 @@ public class ct2 extends Dialog implements y96, t2a {
     @Override
     public final void onStart() {
         super.onStart();
-        aa6 aa6Var = this.a;
-        if (aa6Var == null) {
-            aa6Var = new aa6(this);
-            this.a = aa6Var;
+        ca6 ca6Var = this.a;
+        if (ca6Var == null) {
+            ca6Var = new ca6(this);
+            this.a = ca6Var;
         }
-        aa6Var.e(o96.ON_RESUME);
+        ca6Var.e(q96.ON_RESUME);
     }
 
     @Override
     public void onStop() {
-        aa6 aa6Var = this.a;
-        if (aa6Var == null) {
-            aa6Var = new aa6(this);
-            this.a = aa6Var;
+        ca6 ca6Var = this.a;
+        if (ca6Var == null) {
+            ca6Var = new ca6(this);
+            this.a = ca6Var;
         }
-        aa6Var.e(o96.ON_DESTROY);
+        ca6Var.e(q96.ON_DESTROY);
         this.a = null;
         super.onStop();
     }

@@ -22,9 +22,9 @@ public abstract class ro3 extends GLSurfaceView implements Choreographer.FrameCa
     public final ArrayList I;
     public float J;
     public float K;
-    public final xw4 a;
+    public final zw4 a;
     public final GestureDetector b;
-    public a5b c;
+    public c5b c;
     public ValueAnimator d;
     public boolean e;
     public boolean f;
@@ -47,7 +47,7 @@ public abstract class ro3 extends GLSurfaceView implements Choreographer.FrameCa
         setEGLConfigChooser(8, 8, 8, 8, 16, 0);
         getHolder().setFormat(-3);
         setZOrderOnTop(true);
-        this.a = new xw4(context, 1, 4);
+        this.a = new zw4(context, 1, 4);
         setRenderer(new po3(this));
         setRenderMode(0);
         this.b = new GestureDetector(context, new qo3(this, (byte) 0));
@@ -89,9 +89,9 @@ public abstract class ro3 extends GLSurfaceView implements Choreographer.FrameCa
 
     public final void c() {
         a();
-        xw4 xw4Var = this.a;
-        float f = xw4Var.d;
-        float f2 = xw4Var.i;
+        zw4 zw4Var = this.a;
+        float f = zw4Var.d;
+        float f2 = zw4Var.i;
         ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
         this.d = ofFloat;
         ofFloat.setDuration(600L);
@@ -99,9 +99,9 @@ public abstract class ro3 extends GLSurfaceView implements Choreographer.FrameCa
         this.d.addUpdateListener(new nz1(this, f, f2, (byte) 1));
         this.d.addListener(new zi2(this, (byte) 14));
         this.d.start();
-        a5b a5bVar = this.c;
-        if (a5bVar != null) {
-            a5bVar.b(Math.abs(f + f2));
+        c5b c5bVar = this.c;
+        if (c5bVar != null) {
+            c5bVar.b(Math.abs(f + f2));
         }
     }
 
@@ -246,8 +246,8 @@ public abstract class ro3 extends GLSurfaceView implements Choreographer.FrameCa
         this.a.h = max / this.K;
     }
 
-    public void setStarParticlesView(a5b a5bVar) {
-        this.c = a5bVar;
+    public void setStarParticlesView(c5b c5bVar) {
+        this.c = c5bVar;
     }
 
     @Override

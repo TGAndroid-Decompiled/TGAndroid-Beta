@@ -12,7 +12,7 @@ import java.io.FileNotFoundException;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-public class NotificationImageProvider extends ContentProvider implements ov7 {
+public class NotificationImageProvider extends ContentProvider implements qv7 {
     public static String d;
     public static UriMatcher e;
     public final HashSet a = new HashSet();
@@ -26,7 +26,7 @@ public class NotificationImageProvider extends ContentProvider implements ov7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == sv7.a2) {
+        if (i == uv7.a2) {
             synchronized (this.b) {
                 String str = (String) objArr[0];
                 if (this.a.remove(str)) {
@@ -57,8 +57,8 @@ public class NotificationImageProvider extends ContentProvider implements ov7 {
 
     @Override
     public final boolean onCreate() {
-        for (int i = 0; i < glc.c(); i++) {
-            sv7.f(i).a(this, sv7.a2);
+        for (int i = 0; i < ilc.c(); i++) {
+            uv7.f(i).a(this, uv7.a2);
         }
         return true;
     }
@@ -139,8 +139,8 @@ public class NotificationImageProvider extends ContentProvider implements ov7 {
 
     @Override
     public final void shutdown() {
-        for (int i = 0; i < glc.c(); i++) {
-            sv7.f(i).n(this, sv7.a2);
+        for (int i = 0; i < ilc.c(); i++) {
+            uv7.f(i).n(this, uv7.a2);
         }
     }
 

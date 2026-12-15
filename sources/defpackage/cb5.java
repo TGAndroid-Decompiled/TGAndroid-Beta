@@ -1,23 +1,46 @@
 package defpackage;
+public final class cb5 implements Runnable {
+    public final byte a;
+    public final boolean[] b;
+    public final eb5 c;
+    public final jr7 d;
 
-import android.util.Base64;
-import org.json.JSONObject;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class cb5 {
-    public final String a;
-    public final byte[] b;
-    public final byte[] c;
-    public TL_wallet.walletOwnershipProof d;
+    public cb5(boolean[] zArr, eb5 eb5Var, jr7 jr7Var, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = eb5Var;
+        this.d = jr7Var;
+    }
 
-    public cb5(JSONObject jSONObject) {
-        byte[] bArr;
-        this.a = jSONObject.getString("clientId");
-        if (jSONObject.has("challengeAnswer")) {
-            bArr = Base64.decode(jSONObject.getString("challengeAnswer"), 2);
-        } else {
-            bArr = null;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        jr7 jr7Var = this.d;
+        eb5 eb5Var = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    if (eb5Var.m) {
+                        bm.g3(this, 1000L);
+                        return;
+                    } else {
+                        jr7Var.dismiss();
+                        return;
+                    }
+                }
+                return;
+            default:
+                if (!zArr[0]) {
+                    if (eb5Var.m) {
+                        bm.g3(this, 1000L);
+                        return;
+                    } else {
+                        jr7Var.dismiss();
+                        return;
+                    }
+                }
+                return;
         }
-        this.b = bArr;
-        this.c = jSONObject.has("body") ? Base64.decode(jSONObject.getString("body"), 2) : null;
     }
 }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class n34 extends pb6 {
+public final class n34 extends rb6 {
     public final int r;
 
     public n34(Context context, int i) {

@@ -4,13 +4,13 @@ import java.io.File;
 import java.util.concurrent.atomic.AtomicBoolean;
 public class mg4 implements dm2 {
     public final File a;
-    public final tha b;
+    public final vha b;
     public final AtomicBoolean c;
 
-    public mg4(File file, tha thaVar) {
-        thaVar.getClass();
+    public mg4(File file, vha vhaVar) {
+        vhaVar.getClass();
         this.a = file;
-        this.b = thaVar;
+        this.b = vhaVar;
         this.c = new AtomicBoolean(false);
     }
 

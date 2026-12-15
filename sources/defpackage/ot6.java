@@ -1,4 +1,3 @@
 package defpackage;
-public interface ot6 {
-    int a(Object obj);
+public final class ot6 extends Exception {
 }

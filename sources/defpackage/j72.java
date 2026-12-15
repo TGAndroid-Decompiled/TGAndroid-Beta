@@ -13,7 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.io.File;
 import org.telegram.messenger.a;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class j72 extends pg9 implements ip5 {
+public final class j72 extends rg9 implements kp5 {
     public Drawable a;
     public final Drawable c;
     public final x20 d;
@@ -28,8 +28,8 @@ public final class j72 extends pg9 implements ip5 {
     }
 
     @Override
-    public final void a(vob vobVar, RectF rectF) {
-        i(null, this.d, vobVar, rectF);
+    public final void a(xob xobVar, RectF rectF) {
+        i(null, this.d, xobVar, rectF);
     }
 
     @Override
@@ -50,7 +50,7 @@ public final class j72 extends pg9 implements ip5 {
         return null;
     }
 
-    public final void i(Canvas canvas, RecyclerView recyclerView, vob vobVar, RectF rectF) {
+    public final void i(Canvas canvas, RecyclerView recyclerView, xob xobVar, RectF rectF) {
         boolean z;
         int top;
         i72 i72Var;
@@ -69,21 +69,21 @@ public final class j72 extends pg9 implements ip5 {
         }
         if ((z || (!z4 && !chatAttachAlertPhotoLayout.n0)) && chatAttachAlertPhotoLayout.S.e && !chatAttachAlertPhotoLayout.m1 && !chatAttachAlertPhotoLayout.n1) {
             if (chatAttachAlertPhotoLayout.D0()) {
-                if (vobVar != null) {
-                    vobVar.b = true;
+                if (xobVar != null) {
+                    xobVar.b = true;
                     return;
                 }
                 return;
             }
-            fh9 M = recyclerView.M(0);
+            hh9 M = recyclerView.M(0);
             if (M != null) {
                 top = M.a.getTop();
             } else {
                 M = recyclerView.M(chatAttachAlertPhotoLayout.X0);
                 if (M != null) {
                     top = (M.a.getTop() - x22Var.b) - chatAttachAlertPhotoLayout.W0;
-                } else if (vobVar != null) {
-                    vobVar.b = true;
+                } else if (xobVar != null) {
+                    xobVar.b = true;
                     return;
                 } else {
                     return;
@@ -94,31 +94,31 @@ public final class j72 extends pg9 implements ip5 {
             int i2 = chatAttachAlertPhotoLayout.W0;
             int i3 = left + i2;
             int i4 = (i2 << 1) + i + x22Var.b;
-            if (vobVar != null) {
-                vobVar.a(left);
-                vobVar.a(i);
-                vobVar.a(i3);
-                vobVar.a(i4);
+            if (xobVar != null) {
+                xobVar.a(left);
+                xobVar.a(i);
+                xobVar.a(i3);
+                xobVar.a(i4);
             }
             if (rectF == null || rectF.intersects(left, i, i3, i4)) {
                 Drawable drawable = this.c;
-                if (vobVar != null) {
+                if (xobVar != null) {
                     if (this.a != null && ((i72Var2 = chatAttachAlertPhotoLayout.e0) == null || !i72Var2.isInited() || chatAttachAlertPhotoLayout.c0)) {
                         z2 = true;
                     } else {
                         z2 = false;
                     }
-                    vobVar.b(z2);
+                    xobVar.b(z2);
                     if (chatAttachAlertPhotoLayout.e0 != null) {
                         z3 = true;
                     } else {
                         z3 = false;
                     }
-                    vobVar.b(z3);
+                    xobVar.b(z3);
                     if (drawable != null) {
                         z5 = true;
                     }
-                    vobVar.b(z5);
+                    xobVar.b(z5);
                 }
                 if (canvas2 != null) {
                     float M2 = bm.M(16.0f);
@@ -165,7 +165,7 @@ public final class j72 extends pg9 implements ip5 {
                     }
                     if (drawable != null) {
                         int M3 = bm.M(24.0f);
-                        int x = e37.x(7.0f, i3, M3);
+                        int x = g37.x(7.0f, i3, M3);
                         int M4 = bm.M(7.0f) + i;
                         drawable.setBounds(x, M4, x + M3, M3 + M4);
                         drawable.draw(canvas2);
@@ -176,8 +176,8 @@ public final class j72 extends pg9 implements ip5 {
                     }
                 }
             }
-        } else if (vobVar != null) {
-            vobVar.b = true;
+        } else if (xobVar != null) {
+            xobVar.b = true;
         }
     }
 
@@ -263,7 +263,7 @@ public final class j72 extends pg9 implements ip5 {
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.f;
         b32 b32Var = chatAttachAlertPhotoLayout.d;
         if (b32Var.H4 != null && chatAttachAlertPhotoLayout.e0 != null && !chatAttachAlertPhotoLayout.c0 && !chatAttachAlertPhotoLayout.n0 && !chatAttachAlertPhotoLayout.p0 && !b32Var.g3 && !b32Var.N) {
-            if ((b32Var.H1 == chatAttachAlertPhotoLayout || b32Var.I1 == chatAttachAlertPhotoLayout) && m45.f().a) {
+            if ((b32Var.H1 == chatAttachAlertPhotoLayout || b32Var.I1 == chatAttachAlertPhotoLayout) && o45.f().a) {
                 return true;
             }
             return false;

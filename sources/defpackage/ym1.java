@@ -6,7 +6,7 @@ import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Shader;
 import org.telegram.tgnet.TLRPC;
-public final class ym1 implements smc {
+public final class ym1 implements vmc {
     public final byte a;
     public final gw1 b;
 
@@ -23,9 +23,9 @@ public final class ym1 implements smc {
         switch (b) {
             case 0:
                 Bitmap bitmap = (Bitmap) obj;
-                i55 i55Var = gw1Var.R8;
-                i55Var.c((Bitmap) obj2);
-                em0.d(i55Var, gw1Var.fragmentView);
+                k55 k55Var = gw1Var.R8;
+                k55Var.c((Bitmap) obj2);
+                em0.d(k55Var, gw1Var.fragmentView);
                 gw1Var.S8.d();
                 return;
             case 1:
@@ -38,9 +38,9 @@ public final class ym1 implements smc {
                 gw1Var.U8 = bitmapShader;
                 paint.setShader(bitmapShader);
                 gw1Var.W8 = new Matrix();
-                i55 i55Var2 = gw1Var.R8;
-                i55Var2.c((Bitmap) obj2);
-                em0.d(i55Var2, gw1Var.fragmentView);
+                k55 k55Var2 = gw1Var.R8;
+                k55Var2.c((Bitmap) obj2);
+                em0.d(k55Var2, gw1Var.fragmentView);
                 gw1Var.S8.d();
                 return;
             case 2:
@@ -57,7 +57,7 @@ public final class ym1 implements smc {
                     Y = m41.Y();
                 }
                 if (bool.booleanValue()) {
-                    Y.I(2131623990, ii6.M0(2131747765, null), ii6.M0(2131747766, null)).j();
+                    Y.I(2131623990, ki6.M0(2131747765, null), ki6.M0(2131747766, null)).j();
                 } else {
                     Y.Z(tL_error).j();
                 }

@@ -1,22 +1,40 @@
 package defpackage;
-public final class br5 {
-    public static final br5 a;
-    public static final br5 b;
-    public static final br5[] c;
 
-    static {
-        ?? r0 = new Enum("BACK", 0);
-        a = r0;
-        ?? r1 = new Enum("MENU", 1);
-        b = r1;
-        c = new br5[]{r0, r1};
-    }
+import org.telegram.tgnet.TLRPC;
+public interface br5 {
+    boolean a();
 
-    public static br5 valueOf(String str) {
-        return (br5) Enum.valueOf(br5.class, str);
-    }
+    void b(boolean z, boolean z2);
 
-    public static br5[] values() {
-        return (br5[]) c.clone();
-    }
+    void c(TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
+
+    boolean g();
+
+    float getAlpha();
+
+    float getCheckBoxTranslation();
+
+    float getDeltaBottom();
+
+    int getHeight();
+
+    int getMeasuredHeight();
+
+    db7 getMessageObject();
+
+    float getPivotX();
+
+    float getScaleX();
+
+    float getScaleY();
+
+    float getSlidingOffsetX();
+
+    float getX();
+
+    float getY();
+
+    boolean k();
+
+    boolean l();
 }

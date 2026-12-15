@@ -5,13 +5,13 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 public final class m44 implements View.OnClickListener {
     public final boolean[] a;
-    public final ckd b;
+    public final ekd b;
     public final h6 c;
 
-    public m44(h6 h6Var, boolean[] zArr, ckd ckdVar) {
+    public m44(h6 h6Var, boolean[] zArr, ekd ekdVar) {
         this.c = h6Var;
         this.a = zArr;
-        this.b = ckdVar;
+        this.b = ekdVar;
     }
 
     @Override
@@ -30,6 +30,6 @@ public final class m44 implements View.OnClickListener {
             str = p54Var.X0[0];
         }
         tL_messages_getEmojiURL.lang_code = str;
-        bm.g3(new ql7(this, deVarArr, ConnectionsManager.getInstance(p54Var.d1).sendRequest(tL_messages_getEmojiURL, new oo0(this, deVarArr, this.b, (byte) 23)), (byte) 24), 1000L);
+        bm.g3(new sl7(this, deVarArr, ConnectionsManager.getInstance(p54Var.d1).sendRequest(tL_messages_getEmojiURL, new oo0(this, deVarArr, this.b, (byte) 23)), (byte) 24), 1000L);
     }
 }

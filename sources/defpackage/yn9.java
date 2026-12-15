@@ -1,70 +1,104 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class yn9 extends View {
-    public final at9 a;
-    public final int b;
-    public boolean c;
-    public boolean d;
-    public final ki7 e;
-    public final bo9 f;
+import android.graphics.Rect;
+import android.text.Layout;
+import android.text.StaticLayout;
+public final class yn9 implements twb {
+    public final byte a = 0;
+    public final Object b;
+    public final Object c;
 
-    public yn9(bo9 bo9Var, Context context, TL_keyboard.PageButton pageButton, int i) {
-        super(context);
-        this.f = bo9Var;
-        this.b = i;
-        int i2 = bo9Var.n;
-        int d = o40.d(32.0f, bm.q.x, bm.M(240.0f));
-        ayb aybVar = bo9Var.r;
-        j49 j49Var = new j49(this, (byte) 21);
-        du9 du9Var = new du9(i2, d, aybVar);
-        SpannableStringBuilder l = du9Var.l(pageButton.text, du9.Q(16, 13));
-        TL_keyboard.InlineButtonType inlineButtonType = pageButton.type;
-        at9 at9Var = new at9(du9Var, d, l, pageButton, inlineButtonType, pageButton.style, inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeDisabled, false, false, false, false, Boolean.FALSE, j49Var);
-        this.a = at9Var;
-        this.e = new ki7(this, i, (byte) 18);
-        at9Var.e = at9Var.i();
-        setContentDescription(iv9.l(pageButton.text));
-        setClickable(true);
-        setLongClickable(true);
+    public yn9(StaticLayout staticLayout, Rect rect) {
+        this.b = staticLayout;
+        this.c = rect;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a(this);
+    public final Layout a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return (StaticLayout) obj;
+            default:
+                lcd lcdVar = (lcd) obj;
+                mcd mcdVar = lcdVar.h;
+                if (mcdVar == null) {
+                    mcd mcdVar2 = new mcd(lcdVar);
+                    lcdVar.h = mcdVar2;
+                    return mcdVar2;
+                }
+                return mcdVar;
+        }
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        bm.r(this.e);
-        this.a.a.h(this);
-        super.onDetachedFromWindow();
+    public final Rect c() {
+        switch (this.a) {
+            case 0:
+                return (Rect) this.c;
+            default:
+                return null;
+        }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        int height = getHeight();
-        at9 at9Var = this.a;
-        canvas.translate(0.0f, (height - at9Var.d()) / 2.0f);
-        at9Var.b(canvas);
-        canvas.restore();
+    public final CharSequence getPrefix() {
+        byte b = this.a;
+        return null;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        at9 at9Var = this.a;
-        setMeasuredDimension(at9Var.e, bm.M(8.0f) + at9Var.d());
+    public final int getRow() {
+        switch (this.a) {
+            case 0:
+                return 0;
+            default:
+                return ((mv9) this.c).X;
+        }
     }
 
     @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yn9.onTouchEvent(android.view.MotionEvent):boolean");
+    public final CharSequence getText() {
+        switch (this.a) {
+            case 0:
+                StaticLayout staticLayout = (StaticLayout) this.b;
+                if (staticLayout == null) {
+                    return null;
+                }
+                return staticLayout.getText();
+            default:
+                Layout a = a();
+                if (a == null) {
+                    return null;
+                }
+                return a.getText();
+        }
+    }
+
+    @Override
+    public final int getX() {
+        switch (this.a) {
+            case 0:
+                return 0;
+            default:
+                mv9 mv9Var = (mv9) this.c;
+                return (mv9Var.V - mv9Var.m0) + ((lcd) this.b).b;
+        }
+    }
+
+    @Override
+    public final int getY() {
+        switch (this.a) {
+            case 0:
+                return 0;
+            default:
+                return ((mv9) this.c).W + ((lcd) this.b).c;
+        }
+    }
+
+    public yn9(mv9 mv9Var, lcd lcdVar) {
+        this.c = mv9Var;
+        this.b = lcdVar;
     }
 }

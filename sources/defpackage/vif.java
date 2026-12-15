@@ -1,18 +1,37 @@
 package defpackage;
-public final class vif {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
+public final class vif extends puf {
+    private static final vif zzb;
+    private int zzd;
+    private int zze;
+    private double zzf;
+    private double zzg;
+    private double zzh;
+    private double zzi;
 
-    public vif(z4f z4fVar) {
-        this.a = z4fVar.a;
-        this.b = z4fVar.b;
-        this.c = z4fVar.c;
-        this.d = z4fVar.d;
-        this.e = z4fVar.e;
-        this.f = z4fVar.f;
+    static {
+        ?? pufVar = new puf();
+        zzb = pufVar;
+        puf.e(vif.class, pufVar);
+    }
+
+    @Override
+    public final Object h(int i, puf pufVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new ouf(zzb);
+                }
+                return new puf();
+            }
+            return new mwf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဋ\u0000\u0002က\u0001\u0003က\u0002\u0004က\u0003\u0005က\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+        }
+        return (byte) 1;
     }
 }

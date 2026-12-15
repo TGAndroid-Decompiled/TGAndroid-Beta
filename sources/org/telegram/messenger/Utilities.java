@@ -19,7 +19,7 @@ import java.util.regex.Pattern;
 public class Utilities {
     public static final Pattern a = Pattern.compile("[\\-0-9]+");
     public static final SecureRandom b;
-    public static final qed c;
+    public static final sed c;
     public static volatile tr3 d;
     public static volatile tr3 e;
     public static volatile tr3 f;
@@ -37,14 +37,14 @@ public class Utilities {
         b = secureRandom;
         long nextLong = secureRandom.nextLong();
         ?? random = new Random(0L);
-        long a2 = s5f.a(nextLong);
+        long a2 = u5f.a(nextLong);
         random.a = a2;
-        long a3 = s5f.a(a2);
+        long a3 = u5f.a(a2);
         random.b = a3;
         if (random.a == 0 && a3 == 0) {
-            long a4 = s5f.a(3735928559L);
+            long a4 = u5f.a(3735928559L);
             random.a = a4;
-            random.b = s5f.a(a4);
+            random.b = u5f.a(a4);
         }
         c = random;
         d = new tr3("stageQueue");
@@ -83,14 +83,14 @@ public class Utilities {
         return Long.valueOf(j2);
     }
 
-    public static void B(Runnable runnable, zmc... zmcVarArr) {
-        if (zmcVarArr.length == 0) {
+    public static void B(Runnable runnable, cnc... cncVarArr) {
+        if (cncVarArr.length == 0) {
             runnable.run();
             return;
         }
-        hub hubVar = new hub(new int[]{0}, zmcVarArr, runnable, (byte) 15);
-        for (zmc zmcVar : zmcVarArr) {
-            zmcVar.a(hubVar);
+        jub jubVar = new jub(new int[]{0}, cncVarArr, runnable, (byte) 15);
+        for (cnc cncVar : cncVarArr) {
+            cncVar.a(jubVar);
         }
     }
 
@@ -399,9 +399,9 @@ public class Utilities {
         return (float) Math.sqrt((f7 * f7) + (f6 * f6));
     }
 
-    public static void u(int i2, zmc... zmcVarArr) {
-        if (zmcVarArr.length > i2) {
-            zmcVarArr[i2].a(new qmc(i2, zmcVarArr));
+    public static void u(int i2, cnc... cncVarArr) {
+        if (cncVarArr.length > i2) {
+            cncVarArr[i2].a(new tmc(i2, cncVarArr));
         }
     }
 
@@ -432,7 +432,7 @@ public class Utilities {
     }
 
     public static void y(Bitmap bitmap, Bitmap bitmap2) {
-        nLibyuvARGBSaleBitmap(bitmap, bitmap2, dt8.F(4));
+        nLibyuvARGBSaleBitmap(bitmap, bitmap2, ft8.F(4));
     }
 
     public static Integer z(CharSequence charSequence) {

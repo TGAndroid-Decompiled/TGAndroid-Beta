@@ -23,15 +23,15 @@ public final class hp4 extends GestureDetector.SimpleOnGestureListener {
         float f3;
         jp4 jp4Var = this.c;
         if (jp4Var.f && !jp4Var.n) {
-            oza ozaVar = jp4Var.c.m;
-            if ((f / 7.0f) + ((float) ozaVar.i) >= jp4Var.getWidth() / 2.0f) {
+            qza qzaVar = jp4Var.c.m;
+            if ((f / 7.0f) + ((float) qzaVar.i) >= jp4Var.getWidth() / 2.0f) {
                 displayMetrics = jp4Var.getResources().getDisplayMetrics();
                 f3 = 2.1474836E9f;
             } else {
                 displayMetrics = jp4Var.getResources().getDisplayMetrics();
                 f3 = -2.1474836E9f;
             }
-            ozaVar.i = jp4.a(displayMetrics, f3);
+            qzaVar.i = jp4.a(displayMetrics, f3);
             jp4Var.d.m.i = jp4.b(jp4Var.getResources().getDisplayMetrics(), (f2 / 10.0f) + ((float) jp4Var.d.m.i));
             jp4Var.c.h();
             jp4Var.d.h();

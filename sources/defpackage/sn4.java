@@ -23,7 +23,7 @@ public final class sn4 extends io {
                 ((Runnable) obj).run();
                 return;
             default:
-                ((lya) obj).invalidate();
+                ((nya) obj).invalidate();
                 return;
         }
     }

@@ -7,8 +7,8 @@ public final class wi3 extends FrameLayout {
     public e a;
     public FrameLayout b;
     public FrameLayout c;
-    public eg9 d;
-    public xc9 e;
+    public gg9 d;
+    public zc9 e;
     public int f;
     public final xi3 h;
 

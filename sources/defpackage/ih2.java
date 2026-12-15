@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.messenger.ImageReceiver;
 public final class ih2 extends fa2 {
-    public v4b E0;
+    public x4b E0;
 
     @Override
     public ImageReceiver getAvatarImage() {
@@ -15,7 +15,7 @@ public final class ih2 extends fa2 {
     }
 
     @Override
-    public ta7 getCurrentPosition() {
+    public va7 getCurrentPosition() {
         return null;
     }
 
@@ -35,22 +35,22 @@ public final class ih2 extends fa2 {
     }
 
     @Override
-    public final q8 j0(bb7 bb7Var, boolean z) {
-        v4b v4bVar = this.E0;
-        if (v4bVar == null) {
-            v4bVar = new v4b(getCurrentAccount(), getResourcesProvider(), this);
-            this.E0 = v4bVar;
+    public final q8 j0(db7 db7Var, boolean z) {
+        x4b x4bVar = this.E0;
+        if (x4bVar == null) {
+            x4bVar = new x4b(getCurrentAccount(), getResourcesProvider(), this);
+            this.E0 = x4bVar;
         }
-        v4bVar.a(bb7Var, !z);
+        x4bVar.a(db7Var, !z);
         return this.E0;
     }
 
     @Override
-    public final void w(bb7 bb7Var, boolean z, boolean z2) {
-        v4b v4bVar;
-        if (!z && (v4bVar = this.E0) != null) {
-            v4bVar.a(null, false);
+    public final void w(db7 db7Var, boolean z, boolean z2) {
+        x4b x4bVar;
+        if (!z && (x4bVar = this.E0) != null) {
+            x4bVar.a(null, false);
         }
-        super.w(bb7Var, z, z2);
+        super.w(db7Var, z, z2);
     }
 }

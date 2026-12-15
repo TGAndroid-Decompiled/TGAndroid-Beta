@@ -1,15 +1,57 @@
 package defpackage;
 
-import android.widget.PopupWindow;
-public final class w87 implements PopupWindow.OnDismissListener {
-    public final y87 a;
+import android.graphics.RectF;
+import android.view.View;
+public interface w87 {
+    boolean a();
 
-    public w87(y87 y87Var) {
-        this.a = y87Var;
-    }
+    void b(nva nvaVar, t7 t7Var);
 
-    @Override
-    public final void onDismiss() {
-        this.a.c();
-    }
+    boolean c(t7 t7Var, RectF rectF);
+
+    boolean e();
+
+    boolean f(t7 t7Var);
+
+    boolean g();
+
+    int getButtonsGlassBackgroundColor();
+
+    jm0 getButtonsGlassColorProvider();
+
+    int getMenuAnchorTint();
+
+    int getMenuDimAlpha();
+
+    int getMenuExtraBelow();
+
+    jm0 getMenuGlassColorProvider();
+
+    View getMenuHostView();
+
+    int getMenuMaxHeight();
+
+    cyb getMenuResourcesProvider();
+
+    int getMenuRise();
+
+    int getMenuShiftX();
+
+    int getMenuShiftY();
+
+    View getMenuView();
+
+    nva getOpenMenuOverlay();
+
+    boolean h();
+
+    boolean i();
+
+    boolean j(t7 t7Var);
+
+    rm0 k(nva nvaVar);
+
+    boolean l();
+
+    void setMenuGlassFrostedProgress(float f);
 }

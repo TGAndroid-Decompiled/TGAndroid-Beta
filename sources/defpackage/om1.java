@@ -6,7 +6,7 @@ import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.UndoView;
-public final class om1 implements vd, rl7, hx5, lx5, oc9, i45, v02, i61, j61, wi5, sw2, ResultCallback, uf9, mw1, ho4 {
+public final class om1 implements vd, tl7, jx5, nx5, qc9, k45, v02, i61, j61, yi5, sw2, ResultCallback, wf9, mw1, ho4 {
     public final byte a;
     public final gw1 b;
 
@@ -61,19 +61,19 @@ public final class om1 implements vd, rl7, hx5, lx5, oc9, i45, v02, i61, j61, wi
         gw1 gw1Var = this.b;
         boolean z = false;
         if (gw1Var.getParentActivity() != null) {
-            x77 adapter = gw1Var.X1.getAdapter();
+            z77 adapter = gw1Var.X1.getAdapter();
             if ((adapter.J != null || adapter.K != null) && i != 0) {
-                x77 adapter2 = gw1Var.X1.getAdapter();
+                z77 adapter2 = gw1Var.X1.getAdapter();
                 if (adapter2.x0 != null && !adapter2.i0) {
                     return false;
                 }
                 Object J = gw1Var.X1.getAdapter().J(i - 1);
-                if (J instanceof u77) {
-                    u77 u77Var = (u77) J;
-                    if (gw1Var.X1.getAdapter().K != null && jic.h) {
+                if (J instanceof w77) {
+                    w77 w77Var = (w77) J;
+                    if (gw1Var.X1.getAdapter().K != null && lic.h) {
                         gw1Var.a0.setFieldText("");
                         ws1 ws1Var = gw1Var.a0;
-                        String str = u77Var.a;
+                        String str = w77Var.a;
                         TLRPC.Chat chat = gw1Var.e;
                         if (chat != null && chat.megagroup) {
                             z = true;
@@ -83,7 +83,7 @@ public final class om1 implements vd, rl7, hx5, lx5, oc9, i45, v02, i61, j61, wi
                     }
                 } else if (J instanceof String) {
                     if (gw1Var.X1.getAdapter().K != null) {
-                        if (jic.h) {
+                        if (lic.h) {
                             gw1Var.a0.setFieldText("");
                             ws1 ws1Var2 = gw1Var.a0;
                             String str2 = (String) J;
@@ -96,12 +96,12 @@ public final class om1 implements vd, rl7, hx5, lx5, oc9, i45, v02, i61, j61, wi
                         }
                     } else {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, gw1Var.Ga, gw1Var.getParentActivity());
-                        String M0 = ii6.M0(2131689472, null);
+                        String M0 = ki6.M0(2131689472, null);
                         de deVar = alertDialog$Builder.a;
                         deVar.S = M0;
-                        deVar.U = ii6.M0(2131752021, null);
-                        alertDialog$Builder.j(ii6.M0(2131752058, null), new om1(gw1Var, (byte) 24));
-                        alertDialog$Builder.g(ii6.M0(2131752564, null), null);
+                        deVar.U = ki6.M0(2131752021, null);
+                        alertDialog$Builder.j(ki6.M0(2131752058, null), new om1(gw1Var, (byte) 24));
+                        alertDialog$Builder.g(ki6.M0(2131752564, null), null);
                         gw1Var.showDialog(deVar);
                         return true;
                     }
@@ -155,12 +155,12 @@ public final class om1 implements vd, rl7, hx5, lx5, oc9, i45, v02, i61, j61, wi
     @Override
     public final void n(boolean z) {
         gw1 gw1Var = this.b;
-        sv7 notificationCenter = gw1Var.getNotificationCenter();
-        int i = sv7.s;
+        uv7 notificationCenter = gw1Var.getNotificationCenter();
+        int i = uv7.s;
         notificationCenter.n(gw1Var, i);
         gw1Var.getNotificationCenter().k(i, new Object[0]);
         gw1Var.finishFragment();
-        gw1Var.getNotificationCenter().k(sv7.L2, Long.valueOf(gw1Var.l6), gw1Var.f, gw1Var.e, Boolean.valueOf(z));
+        gw1Var.getNotificationCenter().k(uv7.L2, Long.valueOf(gw1Var.l6), gw1Var.f, gw1Var.e, Boolean.valueOf(z));
     }
 
     @Override
@@ -169,9 +169,9 @@ public final class om1 implements vd, rl7, hx5, lx5, oc9, i45, v02, i61, j61, wi
         gw1 gw1Var = this.b;
         switch (b) {
             case 0:
-                fb7 fb7Var = gw1Var.x5;
-                if (fb7Var != null) {
-                    fb7Var.d(null, gw1Var.l6);
+                hb7 hb7Var = gw1Var.x5;
+                if (hb7Var != null) {
+                    hb7Var.d(null, gw1Var.l6);
                 }
                 gw1Var.C6();
                 return;
@@ -210,8 +210,8 @@ public final class om1 implements vd, rl7, hx5, lx5, oc9, i45, v02, i61, j61, wi
                 }
                 return;
             case 14:
-                fb7 fb7Var2 = gw1Var.x5;
-                if (fb7Var2 != null && fb7Var2.d != null) {
+                hb7 hb7Var2 = gw1Var.x5;
+                if (hb7Var2 != null && hb7Var2.d != null) {
                     gw1Var.oa(0);
                     return;
                 }
@@ -220,20 +220,20 @@ public final class om1 implements vd, rl7, hx5, lx5, oc9, i45, v02, i61, j61, wi
                 gw1Var.A7(true);
                 return;
             case 23:
-                bb7 bb7Var = (bb7) gw1Var.X4.get(Integer.valueOf(gw1Var.Z4));
-                if (bb7Var == null) {
-                    bb7Var = (bb7) gw1Var.G6[0].get(gw1Var.Z4);
+                db7 db7Var = (db7) gw1Var.X4.get(Integer.valueOf(gw1Var.Z4));
+                if (db7Var == null) {
+                    db7Var = (db7) gw1Var.G6[0].get(gw1Var.Z4);
                 }
-                gw1Var.Ic(bb7Var);
+                gw1Var.Ic(db7Var);
                 return;
             default:
-                x77 adapter = gw1Var.X1.getAdapter();
+                z77 adapter = gw1Var.X1.getAdapter();
                 adapter.x.c();
                 adapter.J.clear();
                 adapter.f();
-                c87 c87Var = adapter.W;
-                if (c87Var != null) {
-                    c87Var.a(false);
+                e87 e87Var = adapter.W;
+                if (e87Var != null) {
+                    e87Var.a(false);
                     return;
                 }
                 return;

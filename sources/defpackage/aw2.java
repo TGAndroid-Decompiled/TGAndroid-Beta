@@ -1,5 +1,5 @@
 package defpackage;
-public final class aw2 extends zv2 implements d8a {
+public final class aw2 extends zv2 implements f8a {
     public final long i;
     public final long j;
 
@@ -25,15 +25,15 @@ public final class aw2 extends zv2 implements d8a {
     }
 
     @Override
-    public final x7a f(long j) {
+    public final z7a f(long j) {
         long j2 = this.i;
         if (j2 != -9223372036854775807L && j >= j2) {
             long j3 = this.j;
             if (j3 != -1) {
                 long j4 = this.c;
                 long j5 = this.b;
-                a8a a8aVar = new a8a(Math.max(0L, j2 - (((Math.max(0L, (j4 + j5) - j5) << 3) * 1000000) / this.e)), Math.max(j5, j3 - j4));
-                return new x7a(a8aVar, a8aVar);
+                c8a c8aVar = new c8a(Math.max(0L, j2 - (((Math.max(0L, (j4 + j5) - j5) << 3) * 1000000) / this.e)), Math.max(j5, j3 - j4));
+                return new z7a(c8aVar, c8aVar);
             }
         }
         return super.f(j);

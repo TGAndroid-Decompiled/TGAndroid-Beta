@@ -1,27 +1,757 @@
 package defpackage;
-public final class lp8 extends vs4 {
-    public final i2c f;
 
-    public lp8(j2c j2cVar) {
-        super(j2cVar);
-        this.f = new i2c();
+import android.os.Looper;
+import android.os.SystemClock;
+import android.view.SurfaceHolder;
+import java.util.IdentityHashMap;
+import java.util.List;
+public final class lp8 implements ap8 {
+    public final ap8 a;
+    public final IdentityHashMap b = new IdentityHashMap();
+
+    public lp8(ap8 ap8Var) {
+        this.a = ap8Var;
     }
 
     @Override
-    public final g2c f(int i, g2c g2cVar, boolean z) {
-        j2c j2cVar = this.e;
-        g2c f = j2cVar.f(i, g2cVar, z);
-        if (j2cVar.m(f.c, this.f, 0L).a()) {
-            Object obj = g2cVar.a;
-            Object obj2 = g2cVar.b;
-            int i2 = g2cVar.c;
-            long j = g2cVar.d;
-            long j2 = g2cVar.e;
-            ha haVar = ha.c;
-            f.h(obj, obj2, i2, j, j2, true);
-            return f;
+    public final int A() {
+        V0();
+        return this.a.A();
+    }
+
+    @Override
+    public final void A0(int i, nz6 nz6Var) {
+        V0();
+        this.a.A0(i, nz6Var);
+    }
+
+    @Override
+    public final uqc B() {
+        V0();
+        return this.a.B();
+    }
+
+    @Override
+    public final Looper B0() {
+        return this.a.B0();
+    }
+
+    @Override
+    public final void C() {
+        V0();
+        this.a.C();
+    }
+
+    @Override
+    public final void C0() {
+        V0();
+        this.a.C0();
+    }
+
+    @Override
+    public final float D() {
+        V0();
+        return this.a.D();
+    }
+
+    @Override
+    public final void D0(nz6 nz6Var) {
+        V0();
+        this.a.D0(nz6Var);
+    }
+
+    @Override
+    public final void E() {
+        V0();
+        this.a.E();
+    }
+
+    @Override
+    public final void E0() {
+        V0();
+        this.a.E0();
+    }
+
+    @Override
+    public final y00 F() {
+        V0();
+        return this.a.F();
+    }
+
+    @Override
+    public final boolean F0() {
+        V0();
+        return this.a.F0();
+    }
+
+    @Override
+    public final void G(int i, boolean z) {
+        V0();
+        this.a.G(i, z);
+    }
+
+    @Override
+    public final mcc G0() {
+        V0();
+        return this.a.G0();
+    }
+
+    @Override
+    public final rh3 H() {
+        V0();
+        return this.a.H();
+    }
+
+    @Override
+    public final long H0() {
+        V0();
+        return this.a.H0();
+    }
+
+    @Override
+    public final void I() {
+        V0();
+        this.a.I();
+    }
+
+    @Override
+    public final void I0(int i) {
+        V0();
+        this.a.I0(i);
+    }
+
+    @Override
+    public final void J(int i, int i2) {
+        V0();
+        this.a.J(i, i2);
+    }
+
+    @Override
+    public final void J0() {
+        V0();
+        this.a.J0();
+    }
+
+    @Override
+    public final void K(int i) {
+        V0();
+        this.a.K(i);
+    }
+
+    @Override
+    public final void K0() {
+        V0();
+        this.a.K0();
+    }
+
+    @Override
+    public final int L() {
+        V0();
+        return this.a.L();
+    }
+
+    @Override
+    public final void L0() {
+        V0();
+        this.a.L0();
+    }
+
+    @Override
+    public final void M(mcc mccVar) {
+        V0();
+        this.a.M(mccVar);
+    }
+
+    @Override
+    public final vz6 M0() {
+        V0();
+        return this.a.M0();
+    }
+
+    @Override
+    public final boolean N() {
+        return this.a.N();
+    }
+
+    @Override
+    public final void N0(List list) {
+        V0();
+        this.a.N0(list);
+    }
+
+    @Override
+    public final void O(int i) {
+        V0();
+        this.a.O(i);
+    }
+
+    @Override
+    public final long O0() {
+        V0();
+        return this.a.O0();
+    }
+
+    @Override
+    public final void P(int i, int i2) {
+        V0();
+        this.a.P(i, i2);
+    }
+
+    @Override
+    public final boolean P0() {
+        V0();
+        return this.a.P0();
+    }
+
+    @Override
+    public final void Q(SurfaceHolder surfaceHolder) {
+        V0();
+        this.a.Q(surfaceHolder);
+    }
+
+    public final zo8 Q0() {
+        int i;
+        boolean z;
+        int i2;
+        boolean z2;
+        nz6 nz6Var;
+        long j;
+        long j2;
+        int i3;
+        int i4;
+        boolean z3;
+        boolean m0 = m0(16);
+        boolean m02 = m0(17);
+        boolean z4 = false;
+        if (m02) {
+            i = l0();
+        } else {
+            i = 0;
         }
-        f.f = true;
-        return f;
+        if (i >= 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        o7f.p(z);
+        if (m02) {
+            i2 = A();
+        } else {
+            i2 = 0;
+        }
+        if (i2 >= 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        o7f.p(z2);
+        if (m02) {
+            l2c y0 = y0();
+            if (!y0.p()) {
+                if (i < y0.o()) {
+                    z3 = true;
+                } else {
+                    z3 = false;
+                }
+                o7f.p(z3);
+                k2c m = y0.m(i, new k2c(), 0L);
+                if (i2 == smc.i(i2, m.m, m.n)) {
+                    z4 = true;
+                }
+                o7f.p(z4);
+            }
+        }
+        if (m0) {
+            nz6Var = u();
+        } else {
+            nz6Var = null;
+        }
+        nz6 nz6Var2 = nz6Var;
+        if (m0) {
+            long n = n();
+            long Y = Y();
+            int k0 = k0();
+            i4 = L();
+            j = n;
+            j2 = Y;
+            i3 = k0;
+        } else {
+            j = 0;
+            j2 = 0;
+            i3 = -1;
+            i4 = -1;
+        }
+        return new zo8(null, i, nz6Var2, null, i2, j, j2, i3, i4);
+    }
+
+    @Override
+    public final void R(float f) {
+        V0();
+        this.a.R(f);
+    }
+
+    public final lja R0() {
+        boolean z;
+        long j;
+        long j2;
+        long j3;
+        long j4;
+        int i;
+        boolean z2;
+        long j5;
+        long j6;
+        long j7;
+        boolean m0 = m0(16);
+        zo8 Q0 = Q0();
+        if (m0 && j()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (m0) {
+            long duration = getDuration();
+            long b0 = b0();
+            int w = w();
+            j3 = o();
+            j = m();
+            j2 = z();
+            j4 = H0();
+            i = w;
+            z2 = z;
+            j5 = elapsedRealtime;
+            j6 = duration;
+            j7 = b0;
+        } else {
+            j = -9223372036854775807L;
+            j2 = -9223372036854775807L;
+            j3 = 0;
+            j4 = 0;
+            i = 0;
+            z2 = z;
+            j5 = elapsedRealtime;
+            j6 = -9223372036854775807L;
+            j7 = 0;
+        }
+        return new lja(Q0, z2, j5, j6, j7, i, j3, j, j2, j4);
+    }
+
+    @Override
+    public final void S() {
+        V0();
+        this.a.S();
+    }
+
+    public final nz6 S0() {
+        if (m0(16)) {
+            return u();
+        }
+        return null;
+    }
+
+    @Override
+    public final void T(List list, int i, long j) {
+        V0();
+        this.a.T(list, i, j);
+    }
+
+    public final l2c T0() {
+        if (m0(17)) {
+            return y0();
+        }
+        if (S0() != null) {
+            return new kp8(this);
+        }
+        return l2c.a;
+    }
+
+    @Override
+    public final d94 U() {
+        V0();
+        return this.a.U();
+    }
+
+    public final vz6 U0() {
+        if (m0(18)) {
+            return M0();
+        }
+        return vz6.M;
+    }
+
+    @Override
+    public final void V(boolean z) {
+        V0();
+        this.a.V(z);
+    }
+
+    public final void V0() {
+        boolean z;
+        if (Looper.myLooper() == this.a.B0()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        o7f.p(z);
+    }
+
+    @Override
+    public final void W(int i) {
+        V0();
+        this.a.W(i);
+    }
+
+    @Override
+    public final long X() {
+        V0();
+        return this.a.X();
+    }
+
+    @Override
+    public final long Y() {
+        V0();
+        return this.a.Y();
+    }
+
+    @Override
+    public final void Z(int i, List list) {
+        V0();
+        this.a.Z(i, list);
+    }
+
+    @Override
+    public final void a() {
+        V0();
+        this.a.a();
+    }
+
+    @Override
+    public final void a0() {
+        V0();
+        this.a.a0();
+    }
+
+    @Override
+    public final void b(lo8 lo8Var) {
+        V0();
+        this.a.b(lo8Var);
+    }
+
+    @Override
+    public final long b0() {
+        V0();
+        return this.a.b0();
+    }
+
+    @Override
+    public final void c(float f) {
+        V0();
+        this.a.c(f);
+    }
+
+    @Override
+    public final boolean c0() {
+        V0();
+        return this.a.c0();
+    }
+
+    @Override
+    public final boolean d() {
+        V0();
+        return this.a.d();
+    }
+
+    @Override
+    public final void d0() {
+        V0();
+        this.a.d0();
+    }
+
+    @Override
+    public final lo8 e() {
+        V0();
+        return this.a.e();
+    }
+
+    @Override
+    public final void e0(int i) {
+        V0();
+        this.a.e0(i);
+    }
+
+    @Override
+    public final void f() {
+        V0();
+        this.a.f();
+    }
+
+    @Override
+    public final pcc f0() {
+        V0();
+        return this.a.f0();
+    }
+
+    @Override
+    public final void g(long j) {
+        V0();
+        this.a.g(j);
+    }
+
+    @Override
+    public final vz6 g0() {
+        V0();
+        return this.a.g0();
+    }
+
+    @Override
+    public final long getDuration() {
+        V0();
+        return this.a.getDuration();
+    }
+
+    @Override
+    public final int h() {
+        V0();
+        return this.a.h();
+    }
+
+    @Override
+    public final i73 h0() {
+        V0();
+        return this.a.h0();
+    }
+
+    @Override
+    public final int i() {
+        V0();
+        return this.a.i();
+    }
+
+    @Override
+    public final void i0(y00 y00Var, boolean z) {
+        this.a.i0(y00Var, z);
+    }
+
+    @Override
+    public final boolean j() {
+        V0();
+        return this.a.j();
+    }
+
+    @Override
+    public final void j0(vz6 vz6Var) {
+        V0();
+        this.a.j0(vz6Var);
+    }
+
+    @Override
+    public final boolean k() {
+        V0();
+        return this.a.k();
+    }
+
+    @Override
+    public final int k0() {
+        V0();
+        return this.a.k0();
+    }
+
+    @Override
+    public final void l() {
+        V0();
+        this.a.l();
+    }
+
+    @Override
+    public final int l0() {
+        V0();
+        return this.a.l0();
+    }
+
+    @Override
+    public final long m() {
+        V0();
+        return this.a.m();
+    }
+
+    @Override
+    public final boolean m0(int i) {
+        V0();
+        return this.a.m0(i);
+    }
+
+    @Override
+    public final long n() {
+        V0();
+        return this.a.n();
+    }
+
+    @Override
+    public final void n0(int i) {
+        V0();
+        this.a.n0(i);
+    }
+
+    @Override
+    public final long o() {
+        V0();
+        return this.a.o();
+    }
+
+    @Override
+    public final void o0(boolean z) {
+        V0();
+        this.a.o0(z);
+    }
+
+    @Override
+    public final void p(int i, long j) {
+        V0();
+        this.a.p(i, j);
+    }
+
+    @Override
+    public final void p0(yo8 yo8Var) {
+        V0();
+        synchronized (this.b) {
+            yo8 yo8Var2 = (yo8) this.b.remove(yo8Var);
+            ap8 ap8Var = this.a;
+            if (yo8Var2 != null) {
+                yo8Var = yo8Var2;
+            }
+            ap8Var.p0(yo8Var);
+        }
+    }
+
+    @Override
+    public final wo8 q() {
+        V0();
+        return this.a.q();
+    }
+
+    @Override
+    public final void q0(nz6 nz6Var) {
+        V0();
+        this.a.q0(nz6Var);
+    }
+
+    @Override
+    public final void r(nz6 nz6Var, long j) {
+        V0();
+        this.a.r(nz6Var, j);
+    }
+
+    @Override
+    public final void r0(List list, int i, int i2) {
+        V0();
+        this.a.r0(list, i, i2);
+    }
+
+    @Override
+    public final boolean s() {
+        V0();
+        return this.a.s();
+    }
+
+    @Override
+    public final void s0(int i, int i2) {
+        V0();
+        this.a.s0(i, i2);
+    }
+
+    @Override
+    public final void stop() {
+        V0();
+        this.a.stop();
+    }
+
+    @Override
+    public final void t() {
+        V0();
+        this.a.t();
+    }
+
+    @Override
+    public final void t0(int i, int i2, int i3) {
+        V0();
+        this.a.t0(i, i2, i3);
+    }
+
+    @Override
+    public final nz6 u() {
+        V0();
+        return this.a.u();
+    }
+
+    @Override
+    public final boolean u0() {
+        V0();
+        return this.a.u0();
+    }
+
+    @Override
+    public final void v(boolean z) {
+        V0();
+        this.a.v(z);
+    }
+
+    @Override
+    public final int v0() {
+        V0();
+        return this.a.v0();
+    }
+
+    @Override
+    public final int w() {
+        V0();
+        return this.a.w();
+    }
+
+    @Override
+    public final void w0(List list) {
+        V0();
+        this.a.w0(list);
+    }
+
+    @Override
+    public final long x() {
+        V0();
+        return this.a.x();
+    }
+
+    @Override
+    public final int x0() {
+        V0();
+        return this.a.x0();
+    }
+
+    @Override
+    public final void y(yo8 yo8Var) {
+        V0();
+        synchronized (this.b) {
+            ts4 ts4Var = (ts4) this.b.get(yo8Var);
+            if (ts4Var == null) {
+                ts4Var = new ts4(this, yo8Var);
+            }
+            this.a.y(ts4Var);
+            this.b.put(yo8Var, ts4Var);
+        }
+    }
+
+    @Override
+    public final l2c y0() {
+        V0();
+        return this.a.y0();
+    }
+
+    @Override
+    public final long z() {
+        V0();
+        return this.a.z();
+    }
+
+    @Override
+    public final boolean z0() {
+        V0();
+        return this.a.z0();
     }
 }

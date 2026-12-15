@@ -1,28 +1,33 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class sn9 extends hic {
-    public static final int b = 0;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class sn9 implements TextWatcher {
+    public final tn9 a;
 
-    static {
-        hic.h(new hic());
+    public sn9(tn9 tn9Var) {
+        this.a = tn9Var;
     }
 
     @Override
-    public final void b(View view, iic iicVar, boolean z, tjc tjcVar, yjc yjcVar) {
-        ((tn9) view).h((wl0) iicVar.H, (er9) iicVar.I);
+    public final void afterTextChanged(Editable editable) {
+        tn9 tn9Var = this.a;
+        if (tn9Var.Z1 != null) {
+            tn9Var.Z1 = null;
+            tn9Var.W1.i(ki6.M0(2131754044, null), true, true);
+            vjc vjcVar = tn9Var.Q1;
+            if (vjcVar != null) {
+                vjcVar.O(true);
+            }
+        }
+        tn9Var.T0();
     }
 
     @Override
-    public final View d(Context context, eg9 eg9Var, int i, ayb aybVar) {
-        tn9 tn9Var = new tn9(i, aybVar, context);
-        tn9Var.setBackground(new rp9(eyb.u0(eyb.X5, aybVar)));
-        return tn9Var;
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
     @Override
-    public final boolean f() {
-        return false;
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

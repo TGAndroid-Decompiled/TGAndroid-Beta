@@ -1,69 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-public abstract class l8c extends View {
-    public final m8c a;
-    public zmc b;
-    public final yha c;
-    public int d;
+import android.util.Log;
+import j$.util.Objects;
+import java.util.regex.Pattern;
+public final class l8c {
+    public static final Pattern d = Pattern.compile("[a-zA-Z0-9-_.~%]{1,900}");
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public l8c(int i, ayb aybVar, Context context) {
-        super(context);
-        yha yhaVar = new yha(aybVar);
-        this.c = yhaVar;
-        m8c m8cVar = new m8c(i, this, aybVar, yhaVar, false);
-        this.a = m8cVar;
-        m8cVar.t = new fub(this, (byte) 15);
+    public l8c(String str, String str2) {
+        String str3;
+        if (str2 != null && str2.startsWith("/topics/")) {
+            Log.w("FirebaseMessaging", "Format /topics/topic-name is deprecated. Only 'topic-name' should be used in " + str + ".");
+            str3 = str2.substring(8);
+        } else {
+            str3 = str2;
+        }
+        if (str3 != null && d.matcher(str3).matches()) {
+            this.a = str3;
+            this.b = str;
+            this.c = jo4.p(str, "!", str2);
+            return;
+        }
+        ji6.j(jo4.x("Invalid topic name: ", str3, " does not match the allowed format [a-zA-Z0-9-_.~%]{1,900}."));
+        throw null;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        this.c.c(getMeasuredWidth(), this.d, 0.0f, 0.0f);
-        this.a.c(canvas, getWidth(), 0.0f, 0.0f, 0.75f, 1.0f, true);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(33.0f), 1073741824));
-    }
-
-    @Override
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.a.d(motionEvent, false) && !super.onTouchEvent(motionEvent)) {
+    public final boolean equals(Object obj) {
+        if (obj instanceof l8c) {
+            l8c l8cVar = (l8c) obj;
+            if (this.a.equals(l8cVar.a) && this.b.equals(l8cVar.b)) {
+                return true;
+            }
             return false;
         }
-        return true;
+        return false;
     }
 
-    public void set(bb7 bb7Var) {
-        m8c m8cVar = this.a;
-        m8cVar.e(bb7Var);
-        if (isAttachedToWindow()) {
-            m8cVar.a();
-        }
-    }
-
-    public void setBackgroundHeight(int i) {
-        this.d = i;
-    }
-
-    public void setOnTopicClickListener(zmc zmcVar) {
-        this.b = zmcVar;
+    public final int hashCode() {
+        return Objects.hash(this.b, this.a);
     }
 }

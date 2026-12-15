@@ -1,11 +1,8 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.View;
 public interface ug9 {
-    void a(RecyclerView recyclerView, MotionEvent motionEvent);
+    void b(View view);
 
-    boolean b(RecyclerView recyclerView, MotionEvent motionEvent);
-
-    void c(boolean z);
+    void c(View view);
 }

@@ -20,7 +20,7 @@ public final class sq0 extends Drawable {
     public final gn i;
     public final gn j;
     public final gn k;
-    public eb9 l;
+    public gb9 l;
 
     public sq0(Context context, ImageView imageView) {
         Paint paint = new Paint(1);
@@ -45,7 +45,7 @@ public final class sq0 extends Drawable {
     public final void draw(Canvas canvas) {
         float f;
         float f2;
-        eb9 eb9Var;
+        gb9 gb9Var;
         int i;
         Canvas canvas2 = canvas;
         Rect bounds = getBounds();
@@ -66,12 +66,12 @@ public final class sq0 extends Drawable {
             drawable.setAlpha((int) (f4 * 255.0f));
             drawable.draw(canvas2);
             float M = bm.M(14.0f);
-            int p1 = eyb.p1(0.2f * f4, -1);
+            int p1 = gyb.p1(0.2f * f4, -1);
             Paint paint = this.b;
             paint.setColor(p1);
             canvas2.drawCircle(f6, f7, M, paint);
             float f8 = f4 * 1.0f;
-            paint.setColor(eyb.p1(f8, -1));
+            paint.setColor(gyb.p1(f8, -1));
             float f9 = f6 - M;
             f2 = 255.0f;
             float f10 = f7 - M;
@@ -80,7 +80,7 @@ public final class sq0 extends Drawable {
             RectF rectF = this.c;
             rectF.set(f9, f10, f11, f12);
             float d2 = this.i.d(this.f);
-            paint.setColor(eyb.p1((1.0f - d2) * f4 * 0.15f, -1));
+            paint.setColor(gyb.p1((1.0f - d2) * f4 * 0.15f, -1));
             long currentTimeMillis = System.currentTimeMillis();
             long j = this.d;
             canvas2.drawArc(rectF, (-(((((float) ((currentTimeMillis - j) % 600)) / 600.0f) - 1.0f) * 360.0f)) - 90.0f, -90.0f, false, paint);
@@ -97,7 +97,7 @@ public final class sq0 extends Drawable {
                 c = c;
             }
             f = f3;
-            paint.setColor(eyb.p1(f8, -1));
+            paint.setColor(gyb.p1(f8, -1));
             canvas2 = canvas;
             canvas2.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, this.j.e(false, this.g)) * (-360.0f) * d2, false, paint);
             invalidateSelf();
@@ -106,10 +106,10 @@ public final class sq0 extends Drawable {
             f = 0.0f;
             f2 = 255.0f;
         }
-        if (d > f && (eb9Var = this.l) != null) {
-            int i3 = eb9Var.b / 2;
-            int i4 = eb9Var.c / 2;
-            eb9Var.setBounds(centerX - i3, centerY - i4, i3 + centerX, i4 + centerY);
+        if (d > f && (gb9Var = this.l) != null) {
+            int i3 = gb9Var.b / 2;
+            int i4 = gb9Var.c / 2;
+            gb9Var.setBounds(centerX - i3, centerY - i4, i3 + centerX, i4 + centerY);
             this.l.setAlpha((int) (d * f2));
             this.l.draw(canvas2);
         }

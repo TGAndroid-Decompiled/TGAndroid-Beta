@@ -59,7 +59,7 @@ public final class h24 implements Runnable {
             default:
                 p54Var.getClass();
                 Bundle bundle = new Bundle();
-                bundle.putLong("user_id", glc.h(p54Var.d1).e());
+                bundle.putLong("user_id", ilc.h(p54Var.d1).e());
                 p54Var.Z1.presentFragment(new gw1(bundle));
                 return;
         }

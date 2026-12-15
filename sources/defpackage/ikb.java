@@ -1,35 +1,15 @@
 package defpackage;
 public final class ikb implements Runnable {
     public final byte a;
-    public final xlb b;
-    public final boolean c;
+    public final zlb b;
 
-    public ikb(xlb xlbVar, boolean z, byte b) {
+    public ikb(zlb zlbVar, byte b) {
         this.a = b;
-        this.b = xlbVar;
-        this.c = z;
+        this.b = zlbVar;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        xlb xlbVar = this.b;
-        switch (b) {
-            case 0:
-                xlbVar.S = null;
-                xlbVar.e = false;
-                xlbVar.p(z);
-                return;
-            case 1:
-                xlbVar.d(z);
-                return;
-            default:
-                if (!z) {
-                    xlbVar.K0.b(false, false);
-                    return;
-                }
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ikb.run():void");
     }
 }

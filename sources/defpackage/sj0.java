@@ -15,7 +15,7 @@ public abstract class sj0 {
         }
         try {
             InputStream open = a.b.getAssets().open("currencies.json");
-            String str = pmc.a;
+            String str = smc.a;
             JSONObject jSONObject = new JSONObject(new String(v61.b(open), xl1.a));
             Iterator<String> keys = jSONObject.keys();
             while (keys.hasNext()) {

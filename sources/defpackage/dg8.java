@@ -1,15 +1,35 @@
 package defpackage;
-public final class dg8 extends d6 {
-    public final ig8 a;
 
-    public dg8(ig8 ig8Var) {
-        this.a = ig8Var;
+import android.app.Activity;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.core.widget.NestedScrollView;
+import org.telegram.ui.ActionBar.a;
+public final class dg8 extends NestedScrollView {
+    public View W;
+    public final kg8 a0;
+
+    public dg8(kg8 kg8Var, Activity activity) {
+        super(activity);
+        this.a0 = kg8Var;
     }
 
     @Override
-    public final void b(int i) {
-        if (i == -1) {
-            this.a.dismiss();
+    public final int c(Rect rect) {
+        if (this.W != null && this.a0.j1.getTop() == getPaddingTop()) {
+            int c = super.c(rect);
+            int currentActionBarHeight = a.getCurrentActionBarHeight() - (((this.W.getTop() - getScrollY()) + rect.top) + c);
+            if (currentActionBarHeight > 0) {
+                return ft8.C(10.0f, currentActionBarHeight, c);
+            }
+            return c;
         }
+        return 0;
+    }
+
+    @Override
+    public final void requestChildFocus(View view, View view2) {
+        this.W = view2;
+        super.requestChildFocus(view, view2);
     }
 }

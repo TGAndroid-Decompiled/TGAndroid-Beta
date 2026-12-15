@@ -1,5 +1,5 @@
 package defpackage;
-public final class l94 implements dw4 {
+public final class l94 implements fw4 {
     public final int a;
 
     @Override

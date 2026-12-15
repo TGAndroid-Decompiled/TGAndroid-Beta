@@ -26,14 +26,14 @@ public final class ve implements View.OnClickListener {
     public final Object f;
     public final Object h;
 
-    public ve(int i, vy0 vy0Var, ayb aybVar, LinearLayout linearLayout, long[] jArr, be7 be7Var) {
+    public ve(int i, vy0 vy0Var, cyb cybVar, LinearLayout linearLayout, long[] jArr, de7 de7Var) {
         this.a = (byte) 1;
         this.b = i;
         this.c = vy0Var;
-        this.d = aybVar;
+        this.d = cybVar;
         this.e = linearLayout;
         this.f = jArr;
-        this.h = be7Var;
+        this.h = de7Var;
     }
 
     @Override
@@ -49,25 +49,25 @@ public final class ve implements View.OnClickListener {
         Object obj5 = this.c;
         switch (b) {
             case 0:
-                py7 py7Var = (py7) obj3;
-                ckd ckdVar = (ckd) obj2;
-                zmc zmcVar = (zmc) obj;
+                ry7 ry7Var = (ry7) obj3;
+                ekd ekdVar = (ekd) obj2;
+                cnc cncVar = (cnc) obj;
                 TL_account.TL_birthday tL_birthday = new TL_account.TL_birthday();
-                tL_birthday.day = ((py7) obj5).getValue();
-                tL_birthday.month = ((py7) obj4).getValue() + 1;
-                if (py7Var.getValue() != i) {
+                tL_birthday.day = ((ry7) obj5).getValue();
+                tL_birthday.month = ((ry7) obj4).getValue() + 1;
+                if (ry7Var.getValue() != i) {
                     tL_birthday.flags |= 1;
-                    tL_birthday.year = py7Var.getValue();
+                    tL_birthday.year = ry7Var.getValue();
                 }
-                ((vy0) ckdVar.a).w0.run();
-                zmcVar.a(tL_birthday);
+                ((vy0) ekdVar.a).w0.run();
+                cncVar.a(tL_birthday);
                 return;
             case 1:
                 vy0 vy0Var = (vy0) obj5;
-                ayb aybVar = (ayb) obj4;
+                cyb cybVar = (cyb) obj4;
                 LinearLayout linearLayout = (LinearLayout) obj3;
                 long[] jArr = (long[]) obj2;
-                be7 be7Var = (be7) obj;
+                de7 de7Var = (de7) obj;
                 tu0 g = tu0.g(i);
                 g.n();
                 g.o();
@@ -80,8 +80,8 @@ public final class ve implements View.OnClickListener {
                 if (arrayList3 != null) {
                     arrayList.addAll(arrayList3);
                 }
-                arrayList.add(0, glc.h(i).f());
-                t06 t06Var = new t06(vy0Var.b, aybVar, linearLayout, false, false, true);
+                arrayList.add(0, ilc.h(i).f());
+                v06 v06Var = new v06(vy0Var.b, cybVar, linearLayout, false, false, true);
                 int size = arrayList.size();
                 int i2 = 0;
                 while (i2 < size) {
@@ -102,41 +102,41 @@ public final class ve implements View.OnClickListener {
                     } else {
                         z = false;
                     }
-                    t06Var.f(tLObject, z, new bh2(jArr, j2, be7Var, (byte) 13));
+                    v06Var.f(tLObject, z, new bh2(jArr, j2, de7Var, (byte) 13));
                 }
-                t06Var.t = false;
-                t06Var.s = (short) 0;
-                t06Var.Y(5);
-                t06Var.d0(bm.M(24.0f), 0.0f);
-                t06Var.c0();
+                v06Var.t = false;
+                v06Var.s = (short) 0;
+                v06Var.Y(5);
+                v06Var.d0(bm.M(24.0f), 0.0f);
+                v06Var.c0();
                 return;
             case 2:
-                psc pscVar = (psc) obj5;
+                rsc rscVar = (rsc) obj5;
                 LinearLayout linearLayout2 = (LinearLayout) obj4;
                 AtomicBoolean atomicBoolean = (AtomicBoolean) obj3;
                 HorizontalScrollView horizontalScrollView = (HorizontalScrollView) obj2;
-                tc9 tc9Var = (tc9) obj;
-                int currentItem = pscVar.getCurrentItem();
+                vc9 vc9Var = (vc9) obj;
+                int currentItem = rscVar.getCurrentItem();
                 if (i != currentItem) {
-                    tc9 tc9Var2 = (tc9) linearLayout2.getChildAt(currentItem);
+                    vc9 vc9Var2 = (vc9) linearLayout2.getChildAt(currentItem);
                     atomicBoolean.set(true);
-                    pscVar.x(i, true);
-                    float x = tc9Var.getX() - ((horizontalScrollView.getWidth() - tc9Var.getWidth()) / 2.0f);
+                    rscVar.x(i, true);
+                    float x = vc9Var.getX() - ((horizontalScrollView.getWidth() - vc9Var.getWidth()) / 2.0f);
                     ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
                     duration.setInterpolator(f73.f);
-                    duration.addUpdateListener(new l1(horizontalScrollView, horizontalScrollView.getScrollX(), x, tc9Var2, tc9Var));
+                    duration.addUpdateListener(new l1(horizontalScrollView, horizontalScrollView.getScrollX(), x, vc9Var2, vc9Var));
                     duration.start();
                     return;
                 }
                 return;
             case 3:
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, (s83) obj3, (Context) obj4);
-                String M0 = ii6.M0(2131748516, null);
+                String M0 = ki6.M0(2131748516, null);
                 de deVar = alertDialog$Builder.a;
                 deVar.S = M0;
-                deVar.U = ii6.M0(2131748517, null);
-                alertDialog$Builder.j(ii6.M0(2131745663, null), new ao((r43) obj5, (o61) obj2, (TL_phone.getGroupCallStreamRtmpUrl) obj, this.b, (byte) 3));
-                alertDialog$Builder.g(ii6.M0(2131752564, null), null);
+                deVar.U = ki6.M0(2131748517, null);
+                alertDialog$Builder.j(ki6.M0(2131745663, null), new ao((r43) obj5, (o61) obj2, (TL_phone.getGroupCallStreamRtmpUrl) obj, this.b, (byte) 3));
+                alertDialog$Builder.g(ki6.M0(2131752564, null), null);
                 alertDialog$Builder.c(-1);
                 alertDialog$Builder.o();
                 return;
@@ -158,14 +158,14 @@ public final class ve implements View.OnClickListener {
                 }
                 return;
             default:
-                ayb aybVar2 = (ayb) obj4;
+                cyb cybVar2 = (cyb) obj4;
                 TL_wallet.walletTransaction[] wallettransactionArr = (TL_wallet.walletTransaction[]) obj2;
                 Context context = (Context) obj;
-                t06 I = t06.I(((yr7[]) obj5)[0].c, aybVar2, (ImageView) obj3);
+                v06 I = v06.I(((as7[]) obj5)[0].c, cybVar2, (ImageView) obj3);
                 if (!TextUtils.isEmpty(wallettransactionArr[0].tx_hash)) {
-                    I.b(2131232364, ii6.M0(2131742420, null), new m2c(context, i, wallettransactionArr, (byte) 5), false);
+                    I.b(2131232364, ki6.M0(2131742420, null), new o2c(context, i, wallettransactionArr, (byte) 5), false);
                 }
-                I.b(2131232855, ii6.M0(2131742418, null), new qf0(context, aybVar2, (byte) 2), false);
+                I.b(2131232855, ki6.M0(2131742418, null), new qf0(context, cybVar2, (byte) 2), false);
                 I.d0(0.0f, -bm.M(48.0f));
                 I.c0();
                 return;
@@ -182,24 +182,24 @@ public final class ve implements View.OnClickListener {
         this.h = str;
     }
 
-    public ve(py7 py7Var, py7 py7Var2, py7 py7Var3, int i, ckd ckdVar, zmc zmcVar) {
+    public ve(ry7 ry7Var, ry7 ry7Var2, ry7 ry7Var3, int i, ekd ekdVar, cnc cncVar) {
         this.a = (byte) 0;
-        this.c = py7Var;
-        this.d = py7Var2;
-        this.e = py7Var3;
+        this.c = ry7Var;
+        this.d = ry7Var2;
+        this.e = ry7Var3;
         this.b = i;
-        this.f = ckdVar;
-        this.h = zmcVar;
+        this.f = ekdVar;
+        this.h = cncVar;
     }
 
-    public ve(psc pscVar, int i, LinearLayout linearLayout, AtomicBoolean atomicBoolean, HorizontalScrollView horizontalScrollView, tc9 tc9Var) {
+    public ve(rsc rscVar, int i, LinearLayout linearLayout, AtomicBoolean atomicBoolean, HorizontalScrollView horizontalScrollView, vc9 vc9Var) {
         this.a = (byte) 2;
-        this.c = pscVar;
+        this.c = rscVar;
         this.b = i;
         this.d = linearLayout;
         this.e = atomicBoolean;
         this.f = horizontalScrollView;
-        this.h = tc9Var;
+        this.h = vc9Var;
     }
 
     public ve(Object obj, Object obj2, Object obj3, int i, Object obj4, Object obj5, byte b) {

@@ -1,125 +1,70 @@
 package defpackage;
 
 import android.graphics.RectF;
-import android.os.Bundle;
-import android.view.View;
-import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class dy8 implements View.OnClickListener {
+public final class dy8 implements Runnable {
     public final byte a;
     public final ProfileActivity b;
+    public final TLRPC.TL_error c;
+    public final TLObject d;
+    public final TLRPC.TL_channels_getParticipants e;
 
-    public dy8(ProfileActivity profileActivity, byte b) {
+    public dy8(ProfileActivity profileActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_channels_getParticipants tL_channels_getParticipants, byte b) {
         this.a = b;
         this.b = profileActivity;
+        this.c = tL_error;
+        this.d = tLObject;
+        this.e = tL_channels_getParticipants;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
                 RectF rectF = ProfileActivity.s7;
-                profileActivity.finishPreviewFragment();
-                return;
-            case 1:
-                RectF rectF2 = ProfileActivity.s7;
-                profileActivity.Q3();
-                return;
-            case 2:
-                RectF rectF3 = ProfileActivity.s7;
-                TLRPC.UserFull userFull = profileActivity.w2;
-                if (userFull != null && userFull.wallet_card != null && profileActivity.getParentActivity() != null) {
-                    profileActivity.showDialog(new y49(profileActivity, profileActivity.d0, profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1)), profileActivity.w2.wallet_card));
-                    return;
-                }
-                return;
-            case 3:
-                RectF rectF4 = ProfileActivity.s7;
-                profileActivity.E2();
-                return;
-            case 4:
-                RectF rectF5 = ProfileActivity.s7;
-                Bundle bundle = new Bundle();
-                bundle.putLong("chat_id", profileActivity.f1);
-                bundle.putLong("user_id", profileActivity.e1);
-                profileActivity.presentFragment(new w89(bundle));
-                return;
-            case 5:
-                RectF rectF6 = ProfileActivity.s7;
-                profileActivity.U2();
-                return;
-            case 6:
-                RectF rectF7 = ProfileActivity.s7;
-                profileActivity.P3();
-                return;
-            case 7:
-                RectF rectF8 = ProfileActivity.s7;
-                profileActivity.P3();
-                return;
-            case 8:
-                RectF rectF9 = ProfileActivity.s7;
-                if (profileActivity.getParentLayout() != null && profileActivity.getParentLayout().getFragmentStack() != null) {
-                    int i = 0;
-                    while (i < profileActivity.getParentLayout().getFragmentStack().size()) {
-                        e eVar = (e) profileActivity.getParentLayout().getFragmentStack().get(i);
-                        if (eVar instanceof om3) {
-                            om3 om3Var = (om3) eVar;
-                            gl3 gl3Var = om3Var.H3;
-                            if (gl3Var != null) {
-                                e fragment = gl3Var.getFragment();
-                                if ((fragment instanceof bac) && (-((bac) fragment).a) == profileActivity.a()) {
-                                    om3Var.H3.a();
-                                }
+                ProfileActivity profileActivity = this.b;
+                if (this.c == null) {
+                    TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) this.d;
+                    profileActivity.getMessagesController().k4(tL_channels_channelParticipants.users, false);
+                    profileActivity.getMessagesController().d4(tL_channels_channelParticipants.chats, false);
+                    if (tL_channels_channelParticipants.users.size() < 200) {
+                        profileActivity.D1 = true;
+                    }
+                    if (this.e.offset == 0) {
+                        profileActivity.C1.b();
+                        profileActivity.v2.participants = new TLRPC.TL_chatParticipants();
+                        profileActivity.getMessagesStorage().q1(tL_channels_channelParticipants.users, tL_channels_channelParticipants.chats, true, true);
+                        cm7 messagesStorage = profileActivity.getMessagesStorage();
+                        messagesStorage.a.b(new kl7(messagesStorage, profileActivity.f1, tL_channels_channelParticipants.participants, (byte) 6));
+                    }
+                    for (int i = 0; i < tL_channels_channelParticipants.participants.size(); i++) {
+                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
+                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
+                        tL_chatChannelParticipant.channelParticipant = channelParticipant;
+                        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
+                        long C1 = db7.C1(channelParticipant.peer);
+                        tL_chatChannelParticipant.user_id = C1;
+                        tL_chatChannelParticipant.date = tL_chatChannelParticipant.channelParticipant.date;
+                        if (profileActivity.C1.h(C1) < 0) {
+                            TLRPC.ChatFull chatFull = profileActivity.v2;
+                            if (chatFull.participants == null) {
+                                chatFull.participants = new TLRPC.TL_chatParticipants();
                             }
-                        } else if (eVar instanceof gw1) {
-                            if (((gw1) eVar).a() == profileActivity.a()) {
-                                ((ActionBarLayout) profileActivity.getParentLayout()).b0(eVar, false);
-                                i--;
-                            }
-                        } else if (eVar instanceof bac) {
-                            if ((-((bac) eVar).a) == profileActivity.a()) {
-                                ((ActionBarLayout) profileActivity.getParentLayout()).b0(eVar, false);
-                                i--;
-                            }
-                        } else if ((eVar instanceof ProfileActivity) && eVar != profileActivity) {
-                            ProfileActivity profileActivity2 = (ProfileActivity) eVar;
-                            if (profileActivity2.a() == profileActivity.a() && profileActivity2.q1) {
-                                ((ActionBarLayout) profileActivity.getParentLayout()).b0(eVar, false);
-                                i--;
-                            }
+                            profileActivity.v2.participants.participants.add(tL_chatChannelParticipant);
+                            profileActivity.C1.k(tL_chatChannelParticipant.user_id, tL_chatChannelParticipant);
                         }
-                        i++;
                     }
                 }
-                profileActivity.J1 = (byte) 0;
-                Bundle bundle2 = new Bundle();
-                bundle2.putLong("chat_id", profileActivity.f1);
-                HashSet hashSet = bac.s1;
-                profileActivity.presentFragment(bac.G0(profileActivity.getMessagesController(), profileActivity.getMessagesStorage(), bundle2));
-                return;
-            case 9:
-                RectF rectF10 = ProfileActivity.s7;
-                profileActivity.L2();
-                return;
-            case 10:
-                RectF rectF11 = ProfileActivity.s7;
-                profileActivity.O3();
-                return;
-            case 11:
-                RectF rectF12 = ProfileActivity.s7;
-                if (profileActivity.s.getTag() == null) {
-                    profileActivity.j3();
-                    return;
-                }
+                profileActivity.B1 = false;
+                profileActivity.u3();
+                profileActivity.k4(true, false);
                 return;
             default:
-                RectF rectF13 = ProfileActivity.s7;
-                profileActivity.i3(view);
+                RectF rectF2 = ProfileActivity.s7;
+                ProfileActivity profileActivity2 = this.b;
+                profileActivity2.getNotificationCenter().d(new dy8(profileActivity2, this.c, this.d, this.e, (byte) 0));
                 return;
         }
     }

@@ -1,21 +1,144 @@
 package defpackage;
 
-import android.media.MediaFormat;
+import android.graphics.drawable.Drawable;
 import org.telegram.ui.PhotoViewer;
-public final class uk8 implements dpc {
-    public final PhotoViewer a;
+import org.telegram.ui.SecretMediaViewer;
+public final class uk8 extends xpc {
+    public final byte p0;
+    public final qv7 q0;
 
-    public uk8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    public uk8(qv7 qv7Var, byte b) {
+        this.p0 = b;
+        this.q0 = qv7Var;
     }
 
     @Override
-    public final void b(long j, long j2, is4 is4Var, MediaFormat mediaFormat) {
-        vpc vpcVar;
-        PhotoViewer photoViewer = this.a;
-        if (!photoViewer.I4 || (vpcVar = photoViewer.G2) == null) {
-            return;
+    public final void f0() {
+        byte b = this.p0;
+        qv7 qv7Var = this.q0;
+        switch (b) {
+            case 0:
+                super.f0();
+                PhotoViewer photoViewer = (PhotoViewer) qv7Var;
+                if (photoViewer.t4 == 0) {
+                    photoViewer.q1(false);
+                }
+                if (!photoViewer.V8) {
+                    gp.F(S());
+                    gp.z(false);
+                    return;
+                }
+                return;
+            default:
+                super.f0();
+                ((SecretMediaViewer) qv7Var).V.a(false, true);
+                return;
         }
-        bm.f3(new h28(this, vpcVar, (byte) 28));
+    }
+
+    @Override
+    public final void g0() {
+        byte b = this.p0;
+        qv7 qv7Var = this.q0;
+        switch (b) {
+            case 0:
+                super.g0();
+                PhotoViewer photoViewer = (PhotoViewer) qv7Var;
+                Drawable[] drawableArr = PhotoViewer.f9;
+                photoViewer.q1(true);
+                if (!photoViewer.V8) {
+                    gp.F(S());
+                    gp.z(true);
+                    return;
+                }
+                return;
+            default:
+                super.g0();
+                ((SecretMediaViewer) qv7Var).V.a(true, true);
+                return;
+        }
+    }
+
+    @Override
+    public final void o0(long j) {
+        switch (this.p0) {
+            case 0:
+                p0(j, false);
+                PhotoViewer photoViewer = (PhotoViewer) this.q0;
+                if (photoViewer.s1) {
+                    photoViewer.B1(j);
+                }
+                if (!photoViewer.V8) {
+                    gp.F(j);
+                    return;
+                }
+                return;
+            default:
+                super.o0(j);
+                return;
+        }
+    }
+
+    @Override
+    public final void onRenderedFirstFrame() {
+        lo8 e;
+        switch (this.p0) {
+            case 0:
+                super.onRenderedFirstFrame();
+                PhotoViewer photoViewer = (PhotoViewer) this.q0;
+                boolean z = true;
+                photoViewer.S = true;
+                if (photoViewer.E2) {
+                    photoViewer.f0.invalidate();
+                }
+                photoViewer.N2();
+                if (!gp.w() && !photoViewer.r) {
+                    z = false;
+                }
+                s0(z);
+                if (!photoViewer.V8) {
+                    gp.F(S());
+                    r94 r94Var = this.d;
+                    float f = 1.0f;
+                    if (r94Var != null && (e = r94Var.e()) != null) {
+                        f = e.a;
+                    }
+                    gp.B(f);
+                    return;
+                }
+                return;
+            default:
+                super.onRenderedFirstFrame();
+                return;
+        }
+    }
+
+    @Override
+    public final void t0(boolean z) {
+        switch (this.p0) {
+            case 1:
+                super.t0(z);
+                ((SecretMediaViewer) this.q0).V.a(z, true);
+                return;
+            default:
+                super.t0(z);
+                return;
+        }
+    }
+
+    @Override
+    public final void u0(float f) {
+        switch (this.p0) {
+            case 0:
+                super.u0(f);
+                if (!((PhotoViewer) this.q0).V8) {
+                    gp.B(f);
+                    return;
+                }
+                return;
+            default:
+                super.u0(f);
+                return;
+        }
     }
 }

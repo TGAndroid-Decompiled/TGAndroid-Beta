@@ -1,59 +1,63 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-public final class ejb extends FrameLayout {
-    public final Paint a;
-    public final gn b;
-    public final ayb c;
-    public final hjb d;
+import android.view.View;
+public final class ejb extends zsc {
+    public final byte a;
+    public final Context b;
+    public final dkb c;
 
-    public ejb(hjb hjbVar, Context context, ayb aybVar) {
-        super(context);
-        this.d = hjbVar;
-        this.c = aybVar;
-        this.a = new Paint(1);
-        this.b = new gn(this, 0L, 350L, f73.h);
+    public ejb(dkb dkbVar, Context context, byte b) {
+        this.a = b;
+        this.c = dkbVar;
+        this.b = context;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z;
-        int u0 = eyb.u0(eyb.b5, this.c);
-        Paint paint = this.a;
-        paint.setColor(u0);
-        hjb hjbVar = this.d;
-        float max = Math.max(0.0f, hjbVar.y0());
-        if (max < bm.m) {
-            z = true;
-        } else {
-            z = false;
+    public final void b(View view, int i, int i2) {
+        switch (this.a) {
+            case 0:
+                ((xjb) view).b(i2);
+                return;
+            default:
+                ((xjb) view).b(i2);
+                return;
         }
-        gn gnVar = this.b;
-        float U1 = bm.U1(max, 0.0f, gnVar.d(z));
-        RectF rectF = bm.P;
-        rectF.set(hjbVar.s0, U1, getWidth() - hjbVar.s0, bm.M(14.0f) + getHeight());
-        float M = (1.0f - gnVar.c) * bm.M(14.0f);
-        canvas.drawRoundRect(rectF, M, M, paint);
-        hjbVar.m1.setTranslationY(Math.max(bm.M(8.0f) + bm.m, bm.M(14.0f) + U1));
-        canvas.save();
-        canvas.clipRect(hjbVar.s0, bm.M(14.0f) + bm.m, getWidth() - hjbVar.s0, getHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        float y = motionEvent.getY();
-        hjb hjbVar = this.d;
-        if (y < hjbVar.y0()) {
-            hjbVar.dismiss();
-            return true;
+    public final View d(int i) {
+        byte b = this.a;
+        Context context = this.b;
+        dkb dkbVar = this.c;
+        switch (b) {
+            case 0:
+                return new xjb(dkbVar, context);
+            default:
+                return new xjb(dkbVar, context);
         }
-        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final int e() {
+        switch (this.a) {
+            case 0:
+                return 2;
+            default:
+                return 1;
+        }
+    }
+
+    @Override
+    public final int h(int i) {
+        switch (this.a) {
+            case 0:
+                if (i == 0) {
+                    return 0;
+                }
+                return this.c.C1;
+            default:
+                return 5;
+        }
     }
 }

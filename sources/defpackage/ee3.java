@@ -2,7 +2,7 @@ package defpackage;
 
 import androidx.appcompat.widget.ActionBarContextView;
 import java.util.ArrayList;
-public final class ee3 implements mtc {
+public final class ee3 implements otc {
     public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
     public boolean a;
     public byte b;
@@ -49,11 +49,11 @@ public final class ee3 implements mtc {
 
     public final is4 e(is4 is4Var) {
         String str;
-        if (this.a && ((wtf) this.c).g(is4Var)) {
+        if (this.a && ((ytf) this.c).g(is4Var)) {
             hs4 a = is4Var.a();
             String str2 = is4Var.l;
-            a.s = um7.n("application/x-media3-cues");
-            a.T = ((wtf) this.c).y(is4Var);
+            a.s = wm7.n("application/x-media3-cues");
+            a.T = ((ytf) this.c).y(is4Var);
             StringBuilder sb = new StringBuilder();
             sb.append(is4Var.t);
             if (str2 != null) {

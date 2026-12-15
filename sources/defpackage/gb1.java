@@ -4,13 +4,13 @@ import java.io.Serializable;
 import java.lang.annotation.Annotation;
 import java.util.List;
 import java.util.Map;
-public abstract class gb1 implements q36, Serializable {
+public abstract class gb1 implements s36, Serializable {
     public static final Object NO_RECEIVER = fb1.a;
     private final boolean isTopLevel;
     private final String name;
     private final Class owner;
     protected final Object receiver;
-    private transient q36 reflected;
+    private transient s36 reflected;
     private final String signature;
 
     public gb1(Object obj, Class cls, String str, String str2, boolean z) {
@@ -31,18 +31,18 @@ public abstract class gb1 implements q36, Serializable {
         return getReflected().callBy(map);
     }
 
-    public q36 compute() {
-        q36 q36Var = this.reflected;
-        if (q36Var == null) {
-            q36 computeReflected = computeReflected();
+    public s36 compute() {
+        s36 s36Var = this.reflected;
+        if (s36Var == null) {
+            s36 computeReflected = computeReflected();
             this.reflected = computeReflected;
             return computeReflected;
         }
-        return q36Var;
+        return s36Var;
     }
 
-    public q36 computeReflected() {
-        sh9.a.getClass();
+    public s36 computeReflected() {
+        uh9.a.getClass();
         return this;
     }
 
@@ -59,16 +59,16 @@ public abstract class gb1 implements q36, Serializable {
         return this.name;
     }
 
-    public r36 getOwner() {
+    public t36 getOwner() {
         Class cls = this.owner;
         if (cls == null) {
             return null;
         }
         if (this.isTopLevel) {
-            sh9.a.getClass();
-            return new c38(cls);
+            uh9.a.getClass();
+            return new f38(cls);
         }
-        return sh9.a(cls);
+        return uh9.a(cls);
     }
 
     @Override
@@ -76,10 +76,10 @@ public abstract class gb1 implements q36, Serializable {
         return getReflected().getParameters();
     }
 
-    public abstract q36 getReflected();
+    public abstract s36 getReflected();
 
     @Override
-    public v36 getReturnType() {
+    public x36 getReturnType() {
         getReflected().getReturnType();
         return null;
     }
@@ -94,7 +94,7 @@ public abstract class gb1 implements q36, Serializable {
     }
 
     @Override
-    public w36 getVisibility() {
+    public y36 getVisibility() {
         return getReflected().getVisibility();
     }
 

@@ -20,7 +20,7 @@ public final class x04 implements gz2 {
 
     @Override
     public final boolean B(TLRPC.Document document) {
-        if (glc.h(glc.t0).p() && bb7.J2(document)) {
+        if (ilc.h(ilc.t0).p() && db7.J2(document)) {
             return true;
         }
         return false;
@@ -33,11 +33,11 @@ public final class x04 implements gz2 {
 
     @Override
     public final void E(TLRPC.Document document) {
-        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(bb7.U(document));
+        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(db7.U(document));
         valueOf.setSpan(new bn(document, (Paint.FontMetricsInt) null), 0, valueOf.length(), 33);
         if (bm.g(valueOf)) {
             m14 m14Var = this.a;
-            new m41((FrameLayout) m14Var.b, m14Var.H0).i(ii6.M0(2131751143, null)).j();
+            new m41((FrameLayout) m14Var.b, m14Var.H0).i(ki6.M0(2131751143, null)).j();
         }
     }
 
@@ -47,7 +47,7 @@ public final class x04 implements gz2 {
     }
 
     @Override
-    public final t06 G(ViewGroup viewGroup) {
+    public final v06 G(ViewGroup viewGroup) {
         return null;
     }
 
@@ -65,10 +65,10 @@ public final class x04 implements gz2 {
     public final Boolean S(TLRPC.Document document) {
         TLRPC.User f;
         boolean z;
-        if (!glc.h(glc.t0).p() || !bb7.J2(document) || (f = glc.h(glc.t0).f()) == null) {
+        if (!ilc.h(ilc.t0).p() || !db7.J2(document) || (f = ilc.h(ilc.t0).f()) == null) {
             return null;
         }
-        Long i = tlc.i(f);
+        Long i = wlc.i(f);
         if (document != null && (i == null || i.longValue() != document.id)) {
             z = true;
         } else {
@@ -135,8 +135,8 @@ public final class x04 implements gz2 {
     public final boolean k(int i) {
         e eVar = this.a.i1;
         if ((eVar instanceof gw1) && ((gw1) eVar).M4()) {
-            if (!glc.h(glc.t0).p()) {
-                if (((gw1) eVar).h() != null && tlc.D(((gw1) eVar).h())) {
+            if (!ilc.h(ilc.t0).p()) {
+                if (((gw1) eVar).h() != null && wlc.D(((gw1) eVar).h())) {
                     return true;
                 }
                 return false;
@@ -162,18 +162,18 @@ public final class x04 implements gz2 {
             tL_emojiStatus.document_id = document.id;
             emojiStatus = tL_emojiStatus;
         }
-        TLRPC.User f = glc.h(glc.t0).f();
+        TLRPC.User f = ilc.h(ilc.t0).f();
         if (f == null) {
             obj = new TLRPC.TL_emojiStatusEmpty();
         } else {
             obj = f.emoji_status;
         }
         m14 m14Var = this.a;
-        mj7.s1(m14Var.a).w5(emojiStatus, null);
+        oj7.s1(m14Var.a).w5(emojiStatus, null);
         vj3 vj3Var = new vj3(this, obj, (byte) 28);
         if (document == null) {
             w31 w31Var = new w31(m14Var.getContext(), m14Var.H0);
-            w31Var.b.setText(ii6.M0(2131745929, null));
+            w31Var.b.setText(ki6.M0(2131745929, null));
             w31Var.a.setImageResource(2131232372);
             c41 c41Var = new c41(m14Var.H0, m14Var.getContext(), true);
             c41Var.b = vj3Var;
@@ -181,7 +181,7 @@ public final class x04 implements gz2 {
             e41.f((FrameLayout) m14Var.b, w31Var, 1500).j();
             return;
         }
-        new m41((FrameLayout) m14Var.b, m14Var.H0).r(document, ii6.M0(2131745179, null), ii6.M0(2131743443, null), vj3Var).j();
+        new m41((FrameLayout) m14Var.b, m14Var.H0).r(document, ki6.M0(2131745179, null), ki6.M0(2131743443, null), vj3Var).j();
     }
 
     @Override
@@ -190,7 +190,7 @@ public final class x04 implements gz2 {
     }
 
     @Override
-    public final bb7 x() {
+    public final db7 x() {
         return null;
     }
 
@@ -215,7 +215,7 @@ public final class x04 implements gz2 {
     }
 
     @Override
-    public final void J(kga kgaVar) {
+    public final void J(mga mgaVar) {
     }
 
     @Override

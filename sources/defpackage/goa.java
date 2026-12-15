@@ -1,68 +1,59 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.SerializedData;
-public final class goa {
-    public p69 a;
-    public long b;
-    public boolean c;
-    public boolean d;
-    public long e;
+import android.content.Context;
+import android.view.View;
+public final class goa extends jic {
+    public static final int b = 0;
 
-    public goa(p69 p69Var) {
-        this.a = p69Var;
+    static {
+        jic.h(new jic());
     }
 
-    public static goa a(int i, SerializedData serializedData) {
-        long j;
-        long j2;
-        dd6 a = p69.a();
-        boolean z = false;
-        String readString = serializedData.readString(false);
-        String str = "";
-        if (readString == null) {
-            readString = "";
+    public static kic i(mu6 mu6Var, dnc dncVar) {
+        kic M = kic.M(goa.class);
+        M.H = mu6Var;
+        M.I = dncVar;
+        return M;
+    }
+
+    @Override
+    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
+        hoa hoaVar = (hoa) view;
+        Object obj = kicVar.H;
+        if (obj instanceof db7) {
+            hoaVar.f((db7) obj, z);
+        } else if (obj instanceof mu6) {
+            mu6 mu6Var = (mu6) obj;
+            hoaVar.setTag(mu6Var);
+            hoaVar.f(mu6Var.e, z);
         }
-        a.c = readString;
-        a.b = serializedData.readInt32(false);
-        String readString2 = serializedData.readString(false);
-        if (readString2 == null) {
-            readString2 = "";
+        Object obj2 = kicVar.I;
+        if (obj2 instanceof dnc) {
+            hoaVar.setNeedPlayMessageListener((dnc) obj2);
         }
-        a.d = readString2;
-        String readString3 = serializedData.readString(false);
-        if (readString3 == null) {
-            readString3 = "";
+        hoaVar.e(kicVar.e, false);
+    }
+
+    @Override
+    public final boolean c(kic kicVar, kic kicVar2) {
+        if (kicVar.d == kicVar2.d && kicVar.H == kicVar2.H) {
+            return true;
         }
-        a.e = readString3;
-        String readString4 = serializedData.readString(false);
-        if (readString4 != null) {
-            str = readString4;
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
+        hoa hoaVar = new hoa(0, cybVar, context);
+        hoaVar.setCheckForButtonPress(true);
+        return hoaVar;
+    }
+
+    @Override
+    public final boolean e(kic kicVar, kic kicVar2) {
+        if (kicVar.d == kicVar2.d && kicVar.H == kicVar2.H) {
+            return true;
         }
-        a.f = str;
-        int i2 = 2;
-        if (i >= 2) {
-            j = serializedData.readInt64(false);
-            j2 = serializedData.readInt64(false);
-        } else {
-            j = 0;
-            j2 = 0;
-        }
-        if (i >= 3) {
-            a.o(p69.f(serializedData.readInt32(false)));
-        } else {
-            if (TextUtils.isEmpty(readString4)) {
-                i2 = 1;
-            }
-            a.o(i2);
-        }
-        goa goaVar = new goa(a.c());
-        goaVar.e = j2;
-        goaVar.b = j;
-        if (j > 0) {
-            z = true;
-        }
-        goaVar.d = z;
-        return goaVar;
+        return false;
     }
 }

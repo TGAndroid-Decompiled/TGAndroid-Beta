@@ -70,7 +70,7 @@ public abstract class bv3 extends CameraView {
         boolean z3;
         int i = 0;
         boolean z4 = true;
-        if (hoa.o() >= 1 && Camera.getNumberOfCameras() > 1 && hoa.b()) {
+        if (joa.o() >= 1 && Camera.getNumberOfCameras() > 1 && joa.b()) {
             z2 = true;
         } else {
             z2 = false;
@@ -105,11 +105,11 @@ public abstract class bv3 extends CameraView {
     }
 
     public static boolean g0(Context context) {
-        return mj7.e1().getBoolean("dual_available", f0(context, true));
+        return oj7.e1().getBoolean("dual_available", f0(context, true));
     }
 
     private Matrix getSavedDualMatrix() {
-        String string = mj7.e1().getString("dualmatrix", null);
+        String string = oj7.e1().getString("dualmatrix", null);
         if (string != null) {
             String[] split = string.split(";");
             if (split.length == 9) {
@@ -133,11 +133,11 @@ public abstract class bv3 extends CameraView {
     public static void j0(boolean z) {
         int i;
         boolean f0 = f0(a.b, false);
-        if (mj7.s1(glc.t0).n4.t3.f) {
+        if (oj7.s1(ilc.t0).n4.t3.f) {
             try {
                 TLRPC.TL_help_saveAppLog tL_help_saveAppLog = new TLRPC.TL_help_saveAppLog();
                 TLRPC.TL_inputAppEvent tL_inputAppEvent = new TLRPC.TL_inputAppEvent();
-                tL_inputAppEvent.time = ConnectionsManager.getInstance(glc.t0).getCurrentTime();
+                tL_inputAppEvent.time = ConnectionsManager.getInstance(ilc.t0).getCurrentTime();
                 tL_inputAppEvent.type = "android_dual_camera";
                 TLRPC.TL_jsonObject tL_jsonObject = new TLRPC.TL_jsonObject();
                 TLRPC.TL_jsonObjectValue tL_jsonObjectValue = new TLRPC.TL_jsonObjectValue();
@@ -154,7 +154,7 @@ public abstract class bv3 extends CameraView {
                 }
                 tL_inputAppEvent.peer = (z ? 1 : 0) | i;
                 tL_help_saveAppLog.events.add(tL_inputAppEvent);
-                ConnectionsManager.getInstance(glc.t0).sendRequest(tL_help_saveAppLog, new eh2((byte) 0));
+                ConnectionsManager.getInstance(ilc.t0).sendRequest(tL_help_saveAppLog, new eh2((byte) 0));
             } catch (Exception unused) {
             }
         }
@@ -178,11 +178,11 @@ public abstract class bv3 extends CameraView {
         fArr[1] = 0.0f;
         matrix.mapPoints(fArr);
         this.S = (float) Math.toDegrees(Math.atan2(fArr[1] - this.R, fArr[0] - this.Q));
-        this.T = n4f.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
+        this.T = p4f.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
         fArr[0] = 0.0f;
         fArr[1] = 1.0f;
         matrix.mapPoints(fArr);
-        this.U = n4f.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
+        this.U = p4f.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
     }
 
     public final boolean i0(float f, float f2) {
@@ -217,7 +217,7 @@ public abstract class bv3 extends CameraView {
     public abstract void k0(boolean z);
 
     public final void l0() {
-        SharedPreferences.Editor edit = mj7.e1().edit();
+        SharedPreferences.Editor edit = oj7.e1().edit();
         edit.putBoolean("dualcam", isDual());
         if (isDual()) {
             float[] fArr = new float[9];
@@ -261,19 +261,19 @@ public abstract class bv3 extends CameraView {
         int i;
         l0();
         if (this.I) {
-            clb clbVar = (clb) this;
-            if (mj7.e1().getInt("storysvddualhint", 0) < 2) {
-                bm.g3(new y8b(clbVar, (byte) 22), 340L);
+            elb elbVar = (elb) this;
+            if (oj7.e1().getInt("storysvddualhint", 0) < 2) {
+                bm.g3(new g8b(elbVar, (byte) 23), 340L);
             }
-            xlb xlbVar = clbVar.c0;
-            xlbVar.G0.setValue(clbVar.isDual());
-            y3c y3cVar = xlbVar.G0;
-            if (clbVar.isDual()) {
+            zlb zlbVar = elbVar.c0;
+            zlbVar.G0.setValue(elbVar.isDual());
+            a4c a4cVar = zlbVar.G0;
+            if (elbVar.isDual()) {
                 i = 2131754882;
             } else {
                 i = 2131754883;
             }
-            y3cVar.setContentDescription(ii6.M0(i, null));
+            a4cVar.setContentDescription(ki6.M0(i, null));
         }
         j0(true);
     }
@@ -282,14 +282,14 @@ public abstract class bv3 extends CameraView {
     public final void onError(int i, Camera camera, CameraSessionWrapper cameraSessionWrapper) {
         if (isDual()) {
             if (!f0(getContext(), false)) {
-                SharedPreferences.Editor edit = mj7.e1().edit();
+                SharedPreferences.Editor edit = oj7.e1().edit();
                 this.a = false;
                 edit.putBoolean("dual_available", false).apply();
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
-                String M0 = ii6.M0(2131751299, null);
+                String M0 = ki6.M0(2131751299, null);
                 de deVar = alertDialog$Builder.a;
                 deVar.S = M0;
-                deVar.U = ii6.M0(2131751300, null);
+                deVar.U = ki6.M0(2131751300, null);
                 o40.v(null, 2131747473, alertDialog$Builder, null);
             }
             j0(false);
@@ -298,7 +298,7 @@ public abstract class bv3 extends CameraView {
         if (getCameraSession(0) != null && getCameraSession(0).equals(cameraSessionWrapper)) {
             resetCamera();
         }
-        mj7.e1().edit().putBoolean("dualcam", false).remove("dualmatrix").apply();
+        oj7.e1().edit().putBoolean("dualcam", false).remove("dualmatrix").apply();
     }
 
     @Override
@@ -322,7 +322,7 @@ public abstract class bv3 extends CameraView {
     @Override
     public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
         if (this.F) {
-            if (g0(getContext()) && mj7.e1().getBoolean("dualcam", f0(a.b, false))) {
+            if (g0(getContext()) && oj7.e1().getBoolean("dualcam", f0(a.b, false))) {
                 this.I = true;
                 m0();
                 this.dual = true;
@@ -349,7 +349,7 @@ public abstract class bv3 extends CameraView {
         if (!isDual()) {
             m0();
         } else {
-            mj7.e1().edit().putBoolean("dualcam", false).remove("dualmatrix").apply();
+            oj7.e1().edit().putBoolean("dualcam", false).remove("dualmatrix").apply();
         }
         super.toggleDual();
     }

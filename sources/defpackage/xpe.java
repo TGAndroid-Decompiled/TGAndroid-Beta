@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class xpe {
-    public static final oz2 a(d03 d03Var) {
-        if (d03Var.get(am5.c) == null) {
-            d03Var = d03Var.plus(new u16());
-        }
-        return new oz2(d03Var);
+public final class xpe implements iz7 {
+    public static final xpe a = new Object();
+
+    static {
+        n4c.y(n4c.p(byd.class, new wvd(1)));
     }
 
-    public static final Object b(hw4 hw4Var, qz2 qz2Var) {
-        h3a h3aVar = new h3a(qz2Var, qz2Var.getContext());
-        return ndf.a(h3aVar, h3aVar, hw4Var);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            jz7 jz7Var = (jz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

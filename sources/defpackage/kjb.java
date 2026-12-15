@@ -1,31 +1,114 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class kjb extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+public final class kjb extends FrameLayout {
+    public final gn a;
+    public float b;
+    private final Path c;
+    public final dkb d;
 
-    public kjb(ayb aybVar, Context context, boolean z) {
+    public kjb(dkb dkbVar, Context context) {
         super(context);
-        int i;
-        setOrientation(1);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        zu2.s(textView, eyb.d5, aybVar, 1, 20.0f);
-        if (z) {
-            i = 4;
+        this.d = dkbVar;
+        this.a = new gn(250L, this, f73.h);
+        this.c = new Path();
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        float f2;
+        float paddingTop;
+        float y;
+        dkb dkbVar = this.d;
+        View[] viewPages = dkbVar.h1.getViewPages();
+        float f3 = 0.0f;
+        this.b = 0.0f;
+        int i = 0;
+        while (i < viewPages.length) {
+            View view = viewPages[i];
+            if (view != null) {
+                xjb xjbVar = (xjb) view;
+                float i2 = Utilities.i(1.0f - Math.abs(xjbVar.getTranslationX() / xjbVar.getMeasuredWidth()), 1.0f, f3);
+                float f4 = this.b;
+                gg9 gg9Var = xjbVar.f;
+                FrameLayout frameLayout = xjbVar.e;
+                qb6 qb6Var = xjbVar.h;
+                if (!qb6Var.t && xjbVar.a != 0) {
+                    f2 = f3;
+                } else {
+                    f2 = bm.q.y;
+                }
+                for (int i3 = 0; i3 < gg9Var.getChildCount(); i3++) {
+                    View childAt = gg9Var.getChildAt(i3);
+                    if (qb6Var.t) {
+                        float y2 = childAt.getY() + frameLayout.getPaddingTop();
+                        float alpha = childAt.getAlpha();
+                        if (y2 < f2) {
+                            f2 = bm.U1(f2, y2, alpha);
+                        }
+                    } else if (xjbVar.a == 0) {
+                        if (!(childAt instanceof wjb)) {
+                            f2 = Math.min(childAt.getY() + frameLayout.getPaddingTop(), f2);
+                        }
+                    } else {
+                        if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 33) {
+                            paddingTop = childAt.getBottom() + frameLayout.getPaddingTop();
+                            y = childAt.getTranslationY();
+                        } else if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 35) {
+                            paddingTop = frameLayout.getPaddingTop();
+                            y = childAt.getY();
+                        }
+                        f2 = y + paddingTop;
+                        break;
+                    }
+                }
+                this.b = (f2 * i2) + f4;
+                if (xjbVar.getVisibility() == 0) {
+                    xjbVar.k();
+                }
+            }
+            i++;
+            f3 = 0.0f;
+        }
+        if (this.b <= bm.m) {
+            f = 1.0f;
         } else {
-            i = 13;
+            f = 0.0f;
         }
-        addView(textView, j3f.t(-1, -2, 55, 27, 16, 27, i));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        gzb.X(textView2, eyb.k5, aybVar);
-        textView2.setTextSize(1, 14.0f);
-        if (z) {
-            addView(textView2, j3f.t(-1, -2, 55, 27, 0, 27, 13));
+        float e = this.a.e(false, f);
+        float max = Math.max(bm.m, this.b) - (bm.m * e);
+        this.b = max;
+        RectF rectF = bm.P;
+        rectF.set(dkbVar.s0, max, getWidth() - dkbVar.s0, bm.M(8.0f) + getHeight());
+        float X1 = bm.X1(e, bm.M(14.0f), 0);
+        canvas.drawRoundRect(rectF, X1, X1, dkbVar.H1);
+        canvas.save();
+        this.c.rewind();
+        this.c.addRoundRect(rectF, X1, X1, Path.Direction.CW);
+        canvas.clipPath(this.c);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.b) {
+            this.d.dismiss();
+            return true;
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
     }
 }

@@ -48,15 +48,15 @@ public final class kf4 implements Runnable {
                     return;
                 }
             default:
-                cgb cgbVar = (cgb) this.e;
+                egb egbVar = (egb) this.e;
                 long j3 = this.b;
                 boolean z2 = this.c;
                 TL_stories.PeerStories peerStories = (TL_stories.PeerStories) this.f;
                 long j4 = this.d;
                 TLObject tLObject = (TLObject) this.h;
-                cgbVar.D.remove(Long.valueOf(j3));
+                egbVar.D.remove(Long.valueOf(j3));
                 if (!z2) {
-                    peerStories = cgbVar.x(j4);
+                    peerStories = egbVar.x(j4);
                 }
                 if (peerStories != null) {
                     if (tLObject instanceof TL_stories.TL_stories_stories) {
@@ -65,24 +65,24 @@ public final class kf4 implements Runnable {
                             for (int i2 = 0; i2 < peerStories.stories.size(); i2++) {
                                 if (peerStories.stories.get(i2).id == tL_stories_stories.stories.get(i).id) {
                                     peerStories.stories.set(i2, tL_stories_stories.stories.get(i));
-                                    cgbVar.Y(j4, tL_stories_stories.stories.get(i));
+                                    egbVar.Y(j4, tL_stories_stories.stories.get(i));
                                 }
                             }
                         }
                         if (!z2) {
-                            ngb ngbVar = cgbVar.k;
-                            ngbVar.b.a.b(new mgb(ngbVar, peerStories, (byte) 0));
+                            pgb pgbVar = egbVar.k;
+                            pgbVar.b.a.b(new ogb(pgbVar, peerStories, (byte) 0));
                         }
                     }
-                    sv7.f(cgbVar.a).k(330, new Object[0]);
+                    uv7.f(egbVar.a).k(330, new Object[0]);
                     return;
                 }
                 return;
         }
     }
 
-    public kf4(cgb cgbVar, long j, boolean z, TL_stories.PeerStories peerStories, long j2, TLObject tLObject) {
-        this.e = cgbVar;
+    public kf4(egb egbVar, long j, boolean z, TL_stories.PeerStories peerStories, long j2, TLObject tLObject) {
+        this.e = egbVar;
         this.b = j;
         this.c = z;
         this.f = peerStories;

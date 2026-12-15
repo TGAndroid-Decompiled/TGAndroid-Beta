@@ -1,45 +1,30 @@
 package defpackage;
-public final class qla implements Runnable {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
 
-    public qla(int i, Object obj, Object obj2, Object obj3, byte b) {
+import org.telegram.tgnet.TLRPC;
+public final class qla implements cnc {
+    public final byte a;
+    public final hv0 b;
+    public final TLRPC.Document c;
+
+    public qla(hv0 hv0Var, TLRPC.Document document, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
+        this.b = hv0Var;
+        this.c = document;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qla.run():void");
-    }
-
-    public qla(Object obj, int i, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
-        this.e = obj3;
-    }
-
-    public qla(Object obj, Object obj2, int i, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = i;
-        this.e = obj3;
-    }
-
-    public qla(Object obj, Object obj2, Object obj3, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = i;
+    public final void a(Object obj) {
+        byte b = this.a;
+        TLRPC.Document document = this.c;
+        hv0 hv0Var = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                hv0Var.a(str, document);
+                return;
+            default:
+                hv0Var.a(str, document);
+                return;
+        }
     }
 }

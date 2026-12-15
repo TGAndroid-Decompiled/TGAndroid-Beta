@@ -6,9 +6,9 @@ public final class vq4 implements lq4 {
     public final lq4 b;
     public final Serializable c;
 
-    public vq4(lq4 lq4Var, ph9 ph9Var) {
+    public vq4(lq4 lq4Var, rh9 rh9Var) {
         this.b = lq4Var;
-        this.c = ph9Var;
+        this.c = rh9Var;
     }
 
     @Override

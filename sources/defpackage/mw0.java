@@ -1,5 +1,5 @@
 package defpackage;
-public final class mw0 implements zmc {
+public final class mw0 implements cnc {
     public final byte a;
     public final yw3 b;
 

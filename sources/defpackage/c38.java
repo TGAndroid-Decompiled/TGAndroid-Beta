@@ -1,32 +1,176 @@
 package defpackage;
-public final class c38 implements sk2 {
-    public final Class a;
 
-    public c38(Class cls) {
-        cls.getClass();
-        this.a = cls;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class c38 extends Dialog implements er5 {
+    public final ActionBarLayout a;
+    public final FrameLayout b;
+    public final w78 c;
+
+    public c38(Context context) {
+        super(context, 2131755352);
+        ActionBarLayout actionBarLayout = new ActionBarLayout(context, false);
+        this.a = actionBarLayout;
+        actionBarLayout.setFragmentStack(new ArrayList());
+        fr5 fr5Var = new fr5(new zv0(this, (byte) 7));
+        fr5Var.c = true;
+        actionBarLayout.Q(fr5Var);
+        actionBarLayout.setDelegate(this);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.b = frameLayout;
+        frameLayout.setLayoutParams(new ViewGroup.LayoutParams(-1, -1));
+        frameLayout.addView(actionBarLayout.getView(), new FrameLayout.LayoutParams(-1, -1, 17));
+        if (bm.R1() && !bm.E && !bm.Q1()) {
+            frameLayout.setBackgroundColor(-1728053248);
+            frameLayout.setOnClickListener(new gc7(this, (byte) 5));
+            actionBarLayout.setRemoveActionBarExtraHeight(true);
+            en9.e(actionBarLayout.getView());
+        }
+        w78 w78Var = new w78(context);
+        this.c = w78Var;
+        frameLayout.addView(w78Var, l3f.c(-1.0f, -1));
+        setContentView(frameLayout);
+    }
+
+    public final void c(e eVar) {
+        boolean z;
+        if (bm.R1() && !bm.E && !bm.Q1()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.a.S(eVar, z);
     }
 
     @Override
-    public final Class a() {
-        return this.a;
+    public final void e(int[] iArr) {
+        if (bm.R1() && !bm.E && !bm.Q1()) {
+            iArr[0] = View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(530.0f), View.MeasureSpec.getSize(iArr[0])), 1073741824);
+            iArr[1] = View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(528.0f), View.MeasureSpec.getSize(iArr[1])), 1073741824);
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof c38) {
-            if (ey5.a(this.a, ((c38) obj).a)) {
-                return true;
-            }
-            return false;
-        }
+    @Override
+    public final boolean h(e eVar, ActionBarLayout actionBarLayout) {
+        return true;
+    }
+
+    @Override
+    public final boolean j() {
         return false;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override
+    public final boolean k(ActionBarLayout actionBarLayout) {
+        if (actionBarLayout.getFragmentStack().size() <= 1) {
+            dismiss();
+        }
+        return true;
     }
 
-    public final String toString() {
-        return this.a + " (Kotlin reflection is not available)";
+    @Override
+    public final boolean l(ActionBarLayout actionBarLayout, fr5 fr5Var) {
+        e eVar = fr5Var.a;
+        return true;
+    }
+
+    @Override
+    public final void onBackPressed() {
+        if (this.c.getVisibility() == 0) {
+            if (getOwnerActivity() != null) {
+                getOwnerActivity().finish();
+                return;
+            }
+            return;
+        }
+        ActionBarLayout actionBarLayout = this.a;
+        actionBarLayout.E();
+        if (actionBarLayout.getFragmentStack().size() <= 1) {
+            dismiss();
+        }
+    }
+
+    @Override
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 30) {
+            window.addFlags(-2147483392);
+        } else {
+            window.addFlags(-2147417856);
+        }
+        window.setWindowAnimations(2131755178);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.gravity = 51;
+        attributes.dimAmount = 0.0f;
+        attributes.flags &= -3;
+        attributes.softInputMode = 16;
+        attributes.height = -1;
+        boolean z = true;
+        if (i >= 28) {
+            attributes.layoutInDisplayCutoutMode = 1;
+        }
+        window.setAttributes(attributes);
+        window.setStatusBarColor(0);
+        boolean R1 = bm.R1();
+        FrameLayout frameLayout = this.b;
+        if (R1 && !bm.E && !bm.Q1()) {
+            frameLayout.setSystemUiVisibility(1280);
+            frameLayout.setOnApplyWindowInsetsListener(new tt((byte) 2));
+        } else {
+            frameLayout.setSystemUiVisibility(1792);
+        }
+        if (i >= 26) {
+            if (hp2.h(gyb.v0(null, gyb.X5, true)) < 0.9d) {
+                z = false;
+            }
+            bm.l3(this, z);
+        }
+    }
+
+    @Override
+    public final void onStart() {
+        super.onStart();
+        Context context = getContext();
+        if ((context instanceof ContextWrapper) && !(context instanceof LaunchActivity)) {
+            context = ((ContextWrapper) context).getBaseContext();
+        }
+        if (context instanceof LaunchActivity) {
+            ((LaunchActivity) context).A0.add(this.c);
+        }
+    }
+
+    @Override
+    public final void onStop() {
+        super.onStop();
+        Context context = getContext();
+        if ((context instanceof ContextWrapper) && !(context instanceof LaunchActivity)) {
+            context = ((ContextWrapper) context).getBaseContext();
+        }
+        if (context instanceof LaunchActivity) {
+            ((LaunchActivity) context).A0.remove(this.c);
+        }
+    }
+
+    @Override
+    public final void a(float f) {
+    }
+
+    @Override
+    public final void b(ActionBarLayout actionBarLayout, boolean z) {
     }
 }

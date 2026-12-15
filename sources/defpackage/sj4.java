@@ -41,7 +41,7 @@ public final class sj4 extends ur3 {
     public EGL10 b;
     public long b0;
     public EGLDisplay c;
-    public final f3c c0;
+    public final h3c c0;
     public EGLContext d;
     public boolean d0;
     public EGLSurface e;
@@ -137,13 +137,13 @@ public final class sj4 extends ur3 {
         }
     }
 
-    public final boolean e(fib fibVar) {
+    public final boolean e(hib hibVar) {
         int i;
         String str;
         int h;
         int h2;
-        if (fibVar != null) {
-            i = fibVar.a();
+        if (hibVar != null) {
+            i = hibVar.a();
         } else {
             i = 0;
         }
@@ -385,7 +385,7 @@ public final class sj4 extends ur3 {
         super.run();
     }
 
-    public sj4(SurfaceTexture surfaceTexture, f3c f3cVar, fib fibVar, cn0 cn0Var, int i, int i2) {
+    public sj4(SurfaceTexture surfaceTexture, h3c h3cVar, hib hibVar, cn0 cn0Var, int i, int i2) {
         super("VideoFilterGLThread", false);
         this.E = new float[16];
         this.F = new int[1];
@@ -393,7 +393,7 @@ public final class sj4 extends ur3 {
         this.a = surfaceTexture;
         this.n = i;
         this.r = i2;
-        this.c0 = f3cVar;
+        this.c0 = h3cVar;
         this.I = cn0Var;
         boolean z = cn0Var != null;
         this.H = z;
@@ -411,7 +411,7 @@ public final class sj4 extends ur3 {
             }
         }
         this.h = true;
-        this.K = new vj4(true, fibVar);
+        this.K = new vj4(true, hibVar);
         start();
     }
 }

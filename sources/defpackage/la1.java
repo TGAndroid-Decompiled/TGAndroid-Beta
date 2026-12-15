@@ -2,7 +2,7 @@ package defpackage;
 
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public final class la1 extends vg9 {
+public final class la1 extends xg9 {
     public boolean a;
     public final wa1 b;
 

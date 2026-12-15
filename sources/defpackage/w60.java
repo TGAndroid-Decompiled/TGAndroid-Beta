@@ -1,5 +1,5 @@
 package defpackage;
-public final class w60 implements gz7 {
+public final class w60 implements iz7 {
     public static final w60 a = new Object();
     public static final se4 b = se4.c("eventTimeMs");
     public static final se4 c = se4.c("eventCode");
@@ -13,17 +13,17 @@ public final class w60 implements gz7 {
 
     @Override
     public final void a(Object obj, Object obj2) {
-        vk6 vk6Var = (vk6) obj;
-        hz7 hz7Var = (hz7) obj2;
-        hz7Var.g(b, ((lb0) vk6Var).a);
-        lb0 lb0Var = (lb0) vk6Var;
-        hz7Var.a(c, lb0Var.b);
-        hz7Var.a(d, lb0Var.c);
-        hz7Var.g(e, lb0Var.d);
-        hz7Var.a(f, lb0Var.e);
-        hz7Var.a(g, lb0Var.f);
-        hz7Var.g(h, lb0Var.g);
-        hz7Var.a(i, lb0Var.h);
-        hz7Var.a(j, lb0Var.i);
+        xk6 xk6Var = (xk6) obj;
+        jz7 jz7Var = (jz7) obj2;
+        jz7Var.g(b, ((lb0) xk6Var).a);
+        lb0 lb0Var = (lb0) xk6Var;
+        jz7Var.a(c, lb0Var.b);
+        jz7Var.a(d, lb0Var.c);
+        jz7Var.g(e, lb0Var.d);
+        jz7Var.a(f, lb0Var.e);
+        jz7Var.a(g, lb0Var.f);
+        jz7Var.g(h, lb0Var.g);
+        jz7Var.a(i, lb0Var.h);
+        jz7Var.a(j, lb0Var.i);
     }
 }

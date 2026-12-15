@@ -1,22 +1,24 @@
 package defpackage;
+
+import android.content.Context;
+import java.io.File;
 public final class zx9 {
-    public static final zx9 a;
-    public static final zx9 b;
-    public static final zx9[] c;
+    public final Context a;
+    public final gx5 b;
+    public File c;
+    public by9 d;
+    public gy9 e;
+    public cy9 f;
+    public dy9 g;
+    public int h;
+    public boolean i = true;
+    public boolean j;
+    public xl4 k;
+    public pub l;
+    public c65 m;
 
-    static {
-        ?? r0 = new Enum("FRONT", 0);
-        a = r0;
-        ?? r1 = new Enum("BACK", 1);
-        b = r1;
-        c = new zx9[]{r0, r1};
-    }
-
-    public static zx9 valueOf(String str) {
-        return (zx9) Enum.valueOf(zx9.class, str);
-    }
-
-    public static zx9[] values() {
-        return (zx9[]) c.clone();
+    public zx9(Context context, gx5 gx5Var) {
+        this.a = context;
+        this.b = gx5Var;
     }
 }

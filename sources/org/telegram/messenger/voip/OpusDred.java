@@ -47,7 +47,7 @@ public final class OpusDred {
     }
 
     public static void download(int i) {
-        if (!glc.h(i).o()) {
+        if (!ilc.h(i).o()) {
             failed(jo4.n(i, "account ", " is not logged in"));
             return;
         }
@@ -102,19 +102,19 @@ public final class OpusDred {
     }
 
     private static int groupLossPercent(int i) {
-        return mj7.s1(i).n4.L.f();
+        return oj7.s1(i).n4.L.f();
     }
 
     private static boolean isGroupReceiveKilled(int i) {
-        return mj7.s1(i).n4.M.f;
+        return oj7.s1(i).n4.M.f;
     }
 
     private static boolean isKilled(int i) {
-        return mj7.s1(i).n4.N.f;
+        return oj7.s1(i).n4.N.f;
     }
 
     private static boolean isLowEndDevice() {
-        if (hoa.o() == 0) {
+        if (joa.o() == 0) {
             return true;
         }
         return false;
@@ -155,20 +155,20 @@ public final class OpusDred {
     }
 
     public static void lambda$download$8(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
-        bm.f3(new wc5(tLObject, tL_error, i, (byte) 23));
+        bm.f3(new yc5(tLObject, tL_error, i, (byte) 23));
     }
 
     public static void lambda$loadDocument$10(File file) {
         bm.f3(new gp3((byte) 4, save(file)));
     }
 
-    public static void lambda$loadDocument$11(String str, sv7 sv7Var, ov7[] ov7VarArr, int i, TLRPC.Document document, int i2, int i3, Object[] objArr) {
+    public static void lambda$loadDocument$11(String str, uv7 uv7Var, qv7[] qv7VarArr, int i, TLRPC.Document document, int i2, int i3, Object[] objArr) {
         File L;
         if (objArr.length >= 1 && str.equals(objArr[0])) {
-            sv7Var.n(ov7VarArr[0], sv7.a2);
-            ov7 ov7Var = ov7VarArr[0];
-            int i4 = sv7.b2;
-            sv7Var.n(ov7Var, i4);
+            uv7Var.n(qv7VarArr[0], uv7.a2);
+            qv7 qv7Var = qv7VarArr[0];
+            int i4 = uv7.b2;
+            uv7Var.n(qv7Var, i4);
             if (i2 == i4) {
                 failed("download failed");
                 return;
@@ -186,9 +186,9 @@ public final class OpusDred {
         }
     }
 
-    public static void lambda$loadDocument$12(sv7 sv7Var, ov7[] ov7VarArr) {
-        sv7Var.n(ov7VarArr[0], sv7.a2);
-        sv7Var.n(ov7VarArr[0], sv7.b2);
+    public static void lambda$loadDocument$12(uv7 uv7Var, qv7[] qv7VarArr) {
+        uv7Var.n(qv7VarArr[0], uv7.a2);
+        uv7Var.n(qv7VarArr[0], uv7.b2);
     }
 
     public static void lambda$loadDocument$9(boolean z) {
@@ -213,7 +213,7 @@ public final class OpusDred {
             File weightsFile = weightsFile();
             if (isSavedBlob(weightsFile) || (weightsFile.exists() && isTheBlob(weightsFile) && markSaved(weightsFile))) {
                 verifiedPath = weightsFile.getAbsolutePath();
-                bm.f3(new ln6((byte) 10));
+                bm.f3(new nn6((byte) 10));
                 return;
             }
         }
@@ -254,8 +254,8 @@ public final class OpusDred {
     public static void lambda$whenReadyForGroupCall$2(Runnable runnable) {
         if (verifiedPath == null && downloading) {
             boolean[] zArr = new boolean[1];
-            Runnable[] runnableArr = {new y37(zArr, runnableArr, r4, runnable, (byte) 16)};
-            Runnable[] runnableArr2 = {new ne7(zArr, runnableArr, (byte) 1)};
+            Runnable[] runnableArr = {new a47(zArr, runnableArr, r4, runnable, (byte) 16)};
+            Runnable[] runnableArr2 = {new pe7(zArr, runnableArr, (byte) 1)};
             waiters.add(runnableArr[0]);
             bm.g3(runnableArr2[0], 2000L);
             return;
@@ -265,17 +265,17 @@ public final class OpusDred {
 
     private static void loadDocument(final int i, final TLRPC.Document document) {
         final String s = xf4.s(null, document);
-        final sv7 f = sv7.f(i);
-        ov7 ov7Var = new ov7() {
+        final uv7 f = uv7.f(i);
+        qv7 qv7Var = new qv7() {
             @Override
             public final void didReceivedNotification(int i2, int i3, Object[] objArr) {
                 OpusDred.lambda$loadDocument$11(s, f, r3, i, document, i2, i3, objArr);
             }
         };
-        final ov7[] ov7VarArr = {ov7Var};
-        f.a(ov7Var, sv7.a2);
-        f.a(ov7VarArr[0], sv7.b2);
-        downloadCleanup = new o18(f, ov7VarArr);
+        final qv7[] qv7VarArr = {qv7Var};
+        f.a(qv7Var, uv7.a2);
+        f.a(qv7VarArr[0], uv7.b2);
+        downloadCleanup = new q18(f, qv7VarArr);
         xf4.H(i).Z(document, null, 3, 1);
     }
 
@@ -291,7 +291,7 @@ public final class OpusDred {
     }
 
     private static SharedPreferences prefs() {
-        return mj7.e1();
+        return oj7.e1();
     }
 
     private static boolean save(File file) {

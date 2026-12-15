@@ -2,47 +2,40 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.Arrays;
-public final class k4c extends c4 {
-    public static final Parcelable.Creator<k4c> CREATOR = new fpd((byte) 9);
-    public final i4c a;
-    public final String b;
+public enum k4c implements Parcelable {
+    PRESENT("present"),
+    SUPPORTED("supported"),
+    NOT_SUPPORTED("not-supported");
+    
+    public static final Parcelable.Creator<k4c> CREATOR = new hpd((byte) 8);
+    public final String a;
 
-    static {
-        new k4c("supported", null);
-        new k4c("not-supported", null);
+    k4c(String str) {
+        this.a = str;
     }
 
-    public k4c(String str, String str2) {
-        l7f.h(str);
-        try {
-            this.a = i4c.a(str);
-            this.b = str2;
-        } catch (j4c e) {
-            throw new IllegalArgumentException(e);
+    public static k4c a(String str) {
+        k4c[] values;
+        for (k4c k4cVar : values()) {
+            if (str.equals(k4cVar.a)) {
+                return k4cVar;
+            }
         }
+        throw new Exception(jo4.x("TokenBindingStatus ", str, " not supported"));
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof k4c)) {
-            return false;
-        }
-        k4c k4cVar = (k4c) obj;
-        if (!kgf.a(this.a, k4cVar.a) || !kgf.a(this.b, k4cVar.b)) {
-            return false;
-        }
-        return true;
+    @Override
+    public final int describeContents() {
+        return 0;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    @Override
+    public final String toString() {
+        return this.a;
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = o9f.r(parcel, 20293);
-        o9f.l(parcel, 2, this.a.a);
-        o9f.l(parcel, 3, this.b);
-        o9f.s(parcel, r);
+        parcel.writeString(this.a);
     }
 }
